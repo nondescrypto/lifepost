@@ -296,9 +296,10 @@
        ~65%       later cycles: the drop lands on the crystal
        65-82%     later cycles: the crystal flares and settles            */
   /* once formed it floats, bobbing gently (starting from rest, so the
-     hand-over from the drop is seamless) */
-  .formed .float{animation:bob 4.5s ease-in-out infinite}
-  @keyframes bob{0%,100%{transform:translateY(0)} 25%{transform:translateY(-4px)} 75%{transform:translateY(4px)}}
+     hand-over from the drop is seamless), timed so it is passing back through
+     rest at the moment each drop lands on its tip */
+  .formed .float{animation:bob 4.5s ease-in-out -0.864s infinite}   /* at rest (phase .5) as each drop lands */
+  @keyframes bob{0%,50%,100%{transform:translateY(0)} 25%{transform:translateY(-4px)} 75%{transform:translateY(4px)}}
   .c-body{opacity:0}
   .c-prism{fill:url(#crystal-fill);stroke:#fff;stroke-opacity:.9;stroke-width:1;stroke-linejoin:round;
     vector-effect:non-scaling-stroke}
@@ -325,8 +326,9 @@
     54.22%{opacity:1;transform:translateY(0) scale(.63);animation-timing-function:ease-out}
     59.55%{opacity:1;transform:translateY(14px) scale(1);animation-timing-function:ease-in-out}
     61.78%{opacity:1;transform:translateY(22px) scale(.93,1.12);animation-timing-function:cubic-bezier(.55,0,1,.55)}
-    64.9%{opacity:1;transform:translateY(70px) scale(.9,1.12)}
-    65.4%,100%{opacity:0;transform:translateY(78px) scale(.3)}
+    /* centre 1080+62, radius 18*1.12: its bottom touches the crystal's tip */
+    64.9%{opacity:1;transform:translateY(62px) scale(.9,1.12);animation-timing-function:ease-out}
+    65.4%,100%{opacity:0;transform:translateY(72px) scale(1.5,.25)}
   }
   @keyframes crystal-hit{
     0%,64.9%{filter:drop-shadow(0 0 5px rgba(255,255,255,.5)) brightness(1)}
@@ -340,7 +342,7 @@
     70%,100%{opacity:0;transform:scale(0) rotate(90deg)}
   }
   /* while the crystal is out travelling down the page, the hero's copy hides */
-  .crystal-away .crystal{opacity:0}
+  .crystal-away .crystal,.crystal-away .droplet{visibility:hidden}
 
   .hero-inner{position:relative;text-align:center;color:var(--line);z-index:2;
     /* just below the sun's lower edge (r=300 art units), wherever it lands */
@@ -385,8 +387,8 @@
   .t-facets{fill:none;stroke:#fff;stroke-width:.05;opacity:.55}
   .t-crack{fill:none;stroke:#fff;stroke-width:.09;stroke-linecap:round;stroke-dasharray:1 1;stroke-dashoffset:1}
   #t-crystal{filter:drop-shadow(0 0 8px rgba(255,255,255,.6))}
-  .t-bob{animation:t-bob 4.5s ease-in-out infinite}
-  @keyframes t-bob{0%,100%{transform:translateY(0)} 25%{transform:translateY(-.35px)} 75%{transform:translateY(.35px)}}
+  .t-glint{fill:#fff}
+  .t-drop{fill:#6f80c0;filter:drop-shadow(0 0 6px rgba(120,140,220,.85))}
   .t-mote{fill:#fff;filter:drop-shadow(0 0 3px rgba(255,255,255,.9))}
   .seed{fill:#f2efe9;filter:drop-shadow(0 0 4px rgba(255,255,255,.9))}
   .root{fill:none;stroke:#a07a55;stroke-linecap:round;stroke-dasharray:1 1;stroke-dashoffset:1}
@@ -1098,7 +1100,10 @@
       <polygon class="t-shard" points="3,1.38 14,-1.38 14,9.62 0,22 -2,12.38"/>
       <path class="t-facets" d="M-14,-9.62 L0,-2.75 L14,-9.62 M0,-2.75 L0,15.12 M-14,9.62 L0,15.12 L14,9.62"/>
       <path class="t-crack" pathLength="1" d="M-14,-2.75 L-4,-6.88 L3,1.38 L14,-1.38 M3,1.38 L-2,12.38 L0,22"/>
+      <path class="t-glint" opacity="0" d="M8,-23.38 L9.4,-14.3 L16,-12.38 L9.4,-10.45 L8,-1.38 L6.6,-10.45 L0,-12.38 L6.6,-14.3 Z"/>
     </g></g>
+    <!-- a drop in the crystal's own units: round, r=9, its bottom at y=0 -->
+    <path class="t-drop" id="t-drop" opacity="0" d="M0,-18 C5,-18 9,-14 9,-9 C9,-4 5,0 0,0 C-5,0 -9,-4 -9,-9 C-9,-14 -5,-18 0,-18 Z"/>
     <g id="t-dust"></g>
   </svg>
 
@@ -1338,8 +1343,8 @@
         var b=heroPrism.getBoundingClientRect(), e=ease(seg(pre,0,.9));
         var restY=lerp(G.crystalY,G.crystalHigh,ease(seg(q,.15,.25)));     // it rises as the line is drawn beneath it
         var x=lerp(b.left+b.width/2,G.cx,e), cy=lerp(b.top+b.height/2,restY,e), sc=lerp(b.height/44,G.cs,e);
-        G.cy=cy;
-        tc.setAttribute('transform','translate('+f1(x)+' '+f1(cy)+') scale('+sc.toFixed(3)+')');
+        G.cy=cy; G.cr={x:x,y:cy,s:sc,e:e,live:q<.22};
+        place();
       }
       // ...cracks, and shatters into dust that falls onto the line
       tcrack.style.strokeDashoffset=1-seg(q,.22,.29);
@@ -1375,6 +1380,42 @@
       ch.ground.classList.toggle('on',q>.4&&q<.56);
       ch.world.classList.toggle('on',q>.86);
     }
+
+    /* The crystal on the move keeps the hero's rhythm: it bobs on the same
+       clock, and each 9s a drop falls from the top of the screen onto its tip
+       (wherever the tip is, at whatever size the crystal is), and it flares
+       and glints. The hero's own crystal fades out as this one takes over, so
+       the hand-over is seamless. */
+    var tdrop=document.getElementById('t-drop'), tglint=trav.querySelector('.t-glint');
+    var heroDrop=document.querySelector('.droplet');
+    function clock(){                                    // ms into the hero's 9s cycle
+      var a=heroDrop&&heroDrop.getAnimations&&heroDrop.getAnimations()[0];
+      return a&&a.currentTime!=null?a.currentTime%9000:performance.now()%9000;
+    }
+    function place(){
+      var c=G.cr; if(!c) return;
+      var T=clock(), formed=art&&art.classList.contains('formed');
+      // bob: the hero's own bob is in the start position (weight 1-e); this adds ours (weight e)
+      var bob=formed?-Math.sin(2*Math.PI*(((T+864)%4500)/4500))*1.6*c.e:0;    // crystal units, at rest as drops land
+      tc.setAttribute('transform','translate('+f1(c.x)+' '+f1(c.y)+') scale('+c.s.toFixed(3)+') translate(0 '+bob.toFixed(2)+')');
+      var p=T/9000, show=formed&&c.live&&trav.classList.contains('on');
+      // the drop: falls 61-64.9%, splashes onto the tip by 65.4%
+      var tipY=c.y+(-22+bob)*c.s, op=0, dy=0, sx=1, sy=1;
+      if(show&&p>=.6&&p<.654){
+        var f=seg(p,.6,.649), top=-30;                    // from just above the screen
+        dy=p<.649?lerp(top,tipY,f*f):tipY; op=p<.649?1:1-seg(p,.649,.654);
+        if(p>=.649){var k=seg(p,.649,.654); sx=1+.6*k; sy=1-.7*k}
+      }
+      tdrop.setAttribute('opacity',op.toFixed(2));
+      if(op>0) tdrop.setAttribute('transform','translate('+f1(c.x)+' '+f1(dy)+') scale('+(c.s*sx).toFixed(3)+' '+(c.s*sy).toFixed(3)+')');
+      // the flare and glint as it lands
+      var fl=show?seg(p,.649,.662)*(1-seg(p,.662,.82)):0;
+      tc.style.filter='drop-shadow(0 0 '+f1(8+14*fl)+'px rgba(255,255,255,'+(.6+.35*fl).toFixed(2)+')) brightness('+(1+.3*fl).toFixed(2)+')';
+      var g=show?seg(p,.656,.674)*(1-seg(p,.674,.7)):0;
+      tglint.setAttribute('opacity',g.toFixed(2));
+      tglint.setAttribute('transform','translate(8 -12.38) rotate('+f1(90*seg(p,.656,.7))+') scale('+(.2+g).toFixed(2)+') translate(-8 12.38)');
+    }
+    (function tick(){ if(trav.classList.contains('on')) place(); requestAnimationFrame(tick); })();
 
     var queued=false;
     function onScroll(){ if(!queued){queued=true;requestAnimationFrame(function(){queued=false;update()})} }
