@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Astrology · Life by design</title>
+<link rel="stylesheet" href="../subpage.css">
+<style>
+  :root{--fire:#c0673f;--earth:#7c9a6a;--air:#d1a24e;--water:#6f80c0;
+    --glyph:"Noto Sans Symbols 2","Noto Sans Symbols","Segoe UI Symbol","Apple Symbols","DejaVu Sans",sans-serif}
+  .g{font-family:var(--glyph);font-style:normal}
+  .fire{color:var(--fire)} .earth{color:var(--earth)} .air{color:var(--air)} .water{color:var(--water)}
+  main{padding-bottom:72px}
+  h2.part{font-family:var(--serif);font-weight:500;color:var(--accent);text-align:center;font-size:clamp(1.9rem,5vw,2.6rem);margin:64px 0 8px}
+  p.part-lede{font-family:var(--serif);text-align:center;max-width:56ch;margin:0 auto 32px;opacity:.85}
+
+  /* form */
+  .form{border:1px solid var(--hair);background:var(--panel);padding:28px 24px;display:grid;gap:18px 20px;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+  .field{display:flex;flex-direction:column;gap:6px;position:relative}
+  .field.wide{grid-column:1/-1}
+  .field > span, .field .lbl, .manual summary{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;opacity:.7}
+  .form input, .form select{font:inherit;font-size:1rem;background:var(--black);color:var(--paper);border:1px solid var(--hair);
+    padding:9px 12px;width:100%;color-scheme:dark}
+  .form input:focus, .form select:focus{outline:none;border-color:var(--accent)}
+  .check{display:flex;align-items:center;gap:8px;font-size:.88rem;opacity:.85;margin-top:4px}
+  .check input{width:auto}
+  .suggest{position:absolute;top:100%;left:0;right:0;z-index:5;list-style:none;margin:2px 0 0;padding:0;
+    background:#16161a;border:1px solid var(--hair);max-height:280px;overflow:auto}
+  .suggest li{padding:9px 12px;cursor:pointer;font-size:.95rem}
+  .suggest li small{opacity:.6;margin-left:6px}
+  .suggest li[aria-selected="true"], .suggest li:hover{background:rgba(209,162,78,.14)}
+  .place-info{font-size:.85rem;opacity:.7;min-height:1.3em}
+  .place-info.warn{color:var(--air);opacity:.9}
+  .manual{grid-column:1/-1}
+  .manual summary{cursor:pointer}
+  .manual .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-top:12px}
+  .actions{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+  .btn{font:inherit;font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;background:var(--accent);color:var(--black);
+    border:1px solid var(--accent);padding:12px 22px;cursor:pointer}
+  .btn.ghost{background:none;color:var(--paper);border-color:var(--hair)}
+  .btn.ghost:hover{border-color:var(--accent)}
+  .error{color:var(--fire);font-size:.9rem}
+
+  /* results */
+  .results[hidden]{display:none}
+  .summary{text-align:center;margin:48px 0 8px}
+  .summary h3{font-family:var(--serif);font-weight:500;font-size:1.6rem;margin:0}
+  .summary p{margin:6px 0 0;opacity:.7;font-size:.9rem}
+  .big3{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin:28px 0}
+  .big3 div{border:1px solid var(--hair);background:var(--panel);padding:18px 20px;text-align:center}
+  .big3 b{display:block;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;opacity:.6;font-weight:500}
+  .big3 a{font-family:var(--serif);font-size:1.45rem;text-decoration:none;display:block;margin:6px 0 4px}
+  .big3 span{font-size:.88rem;opacity:.75}
+  .wheel-wrap{width:100vw;margin-left:calc(50% - 50vw);display:flex;justify-content:center;padding:12px 16px}
+  .wheel{width:min(720px,100%);height:auto;display:block}
+  .wheel text{font-family:var(--sans)}
+  .wheel .gl{font-family:var(--glyph)}
+  .note{font-size:.88rem;opacity:.7;text-align:center;max-width:60ch;margin:8px auto}
+  .tables{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px;margin-top:32px}
+  .tbl{border:1px solid var(--hair);background:var(--panel);padding:18px 18px 12px;overflow-x:auto}
+  .tbl h4{font-family:var(--serif);font-weight:500;font-size:1.2rem;color:var(--accent);margin:0 0 10px}
+  .tbl table{width:100%;border-collapse:collapse;font-size:.92rem}
+  .tbl th, .tbl td{padding:6px 6px;border-bottom:1px solid var(--hair);text-align:left;white-space:nowrap}
+  .tbl th{font-weight:500;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;opacity:.6}
+  .tbl td a{text-decoration:none}
+  .tbl td a:hover{text-decoration:underline}
+  .tbl .num{font-variant-numeric:tabular-nums}
+  .rx{color:var(--fire);font-size:.8rem;margin-left:4px}
+  .balance{display:grid;grid-template-columns:auto 1fr auto;gap:6px 10px;align-items:center;font-size:.92rem}
+  .balance .bar{height:6px;background:var(--hair)} .balance .bar i{display:block;height:100%}
+  .balance h5{grid-column:1/-1;margin:10px 0 2px;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;opacity:.6;font-weight:500}
+  .grid-aspects{overflow-x:auto}
+  .grid-aspects table{border-collapse:collapse;margin:0 auto}
+  .grid-aspects td, .grid-aspects th{width:34px;height:34px;min-width:34px;text-align:center;padding:0;border:1px solid var(--hair);font-size:1rem}
+  .grid-aspects th{border:none;font-weight:400;opacity:.85}
+  .grid-aspects td.blank{border:none}
+  .grid-aspects td small{display:block;font-size:.58rem;opacity:.7;line-height:1;margin-top:-2px}
+  .k-soft{color:#7d93d6} .k-hard{color:#d0694a} .k-neutral{color:var(--air)} .k-minor{color:var(--earth)}
+  .legend{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:center;font-size:.82rem;opacity:.8;margin-top:12px}
+
+  /* reading guide + signs */
+  .guide{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+  .guide .section ul{display:block}
+  .guide .section li{margin:0 0 6px;font-size:.92rem}
+  .guide .section li b{font-weight:500;color:var(--paper)}
+  .signs{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+  .sign{border:1px solid var(--hair);background:var(--panel);padding:24px 24px 26px;scroll-margin-top:24px}
+  .sign:target{border-color:var(--accent)}
+  .sign header{display:flex;gap:14px;align-items:baseline;margin-bottom:4px}
+  .sign header .g{font-size:2rem;line-height:1}
+  .sign h3{font-family:var(--serif);font-weight:500;font-size:1.5rem;margin:0}
+  .sign .meta{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;opacity:.6;margin:0 0 12px}
+  .sign p{margin:0 0 10px;opacity:.88}
+  .sign .kw{font-size:.88rem;opacity:.75}
+  .sign .kw b{font-weight:500;opacity:.9}
+</style>
+</head>
+<body class="self">
+<nav class="wrap crumbs" aria-label="Breadcrumb"><a href="../index.html">Life by design</a> <span>/</span> <a href="../self-work.html">Self Work</a> <span>/</span> <a href="path.html">Path</a> <span>/</span> <span style="margin:0;opacity:.9">Astrology</span></nav>
+<header class="wrap page-head">
+  <h1>Astrology</h1>
+  <p class="lede">Reading the sky as a language for cycles and timing. Cast your birth chart, then read what each sign symbolises.</p>
+</header>
+<main class="wrap">
+
+  <h2 class="part" id="chart">Birth chart</h2>
+  <p class="part-lede">Enter your date, time and place of birth. The chart is calculated in your browser.
+    Planet positions come from an astronomical ephemeris, and houses default to the Placidus system.</p>
+
+  <form class="form" id="form" autocomplete="off" novalidate>
+    <label class="field"><span>Name (optional)</span><input id="name" type="text" maxlength="60"></label>
+    <label class="field"><span>Date of birth</span><input id="date" type="date" min="1800-01-01" max="2199-12-31" required></label>
+    <div class="field"><label for="time" class="lbl">Time of birth</label>
+      <input id="time" type="time" value="12:00">
+      <label class="check"><input id="noTime" type="checkbox"> Time unknown</label></div>
+    <div class="field wide">
+      <label for="place" class="lbl">Place of birth</label>
+      <input id="place" type="text" placeholder="Start typing a city…" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="suggest">
+      <ul class="suggest" id="suggest" role="listbox" hidden></ul>
+      <div class="place-info" id="placeInfo" aria-live="polite"></div>
+    </div>
+    <details class="manual" id="manual">
+      <summary>Or enter coordinates manually</summary>
+      <div class="row">
+        <label class="field"><span>Latitude (N +, S −)</span><input id="lat" type="number" step="0.0001" min="-90" max="90" placeholder="40.7128"></label>
+        <label class="field"><span>Longitude (E +, W −)</span><input id="lon" type="number" step="0.0001" min="-180" max="180" placeholder="-74.0060"></label>
+        <label class="field"><span>Time zone</span><select id="tz"></select></label>
+      </div>
+    </details>
+    <label class="field"><span>House system</span>
+      <select id="hs">
+        <option value="placidus">Placidus</option>
+        <option value="koch">Koch</option>
+        <option value="whole">Whole Sign</option>
+        <option value="equal">Equal</option>
+        <option value="porphyry">Porphyry</option>
+      </select></label>
+    <div class="actions">
+      <button class="btn" type="submit">Calculate chart</button>
+      <button class="btn ghost" type="button" id="copyLink" hidden>Copy link to chart</button>
+      <span class="error" id="error" role="alert"></span>
+    </div>
+  </form>
+
+  <section class="results" id="results" hidden aria-live="polite">
+    <div class="summary" id="summary"></div>
+    <div class="big3" id="big3"></div>
+    <div class="wheel-wrap"><svg class="wheel" id="wheel" viewBox="-40 -40 720 720" role="img" aria-label="Birth chart wheel"></svg></div>
+    <p class="note" id="chartNote"></p>
+    <div class="legend">
+      <span class="k-neutral"><span class="g">☌︎</span> Conjunction</span><span class="k-hard"><span class="g">☍︎</span> Opposition</span>
+      <span class="k-hard"><span class="g">□︎</span> Square</span><span class="k-soft"><span class="g">△︎</span> Trine</span>
+      <span class="k-soft"><span class="g">⚹︎</span> Sextile</span><span class="k-minor"><span class="g">⚻︎</span> Quincunx</span>
+    </div>
+    <div class="tables">
+      <div class="tbl"><h4>Planets</h4><table id="planets"></table></div>
+      <div class="tbl" id="housesBox"><h4>Houses</h4><table id="houses"></table></div>
+      <div class="tbl"><h4>Elements &amp; modes</h4><div class="balance" id="balance"></div></div>
+    </div>
+    <div class="tables"><div class="tbl grid-aspects"><h4>Aspects</h4><table id="aspectGrid"></table></div></div>
+  </section>
+
+  <h2 class="part" id="reading">Reading a chart</h2>
+  <p class="part-lede">A chart is a sentence. The planets are <em>what</em> (the drives and functions in you),
+    the signs are <em>how</em> (the style each drive takes), and the houses are <em>where</em> (the area of life it plays out in).</p>
+  <div class="guide">
+    <section class="section"><h2>Planets</h2><ul>
+      <li><b>☉︎ Sun</b>: identity, vitality, the self you are growing into</li>
+      <li><b>☽︎ Moon</b>: emotions, needs, instinct, what feels like home</li>
+      <li><b>☿︎ Mercury</b>: mind, speech, learning, how you connect ideas</li>
+      <li><b>♀︎ Venus</b>: love, beauty, values, what you're drawn to</li>
+      <li><b>♂︎ Mars</b>: drive, desire, courage, how you go after things</li>
+      <li><b>♃︎ Jupiter</b>: growth, faith, meaning, where life opens up</li>
+      <li><b>♄︎ Saturn</b>: structure, limits, discipline, mastery over time</li>
+      <li><b>♅︎ Uranus</b>: freedom, disruption, invention, awakening</li>
+      <li><b>♆︎ Neptune</b>: dreams, imagination, compassion, dissolving boundaries</li>
+      <li><b>♇︎ Pluto</b>: power, depth, endings and regeneration</li>
+      <li><b>☊︎ North Node</b>: the direction of growth in this life</li>
+      <li><b>⚸︎ Lilith</b>: the raw, unadapted part of you, and what was refused</li>
+    </ul></section>
+    <section class="section"><h2>Angles</h2><ul>
+      <li><b>Ascendant (AC)</b>: the sign rising at birth, your approach to life and first impression</li>
+      <li><b>Midheaven (MC)</b>: the top of the chart, your calling and public direction</li>
+      <li><b>Descendant (DC)</b>: what you seek and meet in partners</li>
+      <li><b>Imum Coeli (IC)</b>: roots, family, your private foundation</li>
+    </ul><h2 style="margin-top:18px">Aspects</h2><ul>
+      <li><b>Conjunction 0°</b>: fusion, two drives acting as one</li>
+      <li><b>Opposition 180°</b>: polarity, awareness through tension</li>
+      <li><b>Square 90°</b>: friction that forces growth</li>
+      <li><b>Trine 120°</b>: ease and natural talent</li>
+      <li><b>Sextile 60°</b>: opportunity that rewards effort</li>
+      <li><b>Quincunx 150°</b>: an awkward fit that asks for adjustment</li>
+    </ul></section>
+    <section class="section"><h2>Houses</h2><ul>
+      <li><b>1st</b>: self, body, how you begin</li>
+      <li><b>2nd</b>: resources, money, self-worth</li>
+      <li><b>3rd</b>: communication, siblings, local world</li>
+      <li><b>4th</b>: home, family, roots</li>
+      <li><b>5th</b>: creativity, romance, play, children</li>
+      <li><b>6th</b>: work, health, daily routines</li>
+      <li><b>7th</b>: partnership, the other</li>
+      <li><b>8th</b>: intimacy, shared resources, transformation</li>
+      <li><b>9th</b>: belief, travel, higher learning</li>
+      <li><b>10th</b>: career, reputation, vocation</li>
+      <li><b>11th</b>: friends, community, hopes</li>
+      <li><b>12th</b>: solitude, the unconscious, endings</li>
+    </ul></section>
+  </div>
+
+  <h2 class="part" id="signs">The twelve signs</h2>
+  <p class="part-lede">Each sign combines an element (fire, earth, air, water) with a mode (cardinal starts, fixed sustains,
+    mutable adapts). Every element meets every mode once, which gives twelve distinct temperaments.</p>
+  <div class="signs" id="signList"></div>
+</main>
+<footer class="wrap"><a href="../index.html">← Life by design</a></footer>
+
+<script src="../lib/astronomy-engine-2.1.19.min.js"></script>
+<script src="astrology/chart.js"></script>
+<script src="astrology/cities.js"></script>
+<script>
+(() => {
+  const C = window.AstroChart;
+  const VS = '︎';                                 // text-style glyphs, never emoji
+  const SIGN_GLYPHS = ['♈','♉','♊','♋','♌','♍','♎','♏','♐','♑','♒','♓'].map(g => g + VS);
+  const ELEM_CLASS = ['fire','earth','air','water'];
+
+  /* ---------- the twelve signs ---------- */
+  const SIGN_TEXT = [
+    {dates:'Mar 21 – Apr 19', symbol:'The Ram', ruler:'Mars', kw:'initiative, courage, directness, new beginnings', shadow:'impatience, impulsiveness, picking fights',
+     text:'Aries opens the zodiac at the spring equinox, the moment light overtakes dark. It is the spark that acts before it thinks: pioneering, honest, competitive and alive in the present. Aries teaches that the first step matters most, and that courage is a muscle built by using it.'},
+    {dates:'Apr 20 – May 20', symbol:'The Bull', ruler:'Venus', kw:'stability, sensuality, patience, loyalty', shadow:'stubbornness, possessiveness, resistance to change',
+     text:'Taurus takes the spark of Aries and roots it in the body and the earth. It is the sign of the senses, of comfort, beauty and things built slowly to last. Taurus knows its own worth and its own pace, and it teaches the value of steadiness and of enjoying what you already have.'},
+    {dates:'May 21 – Jun 20', symbol:'The Twins', ruler:'Mercury', kw:'curiosity, communication, wit, versatility', shadow:'restlessness, scattered focus, superficiality',
+     text:'Gemini is the questioning mind, made to gather, compare and connect. It is the sign of conversation, learning, siblings and the neighbourhood, always holding two perspectives at once. Gemini keeps the world interesting by staying curious and refusing to settle for one story.'},
+    {dates:'Jun 21 – Jul 22', symbol:'The Crab', ruler:'Moon', kw:'nurture, feeling, memory, belonging', shadow:'moodiness, over-protection, retreating into the shell',
+     text:'Cancer begins at the summer solstice and turns attention inward, toward home, family and emotional safety. Like the crab, it has a tender interior protected by a hard shell. Cancer cares deeply and remembers everything, and it teaches that feelings are a form of intelligence.'},
+    {dates:'Jul 23 – Aug 22', symbol:'The Lion', ruler:'Sun', kw:'creativity, warmth, pride, generosity', shadow:'vanity, needing an audience, dramatics',
+     text:'Leo is the heart of summer, ruled by the Sun itself. It is the sign of self-expression, play, romance and leadership from the heart. Leo shines so that others feel warmed, and it teaches the courage to be seen and the generosity of letting your light encourage others.'},
+    {dates:'Aug 23 – Sep 22', symbol:'The Maiden', ruler:'Mercury', kw:'discernment, service, craft, health', shadow:'perfectionism, worry, criticism of self and others',
+     text:'Virgo is the harvest: sorting the wheat from the chaff. It is the sign of skill, analysis, routines and care for the body, devoted to making things work well. Virgo finds the sacred in the details, and it teaches that small, honest improvements add up to a whole life.'},
+    {dates:'Sep 23 – Oct 22', symbol:'The Scales', ruler:'Venus', kw:'balance, relationship, fairness, aesthetics', shadow:'indecision, people-pleasing, avoiding conflict',
+     text:'Libra begins at the autumn equinox, when day and night are equal. It is the sign of partnership, diplomacy, justice and beauty, always weighing one side against the other. Libra understands itself through others, and it teaches that harmony is something you make, not something you wait for.'},
+    {dates:'Oct 23 – Nov 21', symbol:'The Scorpion', ruler:'Pluto (traditionally Mars)', kw:'depth, intensity, intimacy, transformation', shadow:'control, jealousy, secrecy',
+     text:'Scorpio goes beneath the surface, to what is hidden, taboo or shared in trust. It is the sign of emotional depth, loyalty, desire and the power to regenerate after loss. Scorpio does not do anything halfway, and it teaches that real change comes from facing what you would rather not see.'},
+    {dates:'Nov 22 – Dec 21', symbol:'The Archer', ruler:'Jupiter', kw:'freedom, meaning, adventure, optimism', shadow:'excess, preachiness, restlessness',
+     text:'Sagittarius aims its arrow at the horizon. It is the sign of travel, philosophy, faith and the search for a bigger picture, honest to the point of bluntness. Sagittarius grows by going further, and it teaches that a meaningful life is one you keep exploring.'},
+    {dates:'Dec 22 – Jan 19', symbol:'The Sea-goat', ruler:'Saturn', kw:'ambition, discipline, responsibility, endurance', shadow:'rigidity, pessimism, work before life',
+     text:'Capricorn begins at the winter solstice, the longest night, when only what is built well survives. It is the sign of structure, achievement, tradition and long-term goals: the goat that climbs one sure step at a time. Capricorn teaches that mastery is earned and that time is an ally.'},
+    {dates:'Jan 20 – Feb 18', symbol:'The Water-bearer', ruler:'Uranus (traditionally Saturn)', kw:'originality, community, ideals, independence', shadow:'detachment, contrariness, cold intellect',
+     text:'Aquarius pours out knowledge for everyone. It is the sign of friendship, networks, innovation and the future, valuing the individual and the collective at once. Aquarius sees how things could be different, and it teaches that freedom is something we build together.'},
+    {dates:'Feb 19 – Mar 20', symbol:'The Fish', ruler:'Neptune (traditionally Jupiter)', kw:'compassion, imagination, intuition, surrender', shadow:'escapism, confusion, lack of boundaries',
+     text:'Pisces closes the zodiac, dissolving everything back into the ocean before the cycle begins again. It is the sign of empathy, art, spirituality and dreams, sensing what others feel as its own. Pisces teaches that we are less separate than we seem.'}
+  ];
+  document.getElementById('signList').innerHTML = SIGN_TEXT.map((s, i) => {
+    const name = C.SIGNS[i];
+    return `<article class="sign" id="sign-${name.toLowerCase()}">
+      <header><span class="g ${ELEM_CLASS[i % 4]}">${SIGN_GLYPHS[i]}</span><h3>${name}</h3></header>
+      <p class="meta">${s.dates} · ${C.MODES[i % 3]} ${C.ELEMENTS[i % 4]} · ${s.symbol} · Ruled by ${s.ruler}</p>
+      <p>${s.text}</p>
+      <p class="kw"><b>Gifts:</b> ${s.kw}<br><b>Shadow:</b> ${s.shadow}</p>
+    </article>`;
+  }).join('');
+
+  /* ---------- form ---------- */
+  const $ = id => document.getElementById(id);
+  const form = $('form'), placeEl = $('place'), suggestEl = $('suggest'), info = $('placeInfo');
+  const tzSel = $('tz');
+  const zones = (Intl.supportedValuesOf ? Intl.supportedValuesOf('timeZone') : []).concat(['UTC']);
+  tzSel.innerHTML = '<option value="">Choose…</option>' + [...new Set(zones)].map(z => `<option>${z}</option>`).join('');
+  $('noTime').addEventListener('change', e => { $('time').disabled = e.target.checked; });
+
+  let place = null;          // {name, label, lat, lon, tz}
+  let offline = false;       // set once the geocoding service fails
+  let results = [], active = -1, timer = null, controller = null;
+
+  function setPlace(p){
+    place = p;
+    placeEl.value = p.label;
+    $('lat').value = p.lat.toFixed(4); $('lon').value = p.lon.toFixed(4); tzSel.value = p.tz;
+    info.classList.remove('warn');
+    info.textContent = `${fmtLat(p.lat)}, ${fmtLon(p.lon)} · ${p.tz}`;
+    closeList();
+  }
+  const fmtLat = x => `${C.fmtDeg(Math.abs(x))}${x >= 0 ? 'N' : 'S'}`;
+  const fmtLon = x => `${C.fmtDeg(Math.abs(x))}${x >= 0 ? 'E' : 'W'}`;
+  function closeList(){ suggestEl.hidden = true; placeEl.setAttribute('aria-expanded', 'false'); active = -1; }
+  function showList(){
+    if (!results.length){ closeList(); return; }
+    suggestEl.innerHTML = results.map((r, i) => `<li role="option" id="opt${i}" aria-selected="${i === active}" data-i="${i}">${esc(r.name)}<small>${esc(r.region)}</small></li>`).join('');
+    suggestEl.hidden = false; placeEl.setAttribute('aria-expanded', 'true');
+  }
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+  function searchOffline(q){
+    const n = q.toLowerCase();
+    return window.ASTRO_CITIES.filter(c => c[0].toLowerCase().includes(n) || c[1].toLowerCase().includes(n)).slice(0, 8)
+      .map(c => ({name: c[0], region: c[1], lat: c[2], lon: c[3], tz: c[4]}));
+  }
+  async function searchOnline(q){
+    controller?.abort();
+    controller = new AbortController();
+    const t = setTimeout(() => controller.abort(), 5000);
+    try {
+      const url = 'https://geocoding-api.open-meteo.com/v1/search?count=8&language=en&format=json&name=' + encodeURIComponent(q);
+      const res = await fetch(url, {signal: controller.signal});
+      if (!res.ok) throw new Error(res.status);
+      const data = await res.json();
+      return (data.results || []).filter(r => r.timezone).map(r => ({name: r.name,
+        region: [r.admin1, r.country].filter(Boolean).join(', '), lat: r.latitude, lon: r.longitude, tz: r.timezone}));
+    } finally { clearTimeout(t); }
+  }
+  placeEl.addEventListener('input', () => {
+    place = null; info.textContent = ''; info.classList.remove('warn');
+    clearTimeout(timer);
+    const q = placeEl.value.trim();
+    if (q.length < 2){ results = []; closeList(); return; }
+    timer = setTimeout(async () => {
+      if (!offline){
+        try { results = await searchOnline(q); showList(); return; }
+        catch (e){
+          if (e.name === 'AbortError' && placeEl.value.trim() !== q) return;   // superseded by newer typing
+          offline = true;
+        }
+      }
+      results = searchOffline(q);
+      info.classList.add('warn');
+      info.textContent = "Couldn't reach the place search, so only the built-in list of major cities is available. You can also enter coordinates below.";
+      showList();
+    }, 300);
+  });
+  placeEl.addEventListener('keydown', e => {
+    if (suggestEl.hidden) return;
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp'){
+      e.preventDefault();
+      active = (active + (e.key === 'ArrowDown' ? 1 : -1) + results.length) % results.length;
+      showList(); placeEl.setAttribute('aria-activedescendant', 'opt' + active);
+    } else if (e.key === 'Enter' && active >= 0){ e.preventDefault(); pick(active); }
+    else if (e.key === 'Escape') closeList();
+  });
+  suggestEl.addEventListener('mousedown', e => { const li = e.target.closest('li'); if (li){ e.preventDefault(); pick(+li.dataset.i); } });
+  placeEl.addEventListener('blur', () => setTimeout(closeList, 150));
+  function pick(i){ const r = results[i]; setPlace({name: r.name, label: `${r.name}, ${r.region}`, lat: r.lat, lon: r.lon, tz: r.tz}); }
+
+  /* ---------- calculate ---------- */
+  form.addEventListener('submit', e => { e.preventDefault(); calculate(true); });
+  $('hs').addEventListener('change', () => { if (!$('results').hidden) calculate(true); });
+
+  function readInputs(){
+    const date = $('date').value, timeKnown = !$('noTime').checked;
+    const time = timeKnown ? ($('time').value || '12:00') : '12:00';
+    const lat = parseFloat($('lat').value), lon = parseFloat($('lon').value), tz = tzSel.value;
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return {error: 'Enter a date of birth.'};
+    const [y, mo, d] = date.split('-').map(Number);
+    if (y < 1800 || y > 2199) return {error: 'Dates between 1800 and 2199 are supported.'};
+    if (!isFinite(lat) || !isFinite(lon) || Math.abs(lat) > 90 || Math.abs(lon) > 180 || !tz)
+      return {error: 'Choose a place of birth from the list, or enter latitude, longitude and time zone.'};
+    const [h, mi] = time.split(':').map(Number);
+    return {y, mo, d, h, mi, lat, lon, tz, timeKnown, date, time,
+      name: $('name').value.trim(), label: placeEl.value.trim() || `${fmtLat(lat)}, ${fmtLon(lon)}`, hs: $('hs').value};
+  }
+
+  function calculate(updateUrl){
+    const inp = readInputs();
+    $('error').textContent = inp.error || '';
+    if (inp.error) return;
+    const {utc, offset} = C.localToUtc(inp.y, inp.mo, inp.d, inp.h, inp.mi, inp.tz);
+    const chart = C.compute({utc, lat: inp.lat, lon: inp.lon, houseSystem: inp.hs, timeKnown: inp.timeKnown});
+    render(chart, inp, offset);
+    if (updateUrl){
+      const q = new URLSearchParams({d: inp.date, t: inp.timeKnown ? inp.time : 'unknown', lat: inp.lat, lon: inp.lon, tz: inp.tz, p: inp.label, hs: inp.hs});
+      if (inp.name) q.set('n', inp.name);
+      history.replaceState(null, '', '?' + q + '#chart');
+    }
+    $('copyLink').hidden = false;
+  }
+  $('copyLink').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(location.href); $('copyLink').textContent = 'Link copied'; }
+    catch { $('copyLink').textContent = 'Copy the address bar'; }
+    setTimeout(() => { $('copyLink').textContent = 'Copy link to chart'; }, 2000);
+  });
+
+  /* ---------- render ---------- */
+  const signLink = (s, extra = '') => `<a href="#sign-${C.SIGNS[s].toLowerCase()}" class="${ELEM_CLASS[s % 4]}"><span class="g">${SIGN_GLYPHS[s]}</span> ${C.SIGNS[s]}${extra}</a>`;
+  const ord = n => n + ({1: 'st', 2: 'nd', 3: 'rd'}[n] || 'th');
+  const HS_NAMES = {placidus:'Placidus', koch:'Koch', whole:'Whole Sign', equal:'Equal', porphyry:'Porphyry'};
+
+  function render(chart, inp, offset){
+    $('results').hidden = false;
+    const off = `UTC${offset >= 0 ? '+' : '−'}${String(Math.floor(Math.abs(offset) / 60)).padStart(2, '0')}:${String(Math.abs(offset) % 60).padStart(2, '0')}`;
+    const dateStr = new Date(Date.UTC(inp.y, inp.mo - 1, inp.d)).toLocaleDateString('en-GB', {day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC'});
+    $('summary').innerHTML = `<h3>${inp.name ? esc(inp.name) : 'Your chart'}</h3>
+      <p>${dateStr}, ${inp.timeKnown ? inp.time + ' (' + off + ')' : 'time unknown'} · ${esc(inp.label)}</p>
+      <p>${fmtLat(inp.lat)}, ${fmtLon(inp.lon)}${chart.houses ? ' · ' + HS_NAMES[chart.houses.system] + ' houses' : ''}</p>`;
+
+    const get = k => chart.points.find(p => p.key === k);
+    const sun = get('sun'), moon = get('moon'), asc = get('asc');
+    const kw = s => SIGN_TEXT[s].kw.split(', ').slice(0, 2).join(', ');
+    $('big3').innerHTML = [['Sun', sun], ['Moon', moon], ['Rising', asc]].map(([label, p]) => p
+      ? `<div><b>${label}</b>${signLink(p.sign.index)}<span>${C.fmtPos(p.lon).text} · ${kw(p.sign.index)}</span></div>`
+      : `<div><b>${label}</b><a>Unknown</a><span>Needs a birth time</span></div>`).join('');
+
+    const notes = [];
+    if (!chart.timeKnown) notes.push('Without a birth time the chart is cast for noon, so houses and angles are left out and the Moon may be up to about 6° off.');
+    if (chart.houses?.note) notes.push(chart.houses.note);
+    $('chartNote').textContent = notes.join(' ');
+
+    // planets table
+    const bodies = chart.points.filter(p => !p.angle);
+    $('planets').innerHTML = `<thead><tr><th>Planet</th><th>Sign</th><th>Position</th>${chart.houses ? '<th>House</th>' : ''}</tr></thead><tbody>` +
+      chart.points.map(p => {
+        const pos = C.fmtPos(p.lon);
+        return `<tr><td><span class="g">${p.angle ? '' : p.glyph + VS}</span> ${p.name}</td><td>${signLink(pos.sign)}</td>
+          <td class="num">${pos.text}${p.retro ? '<span class="rx" title="Retrograde">℞</span>' : ''}</td>
+          ${chart.houses ? `<td class="num">${p.angle ? '' : p.house}</td>` : ''}</tr>`;
+      }).join('') + '</tbody>';
+
+    // houses table
+    $('housesBox').hidden = !chart.houses;
+    if (chart.houses) $('houses').innerHTML = '<thead><tr><th>House</th><th>Sign</th><th>Cusp</th></tr></thead><tbody>' +
+      chart.houses.cusps.map((c, i) => { const pos = C.fmtPos(c); return `<tr><td>${ord(i + 1)}${i === 0 ? ' (AC)' : i === 9 && chart.houses.system !== 'whole' && chart.houses.system !== 'equal' ? ' (MC)' : ''}</td><td>${signLink(pos.sign)}</td><td class="num">${pos.text}</td></tr>`; }).join('') + '</tbody>';
+
+    // elements & modes: Sun to Pluto, plus the Ascendant when known
+    const counted = bodies.filter(p => p.key !== 'node' && p.key !== 'lilith').concat(asc ? [asc] : []);
+    const tally = (arr, f) => arr.map(x => [x, counted.filter(p => f(p) === x)]);
+    const bar = (label, list, cls, max) => `<span class="${cls}">${label}</span><span class="bar"><i style="width:${list.length / max * 100}%;background:${cls ? 'var(--' + cls + ')' : 'var(--accent)'}"></i></span>
+      <span title="${list.map(p => p.name).join(', ')}">${list.length}</span>`;
+    $('balance').innerHTML = '<h5>Elements</h5>' + tally(C.ELEMENTS, p => p.sign.element).map(([e, l]) => bar(e, l, e.toLowerCase(), counted.length)).join('') +
+      '<h5>Modes</h5>' + tally(C.MODES, p => p.sign.mode).map(([m, l]) => bar(m, l, '', counted.length)).join('');
+
+    // aspect grid (lower triangle)
+    const pts = chart.points;
+    const find = (a, b) => chart.aspects.find(x => (x.a === a && x.b === b) || (x.a === b && x.b === a));
+    let g = '<tbody>';
+    pts.forEach((row, i) => {
+      g += '<tr>';
+      for (let j = 0; j < i; j++){
+        const x = find(row, pts[j]);
+        g += x ? `<td class="k-${x.aspect.kind}" title="${row.name} ${x.aspect.name.toLowerCase()} ${pts[j].name}, orb ${C.fmtDeg(x.orb)}"><span class="g">${x.aspect.glyph}${VS}</span><small>${C.fmtDeg(x.orb).replace(/′$/, '')}</small></td>` : '<td></td>';
+      }
+      g += `<th title="${row.name}"><span class="g">${row.angle ? '' : row.glyph + VS}</span>${row.angle ? row.glyph : ''}</th></tr>`;
+    });
+    $('aspectGrid').innerHTML = g + '</tbody>';
+
+    drawWheel(chart);
+  }
+
+  /* ---------- wheel ---------- */
+  function drawWheel(chart){
+    const svg = $('wheel'), c = 320;
+    const R = {out: 300, zod: 256, glyph: 228, deg: 205, num: 156, asp: 140};
+    const ref = chart.angles ? chart.angles.asc : 0;        // Ascendant on the left
+    const ang = lon => (180 + lon - ref) * Math.PI / 180;
+    const pt = (r, lon) => [c + r * Math.cos(ang(lon)), c - r * Math.sin(ang(lon))];
+    const f = n => n.toFixed(2);
+    const line = (r1, r2, lon, attrs) => { const [x1, y1] = pt(r1, lon), [x2, y2] = pt(r2, lon); return `<line x1="${f(x1)}" y1="${f(y1)}" x2="${f(x2)}" y2="${f(y2)}" ${attrs}/>`; };
+    const elemColor = ['var(--fire)', 'var(--earth)', 'var(--air)', 'var(--water)'];
+    let s = '';
+
+    // zodiac band
+    for (let i = 0; i < 12; i++){
+      const a0 = i * 30, a1 = a0 + 30;
+      const [x0, y0] = pt(R.out, a0), [x1, y1] = pt(R.out, a1), [x2, y2] = pt(R.zod, a1), [x3, y3] = pt(R.zod, a0);
+      s += `<path d="M${f(x0)},${f(y0)} A${R.out},${R.out} 0 0,0 ${f(x1)},${f(y1)} L${f(x2)},${f(y2)} A${R.zod},${R.zod} 0 0,1 ${f(x3)},${f(y3)} Z"
+        fill="${elemColor[i % 4]}" fill-opacity=".12" stroke="rgba(242,239,233,.25)"/>`;
+      const [gx, gy] = pt((R.out + R.zod) / 2, a0 + 15);
+      s += `<text class="gl" x="${f(gx)}" y="${f(gy)}" font-size="24" fill="${elemColor[i % 4]}" text-anchor="middle" dominant-baseline="central">${SIGN_GLYPHS[i]}</text>`;
+    }
+    for (let d = 0; d < 360; d++){
+      const len = d % 10 === 0 ? 9 : d % 5 === 0 ? 6 : 3;
+      s += line(R.zod, R.zod - len, d, 'stroke="rgba(242,239,233,.35)" stroke-width="1"');
+    }
+    s += `<circle cx="${c}" cy="${c}" r="${R.zod - 10}" fill="none" stroke="rgba(242,239,233,.14)"/>`;
+    s += `<circle cx="${c}" cy="${c}" r="${R.asp}" fill="rgba(10,10,11,.6)" stroke="rgba(242,239,233,.3)"/>`;
+
+    // houses
+    if (chart.houses){
+      const cusps = chart.houses.cusps;
+      cusps.forEach((cu, i) => {
+        const axis = i % 3 === 0;
+        s += line(R.asp, R.zod - 10, cu, `stroke="${axis ? 'var(--paper)' : 'rgba(242,239,233,.3)'}" stroke-width="${axis ? 1.4 : 1}"`);
+        const next = cusps[(i + 1) % 12], mid = cu + C.norm(next - cu) / 2;
+        const [tx, ty] = pt(R.num, mid);
+        s += `<text x="${f(tx)}" y="${f(ty)}" font-size="12" fill="rgba(242,239,233,.55)" text-anchor="middle" dominant-baseline="central">${i + 1}</text>`;
+      });
+      const a = chart.angles;
+      [['AC', a.asc], ['DC', a.dsc], ['MC', a.mc], ['IC', a.ic]].forEach(([lbl, lon]) => {
+        s += line(R.out, R.out + 14, lon, 'stroke="var(--accent)" stroke-width="1.6"');
+        const [tx, ty] = pt(R.out + 26, lon);
+        s += `<text x="${f(tx)}" y="${f(ty)}" font-size="13" font-weight="600" fill="var(--accent)" text-anchor="middle" dominant-baseline="central">${lbl}</text>`;
+      });
+    }
+
+    // aspects
+    const KIND = {soft: '#7d93d6', hard: '#d0694a', minor: '#7c9a6a'};
+    chart.aspects.forEach(x => {
+      if (x.aspect.kind === 'neutral') return;
+      const [x1, y1] = pt(R.asp, x.a.lon), [x2, y2] = pt(R.asp, x.b.lon);
+      s += `<line x1="${f(x1)}" y1="${f(y1)}" x2="${f(x2)}" y2="${f(y2)}" stroke="${KIND[x.aspect.kind]}" stroke-width="${x.orb < 2 ? 1.6 : 1}"
+        stroke-opacity="${(0.9 - x.orb / 12).toFixed(2)}" ${x.aspect.kind === 'minor' ? 'stroke-dasharray="4 3"' : ''}><title>${x.a.name} ${x.aspect.name.toLowerCase()} ${x.b.name}</title></line>`;
+    });
+
+    // planets, spread apart where they crowd together
+    const bodies = chart.points.filter(p => !p.angle).map(p => ({p, d: p.lon}));
+    const MIN = 9.5;
+    for (let iter = 0; iter < 80; iter++){
+      bodies.sort((a, b) => C.norm(a.d - ref) - C.norm(b.d - ref));
+      let moved = false;
+      for (let i = 0; i < bodies.length; i++){
+        const a = bodies[i], b = bodies[(i + 1) % bodies.length];
+        const gap = C.norm(b.d - a.d);
+        if (gap < MIN){ const push = (MIN - gap) / 2 + 0.01; a.d = C.norm(a.d - push); b.d = C.norm(b.d + push); moved = true; }
+      }
+      if (!moved) break;
+    }
+    bodies.forEach(({p, d}) => {
+      const col = elemColor[p.sign.index % 4];
+      s += line(R.zod - 10, R.zod - 18, p.lon, `stroke="${col}" stroke-width="2"`);
+      const [ax, ay] = pt(R.zod - 18, p.lon), [bx, by] = pt(R.glyph + 15, d);
+      s += `<line x1="${f(ax)}" y1="${f(ay)}" x2="${f(bx)}" y2="${f(by)}" stroke="rgba(242,239,233,.25)"/>`;
+      // degree, minutes and retrograde mark stack inward under the glyph so labels never collide
+      const pos = C.fmtPos(p.lon), [deg, min] = pos.text.split('°');
+      const t = (r, size, fill, txt, cls = '') => { const [x, y] = pt(r, d);
+        return `<text ${cls} x="${f(x)}" y="${f(y)}" font-size="${size}" fill="${fill}" text-anchor="middle" dominant-baseline="central">${txt}</text>`; };
+      s += `<g><title>${p.name} ${pos.text} ${C.SIGNS[pos.sign]}${p.retro ? ' (retrograde)' : ''}</title>` +
+        t(R.glyph, 22, 'var(--paper)', p.glyph + VS, 'class="gl"') +
+        t(R.deg, 12, 'rgba(242,239,233,.8)', deg + '°') +
+        t(R.deg - 14, 10, 'rgba(242,239,233,.55)', min) +
+        (p.retro ? t(R.deg - 27, 10, 'var(--fire)', '℞') : '') + '</g>';
+    });
+    svg.innerHTML = s;
+  }
+
+  /* ---------- restore a shared chart from the URL ---------- */
+  const q = new URLSearchParams(location.search);
+  if (q.get('d')){
+    $('date').value = q.get('d');
+    if (q.get('t') === 'unknown'){ $('noTime').checked = true; $('time').disabled = true; } else if (q.get('t')) $('time').value = q.get('t');
+    if (q.get('n')) $('name').value = q.get('n');
+    if (q.get('hs')) $('hs').value = q.get('hs');
+    const lat = parseFloat(q.get('lat')), lon = parseFloat(q.get('lon')), tz = q.get('tz');
+    if (isFinite(lat) && isFinite(lon) && tz) setPlace({label: q.get('p') || `${fmtLat(lat)}, ${fmtLon(lon)}`, lat, lon, tz});
+    calculate(false);
+  }
+})();
+</script>
+</body>
+</html>
