@@ -13,13 +13,16 @@
   .suits button:hover{border-color:var(--accent)}
   .suits button[aria-pressed="true"]{border-color:var(--accent);color:var(--accent)}
 
-  .viewer{position:relative}
-  .strip{display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;
-    padding:4px calc(50% - min(160px,36vw)) 18px;scrollbar-width:thin;scrollbar-color:var(--hair) transparent}
-  .strip figure{flex:0 0 min(320px,72vw);margin:0;scroll-snap-align:center;text-align:center}
+  /* three cards in view: the centred one at full strength, its neighbours faded */
+  .viewer{position:relative;--gap:20px;--w:clamp(150px,calc((100vw - 96px - 2 * var(--gap)) / 3),262px)}
+  .strip{display:flex;gap:var(--gap);overflow-x:auto;scroll-snap-type:x mandatory;
+    padding:4px calc(50% - var(--w) / 2) 18px;scrollbar-width:thin;scrollbar-color:var(--hair) transparent}
+  .strip figure{flex:0 0 var(--w);margin:0;scroll-snap-align:center;text-align:center;
+    opacity:.4;transform:scale(.94);transition:opacity .3s,transform .3s}
+  .strip figure.active{opacity:1;transform:none}
   .strip img{display:block;width:100%;aspect-ratio:1144/1919;object-fit:contain;
     background:var(--panel);border:1px solid var(--hair)}
-  .strip figcaption{font-family:var(--serif);font-size:1.05rem;margin-top:12px;opacity:.85}
+  .strip figcaption{font-family:var(--serif);font-size:1rem;margin-top:12px;opacity:.85}
 
   .nav-btn{position:absolute;top:calc(50% - 40px);transform:translateY(-50%);
     width:44px;height:44px;border-radius:50%;border:1px solid var(--hair);background:rgba(10,10,11,.8);
@@ -27,12 +30,13 @@
   .nav-btn:hover{border-color:var(--accent)}
   .nav-btn.prev{left:0} .nav-btn.next{right:0}
   .count{text-align:center;font-size:.78rem;letter-spacing:.18em;opacity:.55;margin:8px 0 72px}
-  .suits .sep{width:1px;background:var(--hair);margin:0 6px}
 
-  /* decan calculator */
-  .decan{padding:0 0 72px}
-  .decan[hidden], .viewer-wrap[hidden]{display:none}
-  .decan .intro{font-family:var(--serif);text-align:center;max-width:52ch;margin:0 auto 24px;opacity:.85}
+  /* calculators */
+  .calculators{border-top:1px solid var(--hair);padding:56px 0 72px}
+  .calculators > h2{font-family:var(--serif);font-weight:500;color:var(--accent);text-align:center;
+    font-size:clamp(1.9rem,5vw,2.6rem);margin:0 0 8px}
+  .calc h3{font-family:var(--serif);font-weight:500;text-align:center;font-size:1.4rem;margin:24px 0 12px}
+  .calc .intro{font-family:var(--serif);text-align:center;max-width:52ch;margin:0 auto 24px;opacity:.85}
   .bday{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:32px}
   .bday label{font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;opacity:.7;display:flex;flex-direction:column;gap:6px}
   .bday select{font:inherit;font-size:1rem;letter-spacing:0;text-transform:none;background:var(--panel);
@@ -61,7 +65,7 @@
 <nav class="wrap crumbs" aria-label="Breadcrumb"><a href="../index.html">Life by design</a> <span>/</span> <a href="../self-work.html">Self Work</a> <span>/</span> <a href="path.html">Path</a> <span>/</span> <span style="margin:0;opacity:.9">Tarot</span></nav>
 <header class="wrap page-head">
   <h1>Tarot</h1>
-  <p class="lede">The Rider–Waite–Smith deck, 1910. Scroll through the cards.</p>
+  <p class="lede">The Rider–Waite–Smith deck, 1910. Scroll through the cards, or find your own below.</p>
 </header>
 <main class="wrap">
   <div class="suits" role="group" aria-label="Choose a set of cards">
@@ -70,18 +74,17 @@
     <button type="button" data-set="Cups">Cups</button>
     <button type="button" data-set="Swords">Swords</button>
     <button type="button" data-set="Pentacles">Pentacles</button>
-    <span class="sep" aria-hidden="true"></span>
-    <button type="button" data-set="decan">Your decan</button>
   </div>
-  <div class="viewer-wrap" id="viewerWrap">
   <div class="viewer">
     <div class="strip" id="strip" tabindex="0" aria-label="Cards"></div>
     <button type="button" class="nav-btn prev" aria-label="Previous card">&larr;</button>
     <button type="button" class="nav-btn next" aria-label="Next card">&rarr;</button>
   </div>
   <p class="count" id="count" aria-live="polite"></p>
-  </div>
-  <section class="decan" id="decan" hidden>
+  <section class="calculators" id="calculators">
+  <h2>Calculators</h2>
+  <div class="calc" id="decan">
+    <h3>Your decan card</h3>
     <p class="intro">Each sign is split into three decans of ten degrees, and each decan is ruled by one of the numbered minor cards.
       The suit is the sign's element (fire: Wands, air: Swords, water: Cups, earth: Pentacles). The numbers come from its mode
       (cardinal: 2–4, fixed: 5–7, mutable: 8–10). Pick your birthday to find the card for the decan your sun was in.</p>
@@ -98,6 +101,7 @@
         <tbody id="decanRows"></tbody>
       </table>
     </details>
+  </div>
   </section>
 </main>
 <footer class="wrap"><a href="../index.html">← Life by design</a></footer>
@@ -128,16 +132,9 @@
   const buttons = document.querySelectorAll('.suits button');
   let list = [];
 
-  const viewerWrap = document.getElementById('viewerWrap');
-  const decanEl = document.getElementById('decan');
-
-  function show(set){
+  function show(set, setHash = true){
     buttons.forEach(b => b.setAttribute('aria-pressed', b.dataset.set === set));
-    history.replaceState(null, '', '#' + set.toLowerCase());
-    const isDecan = set === 'decan';
-    viewerWrap.hidden = isDecan;
-    decanEl.hidden = !isDecan;
-    if (isDecan){ renderDecan(); return; }
+    if (setHash) history.replaceState(null, '', '#' + set.toLowerCase());
     list = cards(set);
     strip.innerHTML = list.map(c =>
       `<figure><img src="${c.src}" alt="${c.title}" loading="lazy" decoding="async"><figcaption>${c.title}</figcaption></figure>`
@@ -159,14 +156,18 @@
     const f = strip.children[Math.max(0, Math.min(list.length - 1, i))];
     if (f) strip.scrollTo({left: f.offsetLeft + f.offsetWidth / 2 - strip.clientWidth / 2, behavior: 'smooth'});
   }
-  function updateCount(){ count.textContent = list.length ? `${current() + 1} / ${list.length}` : ''; }
+  function updateCount(){
+    const i = current();
+    [...strip.children].forEach((f, j) => f.classList.toggle('active', j === i));
+    count.textContent = list.length ? `${i + 1} / ${list.length}` : '';
+  }
 
   buttons.forEach(b => b.addEventListener('click', () => show(b.dataset.set)));
   document.querySelector('.prev').addEventListener('click', () => go(current() - 1));
   document.querySelector('.next').addEventListener('click', () => go(current() + 1));
   strip.addEventListener('scroll', () => requestAnimationFrame(updateCount), {passive: true});
   document.addEventListener('keydown', e => {
-    if (!decanEl.hidden || e.target.closest('select')) return;
+    if (e.target.closest('select')) return;
     if (e.target.closest('button') && (e.key === 'Enter' || e.key === ' ')) return;
     if (e.key === 'ArrowRight'){ e.preventDefault(); go(current() + 1); }
     if (e.key === 'ArrowLeft'){ e.preventDefault(); go(current() - 1); }
@@ -262,7 +263,8 @@
 
   const fromHash = location.hash.slice(1);
   const initial = [...buttons].map(b => b.dataset.set).find(s => s.toLowerCase() === fromHash) || 'major';
-  show(initial);
+  show(initial, false);
+  renderDecan();
 </script>
 </body>
 </html>
