@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Astrology fundamentals · Life by design</title>
+<link rel="stylesheet" href="../subpage.css">
+<link rel="stylesheet" href="astrology/birth-form.css">
+<style>
+  :root{--fire:#c0673f;--earth:#7c9a6a;--air:#d1a24e;--water:#6f80c0;
+    --glyph:"Noto Sans Symbols 2","Noto Sans Symbols","Segoe UI Symbol","Apple Symbols","DejaVu Sans",sans-serif;
+    --cjk:"Noto Serif CJK SC","Songti SC","SimSun",serif}
+  main{padding-bottom:72px}
+  .g{font-family:var(--glyph);font-style:normal}
+  .fire{color:var(--fire)} .earth{color:var(--earth)} .air{color:var(--air)} .water{color:var(--water)}
+  .wood{color:#8fb07a} .bfire{color:#d3734a} .bearth{color:#c9a46e} .metal{color:#d8d2c4} .bwater{color:#7d93d6}
+  .cjk{font-family:var(--cjk)}
+
+  .tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0 0 8px;position:sticky;top:0;z-index:5;
+    background:var(--black);padding:12px 0}
+  .tabs button{font:inherit;font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;background:none;color:var(--paper);
+    border:1px solid var(--hair);padding:10px 18px;cursor:pointer}
+  .tabs button:hover{border-color:var(--accent)}
+  .tabs button[aria-selected="true"]{border-color:var(--accent);color:var(--accent)}
+  .panel[hidden]{display:none}
+  .panel > h2.part:first-child{margin-top:32px}
+
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+  .card{border:1px solid var(--hair);background:var(--panel);padding:22px 22px 24px;scroll-margin-top:80px}
+  .card:target{border-color:var(--accent)}
+  .card h3{font-family:var(--serif);font-weight:500;font-size:1.4rem;margin:0 0 4px}
+  .card .meta{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;opacity:.6;margin:0 0 12px}
+  .card p{margin:0 0 10px;opacity:.88;font-size:.95rem}
+  .card ul{margin:0;padding:0;list-style:none}
+  .card li{margin:0 0 6px;font-size:.92rem}
+  .card li b{font-weight:500}
+  .card .big{font-size:2rem;line-height:1;margin-right:10px;vertical-align:-4px}
+  .card .kw{font-size:.88rem;opacity:.75}
+
+  .tbl{border:1px solid var(--hair);background:var(--panel);padding:18px 18px 12px;overflow-x:auto}
+  .tbl table{width:100%;border-collapse:collapse;font-size:.92rem}
+  .tbl th, .tbl td{padding:7px 8px;border-bottom:1px solid var(--hair);text-align:left;vertical-align:top}
+  .tbl th{font-weight:500;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;opacity:.6;white-space:nowrap}
+  .tbl td.c{font-size:1.5rem;line-height:1;white-space:nowrap}
+  .tbl .dim{opacity:.6}
+  .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;align-items:start}
+  .wuxing{width:min(360px,100%);height:auto;display:block;margin:0 auto}
+  .back{text-align:center;margin:56px 0 0}
+  .back a{font-family:var(--serif);font-size:1.2rem;color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(209,162,78,.4)}
+</style>
+</head>
+<body class="self">
+<nav class="wrap crumbs" aria-label="Breadcrumb"><a href="../index.html">Life by design</a> <span>/</span> <a href="../self-work.html">Self Work</a> <span>/</span> <a href="astrology.html">Astrology</a> <span>/</span> <span style="margin:0;opacity:.9">Fundamentals</span></nav>
+<header class="wrap page-head">
+  <h1>Fundamentals</h1>
+  <p class="lede">The building blocks of three astrological traditions: Western tropical astrology, Vedic astrology and Chinese Bazi.</p>
+</header>
+<main class="wrap">
+  <div class="tabs" role="tablist" aria-label="Astrological system">
+    <button type="button" role="tab" data-view="tropical" aria-controls="tropical">Tropical</button>
+    <button type="button" role="tab" data-view="vedic" aria-controls="vedic">Vedic</button>
+    <button type="button" role="tab" data-view="bazi" aria-controls="bazi">Bazi</button>
+  </div>
+
+  <!-- ====================== TROPICAL ====================== -->
+  <section class="panel" id="tropical" role="tabpanel">
+    <h2 class="part">Tropical astrology</h2>
+    <p class="part-lede">Western astrology ties the zodiac to the seasons: 0° Aries is the spring equinox, whatever the stars behind it.
+      A chart is a sentence. The planets are <em>what</em> (the drives in you), the signs are <em>how</em> (the style each drive takes),
+      the houses are <em>where</em> (the area of life), and the aspects are <em>how they talk to each other</em>.</p>
+
+    <h2 class="part" id="elements">The four elements</h2>
+    <p class="part-lede">Each sign belongs to an element, a basic temperament. A chart heavy in one element leans on its strengths, and a missing element is often a place of effort or fascination.</p>
+    <div class="cards">
+      <article class="card"><h3 class="fire">Fire</h3><p class="meta">Aries · Leo · Sagittarius</p>
+        <p>Spirit, will and enthusiasm. Fire acts, inspires and believes before it has proof. It brings courage, warmth and vision. Too much burns out or runs over others, and too little lacks spark and confidence.</p></article>
+      <article class="card"><h3 class="earth">Earth</h3><p class="meta">Taurus · Virgo · Capricorn</p>
+        <p>The body, matter and the practical. Earth builds, maintains and makes things real. It brings patience, reliability and skill. Too much becomes rigid or materialistic, and too little struggles to ground ideas.</p></article>
+      <article class="card"><h3 class="air">Air</h3><p class="meta">Gemini · Libra · Aquarius</p>
+        <p>Mind, language and connection. Air thinks, communicates and sees patterns and relationships. It brings perspective, fairness and ideas. Too much is detached from feeling, and too little finds it hard to step back and reflect.</p></article>
+      <article class="card"><h3 class="water">Water</h3><p class="meta">Cancer · Scorpio · Pisces</p>
+        <p>Feeling, intuition and bonding. Water senses what is unspoken and merges with others. It brings empathy, depth and imagination. Too much is overwhelmed by moods, and too little is guarded or out of touch with emotion.</p></article>
+    </div>
+
+    <h2 class="part" id="modes">The three modes</h2>
+    <p class="part-lede">Each element appears once in every mode, which describes how energy moves. The modes follow the seasons:
+      each season starts with a cardinal sign, peaks in a fixed sign and dissolves into a mutable one.</p>
+    <div class="cards">
+      <article class="card"><h3>Cardinal</h3><p class="meta">Aries · Cancer · Libra · Capricorn</p>
+        <p>The initiators. They open the seasons at the equinoxes and solstices, so they start things, take the lead and set direction.
+          They are good at beginnings and less at follow-through.</p></article>
+      <article class="card"><h3>Fixed</h3><p class="meta">Taurus · Leo · Scorpio · Aquarius</p>
+        <p>The sustainers. They hold the middle of each season, so they stabilise, persist and deepen. They are loyal and determined,
+          and can resist change long after it is due.</p></article>
+      <article class="card"><h3>Mutable</h3><p class="meta">Gemini · Virgo · Sagittarius · Pisces</p>
+        <p>The adapters. They close each season and prepare the next, so they adjust, learn and connect. They are flexible and versatile,
+          and can scatter or lose their own shape.</p></article>
+    </div>
+
+    <h2 class="part" id="planets">Planets, angles &amp; houses</h2>
+    <div class="cards">
+      <article class="card"><h3>Planets</h3><ul>
+        <li><b>☉︎ Sun</b>: identity, vitality, the self you are growing into</li>
+        <li><b>☽︎ Moon</b>: emotions, needs, instinct, what feels like home</li>
+        <li><b>☿︎ Mercury</b>: mind, speech, learning, how you connect ideas</li>
+        <li><b>♀︎ Venus</b>: love, beauty, values, what you're drawn to</li>
+        <li><b>♂︎ Mars</b>: drive, desire, courage, how you go after things</li>
+        <li><b>♃︎ Jupiter</b>: growth, faith, meaning, where life opens up</li>
+        <li><b>♄︎ Saturn</b>: structure, limits, discipline, mastery over time</li>
+        <li><b>♅︎ Uranus</b>: freedom, disruption, invention, awakening</li>
+        <li><b>♆︎ Neptune</b>: dreams, imagination, compassion, dissolving boundaries</li>
+        <li><b>♇︎ Pluto</b>: power, depth, endings and regeneration</li>
+        <li><b>☊︎ North Node</b>: the direction of growth in this life</li>
+        <li><b>⚸︎ Lilith</b>: the raw, unadapted part of you, and what was refused</li>
+      </ul></article>
+      <article class="card"><h3>Angles</h3><ul>
+        <li><b>Ascendant (AC)</b>: the sign rising on the eastern horizon at birth. Your approach to life and the first impression you make</li>
+        <li><b>Midheaven (MC)</b>: the highest point of the chart. Your calling and public direction</li>
+        <li><b>Descendant (DC)</b>: opposite the Ascendant. What you seek and meet in partners</li>
+        <li><b>Imum Coeli (IC)</b>: the lowest point. Roots, family and your private foundation</li>
+      </ul>
+      <p class="kw" style="margin-top:12px">The angles depend on the exact birth time and place: the Ascendant moves through a whole sign in about two hours.</p></article>
+      <article class="card"><h3>Houses</h3><ul>
+        <li><b>1st</b>: self, body, how you begin</li>
+        <li><b>2nd</b>: resources, money, self-worth</li>
+        <li><b>3rd</b>: communication, siblings, local world</li>
+        <li><b>4th</b>: home, family, roots</li>
+        <li><b>5th</b>: creativity, romance, play, children</li>
+        <li><b>6th</b>: work, health, daily routines</li>
+        <li><b>7th</b>: partnership, the other</li>
+        <li><b>8th</b>: intimacy, shared resources, transformation</li>
+        <li><b>9th</b>: belief, travel, higher learning</li>
+        <li><b>10th</b>: career, reputation, vocation</li>
+        <li><b>11th</b>: friends, community, hopes</li>
+        <li><b>12th</b>: solitude, the unconscious, endings</li>
+      </ul></article>
+    </div>
+
+    <h2 class="part" id="aspects">Aspects</h2>
+    <p class="part-lede">Aspects are the angles between planets around the wheel. They show which parts of you cooperate and which pull against each other.
+      The <em>orb</em> is how far from exact an aspect can be and still count. Tighter aspects are stronger.</p>
+    <div class="tbl"><table>
+      <thead><tr><th>Aspect</th><th>Angle</th><th>Orb used</th><th>Nature</th><th>Meaning</th></tr></thead>
+      <tbody>
+        <tr><td><span class="g air">☌︎</span> Conjunction</td><td>0°</td><td>8°</td><td>Blending</td><td>Two planets fuse and act as one. Powerful, and its tone depends on the planets involved.</td></tr>
+        <tr><td><span class="g fire">☍︎</span> Opposition</td><td>180°</td><td>8°</td><td>Tension</td><td>A polarity. Awareness grows through the other side, often projected onto people around you.</td></tr>
+        <tr><td><span class="g fire">□︎</span> Square</td><td>90°</td><td>7°</td><td>Friction</td><td>Two drives that block each other. Uncomfortable, and the engine of effort and growth.</td></tr>
+        <tr><td><span class="g water">△︎</span> Trine</td><td>120°</td><td>7°</td><td>Flow</td><td>Natural ease and talent between two planets in the same element. Easy to take for granted.</td></tr>
+        <tr><td><span class="g water">⚹︎</span> Sextile</td><td>60°</td><td>5°</td><td>Opportunity</td><td>Compatible energies that reward a little effort. A door that opens if you knock.</td></tr>
+        <tr><td><span class="g earth">⚻︎</span> Quincunx</td><td>150°</td><td>3°</td><td>Adjustment</td><td>Two planets with nothing in common. An awkward fit that asks for ongoing fine-tuning.</td></tr>
+      </tbody></table>
+      <p class="kw" style="margin:10px 0 4px">On our chart the orbs widen by 2° for the Sun and Moon and narrow by 3° for the angles and nodes.</p></div>
+
+    <h2 class="part" id="signs">The twelve signs</h2>
+    <p class="part-lede">Each sign combines an element with a mode. Every element meets every mode once, which gives twelve distinct temperaments.</p>
+    <div class="cards" id="signList"></div>
+  </section>
+
+  <!-- ====================== VEDIC ====================== -->
+  <section class="panel" id="vedic" role="tabpanel" hidden>
+    <h2 class="part">Vedic astrology</h2>
+    <p class="part-lede">Jyotish, "the science of light", is the astrology of India. It shares its planets and signs with Western astrology,
+      but measures them against the stars, gives the Moon and the rising sign more weight, and times life through planetary periods.</p>
+
+    <div class="cards">
+      <article class="card" id="sidereal"><h3>Sidereal zodiac</h3>
+        <p>Vedic astrology uses the <b>sidereal</b> zodiac, fixed to the constellations. Because the Earth's axis slowly wobbles (precession),
+          the seasons drift against the stars by about 1° every 72 years. Today the two zodiacs are about 24° apart.</p>
+        <p>That gap is the <b>ayanamsa</b>. We use Lahiri's, India's official standard. As a result, most people's Vedic Sun sign is the sign
+          before their Western one.</p></article>
+      <article class="card"><h3>What matters most</h3>
+        <p>The <b>Lagna</b> (rising sign) sets the houses and is the lens of the whole chart. The <b>Moon</b> sign (Rashi) and the Moon's
+          nakshatra describe the mind and set the dasha timeline. The Sun matters, but less than in Western astrology.</p>
+        <p>Vedic charts use the seven visible planets plus the lunar nodes. Uranus, Neptune and Pluto are traditionally left out.</p></article>
+      <article class="card"><h3>Reading the chart</h3>
+        <p>Our chart uses the <b>South Indian</b> layout: a square with the signs fixed in place, Pisces top-left and running clockwise.
+          The Lagna's box is marked with a diagonal line. The <b>North Indian</b> layout, a diamond, fixes the houses instead.</p></article>
+    </div>
+
+    <h2 class="part" id="rashis">The twelve rashis</h2>
+    <p class="part-lede">The signs carry the same meanings as in Western astrology, with Sanskrit names and only traditional rulers.</p>
+    <div class="tbl"><table id="rashiTable">
+      <thead><tr><th>Rashi</th><th>Sign</th><th>Ruler</th><th>Element</th><th>Quality</th><th>Sidereal span</th></tr></thead><tbody></tbody></table></div>
+
+    <h2 class="part" id="grahas">The nine grahas</h2>
+    <p class="part-lede">Graha means "that which seizes": a force that grips us. Natural benefics tend to give, and natural malefics tend to test.</p>
+    <div class="cards">
+      <article class="card"><h3>Surya · Sun</h3><p class="meta">Malefic (mild) · rules Simha</p><p>The soul, father, authority, vitality and self-respect.</p></article>
+      <article class="card"><h3>Chandra · Moon</h3><p class="meta">Benefic when waxing · rules Karka</p><p>The mind, mother, emotions, nourishment and the public.</p></article>
+      <article class="card"><h3>Mangala · Mars</h3><p class="meta">Malefic · rules Mesha, Vrishchika</p><p>Energy, courage, siblings, land, conflict and drive.</p></article>
+      <article class="card"><h3>Budha · Mercury</h3><p class="meta">Neutral, takes on its company · rules Mithuna, Kanya</p><p>Intellect, speech, trade, learning and humour.</p></article>
+      <article class="card"><h3>Guru · Jupiter</h3><p class="meta">Great benefic · rules Dhanu, Meena</p><p>Wisdom, teachers, children, fortune, dharma and expansion.</p></article>
+      <article class="card"><h3>Shukra · Venus</h3><p class="meta">Benefic · rules Vrishabha, Tula</p><p>Love, marriage, beauty, art, comfort and pleasure.</p></article>
+      <article class="card"><h3>Shani · Saturn</h3><p class="meta">Great malefic · rules Makara, Kumbha</p><p>Time, discipline, hardship, endurance, service and karma.</p></article>
+      <article class="card"><h3>Rahu · North Node</h3><p class="meta">Shadow planet · malefic</p><p>Obsession, ambition, the foreign and unconventional, worldly hunger.</p></article>
+      <article class="card"><h3>Ketu · South Node</h3><p class="meta">Shadow planet · malefic</p><p>Detachment, past-life skill, spirituality, loss and liberation.</p></article>
+    </div>
+
+    <h2 class="part" id="dignity">Dignity</h2>
+    <p class="part-lede">A planet is strongest in its sign of exaltation, comfortable in its own sign, and weakest in its debilitation, the sign opposite its exaltation.</p>
+    <div class="tbl"><table>
+      <thead><tr><th>Graha</th><th>Exalted</th><th>Own sign</th><th>Debilitated</th></tr></thead>
+      <tbody>
+        <tr><td>Sun</td><td>Mesha</td><td>Simha</td><td>Tula</td></tr>
+        <tr><td>Moon</td><td>Vrishabha</td><td>Karka</td><td>Vrishchika</td></tr>
+        <tr><td>Mars</td><td>Makara</td><td>Mesha, Vrishchika</td><td>Karka</td></tr>
+        <tr><td>Mercury</td><td>Kanya</td><td>Mithuna, Kanya</td><td>Meena</td></tr>
+        <tr><td>Jupiter</td><td>Karka</td><td>Dhanu, Meena</td><td>Makara</td></tr>
+        <tr><td>Venus</td><td>Meena</td><td>Vrishabha, Tula</td><td>Kanya</td></tr>
+        <tr><td>Saturn</td><td>Tula</td><td>Makara, Kumbha</td><td>Mesha</td></tr>
+      </tbody></table></div>
+
+    <h2 class="part" id="bhavas">The twelve bhavas</h2>
+    <p class="part-lede">With whole-sign houses, the Lagna's sign is the 1st house, the next sign the 2nd, and so on.</p>
+    <div class="tbl"><table>
+      <thead><tr><th>House</th><th>Name</th><th>Signifies</th></tr></thead>
+      <tbody>
+        <tr><td>1st</td><td>Tanu</td><td>Body, self, health, temperament</td></tr>
+        <tr><td>2nd</td><td>Dhana</td><td>Wealth, family, speech, food</td></tr>
+        <tr><td>3rd</td><td>Sahaja</td><td>Courage, siblings, effort, short journeys</td></tr>
+        <tr><td>4th</td><td>Sukha</td><td>Home, mother, happiness, vehicles, land</td></tr>
+        <tr><td>5th</td><td>Putra</td><td>Children, intelligence, creativity, past merit</td></tr>
+        <tr><td>6th</td><td>Ari</td><td>Enemies, illness, debt, service, competition</td></tr>
+        <tr><td>7th</td><td>Kalatra</td><td>Spouse, partnership, contracts</td></tr>
+        <tr><td>8th</td><td>Ayu</td><td>Longevity, the hidden, sudden change, inheritance</td></tr>
+        <tr><td>9th</td><td>Dharma</td><td>Fortune, father, teachers, faith, long journeys</td></tr>
+        <tr><td>10th</td><td>Karma</td><td>Career, action, status, reputation</td></tr>
+        <tr><td>11th</td><td>Labha</td><td>Gains, income, friends, wishes fulfilled</td></tr>
+        <tr><td>12th</td><td>Vyaya</td><td>Loss, expense, foreign lands, sleep, liberation</td></tr>
+      </tbody></table></div>
+
+    <h2 class="part" id="nakshatras">The 27 nakshatras</h2>
+    <p class="part-lede">The lunar mansions divide the zodiac into 27 segments of 13°20′, roughly one day of the Moon's travel. Each has four
+      padas (quarters) and a ruling planet, which sets the order of the dashas. The Moon's nakshatra at birth (janma nakshatra) is a core part of identity.</p>
+    <div class="tbl"><table id="nakTable">
+      <thead><tr><th>#</th><th>Nakshatra</th><th>Sidereal span</th><th>Lord</th></tr></thead><tbody></tbody></table></div>
+
+    <h2 class="part" id="dashas">Dashas &amp; divisional charts</h2>
+    <div class="cards">
+      <article class="card"><h3>Vimshottari dasha</h3>
+        <p>A 120-year cycle of planetary periods. It starts with the lord of the Moon's nakshatra at birth, part-way through depending on how far the Moon had travelled.
+          Each mahadasha (major period) is split into nine antardashas (sub-periods) in the same order.</p>
+        <p class="kw">Ketu 7 · Venus 20 · Sun 6 · Moon 10 · Mars 7 · Rahu 18 · Jupiter 16 · Saturn 19 · Mercury 17 years</p></article>
+      <article class="card"><h3>Divisional charts (vargas)</h3>
+        <p>Each sign can be divided further to zoom in on an area of life. The <b>D1</b> (Rashi) is the birth chart itself.
+          The <b>D9</b> (Navamsa) splits each sign into nine parts of 3°20′. It shows the inner strength of each planet and is the key chart for marriage and dharma.
+          A planet strong in both D1 and D9 is said to be truly strong.</p></article>
+    </div>
+  </section>
+
+  <!-- ====================== BAZI ====================== -->
+  <section class="panel" id="bazi" role="tabpanel" hidden>
+    <h2 class="part">Chinese astrology: Bazi</h2>
+    <p class="part-lede">Bazi, "eight characters", also called the Four Pillars of Destiny, describes a birth moment with four pairs of characters:
+      one each for the year, month, day and hour. It works on the solar calendar and reads a life through the balance of yin and yang and the five elements.</p>
+
+    <div class="two">
+      <div class="cards" style="grid-template-columns:1fr">
+        <article class="card" id="yinyang"><h3>Yin &amp; yang</h3>
+          <p><b>Yang</b> is active, outward, bright and firm. <b>Yin</b> is receptive, inward, dark and soft.
+            Neither is better. Every element comes in a yang and a yin form, and every stem and branch has a polarity.</p></article>
+        <article class="card" id="wuxing"><h3>The five elements</h3>
+          <p>Wu Xing, the five phases, are stages of change rather than substances: <span class="wood">Wood</span> grows,
+            <span class="bfire">Fire</span> peaks, <span class="bearth">Earth</span> stabilises, <span class="metal">Metal</span> contracts and
+            <span class="bwater">Water</span> rests.</p>
+          <ul>
+            <li><b>Generating cycle</b> (outer circle): Wood feeds Fire, Fire makes Earth (ash), Earth bears Metal, Metal carries Water (condensation), Water nourishes Wood.</li>
+            <li><b>Controlling cycle</b> (inner star): Wood parts Earth, Earth dams Water, Water quenches Fire, Fire melts Metal, Metal cuts Wood.</li>
+          </ul></article>
+      </div>
+      <svg class="wuxing" id="wuxingSvg" viewBox="0 0 360 360" role="img" aria-label="The five elements: generating cycle around the circle, controlling cycle across the star"></svg>
+    </div>
+
+    <h2 class="part" id="pillars">The four pillars</h2>
+    <p class="part-lede">Each pillar is a heavenly stem on top of an earthly branch. Together they describe different layers and stages of life.</p>
+    <div class="cards">
+      <article class="card"><h3>Year</h3><p class="meta">Ancestry · society · early childhood</p>
+        <p>Set by the solar year, which begins at Lichun around 4 February, not at Chinese New Year. It gives the zodiac animal most people know.</p></article>
+      <article class="card"><h3>Month</h3><p class="meta">Parents · upbringing · career environment</p>
+        <p>Set by the solar terms. Each month begins when the Sun reaches a set point. It shows the season you were born into, which strongly shapes the balance of elements.</p></article>
+      <article class="card"><h3>Day</h3><p class="meta">The self · spouse</p>
+        <p>Set by an unbroken 60-day cycle running for thousands of years. Its stem is the <b>Day Master</b>, you. Its branch is the house of the spouse.</p></article>
+      <article class="card"><h3>Hour</h3><p class="meta">Children · ambitions · later life</p>
+        <p>Set by the two-hour period of birth. The Zi hour, 23:00 to 01:00, crosses midnight, and schools differ on whether the day changes at 23:00 or 00:00.</p></article>
+    </div>
+
+    <h2 class="part" id="stems">The ten heavenly stems</h2>
+    <p class="part-lede">The five elements, each in yang and yin form. Each Day Master is pictured as a natural image.</p>
+    <div class="tbl"><table id="stemTable">
+      <thead><tr><th>Stem</th><th>Pinyin</th><th>Element</th><th>Image &amp; character</th></tr></thead><tbody></tbody></table></div>
+
+    <h2 class="part" id="branches">The twelve earthly branches</h2>
+    <p class="part-lede">The branches are the twelve animals. Each also marks a two-hour period and a solar month, and holds one to three hidden stems inside it.</p>
+    <div class="tbl"><table id="branchTable">
+      <thead><tr><th>Branch</th><th>Pinyin</th><th>Animal</th><th>Element</th><th>Hours</th><th>Solar month begins</th><th>Hidden stems</th></tr></thead><tbody></tbody></table></div>
+
+    <h2 class="part" id="tengods">The Day Master &amp; the ten gods</h2>
+    <p class="part-lede">Everything in the chart is read in relation to the Day Master. Each other stem is one of five relationships, in a same- or opposite-polarity version:
+      the "ten gods". They name the roles that people and forces play in your life.</p>
+    <div class="tbl"><table>
+      <thead><tr><th>Relationship to the Day Master</th><th>Same polarity</th><th>Opposite polarity</th><th>Represents</th></tr></thead>
+      <tbody>
+        <tr><td>Same element</td><td>Friend</td><td>Rob Wealth</td><td>Peers, siblings, competition, self-reliance</td></tr>
+        <tr><td>Element I produce</td><td>Eating God</td><td>Hurting Officer</td><td>Expression, talent, creativity, enjoyment, rebellion</td></tr>
+        <tr><td>Element I control</td><td>Indirect Wealth</td><td>Direct Wealth</td><td>Money, assets, the father, and for men the wife</td></tr>
+        <tr><td>Element that controls me</td><td>Seven Killings</td><td>Direct Officer</td><td>Authority, pressure, career, rules, and for women the husband</td></tr>
+        <tr><td>Element that produces me</td><td>Indirect Resource</td><td>Direct Resource</td><td>Support, learning, the mother, protection, intuition</td></tr>
+      </tbody></table></div>
+
+    <h2 class="part" id="balance">Balance, hidden stems &amp; luck pillars</h2>
+    <div class="cards">
+      <article class="card"><h3>Balance</h3>
+        <p>A Bazi reading starts by asking whether the Day Master is strong or weak: supported by its season and by its own and resource elements, or drained by the others.
+          A chart works best in balance. The elements that restore it are called the useful god (yong shen).</p></article>
+      <article class="card"><h3>Hidden stems</h3>
+        <p>Each branch contains one to three stems: a main qi and sometimes a middle and residual qi. They are quieter than the visible stems,
+          but they count toward the elements and can be "revealed" when the same stem appears on top of a pillar.</p></article>
+      <article class="card"><h3>Luck pillars</h3>
+        <p>From a starting age set by the distance from birth to the nearest solar term (three days = one year), life moves through 10-year luck pillars.
+          These run forward or backward from the month pillar, depending on the year's polarity and your sex. Each brings its own element into the chart.</p></article>
+    </div>
+  </section>
+
+  <p class="back"><a href="astrology.html#chart">← Back to the birth chart</a></p>
+</main>
+<footer class="wrap"><a href="../index.html">← Life by design</a></footer>
+
+<script src="astrology/chart.js"></script>
+<script src="astrology/signs.js"></script>
+<script src="astrology/vedic.js"></script>
+<script src="astrology/bazi.js"></script>
+<script>
+(() => {
+  const C = window.AstroChart, V = window.Vedic, B = window.Bazi;
+  const $ = id => document.getElementById(id);
+  const VS = '︎';
+  const GLYPHS = ['♈','♉','♊','♋','♌','♍','♎','♏','♐','♑','♒','♓'].map(g => g + VS);
+  const ELEM_CLASS = ['fire', 'earth', 'air', 'water'];
+  const dm = x => { const d = Math.floor(x + 1e-9), m = Math.round((x - d) * 60); return m ? `${d}°${String(m).padStart(2, '0')}′` : `${d}°`; };
+
+  // tropical: the twelve signs
+  $('signList').innerHTML = window.SIGN_TEXT.map((s, i) => `<article class="card" id="sign-${C.SIGNS[i].toLowerCase()}">
+      <h3><span class="g big ${ELEM_CLASS[i % 4]}">${GLYPHS[i]}</span>${C.SIGNS[i]}</h3>
+      <p class="meta">${s.dates} · ${C.MODES[i % 3]} ${C.ELEMENTS[i % 4]} · ${s.symbol} · Ruled by ${s.ruler}</p>
+      <p>${s.text}</p>
+      <p class="kw"><b>Gifts:</b> ${s.kw}<br><b>Shadow:</b> ${s.shadow}</p></article>`).join('');
+
+  // vedic: rashis and nakshatras
+  const TRAD = ['Mars','Venus','Mercury','Moon','Sun','Mercury','Venus','Mars','Jupiter','Saturn','Saturn','Jupiter'];
+  $('rashiTable').tBodies[0].innerHTML = V.RASHI.map((r, i) => `<tr><td>${r}</td><td><span class="g ${ELEM_CLASS[i % 4]}">${GLYPHS[i]}</span> ${C.SIGNS[i]}</td>
+    <td>${TRAD[i]}</td><td>${C.ELEMENTS[i % 4]}</td><td>${['Movable (chara)', 'Fixed (sthira)', 'Dual (dvisvabhava)'][i % 3]}</td>
+    <td class="dim">${i * 30}°–${i * 30 + 30}°</td></tr>`).join('');
+  const arc = 360 / 27;
+  const span = (a, b) => { const s = Math.floor(a / 30), e = Math.floor((b - 1e-9) / 30);
+    return `${dm(a - s * 30)} ${V.RASHI[s]} – ${dm(b - e * 30)} ${V.RASHI[e]}`; };
+  $('nakTable').tBodies[0].innerHTML = V.NAKSHATRAS.map((n, i) => `<tr><td class="dim">${i + 1}</td><td>${n}</td>
+    <td>${span(i * arc, (i + 1) * arc)}</td><td>${V.DASHA[i % 9][0]}</td></tr>`).join('');
+
+  // bazi: stems, branches and the five-element diagram
+  const EL = ['wood', 'bfire', 'bearth', 'metal', 'bwater'];
+  $('stemTable').tBodies[0].innerHTML = B.STEMS.map((s, i) => `<tr><td class="c cjk ${EL[s.el]}">${s.ch}</td><td>${s.py}</td>
+    <td>${s.yang ? 'Yang' : 'Yin'} ${B.ELEMENTS[s.el]}</td><td>${B.DAY_MASTERS[i]}</td></tr>`).join('');
+  const MONTHS = ['Daxue ~7 Dec', 'Xiaohan ~6 Jan', 'Lichun ~4 Feb', 'Jingzhe ~6 Mar', 'Qingming ~5 Apr', 'Lixia ~6 May',
+                  'Mangzhong ~6 Jun', 'Xiaoshu ~7 Jul', 'Liqiu ~8 Aug', 'Bailu ~8 Sep', 'Hanlu ~8 Oct', 'Lidong ~7 Nov'];
+  $('branchTable').tBodies[0].innerHTML = B.BRANCHES.map((b, i) => {
+    const h0 = (i * 2 + 23) % 24, h1 = (h0 + 2) % 24;
+    return `<tr><td class="c cjk ${EL[b.el]}">${b.ch}</td><td>${b.py}</td><td>${b.animal}</td><td>${i % 2 ? 'Yin' : 'Yang'} ${B.ELEMENTS[b.el]}</td>
+      <td>${String(h0).padStart(2, '0')}–${String(h1).padStart(2, '0')}</td><td>${MONTHS[i]}</td>
+      <td class="cjk">${b.hidden.map(s => `<span class="${EL[B.STEMS[s].el]}" title="${B.STEMS[s].py}">${B.STEMS[s].ch}</span>`).join(' ')}</td></tr>`;
+  }).join('');
+
+  (function wuxing(){
+    const cx = 180, cy = 185, R = 130, COL = ['#8fb07a', '#d3734a', '#c9a46e', '#d8d2c4', '#7d93d6'];
+    const P = i => { const a = (-90 + i * 72) * Math.PI / 180; return [cx + R * Math.cos(a), cy + R * Math.sin(a)]; };
+    const f = n => n.toFixed(1);
+    let s = `<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="rgba(242,239,233,.7)"/></marker>
+      <marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#c9553f"/></marker></defs>`;
+    const short = (a, b, k) => { const dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy);
+      return [[a[0] + dx * k / L, a[1] + dy * k / L], [b[0] - dx * k / L, b[1] - dy * k / L]]; };
+    for (let i = 0; i < 5; i++){                         // generating: around the circle
+      const [a, b] = short(P(i), P((i + 1) % 5), 34);
+      s += `<path d="M${f(a[0])},${f(a[1])} A${R},${R} 0 0,1 ${f(b[0])},${f(b[1])}" fill="none" stroke="rgba(242,239,233,.55)" stroke-width="1.6" marker-end="url(#arr)"/>`;
+    }
+    for (let i = 0; i < 5; i++){                         // controlling: across the star
+      const [a, b] = short(P(i), P((i + 2) % 5), 34);
+      s += `<line x1="${f(a[0])}" y1="${f(a[1])}" x2="${f(b[0])}" y2="${f(b[1])}" stroke="#c9553f" stroke-width="1.3" stroke-dasharray="5 4" marker-end="url(#arr2)"/>`;
+    }
+    ['Wood', 'Fire', 'Earth', 'Metal', 'Water'].forEach((n, i) => {
+      const [x, y] = P(i);
+      s += `<circle cx="${f(x)}" cy="${f(y)}" r="27" fill="#16161a" stroke="${COL[i]}" stroke-width="2"/>
+        <text x="${f(x)}" y="${f(y)}" fill="${COL[i]}" font-size="13" text-anchor="middle" dominant-baseline="central" font-family="var(--sans)">${n}</text>`;
+    });
+    $('wuxingSvg').innerHTML = s;
+  })();
+
+  /* ---------- tabs: #tropical, #vedic, #bazi, or any anchor inside one of them ---------- */
+  const PANELS = ['tropical', 'vedic', 'bazi'];
+  function show(view, scrollTo){
+    PANELS.forEach(p => { $(p).hidden = p !== view; });
+    document.querySelectorAll('.tabs [role="tab"]').forEach(b => b.setAttribute('aria-selected', b.dataset.view === view));
+    if (scrollTo) requestAnimationFrame(() => scrollTo.scrollIntoView({block: 'start'}));
+  }
+  function fromHash(){
+    const id = decodeURIComponent(location.hash.slice(1));
+    if (PANELS.includes(id)) return show(id);
+    const el = id && document.getElementById(id);
+    const panel = el && el.closest('.panel');
+    show(panel ? panel.id : 'tropical', panel ? el : null);
+  }
+  document.querySelectorAll('.tabs [role="tab"]').forEach(b => b.addEventListener('click', () => {
+    history.replaceState(null, '', '#' + b.dataset.view); show(b.dataset.view);
+  }));
+  window.addEventListener('hashchange', fromHash);
+  fromHash();
+
+  // coming from a chart: the back link returns to that same chart
+  try {
+    const ref = new URL(document.referrer);
+    if (/\/astrology\.html$/.test(ref.pathname) && ref.search) document.querySelector('.back a').href = ref.pathname.split('/').pop() + ref.search + '#chart';
+  } catch {}
+})();
+</script>
+</body>
+</html>

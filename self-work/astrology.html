@@ -116,21 +116,9 @@
   .luck .lg{font-size:.6rem;opacity:.6;line-height:1.2}
   @media (max-width:560px){ .pillars{grid-template-columns:repeat(2,1fr)} }
 
-  /* reading guide + signs */
-  .guide{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
-  .guide .section ul{display:block}
-  .guide .section li{margin:0 0 6px;font-size:.92rem}
-  .guide .section li b{font-weight:500;color:var(--paper)}
-  .signs{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
-  .sign{border:1px solid var(--hair);background:var(--panel);padding:24px 24px 26px;scroll-margin-top:24px}
-  .sign:target{border-color:var(--accent)}
-  .sign header{display:flex;gap:14px;align-items:baseline;margin-bottom:4px}
-  .sign header .g{font-size:2rem;line-height:1}
-  .sign h3{font-family:var(--serif);font-weight:500;font-size:1.5rem;margin:0}
-  .sign .meta{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;opacity:.6;margin:0 0 12px}
-  .sign p{margin:0 0 10px;opacity:.88}
-  .sign .kw{font-size:.88rem;opacity:.75}
-  .sign .kw b{font-weight:500;opacity:.9}
+  .learn{text-align:center;margin:56px 0 64px}
+  .learn a{font-family:var(--serif);font-size:1.25rem;color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(209,162,78,.4);padding-bottom:2px}
+  .learn a:hover{border-color:var(--accent)}
 </style>
 </head>
 <body class="self">
@@ -212,62 +200,13 @@
     </div>
   </section>
 
-  <h2 class="part" id="reading">Reading a chart</h2>
-  <p class="part-lede">A chart is a sentence. The planets are <em>what</em> (the drives and functions in you),
-    the signs are <em>how</em> (the style each drive takes), and the houses are <em>where</em> (the area of life it plays out in).</p>
-  <div class="guide">
-    <section class="section"><h2>Planets</h2><ul>
-      <li><b>☉︎ Sun</b>: identity, vitality, the self you are growing into</li>
-      <li><b>☽︎ Moon</b>: emotions, needs, instinct, what feels like home</li>
-      <li><b>☿︎ Mercury</b>: mind, speech, learning, how you connect ideas</li>
-      <li><b>♀︎ Venus</b>: love, beauty, values, what you're drawn to</li>
-      <li><b>♂︎ Mars</b>: drive, desire, courage, how you go after things</li>
-      <li><b>♃︎ Jupiter</b>: growth, faith, meaning, where life opens up</li>
-      <li><b>♄︎ Saturn</b>: structure, limits, discipline, mastery over time</li>
-      <li><b>♅︎ Uranus</b>: freedom, disruption, invention, awakening</li>
-      <li><b>♆︎ Neptune</b>: dreams, imagination, compassion, dissolving boundaries</li>
-      <li><b>♇︎ Pluto</b>: power, depth, endings and regeneration</li>
-      <li><b>☊︎ North Node</b>: the direction of growth in this life</li>
-      <li><b>⚸︎ Lilith</b>: the raw, unadapted part of you, and what was refused</li>
-    </ul></section>
-    <section class="section"><h2>Angles</h2><ul>
-      <li><b>Ascendant (AC)</b>: the sign rising at birth, your approach to life and first impression</li>
-      <li><b>Midheaven (MC)</b>: the top of the chart, your calling and public direction</li>
-      <li><b>Descendant (DC)</b>: what you seek and meet in partners</li>
-      <li><b>Imum Coeli (IC)</b>: roots, family, your private foundation</li>
-    </ul><h2 style="margin-top:18px">Aspects</h2><ul>
-      <li><b>Conjunction 0°</b>: fusion, two drives acting as one</li>
-      <li><b>Opposition 180°</b>: polarity, awareness through tension</li>
-      <li><b>Square 90°</b>: friction that forces growth</li>
-      <li><b>Trine 120°</b>: ease and natural talent</li>
-      <li><b>Sextile 60°</b>: opportunity that rewards effort</li>
-      <li><b>Quincunx 150°</b>: an awkward fit that asks for adjustment</li>
-    </ul></section>
-    <section class="section"><h2>Houses</h2><ul>
-      <li><b>1st</b>: self, body, how you begin</li>
-      <li><b>2nd</b>: resources, money, self-worth</li>
-      <li><b>3rd</b>: communication, siblings, local world</li>
-      <li><b>4th</b>: home, family, roots</li>
-      <li><b>5th</b>: creativity, romance, play, children</li>
-      <li><b>6th</b>: work, health, daily routines</li>
-      <li><b>7th</b>: partnership, the other</li>
-      <li><b>8th</b>: intimacy, shared resources, transformation</li>
-      <li><b>9th</b>: belief, travel, higher learning</li>
-      <li><b>10th</b>: career, reputation, vocation</li>
-      <li><b>11th</b>: friends, community, hopes</li>
-      <li><b>12th</b>: solitude, the unconscious, endings</li>
-    </ul></section>
-  </div>
-
-  <h2 class="part" id="signs">The twelve signs</h2>
-  <p class="part-lede">Each sign combines an element (fire, earth, air, water) with a mode (cardinal starts, fixed sustains,
-    mutable adapts). Every element meets every mode once, which gives twelve distinct temperaments.</p>
-  <div class="signs" id="signList"></div>
+  <p class="learn"><a id="learnLink" href="astrology-basics.html#tropical">Learn the fundamentals of tropical astrology <span aria-hidden="true">→</span></a></p>
 </main>
 <footer class="wrap"><a href="../index.html">← Life by design</a></footer>
 
 <script src="../lib/astronomy-engine-2.1.19.min.js"></script>
 <script src="astrology/chart.js"></script>
+<script src="astrology/signs.js"></script>
 <script src="astrology/cities.js"></script>
 <script src="astrology/place-search.js"></script>
 <script src="astrology/vedic.js"></script>
@@ -280,42 +219,7 @@
   const SIGN_GLYPHS = ['♈','♉','♊','♋','♌','♍','♎','♏','♐','♑','♒','♓'].map(g => g + VS);
   const ELEM_CLASS = ['fire','earth','air','water'];
 
-  /* ---------- the twelve signs ---------- */
-  const SIGN_TEXT = [
-    {dates:'Mar 21 – Apr 19', symbol:'The Ram', ruler:'Mars', kw:'initiative, courage, directness, new beginnings', shadow:'impatience, impulsiveness, picking fights',
-     text:'Aries opens the zodiac at the spring equinox, the moment light overtakes dark. It is the spark that acts before it thinks: pioneering, honest, competitive and alive in the present. Aries teaches that the first step matters most, and that courage is a muscle built by using it.'},
-    {dates:'Apr 20 – May 20', symbol:'The Bull', ruler:'Venus', kw:'stability, sensuality, patience, loyalty', shadow:'stubbornness, possessiveness, resistance to change',
-     text:'Taurus takes the spark of Aries and roots it in the body and the earth. It is the sign of the senses, of comfort, beauty and things built slowly to last. Taurus knows its own worth and its own pace, and it teaches the value of steadiness and of enjoying what you already have.'},
-    {dates:'May 21 – Jun 20', symbol:'The Twins', ruler:'Mercury', kw:'curiosity, communication, wit, versatility', shadow:'restlessness, scattered focus, superficiality',
-     text:'Gemini is the questioning mind, made to gather, compare and connect. It is the sign of conversation, learning, siblings and the neighbourhood, always holding two perspectives at once. Gemini keeps the world interesting by staying curious and refusing to settle for one story.'},
-    {dates:'Jun 21 – Jul 22', symbol:'The Crab', ruler:'Moon', kw:'nurture, feeling, memory, belonging', shadow:'moodiness, over-protection, retreating into the shell',
-     text:'Cancer begins at the summer solstice and turns attention inward, toward home, family and emotional safety. Like the crab, it has a tender interior protected by a hard shell. Cancer cares deeply and remembers everything, and it teaches that feelings are a form of intelligence.'},
-    {dates:'Jul 23 – Aug 22', symbol:'The Lion', ruler:'Sun', kw:'creativity, warmth, pride, generosity', shadow:'vanity, needing an audience, dramatics',
-     text:'Leo is the heart of summer, ruled by the Sun itself. It is the sign of self-expression, play, romance and leadership from the heart. Leo shines so that others feel warmed, and it teaches the courage to be seen and the generosity of letting your light encourage others.'},
-    {dates:'Aug 23 – Sep 22', symbol:'The Maiden', ruler:'Mercury', kw:'discernment, service, craft, health', shadow:'perfectionism, worry, criticism of self and others',
-     text:'Virgo is the harvest: sorting the wheat from the chaff. It is the sign of skill, analysis, routines and care for the body, devoted to making things work well. Virgo finds the sacred in the details, and it teaches that small, honest improvements add up to a whole life.'},
-    {dates:'Sep 23 – Oct 22', symbol:'The Scales', ruler:'Venus', kw:'balance, relationship, fairness, aesthetics', shadow:'indecision, people-pleasing, avoiding conflict',
-     text:'Libra begins at the autumn equinox, when day and night are equal. It is the sign of partnership, diplomacy, justice and beauty, always weighing one side against the other. Libra understands itself through others, and it teaches that harmony is something you make, not something you wait for.'},
-    {dates:'Oct 23 – Nov 21', symbol:'The Scorpion', ruler:'Pluto (traditionally Mars)', kw:'depth, intensity, intimacy, transformation', shadow:'control, jealousy, secrecy',
-     text:'Scorpio goes beneath the surface, to what is hidden, taboo or shared in trust. It is the sign of emotional depth, loyalty, desire and the power to regenerate after loss. Scorpio does not do anything halfway, and it teaches that real change comes from facing what you would rather not see.'},
-    {dates:'Nov 22 – Dec 21', symbol:'The Archer', ruler:'Jupiter', kw:'freedom, meaning, adventure, optimism', shadow:'excess, preachiness, restlessness',
-     text:'Sagittarius aims its arrow at the horizon. It is the sign of travel, philosophy, faith and the search for a bigger picture, honest to the point of bluntness. Sagittarius grows by going further, and it teaches that a meaningful life is one you keep exploring.'},
-    {dates:'Dec 22 – Jan 19', symbol:'The Sea-goat', ruler:'Saturn', kw:'ambition, discipline, responsibility, endurance', shadow:'rigidity, pessimism, work before life',
-     text:'Capricorn begins at the winter solstice, the longest night, when only what is built well survives. It is the sign of structure, achievement, tradition and long-term goals: the goat that climbs one sure step at a time. Capricorn teaches that mastery is earned and that time is an ally.'},
-    {dates:'Jan 20 – Feb 18', symbol:'The Water-bearer', ruler:'Uranus (traditionally Saturn)', kw:'originality, community, ideals, independence', shadow:'detachment, contrariness, cold intellect',
-     text:'Aquarius pours out knowledge for everyone. It is the sign of friendship, networks, innovation and the future, valuing the individual and the collective at once. Aquarius sees how things could be different, and it teaches that freedom is something we build together.'},
-    {dates:'Feb 19 – Mar 20', symbol:'The Fish', ruler:'Neptune (traditionally Jupiter)', kw:'compassion, imagination, intuition, surrender', shadow:'escapism, confusion, lack of boundaries',
-     text:'Pisces closes the zodiac, dissolving everything back into the ocean before the cycle begins again. It is the sign of empathy, art, spirituality and dreams, sensing what others feel as its own. Pisces teaches that we are less separate than we seem.'}
-  ];
-  document.getElementById('signList').innerHTML = SIGN_TEXT.map((s, i) => {
-    const name = C.SIGNS[i];
-    return `<article class="sign" id="sign-${name.toLowerCase()}">
-      <header><span class="g ${ELEM_CLASS[i % 4]}">${SIGN_GLYPHS[i]}</span><h3>${name}</h3></header>
-      <p class="meta">${s.dates} · ${C.MODES[i % 3]} ${C.ELEMENTS[i % 4]} · ${s.symbol} · Ruled by ${s.ruler}</p>
-      <p>${s.text}</p>
-      <p class="kw"><b>Gifts:</b> ${s.kw}<br><b>Shadow:</b> ${s.shadow}</p>
-    </article>`;
-  }).join('');
+  const SIGN_TEXT = window.SIGN_TEXT;
 
   /* ---------- form ---------- */
   const $ = id => document.getElementById(id);
@@ -365,6 +269,10 @@
     state.view = VIEWS.includes(v) ? v : 'tropical';
     document.querySelectorAll('.tabs [role="tab"]').forEach(b => b.setAttribute('aria-selected', b.dataset.view === state.view));
     VIEWS.forEach(k => { $('view-' + k).hidden = k !== state.view; });
+    const LEARN = {tropical: ['tropical', 'tropical astrology'], vedic: ['vedic', 'Vedic astrology'], bazi: ['bazi', 'Chinese astrology'],
+      synthesis: ['tropical', 'tropical, Vedic and Chinese astrology']}[state.view];
+    $('learnLink').href = 'astrology-basics.html#' + LEARN[0];
+    $('learnLink').firstChild.textContent = `Learn the fundamentals of ${LEARN[1]} `;
   }
   document.querySelectorAll('.tabs [role="tab"]').forEach(b => b.addEventListener('click', () => { showView(b.dataset.view); saveUrl(); }));
   function renderBazi(){
@@ -399,7 +307,7 @@
   });
 
   /* ---------- render ---------- */
-  const signLink = (s, extra = '') => `<a href="#sign-${C.SIGNS[s].toLowerCase()}" class="${ELEM_CLASS[s % 4]}"><span class="g">${SIGN_GLYPHS[s]}</span> ${C.SIGNS[s]}${extra}</a>`;
+  const signLink = (s, extra = '') => `<a href="astrology-basics.html#sign-${C.SIGNS[s].toLowerCase()}" class="${ELEM_CLASS[s % 4]}"><span class="g">${SIGN_GLYPHS[s]}</span> ${C.SIGNS[s]}${extra}</a>`;
   const ord = n => n + ({1: 'st', 2: 'nd', 3: 'rd'}[n] || 'th');
   const HS_NAMES = {placidus:'Placidus', koch:'Koch', whole:'Whole Sign', equal:'Equal', porphyry:'Porphyry'};
 
