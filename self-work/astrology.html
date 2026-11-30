@@ -264,7 +264,7 @@
   }
 
   /* ---------- system selector ---------- */
-  const state = {view: 'tropical', sex: '', trueSolar: false, ziAt23: true};
+  const state = {view: 'tropical', sex: '', trueSolar: true, ziAt23: true};   // Bazi uses true solar time unless switched off
   const VIEWS = ['tropical', 'vedic', 'bazi', 'synthesis'];
   function showView(v){
     state.view = VIEWS.includes(v) ? v : 'tropical';
@@ -297,7 +297,7 @@
     if (inp.name) q.set('n', inp.name);
     if (state.view !== 'tropical') q.set('view', state.view);
     if (state.sex) q.set('sex', state.sex);
-    if (state.trueSolar) q.set('tst', '1');
+    if (!state.trueSolar) q.set('tst', '0');
     if (!state.ziAt23) q.set('zi', '0');
     history.replaceState(null, '', '?' + q + '#chart');
   }
@@ -467,7 +467,7 @@
     if (q.get('hs')) $('hs').value = q.get('hs');
     if (q.get('view')) state.view = q.get('view');
     if (q.get('sex') === 'm' || q.get('sex') === 'f') state.sex = q.get('sex');
-    state.trueSolar = q.get('tst') === '1';
+    state.trueSolar = q.get('tst') !== '0';
     state.ziAt23 = q.get('zi') !== '0';
     const lat = parseFloat(q.get('lat')), lon = parseFloat(q.get('lon')), tz = q.get('tz');
     if (isFinite(lat) && isFinite(lon) && tz) setPlace({label: q.get('p') || `${fmtLat(lat)}, ${fmtLon(lon)}`, lat, lon, tz});

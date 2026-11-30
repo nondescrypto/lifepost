@@ -107,7 +107,7 @@
     const d = b.dayMaster;
     const corr = opts.trueSolar && opts.timeKnown
       ? `True solar time applied: ${b.correction >= 0 ? '+' : '−'}${Math.round(Math.abs(b.correction))} min, so the pillars use ${String(b.local.getUTCHours()).padStart(2, '0')}:${String(b.local.getUTCMinutes()).padStart(2, '0')} local solar time.`
-      : 'Clock time is used. Turn on true solar time to correct for your longitude within the time zone.';
+      : 'Clock time is used. Turn on true solar time to correct for your longitude within the time zone and the time of year.';
 
     el.innerHTML = `<div class="bazi-controls">
         <label>Sex (for luck pillars) <select data-opt="sex"><option value="">Not set</option><option value="f">Female</option><option value="m">Male</option></select></label>
