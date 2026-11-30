@@ -1193,7 +1193,7 @@
        q .58-.69   roots hang down from the plants (the oak's are the biggest)
        q .60-.82   the view pans down after them
        q .68-.82   they bend in and coil round into a ball
-       q .80-.85   the strands holding it fall away and it drops free
+       q .80-.84   the strands holding it snap and pull back up; it drops free
        q .80-.87   it gathers dirt
        q .84-.94   and becomes a globe, which keeps slowly turning   World Work
      q runs 0-1 through the pinned part of the section. */
@@ -1275,10 +1275,13 @@
         mk('path',{class:'pl-branch',pathLength:1,'stroke-width':b[2],d:'M0,'+f1(-T)+' C'+f1(ex*.3)+','+f1(-T-10)+' '+f1(ex*.7)+','+f1(ey-2)+' '+f1(ex)+','+f1(ey)},tr);
       });
       // aerial roots: dropped from the limbs to the ground; a few have thickened into pillars
+      G.pillars=[];
       for(var i=0;i<16;i++){
         var ax=(-.9+1.8*(i+.5)/16+(r()-.5)*.06)*Wc, top=cyc+Hc*.06, sway=(r()-.5)*5, pillar=[3,12].indexOf(i)>=0||[5,10].indexOf(i)>=0;
         if(Math.abs(ax)<16) continue;                                // not through the main trunk
-        mk('path',{class:'pl-aerial',pathLength:1,'stroke-width':pillar?(i%2?3.6:2.8):(.8+r()*.8),
+        var pw=pillar?(i%2?3.6:2.8)*(i===3||i===12?2:1):(.8+r()*.8);    // the outer pillar each side has grown twice as thick
+        if(pillar) G.pillars.push({x:base[0]+(ax+sway*.3)*k, y:base[1], w:pw});
+        mk('path',{class:'pl-aerial',pathLength:1,'stroke-width':pw,
           d:'M'+f1(ax)+','+f1(top)+' C'+f1(ax+sway)+','+f1(top*.66)+' '+f1(ax-sway)+','+f1(top*.33)+' '+f1(ax+sway*.3)+',0',
           style:'transition-delay:'+(2+r()*.8).toFixed(2)+'s'},tr);
       }
@@ -1318,9 +1321,9 @@
 
     function build(){
       var r=rng(7), cx=G.cx, R=G.R;
-      // where the seeds land: six seedlings either side, and the oak in the middle
+      // where the seeds land: five seedlings either side, evenly spaced, and the banyan in the middle
       var tg=[], k=G.k;
-      for(var i=0;i<6;i++){ var d=(36+i*24+(r()-.5)*6)*k; tg.push(onLine(cx-d)); tg.push(onLine(cx+d)); }
+      for(var i=0;i<5;i++){ var d=(38+i*29)*k; tg.push(onLine(cx-d)); tg.push(onLine(cx+d)); }
       tg.push(onLine(cx));
       buildPlants(tg, r);
       seedsG.textContent=''; seeds=tg.map(function(p){return mk('circle',{class:'seed',cx:f1(p[0]),cy:f1(p[1]),r:2.4,opacity:0},seedsG)});
@@ -1353,14 +1356,29 @@
         for(var j=0;j<NS_;j++){var t=j/(NS_-1), u=1-t;
           stalk.push([u*u*x0+2*u*t*qx+t*t*c0[0], u*u*y0+2*u*t*qy+t*t*c0[1]])}
         wrap=stalk.concat(coil);
-        roots.push({hang:hang, wrap:wrap, d:r()*.02, big:big,
+        var rt={hang:hang, wrap:wrap, d:r()*.02, big:big, lets:[],
           s:mk('path',{class:'root',pathLength:1,'stroke-width':f1(width),opacity:0},rootsG),
-          c:mk('path',{class:'root',pathLength:1,'stroke-width':f1(width),opacity:0},coilsG)});
+          c:mk('path',{class:'root',pathLength:1,'stroke-width':f1(width),opacity:0},coilsG)};
+        // small rootlets branching off it, more on the big ones
+        var nl=big?7:3+Math.floor(r()*2);
+        for(var j=0;j<nl;j++){
+          var at=Math.floor((.12+.8*r())*(NS_+NC-2)), side=r()<.5?-1:1;
+          rt.lets.push({at:at, side:side, ang:(35+r()*25)*Math.PI/180, len:(big?14:8)*(.6+r()*.7)*Math.min(1.6,k/2),
+            bend:(r()-.5)*.8, el:mk('path',{class:'root','stroke-width':f1(Math.max(.6,width*.35)),style:'stroke-dasharray:none',opacity:0},at<NS_?rootsG:coilsG)});
+        }
+        roots.push(rt);
       }
       tg.slice(0,-1).forEach(function(p){ addRoot(p[0],p[1]+1,(cy-p[1])*(.3+r()*.2),1+r()*.9,1.1+r()*.5,false) });
       var tb=tg[tg.length-1];
-      [-16,-8,0,8,16].forEach(function(o,i){                     // the oak's: thick, and the longest
-        addRoot(tb[0]+o*k*.9,tb[1]+1,(cy+R*.5-tb[1])*(.82+r()*.18),[3.6,5,6.5,5,3.6][i],1.6+r()*.5,true);
+      // roots in proportion to what they hold up: the main trunk's are the
+      // biggest and longest, the pillar trunks' next (more for the thick ones),
+      // the flowers' thinnest
+      [-20,-10,0,10,20].forEach(function(o,i){
+        addRoot(tb[0]+o*k*.9,tb[1]+1,(cy+R*.5-tb[1])*(.85+r()*.15),[4,5.5,7,5.5,4][i],1.6+r()*.5,true);
+      });
+      (G.pillars||[]).forEach(function(p){
+        var n=p.w>5?2:1, w=Math.max(1.4,p.w*.48/n*1.6);
+        for(var j=0;j<n;j++) addRoot(p.x+(j-(n-1)/2)*3*k,p.y+1,(cy-p.y)*(.45+p.w*.05+r()*.08),w,1.3+r()*.4,p.w>5);
       });
       // the globe the ball becomes: drawn as a real sphere (orthographic), so it can turn
       globeG.textContent=''; dirt=[];
@@ -1451,7 +1469,7 @@
       // roots hang down from the plants; then they bend and coil round into a
       // ball; the strands holding it snap away and it drops free; it gathers
       // dirt, becomes a globe, and turns
-      var brk=seg(q,.8,.85), drop=18*ease(brk);
+      var brk=seg(q,.8,.84), snap=brk*brk, drop=22*ease(brk);
       roots.forEach(function(rt,i){
         var gr=ease(seg(q,.58+rt.d,.67+rt.d)), w=ease(seg(q,.68+rt.d,.8+rt.d)), NS_=22;
         var pts=rt.hang.map(function(h,j){var p=rt.wrap[j]; return [lerp(h[0],p[0],w), lerp(h[1],p[1],w)+(j>=NS_-1?drop:0)]});
@@ -1459,16 +1477,29 @@
         rt.s.setAttribute('d','M'+sp.map(function(p){return f1(p[0])+','+f1(p[1])}).join(' L'));
         rt.c.setAttribute('d','M'+cp.map(function(p){return f1(p[0])+','+f1(p[1])}).join(' L'));
         var fs=clamp(gr/.33,0,1), fc=clamp((gr-.33)/.67,0,1);   // grows down: the stalk first, then on into the coil
-        rt.s.style.strokeDashoffset=1-fs; rt.c.style.strokeDashoffset=1-fc;
-        rt.s.setAttribute('opacity',fs>0?(1-brk).toFixed(2):0);
-        rt.c.setAttribute('opacity',fc>0?(1-.9*ease(seg(q,.84,.95))).toFixed(2):0);   // the roots fade into the world they made
+        // at the break the strands snap off the ball and pull back up toward the plants
+        var vs=fs*(1-snap);
+        rt.s.style.strokeDashoffset=1-vs; rt.c.style.strokeDashoffset=1-fc;
+        rt.s.setAttribute('opacity',vs>0?1:0);
+        var cv=1-ease(seg(q,.85,.93));                              // the finished world hides the roots inside it
+        rt.c.setAttribute('opacity',fc>0?cv.toFixed(2):0);
+        rt.lets.forEach(function(l){
+          var j=l.at, inStalk=j<NS_-1, reached=inStalk?fs*(NS_-1)>j:fc*(pts.length-NS_)>j-NS_+1;
+          var alive=reached&&(inStalk?vs*(NS_-1)>j:true);
+          if(!alive){l.el.setAttribute('opacity',0);return}
+          var p=pts[j], n=pts[j+1], tx=n[0]-p[0], ty=n[1]-p[1], tl=Math.hypot(tx,ty)||1; tx/=tl; ty/=tl;
+          var ca=Math.cos(l.ang*l.side), sa=Math.sin(l.ang*l.side), dx=tx*ca-ty*sa, dy=tx*sa+ty*ca;
+          var ex=p[0]+dx*l.len, ey=p[1]+dy*l.len, mx=p[0]+dx*l.len*.5-dy*l.len*l.bend*.3, my=p[1]+dy*l.len*.5+dx*l.len*l.bend*.3;
+          l.el.setAttribute('d','M'+f1(p[0])+','+f1(p[1])+' Q'+f1(mx)+','+f1(my)+' '+f1(ex)+','+f1(ey));
+          l.el.setAttribute('opacity',(inStalk?1:cv).toFixed(2));
+        });
       });
       pan.setAttribute('transform','translate(0 '+f1(-G.P*ease(seg(q,.6,.82)))+')');
       globeG.setAttribute('transform','translate(0 '+f1(drop)+')');
       var g=ease(seg(q,.84,.94));
       spinning=q>.79;
       globeG.style.display=q>.79?'':'none';
-      dirt.forEach(function(d){d.el.setAttribute('opacity',(seg(q,.8+d.d,.85+d.d)*(1-.75*g)).toFixed(2))});
+      dirt.forEach(function(d){d.el.setAttribute('opacity',(seg(q,.8+d.d,.85+d.d)*(1-g)).toFixed(2))});
       ocean.setAttribute('opacity',(.32*g).toFixed(2)); grat.setAttribute('opacity',(.6*g).toFixed(2)); lands.setAttribute('opacity',(.75*g).toFixed(2));
       // the words
       ch.self.classList.toggle('on',pre>.75&&q<.17);
