@@ -458,6 +458,9 @@
     transition:stroke-dashoffset 1s cubic-bezier(.4,0,.2,1) .8s}
   .pl-lobe{transform-box:fill-box;transform-origin:center;transform:scale(0);opacity:0;
     transition:transform 1s cubic-bezier(.2,.8,.3,1.2),opacity .4s}
+  .pl-aerial{fill:none;stroke:#7a5434;stroke-linecap:round;stroke-dasharray:1 1;stroke-dashoffset:1;
+    transition:stroke-dashoffset 1.4s cubic-bezier(.4,0,.2,1)}
+  #plants.g5 .pl-aerial{stroke-dashoffset:0}
   #plants.g5 .pl-trunk{transform:none}
   #plants.g5 .pl-bark{opacity:.7}
   #plants.g5 .pl-branch{stroke-dashoffset:0}
@@ -491,7 +494,7 @@
     .droplet,.glint{display:none}
     .c-body{opacity:1}
     .float,.facets{animation:none}
-    .pl-leaf,.pl-stem,.pl-bloom,.pl-trunk,.pl-bark,.pl-branch,.pl-lobe{transition:none}
+    .pl-leaf,.pl-stem,.pl-bloom,.pl-trunk,.pl-bark,.pl-branch,.pl-lobe,.pl-aerial{transition:none}
     .wave{opacity:0}
     .ray{opacity:.35}
     .ray-home path{stroke-dasharray:none}
@@ -1186,7 +1189,7 @@
        q .22-.29   the crystal cracks
        q .29-.40   it shatters; its dust falls onto the line as seeds
        q .38-.47   the seeds sprout: two leaves, a stem, a flower  Ground Work
-       q .48-.56   an oak sprouts in the middle and spreads its canopy
+       q .48-.56   a banyan sprouts in the middle, spreads its canopy, drops aerial roots
        q .58-.69   roots hang down from the plants (the oak's are the biggest)
        q .60-.82   the view pans down after them
        q .68-.82   they bend in and coil round into a ball
@@ -1258,30 +1261,40 @@
         for(var j=0;j<5;j++) mk('ellipse',{class:'petal',cx:0,cy:-3.4,rx:2.5,ry:3.6,transform:'rotate('+(j*72)+')'},bl);
         mk('circle',{class:'heart',r:1.8},bl);
       });
-      // the oak: a thick trunk flaring at its foot, heavy branches, and a broad lobed crown
-      var base=tg[tg.length-1], Ht=G.treeH/k, T=Ht*.4, Hc=Ht*.6, Wc=Math.min(150, 1.6*Hc);   // an oak's crown: broad, domed
+      // the banyan: a gnarled trunk of fused strands, long level limbs, a wide
+      // flat-topped crown, and aerial roots dropping from it to the ground
+      var base=tg[tg.length-1], Ht=G.treeH/k, T=Ht*.46, Hc=Ht*.54, Wc=Math.min(168, 2.3*Hc);
       var tr=mk('g',{transform:'translate('+f1(base[0])+' '+f1(base[1])+') scale('+k.toFixed(3)+')'},plants);
       var cyc=-(T+Hc*.22);                                         // the crown's underside; it domes up from here
-      // a stout trunk: wide root flare, a little waist, then it forks into heavy limbs
-      mk('path',{class:'pl-trunk',d:'M-22,0 Q-11,-2 -9.5,-10 Q-8,'+f1(-T*.5)+' -8.5,'+f1(-T)+' L-17,'+f1(-T-9)+' L-5,'+f1(-T-4)+' L0,'+f1(-T-12)+' L5,'+f1(-T-4)+' L17,'+f1(-T-9)+' L8.5,'+f1(-T)+' Q8,'+f1(-T*.5)+' 9.5,-10 Q11,-2 22,0 Z'},tr);
-      mk('path',{class:'pl-bark',d:'M-3,-5 C-4,'+f1(-T*.35)+' -2,'+f1(-T*.6)+' -3.5,'+f1(-T*.92)+' M3.5,-8 C4.5,'+f1(-T*.3)+' 2.5,'+f1(-T*.55)+' 4,'+f1(-T*.85)+' M-6,-3 C-6.5,'+f1(-T*.2)+' -5.5,'+f1(-T*.3)+' -6,'+f1(-T*.45)},tr);
-      [[-.58,-.25,5],[.56,-.3,5],[-.3,-.6,3.6],[.32,-.56,3.6],[-.05,-.78,3],[.68,-.08,3],[-.68,-.1,3]].forEach(function(b){
-        var ex=b[0]*Wc, ey=cyc+b[1]*Hc*.6;
-        mk('path',{class:'pl-branch',pathLength:1,'stroke-width':b[2],d:'M0,'+f1(-T)+' C'+f1(ex*.25)+','+f1(-T-6)+' '+f1(ex*.7)+','+f1(ey+8)+' '+f1(ex)+','+f1(ey)},tr);
+      // the trunk: several strands fused together, flaring wide at the foot
+      mk('path',{class:'pl-trunk',d:'M-30,0 Q-16,-2 -14,-9 C-12,'+f1(-T*.35)+' -15,'+f1(-T*.7)+' -12,'+f1(-T)+' L-24,'+f1(-T-7)+' L-7,'+f1(-T-5)+' L0,'+f1(-T-10)+' L7,'+f1(-T-5)+' L24,'+f1(-T-7)+' L12,'+f1(-T)+' C15,'+f1(-T*.7)+' 12,'+f1(-T*.35)+' 14,-9 Q16,-2 30,0 Z'},tr);
+      mk('path',{class:'pl-bark',d:'M-7,-2 C-9,'+f1(-T*.3)+' -5,'+f1(-T*.6)+' -8,'+f1(-T*.95)+' M0,-3 C2,'+f1(-T*.35)+' -2,'+f1(-T*.65)+' 1,'+f1(-T*.98)+' M7,-2 C9,'+f1(-T*.3)+' 5,'+f1(-T*.6)+' 8,'+f1(-T*.95)+' M-11,-4 C-12,'+f1(-T*.2)+' -10,'+f1(-T*.4)+' -11,'+f1(-T*.6)+' M11,-4 C12,'+f1(-T*.2)+' 10,'+f1(-T*.4)+' 11,'+f1(-T*.6)},tr);
+      // long, nearly level limbs reaching out under the crown
+      [[-.88,.02,5],[.86,.0,5],[-.55,-.2,4],[.58,-.22,4],[-.25,-.45,3],[.28,-.42,3],[0,-.6,2.6]].forEach(function(b){
+        var ex=b[0]*Wc, ey=cyc+b[1]*Hc;
+        mk('path',{class:'pl-branch',pathLength:1,'stroke-width':b[2],d:'M0,'+f1(-T)+' C'+f1(ex*.3)+','+f1(-T-10)+' '+f1(ex*.7)+','+f1(ey-2)+' '+f1(ex)+','+f1(ey)},tr);
       });
+      // aerial roots: dropped from the limbs to the ground; a few have thickened into pillars
+      for(var i=0;i<16;i++){
+        var ax=(-.9+1.8*(i+.5)/16+(r()-.5)*.06)*Wc, top=cyc+Hc*.06, sway=(r()-.5)*5, pillar=[3,12].indexOf(i)>=0||[5,10].indexOf(i)>=0;
+        if(Math.abs(ax)<16) continue;                                // not through the main trunk
+        mk('path',{class:'pl-aerial',pathLength:1,'stroke-width':pillar?(i%2?3.6:2.8):(.8+r()*.8),
+          d:'M'+f1(ax)+','+f1(top)+' C'+f1(ax+sway)+','+f1(top*.66)+' '+f1(ax-sway)+','+f1(top*.33)+' '+f1(ax+sway*.3)+',0',
+          style:'transition-delay:'+(2+r()*.8).toFixed(2)+'s'},tr);
+      }
       // the crown: a half-sphere of ruffled clumps, a flat-ish underside and
       // a rounded dome over it, darker below and lighter on top, each clump
       // scattered with small leaves for texture
-      var greens=['#566f4a','#62804f','#6f8a5e','#7c9a6a','#8fb07a'], lobes=[], dome=Hc*.78;
-      for(var i=0;i<52;i++){                                     // the dome, densely packed so no sky shows through
+      var greens=['#566f4a','#62804f','#6f8a5e','#7c9a6a','#8fb07a'], lobes=[], dome=Hc*.6;   // flatter than an oak's
+      for(var i=0;i<60;i++){                                     // the crown, densely packed so no sky shows through
         var a=Math.PI+r()*Math.PI, d=Math.pow(r(),.4);
-        lobes.push([cyc+Math.sin(a)*d*dome*.84, Math.cos(a)*d*Wc*.86, (.13+r()*.09)*Wc]);
+        lobes.push([cyc+Math.sin(a)*d*dome*.84, Math.cos(a)*d*Wc*.9, (.1+r()*.07)*Wc]);
       }
       for(var i=0;i<9;i++){                                      // the inner fill, behind everything
         lobes.push([cyc-dome*(.15+r()*.45), (r()-.5)*Wc*1.1, (.2+r()*.08)*Wc]);
       }
-      for(var i=0;i<15;i++){                                     // the underside
-        lobes.push([cyc+r()*Hc*.08, (-.86+1.72*i/14+(r()-.5)*.06)*Wc, (.11+r()*.06)*Wc]);
+      for(var i=0;i<19;i++){                                     // the underside
+        lobes.push([cyc+r()*Hc*.06, (-.92+1.84*i/18+(r()-.5)*.05)*Wc, (.08+r()*.05)*Wc]);
       }
       lobes.sort(function(a,b){return b[0]-a[0]});                // lower clumps behind, the crown's top in front
       function ruffle(rad, n, ph){                                // a scalloped circle: a clump of leaves
