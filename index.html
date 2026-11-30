@@ -458,9 +458,13 @@
     transition:stroke-dashoffset 1s cubic-bezier(.4,0,.2,1) .8s}
   .pl-lobe{transform-box:fill-box;transform-origin:center;transform:scale(0);opacity:0;
     transition:transform 1s cubic-bezier(.2,.8,.3,1.2),opacity .4s}
-  .pl-aerial{fill:none;stroke:#7a5434;stroke-linecap:round;stroke-dasharray:1 1;stroke-dashoffset:1;
-    transition:stroke-dashoffset 1.4s cubic-bezier(.4,0,.2,1)}
-  #plants.g5 .pl-aerial{stroke-dashoffset:0}
+  /* aerial roots: grow down from the crown until they plant themselves in the ground */
+  .pl-aerial{transform-box:fill-box;transform-origin:50% 0;transform:scaleY(0);
+    transition:transform 1.4s cubic-bezier(.4,0,.2,1)}
+  .pl-aerial-body{fill:#7a5434}
+  .pl-aerial-bark{fill:none;stroke:#57391f;stroke-width:.35;stroke-linecap:round;opacity:.85}
+  ellipse.pl-aerial-bark{fill:#57391f;stroke:none;opacity:.6}
+  #plants.g5 .pl-aerial{transform:none}
   #plants.g5 .pl-trunk{transform:none}
   #plants.g5 .pl-bark{opacity:.7}
   #plants.g5 .pl-branch{stroke-dashoffset:0}
@@ -1280,10 +1284,29 @@
         var ax=(-.9+1.8*(i+.5)/16+(r()-.5)*.06)*Wc, top=cyc+Hc*.06, sway=(r()-.5)*5, pillar=[3,12].indexOf(i)>=0||[5,10].indexOf(i)>=0;
         if(Math.abs(ax)<16) continue;                                // not through the main trunk
         var pw=pillar?(i%2?3.6:2.8)*(i===3||i===12?2:1):(.8+r()*.8);    // the outer pillar each side has grown twice as thick
-        if(pillar) G.pillars.push({x:base[0]+(ax+sway*.3)*k, y:base[1], w:pw});
-        mk('path',{class:'pl-aerial',pathLength:1,'stroke-width':pw,
-          d:'M'+f1(ax)+','+f1(top)+' C'+f1(ax+sway)+','+f1(top*.66)+' '+f1(ax-sway)+','+f1(top*.33)+' '+f1(ax+sway*.3)+',0',
-          style:'transition-delay:'+(2+r()*.8).toFixed(2)+'s'},tr);
+        if(pillar) G.pillars.push({x:base[0]+(ax+sway*.3)*k, y:onLine(base[0]+(ax+sway*.3)*k)[1], w:pw});
+        // where the ground is under this one: the line arches, so each trunk has its own foot
+        var foot=(onLine(base[0]+(ax+sway*.3)*k)[1]-base[1])/k;
+        var ag=mk('g',{class:'pl-aerial',style:'transition-delay:'+(2+r()*.8).toFixed(2)+'s'},tr);
+        var Lp=[], Rp=[], C=[];
+        for(var j=0;j<=16;j++){                                     // a tapering trunk, thickest where it meets the ground
+          var t=j/16, u=1-t, x=u*u*u*ax+3*u*u*t*(ax+sway)+3*u*t*t*(ax-sway)+t*t*t*(ax+sway*.3), yy=lerp(top,foot,t);
+          var w=pw*(.55+.45*t)*(1+1.4*Math.pow(Math.max(0,(t-.8)/.2),2));
+          C.push([x,yy]); Lp.push([x-w/2,yy]); Rp.push([x+w/2,yy]);
+        }
+        mk('path',{class:'pl-aerial-body',d:'M'+Lp.concat(Rp.reverse()).map(function(p){return f1(p[0])+','+f1(p[1])}).join(' L')+' Z'},ag);
+        if(pw>1.6){                                                 // bark: grooves running down it, and a knot or two
+          [-.22,.18].forEach(function(o,gi){
+            mk('path',{class:'pl-aerial-bark',d:'M'+C.slice(2+gi*2,15).map(function(p,jj){var wv=Math.sin(jj*1.3+gi)*pw*.06;
+              return f1(p[0]+o*pw*(.55+.45*(jj+2+gi*2)/16)+wv)+','+f1(p[1])}).join(' L')},ag);
+          });
+          var kj=6+Math.floor(r()*6); mk('ellipse',{class:'pl-aerial-bark',cx:f1(C[kj][0]+(r()-.5)*pw*.3),cy:f1(C[kj][1]),rx:f1(pw*.16),ry:f1(pw*.28)},ag);
+        }
+        // its feet: short roots splaying into the ground along the line
+        var fx=C[16][0], fw=pw*1.2;
+        [-1,1].forEach(function(sd){
+          mk('path',{class:'pl-aerial-body',d:'M'+f1(fx+sd*fw*.35)+','+f1(foot-pw*.9)+' Q'+f1(fx+sd*fw*.9)+','+f1(foot-pw*.2)+' '+f1(fx+sd*fw*1.6)+','+f1(foot+.15)+' L'+f1(fx+sd*fw*.3)+','+f1(foot+.15)+' Z'},ag);
+        });
       }
       // the crown: a half-sphere of ruffled clumps, a flat-ish underside and
       // a rounded dome over it, darker below and lighter on top, each clump
@@ -1387,9 +1410,9 @@
       lands=mk('g',{'clip-path':'url(#globe-clip)',opacity:0},globeG);
       grat=mk('g',{opacity:0},globeG);
       // the world's land, simplified: outlines in [longitude, latitude],
-      // coloured by kind (green land, sand deserts, white ice); inland seas
+      // coloured by kind (green land, white ice); inland seas
       // are cut back out as water through a mask
-      var GREEN='#7c9a6a', DEEP='#6f8a5e', SAND='#b39465', ICE='#d9d6cc';
+      var GREEN='#7c9a6a', DEEP='#6f8a5e', ICE='#d9d6cc';
       var LAND=[
         [GREEN,[[-168,66],[-164,70],[-152,71],[-140,70],[-127,70],[-115,68],[-100,68],[-87,68],[-82,66],[-86,62],[-94,59],[-92,57],[-85,55],[-80,56],[-77,60],[-72,62],[-65,60],[-61,56],[-56,52],[-60,47],[-66,45],[-70,42],[-74,40],[-76,37],[-76,35],[-80,32],[-81,28],[-80,25.5],[-82,27],[-83,30],[-86,30],[-90,29.5],[-94,29.5],[-97,27],[-97.5,22],[-95,19],[-91,18.5],[-88,21],[-87,18],[-88,15.5],[-84,15],[-83,11],[-79.5,9],[-77,8],[-80,7.5],[-83,8.5],[-86,11],[-88,13],[-92,14.5],[-96,16],[-101,17.5],[-105,20],[-106,23],[-110,27],[-112.5,30],[-114.5,31],[-112,29],[-110,24],[-112,25],[-114,28],[-115,30],[-117,32.5],[-120,34.5],[-122,37],[-124,40],[-124.5,43],[-124,46.5],[-124.5,48.5],[-127,50],[-130,54],[-133,57],[-137,59],[-141,60],[-146,61],[-152,59],[-158,57],[-164,55],[-162,58],[-165,60.5],[-165,63]]],
         [ICE,[[-55,60],[-50,62],[-48,65],[-53,68],[-55,72],[-60,76],[-70,77],[-68,80],[-60,82],[-40,83.5],[-25,82],[-18,79],[-20,75],[-22,70],[-30,68],[-38,65],[-43,60],[-48,60.5]]],
@@ -1412,11 +1435,7 @@
         [GREEN,[[79.8,6],[80,9.8],[81.8,7.3],[81,6]]],
         [GREEN,[[120,18.5],[122.2,18.5],[122,16],[124,13.5],[121.5,13.7],[120.5,15]]],
         [GREEN,[[122,7],[125.5,9.5],[126.5,7],[125,5.8]]],
-        [GREEN,[[120.2,22.5],[121,25.2],[121.9,24.9],[120.9,22]]],
-        [SAND,[[-15,27],[-8,30],[0,31],[10,31],[20,30],[30,29],[33,27],[32,20],[25,17],[15,15.5],[5,16],[-5,17],[-15,19]]],
-        [SAND,[[37,28],[44,30],[48,29],[51,24],[55,22],[52,17.5],[44,16],[40,20]]],
-        [SAND,[[117,-24],[124,-20],[133,-20],[138,-23],[138,-29],[131,-30],[122,-29],[117,-27]]],
-        [SAND,[[92,45],[100,44.5],[108,44],[111,42],[105,40],[96,41]]]
+        [GREEN,[[120.2,22.5],[121,25.2],[121.9,24.9],[120.9,22]]]
       ];
       var ant=[]; for(var j=0;j<=72;j++) ant.push([-180+j*5,-68-3*Math.sin(j*.7)-2*Math.sin(j*1.9)]);
       LAND.push([ICE,ant.concat([[180,-90],[-180,-90]])]);
