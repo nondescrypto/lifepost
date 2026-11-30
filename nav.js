@@ -44,16 +44,21 @@
   background:rgba(10,10,11,.86);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid rgba(242,239,233,.1);\
   transition:background .4s,border-color .4s}\
 .site-nav.clear{background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none;border-color:transparent}\
-.site-nav a,.sn-sheet a{color:inherit;text-decoration:none}\
+.site-nav a{color:inherit;text-decoration:none}\
+.sn-sheet a,.sn-sheet a:hover{color:inherit;text-decoration:none !important;border:0 !important}\
 .sn-sheet{color:#e9e3d6;scrollbar-color:rgba(242,239,233,.2) transparent}\
-.sn-mark{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;font-size:1.15rem;letter-spacing:.01em;white-space:nowrap}\
+.sn-mark{display:block;align-self:stretch;margin-left:calc(-1 * clamp(16px,3vw,32px));width:min(220px,45vw);overflow:hidden}\
+.sn-mark svg{display:block;width:100%;height:100%}\
+.sn-ring{fill:none;stroke:#f2efe9;stroke-width:1;animation:sn-ripple 6s ease-in-out infinite}\
+@keyframes sn-ripple{0%,100%{opacity:var(--o)} 18%{opacity:calc(var(--o) + .45)} 40%{opacity:var(--o)}}\
+.sn-mark:hover .sn-ring{stroke:#d1a24e}\
 .sn-list{list-style:none;margin:0;padding:0;display:flex;align-items:center;gap:clamp(14px,2.4vw,30px)}\
 .sn-top{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;opacity:.8;padding:20px 0;display:inline-flex;align-items:center;gap:6px;transition:opacity .2s,color .2s}\
 .sn-top:hover,.sn-item:focus-within .sn-top,.sn-item.open .sn-top,.sn-top[aria-current]{opacity:1;color:var(--acc,#e9e3d6)}\
 .sn-top .car{font-size:.6rem;opacity:.6;transition:transform .25s}\
 .sn-item.open .car{transform:rotate(180deg)}\
 .sn-item{position:relative}\
-.sn-panel{position:absolute;top:100%;right:-24px;min-width:520px;display:grid;grid-template-columns:repeat(3,1fr);gap:22px 28px;\
+.sn-panel{position:absolute;top:100%;left:var(--px,-28px);min-width:520px;display:grid;grid-template-columns:repeat(3,1fr);gap:22px 28px;\
   padding:24px 28px 22px;background:rgba(14,14,16,.97);border:1px solid rgba(242,239,233,.12);border-top:2px solid var(--acc);\
   box-shadow:0 18px 40px rgba(0,0,0,.55);opacity:0;visibility:hidden;transform:translateY(-6px);\
   transition:opacity .2s,transform .2s,visibility .2s}\
@@ -66,13 +71,21 @@
 .sn-group li a:hover,.sn-group li a[aria-current]{opacity:1;color:var(--acc)}\
 .sn-all{grid-column:1/-1;font-family:inherit;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--acc);\
   border-top:1px solid rgba(242,239,233,.1);padding-top:14px}\
-.sn-menu{display:none;font:inherit;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:inherit;background:none;\
-  border:1px solid rgba(242,239,233,.3);padding:8px 14px;cursor:pointer}\
-.sn-sheet{position:fixed;inset:56px 0 0;z-index:49;background:#0a0a0b;overflow-y:auto;padding:24px 24px 48px;display:none}\
+.sn-menu{display:none;width:40px;height:40px;padding:0;color:inherit;background:none;border:1px solid rgba(242,239,233,.35);cursor:pointer;\
+  transition:border-color .2s,background .2s}\
+.sn-menu:hover,.sn-menu[aria-expanded="true"]{border-color:#d1a24e;background:rgba(209,162,78,.08)}\
+.sn-menu svg{display:block;width:100%;height:100%;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;fill:none}\
+.sn-menu .x{display:none}\
+.sn-menu[aria-expanded="true"] .grid{display:none}\
+.sn-menu[aria-expanded="true"] .x{display:inline}\
+.sn-sheet{position:fixed;inset:56px 0 0;z-index:49;background:#0a0a0b;overflow-y:auto;padding:28px 28px 56px;display:none}\
 .sn-sheet.open{display:block}\
-.sn-sheet section{border-bottom:1px solid rgba(242,239,233,.1);padding:18px 0}\
+.sn-sheet section{border-bottom:1px solid rgba(242,239,233,.1);padding:26px 0}\
 .sn-sheet .sn-sphere{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;font-size:1.7rem;color:var(--acc);display:block;margin-bottom:10px}\
-.sn-sheet .sn-groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}\
+.sn-sheet .sn-groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:22px 20px}\
+.sn-sheet .sn-sphere{margin-bottom:16px}\
+.sn-sheet .sn-group h3{margin-bottom:10px}\
+.sn-sheet .sn-group li{margin:0 0 10px;line-height:1.35}\
 .sn-sheet .sn-extra a{display:block;font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;padding:14px 0}\
 .site-nav :focus-visible,.sn-sheet :focus-visible{outline:2px solid var(--acc,#d1a24e);outline-offset:3px}\
 @media (max-width:860px),(hover:none){.sn-list{display:none}.sn-menu{display:block}}\
@@ -89,14 +102,29 @@ body.has-nav:not(.nav-home){padding-top:56px}\
   }
   var bar = document.createElement('nav');
   bar.className = 'site-nav'; bar.setAttribute('aria-label', 'Site');
-  bar.innerHTML = '<a class="sn-mark" href="' + url('index.html') + '">Life by design</a>' +
+  // the mark: a white dot at the left edge with seven rings rippling out from
+  // it, each a little further out than the last. Only the slice of each ring
+  // that falls inside the bar shows.
+  var rings = '', rr = 0;
+  for (var k = 1; k <= 7; k++) {
+    rr += 9 + k * 4.5;                                    // gaps widen as they go out
+    rings += '<circle class="sn-ring" cx="22" cy="28" r="' + rr.toFixed(1) + '" style="--o:' + (.55 - k * .06).toFixed(2) +
+      ';animation-delay:' + (k * .35).toFixed(2) + 's"/>';
+  }
+  var mark = '<a class="sn-mark" href="' + url('index.html') + '" aria-label="Life by design, home">' +
+    '<svg viewBox="0 0 220 56" preserveAspectRatio="xMinYMid slice" aria-hidden="true">' + rings +
+    '<circle cx="22" cy="28" r="4.5" fill="#fff"/></svg></a>';
+  var grid = '', xs = [12, 20, 28];
+  xs.forEach(function (x) { xs.forEach(function (y) { grid += 'M' + (x - 2.5) + ',' + y + 'h5M' + x + ',' + (y - 2.5) + 'v5'; }); });
+  var icon = '<svg viewBox="0 0 40 40" aria-hidden="true"><path class="grid" d="' + grid + '"/><path class="x" d="M13,13 L27,27 M27,13 L13,27"/></svg>';
+  bar.innerHTML = mark +
     '<ul class="sn-list">' + NAV.map(function (s, i) {
       return '<li class="sn-item" style="--acc:' + s.accent + '"><a class="sn-top" href="' + url(s.href) + '" aria-haspopup="true" aria-expanded="false" aria-controls="sn-p' + i + '"' +
         (isHere(s.href) ? ' aria-current="page"' : '') + '>' + esc(s.name) + ' <span class="car" aria-hidden="true">&#9662;</span></a>' +
         '<div class="sn-panel" id="sn-p' + i + '">' + s.groups.map(function (g) { return groupHTML(g); }).join('') +
         '<a class="sn-all" href="' + url(s.href) + '">All of ' + esc(s.name) + ' &rarr;</a></div></li>';
     }).join('') + EXTRA.map(function (e) { return '<li><a class="sn-top" href="' + url(e[1]) + '">' + e[0] + '</a></li>'; }).join('') + '</ul>' +
-    '<button class="sn-menu" type="button" aria-expanded="false" aria-controls="sn-sheet">Menu</button>';
+    '<button class="sn-menu" type="button" aria-expanded="false" aria-controls="sn-sheet" aria-label="Menu">' + icon + '</button>';
   var sheet = document.createElement('div');
   sheet.className = 'sn-sheet'; sheet.id = 'sn-sheet';
   sheet.innerHTML = NAV.map(function (s) {
@@ -109,10 +137,19 @@ body.has-nav:not(.nav-home){padding-top:56px}\
   if (isHome) document.body.classList.add('nav-home');
 
   // hover / focus opens a sphere's panel; a short delay stops it flickering shut on the way in
+  // a panel hangs from the left of its item and runs right; if that would
+  // pass the right edge of the window it shifts left just enough to fit
+  function fit(item) {
+    var panel = item.querySelector('.sn-panel'), ir = item.getBoundingClientRect(), pad = 12;
+    var w = Math.min(panel.offsetWidth, innerWidth - 2 * pad), left = -28;
+    if (ir.left + left < pad) left = pad - ir.left;
+    if (ir.left + left + w > innerWidth - pad) left = innerWidth - pad - w - ir.left;
+    panel.style.setProperty('--px', left + 'px');
+  }
   [].forEach.call(bar.querySelectorAll('.sn-item'), function (item) {
     var t, top = item.querySelector('.sn-top');
     var open = function () { clearTimeout(t); [].forEach.call(bar.querySelectorAll('.sn-item.open'), function (o) { if (o !== item) { o.classList.remove('open'); o.querySelector('.sn-top').setAttribute('aria-expanded', 'false'); } });
-      item.classList.add('open'); top.setAttribute('aria-expanded', 'true'); };
+      fit(item); item.classList.add('open'); top.setAttribute('aria-expanded', 'true'); };
     var close = function () { t = setTimeout(function () { item.classList.remove('open'); top.setAttribute('aria-expanded', 'false'); }, 160); };
     item.addEventListener('mouseenter', open); item.addEventListener('mouseleave', close);
     item.addEventListener('focusin', open);
@@ -124,10 +161,10 @@ body.has-nav:not(.nav-home){padding-top:56px}\
   var btn = bar.querySelector('.sn-menu');
   btn.addEventListener('click', function () {
     var o = !sheet.classList.contains('open');
-    sheet.classList.toggle('open', o); btn.setAttribute('aria-expanded', o); btn.textContent = o ? 'Close' : 'Menu';
+    sheet.classList.toggle('open', o); btn.setAttribute('aria-expanded', o); btn.setAttribute('aria-label', o ? 'Close menu' : 'Menu');
     document.documentElement.style.overflow = o ? 'hidden' : '';
   });
-  sheet.addEventListener('click', function (e) { if (e.target.closest('a')) { sheet.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); btn.textContent = 'Menu'; document.documentElement.style.overflow = ''; } });
+  sheet.addEventListener('click', function (e) { if (e.target.closest('a')) { sheet.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-label', 'Menu'); document.documentElement.style.overflow = ''; } });
 
   // home: clear over the hero, solid once you've scrolled into the page
   if (isHome) {
