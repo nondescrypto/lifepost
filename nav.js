@@ -1,0 +1,138 @@
+/* Site navigation, shared by every page. Each page loads this file with a
+   relative path (nav.js, ../nav.js); the links are resolved against this
+   file's own location, so they work from any depth and from file:// too.
+
+   Desktop: a slim bar fixed to the top. Hovering (or focusing) a sphere drops
+   a panel with all of its topics; clicking a sphere, group or topic goes to
+   that page. Touch screens and narrow windows get a Menu button that opens
+   the same links full-screen. On the home page the bar is transparent over
+   the hero and firms up once you scroll. */
+(function () {
+  'use strict';
+  var script = document.currentScript;
+  var root = new URL('.', script.src);
+  var url = function (href) { return new URL(href, root).href; };
+
+  var NAV = [
+    {name: 'Self Work', href: 'self-work.html', accent: '#d1a24e', groups: [
+      {name: 'Mind', href: 'self-work/mind.html', items: [['Meditation', 'self-work/mind.html#meditation']]},
+      {name: 'Body', href: 'self-work/body.html', items: [['Ayurveda', 'self-work/body.html#ayurveda'], ['Chinese herbs', 'self-work/body.html#chinese-herbs']]},
+      {name: 'Path', href: 'self-work/path.html', items: [['Astrology', 'self-work/astrology.html'], ['Human Design', 'self-work/human-design.html'],
+        ['Enneagram', 'self-work/enneagram.html'], ['Tarot', 'self-work/tarot.html']]}
+    ]},
+    {name: 'Ground Work', href: 'ground-work.html', accent: '#7c9a6a', groups: [
+      {name: 'Energy', href: 'ground-work/energy.html', items: [['Water Conservation', 'ground-work/energy.html#water-conservation'], ['Energy Sovereignty', 'ground-work/energy.html#energy-sovereignty']]},
+      {name: 'Land', href: 'ground-work/land.html', items: [['Permaculture Design', 'ground-work/land.html#permaculture-design'], ['Forest Regeneration', 'ground-work/land.html#forest-regeneration']]},
+      {name: 'Shelter', href: 'ground-work/shelter.html', items: [['Tiny Home Architecture', 'ground-work/shelter.html#tiny-home-architecture'], ['Mobile Home Creations', 'ground-work/shelter.html#mobile-home-creations']]}
+    ]},
+    {name: 'World Work', href: 'world-work.html', accent: '#8193d0', groups: [
+      {name: 'Community', href: 'world-work/community.html', items: [['Village Networks', 'world-work/community.html#village-networks'], ['Parallel Systems', 'world-work/community.html#parallel-systems']]},
+      {name: 'Technology', href: 'world-work/technology.html', items: [['Blockchain Technology', 'world-work/technology.html#blockchain-technology'], ['Artificial Intelligence', 'world-work/technology.html#artificial-intelligence']]},
+      {name: 'Exchange', href: 'world-work/exchange.html', items: [['Circular Economies', 'world-work/exchange.html#circular-economies'], ['Markets & Trading', 'world-work/exchange.html#markets-trading']]}
+    ]}
+  ];
+  var EXTRA = [['Writing', 'index.html#writing'], ['Connect', 'index.html#connect']];
+
+  var esc = function (s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;'); };
+  var here = location.pathname.replace(/\/index\.html$/, '/');
+  var isHere = function (href) { var p = new URL(href, root).pathname.replace(/\/index\.html$/, '/'); return p === here; };
+  var isHome = isHere('index.html');
+
+  var css = '\
+.site-nav{position:fixed;top:0;left:0;right:0;z-index:50;height:56px;display:flex;align-items:center;justify-content:space-between;\
+  padding:0 clamp(16px,3vw,32px);font-family:ui-sans-serif,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:#e9e3d6;\
+  background:rgba(10,10,11,.86);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid rgba(242,239,233,.1);\
+  transition:background .4s,border-color .4s}\
+.site-nav.clear{background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none;border-color:transparent}\
+.site-nav a,.sn-sheet a{color:inherit;text-decoration:none}\
+.sn-sheet{color:#e9e3d6;scrollbar-color:rgba(242,239,233,.2) transparent}\
+.sn-mark{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;font-size:1.15rem;letter-spacing:.01em;white-space:nowrap}\
+.sn-list{list-style:none;margin:0;padding:0;display:flex;align-items:center;gap:clamp(14px,2.4vw,30px)}\
+.sn-top{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;opacity:.8;padding:20px 0;display:inline-flex;align-items:center;gap:6px;transition:opacity .2s,color .2s}\
+.sn-top:hover,.sn-item:focus-within .sn-top,.sn-item.open .sn-top,.sn-top[aria-current]{opacity:1;color:var(--acc,#e9e3d6)}\
+.sn-top .car{font-size:.6rem;opacity:.6;transition:transform .25s}\
+.sn-item.open .car{transform:rotate(180deg)}\
+.sn-item{position:relative}\
+.sn-panel{position:absolute;top:100%;right:-24px;min-width:520px;display:grid;grid-template-columns:repeat(3,1fr);gap:22px 28px;\
+  padding:24px 28px 22px;background:rgba(14,14,16,.97);border:1px solid rgba(242,239,233,.12);border-top:2px solid var(--acc);\
+  box-shadow:0 18px 40px rgba(0,0,0,.55);opacity:0;visibility:hidden;transform:translateY(-6px);\
+  transition:opacity .2s,transform .2s,visibility .2s}\
+.sn-item.open .sn-panel{opacity:1;visibility:visible;transform:none}\
+.sn-group h3{margin:0 0 8px;font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;font-weight:500}\
+.sn-group h3 a{color:var(--acc)}\
+.sn-group ul{list-style:none;margin:0;padding:0}\
+.sn-group li{margin:0 0 6px}\
+.sn-group li a,.sn-all{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;font-size:1rem;opacity:.85;transition:opacity .2s,color .2s}\
+.sn-group li a:hover,.sn-group li a[aria-current]{opacity:1;color:var(--acc)}\
+.sn-all{grid-column:1/-1;font-family:inherit;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--acc);\
+  border-top:1px solid rgba(242,239,233,.1);padding-top:14px}\
+.sn-menu{display:none;font:inherit;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:inherit;background:none;\
+  border:1px solid rgba(242,239,233,.3);padding:8px 14px;cursor:pointer}\
+.sn-sheet{position:fixed;inset:56px 0 0;z-index:49;background:#0a0a0b;overflow-y:auto;padding:24px 24px 48px;display:none}\
+.sn-sheet.open{display:block}\
+.sn-sheet section{border-bottom:1px solid rgba(242,239,233,.1);padding:18px 0}\
+.sn-sheet .sn-sphere{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;font-size:1.7rem;color:var(--acc);display:block;margin-bottom:10px}\
+.sn-sheet .sn-groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}\
+.sn-sheet .sn-extra a{display:block;font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;padding:14px 0}\
+.site-nav :focus-visible,.sn-sheet :focus-visible{outline:2px solid var(--acc,#d1a24e);outline-offset:3px}\
+@media (max-width:860px),(hover:none){.sn-list{display:none}.sn-menu{display:block}}\
+@media (min-width:861px) and (hover:hover){.sn-sheet{display:none !important}}\
+body.has-nav:not(.nav-home){padding-top:56px}\
+@media (prefers-reduced-motion:reduce){.sn-panel,.site-nav,.sn-top,.car{transition:none}}';
+
+  var style = document.createElement('style'); style.textContent = css; document.head.appendChild(style);
+
+  function groupHTML(g, acc) {
+    return '<div class="sn-group"><h3><a href="' + url(g.href) + '"' + (isHere(g.href) ? ' aria-current="page"' : '') + '>' + esc(g.name) + '</a></h3><ul>' +
+      g.items.map(function (it) { return '<li><a href="' + url(it[1]) + '"' + (isHere(it[1]) ? ' aria-current="page"' : '') + '>' + esc(it[0]) + '</a></li>'; }).join('') +
+      '</ul></div>';
+  }
+  var bar = document.createElement('nav');
+  bar.className = 'site-nav'; bar.setAttribute('aria-label', 'Site');
+  bar.innerHTML = '<a class="sn-mark" href="' + url('index.html') + '">Life by design</a>' +
+    '<ul class="sn-list">' + NAV.map(function (s, i) {
+      return '<li class="sn-item" style="--acc:' + s.accent + '"><a class="sn-top" href="' + url(s.href) + '" aria-haspopup="true" aria-expanded="false" aria-controls="sn-p' + i + '"' +
+        (isHere(s.href) ? ' aria-current="page"' : '') + '>' + esc(s.name) + ' <span class="car" aria-hidden="true">&#9662;</span></a>' +
+        '<div class="sn-panel" id="sn-p' + i + '">' + s.groups.map(function (g) { return groupHTML(g); }).join('') +
+        '<a class="sn-all" href="' + url(s.href) + '">All of ' + esc(s.name) + ' &rarr;</a></div></li>';
+    }).join('') + EXTRA.map(function (e) { return '<li><a class="sn-top" href="' + url(e[1]) + '">' + e[0] + '</a></li>'; }).join('') + '</ul>' +
+    '<button class="sn-menu" type="button" aria-expanded="false" aria-controls="sn-sheet">Menu</button>';
+  var sheet = document.createElement('div');
+  sheet.className = 'sn-sheet'; sheet.id = 'sn-sheet';
+  sheet.innerHTML = NAV.map(function (s) {
+    return '<section style="--acc:' + s.accent + '"><a class="sn-sphere" href="' + url(s.href) + '">' + esc(s.name) + '</a><div class="sn-groups">' +
+      s.groups.map(function (g) { return groupHTML(g); }).join('') + '</div></section>';
+  }).join('') + '<div class="sn-extra">' + EXTRA.map(function (e) { return '<a href="' + url(e[1]) + '">' + e[0] + '</a>'; }).join('') + '</div>';
+  document.body.insertBefore(sheet, document.body.firstChild);
+  document.body.insertBefore(bar, document.body.firstChild);
+  document.body.classList.add('has-nav');
+  if (isHome) document.body.classList.add('nav-home');
+
+  // hover / focus opens a sphere's panel; a short delay stops it flickering shut on the way in
+  [].forEach.call(bar.querySelectorAll('.sn-item'), function (item) {
+    var t, top = item.querySelector('.sn-top');
+    var open = function () { clearTimeout(t); [].forEach.call(bar.querySelectorAll('.sn-item.open'), function (o) { if (o !== item) { o.classList.remove('open'); o.querySelector('.sn-top').setAttribute('aria-expanded', 'false'); } });
+      item.classList.add('open'); top.setAttribute('aria-expanded', 'true'); };
+    var close = function () { t = setTimeout(function () { item.classList.remove('open'); top.setAttribute('aria-expanded', 'false'); }, 160); };
+    item.addEventListener('mouseenter', open); item.addEventListener('mouseleave', close);
+    item.addEventListener('focusin', open);
+    item.addEventListener('focusout', function (e) { if (!item.contains(e.relatedTarget)) close(); });
+    item.addEventListener('keydown', function (e) { if (e.key === 'Escape') { item.classList.remove('open'); top.setAttribute('aria-expanded', 'false'); top.focus(); } });
+  });
+
+  // the Menu button (touch and narrow screens)
+  var btn = bar.querySelector('.sn-menu');
+  btn.addEventListener('click', function () {
+    var o = !sheet.classList.contains('open');
+    sheet.classList.toggle('open', o); btn.setAttribute('aria-expanded', o); btn.textContent = o ? 'Close' : 'Menu';
+    document.documentElement.style.overflow = o ? 'hidden' : '';
+  });
+  sheet.addEventListener('click', function (e) { if (e.target.closest('a')) { sheet.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); btn.textContent = 'Menu'; document.documentElement.style.overflow = ''; } });
+
+  // home: clear over the hero, solid once you've scrolled into the page
+  if (isHome) {
+    var hero = document.querySelector('.hero');
+    var tone = function () { bar.classList.toggle('clear', scrollY < (hero ? hero.offsetHeight * .6 : 40) && !sheet.classList.contains('open')); };
+    addEventListener('scroll', tone, {passive: true}); btn.addEventListener('click', tone); tone();
+  }
+})();
