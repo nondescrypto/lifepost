@@ -49,6 +49,73 @@
   .k-soft{color:#7d93d6} .k-hard{color:#d0694a} .k-neutral{color:var(--air)} .k-minor{color:var(--earth)}
   .legend{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:center;font-size:.82rem;opacity:.8;margin-top:12px}
 
+  /* system selector */
+  .tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:8px 0 28px}
+  .tabs button{font:inherit;font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;background:none;color:var(--paper);
+    border:1px solid var(--hair);padding:10px 18px;cursor:pointer}
+  .tabs button:hover{border-color:var(--accent)}
+  .tabs button[aria-selected="true"]{border-color:var(--accent);color:var(--accent)}
+  .view[hidden]{display:none}
+  .view-note{text-align:center;font-size:.85rem;opacity:.7;margin:0 0 20px}
+  .dim{opacity:.6} .small{font-size:.85rem}
+  .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:0 0 28px}
+  .facts div{border:1px solid var(--hair);background:var(--panel);padding:14px 16px}
+  .facts b{display:block;font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;opacity:.6;font-weight:500;margin-bottom:4px}
+  .facts span{font-family:var(--serif);font-size:1.15rem}
+  .facts small{display:block;font-family:var(--sans);font-size:.78rem;opacity:.65}
+  .tbl tr.hl td{color:var(--accent)}
+  .pending{border:1px dashed var(--hair);padding:48px 24px;text-align:center}
+  .pending h3{font-family:var(--serif);font-weight:500;font-size:1.5rem;margin:0 0 8px;color:var(--accent)}
+
+  /* Vedic: South Indian charts */
+  .si-pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
+  .si-pair figure{margin:0}
+  .si-pair figcaption{text-align:center;font-size:.82rem;opacity:.65;margin-top:8px}
+  .si-chart{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(4,1fr);aspect-ratio:1;
+    border:1px solid rgba(242,239,233,.4);background:var(--panel)}
+  .si-cell{border:1px solid var(--hair);padding:5px 6px;display:flex;flex-direction:column;gap:1px;font-size:.78rem;overflow:hidden;position:relative}
+  .si-cell.lagna{background:rgba(209,162,78,.1);
+    background-image:linear-gradient(to top right,transparent calc(50% - 1px),rgba(209,162,78,.45) 50%,transparent calc(50% + 1px))}
+  .si-sign{font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;opacity:.5;margin-bottom:2px}
+  .si-p{white-space:nowrap}
+  .si-p.asc{color:var(--accent);font-weight:600}
+  .si-center{grid-row:2/4;grid-column:2/4;display:flex;align-items:center;justify-content:center;text-align:center;
+    font-family:var(--serif);font-size:1.3rem;color:var(--accent);line-height:1.2}
+  .si-center small{font-family:var(--sans);font-size:.72rem;letter-spacing:.14em;opacity:.7;color:var(--paper)}
+  .dasha details{border-bottom:1px solid var(--hair)}
+  .dasha summary{display:flex;justify-content:space-between;gap:12px;padding:8px 4px;cursor:pointer;font-size:.92rem}
+  .dasha details.cur > summary{color:var(--accent)}
+  .dasha ul{list-style:none;margin:0 0 8px;padding:0 0 0 18px}
+  .dasha li{display:flex;justify-content:space-between;gap:12px;font-size:.85rem;padding:3px 4px;opacity:.8}
+  .dasha li.cur{color:var(--accent);opacity:1}
+
+  /* Bazi */
+  .wood{color:#8fb07a} .fire{color:#d3734a} .earth{color:#c9a46e} .metal{color:#d8d2c4} .water{color:#7d93d6}
+  .bg-wood{background:#8fb07a} .bg-fire{background:#d3734a} .bg-earth{background:#c9a46e} .bg-metal{background:#d8d2c4} .bg-water{background:#7d93d6}
+  .bazi-controls{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:center;align-items:center;margin-bottom:12px;font-size:.85rem}
+  .bazi-controls label{display:flex;align-items:center;gap:8px}
+  .bazi-controls select{font:inherit;background:var(--panel);color:var(--paper);border:1px solid var(--hair);padding:6px 8px;color-scheme:dark}
+  .pillars{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  .pillar{border:1px solid var(--hair);background:var(--panel);padding:16px 10px;text-align:center}
+  .pillar.day{border-color:var(--accent)}
+  .pillar.empty{display:flex;flex-direction:column;justify-content:center;opacity:.6}
+  .p-name{font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;opacity:.6}
+  .p-god{font-size:.78rem;opacity:.8;margin:6px 0 4px;min-height:1.2em}
+  .pillar.day .p-god{color:var(--accent)}
+  .p-char{font-size:clamp(2rem,6vw,2.8rem);line-height:1.15;font-family:"Noto Serif CJK SC","Songti SC","SimSun",serif}
+  .p-sub{font-size:.7rem;opacity:.65;margin-bottom:8px}
+  .p-hidden{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;border-top:1px solid var(--hair);padding-top:8px}
+  .p-hidden span{font-size:1.1rem;display:flex;flex-direction:column;align-items:center}
+  .p-hidden small{font-size:.58rem;color:var(--paper);opacity:.6;max-width:6em;line-height:1.2}
+  .dm{font-size:1rem} .dm .p-char{font-size:2rem;vertical-align:middle}
+  .luck{display:grid;grid-template-columns:repeat(auto-fit,minmax(78px,1fr));gap:8px;margin-top:8px}
+  .luck div{border:1px solid var(--hair);padding:8px 4px;display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center}
+  .luck div.cur{border-color:var(--accent)}
+  .luck .la{font-size:.7rem;opacity:.7} .luck .ly{font-size:.7rem;opacity:.5}
+  .luck .lc{font-size:1.5rem;line-height:1.1;font-family:"Noto Serif CJK SC","Songti SC","SimSun",serif}
+  .luck .lg{font-size:.6rem;opacity:.6;line-height:1.2}
+  @media (max-width:560px){ .pillars{grid-template-columns:repeat(2,1fr)} }
+
   /* reading guide + signs */
   .guide{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
   .guide .section ul{display:block}
@@ -98,7 +165,7 @@
         <label class="field"><span>Time zone</span><select id="tz"></select></label>
       </div>
     </details>
-    <label class="field"><span>House system</span>
+    <label class="field"><span>House system (tropical)</span>
       <select id="hs">
         <option value="placidus">Placidus</option>
         <option value="koch">Koch</option>
@@ -115,6 +182,13 @@
 
   <section class="results" id="results" hidden aria-live="polite">
     <div class="summary" id="summary"></div>
+    <div class="tabs" role="tablist" aria-label="Astrological system">
+      <button type="button" role="tab" data-view="tropical" aria-controls="view-tropical">Tropical</button>
+      <button type="button" role="tab" data-view="vedic" aria-controls="view-vedic">Vedic</button>
+      <button type="button" role="tab" data-view="bazi" aria-controls="view-bazi">Bazi</button>
+      <button type="button" role="tab" data-view="synthesis" aria-controls="view-synthesis">Synthesis</button>
+    </div>
+    <div class="view" id="view-tropical" role="tabpanel">
     <div class="big3" id="big3"></div>
     <div class="wheel-wrap"><svg class="wheel" id="wheel" viewBox="-40 -40 720 720" role="img" aria-label="Birth chart wheel"></svg></div>
     <p class="note" id="chartNote"></p>
@@ -129,6 +203,13 @@
       <div class="tbl"><h4>Elements &amp; modes</h4><div class="balance" id="balance"></div></div>
     </div>
     <div class="tables"><div class="tbl grid-aspects"><h4>Aspects</h4><table id="aspectGrid"></table></div></div>
+    </div>
+    <div class="view" id="view-vedic" role="tabpanel" hidden></div>
+    <div class="view" id="view-bazi" role="tabpanel" hidden></div>
+    <div class="view" id="view-synthesis" role="tabpanel" hidden>
+      <div class="pending"><h3>Synthesis: pending</h3>
+        <p class="dim">This view will bring the Tropical, Vedic and Bazi readings together. It is not built yet.</p></div>
+    </div>
   </section>
 
   <h2 class="part" id="reading">Reading a chart</h2>
@@ -189,6 +270,9 @@
 <script src="astrology/chart.js"></script>
 <script src="astrology/cities.js"></script>
 <script src="astrology/place-search.js"></script>
+<script src="astrology/vedic.js"></script>
+<script src="astrology/bazi.js"></script>
+<script src="astrology/views.js"></script>
 <script>
 (() => {
   const C = window.AstroChart;
@@ -265,13 +349,48 @@
     if (inp.error) return;
     const {utc, offset} = C.localToUtc(inp.y, inp.mo, inp.d, inp.h, inp.mi, inp.tz);
     const chart = C.compute({utc, lat: inp.lat, lon: inp.lon, houseSystem: inp.hs, timeKnown: inp.timeKnown});
+    state.inp = inp; state.utc = utc; state.offset = offset; state.chart = chart;
     render(chart, inp, offset);
-    if (updateUrl){
-      const q = new URLSearchParams({d: inp.date, t: inp.timeKnown ? inp.time : 'unknown', lat: inp.lat, lon: inp.lon, tz: inp.tz, p: inp.label, hs: inp.hs});
-      if (inp.name) q.set('n', inp.name);
-      history.replaceState(null, '', '?' + q + '#chart');
-    }
+    window.AstroViews.renderVedic($('view-vedic'), window.Vedic.compute(chart), {timeKnown: inp.timeKnown});
+    renderBazi();
+    showView(state.view);
+    if (updateUrl) saveUrl();
     $('copyLink').hidden = false;
+  }
+
+  /* ---------- system selector ---------- */
+  const state = {view: 'tropical', sex: '', trueSolar: false, ziAt23: true};
+  const VIEWS = ['tropical', 'vedic', 'bazi', 'synthesis'];
+  function showView(v){
+    state.view = VIEWS.includes(v) ? v : 'tropical';
+    document.querySelectorAll('.tabs [role="tab"]').forEach(b => b.setAttribute('aria-selected', b.dataset.view === state.view));
+    VIEWS.forEach(k => { $('view-' + k).hidden = k !== state.view; });
+  }
+  document.querySelectorAll('.tabs [role="tab"]').forEach(b => b.addEventListener('click', () => { showView(b.dataset.view); saveUrl(); }));
+  function renderBazi(){
+    const {inp, utc, offset} = state;
+    const b = window.Bazi.compute({utc, offsetMin: offset, lon: inp.lon, timeKnown: inp.timeKnown,
+      trueSolar: state.trueSolar, ziAt23: state.ziAt23, sex: state.sex});
+    window.AstroViews.renderBazi($('view-bazi'), b, {timeKnown: inp.timeKnown, trueSolar: state.trueSolar, ziAt23: state.ziAt23, sex: state.sex});
+  }
+  $('view-bazi').addEventListener('change', e => {
+    const o = e.target.dataset.opt;
+    if (o === 'sex') state.sex = e.target.value;
+    else if (o === 'trueSolar') state.trueSolar = e.target.checked;
+    else if (o === 'zi') state.ziAt23 = e.target.value === '23';
+    else return;
+    renderBazi(); saveUrl();
+  });
+  function saveUrl(){
+    const inp = state.inp;
+    if (!inp) return;
+    const q = new URLSearchParams({d: inp.date, t: inp.timeKnown ? inp.time : 'unknown', lat: inp.lat, lon: inp.lon, tz: inp.tz, p: inp.label, hs: inp.hs});
+    if (inp.name) q.set('n', inp.name);
+    if (state.view !== 'tropical') q.set('view', state.view);
+    if (state.sex) q.set('sex', state.sex);
+    if (state.trueSolar) q.set('tst', '1');
+    if (!state.ziAt23) q.set('zi', '0');
+    history.replaceState(null, '', '?' + q + '#chart');
   }
   $('copyLink').addEventListener('click', async () => {
     try { await navigator.clipboard.writeText(location.href); $('copyLink').textContent = 'Link copied'; }
@@ -437,6 +556,10 @@
     if (q.get('t') === 'unknown'){ $('noTime').checked = true; $('time').disabled = true; } else if (q.get('t')) $('time').value = q.get('t');
     if (q.get('n')) $('name').value = q.get('n');
     if (q.get('hs')) $('hs').value = q.get('hs');
+    if (q.get('view')) state.view = q.get('view');
+    if (q.get('sex') === 'm' || q.get('sex') === 'f') state.sex = q.get('sex');
+    state.trueSolar = q.get('tst') === '1';
+    state.ziAt23 = q.get('zi') !== '0';
     const lat = parseFloat(q.get('lat')), lon = parseFloat(q.get('lon')), tz = q.get('tz');
     if (isFinite(lat) && isFinite(lon) && tz) setPlace({label: q.get('p') || `${fmtLat(lat)}, ${fmtLon(lon)}`, lat, lon, tz});
     calculate(false);
