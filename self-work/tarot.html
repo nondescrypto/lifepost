@@ -51,13 +51,16 @@
   .result h2{font-family:var(--serif);font-weight:500;color:var(--accent);font-size:1.9rem;margin:0}
   .result p{margin:6px 0 0;opacity:.8}
   .result .cusp{font-size:.88rem;opacity:.65;max-width:56ch;margin:10px auto 0}
+  /* your card on its own, then the same number in the other three suits */
+  .main-card{width:min(393px,78vw);margin:0 auto 12px}
+  .kin-label{text-align:center;font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;opacity:.6;margin:40px 0 16px}
   .trio{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:720px;margin:0 auto}
-  .trio figure{margin:0;text-align:center;opacity:.4;transition:opacity .3s}
-  .trio figure.yours{opacity:1}
-  .trio img{display:block;width:100%;aspect-ratio:1144/1919;object-fit:contain;background:var(--panel);border:1px solid var(--hair)}
-  .trio figure.yours img{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
-  .trio figcaption{font-family:var(--serif);margin-top:10px;font-size:1rem}
-  .trio figcaption small{display:block;font-family:var(--sans);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;opacity:.65;margin-top:3px}
+  .main-card figure, .trio figure{margin:0;text-align:center}
+  .trio figure{opacity:.75}
+  .main-card img, .trio img{display:block;width:100%;aspect-ratio:1144/1919;object-fit:contain;background:var(--panel);border:1px solid var(--hair)}
+  .main-card img{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+  .main-card figcaption, .trio figcaption{font-family:var(--serif);margin-top:10px;font-size:1rem}
+  .main-card figcaption small, .trio figcaption small{display:block;font-family:var(--sans);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;opacity:.65;margin-top:3px}
   details.table{margin:48px auto 0;max-width:720px;border-top:1px solid var(--hair);padding-top:20px}
   details.table summary{cursor:pointer;font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;opacity:.75}
   details.table table{width:100%;border-collapse:collapse;margin-top:16px;font-size:.9rem}
@@ -99,6 +102,8 @@
       <label>Day <select id="day"></select></label>
     </div>
     <div class="result" id="result" aria-live="polite"></div>
+    <div class="main-card" id="mainCard"></div>
+    <p class="kin-label" id="kinLabel"></p>
     <div class="trio" id="trio"></div>
     <details class="table">
       <summary>All 36 decans</summary>
@@ -255,11 +260,13 @@
       `<h2>${me.name}</h2>
        <p>${me.lord} · ${ORD[me.d]} decan of ${SIGNS[me.sign]} ${GLYPHS[me.sign]} · Sun at ${deg}°${String(min).padStart(2,'0')}′ ${SIGNS[me.sign]}</p>
        <p>${me.mode} ${me.element.toLowerCase()} → ${me.suit} ${MODES[me.sign % 3][1]}–${MODES[me.sign % 3][1] + 2}</p>${cusp}`;
-    document.getElementById('trio').innerHTML = [0,1,2].map(d => {
-      const c = decanInfo(me.sign * 3 + d);
-      return `<figure class="${d === me.d ? 'yours' : ''}"><img src="${c.src}" alt="${c.name}" decoding="async">
-        <figcaption>${c.name}<small>${d * 10}°–${d * 10 + 10}° · ${RANGES[c.k]}</small></figcaption></figure>`;
-    }).join('');
+    const figure = c => `<figure><img src="${c.src}" alt="${c.name}" decoding="async">
+        <figcaption>${c.name}<small>${GLYPHS[c.sign]} ${SIGNS[c.sign]} ${c.d * 10}°–${c.d * 10 + 10}° · ${RANGES[c.k]}</small></figcaption></figure>`;
+    document.getElementById('mainCard').innerHTML = figure(me);
+    // the same number in the other suits: each sits in one decan of another sign
+    const kin = Array.from({length: 36}, (_, j) => decanInfo(j)).filter(c => c.num === me.num && c.k !== me.k);
+    document.getElementById('kinLabel').textContent = `The other ${NUMWORD[me.num].toLowerCase()}s`;
+    document.getElementById('trio').innerHTML = kin.map(figure).join('');
     document.getElementById('decanRows').innerHTML = Array.from({length: 36}, (_, j) => {
       const c = decanInfo(j);
       return `<tr class="${c.d === 0 ? 'sign-start' : ''} ${j === k ? 'mine' : ''}"><td>${c.d === 0 ? GLYPHS[c.sign] + ' ' + SIGNS[c.sign] : ''}</td>
