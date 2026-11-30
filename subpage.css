@@ -1,7 +1,7 @@
-/* Shared styles for the sub-pages (self-work.html, home-work.html,
+/* Shared styles for the sub-pages (self-work.html, ground-work.html,
    world-work.html and the topic pages nested under them). Matches the
    dark line-art look of new-index.html. Set the accent per sphere with a
-   class on <body>: .self (gold), .home (sage), .world (indigo). */
+   class on <body>: .self (gold), .ground (sage), .world (indigo). */
 :root{
   --black:#0a0a0b; --panel:#111113; --line:#f2efe9; --paper:#e9e3d6;
   --gold:#d1a24e; --sage:#7c9a6a; --indigo:#5566a0; --clay:#a4522f;
@@ -11,7 +11,7 @@
   --accent:var(--gold);
 }
 body.self{--accent:var(--gold)}
-body.home{--accent:var(--sage)}
+body.ground{--accent:var(--sage)}
 body.world{--accent:var(--indigo)}
 
 *{box-sizing:border-box}

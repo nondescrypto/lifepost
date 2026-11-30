@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tarot · Life by design</title>
+<link rel="stylesheet" href="../subpage.css">
+<style>
+  .suits{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0 0 28px}
+  .suits button{font:inherit;font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;
+    background:none;color:var(--paper);border:1px solid var(--hair);padding:9px 16px;cursor:pointer;
+    transition:border-color .2s,color .2s}
+  .suits button:hover{border-color:var(--accent)}
+  .suits button[aria-pressed="true"]{border-color:var(--accent);color:var(--accent)}
+
+  .viewer{position:relative}
+  .strip{display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;
+    padding:4px calc(50% - min(160px,36vw)) 18px;scrollbar-width:thin;scrollbar-color:var(--hair) transparent}
+  .strip figure{flex:0 0 min(320px,72vw);margin:0;scroll-snap-align:center;text-align:center}
+  .strip img{display:block;width:100%;aspect-ratio:1144/1919;object-fit:contain;
+    background:var(--panel);border:1px solid var(--hair)}
+  .strip figcaption{font-family:var(--serif);font-size:1.05rem;margin-top:12px;opacity:.85}
+
+  .nav-btn{position:absolute;top:calc(50% - 40px);transform:translateY(-50%);
+    width:44px;height:44px;border-radius:50%;border:1px solid var(--hair);background:rgba(10,10,11,.8);
+    color:var(--paper);font-size:1.2rem;cursor:pointer;transition:border-color .2s}
+  .nav-btn:hover{border-color:var(--accent)}
+  .nav-btn.prev{left:0} .nav-btn.next{right:0}
+  .count{text-align:center;font-size:.78rem;letter-spacing:.18em;opacity:.55;margin:8px 0 72px}
+</style>
+</head>
+<body class="self">
+<nav class="wrap crumbs" aria-label="Breadcrumb"><a href="../index.html">Life by design</a> <span>/</span> <a href="../self-work.html">Self Work</a> <span>/</span> <a href="path.html">Path</a> <span>/</span> <span style="margin:0;opacity:.9">Tarot</span></nav>
+<header class="wrap page-head">
+  <h1>Tarot</h1>
+  <p class="lede">The Rider–Waite–Smith deck, 1910. Scroll through the cards.</p>
+</header>
+<main class="wrap">
+  <div class="suits" role="group" aria-label="Choose a set of cards">
+    <button type="button" data-set="major">Major Arcana</button>
+    <button type="button" data-set="Wands">Wands</button>
+    <button type="button" data-set="Cups">Cups</button>
+    <button type="button" data-set="Swords">Swords</button>
+    <button type="button" data-set="Pentacles">Pentacles</button>
+  </div>
+  <div class="viewer">
+    <div class="strip" id="strip" tabindex="0" aria-label="Cards"></div>
+    <button type="button" class="nav-btn prev" aria-label="Previous card">&larr;</button>
+    <button type="button" class="nav-btn next" aria-label="Next card">&rarr;</button>
+  </div>
+  <p class="count" id="count" aria-live="polite"></p>
+</main>
+<footer class="wrap"><a href="../index.html">← Life by design</a></footer>
+<script>
+  const BASE = 'tarot/rider-waite-smith/';
+  const PREFIX = 'RWS_Tarot_1910_-_';
+  const MAJOR = ['00_The_Fool','01_The_Magician','02_The_High_Priestess','03_The_Empress','04_The_Emperor',
+    '05_The_Hierophant','06_The_Lovers','07_The_Chariot','08_Strength','09_The_Hermit','10_Wheel_of_Fortune',
+    '11_Justice','12_The_Hanged_Man','13_Death','14_Temperance','15_The_Devil','16_The_Tower','17_The_Star',
+    '18_The_Moon','19_The_Sun','20_Judgement','21_The_World'];
+  const NUMS = ['Ace','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Page','Knight','Queen','King'];
+  const COURT = {1:'Ace',11:'Page',12:'Knight',13:'Queen',14:'King'};
+
+  function cards(set){
+    if (set === 'major') return MAJOR.map(f => {
+      const [n, ...name] = f.split('_');
+      return {src: BASE + 'major_arcana/' + PREFIX + f + '.png', title: `${+n} · ${name.join(' ')}`};
+    });
+    return NUMS.map((label, i) => {
+      const n = i + 1, nn = String(n).padStart(2, '0');
+      const file = `${set}_${nn}` + (COURT[n] ? `_(${COURT[n]})` : '');
+      return {src: BASE + 'minor_arcana/' + PREFIX + file + '.png', title: `${label} of ${set}`};
+    });
+  }
+
+  const strip = document.getElementById('strip');
+  const count = document.getElementById('count');
+  const buttons = document.querySelectorAll('.suits button');
+  let list = [];
+
+  function show(set){
+    list = cards(set);
+    buttons.forEach(b => b.setAttribute('aria-pressed', b.dataset.set === set));
+    strip.innerHTML = list.map(c =>
+      `<figure><img src="${c.src}" alt="${c.title}" loading="lazy" decoding="async"><figcaption>${c.title}</figcaption></figure>`
+    ).join('');
+    strip.scrollLeft = 0;
+    updateCount();
+    history.replaceState(null, '', '#' + set.toLowerCase());
+  }
+
+  function current(){
+    const figs = strip.children, mid = strip.scrollLeft + strip.clientWidth / 2;
+    let best = 0, dist = Infinity;
+    for (let i = 0; i < figs.length; i++){
+      const f = figs[i], d = Math.abs(f.offsetLeft + f.offsetWidth / 2 - mid);
+      if (d < dist){ dist = d; best = i; }
+    }
+    return best;
+  }
+  function go(i){
+    const f = strip.children[Math.max(0, Math.min(list.length - 1, i))];
+    if (f) strip.scrollTo({left: f.offsetLeft + f.offsetWidth / 2 - strip.clientWidth / 2, behavior: 'smooth'});
+  }
+  function updateCount(){ count.textContent = list.length ? `${current() + 1} / ${list.length}` : ''; }
+
+  buttons.forEach(b => b.addEventListener('click', () => show(b.dataset.set)));
+  document.querySelector('.prev').addEventListener('click', () => go(current() - 1));
+  document.querySelector('.next').addEventListener('click', () => go(current() + 1));
+  strip.addEventListener('scroll', () => requestAnimationFrame(updateCount), {passive: true});
+  document.addEventListener('keydown', e => {
+    if (e.target.closest('button') && (e.key === 'Enter' || e.key === ' ')) return;
+    if (e.key === 'ArrowRight'){ e.preventDefault(); go(current() + 1); }
+    if (e.key === 'ArrowLeft'){ e.preventDefault(); go(current() - 1); }
+  });
+
+  const fromHash = location.hash.slice(1);
+  const initial = [...buttons].map(b => b.dataset.set).find(s => s.toLowerCase() === fromHash) || 'major';
+  show(initial);
+</script>
+</body>
+</html>
