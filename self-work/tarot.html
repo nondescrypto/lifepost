@@ -6,6 +6,18 @@
 <title>Tarot · Life by design</title>
 <link rel="stylesheet" href="../subpage.css">
 <style>
+  body{--ratio:1144/1919}
+  /* deck selector: the two covers */
+  .decks{display:flex;justify-content:center;gap:20px;margin:0 0 28px}
+  .decks button{background:none;border:1px solid var(--hair);padding:10px 10px 8px;cursor:pointer;color:var(--paper);
+    font:inherit;display:flex;flex-direction:column;align-items:center;gap:8px;opacity:.6;transition:opacity .2s,border-color .2s}
+  .decks button:hover{opacity:.9}
+  .decks button[aria-pressed="true"]{opacity:1;border-color:var(--accent)}
+  .decks img{width:min(110px,32vw);aspect-ratio:2/3;object-fit:cover;display:block}
+  .decks span{font-size:.7rem;letter-spacing:.16em;text-transform:uppercase}
+  .decks button[aria-pressed="true"] span{color:var(--accent)}
+  .missing{display:flex;align-items:center;justify-content:center;background:var(--panel);border:1px dashed var(--hair);
+    font-size:.8rem;opacity:.6;text-align:center;padding:12px}
   .suits{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0 0 28px}
   .suits button{font:inherit;font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;
     background:none;color:var(--paper);border:1px solid var(--hair);padding:9px 16px;cursor:pointer;
@@ -25,7 +37,7 @@
   .strip figure{flex:0 0 var(--w);margin:0;scroll-snap-align:center;text-align:center;
     opacity:.4;transform:scale(.94);transition:opacity .3s,transform .3s}
   .strip figure.active{opacity:1;transform:none}
-  .strip img{display:block;width:100%;aspect-ratio:1144/1919;object-fit:contain;
+  .strip img{display:block;width:100%;aspect-ratio:var(--ratio);object-fit:contain;
     background:var(--panel);border:1px solid var(--hair)}
   .strip figcaption{font-family:var(--serif);font-size:1rem;margin-top:12px;opacity:.85}
 
@@ -57,7 +69,7 @@
   .trio{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:720px;margin:0 auto}
   .main-card figure, .trio figure{margin:0;text-align:center}
   .trio figure{opacity:.75}
-  .main-card img, .trio img{display:block;width:100%;aspect-ratio:1144/1919;object-fit:contain;background:var(--panel);border:1px solid var(--hair)}
+  .main-card img, .trio img, .missing{display:block;width:100%;aspect-ratio:var(--ratio);object-fit:contain;background:var(--panel);border:1px solid var(--hair)}
   .main-card img{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
   .main-card figcaption, .trio figcaption{font-family:var(--serif);margin-top:10px;font-size:1rem}
   .main-card figcaption small, .trio figcaption small{display:block;font-family:var(--sans);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;opacity:.65;margin-top:3px}
@@ -74,16 +86,14 @@
 <nav class="wrap crumbs" aria-label="Breadcrumb"><a href="../index.html">Life by design</a> <span>/</span> <a href="../self-work.html">Self Work</a> <span>/</span> <a href="path.html">Path</a> <span>/</span> <span style="margin:0;opacity:.9">Tarot</span></nav>
 <header class="wrap page-head">
   <h1>Tarot</h1>
-  <p class="lede">The Rider–Waite–Smith deck, 1910. Scroll through the cards, or find your own below.</p>
+  <p class="lede" id="lede"></p>
 </header>
 <main class="wrap">
-  <div class="suits" role="group" aria-label="Choose a set of cards">
-    <button type="button" data-set="major">Major Arcana</button>
-    <button type="button" data-set="Wands">Wands</button>
-    <button type="button" data-set="Cups">Cups</button>
-    <button type="button" data-set="Swords">Swords</button>
-    <button type="button" data-set="Pentacles">Pentacles</button>
+  <div class="decks" role="group" aria-label="Choose a deck">
+    <button type="button" data-deck="rws"><img src="tarot/rider-waite-smith/RWS_cover.jpeg" alt="" decoding="async"><span>Rider–Waite–Smith</span></button>
+    <button type="button" data-deck="crowley"><img src="tarot/crowley/Thot-X-BA_cover.png" alt="" decoding="async"><span>Crowley Thoth</span></button>
   </div>
+  <div class="suits" id="suits" role="group" aria-label="Choose a set of cards"></div>
   <div class="viewer">
     <div class="strip" id="strip" tabindex="0" aria-label="Cards"></div>
     <button type="button" class="nav-btn prev" aria-label="Previous card">&larr;</button>
@@ -95,7 +105,7 @@
   <div class="calc" id="decan">
     <h3>Your decan card</h3>
     <p class="intro">Each sign is split into three decans of ten degrees, and each decan is ruled by one of the numbered minor cards.
-      The suit is the sign's element (fire: Wands, air: Swords, water: Cups, earth: Pentacles). The numbers come from its mode
+      The suit is the sign's element (fire: Wands, air: Swords, water: Cups, earth: <span class="earthName">Pentacles</span>). The numbers come from its mode
       (cardinal: 2–4, fixed: 5–7, mutable: 8–10). Pick your birthday to find the card for the decan your sun was in.</p>
     <div class="bday">
       <label>Month <select id="month"></select></label>
@@ -117,39 +127,90 @@
 </main>
 <footer class="wrap"><a href="../index.html">← Life by design</a></footer>
 <script>
-  const BASE = 'tarot/rider-waite-smith/';
-  const PREFIX = 'RWS_Tarot_1910_-_';
-  const MAJOR = ['00_The_Fool','01_The_Magician','02_The_High_Priestess','03_The_Empress','04_The_Emperor',
+  /* ---------- decks ----------
+     Each deck lists its cards per set: 'major', 'wands', 'cups', 'swords' and 'earth'
+     (Pentacles in the Rider–Waite–Smith, Disks in the Thoth). Minor cards carry
+     num 1–10 for Ace–Ten and 11–14 for the court cards. */
+  const NUMS = ['Ace','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten'];
+  const SET_KEYS = ['major', 'wands', 'cups', 'swords', 'earth'];
+  const titleCase = s => s.replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
+
+  const RWS_MAJOR = ['00_The_Fool','01_The_Magician','02_The_High_Priestess','03_The_Empress','04_The_Emperor',
     '05_The_Hierophant','06_The_Lovers','07_The_Chariot','08_Strength','09_The_Hermit','10_Wheel_of_Fortune',
     '11_Justice','12_The_Hanged_Man','13_Death','14_Temperance','15_The_Devil','16_The_Tower','17_The_Star',
     '18_The_Moon','19_The_Sun','20_Judgement','21_The_World'];
-  const NUMS = ['Ace','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Page','Knight','Queen','King'];
-  const COURT = {1:'Ace',11:'Page',12:'Knight',13:'Queen',14:'King'};
+  const CROWLEY_FILES = {"major":["Thot-T-00_fool","Thot-T-01_magus","Thot-T-02_priestess","Thot-T-03_empress","Thot-T-04_emporer","Thot-T-05_hierophant","Thot-T-06_lovers","Thot-T-07_chariot","Thot-T-08_adjustment","Thot-T-09_hermit","Thot-T-10_fortune","Thot-T-11_lust","Thot-T-12_hanged-man","Thot-T-13_death","Thot-T-14_art","Thot-T-15_devil","Thot-T-16_tower","Thot-T-17_star","Thot-T-18_moon","Thot-T-19_sun","Thot-T-20_aeon","Thot-T-21_universe"],"wands":["Thot-W-02_dominion","Thot-W-03_virtue","Thot-W-04_completion","Thot-W-05_strife","Thot-W-06_victory","Thot-W-07_valour","Thot-W-08_swiftness","Thot-W-09_strength","Thot-W-0A","Thot-W-10_oppression","Thot-W-KN","Thot-W-PN","Thot-W-PS","Thot-W-QU"],"cups":["Thot-C-02_love","Thot-C-04_luxury","Thot-C-05_disappointment","Thot-C-06_pleasure","Thot-C-07_debauch","Thot-C-08_indolence","Thot-C-09_happiness","Thot-C-0A","Thot-C-10_satiety","Thot-C-KN","Thot-C-PN","Thot-C-PS","Thot-C-QU"],"swords":["Thot-S-02_peace","Thot-S-03_sorrow","Thot-S-04_truce","Thot-S-05_defeat","Thot-S-06_science","Thot-S-07_futility","Thot-S-08_interference","Thot-S-09_cruelty","Thot-S-0A","Thot-S-10_ruin","Thot-S-KN","Thot-S-PN","Thot-S-PS","Thot-S-QU"],"earth":["Thot-D-02_change","Thot-D-03_works","Thot-D-04_power","Thot-D-05_worry","Thot-D-06_success","Thot-D-07_failure","Thot-D-08_prudence","Thot-D-09_gain","Thot-D-0A","Thot-D-10_wealth","Thot-D-KN","Thot-D-PN","Thot-D-PS","Thot-D-QU"]};
+  const THOTH_MAJOR = ['The Fool','The Magus','The Priestess','The Empress','The Emperor','The Hierophant','The Lovers',
+    'The Chariot','Adjustment','The Hermit','Fortune','Lust','The Hanged Man','Death','Art','The Devil','The Tower',
+    'The Star','The Moon','The Sun','The Aeon','The Universe'];
+  const ROMAN = ['0','I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII','XIII','XIV','XV','XVI','XVII','XVIII','XIX','XX','XXI'];
 
-  function cards(set){
-    if (set === 'major') return MAJOR.map(f => {
-      const [n, ...name] = f.split('_');
-      return {src: BASE + 'major_arcana/' + PREFIX + f + '.png', title: `${+n} · ${name.join(' ')}`};
-    });
-    return NUMS.map((label, i) => {
-      const n = i + 1, nn = String(n).padStart(2, '0');
-      const file = `${set}_${nn}` + (COURT[n] ? `_(${COURT[n]})` : '');
-      return {src: BASE + 'minor_arcana/' + PREFIX + file + '.png', title: `${label} of ${set}`};
-    });
-  }
+  const DECKS = {
+    rws: {
+      lede: 'The Rider–Waite–Smith deck, drawn by Pamela Colman Smith for A. E. Waite, 1910.',
+      ratio: '1144/1919',
+      names: {major: 'Major Arcana', wands: 'Wands', cups: 'Cups', swords: 'Swords', earth: 'Pentacles'},
+      cards(set){
+        const base = 'tarot/rider-waite-smith/', pre = 'RWS_Tarot_1910_-_';
+        if (set === 'major') return RWS_MAJOR.map(f => {
+          const [n, ...name] = f.split('_');
+          return {src: `${base}major_arcana/${pre}${f}.png`, title: `${+n} · ${name.join(' ')}`};
+        });
+        const suit = this.names[set], COURT = {1: 'Ace', 11: 'Page', 12: 'Knight', 13: 'Queen', 14: 'King'};
+        return Array.from({length: 14}, (_, i) => {
+          const n = i + 1, file = `${suit}_${String(n).padStart(2, '0')}` + (COURT[n] ? `_(${COURT[n]})` : '');
+          return {num: n, src: `${base}minor_arcana/${suit.toLowerCase()}/${pre}${file}.png`,
+            title: `${n <= 10 ? NUMS[n - 1] : COURT[n]} of ${suit}`};
+        });
+      }
+    },
+    crowley: {
+      lede: 'The Thoth deck, painted by Lady Frieda Harris to Aleister Crowley\'s design, 1938–1943.',
+      ratio: '2180/3250',
+      names: {major: 'Major Arcana', wands: 'Wands', cups: 'Cups', swords: 'Swords', earth: 'Disks'},
+      cards(set){
+        const base = 'tarot/crowley/';
+        if (set === 'major') return CROWLEY_FILES.major.map((f, i) =>
+          ({src: `${base}major_arcana/${f}.png`, title: `${ROMAN[i]} · ${THOTH_MAJOR[i]}`}));
+        const suit = this.names[set], files = CROWLEY_FILES[set];
+        const COURT = {11: ['KN', 'Knight'], 12: ['QU', 'Queen'], 13: ['PN', 'Prince'], 14: ['PS', 'Princess']};
+        return Array.from({length: 14}, (_, i) => {
+          const n = i + 1;
+          const code = n === 1 ? '0A' : n <= 10 ? String(n).padStart(2, '0') : COURT[n][0];
+          const file = files.find(f => f.split('-')[2] === code || f.split('-')[2].startsWith(code + '_'));
+          const word = file && file.includes('_') ? ' · ' + titleCase(file.slice(file.indexOf('_') + 1)) : '';
+          return {num: n, src: file ? `${base}minor_arcana/${suit.toLowerCase()}/${file}.png` : null,
+            title: `${n <= 10 ? NUMS[n - 1] : COURT[n][1]} of ${suit}${word}`};
+        });
+      }
+    }
+  };
+  let deck = 'rws';
+  const cards = set => DECKS[deck].cards(set);
+  const cardImg = (c, lazy) => c.src
+    ? `<img src="${c.src}" alt="${c.title}" ${lazy ? 'loading="lazy" ' : ''}decoding="async">`
+    : `<div class="missing">Image not found for ${c.title}</div>`;
 
   const strip = document.getElementById('strip');
   const count = document.getElementById('count');
-  const buttons = document.querySelectorAll('.suits button');
-  let list = [];
+  const suitsEl = document.getElementById('suits');
+  let list = [], set = 'major';
 
-  function show(set, setHash = true){
-    buttons.forEach(b => b.setAttribute('aria-pressed', b.dataset.set === set));
-    if (setHash) history.replaceState(null, '', '#' + set.toLowerCase());
+  function setDeck(d){
+    deck = DECKS[d] ? d : 'rws';
+    const D = DECKS[deck];
+    document.querySelectorAll('.decks button').forEach(b => b.setAttribute('aria-pressed', b.dataset.deck === deck));
+    document.getElementById('lede').textContent = D.lede + ' Scroll through the cards, or find your own below.';
+    document.body.style.setProperty('--ratio', D.ratio);
+    document.querySelectorAll('.earthName').forEach(e => { e.textContent = D.names.earth; });
+    suitsEl.innerHTML = SET_KEYS.map(k => `<button type="button" data-set="${k}">${D.names[k]}</button>`).join('');
+  }
+  function show(s, setHash = true){
+    set = SET_KEYS.includes(s) ? s : 'major';
+    suitsEl.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.set === set));
+    if (setHash) history.replaceState(null, '', '#' + (deck === 'crowley' ? 'crowley-' : '') + set);
     list = cards(set);
-    strip.innerHTML = list.map(c =>
-      `<figure><img src="${c.src}" alt="${c.title}" loading="lazy" decoding="async"><figcaption>${c.title}</figcaption></figure>`
-    ).join('');
+    strip.innerHTML = list.map(c => `<figure>${cardImg(c, true)}<figcaption>${c.title}</figcaption></figure>`).join('');
     strip.scrollLeft = 0;
     updateCount();
   }
@@ -173,7 +234,10 @@
     count.textContent = list.length ? `${i + 1} / ${list.length}` : '';
   }
 
-  buttons.forEach(b => b.addEventListener('click', () => show(b.dataset.set)));
+  suitsEl.addEventListener('click', e => { const b = e.target.closest('button'); if (b) show(b.dataset.set); });
+  document.querySelectorAll('.decks button').forEach(b => b.addEventListener('click', () => {
+    setDeck(b.dataset.deck); show(set); renderDecan();
+  }));
   document.querySelector('.prev').addEventListener('click', () => go(current() - 1));
   document.querySelector('.next').addEventListener('click', () => go(current() + 1));
   strip.addEventListener('scroll', () => requestAnimationFrame(updateCount), {passive: true});
@@ -191,15 +255,15 @@
      about a day of the same date every year. */
   const SIGNS = ['Aries','Taurus','Gemini','Cancer','Leo','Virgo','Libra','Scorpio','Sagittarius','Capricorn','Aquarius','Pisces'];
   const GLYPHS = ['♈︎','♉︎','♊︎','♋︎','♌︎','♍︎','♎︎','♏︎','♐︎','♑︎','♒︎','♓︎'];
-  const ELEMENTS = [['Fire','Wands'],['Earth','Pentacles'],['Air','Swords'],['Water','Cups']];
+  const ELEMENTS = [['Fire','wands'],['Earth','earth'],['Air','swords'],['Water','cups']];
   const MODES = [['Cardinal',2],['Fixed',5],['Mutable',8]];
   const NUMWORD = {2:'Two',3:'Three',4:'Four',5:'Five',6:'Six',7:'Seven',8:'Eight',9:'Nine',10:'Ten'};
   // Golden Dawn titles for the decan cards
   const LORDS = {
-    Wands:{2:'Dominion',3:'Established Strength',4:'Perfected Work',5:'Strife',6:'Victory',7:'Valour',8:'Swiftness',9:'Great Strength',10:'Oppression'},
-    Cups:{2:'Love',3:'Abundance',4:'Blended Pleasure',5:'Loss in Pleasure',6:'Pleasure',7:'Illusionary Success',8:'Abandoned Success',9:'Material Happiness',10:'Perfected Success'},
-    Swords:{2:'Peace Restored',3:'Sorrow',4:'Rest from Strife',5:'Defeat',6:'Earned Success',7:'Unstable Effort',8:'Shortened Force',9:'Despair and Cruelty',10:'Ruin'},
-    Pentacles:{2:'Harmonious Change',3:'Material Works',4:'Earthly Power',5:'Material Trouble',6:'Material Success',7:'Success Unfulfilled',8:'Prudence',9:'Material Gain',10:'Wealth'}
+    wands:{2:'Dominion',3:'Established Strength',4:'Perfected Work',5:'Strife',6:'Victory',7:'Valour',8:'Swiftness',9:'Great Strength',10:'Oppression'},
+    cups:{2:'Love',3:'Abundance',4:'Blended Pleasure',5:'Loss in Pleasure',6:'Pleasure',7:'Illusionary Success',8:'Abandoned Success',9:'Material Happiness',10:'Perfected Success'},
+    swords:{2:'Peace Restored',3:'Sorrow',4:'Rest from Strife',5:'Defeat',6:'Earned Success',7:'Unstable Effort',8:'Shortened Force',9:'Despair and Cruelty',10:'Ruin'},
+    earth:{2:'Harmonious Change',3:'Material Works',4:'Earthly Power',5:'Material Trouble',6:'Material Success',7:'Success Unfulfilled',8:'Prudence',9:'Material Gain',10:'Wealth'}
   };
   const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
   const ORD = ['First','Second','Third'];
@@ -214,8 +278,9 @@
     const sign = Math.floor(k / 3), d = k % 3;
     const [element, suit] = ELEMENTS[sign % 4], [mode, base] = MODES[sign % 3];
     const num = base + d;
-    return {k, sign, d, element, suit, mode, num, name: `${NUMWORD[num]} of ${suit}`, lord: `Lord of ${LORDS[suit][num]}`,
-      src: cards(suit)[num - 1].src};
+    const card = cards(suit).find(c => c.num === num);
+    return {k, sign, d, element, suit: DECKS[deck].names[suit], mode, num, name: `${NUMWORD[num]} of ${DECKS[deck].names[suit]}`,
+      lord: `Lord of ${LORDS[suit][num]}`, card};
   }
 
   // Date range for each decan, found by stepping through the year
@@ -260,7 +325,7 @@
       `<h2>${me.name}</h2>
        <p>${me.lord} · ${ORD[me.d]} decan of ${SIGNS[me.sign]} ${GLYPHS[me.sign]} · Sun at ${deg}°${String(min).padStart(2,'0')}′ ${SIGNS[me.sign]}</p>
        <p>${me.mode} ${me.element.toLowerCase()} → ${me.suit} ${MODES[me.sign % 3][1]}–${MODES[me.sign % 3][1] + 2}</p>${cusp}`;
-    const figure = c => `<figure><img src="${c.src}" alt="${c.name}" decoding="async">
+    const figure = c => `<figure>${cardImg(c.card, false)}
         <figcaption>${c.name}<small>${GLYPHS[c.sign]} ${SIGNS[c.sign]} ${c.d * 10}°–${c.d * 10 + 10}° · ${RANGES[c.k]}</small></figcaption></figure>`;
     document.getElementById('mainCard').innerHTML = figure(me);
     // the same number in the other suits: each sits in one decan of another sign
@@ -274,9 +339,11 @@
     }).join('');
   }
 
-  const fromHash = location.hash.slice(1);
-  const initial = [...buttons].map(b => b.dataset.set).find(s => s.toLowerCase() === fromHash) || 'major';
-  show(initial, false);
+  // #cups, #crowley-cups, … (older links used #pentacles)
+  let h = location.hash.slice(1).toLowerCase();
+  setDeck(h.startsWith('crowley') ? 'crowley' : 'rws');
+  h = h.replace(/^crowley-?/, '').replace(/^(pentacles|disks)$/, 'earth');
+  show(SET_KEYS.includes(h) ? h : 'major', false);
   renderDecan();
 </script>
 </body>
