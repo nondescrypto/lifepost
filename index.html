@@ -434,36 +434,35 @@
     .ch-body p,.ch-world .ch-body p{margin:0 auto 14px}
   }
 
-  /* the ground line's plants (the same art the old ornament used), grown
-     in stages by the script: .s2 leaves, .s3 vines, .s4 flowers */
-  .orn-vine{fill:none;stroke-linecap:round;stroke-dasharray:1 1;stroke-dashoffset:1}
-  .orn-line{fill:none;stroke-linecap:round;stroke:var(--line);stroke-width:1.5;opacity:.75;
+  /* The ground: seeds that landed on the line grow, in stages set by the
+     script, into seedlings (.g2 two leaves unfurl, .g3 a stem rises between
+     them, .g4 a small flower opens on top); then (.g5) an oak sprouts at the
+     centre, its trunk rising, branches spreading and canopy filling in
+     overhead. Flat shapes in the same palette as the hero's art. */
+  .g-line{fill:none;stroke-linecap:round;stroke:var(--line);stroke-width:1.5;opacity:.75;
     stroke-dasharray:1 1;stroke-dashoffset:1}
-  .orn-vine{stroke:var(--sage);stroke-width:1.1;opacity:0;
-    transition:stroke-dashoffset 2.4s cubic-bezier(.4,0,.2,1),opacity .2s}
-  .orn-leaf{fill:var(--sage);opacity:0;transform-box:fill-box;transform-origin:0 50%;
+  .pl-leaf{fill:var(--sage);opacity:0;transform-box:fill-box;transform-origin:0 50%;
     transform:scale(0) rotate(-30deg);transition:transform 1s cubic-bezier(.2,.8,.3,1.3),opacity .3s}
-  .orn-flower{opacity:0;transform-box:fill-box;transform-origin:center;
-    transform:scale(0) rotate(-90deg);transition:transform 1.3s cubic-bezier(.2,.8,.3,1.25),opacity .3s}
-  .orn-flower .petal{fill:var(--petal,var(--paper));opacity:.92}
-  .orn-flower .heart{fill:var(--heart,var(--gold))}
-  .ornament.s2 .orn-leaf.l2{opacity:.9;transform:scale(1) rotate(0)}
-  .ornament.s3 .orn-vine{opacity:1;stroke-dashoffset:0}
-  .ornament.s4 .orn-flower{opacity:1;transform:scale(1) rotate(0)}
-  /* the central bud (face-on): small with the leaves, fuller with the
-     vines, and it gives way to the big flower when that blooms. Selectors
-     are all .ornament + 2 classes so later stages win by order. */
-  .orn-bud{opacity:0;transform-box:fill-box;transform-origin:center;
-    transform:scale(0) rotate(-60deg);
-    transition:transform 1.2s cubic-bezier(.2,.8,.3,1.25),opacity .4s}
-  .bud-sepal{fill:var(--sage)}
-  .bud-ball{fill:var(--paper);opacity:.95}
-  .bud-swirl{fill:none;stroke:var(--gold);stroke-width:.9;stroke-linecap:round}
-  .orn-flower .petal.inner{fill:#fff;opacity:.75}
-  .ornament.s2 .orn-bud{opacity:1;transform:scale(.55) rotate(0)}
-  .ornament.s3 .orn-bud{opacity:1;transform:scale(1) rotate(0)}
-  .ornament.s4 .orn-bud{opacity:0;transform:scale(1.3) rotate(40deg);
-    transition:transform .9s ease-out,opacity .7s ease .2s}
+  .pl-stem{fill:none;stroke:#8fb07a;stroke-width:.9;stroke-linecap:round;stroke-dasharray:1 1;stroke-dashoffset:1;
+    transition:stroke-dashoffset 1s cubic-bezier(.4,0,.2,1)}
+  .pl-bloom{opacity:0;transform-box:fill-box;transform-origin:center;transform:scale(0) rotate(-90deg);
+    transition:transform 1.2s cubic-bezier(.2,.8,.3,1.25),opacity .3s}
+  .pl-bloom .petal{fill:var(--petal);opacity:.92}
+  .pl-bloom .heart{fill:var(--heart)}
+  #plants.g2 .pl-leaf{opacity:.92;transform:none}
+  #plants.g3 .pl-stem{stroke-dashoffset:0}
+  #plants.g4 .pl-bloom{opacity:1;transform:none}
+  .pl-trunk{fill:#6e4a2c;transform-box:fill-box;transform-origin:50% 100%;transform:scaleY(0);
+    transition:transform 1.3s cubic-bezier(.3,.7,.3,1)}
+  .pl-bark{fill:none;stroke:#4f3420;stroke-width:.8;stroke-linecap:round;opacity:0;transition:opacity .6s .9s}
+  .pl-branch{fill:none;stroke:#6e4a2c;stroke-linecap:round;stroke-dasharray:1 1;stroke-dashoffset:1;
+    transition:stroke-dashoffset 1s cubic-bezier(.4,0,.2,1) .8s}
+  .pl-lobe{transform-box:fill-box;transform-origin:center;transform:scale(0);opacity:0;
+    transition:transform 1s cubic-bezier(.2,.8,.3,1.2),opacity .4s}
+  #plants.g5 .pl-trunk{transform:none}
+  #plants.g5 .pl-bark{opacity:.7}
+  #plants.g5 .pl-branch{stroke-dashoffset:0}
+  #plants.g5 .pl-lobe{transform:none;opacity:1}
   body{overflow-x:clip}
 
   /* ---- Writing ---------------------------------------------------- */
@@ -493,7 +492,7 @@
     .droplet,.glint{display:none}
     .c-body{opacity:1}
     .float,.facets{animation:none}
-    .orn-vine,.orn-leaf,.orn-flower{transition:none}
+    .pl-leaf,.pl-stem,.pl-bloom,.pl-trunk,.pl-bark,.pl-branch,.pl-lobe{transition:none}
     .wave{opacity:0}
     .ray{opacity:.35}
     .ray-home path{stroke-dasharray:none}
@@ -1013,54 +1012,9 @@
         <g id="pan">
           <g id="roots"></g>
           <g id="globe"></g>
-          <svg class="ornament" id="orn" viewBox="0 -26 400 116" overflow="visible">
-            <path class="orn-line" id="orn-line" pathLength="1" d="M30,30 C120,24 280,36 370,30"/>
-            <!-- along the whole line: a leaf (stage 2) with a long vine curling off
-                 its tip (stage 3) and a flower in the curl (stage 4). In the middle,
-                 a bud on a short stem (stage 3) that opens into the big flower
-                 (stage 4). Each piece grows when its own dust flake lands. -->
-            <g transform="translate(42.1 29.3) rotate(227.3)"><path class="orn-leaf l2" data-x="42.1" data-y="29.3" d="M0,0 Q5.4,-4.8 12,0 Q5.4,4.8 0,0 Z"/><path class="orn-vine" pathLength="1" data-x="34.0" data-y="20.5" d="M12,0 C22,-2 30,2 38,-2 C46,-6 50,-14 48,-20 C46,-26 38,-27 36,-22 C34,-18 38,-15 42,-17"/></g>
-            <g transform="translate(66.4 28.5) rotate(128.9)"><path class="orn-leaf l2" data-x="66.4" data-y="28.5" d="M0,0 Q5.4,-4.8 12,0 Q5.4,4.8 0,0 Z"/><path class="orn-vine" pathLength="1" data-x="58.9" data-y="37.9" d="M12,0 C22,2 30,-2 38,2 C46,6 50,14 48,20 C46,26 38,27 36,22 C34,18 38,15 42,17"/></g>
-            <g transform="translate(90.8 28.3) rotate(229.9)"><path class="orn-leaf l2" data-x="90.8" data-y="28.3" d="M0,0 Q5.4,-4.8 12,0 Q5.4,4.8 0,0 Z"/><path class="orn-vine" pathLength="1" data-x="83.0" data-y="19.1" d="M12,0 C22,-2 30,2 38,-2 C46,-6 50,-14 48,-20 C46,-26 38,-27 36,-22 C34,-18 38,-15 42,-17"/></g>
-            <g transform="translate(115.1 28.4) rotate(130.5)"><path class="orn-leaf l2" data-x="115.1" data-y="28.4" d="M0,0 Q5.4,-4.8 12,0 Q5.4,4.8 0,0 Z"/><path class="orn-vine" pathLength="1" data-x="107.3" data-y="37.5" d="M12,0 C22,2 30,-2 38,2 C46,6 50,14 48,20 C46,26 38,27 36,22 C34,18 38,15 42,17"/></g>
-            <g transform="translate(139.3 28.7) rotate(231.0)"><path class="orn-leaf l2" data-x="139.3" data-y="28.7" d="M0,0 Q5.4,-4.8 12,0 Q5.4,4.8 0,0 Z"/><path class="orn-vine" pathLength="1" data-x="131.7" data-y="19.4" d="M12,0 C22,-2 30,2 38,-2 C46,-6 50,-14 48,-20 C46,-26 38,-27 36,-22 C34,-18 38,-15 42,-17"/></g>
-            <g transform="translate(163.8 29.2) rotate(131.2)"><path class="orn-leaf l2" data-x="163.8" data-y="29.2" d="M0,0 Q5.4,-4.8 12,0 Q5.4,4.8 0,0 Z"/><path class="orn-vine" pathLength="1" data-x="155.8" data-y="38.2" d="M12,0 C22,2 30,-2 38,2 C46,6 50,14 48,20 C46,26 38,27 36,22 C34,18 38,15 42,17"/></g>
-            <g transform="translate(188.0 29.7) rotate(231.4)"><path class="orn-leaf l2" data-x="188.0" data-y="29.7" d="M0,0 Q5.4,-4.8 12,0 Q5.4,4.8 0,0 Z"/><path class="orn-vine" pathLength="1" data-x="180.5" data-y="20.3" d="M12,0 C22,-2 30,2 38,-2 C46,-6 50,-14 48,-20 C46,-26 38,-27 36,-22 C34,-18 38,-15 42,-17"/></g>
-            <g transform="translate(212.2 30.3) rotate(51.4)"><path class="orn-leaf l2" data-x="212.2" data-y="30.3" d="M0,0 Q5.4,-4.8 12,0 Q5.4,4.8 0,0 Z"/><path class="orn-vine" pathLength="1" data-x="219.7" data-y="39.7" d="M12,0 C22,-2 30,2 38,-2 C46,-6 50,-14 48,-20 C46,-26 38,-27 36,-22 C34,-18 38,-15 42,-17"/></g>
-            <g transform="translate(236.4 30.8) rotate(-48.8)"><path class="orn-leaf l2" data-x="236.4" data-y="30.8" d="M0,0 Q5.4,-4.8 12,0 Q5.4,4.8 0,0 Z"/><path class="orn-vine" pathLength="1" data-x="244.3" data-y="21.8" d="M12,0 C22,2 30,-2 38,2 C46,6 50,14 48,20 C46,26 38,27 36,22 C34,18 38,15 42,17"/></g>
-            <g transform="translate(260.9 31.3) rotate(51.0)"><path class="orn-leaf l2" data-x="260.9" data-y="31.3" d="M0,0 Q5.4,-4.8 12,0 Q5.4,4.8 0,0 Z"/><path class="orn-vine" pathLength="1" data-x="268.4" data-y="40.6" d="M12,0 C22,-2 30,2 38,-2 C46,-6 50,-14 48,-20 C46,-26 38,-27 36,-22 C34,-18 38,-15 42,-17"/></g>
-            <g transform="translate(285.1 31.6) rotate(-49.5)"><path class="orn-leaf l2" data-x="285.1" data-y="31.6" d="M0,0 Q5.4,-4.8 12,0 Q5.4,4.8 0,0 Z"/><path class="orn-vine" pathLength="1" data-x="292.9" data-y="22.5" d="M12,0 C22,2 30,-2 38,2 C46,6 50,14 48,20 C46,26 38,27 36,22 C34,18 38,15 42,17"/></g>
-            <g transform="translate(309.4 31.7) rotate(49.9)"><path class="orn-leaf l2" data-x="309.4" data-y="31.7" d="M0,0 Q5.4,-4.8 12,0 Q5.4,4.8 0,0 Z"/><path class="orn-vine" pathLength="1" data-x="317.1" data-y="40.9" d="M12,0 C22,-2 30,2 38,-2 C46,-6 50,-14 48,-20 C46,-26 38,-27 36,-22 C34,-18 38,-15 42,-17"/></g>
-            <g transform="translate(333.7 31.5) rotate(-51.1)"><path class="orn-leaf l2" data-x="333.7" data-y="31.5" d="M0,0 Q5.4,-4.8 12,0 Q5.4,4.8 0,0 Z"/><path class="orn-vine" pathLength="1" data-x="341.2" data-y="22.1" d="M12,0 C22,2 30,-2 38,2 C46,6 50,14 48,20 C46,26 38,27 36,22 C34,18 38,15 42,17"/></g>
-            <g transform="translate(358.0 30.7) rotate(47.3)"><path class="orn-leaf l2" data-x="358.0" data-y="30.7" d="M0,0 Q5.4,-4.8 12,0 Q5.4,4.8 0,0 Z"/><path class="orn-vine" pathLength="1" data-x="366.2" data-y="39.5" d="M12,0 C22,-2 30,2 38,-2 C46,-6 50,-14 48,-20 C46,-26 38,-27 36,-22 C34,-18 38,-15 42,-17"/></g>
-            <!-- the central bud, seen face-on: sepals behind a closed swirl of petals.
-                 appears small with the leaves (stage 2), swells with the vines
-                 (stage 3), and opens into the big flower (stage 4) -->
-            <g transform="translate(200.2 30.0)">
-              <g class="orn-bud" data-x="200.2" data-y="30.0">
-                <path class="bud-sepal" transform="rotate(18)" d="M0,0 Q3.2,-5.5 0,-12.5 Q-3.2,-5.5 0,0 Z"/><path class="bud-sepal" transform="rotate(90)" d="M0,0 Q3.2,-5.5 0,-12.5 Q-3.2,-5.5 0,0 Z"/><path class="bud-sepal" transform="rotate(162)" d="M0,0 Q3.2,-5.5 0,-12.5 Q-3.2,-5.5 0,0 Z"/><path class="bud-sepal" transform="rotate(234)" d="M0,0 Q3.2,-5.5 0,-12.5 Q-3.2,-5.5 0,0 Z"/><path class="bud-sepal" transform="rotate(306)" d="M0,0 Q3.2,-5.5 0,-12.5 Q-3.2,-5.5 0,0 Z"/>
-                <circle class="bud-ball" r="7.2"/>
-                <path class="bud-swirl" d="M0,-4.6 C3.2,-4.6 4.7,-1.4 3.6,1.1 C2.5,3.7 -1.6,4.1 -3.1,1.5 C-4.3,-.6 -2.5,-3.1 0,-2.6 C1.6,-2.2 2,.1 .5,.9"/>
-                <path class="bud-swirl" d="M-6.3,-2.8 C-4.4,-6.4 4.6,-6.6 6.4,-2.4" opacity=".55"/>
-                <path class="bud-swirl" d="M6.2,3.2 C4,6.6 -4.2,6.7 -6.3,3" opacity=".55"/>
-              </g>
-            </g>
-            <g class="orn-flower" data-x="-1.0" data-y="12.0" style="--petal:#9b6bd6;--heart:#f2d27a"><ellipse class="petal" cx="-1.00" cy="7.06" rx="3.04" ry="4.37" transform="rotate(0 -1.00 7.06)"/><ellipse class="petal" cx="3.70" cy="10.47" rx="3.04" ry="4.37" transform="rotate(72 3.70 10.47)"/><ellipse class="petal" cx="1.90" cy="16.00" rx="3.04" ry="4.37" transform="rotate(144 1.90 16.00)"/><ellipse class="petal" cx="-3.90" cy="16.00" rx="3.04" ry="4.37" transform="rotate(216 -3.90 16.00)"/><ellipse class="petal" cx="-5.70" cy="10.47" rx="3.04" ry="4.37" transform="rotate(288 -5.70 10.47)"/><circle class="heart" cx="-1.0" cy="12.0" r="2.28"/></g>
-            <g class="orn-flower" data-x="24.5" data-y="48.7" style="--petal:#d9534f;--heart:#f2d27a"><ellipse class="petal" cx="24.50" cy="43.76" rx="3.04" ry="4.37" transform="rotate(0 24.50 43.76)"/><ellipse class="petal" cx="29.20" cy="47.17" rx="3.04" ry="4.37" transform="rotate(72 29.20 47.17)"/><ellipse class="petal" cx="27.40" cy="52.70" rx="3.04" ry="4.37" transform="rotate(144 27.40 52.70)"/><ellipse class="petal" cx="21.60" cy="52.70" rx="3.04" ry="4.37" transform="rotate(216 21.60 52.70)"/><ellipse class="petal" cx="19.80" cy="47.17" rx="3.04" ry="4.37" transform="rotate(288 19.80 47.17)"/><circle class="heart" cx="24.5" cy="48.7" r="2.28"/></g>
-            <g class="orn-flower" data-x="48.4" data-y="9.1" style="--petal:#4f8fe0;--heart:#f2d27a"><ellipse class="petal" cx="48.40" cy="4.16" rx="3.04" ry="4.37" transform="rotate(0 48.40 4.16)"/><ellipse class="petal" cx="53.10" cy="7.57" rx="3.04" ry="4.37" transform="rotate(72 53.10 7.57)"/><ellipse class="petal" cx="51.30" cy="13.10" rx="3.04" ry="4.37" transform="rotate(144 51.30 13.10)"/><ellipse class="petal" cx="45.50" cy="13.10" rx="3.04" ry="4.37" transform="rotate(216 45.50 13.10)"/><ellipse class="petal" cx="43.70" cy="7.57" rx="3.04" ry="4.37" transform="rotate(288 43.70 7.57)"/><circle class="heart" cx="48.4" cy="9.1" r="2.28"/></g>
-            <g class="orn-flower" data-x="72.6" data-y="47.3" style="--petal:#f2c94c;--heart:#8a5a2b"><ellipse class="petal" cx="72.60" cy="42.36" rx="3.04" ry="4.37" transform="rotate(0 72.60 42.36)"/><ellipse class="petal" cx="77.30" cy="45.77" rx="3.04" ry="4.37" transform="rotate(72 77.30 45.77)"/><ellipse class="petal" cx="75.50" cy="51.30" rx="3.04" ry="4.37" transform="rotate(144 75.50 51.30)"/><ellipse class="petal" cx="69.70" cy="51.30" rx="3.04" ry="4.37" transform="rotate(216 69.70 51.30)"/><ellipse class="petal" cx="67.90" cy="45.77" rx="3.04" ry="4.37" transform="rotate(288 67.90 45.77)"/><circle class="heart" cx="72.6" cy="47.3" r="2.28"/></g>
-            <g class="orn-flower" data-x="97.3" data-y="8.7" style="--petal:#9b6bd6;--heart:#f2d27a"><ellipse class="petal" cx="97.30" cy="3.76" rx="3.04" ry="4.37" transform="rotate(0 97.30 3.76)"/><ellipse class="petal" cx="102.00" cy="7.17" rx="3.04" ry="4.37" transform="rotate(72 102.00 7.17)"/><ellipse class="petal" cx="100.20" cy="12.70" rx="3.04" ry="4.37" transform="rotate(144 100.20 12.70)"/><ellipse class="petal" cx="94.40" cy="12.70" rx="3.04" ry="4.37" transform="rotate(216 94.40 12.70)"/><ellipse class="petal" cx="92.60" cy="7.17" rx="3.04" ry="4.37" transform="rotate(288 92.60 7.17)"/><circle class="heart" cx="97.3" cy="8.7" r="2.28"/></g>
-            <g class="orn-flower" data-x="121.0" data-y="47.6" style="--petal:#d9534f;--heart:#f2d27a"><ellipse class="petal" cx="121.00" cy="42.66" rx="3.04" ry="4.37" transform="rotate(0 121.00 42.66)"/><ellipse class="petal" cx="125.70" cy="46.07" rx="3.04" ry="4.37" transform="rotate(72 125.70 46.07)"/><ellipse class="petal" cx="123.90" cy="51.60" rx="3.04" ry="4.37" transform="rotate(144 123.90 51.60)"/><ellipse class="petal" cx="118.10" cy="51.60" rx="3.04" ry="4.37" transform="rotate(216 118.10 51.60)"/><ellipse class="petal" cx="116.30" cy="46.07" rx="3.04" ry="4.37" transform="rotate(288 116.30 46.07)"/><circle class="heart" cx="121.0" cy="47.6" r="2.28"/></g>
-            <g class="orn-flower" data-x="146.2" data-y="9.4" style="--petal:#4f8fe0;--heart:#f2d27a"><ellipse class="petal" cx="146.20" cy="4.46" rx="3.04" ry="4.37" transform="rotate(0 146.20 4.46)"/><ellipse class="petal" cx="150.90" cy="7.87" rx="3.04" ry="4.37" transform="rotate(72 150.90 7.87)"/><ellipse class="petal" cx="149.10" cy="13.40" rx="3.04" ry="4.37" transform="rotate(144 149.10 13.40)"/><ellipse class="petal" cx="143.30" cy="13.40" rx="3.04" ry="4.37" transform="rotate(216 143.30 13.40)"/><ellipse class="petal" cx="141.50" cy="7.87" rx="3.04" ry="4.37" transform="rotate(288 141.50 7.87)"/><circle class="heart" cx="146.2" cy="9.4" r="2.28"/></g>
-            <g class="orn-flower" data-x="254.0" data-y="50.6" style="--petal:#f2c94c;--heart:#8a5a2b"><ellipse class="petal" cx="254.00" cy="45.66" rx="3.04" ry="4.37" transform="rotate(0 254.00 45.66)"/><ellipse class="petal" cx="258.70" cy="49.07" rx="3.04" ry="4.37" transform="rotate(72 258.70 49.07)"/><ellipse class="petal" cx="256.90" cy="54.60" rx="3.04" ry="4.37" transform="rotate(144 256.90 54.60)"/><ellipse class="petal" cx="251.10" cy="54.60" rx="3.04" ry="4.37" transform="rotate(216 251.10 54.60)"/><ellipse class="petal" cx="249.30" cy="49.07" rx="3.04" ry="4.37" transform="rotate(288 249.30 49.07)"/><circle class="heart" cx="254.0" cy="50.6" r="2.28"/></g>
-            <g class="orn-flower" data-x="279.2" data-y="12.4" style="--petal:#9b6bd6;--heart:#f2d27a"><ellipse class="petal" cx="279.20" cy="7.46" rx="3.04" ry="4.37" transform="rotate(0 279.20 7.46)"/><ellipse class="petal" cx="283.90" cy="10.87" rx="3.04" ry="4.37" transform="rotate(72 283.90 10.87)"/><ellipse class="petal" cx="282.10" cy="16.40" rx="3.04" ry="4.37" transform="rotate(144 282.10 16.40)"/><ellipse class="petal" cx="276.30" cy="16.40" rx="3.04" ry="4.37" transform="rotate(216 276.30 16.40)"/><ellipse class="petal" cx="274.50" cy="10.87" rx="3.04" ry="4.37" transform="rotate(288 274.50 10.87)"/><circle class="heart" cx="279.2" cy="12.4" r="2.28"/></g>
-            <g class="orn-flower" data-x="302.9" data-y="51.3" style="--petal:#d9534f;--heart:#f2d27a"><ellipse class="petal" cx="302.90" cy="46.36" rx="3.04" ry="4.37" transform="rotate(0 302.90 46.36)"/><ellipse class="petal" cx="307.60" cy="49.77" rx="3.04" ry="4.37" transform="rotate(72 307.60 49.77)"/><ellipse class="petal" cx="305.80" cy="55.30" rx="3.04" ry="4.37" transform="rotate(144 305.80 55.30)"/><ellipse class="petal" cx="300.00" cy="55.30" rx="3.04" ry="4.37" transform="rotate(216 300.00 55.30)"/><ellipse class="petal" cx="298.20" cy="49.77" rx="3.04" ry="4.37" transform="rotate(288 298.20 49.77)"/><circle class="heart" cx="302.9" cy="51.3" r="2.28"/></g>
-            <g class="orn-flower" data-x="327.6" data-y="12.7" style="--petal:#4f8fe0;--heart:#f2d27a"><ellipse class="petal" cx="327.60" cy="7.76" rx="3.04" ry="4.37" transform="rotate(0 327.60 7.76)"/><ellipse class="petal" cx="332.30" cy="11.17" rx="3.04" ry="4.37" transform="rotate(72 332.30 11.17)"/><ellipse class="petal" cx="330.50" cy="16.70" rx="3.04" ry="4.37" transform="rotate(144 330.50 16.70)"/><ellipse class="petal" cx="324.70" cy="16.70" rx="3.04" ry="4.37" transform="rotate(216 324.70 16.70)"/><ellipse class="petal" cx="322.90" cy="11.17" rx="3.04" ry="4.37" transform="rotate(288 322.90 11.17)"/><circle class="heart" cx="327.6" cy="12.7" r="2.28"/></g>
-            <g class="orn-flower" data-x="351.8" data-y="50.9" style="--petal:#f2c94c;--heart:#8a5a2b"><ellipse class="petal" cx="351.80" cy="45.96" rx="3.04" ry="4.37" transform="rotate(0 351.80 45.96)"/><ellipse class="petal" cx="356.50" cy="49.37" rx="3.04" ry="4.37" transform="rotate(72 356.50 49.37)"/><ellipse class="petal" cx="354.70" cy="54.90" rx="3.04" ry="4.37" transform="rotate(144 354.70 54.90)"/><ellipse class="petal" cx="348.90" cy="54.90" rx="3.04" ry="4.37" transform="rotate(216 348.90 54.90)"/><ellipse class="petal" cx="347.10" cy="49.37" rx="3.04" ry="4.37" transform="rotate(288 347.10 49.37)"/><circle class="heart" cx="351.8" cy="50.9" r="2.28"/></g>
-            <g class="orn-flower" data-x="375.6" data-y="11.3" style="--petal:#9b6bd6;--heart:#f2d27a"><ellipse class="petal" cx="375.60" cy="6.36" rx="3.04" ry="4.37" transform="rotate(0 375.60 6.36)"/><ellipse class="petal" cx="380.30" cy="9.77" rx="3.04" ry="4.37" transform="rotate(72 380.30 9.77)"/><ellipse class="petal" cx="378.50" cy="15.30" rx="3.04" ry="4.37" transform="rotate(144 378.50 15.30)"/><ellipse class="petal" cx="372.70" cy="15.30" rx="3.04" ry="4.37" transform="rotate(216 372.70 15.30)"/><ellipse class="petal" cx="370.90" cy="9.77" rx="3.04" ry="4.37" transform="rotate(288 370.90 9.77)"/><circle class="heart" cx="375.6" cy="11.3" r="2.28"/></g>
-            <g class="orn-flower" data-x="401.2" data-y="48.0" style="--petal:#d9534f;--heart:#f2d27a"><ellipse class="petal" cx="401.20" cy="43.06" rx="3.04" ry="4.37" transform="rotate(0 401.20 43.06)"/><ellipse class="petal" cx="405.90" cy="46.47" rx="3.04" ry="4.37" transform="rotate(72 405.90 46.47)"/><ellipse class="petal" cx="404.10" cy="52.00" rx="3.04" ry="4.37" transform="rotate(144 404.10 52.00)"/><ellipse class="petal" cx="398.30" cy="52.00" rx="3.04" ry="4.37" transform="rotate(216 398.30 52.00)"/><ellipse class="petal" cx="396.50" cy="46.47" rx="3.04" ry="4.37" transform="rotate(288 396.50 46.47)"/><circle class="heart" cx="401.2" cy="48.0" r="2.28"/></g>
-            <g class="orn-flower" data-x="200.2" data-y="30.0" data-bloom="1"><ellipse class="petal" cx="200.20" cy="13.36" rx="10.24" ry="14.72" transform="rotate(0 200.20 13.36)"/><ellipse class="petal" cx="216.03" cy="24.86" rx="10.24" ry="14.72" transform="rotate(72 216.03 24.86)"/><ellipse class="petal" cx="209.98" cy="43.46" rx="10.24" ry="14.72" transform="rotate(144 209.98 43.46)"/><ellipse class="petal" cx="190.42" cy="43.46" rx="10.24" ry="14.72" transform="rotate(216 190.42 43.46)"/><ellipse class="petal" cx="184.37" cy="24.86" rx="10.24" ry="14.72" transform="rotate(288 184.37 24.86)"/><ellipse class="petal inner" cx="205.09" cy="23.27" rx="6.08" ry="8.96" transform="rotate(36 205.09 23.27)"/><ellipse class="petal inner" cx="208.11" cy="32.57" rx="6.08" ry="8.96" transform="rotate(108 208.11 32.57)"/><ellipse class="petal inner" cx="200.20" cy="38.32" rx="6.08" ry="8.96" transform="rotate(180 200.20 38.32)"/><ellipse class="petal inner" cx="192.29" cy="32.57" rx="6.08" ry="8.96" transform="rotate(252 192.29 32.57)"/><ellipse class="petal inner" cx="195.31" cy="23.27" rx="6.08" ry="8.96" transform="rotate(324 195.31 23.27)"/><circle class="heart" cx="200.2" cy="30.0" r="7.68"/></g>
-          </svg>
+          <!-- the ground: a line, the seedlings along it, and the oak at its centre -->
+          <path class="g-line" id="g-line" pathLength="1"/>
+          <g id="plants"></g>
           <g id="seeds"></g>
         </g>
       </svg>
@@ -1231,18 +1185,19 @@
        q .18-.27   a line draws across
        q .22-.29   the crystal cracks
        q .29-.40   it shatters; its dust falls onto the line as seeds
-       q .38-.46   the seeds sprout: leaves, vines, flowers       Ground Work
-       q .57-.70   roots grow down from the plants and braid into a point
-       q .58-.80   the view pans down after them
-       q .68-.80   the point swells into a ball of roots
-       q .75-.86   the ball gathers dirt
-       q .82-.93   and becomes a globe                             World Work
+       q .38-.47   the seeds sprout: two leaves, a stem, a flower  Ground Work
+       q .48-.56   an oak sprouts in the middle and spreads its canopy
+       q .61-.72   roots grow down from the plants and braid into a point
+       q .62-.82   the view pans down after them
+       q .71-.81   the point swells into a ball of roots
+       q .77-.87   the ball gathers dirt
+       q .84-.94   and becomes a globe                             World Work
      q runs 0-1 through the pinned part of the section. */
   (function(){
     var journey=document.getElementById('the-work');
     if(!journey) return;
     var stage=journey.querySelector('.stage'), scene=document.getElementById('scene');
-    var pan=document.getElementById('pan'), orn=document.getElementById('orn'), line=document.getElementById('orn-line');
+    var pan=document.getElementById('pan'), plants=document.getElementById('plants'), line=document.getElementById('g-line');
     var rootsG=document.getElementById('roots'), globeG=document.getElementById('globe'), seedsG=document.getElementById('seeds');
     var clipC=document.getElementById('globe-clip-c');
     var trav=document.getElementById('traveller'), tc=document.getElementById('t-crystal'), dustG=document.getElementById('t-dust');
@@ -1267,25 +1222,72 @@
       trav.setAttribute('viewBox','0 0 '+W+' '+innerHeight);
       var cs=Math.min(H*.17,W*.24,150)/44;                       // crystal: art units -> px
       var lineY=H*(mobile?.5:.55);
-      var Lw=Math.min(W*.88,900), k=Lw/340, ox=cx-200*k, oy=lineY-30*k;
-      orn.setAttribute('x',ox); orn.setAttribute('y',oy-26*k);
-      orn.setAttribute('width',400*k); orn.setAttribute('height',116*k);
+      var Lw=Math.min(W*.88,900), k=Lw/340;                       // k: px per unit of the plants' drawing
+      line.setAttribute('d','M'+f1(cx-170*k)+','+f1(lineY)+' Q'+f1(cx)+','+f1(lineY-8*k)+' '+f1(cx+170*k)+','+f1(lineY));
       var R=mobile?Math.min(W*.3,H*.16):Math.min(W*.17,H*.2);
       var P=lineY-H*(mobile?.07:.1);                              // how far the view pans down
       var gcy=H*(mobile?.46:.57)+P, tipY=gcy-R;                    // globe centre and the roots' point (scene coords)
-      G={W:W,H:H,cx:cx,cs:cs,crystalY:H*(mobile?.44:.47),crystalHigh:H*(mobile?.24:.26),lineY:lineY,k:k,ox:ox,oy:oy,R:R,P:P,gcy:gcy,tipY:tipY};
-      stage.style.setProperty('--ground-top',(lineY+30*k+14)+'px');
+      G={W:W,H:H,cx:cx,cs:cs,crystalY:H*(mobile?.44:.47),crystalHigh:H*(mobile?.24:.26),lineY:lineY,k:k,R:R,P:P,gcy:gcy,tipY:tipY,
+         treeH:Math.min(H*.38,lineY-H*.08)};
+      stage.style.setProperty('--ground-top',(lineY+16+6*k)+'px');
       stage.style.setProperty('--mid',Math.max(cs*44*1.8,R*2.5)+'px');
       build();
     }
-    function toScene(x,y){return [G.ox+x*G.k, G.oy+y*G.k]}
+    function onLine(x){                                          // the line is a shallow arch: find its height at x
+      var t=(x-(G.cx-170*G.k))/(340*G.k), y0=G.lineY, yc=G.lineY-8*G.k;
+      return [x,(1-t)*(1-t)*y0+2*(1-t)*t*yc+t*t*y0];
+    }
+
+    // the seedlings and the oak (drawn in units of k px, flat shapes like the hero's art)
+    var PETALS=[['#9b6bd6','#f2d27a'],['#d9534f','#f2d27a'],['#4f8fe0','#f2d27a'],['#f2c94c','#8a5a2b']];
+    var LEAF='M0,0 Q5.4,-4.8 12,0 Q5.4,4.8 0,0 Z';
+    function buildPlants(tg, r){
+      plants.textContent=''; var k=G.k;
+      tg.slice(0,-1).forEach(function(p,i){
+        var h=17+r()*9, lean=(r()-.5)*3, pc=PETALS[i%4], dl=(r()*.35).toFixed(2)+'s';
+        var g=mk('g',{transform:'translate('+f1(p[0])+' '+f1(p[1])+') scale('+k.toFixed(3)+')'},plants);
+        mk('path',{class:'pl-stem',pathLength:1,d:'M0,0 C'+f1(lean*.3)+','+f1(-h*.35)+' '+f1(lean)+','+f1(-h*.7)+' '+f1(lean)+','+f1(-h),
+          style:'transition-delay:'+dl},g);
+        [[-148,'left'],[-32,'right']].forEach(function(a){
+          var lg=mk('g',{transform:'translate(0 -2.5) rotate('+a[0]+')'},g);
+          mk('path',{class:'pl-leaf',d:LEAF,transform:'scale(.85)',style:'transition-delay:'+dl},lg);
+        });
+        var fl=mk('g',{transform:'translate('+f1(lean)+' '+f1(-h)+')'},g);
+        var bl=mk('g',{class:'pl-bloom',style:'--petal:'+pc[0]+';--heart:'+pc[1]+';transition-delay:'+dl},fl);
+        for(var j=0;j<5;j++) mk('ellipse',{class:'petal',cx:0,cy:-3.4,rx:2.5,ry:3.6,transform:'rotate('+(j*72)+')'},bl);
+        mk('circle',{class:'heart',r:1.8},bl);
+      });
+      // the oak: a thick trunk flaring at its foot, heavy branches, and a broad lobed crown
+      var base=tg[tg.length-1], Ht=G.treeH/k, T=Ht*.44, Hc=Ht*.56, Wc=Math.min(150, 1.75*Hc);   // an oak's crown: broad and low
+      var tr=mk('g',{transform:'translate('+f1(base[0])+' '+f1(base[1])+') scale('+k.toFixed(3)+')'},plants);
+      var cyc=-(T+Hc*.45);
+      // a stout trunk: wide root flare, a little waist, then it forks into heavy limbs
+      mk('path',{class:'pl-trunk',d:'M-22,0 Q-11,-2 -9.5,-10 Q-8,'+f1(-T*.5)+' -8.5,'+f1(-T)+' L-17,'+f1(-T-9)+' L-5,'+f1(-T-4)+' L0,'+f1(-T-12)+' L5,'+f1(-T-4)+' L17,'+f1(-T-9)+' L8.5,'+f1(-T)+' Q8,'+f1(-T*.5)+' 9.5,-10 Q11,-2 22,0 Z'},tr);
+      mk('path',{class:'pl-bark',d:'M-3,-5 C-4,'+f1(-T*.35)+' -2,'+f1(-T*.6)+' -3.5,'+f1(-T*.92)+' M3.5,-8 C4.5,'+f1(-T*.3)+' 2.5,'+f1(-T*.55)+' 4,'+f1(-T*.85)+' M-6,-3 C-6.5,'+f1(-T*.2)+' -5.5,'+f1(-T*.3)+' -6,'+f1(-T*.45)},tr);
+      [[-.6,-.25,5],[.58,-.3,5],[-.32,-.55,3.6],[.34,-.52,3.6],[-.06,-.66,3],[.72,-.05,3],[-.72,-.08,3]].forEach(function(b){
+        var ex=b[0]*Wc, ey=cyc+b[1]*Hc*.5;
+        mk('path',{class:'pl-branch',pathLength:1,'stroke-width':b[2],d:'M0,'+f1(-T)+' C'+f1(ex*.25)+','+f1(-T-6)+' '+f1(ex*.7)+','+f1(ey+8)+' '+f1(ex)+','+f1(ey)},tr);
+      });
+      var greens=['#5f7a52','#6f8a5e','#7c9a6a','#8fb07a'], lobes=[];
+      for(var i=0;i<36;i++){
+        var a=r()*Math.PI*2, d=Math.sqrt(r());
+        var lx=Math.cos(a)*d*Wc*.86, ly=cyc+Math.sin(a)*d*Hc*.3-(1-d)*Hc*.1, lr=(.12+r()*.1)*Wc;
+        lobes.push([ly,lx,lr]);
+      }
+      lobes.sort(function(a,b){return b[0]-a[0]});                // lower lobes behind, crown on top
+      lobes.forEach(function(l,i){
+        mk('circle',{class:'pl-lobe',cx:f1(l[1]),cy:f1(l[0]),r:f1(l[2]),fill:greens[Math.min(3,Math.floor((1-(l[0]-cyc+Hc*.5)/Hc)*4))],
+          style:'transition-delay:'+(1+i*.04).toFixed(2)+'s'},tr);
+      });
+    }
 
     function build(){
       var r=rng(7), cx=G.cx, R=G.R;
-      // where the seeds land: at the foot of every leaf, and the bud in the middle
-      var tg=[];
-      [].forEach.call(orn.querySelectorAll('.orn-leaf[data-x]'),function(l){tg.push(toScene(+l.dataset.x,+l.dataset.y))});
-      var bud=orn.querySelector('.orn-bud'); tg.push(toScene(+bud.dataset.x,+bud.dataset.y));
+      // where the seeds land: six seedlings either side, and the oak in the middle
+      var tg=[], k=G.k;
+      for(var i=0;i<6;i++){ var d=(36+i*24+(r()-.5)*6)*k; tg.push(onLine(cx-d)); tg.push(onLine(cx+d)); }
+      tg.push(onLine(cx));
+      buildPlants(tg, r);
       seedsG.textContent=''; seeds=tg.map(function(p){return mk('circle',{class:'seed',cx:f1(p[0]),cy:f1(p[1]),r:2.4,opacity:0},seedsG)});
       // the crystal's dust: a few motes per seed
       dustG.textContent=''; motes=[];
@@ -1365,21 +1367,21 @@
       var lp=ease(seg(q,.18,.27)); line.style.strokeDashoffset=1-lp; line.style.opacity=lp>0?'':0;
       var so=(seg(q,.34,.38)*(1-seg(q,.41,.45))).toFixed(2);
       seeds.forEach(function(s){s.setAttribute('opacity',so)});
-      orn.classList.toggle('s2',q>=.38); orn.classList.toggle('s3',q>=.42); orn.classList.toggle('s4',q>=.46);
+      plants.classList.toggle('g2',q>=.38); plants.classList.toggle('g3',q>=.41); plants.classList.toggle('g4',q>=.44); plants.classList.toggle('g5',q>=.48);
       // roots braid down, the view follows them, and they swell into a globe
-      roots.forEach(function(rt,i){var p=ease(seg(q,.57+i*.003,.69+i*.002)); rt.style.strokeDashoffset=1-p; rt.style.opacity=p>0?1:0});   // hidden until drawn, or the round caps show as a dot
-      pan.setAttribute('transform','translate(0 '+f1(-G.P*ease(seg(q,.58,.8)))+')');
-      var inf=easeOut(seg(q,.68,.79));
+      roots.forEach(function(rt,i){var p=ease(seg(q,.61+i*.003,.72+i*.002)); rt.style.strokeDashoffset=1-p; rt.style.opacity=p>0?1:0});   // hidden until drawn, or the round caps show as a dot
+      pan.setAttribute('transform','translate(0 '+f1(-G.P*ease(seg(q,.62,.82)))+')');
+      var inf=easeOut(seg(q,.71,.81));
       globeG.style.display=inf>0?'':'none';
       globeG.setAttribute('transform','translate('+f1(G.cx)+' '+f1(G.tipY)+') scale('+Math.max(inf,.001).toFixed(3)+') translate('+f1(-G.cx)+' '+f1(-G.tipY)+')');
-      var g=ease(seg(q,.82,.93));
-      balls.forEach(function(bl,i){bl.style.strokeDashoffset=1-seg(q,.68+i*.003,.8+i*.002); bl.style.opacity=1-.65*g});
-      dirt.forEach(function(d){d.el.setAttribute('opacity',(seg(q,.75+d.d,.8+d.d)*(1-.75*g)).toFixed(2))});
+      var g=ease(seg(q,.84,.94));
+      balls.forEach(function(bl,i){bl.style.strokeDashoffset=1-seg(q,.71+i*.003,.82+i*.002); bl.style.opacity=1-.65*g});
+      dirt.forEach(function(d){d.el.setAttribute('opacity',(seg(q,.77+d.d,.82+d.d)*(1-.75*g)).toFixed(2))});
       ocean.setAttribute('opacity',(.32*g).toFixed(2)); grat.setAttribute('opacity',(.6*g).toFixed(2)); lands.setAttribute('opacity',(.7*g).toFixed(2));
       // the words
       ch.self.classList.toggle('on',pre>.75&&q<.17);
-      ch.ground.classList.toggle('on',q>.4&&q<.56);
-      ch.world.classList.toggle('on',q>.86);
+      ch.ground.classList.toggle('on',q>.4&&q<.6);
+      ch.world.classList.toggle('on',q>.88);
     }
 
     /* The crystal on the move keeps the hero's rhythm: it bobs on the same
