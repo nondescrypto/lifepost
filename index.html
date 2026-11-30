@@ -119,8 +119,6 @@
     40%{stroke-dashoffset:0;opacity:.8}
     52%,100%{stroke-dashoffset:0;opacity:0}
   }
-  .q-ground{fill:#8b5a2b;stroke:none;opacity:0;animation:quake-ground 9s ease-in-out infinite}
-  @keyframes quake-ground{0%,22.83%,54%,100%{opacity:0} 27%,38%{opacity:.09}}
   /* the ground shakes while it cracks */
   .quake,.shell-self{animation:quake 9s linear infinite}
   @keyframes quake{
@@ -464,14 +462,14 @@
     .grid{grid-template-columns:1fr}
   }
   @media(prefers-reduced-motion:reduce){
-    .hero-art .rise,.sun-core,.ray,.ray-home path,.wisp,.fg,.quake,.q-crack,.q-ground,.wave,.shell,.ring,
+    .hero-art .rise,.sun-core,.ray,.ray-home path,.wisp,.fg,.quake,.q-crack,.wave,.shell,.ring,
     .bead,.droplet{animation:none;opacity:0}
     .crystal,.droplet{display:none}
     .orn-vine,.orn-leaf,.orn-flower{transition:none}
     .wave{opacity:0}
     .ray{opacity:.35}
     .ray-home path{stroke-dasharray:none}
-    .q-crack,.q-ground{opacity:0}
+    .q-crack{opacity:0}
     html{scroll-behavior:auto}
   }
   :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
@@ -550,7 +548,6 @@
       <!-- self -> home: the heated ring turns to earth and cracks open,
            a quake running out across the gap to the green ring -->
       <g class="quake" fill="none" stroke-linecap="square" stroke-linejoin="miter">
-        <path class="q-ground" fill-rule="evenodd" d="M 1497.0,0 A 897.0 897.0 0 0 1 -297.0,0 L -143.0,0 A 743.0 743.0 0 0 0 1343.0,0 Z"/>
         <path class="q-crack" pathLength="1" d="M 1342.9,14.3 L 1373.2,-5.9 L 1392.9,-20.5" style="animation-delay:0.10s"/>
         <path class="q-crack" pathLength="1" d="M 1339.4,73.2 L 1361.0,58.2 L 1383.6,60.0" style="animation-delay:0.08s"/>
         <path class="q-crack" pathLength="1" d="M 1335.1,108.2 L 1351.2,119.7 L 1371.0,123.9" style="animation-delay:0.07s"/>
