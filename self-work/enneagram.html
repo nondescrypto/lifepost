@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Enneagram · Life by design</title>
+<link rel="stylesheet" href="../subpage.css">
+<style>
+  :root{--gut:#7c9a6a;--heart:#c0673f;--head:#6f80c0}
+  main{padding-bottom:72px}
+  .symbol-wrap{display:flex;flex-direction:column;align-items:center;margin:8px 0 12px}
+  .symbol{width:min(460px,100%);height:auto;display:block;overflow:visible}
+  .symbol .ring{fill:none;stroke:rgba(242,239,233,.55);stroke-width:1.5}
+  .symbol .tri, .symbol .hex{fill:none;stroke:rgba(242,239,233,.35);stroke-width:1.5;stroke-linejoin:round}
+  .symbol .tri{stroke:rgba(209,162,78,.55)}
+  .symbol .flow{stroke-width:3;fill:none;animation:fade .25s ease-out}
+  @keyframes fade{from{opacity:0}}
+  .symbol .flow.growth{stroke:var(--accent)}
+  .symbol .flow.stress{stroke:var(--heart);stroke-dasharray:7 6}
+  .symbol a{cursor:pointer;text-decoration:none}
+  .symbol .pt{stroke:var(--black);stroke-width:3}
+  .symbol a:focus{outline:none}
+  .symbol a:focus-visible .pt{stroke:var(--accent)}
+  .symbol .num{font-family:var(--serif);font-size:22px;fill:var(--paper);text-anchor:middle;dominant-baseline:central}
+  .symbol .lbl{font-family:var(--sans);font-size:10px;letter-spacing:.14em;text-transform:uppercase;fill:rgba(242,239,233,.55);text-anchor:middle;dominant-baseline:central}
+  .gut{fill:var(--gut);color:var(--gut)} .heart{fill:var(--heart);color:var(--heart)} .head{fill:var(--head);color:var(--head)}
+  .caption{min-height:3em;text-align:center;font-size:.92rem;opacity:.85;max-width:52ch;margin:8px auto 0}
+  .caption .g{color:var(--accent)} .caption .s{color:var(--heart)}
+  .key{display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:center;font-size:.8rem;opacity:.75;margin-top:10px}
+  .key i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+  .key s{display:inline-block;width:22px;height:0;border-top:3px solid var(--accent);margin-right:6px;vertical-align:3px;text-decoration:none}
+  .key s.st{border-top:3px dashed var(--heart)}
+
+  h2.part{font-family:var(--serif);font-weight:500;color:var(--accent);text-align:center;font-size:clamp(1.9rem,5vw,2.6rem);margin:64px 0 8px}
+  p.part-lede{font-family:var(--serif);text-align:center;max-width:56ch;margin:0 auto 32px;opacity:.85}
+  .intro{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+  .intro .section ul{display:block}
+  .intro .section li{margin:0 0 6px;font-size:.92rem}
+
+  .types{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+  .type{border:1px solid var(--hair);background:var(--panel);padding:24px 24px 26px;scroll-margin-top:24px;transition:border-color .2s}
+  .type:target, .type.on{border-color:var(--accent)}
+  .type header{display:flex;gap:14px;align-items:baseline}
+  .type .n{font-family:var(--serif);font-size:2.4rem;line-height:1}
+  .type h3{font-family:var(--serif);font-weight:500;font-size:1.5rem;margin:0}
+  .type .meta{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;opacity:.6;margin:6px 0 12px}
+  .type p{margin:0 0 10px;opacity:.88}
+  .type dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:.88rem;margin:12px 0 0}
+  .type dt{opacity:.55}
+  .type dd{margin:0;opacity:.85}
+  .type dd a{text-decoration:none;border-bottom:1px solid var(--hair)}
+  .type dd a:hover{border-color:var(--accent)}
+</style>
+</head>
+<body class="self">
+<nav class="wrap crumbs" aria-label="Breadcrumb"><a href="../index.html">Life by design</a> <span>/</span> <a href="../self-work.html">Self Work</a> <span>/</span> <a href="path.html">Path</a> <span>/</span> <span style="margin:0;opacity:.9">Enneagram</span></nav>
+<header class="wrap page-head">
+  <h1>Enneagram</h1>
+  <p class="lede">Nine types, and the patterns of attention and motivation behind each.</p>
+</header>
+<main class="wrap">
+
+  <div class="symbol-wrap">
+    <svg class="symbol" id="symbol" viewBox="0 0 400 400" role="img" aria-labelledby="symTitle">
+      <title id="symTitle">The Enneagram symbol: a circle with nine points, an inner triangle joining 3, 6 and 9, and a hexad joining 1, 4, 2, 8, 5 and 7</title>
+    </svg>
+    <p class="caption" id="caption">Hover over or tap a number to see its lines of growth and stress.</p>
+    <div class="key">
+      <span><i style="background:var(--gut)"></i>Body centre (8, 9, 1)</span>
+      <span><i style="background:var(--heart)"></i>Heart centre (2, 3, 4)</span>
+      <span><i style="background:var(--head)"></i>Head centre (5, 6, 7)</span>
+      <span><s></s>Growth</span><span><s class="st"></s>Stress</span>
+    </div>
+  </div>
+
+  <h2 class="part" id="about">Reading the symbol</h2>
+  <p class="part-lede">The Enneagram maps nine ways of seeing the world. Each is organised around a core fear and a core desire,
+    and each gives its own gifts and blind spots. You have something of all nine, but one type is home base.</p>
+  <div class="intro">
+    <section class="section"><h2>Three centres</h2><ul>
+      <li><b>Body (8, 9, 1)</b>: instinct and anger. These types lead with gut sense, autonomy and control.</li>
+      <li><b>Heart (2, 3, 4)</b>: feeling and shame. These types lead with image, connection and identity.</li>
+      <li><b>Head (5, 6, 7)</b>: thinking and fear. These types lead with analysis, security and possibility.</li>
+    </ul></section>
+    <section class="section"><h2>The lines</h2><ul>
+      <li>The <b>triangle</b> joins 3, 6 and 9, the core of each centre.</li>
+      <li>The <b>hexad</b> traces 1 → 4 → 2 → 8 → 5 → 7 → 1.</li>
+      <li>Under <b>stress</b> a type moves along the lines in that direction and picks up the less healthy side of the next point.
+        In <b>growth</b> it moves the opposite way and takes on the healthy qualities of that point.</li>
+    </ul></section>
+    <section class="section"><h2>Wings</h2><ul>
+      <li>The two numbers on either side of your type are its <b>wings</b>.</li>
+      <li>Most people lean toward one wing, which colours the type. A 4 with a 3 wing (4w3) is more expressive and driven.
+        A 4 with a 5 wing (4w5) is more withdrawn and cerebral.</li>
+    </ul></section>
+  </div>
+
+  <h2 class="part" id="types">The nine types</h2>
+  <p class="part-lede">Read each description and notice which one you recognise from the inside, by its motivation, not just its behaviour.</p>
+  <div class="types" id="typeList"></div>
+</main>
+<footer class="wrap"><a href="../index.html">← Life by design</a></footer>
+
+<script>
+(() => {
+  const TYPES = {
+    1: {name:'The Reformer', center:'gut', fear:'Being corrupt, wrong or defective', desire:'To be good, right and in integrity',
+        text:'Principled, conscientious and self-disciplined, Ones see how things ought to be and work hard to make them so. They hold themselves to high standards and carry a strong inner critic. At their best they are wise, fair and quietly inspiring. Their growth lies in accepting imperfection, in themselves and the world, and letting joy in.'},
+    2: {name:'The Helper', center:'heart', fear:'Being unwanted or unworthy of love', desire:'To be loved and needed',
+        text:'Warm, generous and attuned to others, Twos notice what people need and offer it, often before they are asked. Their sense of worth can hinge on being indispensable. At their best they love freely and without strings. Their growth lies in recognising their own needs and receiving as easily as they give.'},
+    3: {name:'The Achiever', center:'heart', fear:'Being worthless apart from what they achieve', desire:'To be valuable and admired',
+        text:'Adaptable, driven and image-aware, Threes set goals and reach them, reading the room to become what success looks like. They can lose track of who they are beneath the performance. At their best they are authentic, gracious role models. Their growth lies in valuing being over doing, and letting themselves be seen as they are.'},
+    4: {name:'The Individualist', center:'heart', fear:'Having no identity or personal significance', desire:'To find themselves and their unique meaning',
+        text:'Sensitive, expressive and introspective, Fours feel life deeply and seek what is authentic and beautiful. They can feel that something essential is missing, and long for what others seem to have. At their best they turn pain into art and depth into compassion. Their growth lies in appreciating the ordinary and acting on their gifts rather than waiting for feelings.'},
+    5: {name:'The Investigator', center:'head', fear:'Being useless, helpless or overwhelmed', desire:'To be capable and competent',
+        text:'Perceptive, curious and independent, Fives observe the world closely and build understanding before acting. They guard their time and energy and can retreat into their minds. At their best they are visionary pioneers of ideas. Their growth lies in engaging fully with life and trusting that they have enough to share.'},
+    6: {name:'The Loyalist', center:'head', fear:'Being without support or guidance', desire:'To have security and support',
+        text:'Committed, responsible and alert to risk, Sixes are the troubleshooters who anticipate what could go wrong. They can swing between trust and doubt, seeking certainty in people or systems, or rebelling against them. At their best they are courageous, steady and deeply loyal. Their growth lies in trusting their own inner authority.'},
+    7: {name:'The Enthusiast', center:'head', fear:'Being deprived, trapped or in pain', desire:'To be satisfied and free',
+        text:'Spontaneous, versatile and optimistic, Sevens chase experience, ideas and possibility, keeping options open. Restlessness can keep them skimming the surface of life to avoid discomfort. At their best they are joyful, grateful and accomplished. Their growth lies in staying present with what is, including the hard parts, and finding depth in it.'},
+    8: {name:'The Challenger', center:'gut', fear:'Being harmed, controlled or violated', desire:'To protect themselves and be in control of their life',
+        text:'Strong, decisive and direct, Eights take charge, protect the vulnerable and confront injustice head-on. They can armour their tenderness and push too hard. At their best they are magnanimous leaders who use their strength for others. Their growth lies in allowing vulnerability, and finding that openness is its own kind of power.'},
+    9: {name:'The Peacemaker', center:'gut', fear:'Loss, separation and conflict', desire:'To have inner stability and peace of mind',
+        text:'Easygoing, accepting and supportive, Nines see every side and bring calm wherever they go. To keep the peace they can go along, numb out or forget their own priorities. At their best they are a grounded, healing presence who unite people. Their growth lies in waking up to their own wants and showing up fully in their own life.'}
+  };
+  const STRESS = {1:4, 2:8, 3:9, 4:2, 5:7, 6:3, 7:1, 8:5, 9:6};
+  const GROWTH = {1:7, 2:4, 3:6, 4:1, 5:8, 6:9, 7:5, 8:2, 9:3};
+  const CENTER_NAME = {gut:'Body centre', heart:'Heart centre', head:'Head centre'};
+  const wings = n => [n === 1 ? 9 : n - 1, n === 9 ? 1 : n + 1];
+
+  // geometry: 9 at the top, numbers run clockwise every 40°
+  const C = 200, R = 150;
+  const P = n => { const a = (n % 9) * 40 * Math.PI / 180; return [C + R * Math.sin(a), C - R * Math.cos(a)]; };
+  const f = x => x.toFixed(2);
+  const pts = arr => arr.map(n => P(n).map(f).join(',')).join(' ');
+
+  let s = `<circle class="ring" cx="${C}" cy="${C}" r="${R}"/>`;
+  s += `<polygon class="tri" points="${pts([9, 3, 6])}"/>`;
+  s += `<polygon class="hex" points="${pts([1, 4, 2, 8, 5, 7])}"/>`;
+  s += '<g id="flows"></g>';
+  for (let n = 1; n <= 9; n++){
+    const [x, y] = P(n), a = (n % 9) * 40 * Math.PI / 180;
+    const lx = C + (R + 32) * Math.sin(a), ly = C - (R + 32) * Math.cos(a);
+    s += `<a href="#type-${n}" data-n="${n}" aria-label="Type ${n}, ${TYPES[n].name}">
+      <circle class="pt ${TYPES[n].center}" cx="${f(x)}" cy="${f(y)}" r="9"/>
+      <text class="num" x="${f(lx)}" y="${f(ly)}">${n}</text></a>`;
+  }
+  const svg = document.getElementById('symbol');
+  svg.insertAdjacentHTML('beforeend', s);
+
+  // arrowheads for the growth / stress lines
+  svg.insertAdjacentHTML('afterbegin', `<defs>
+    <marker id="ah-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--accent)"/></marker>
+    <marker id="ah-s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--heart)"/></marker></defs>`);
+
+  const flows = document.getElementById('flows'), caption = document.getElementById('caption');
+  const defaultCaption = caption.innerHTML;
+  function arrow(from, to, cls, marker){
+    const [x1, y1] = P(from), [x2, y2] = P(to);
+    const dx = x2 - x1, dy = y2 - y1, len = Math.hypot(dx, dy), k = 16 / len;   // stop short of the dot
+    return `<line class="flow ${cls}" x1="${f(x1 + dx * k)}" y1="${f(y1 + dy * k)}" x2="${f(x2 - dx * k)}" y2="${f(y2 - dy * k)}" marker-end="url(#${marker})"/>`;
+  }
+  function highlight(n){
+    document.querySelectorAll('.symbol a').forEach(a => a.querySelector('.pt').setAttribute('r', +a.dataset.n === n ? 13 : 9));
+    document.querySelectorAll('.type').forEach(t => t.classList.toggle('on', t.id === 'type-' + n));
+    if (!n){ flows.innerHTML = ''; caption.innerHTML = defaultCaption; return; }
+    flows.innerHTML = arrow(n, GROWTH[n], 'growth', 'ah-g') + arrow(n, STRESS[n], 'stress', 'ah-s');
+    caption.innerHTML = `<b>${n} · ${TYPES[n].name}</b>: in growth moves toward <span class="g">${GROWTH[n]} (${TYPES[GROWTH[n]].name})</span>,
+      under stress toward <span class="s">${STRESS[n]} (${TYPES[STRESS[n]].name})</span>.`;
+  }
+  svg.querySelectorAll('a').forEach(a => {
+    const n = +a.dataset.n;
+    a.addEventListener('mouseenter', () => highlight(n));
+    a.addEventListener('focus', () => highlight(n));
+    a.addEventListener('mouseleave', () => highlight(0));
+    a.addEventListener('blur', () => highlight(0));
+  });
+
+  // the nine type cards
+  const link = n => `<a href="#type-${n}">${n} ${TYPES[n].name}</a>`;
+  document.getElementById('typeList').innerHTML = Object.entries(TYPES).map(([n, t]) => {
+    n = +n; const [wa, wb] = wings(n);
+    return `<article class="type" id="type-${n}" data-n="${n}">
+      <header><span class="n ${t.center}">${n}</span><h3>${t.name}</h3></header>
+      <p class="meta">${CENTER_NAME[t.center]} · Wings ${n}w${wa} / ${n}w${wb}</p>
+      <p>${t.text}</p>
+      <dl><dt>Core fear</dt><dd>${t.fear}</dd><dt>Core desire</dt><dd>${t.desire}</dd>
+        <dt>Growth</dt><dd>${link(GROWTH[n])}</dd><dt>Stress</dt><dd>${link(STRESS[n])}</dd></dl>
+    </article>`;
+  }).join('');
+  document.querySelectorAll('.type').forEach(t => {
+    t.addEventListener('mouseenter', () => highlight(+t.dataset.n));
+    t.addEventListener('mouseleave', () => highlight(0));
+  });
+})();
+</script>
+</body>
+</html>
