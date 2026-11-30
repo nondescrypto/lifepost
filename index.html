@@ -1272,12 +1272,15 @@
       // a rounded dome over it, darker below and lighter on top, each clump
       // scattered with small leaves for texture
       var greens=['#566f4a','#62804f','#6f8a5e','#7c9a6a','#8fb07a'], lobes=[], dome=Hc*.78;
-      for(var i=0;i<30;i++){                                     // the dome
-        var a=Math.PI+r()*Math.PI, d=Math.sqrt(r());
-        lobes.push([cyc+Math.sin(a)*d*dome*.82, Math.cos(a)*d*Wc*.86, (.11+r()*.09)*Wc]);
+      for(var i=0;i<52;i++){                                     // the dome, densely packed so no sky shows through
+        var a=Math.PI+r()*Math.PI, d=Math.pow(r(),.4);
+        lobes.push([cyc+Math.sin(a)*d*dome*.84, Math.cos(a)*d*Wc*.86, (.13+r()*.09)*Wc]);
       }
-      for(var i=0;i<11;i++){                                     // the underside
-        lobes.push([cyc+r()*Hc*.08, (-.84+1.68*i/10+(r()-.5)*.08)*Wc, (.1+r()*.06)*Wc]);
+      for(var i=0;i<9;i++){                                      // the inner fill, behind everything
+        lobes.push([cyc-dome*(.15+r()*.45), (r()-.5)*Wc*1.1, (.2+r()*.08)*Wc]);
+      }
+      for(var i=0;i<15;i++){                                     // the underside
+        lobes.push([cyc+r()*Hc*.08, (-.86+1.72*i/14+(r()-.5)*.06)*Wc, (.11+r()*.06)*Wc]);
       }
       lobes.sort(function(a,b){return b[0]-a[0]});                // lower clumps behind, the crown's top in front
       function ruffle(rad, n, ph){                                // a scalloped circle: a clump of leaves
@@ -1289,9 +1292,9 @@
       lobes.forEach(function(l,i){
         var h=Math.max(0,Math.min(1,(cyc-l[0])/dome)), shade=Math.min(4,Math.floor(h*4.2+r()*.8));
         // position on the outer group: the growing animation's CSS transform would override it on the inner one
-        var g=mk('g',{class:'pl-lobe',style:'transition-delay:'+(1+i*.035).toFixed(2)+'s'},mk('g',{transform:'translate('+f1(l[1])+' '+f1(l[0])+')'},tr));
+        var g=mk('g',{class:'pl-lobe',style:'transition-delay:'+(1+i*.022).toFixed(2)+'s'},mk('g',{transform:'translate('+f1(l[1])+' '+f1(l[0])+')'},tr));
         mk('path',{d:ruffle(l[2],9+Math.floor(r()*4),r()*6),fill:greens[shade]},g);
-        for(var j=0;j<5;j++){                                     // little leaves on the clump
+        for(var j=0;j<7;j++){                                     // little leaves on the clump
           var la=r()*6.28, ld=Math.sqrt(r())*l[2]*.7, lc=greens[Math.min(4,shade+(r()<.5?1:-1)+1)]||greens[4];
           mk('path',{d:LEAF,fill:j%2?greens[Math.max(0,shade-1)]:greens[Math.min(4,shade+1)],opacity:.85,
             transform:'translate('+f1(Math.cos(la)*ld)+' '+f1(Math.sin(la)*ld)+') rotate('+f1(r()*360)+') scale('+(.32+r()*.18).toFixed(2)+')'},g);
