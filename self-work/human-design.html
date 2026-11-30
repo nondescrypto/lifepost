@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Human Design · Life by design</title>
+<link rel="stylesheet" href="../subpage.css">
+<link rel="stylesheet" href="astrology/birth-form.css">
+<style>
+  :root{--pers:#e9e3d6;--des:#c9553f;
+    --glyph:"Noto Sans Symbols 2","Noto Sans Symbols","Segoe UI Symbol","Apple Symbols","DejaVu Sans",sans-serif}
+  main{padding-bottom:72px}
+  .g{font-family:var(--glyph)}
+  .steps{counter-reset:step;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+  .steps .section{position:relative;padding-top:22px}
+  .steps .section::before{counter-increment:step;content:counter(step);font-family:var(--serif);font-size:2rem;color:var(--accent);
+    display:block;line-height:1;margin-bottom:8px}
+  .steps .section h3{font-family:var(--serif);font-weight:500;font-size:1.25rem;margin:0 0 8px}
+  .steps .section p{font-size:.94rem}
+  .pd{display:inline-block;padding:0 6px;border:1px solid var(--hair);font-size:.85rem}
+  .pd.p{color:var(--pers)} .pd.d{color:var(--des)}
+
+  .results[hidden]{display:none}
+  .summary{text-align:center;margin:48px 0 20px}
+  .summary h3{font-family:var(--serif);font-weight:500;font-size:1.6rem;margin:0}
+  .summary p{margin:6px 0 0;opacity:.7;font-size:.9rem}
+  .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:0 0 28px}
+  .facts div{border:1px solid var(--hair);background:var(--panel);padding:14px 16px}
+  .facts b{display:block;font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;opacity:.6;font-weight:500;margin-bottom:4px}
+  .facts span{font-family:var(--serif);font-size:1.15rem}
+  .chart{display:grid;grid-template-columns:120px minmax(0,460px) 120px;justify-content:center;gap:16px;align-items:start}
+  .col h4{font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;font-weight:500;margin:8px 0 10px;text-align:center}
+  .col.d h4{color:var(--des)} .col.p h4{color:var(--pers)}
+  .col ol{list-style:none;margin:0;padding:0}
+  .col li{display:flex;justify-content:space-between;gap:8px;padding:5px 8px;border-bottom:1px solid var(--hair);font-variant-numeric:tabular-nums}
+  .col.d li{color:var(--des)} .col.p li{color:var(--pers)}
+  .col li .g{opacity:.85}
+  .bodygraph{width:100%;height:auto;display:block}
+  .bodygraph text{font-family:var(--sans)}
+  @media (max-width:700px){
+    .chart{grid-template-columns:1fr 1fr}
+    .chart .bg{grid-column:1/-1;grid-row:1}
+  }
+  .detail{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;margin-top:28px}
+  .detail .section ul{display:block}
+  .detail .section li{margin:0 0 4px;font-size:.92rem}
+  .note{font-size:.88rem;opacity:.7;text-align:center;max-width:62ch;margin:16px auto 0}
+</style>
+</head>
+<body class="self">
+<nav class="wrap crumbs" aria-label="Breadcrumb"><a href="../index.html">Life by design</a> <span>/</span> <a href="../self-work.html">Self Work</a> <span>/</span> <a href="path.html">Path</a> <span>/</span> <span style="margin:0;opacity:.9">Human Design</span></nav>
+<header class="wrap page-head">
+  <h1>Human Design</h1>
+  <p class="lede">A system for understanding how you are built to move through the world.</p>
+</header>
+<main class="wrap">
+
+  <h2 class="part" id="how">How a design is made</h2>
+  <p class="part-lede">Human Design was first set out by Ra Uru Hu in 1987. It weaves together astrology, the I Ching, the Kabbalah's
+    Tree of Life and the chakra system. A design is calculated from two moments in time.</p>
+  <div class="steps">
+    <section class="section"><h3>Two moments</h3>
+      <p>The <span class="pd p">Personality</span> is the sky at the moment of birth: the parts of you that you know consciously.
+      The <span class="pd d">Design</span> is the sky when the Sun stood exactly 88° earlier, about three months before birth,
+      when the body and brain are said to have formed. These are the parts that work beneath awareness.</p></section>
+    <section class="section"><h3>Thirteen positions</h3>
+      <p>For each moment, the positions of the Sun, Earth, Moon, the lunar nodes and the planets Mercury to Pluto are taken.
+      That gives 26 activations in all.</p></section>
+    <section class="section"><h3>The 64 gates</h3>
+      <p>The zodiac wheel is divided into 64 gates, one for each hexagram of the I Ching. Each gate is divided into six lines.
+      Every planetary position therefore lands on a gate and line, written as gate.line (e.g. 51.5).</p></section>
+    <section class="section"><h3>Channels &amp; centres</h3>
+      <p>Each gate belongs to one of nine centres in the bodygraph. When both gates at the ends of a channel are activated,
+      the channel is defined, and so are the two centres it joins. Coloured centres are consistent energy, and white centres are open to others.</p></section>
+    <section class="section"><h3>Type, authority, profile</h3>
+      <p>Which centres are defined, and how they connect, sets the <b>type</b> and its strategy, and the inner <b>authority</b> for decisions.
+      The lines of the two Suns give the <b>profile</b>. The four Sun and Earth gates make the <b>incarnation cross</b>.</p></section>
+  </div>
+
+  <h2 class="part" id="calculator">Calculator</h2>
+  <p class="part-lede">Your birth time matters: the Moon moves through a gate in about half a day, so use the most exact time you have.</p>
+
+  <form class="form" id="form" autocomplete="off" novalidate>
+    <label class="field"><span>Name (optional)</span><input id="name" type="text" maxlength="60"></label>
+    <label class="field"><span>Date of birth</span><input id="date" type="date" min="1800-01-01" max="2199-12-31" required></label>
+    <label class="field"><span>Time of birth</span><input id="time" type="time" value="12:00" required></label>
+    <div class="field wide">
+      <label for="place" class="lbl">Place of birth</label>
+      <input id="place" type="text" placeholder="Start typing a city…" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="suggest">
+      <ul class="suggest" id="suggest" role="listbox" hidden></ul>
+      <div class="place-info" id="placeInfo" aria-live="polite"></div>
+    </div>
+    <details class="manual">
+      <summary>Or enter coordinates manually</summary>
+      <div class="row">
+        <label class="field"><span>Latitude (N +, S −)</span><input id="lat" type="number" step="0.0001" min="-90" max="90"></label>
+        <label class="field"><span>Longitude (E +, W −)</span><input id="lon" type="number" step="0.0001" min="-180" max="180"></label>
+        <label class="field"><span>Time zone</span><select id="tz"></select></label>
+      </div>
+    </details>
+    <div class="actions">
+      <button class="btn" type="submit">Calculate design</button>
+      <button class="btn ghost" type="button" id="copyLink" hidden>Copy link to chart</button>
+      <span class="error" id="error" role="alert"></span>
+    </div>
+  </form>
+
+  <section class="results" id="results" hidden aria-live="polite">
+    <div class="summary" id="summary"></div>
+    <div class="facts" id="facts"></div>
+    <div class="chart">
+      <div class="col d"><h4>Design</h4><ol id="desList"></ol></div>
+      <div class="bg"><svg class="bodygraph" id="bodygraph" viewBox="0 0 400 580" role="img" aria-label="Bodygraph"></svg></div>
+      <div class="col p"><h4>Personality</h4><ol id="persList"></ol></div>
+    </div>
+    <div class="detail">
+      <section class="section"><h2>Defined centres</h2><ul id="centersList"></ul></section>
+      <section class="section"><h2>Channels</h2><ul id="channelList"></ul></section>
+    </div>
+  </section>
+</main>
+<footer class="wrap"><a href="../index.html">← Life by design</a></footer>
+
+<script src="../lib/astronomy-engine-2.1.19.min.js"></script>
+<script src="astrology/chart.js"></script>
+<script src="astrology/cities.js"></script>
+<script src="astrology/place-search.js"></script>
+<script src="human-design/hd.js"></script>
+<script>
+(() => {
+  const C = window.AstroChart, H = window.HumanDesign;
+  const $ = id => document.getElementById(id);
+  const VS = '︎';
+  const {setPlace, fmtLat, fmtLon, esc} = window.PlaceSearch.init();
+
+  /* ---------- bodygraph geometry (viewBox 400 × 580) ---------- */
+  const SHAPES = {
+    head:   [[200,20],[235,80],[165,80]],
+    ajna:   [[165,105],[235,105],[200,165]],
+    throat: [[170,190],[230,190],[230,250],[170,250]],
+    g:      [[200,270],[245,315],[200,360],[155,315]],
+    heart:  [[278,322],[302,365],[252,365]],
+    spleen: [[22,380],[100,435],[22,490]],
+    sacral: [[165,395],[235,395],[235,465],[165,465]],
+    solar:  [[378,380],[378,490],[300,435]],
+    root:   [[165,500],[235,500],[235,560],[165,560]]
+  };
+  const FILL = {head:'#d9b45a', ajna:'#7c9a6a', throat:'#a87a4c', g:'#d9b45a', heart:'#c9553f',
+                spleen:'#a87a4c', sacral:'#c9553f', solar:'#a87a4c', root:'#a87a4c'};
+  // where each gate sits on its centre's outline
+  const GATE_XY = {
+    64:[178,80], 61:[200,80], 63:[222,80],
+    47:[178,105], 24:[200,105], 4:[222,105], 17:[184,137], 11:[216,137], 43:[200,165],
+    62:[180,190], 23:[200,190], 56:[220,190], 16:[170,205], 20:[170,235], 35:[230,200], 12:[230,215], 45:[230,235],
+    31:[180,250], 8:[200,250], 33:[220,250],
+    1:[200,270], 7:[182,288], 13:[218,288], 10:[155,315], 25:[245,315], 15:[182,342], 2:[200,360], 46:[218,342],
+    21:[278,322], 51:[264,345], 26:[262,365], 40:[299,360],
+    48:[38,391], 57:[53,402], 44:[69,413], 50:[84,424], 18:[45,474], 28:[65,460], 32:[84,446],
+    5:[180,395], 14:[200,395], 29:[220,395], 34:[165,410], 27:[165,445], 59:[235,445], 42:[180,465], 3:[200,465], 9:[220,465],
+    6:[300,435], 37:[320,421], 22:[339,408], 36:[359,394], 49:[320,449], 55:[339,463], 30:[359,476],
+    53:[180,500], 60:[200,500], 52:[220,500], 54:[165,512], 38:[165,530], 58:[165,548], 19:[235,512], 39:[235,530], 41:[235,548]
+  };
+  const ROUTES = {'20-34': [[150,262],[138,300],[138,385]]};      // keeps the channel outside the G centre
+  const centroid = k => { const p = SHAPES[k]; return [p.reduce((s, q) => s + q[0], 0) / p.length, p.reduce((s, q) => s + q[1], 0) / p.length]; };
+
+  function splitPath(pts){            // cut a polyline in half by length
+    const seg = pts.slice(1).map((p, i) => Math.hypot(p[0] - pts[i][0], p[1] - pts[i][1]));
+    let half = seg.reduce((a, b) => a + b, 0) / 2;
+    const first = [pts[0]];
+    for (let i = 0; i < seg.length; i++){
+      if (half <= seg[i]){
+        const t = half / seg[i], m = [pts[i][0] + (pts[i + 1][0] - pts[i][0]) * t, pts[i][1] + (pts[i + 1][1] - pts[i][1]) * t];
+        first.push(m);
+        return [first, [m, ...pts.slice(i + 1)]];
+      }
+      half -= seg[i]; first.push(pts[i + 1]);
+    }
+  }
+  const poly = (pts, attrs) => `<polyline points="${pts.map(p => p.map(n => n.toFixed(1)).join(',')).join(' ')}" fill="none" stroke-linecap="butt" ${attrs}/>`;
+
+  function drawBodygraph(r){
+    let s = '';
+    // channels: an empty tube for each, then each half coloured by its own gate
+    H.CHANNELS.forEach(([a, b]) => {
+      const pts = [GATE_XY[a], ...(ROUTES[`${a}-${b}`] || []), GATE_XY[b]];
+      s += poly(pts, 'stroke="rgba(242,239,233,.13)" stroke-width="7"');
+      const [ha, hb] = splitPath(pts);
+      [[a, ha], [b, hb]].forEach(([gate, half]) => {
+        const g = r.gates[gate];
+        if (!g) return;
+        if (g.d) s += poly(half, 'stroke="var(--des)" stroke-width="5"');
+        if (g.p) s += poly(half, `stroke="var(--pers)" stroke-width="5" ${g.d ? 'stroke-dasharray="4 4"' : ''}`);
+      });
+    });
+    // centres
+    for (const [k, pts] of Object.entries(SHAPES)){
+      const def = r.defined.has(k);
+      s += `<polygon points="${pts.map(p => p.join(',')).join(' ')}" fill="${def ? FILL[k] : '#16161a'}" stroke="${def ? FILL[k] : 'rgba(242,239,233,.5)'}"
+        stroke-width="1.5" stroke-linejoin="round"><title>${H.CENTERS[k].name}: ${def ? 'defined' : 'open'}</title></polygon>`;
+    }
+    // gate numbers, nudged inside their centre
+    for (const [gate, [x, y]] of Object.entries(GATE_XY)){
+      const k = H.CENTER_OF[gate], [cx, cy] = centroid(k);
+      const d = Math.hypot(cx - x, cy - y) || 1, off = Math.min(10, d * 0.45);
+      const tx = x + (cx - x) / d * off, ty = y + (cy - y) / d * off;
+      const on = r.gates[gate], def = r.defined.has(k);
+      const fill = def ? (on ? '#0a0a0b' : 'rgba(10,10,11,.55)') : (on ? 'var(--paper)' : 'rgba(242,239,233,.4)');
+      s += `<text x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" font-size="8" font-weight="${on ? 700 : 400}" fill="${fill}" text-anchor="middle" dominant-baseline="central">${gate}</text>`;
+    }
+    $('bodygraph').innerHTML = s;
+  }
+
+  /* ---------- form ---------- */
+  $('form').addEventListener('submit', e => { e.preventDefault(); calculate(true); });
+
+  function readInputs(){
+    const date = $('date').value, time = $('time').value;
+    const lat = parseFloat($('lat').value), lon = parseFloat($('lon').value), tz = $('tz').value;
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return {error: 'Enter a date of birth.'};
+    if (!/^\d{2}:\d{2}/.test(time)) return {error: 'Enter a time of birth.'};
+    const [y, mo, d] = date.split('-').map(Number);
+    if (y < 1800 || y > 2199) return {error: 'Dates between 1800 and 2199 are supported.'};
+    if (!isFinite(lat) || !isFinite(lon) || Math.abs(lat) > 90 || Math.abs(lon) > 180 || !tz)
+      return {error: 'Choose a place of birth from the list, or enter latitude, longitude and time zone.'};
+    const [h, mi] = time.split(':').map(Number);
+    return {y, mo, d, h, mi, lat, lon, tz, date, time: time.slice(0, 5), name: $('name').value.trim(),
+      label: $('place').value.trim() || `${fmtLat(lat)}, ${fmtLon(lon)}`};
+  }
+
+  function calculate(updateUrl){
+    const inp = readInputs();
+    $('error').textContent = inp.error || '';
+    if (inp.error) return;
+    const {utc, offset} = C.localToUtc(inp.y, inp.mo, inp.d, inp.h, inp.mi, inp.tz);
+    render(H.compute(utc), inp, offset);
+    if (updateUrl){
+      const q = new URLSearchParams({d: inp.date, t: inp.time, lat: inp.lat, lon: inp.lon, tz: inp.tz, p: inp.label});
+      if (inp.name) q.set('n', inp.name);
+      history.replaceState(null, '', '?' + q + '#calculator');
+    }
+    $('copyLink').hidden = false;
+  }
+  $('copyLink').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(location.href); $('copyLink').textContent = 'Link copied'; }
+    catch { $('copyLink').textContent = 'Copy the address bar'; }
+    setTimeout(() => { $('copyLink').textContent = 'Copy link to chart'; }, 2000);
+  });
+
+  function render(r, inp, offset){
+    $('results').hidden = false;
+    const off = `UTC${offset >= 0 ? '+' : '−'}${String(Math.floor(Math.abs(offset) / 60)).padStart(2, '0')}:${String(Math.abs(offset) % 60).padStart(2, '0')}`;
+    const fmtDate = (dt, opts) => dt.toLocaleString('en-GB', Object.assign({day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC'}, opts));
+    $('summary').innerHTML = `<h3>${inp.name ? esc(inp.name) : 'Your design'}</h3>
+      <p>Born ${fmtDate(new Date(Date.UTC(inp.y, inp.mo - 1, inp.d)))}, ${inp.time} (${off}) · ${esc(inp.label)}</p>
+      <p>Design moment: ${fmtDate(r.design, {hour: '2-digit', minute: '2-digit'})} UTC</p>`;
+
+    const cross = `${r.cross.angle ? r.cross.angle + ' Cross' : 'Cross'} (${r.cross.gates[0]}/${r.cross.gates[1]} | ${r.cross.gates[2]}/${r.cross.gates[3]})`;
+    $('facts').innerHTML = [['Type', r.type], ['Strategy', r.strategy], ['Inner authority', r.authority], ['Profile', r.profile],
+      ['Definition', r.definition], ['Signature / not-self', r.signature.join(' / ')], ['Incarnation cross', cross]]
+      .map(([k, v]) => `<div><b>${k}</b><span>${v}</span></div>`).join('');
+
+    const row = a => `<li title="${a.name}"><span class="g">${a.glyph}${VS}</span><span>${a.gate}.${a.line}</span></li>`;
+    $('desList').innerHTML = r.designActs.map(row).join('');
+    $('persList').innerHTML = r.personality.map(row).join('');
+
+    $('centersList').innerHTML = Object.entries(H.CENTERS).map(([k, c]) =>
+      `<li>${r.defined.has(k) ? '●' : '○'} ${c.name} <span style="opacity:.6">(${r.defined.has(k) ? 'defined' : 'open'})</span></li>`).join('');
+    $('channelList').innerHTML = r.channels.length
+      ? r.channels.map(c => `<li>${c.gates.join('–')} <span style="opacity:.6">(${H.CENTERS[c.centers[0]].name} – ${H.CENTERS[c.centers[1]].name})</span></li>`).join('')
+      : '<li>No defined channels</li>';
+    drawBodygraph(r);
+  }
+
+  /* ---------- restore a shared chart from the URL ---------- */
+  const q = new URLSearchParams(location.search);
+  if (q.get('d')){
+    $('date').value = q.get('d');
+    if (q.get('t')) $('time').value = q.get('t');
+    if (q.get('n')) $('name').value = q.get('n');
+    const lat = parseFloat(q.get('lat')), lon = parseFloat(q.get('lon')), tz = q.get('tz');
+    if (isFinite(lat) && isFinite(lon) && tz) setPlace({label: q.get('p') || `${fmtLat(lat)}, ${fmtLon(lon)}`, lat, lon, tz});
+    calculate(false);
+  }
+})();
+</script>
+</body>
+</html>

@@ -5,43 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Astrology · Life by design</title>
 <link rel="stylesheet" href="../subpage.css">
+<link rel="stylesheet" href="astrology/birth-form.css">
 <style>
   :root{--fire:#c0673f;--earth:#7c9a6a;--air:#d1a24e;--water:#6f80c0;
     --glyph:"Noto Sans Symbols 2","Noto Sans Symbols","Segoe UI Symbol","Apple Symbols","DejaVu Sans",sans-serif}
   .g{font-family:var(--glyph);font-style:normal}
   .fire{color:var(--fire)} .earth{color:var(--earth)} .air{color:var(--air)} .water{color:var(--water)}
   main{padding-bottom:72px}
-  h2.part{font-family:var(--serif);font-weight:500;color:var(--accent);text-align:center;font-size:clamp(1.9rem,5vw,2.6rem);margin:64px 0 8px}
-  p.part-lede{font-family:var(--serif);text-align:center;max-width:56ch;margin:0 auto 32px;opacity:.85}
-
-  /* form */
-  .form{border:1px solid var(--hair);background:var(--panel);padding:28px 24px;display:grid;gap:18px 20px;
-    grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
-  .field{display:flex;flex-direction:column;gap:6px;position:relative}
-  .field.wide{grid-column:1/-1}
-  .field > span, .field .lbl, .manual summary{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;opacity:.7}
-  .form input, .form select{font:inherit;font-size:1rem;background:var(--black);color:var(--paper);border:1px solid var(--hair);
-    padding:9px 12px;width:100%;color-scheme:dark}
-  .form input:focus, .form select:focus{outline:none;border-color:var(--accent)}
-  .check{display:flex;align-items:center;gap:8px;font-size:.88rem;opacity:.85;margin-top:4px}
-  .check input{width:auto}
-  .suggest{position:absolute;top:100%;left:0;right:0;z-index:5;list-style:none;margin:2px 0 0;padding:0;
-    background:#16161a;border:1px solid var(--hair);max-height:280px;overflow:auto}
-  .suggest li{padding:9px 12px;cursor:pointer;font-size:.95rem}
-  .suggest li small{opacity:.6;margin-left:6px}
-  .suggest li[aria-selected="true"], .suggest li:hover{background:rgba(209,162,78,.14)}
-  .place-info{font-size:.85rem;opacity:.7;min-height:1.3em}
-  .place-info.warn{color:var(--air);opacity:.9}
-  .manual{grid-column:1/-1}
-  .manual summary{cursor:pointer}
-  .manual .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-top:12px}
-  .actions{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
-  .btn{font:inherit;font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;background:var(--accent);color:var(--black);
-    border:1px solid var(--accent);padding:12px 22px;cursor:pointer}
-  .btn.ghost{background:none;color:var(--paper);border-color:var(--hair)}
-  .btn.ghost:hover{border-color:var(--accent)}
-  .error{color:var(--fire);font-size:.9rem}
-
   /* results */
   .results[hidden]{display:none}
   .summary{text-align:center;margin:48px 0 8px}
@@ -218,6 +188,7 @@
 <script src="../lib/astronomy-engine-2.1.19.min.js"></script>
 <script src="astrology/chart.js"></script>
 <script src="astrology/cities.js"></script>
+<script src="astrology/place-search.js"></script>
 <script>
 (() => {
   const C = window.AstroChart;
@@ -264,83 +235,11 @@
 
   /* ---------- form ---------- */
   const $ = id => document.getElementById(id);
-  const form = $('form'), placeEl = $('place'), suggestEl = $('suggest'), info = $('placeInfo');
+  const form = $('form'), placeEl = $('place');
   const tzSel = $('tz');
-  const zones = (Intl.supportedValuesOf ? Intl.supportedValuesOf('timeZone') : []).concat(['UTC']);
-  tzSel.innerHTML = '<option value="">Choose…</option>' + [...new Set(zones)].map(z => `<option>${z}</option>`).join('');
   $('noTime').addEventListener('change', e => { $('time').disabled = e.target.checked; });
 
-  let place = null;          // {name, label, lat, lon, tz}
-  let offline = false;       // set once the geocoding service fails
-  let results = [], active = -1, timer = null, controller = null;
-
-  function setPlace(p){
-    place = p;
-    placeEl.value = p.label;
-    $('lat').value = p.lat.toFixed(4); $('lon').value = p.lon.toFixed(4); tzSel.value = p.tz;
-    info.classList.remove('warn');
-    info.textContent = `${fmtLat(p.lat)}, ${fmtLon(p.lon)} · ${p.tz}`;
-    closeList();
-  }
-  const fmtLat = x => `${C.fmtDeg(Math.abs(x))}${x >= 0 ? 'N' : 'S'}`;
-  const fmtLon = x => `${C.fmtDeg(Math.abs(x))}${x >= 0 ? 'E' : 'W'}`;
-  function closeList(){ suggestEl.hidden = true; placeEl.setAttribute('aria-expanded', 'false'); active = -1; }
-  function showList(){
-    if (!results.length){ closeList(); return; }
-    suggestEl.innerHTML = results.map((r, i) => `<li role="option" id="opt${i}" aria-selected="${i === active}" data-i="${i}">${esc(r.name)}<small>${esc(r.region)}</small></li>`).join('');
-    suggestEl.hidden = false; placeEl.setAttribute('aria-expanded', 'true');
-  }
-  const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-
-  function searchOffline(q){
-    const n = q.toLowerCase();
-    return window.ASTRO_CITIES.filter(c => c[0].toLowerCase().includes(n) || c[1].toLowerCase().includes(n)).slice(0, 8)
-      .map(c => ({name: c[0], region: c[1], lat: c[2], lon: c[3], tz: c[4]}));
-  }
-  async function searchOnline(q){
-    controller?.abort();
-    controller = new AbortController();
-    const t = setTimeout(() => controller.abort(), 5000);
-    try {
-      const url = 'https://geocoding-api.open-meteo.com/v1/search?count=8&language=en&format=json&name=' + encodeURIComponent(q);
-      const res = await fetch(url, {signal: controller.signal});
-      if (!res.ok) throw new Error(res.status);
-      const data = await res.json();
-      return (data.results || []).filter(r => r.timezone).map(r => ({name: r.name,
-        region: [r.admin1, r.country].filter(Boolean).join(', '), lat: r.latitude, lon: r.longitude, tz: r.timezone}));
-    } finally { clearTimeout(t); }
-  }
-  placeEl.addEventListener('input', () => {
-    place = null; info.textContent = ''; info.classList.remove('warn');
-    clearTimeout(timer);
-    const q = placeEl.value.trim();
-    if (q.length < 2){ results = []; closeList(); return; }
-    timer = setTimeout(async () => {
-      if (!offline){
-        try { results = await searchOnline(q); showList(); return; }
-        catch (e){
-          if (e.name === 'AbortError' && placeEl.value.trim() !== q) return;   // superseded by newer typing
-          offline = true;
-        }
-      }
-      results = searchOffline(q);
-      info.classList.add('warn');
-      info.textContent = "Couldn't reach the place search, so only the built-in list of major cities is available. You can also enter coordinates below.";
-      showList();
-    }, 300);
-  });
-  placeEl.addEventListener('keydown', e => {
-    if (suggestEl.hidden) return;
-    if (e.key === 'ArrowDown' || e.key === 'ArrowUp'){
-      e.preventDefault();
-      active = (active + (e.key === 'ArrowDown' ? 1 : -1) + results.length) % results.length;
-      showList(); placeEl.setAttribute('aria-activedescendant', 'opt' + active);
-    } else if (e.key === 'Enter' && active >= 0){ e.preventDefault(); pick(active); }
-    else if (e.key === 'Escape') closeList();
-  });
-  suggestEl.addEventListener('mousedown', e => { const li = e.target.closest('li'); if (li){ e.preventDefault(); pick(+li.dataset.i); } });
-  placeEl.addEventListener('blur', () => setTimeout(closeList, 150));
-  function pick(i){ const r = results[i]; setPlace({name: r.name, label: `${r.name}, ${r.region}`, lat: r.lat, lon: r.lon, tz: r.tz}); }
+  const {setPlace, fmtLat, fmtLon, esc} = window.PlaceSearch.init();
 
   /* ---------- calculate ---------- */
   form.addEventListener('submit', e => { e.preventDefault(); calculate(true); });
