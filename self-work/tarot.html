@@ -27,6 +27,34 @@
   .nav-btn:hover{border-color:var(--accent)}
   .nav-btn.prev{left:0} .nav-btn.next{right:0}
   .count{text-align:center;font-size:.78rem;letter-spacing:.18em;opacity:.55;margin:8px 0 72px}
+  .suits .sep{width:1px;background:var(--hair);margin:0 6px}
+
+  /* decan calculator */
+  .decan{padding:0 0 72px}
+  .decan[hidden], .viewer-wrap[hidden]{display:none}
+  .decan .intro{font-family:var(--serif);text-align:center;max-width:52ch;margin:0 auto 24px;opacity:.85}
+  .bday{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:32px}
+  .bday label{font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;opacity:.7;display:flex;flex-direction:column;gap:6px}
+  .bday select{font:inherit;font-size:1rem;letter-spacing:0;text-transform:none;background:var(--panel);
+    color:var(--paper);border:1px solid var(--hair);padding:8px 12px}
+  .result{text-align:center;margin-bottom:24px}
+  .result h2{font-family:var(--serif);font-weight:500;color:var(--accent);font-size:1.9rem;margin:0}
+  .result p{margin:6px 0 0;opacity:.8}
+  .result .cusp{font-size:.88rem;opacity:.65;max-width:56ch;margin:10px auto 0}
+  .trio{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:720px;margin:0 auto}
+  .trio figure{margin:0;text-align:center;opacity:.4;transition:opacity .3s}
+  .trio figure.yours{opacity:1}
+  .trio img{display:block;width:100%;aspect-ratio:1144/1919;object-fit:contain;background:var(--panel);border:1px solid var(--hair)}
+  .trio figure.yours img{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+  .trio figcaption{font-family:var(--serif);margin-top:10px;font-size:1rem}
+  .trio figcaption small{display:block;font-family:var(--sans);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;opacity:.65;margin-top:3px}
+  details.table{margin:48px auto 0;max-width:720px;border-top:1px solid var(--hair);padding-top:20px}
+  details.table summary{cursor:pointer;font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;opacity:.75}
+  details.table table{width:100%;border-collapse:collapse;margin-top:16px;font-size:.9rem}
+  details.table th, details.table td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--hair)}
+  details.table th{font-weight:500;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;opacity:.6}
+  details.table tr.sign-start td{border-top:1px solid rgba(242,239,233,.3)}
+  details.table tr.mine td{color:var(--accent)}
 </style>
 </head>
 <body class="self">
@@ -42,13 +70,35 @@
     <button type="button" data-set="Cups">Cups</button>
     <button type="button" data-set="Swords">Swords</button>
     <button type="button" data-set="Pentacles">Pentacles</button>
+    <span class="sep" aria-hidden="true"></span>
+    <button type="button" data-set="decan">Your decan</button>
   </div>
+  <div class="viewer-wrap" id="viewerWrap">
   <div class="viewer">
     <div class="strip" id="strip" tabindex="0" aria-label="Cards"></div>
     <button type="button" class="nav-btn prev" aria-label="Previous card">&larr;</button>
     <button type="button" class="nav-btn next" aria-label="Next card">&rarr;</button>
   </div>
   <p class="count" id="count" aria-live="polite"></p>
+  </div>
+  <section class="decan" id="decan" hidden>
+    <p class="intro">Each sign is split into three decans of ten degrees, and each decan is ruled by one of the numbered minor cards.
+      The suit is the sign's element (fire: Wands, air: Swords, water: Cups, earth: Pentacles). The numbers come from its mode
+      (cardinal: 2–4, fixed: 5–7, mutable: 8–10). Pick your birthday to find the card for the decan your sun was in.</p>
+    <div class="bday">
+      <label>Month <select id="month"></select></label>
+      <label>Day <select id="day"></select></label>
+    </div>
+    <div class="result" id="result" aria-live="polite"></div>
+    <div class="trio" id="trio"></div>
+    <details class="table">
+      <summary>All 36 decans</summary>
+      <table>
+        <thead><tr><th>Sign</th><th>Degrees</th><th>Dates</th><th>Card</th></tr></thead>
+        <tbody id="decanRows"></tbody>
+      </table>
+    </details>
+  </section>
 </main>
 <footer class="wrap"><a href="../index.html">← Life by design</a></footer>
 <script>
@@ -78,15 +128,22 @@
   const buttons = document.querySelectorAll('.suits button');
   let list = [];
 
+  const viewerWrap = document.getElementById('viewerWrap');
+  const decanEl = document.getElementById('decan');
+
   function show(set){
-    list = cards(set);
     buttons.forEach(b => b.setAttribute('aria-pressed', b.dataset.set === set));
+    history.replaceState(null, '', '#' + set.toLowerCase());
+    const isDecan = set === 'decan';
+    viewerWrap.hidden = isDecan;
+    decanEl.hidden = !isDecan;
+    if (isDecan){ renderDecan(); return; }
+    list = cards(set);
     strip.innerHTML = list.map(c =>
       `<figure><img src="${c.src}" alt="${c.title}" loading="lazy" decoding="async"><figcaption>${c.title}</figcaption></figure>`
     ).join('');
     strip.scrollLeft = 0;
     updateCount();
-    history.replaceState(null, '', '#' + set.toLowerCase());
   }
 
   function current(){
@@ -109,10 +166,99 @@
   document.querySelector('.next').addEventListener('click', () => go(current() + 1));
   strip.addEventListener('scroll', () => requestAnimationFrame(updateCount), {passive: true});
   document.addEventListener('keydown', e => {
+    if (!decanEl.hidden || e.target.closest('select')) return;
     if (e.target.closest('button') && (e.key === 'Enter' || e.key === ' ')) return;
     if (e.key === 'ArrowRight'){ e.preventDefault(); go(current() + 1); }
     if (e.key === 'ArrowLeft'){ e.preventDefault(); go(current() - 1); }
   });
+
+  /* ---------- Decans ----------
+     Sun's ecliptic longitude (tropical) at noon UTC on the given day, from the
+     standard low-precision solar formula (good to ~0.01°). Only day and month are
+     known, so the year 2000 stands in; the sun reaches the same degree within
+     about a day of the same date every year. */
+  const SIGNS = ['Aries','Taurus','Gemini','Cancer','Leo','Virgo','Libra','Scorpio','Sagittarius','Capricorn','Aquarius','Pisces'];
+  const GLYPHS = ['♈︎','♉︎','♊︎','♋︎','♌︎','♍︎','♎︎','♏︎','♐︎','♑︎','♒︎','♓︎'];
+  const ELEMENTS = [['Fire','Wands'],['Earth','Pentacles'],['Air','Swords'],['Water','Cups']];
+  const MODES = [['Cardinal',2],['Fixed',5],['Mutable',8]];
+  const NUMWORD = {2:'Two',3:'Three',4:'Four',5:'Five',6:'Six',7:'Seven',8:'Eight',9:'Nine',10:'Ten'};
+  // Golden Dawn titles for the decan cards
+  const LORDS = {
+    Wands:{2:'Dominion',3:'Established Strength',4:'Perfected Work',5:'Strife',6:'Victory',7:'Valour',8:'Swiftness',9:'Great Strength',10:'Oppression'},
+    Cups:{2:'Love',3:'Abundance',4:'Blended Pleasure',5:'Loss in Pleasure',6:'Pleasure',7:'Illusionary Success',8:'Abandoned Success',9:'Material Happiness',10:'Perfected Success'},
+    Swords:{2:'Peace Restored',3:'Sorrow',4:'Rest from Strife',5:'Defeat',6:'Earned Success',7:'Unstable Effort',8:'Shortened Force',9:'Despair and Cruelty',10:'Ruin'},
+    Pentacles:{2:'Harmonious Change',3:'Material Works',4:'Earthly Power',5:'Material Trouble',6:'Material Success',7:'Success Unfulfilled',8:'Prudence',9:'Material Gain',10:'Wealth'}
+  };
+  const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  const ORD = ['First','Second','Third'];
+
+  function sunLongitude(month, day){
+    const jd = Date.UTC(2000, month - 1, day, 12) / 86400000 + 2440587.5;
+    const n = jd - 2451545.0, rad = Math.PI / 180;
+    const L = 280.460 + 0.9856474 * n, g = (357.528 + 0.9856003 * n) * rad;
+    return ((L + 1.915 * Math.sin(g) + 0.020 * Math.sin(2 * g)) % 360 + 360) % 360;
+  }
+  function decanInfo(k){            // k = 0..35, which 10° slice of the zodiac
+    const sign = Math.floor(k / 3), d = k % 3;
+    const [element, suit] = ELEMENTS[sign % 4], [mode, base] = MODES[sign % 3];
+    const num = base + d;
+    return {k, sign, d, element, suit, mode, num, name: `${NUMWORD[num]} of ${suit}`, lord: `Lord of ${LORDS[suit][num]}`,
+      src: cards(suit)[num - 1].src};
+  }
+
+  // Date range for each decan, found by stepping through the year
+  const fmt = dt => `${MONTHS[dt.getUTCMonth()].slice(0,3)} ${dt.getUTCDate()}`;
+  const RANGES = (() => {
+    const starts = {};
+    let prev = null;
+    for (let t = Date.UTC(1999, 11, 1); t <= Date.UTC(2000, 11, 31); t += 86400000){
+      const dt = new Date(t), k = Math.floor(sunLongitude(dt.getUTCMonth() + 1, dt.getUTCDate()) / 10);
+      if (prev !== null && k !== prev) starts[k] = dt;
+      prev = k;
+    }
+    return Array.from({length: 36}, (_, k) => {
+      const end = new Date(starts[(k + 1) % 36].getTime() - 86400000);
+      return `${fmt(starts[k])} – ${fmt(end)}`;
+    });
+  })();
+
+  const monthSel = document.getElementById('month'), daySel = document.getElementById('day');
+  monthSel.innerHTML = MONTHS.map((m, i) => `<option value="${i + 1}">${m}</option>`).join('');
+  function fillDays(){
+    const keep = +daySel.value || 1, max = new Date(Date.UTC(2000, +monthSel.value, 0)).getUTCDate();
+    daySel.innerHTML = Array.from({length: max}, (_, i) => `<option>${i + 1}</option>`).join('');
+    daySel.value = Math.min(keep, max);
+  }
+  const today = new Date();
+  monthSel.value = today.getMonth() + 1; fillDays(); daySel.value = today.getDate();
+  monthSel.addEventListener('change', () => { fillDays(); renderDecan(); });
+  daySel.addEventListener('change', renderDecan);
+
+  function renderDecan(){
+    const lon = sunLongitude(+monthSel.value, +daySel.value);
+    const k = Math.floor(lon / 10), me = decanInfo(k), within = lon % 10;
+    const deg = Math.floor(lon % 30), min = Math.floor((lon % 1) * 60);
+    let cusp = '';
+    if (within < 1 || within > 9){
+      const other = decanInfo((k + (within < 1 ? 35 : 1)) % 36);
+      cusp = `<p class="cusp">Your birthday falls within a degree of the next decan, and the exact line shifts by up to a day from year to year.
+        If your sun was just across it, your card is the ${other.name} (${SIGNS[other.sign]}, ${ORD[other.d].toLowerCase()} decan).</p>`;
+    }
+    document.getElementById('result').innerHTML =
+      `<h2>${me.name}</h2>
+       <p>${me.lord} · ${ORD[me.d]} decan of ${SIGNS[me.sign]} ${GLYPHS[me.sign]} · Sun at ${deg}°${String(min).padStart(2,'0')}′ ${SIGNS[me.sign]}</p>
+       <p>${me.mode} ${me.element.toLowerCase()} → ${me.suit} ${MODES[me.sign % 3][1]}–${MODES[me.sign % 3][1] + 2}</p>${cusp}`;
+    document.getElementById('trio').innerHTML = [0,1,2].map(d => {
+      const c = decanInfo(me.sign * 3 + d);
+      return `<figure class="${d === me.d ? 'yours' : ''}"><img src="${c.src}" alt="${c.name}" decoding="async">
+        <figcaption>${c.name}<small>${d * 10}°–${d * 10 + 10}° · ${RANGES[c.k]}</small></figcaption></figure>`;
+    }).join('');
+    document.getElementById('decanRows').innerHTML = Array.from({length: 36}, (_, j) => {
+      const c = decanInfo(j);
+      return `<tr class="${c.d === 0 ? 'sign-start' : ''} ${j === k ? 'mine' : ''}"><td>${c.d === 0 ? GLYPHS[c.sign] + ' ' + SIGNS[c.sign] : ''}</td>
+        <td>${c.d * 10}°–${c.d * 10 + 10}°</td><td>${RANGES[j]}</td><td>${c.name}</td></tr>`;
+    }).join('');
+  }
 
   const fromHash = location.hash.slice(1);
   const initial = [...buttons].map(b => b.dataset.set).find(s => s.toLowerCase() === fromHash) || 'major';
