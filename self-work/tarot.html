@@ -90,8 +90,8 @@
 </header>
 <main class="wrap">
   <div class="decks" role="group" aria-label="Choose a deck">
-    <button type="button" data-deck="rws"><img src="tarot/rider-waite-smith/RWS_cover.jpeg" alt="" decoding="async"><span>Rider–Waite–Smith</span></button>
-    <button type="button" data-deck="crowley"><img src="tarot/crowley/Thot-X-BA_cover.png" alt="" decoding="async"><span>Crowley Thoth</span></button>
+    <button type="button" data-deck="rws"><img src="tarot_decks/rider-waite-smith/RWS_cover.jpg" alt="" decoding="async"><span>Rider–Waite–Smith</span></button>
+    <button type="button" data-deck="crowley"><img src="tarot_decks/crowley/Thot-X-BA_cover.jpg" alt="" decoding="async"><span>Crowley Thoth</span></button>
   </div>
   <div class="suits" id="suits" role="group" aria-label="Choose a set of cards"></div>
   <div class="viewer">
@@ -151,15 +151,15 @@
       ratio: '1144/1919',
       names: {major: 'Major Arcana', wands: 'Wands', cups: 'Cups', swords: 'Swords', earth: 'Pentacles'},
       cards(set){
-        const base = 'tarot/rider-waite-smith/', pre = 'RWS_Tarot_1910_-_';
+        const base = 'tarot_decks/rider-waite-smith/', pre = 'RWS_Tarot_1910_-_';
         if (set === 'major') return RWS_MAJOR.map(f => {
           const [n, ...name] = f.split('_');
-          return {src: `${base}major_arcana/${pre}${f}.png`, title: `${+n} · ${name.join(' ')}`};
+          return {src: `${base}major_arcana/${pre}${f}.jpg`, title: `${+n} · ${name.join(' ')}`};
         });
         const suit = this.names[set], COURT = {1: 'Ace', 11: 'Page', 12: 'Knight', 13: 'Queen', 14: 'King'};
         return Array.from({length: 14}, (_, i) => {
           const n = i + 1, file = `${suit}_${String(n).padStart(2, '0')}` + (COURT[n] ? `_(${COURT[n]})` : '');
-          return {num: n, src: `${base}minor_arcana/${suit.toLowerCase()}/${pre}${file}.png`,
+          return {num: n, src: `${base}minor_arcana/${suit.toLowerCase()}/${pre}${file}.jpg`,
             title: `${n <= 10 ? NUMS[n - 1] : COURT[n]} of ${suit}`};
         });
       }
@@ -169,9 +169,9 @@
       ratio: '2180/3250',
       names: {major: 'Major Arcana', wands: 'Wands', cups: 'Cups', swords: 'Swords', earth: 'Disks'},
       cards(set){
-        const base = 'tarot/crowley/';
+        const base = 'tarot_decks/crowley/';
         if (set === 'major') return CROWLEY_FILES.major.map((f, i) =>
-          ({src: `${base}major_arcana/${f}.png`, title: `${ROMAN[i]} · ${THOTH_MAJOR[i]}`}));
+          ({src: `${base}major_arcana/${f}.jpg`, title: `${ROMAN[i]} · ${THOTH_MAJOR[i]}`}));
         const suit = this.names[set], files = CROWLEY_FILES[set];
         const COURT = {11: ['KN', 'Knight'], 12: ['QU', 'Queen'], 13: ['PN', 'Prince'], 14: ['PS', 'Princess']};
         return Array.from({length: 14}, (_, i) => {
@@ -179,7 +179,7 @@
           const code = n === 1 ? '0A' : n <= 10 ? String(n).padStart(2, '0') : COURT[n][0];
           const file = files.find(f => f.split('-')[2] === code || f.split('-')[2].startsWith(code + '_'));
           const word = file && file.includes('_') ? ' · ' + titleCase(file.slice(file.indexOf('_') + 1)) : '';
-          return {num: n, src: file ? `${base}minor_arcana/${suit.toLowerCase()}/${file}.png` : null,
+          return {num: n, src: file ? `${base}minor_arcana/${suit.toLowerCase()}/${file}.jpg` : null,
             title: `${n <= 10 ? NUMS[n - 1] : COURT[n][1]} of ${suit}${word}`};
         });
       }
