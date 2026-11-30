@@ -1258,26 +1258,44 @@
         mk('circle',{class:'heart',r:1.8},bl);
       });
       // the oak: a thick trunk flaring at its foot, heavy branches, and a broad lobed crown
-      var base=tg[tg.length-1], Ht=G.treeH/k, T=Ht*.44, Hc=Ht*.56, Wc=Math.min(150, 1.75*Hc);   // an oak's crown: broad and low
+      var base=tg[tg.length-1], Ht=G.treeH/k, T=Ht*.4, Hc=Ht*.6, Wc=Math.min(150, 1.6*Hc);   // an oak's crown: broad, domed
       var tr=mk('g',{transform:'translate('+f1(base[0])+' '+f1(base[1])+') scale('+k.toFixed(3)+')'},plants);
-      var cyc=-(T+Hc*.45);
+      var cyc=-(T+Hc*.22);                                         // the crown's underside; it domes up from here
       // a stout trunk: wide root flare, a little waist, then it forks into heavy limbs
       mk('path',{class:'pl-trunk',d:'M-22,0 Q-11,-2 -9.5,-10 Q-8,'+f1(-T*.5)+' -8.5,'+f1(-T)+' L-17,'+f1(-T-9)+' L-5,'+f1(-T-4)+' L0,'+f1(-T-12)+' L5,'+f1(-T-4)+' L17,'+f1(-T-9)+' L8.5,'+f1(-T)+' Q8,'+f1(-T*.5)+' 9.5,-10 Q11,-2 22,0 Z'},tr);
       mk('path',{class:'pl-bark',d:'M-3,-5 C-4,'+f1(-T*.35)+' -2,'+f1(-T*.6)+' -3.5,'+f1(-T*.92)+' M3.5,-8 C4.5,'+f1(-T*.3)+' 2.5,'+f1(-T*.55)+' 4,'+f1(-T*.85)+' M-6,-3 C-6.5,'+f1(-T*.2)+' -5.5,'+f1(-T*.3)+' -6,'+f1(-T*.45)},tr);
-      [[-.6,-.25,5],[.58,-.3,5],[-.32,-.55,3.6],[.34,-.52,3.6],[-.06,-.66,3],[.72,-.05,3],[-.72,-.08,3]].forEach(function(b){
-        var ex=b[0]*Wc, ey=cyc+b[1]*Hc*.5;
+      [[-.58,-.25,5],[.56,-.3,5],[-.3,-.6,3.6],[.32,-.56,3.6],[-.05,-.78,3],[.68,-.08,3],[-.68,-.1,3]].forEach(function(b){
+        var ex=b[0]*Wc, ey=cyc+b[1]*Hc*.6;
         mk('path',{class:'pl-branch',pathLength:1,'stroke-width':b[2],d:'M0,'+f1(-T)+' C'+f1(ex*.25)+','+f1(-T-6)+' '+f1(ex*.7)+','+f1(ey+8)+' '+f1(ex)+','+f1(ey)},tr);
       });
-      var greens=['#5f7a52','#6f8a5e','#7c9a6a','#8fb07a'], lobes=[];
-      for(var i=0;i<36;i++){
-        var a=r()*Math.PI*2, d=Math.sqrt(r());
-        var lx=Math.cos(a)*d*Wc*.86, ly=cyc+Math.sin(a)*d*Hc*.3-(1-d)*Hc*.1, lr=(.12+r()*.1)*Wc;
-        lobes.push([ly,lx,lr]);
+      // the crown: a half-sphere of ruffled clumps, a flat-ish underside and
+      // a rounded dome over it, darker below and lighter on top, each clump
+      // scattered with small leaves for texture
+      var greens=['#566f4a','#62804f','#6f8a5e','#7c9a6a','#8fb07a'], lobes=[], dome=Hc*.78;
+      for(var i=0;i<30;i++){                                     // the dome
+        var a=Math.PI+r()*Math.PI, d=Math.sqrt(r());
+        lobes.push([cyc+Math.sin(a)*d*dome*.82, Math.cos(a)*d*Wc*.86, (.11+r()*.09)*Wc]);
       }
-      lobes.sort(function(a,b){return b[0]-a[0]});                // lower lobes behind, crown on top
+      for(var i=0;i<11;i++){                                     // the underside
+        lobes.push([cyc+r()*Hc*.08, (-.84+1.68*i/10+(r()-.5)*.08)*Wc, (.1+r()*.06)*Wc]);
+      }
+      lobes.sort(function(a,b){return b[0]-a[0]});                // lower clumps behind, the crown's top in front
+      function ruffle(rad, n, ph){                                // a scalloped circle: a clump of leaves
+        var p=[];
+        for(var j=0;j<n*4;j++){var t=j/(n*4)*Math.PI*2, rr=rad*(1+.09*Math.cos(n*t+ph)+.04*Math.sin(2*n*t+ph*2));
+          p.push(f1(Math.cos(t)*rr)+','+f1(Math.sin(t)*rr))}
+        return 'M'+p.join(' L')+' Z';
+      }
       lobes.forEach(function(l,i){
-        mk('circle',{class:'pl-lobe',cx:f1(l[1]),cy:f1(l[0]),r:f1(l[2]),fill:greens[Math.min(3,Math.floor((1-(l[0]-cyc+Hc*.5)/Hc)*4))],
-          style:'transition-delay:'+(1+i*.04).toFixed(2)+'s'},tr);
+        var h=Math.max(0,Math.min(1,(cyc-l[0])/dome)), shade=Math.min(4,Math.floor(h*4.2+r()*.8));
+        // position on the outer group: the growing animation's CSS transform would override it on the inner one
+        var g=mk('g',{class:'pl-lobe',style:'transition-delay:'+(1+i*.035).toFixed(2)+'s'},mk('g',{transform:'translate('+f1(l[1])+' '+f1(l[0])+')'},tr));
+        mk('path',{d:ruffle(l[2],9+Math.floor(r()*4),r()*6),fill:greens[shade]},g);
+        for(var j=0;j<5;j++){                                     // little leaves on the clump
+          var la=r()*6.28, ld=Math.sqrt(r())*l[2]*.7, lc=greens[Math.min(4,shade+(r()<.5?1:-1)+1)]||greens[4];
+          mk('path',{d:LEAF,fill:j%2?greens[Math.max(0,shade-1)]:greens[Math.min(4,shade+1)],opacity:.85,
+            transform:'translate('+f1(Math.cos(la)*ld)+' '+f1(Math.sin(la)*ld)+') rotate('+f1(r()*360)+') scale('+(.32+r()*.18).toFixed(2)+')'},g);
+        }
       });
     }
 
