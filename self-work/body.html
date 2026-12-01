@@ -5,7 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Body</title>
 <link rel="stylesheet" href="../infra/subpage.css?v=4">
-<script src="../infra/nav.js?v=2" defer></script>
+<script src="../infra/nav.js?v=3" defer></script>
+<style>
+  /* each section holds a short list of topics */
+  .section .tlist{display:block;margin:16px 0 0}
+  .section .tlist li{border-top:1px solid var(--hair);padding:14px 0 6px;scroll-margin-top:80px}
+  .section .tlist li:target h3{color:var(--accent)}
+  .tlist h3{font-family:var(--serif);font-weight:500;font-size:1.15rem;margin:0 0 4px}
+  .tlist p{margin:0 0 6px;font-size:.92rem}
+  .note{grid-column:1/-1;text-align:center;font-size:.82rem;opacity:.55;margin:8px 0 0}
+</style>
 </head>
 <body class="self">
 <nav class="wrap crumbs" aria-label="Breadcrumb"><a href="../index.html" class="crumb-home" aria-label="Home"><svg class="sun-mark" viewBox="0 0 20 20" width="1em" height="1em" aria-hidden="true" style="width:2.2em;height:2.2em;vertical-align:-.75em;overflow:visible"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="10" cy="10" r="2.6" fill="currentColor"/></svg></a> <span>/</span> <a href="index.html">Self Work</a> <span>/</span> <span style="margin:0;opacity:.9">Body</span></nav>
@@ -14,16 +23,34 @@
   <p class="lede">Systems and knowledge on the body, and determining what it needs.</p>
 </header>
 <main class="wrap sections">
-  <section class="section" id="ayurveda">
-    <h2>Ayurveda</h2>
-    <p>Constitution, routine and the seasons.</p>
-    <span class="soon">Coming soon</span>
+  <section class="section" id="movement">
+    <h2>Movement</h2>
+    <p>The body learns by moving: practices for strength, flexibility, coordination and presence.</p>
+    <ul class="tlist">
+      <li id="dance"><h3>Dance</h3><p>Free, social and sacred movement: ecstatic dance, partner dance, and the dances of many cultures.</p><span class="soon">Coming soon</span></li>
+      <li id="yoga"><h3>Yoga</h3><p>Posture, breath and attention, and the philosophy they come from.</p><span class="soon">Coming soon</span></li>
+      <li id="qigong"><h3>Qigong &amp; tai chi</h3><p>Slow, flowing movement for energy and balance.</p><span class="soon">Coming soon</span></li>
+    </ul>
   </section>
-  <section class="section" id="chinese-herbs">
-    <h2>Chinese herbs</h2>
-    <p>Herbal traditions and how they are used.</p>
-    <span class="soon">Coming soon</span>
+  <section class="section" id="nutrition">
+    <h2>Nutrition</h2>
+    <p>What we take in, and how: food, herbs, and the traditions that study them.</p>
+    <ul class="tlist">
+      <li id="ayurveda"><h3>Ayurveda</h3><p>Constitution, routine and the seasons.</p><span class="soon">Coming soon</span></li>
+      <li id="chinese-herbs"><h3>Chinese herbs</h3><p>Herbal traditions and how they are used.</p><span class="soon">Coming soon</span></li>
+      <li id="seasonal-eating"><h3>Seasonal eating</h3><p>Eating with the time of year and the place you live.</p><span class="soon">Coming soon</span></li>
+    </ul>
   </section>
+  <section class="section" id="rhythm">
+    <h2>Rhythm</h2>
+    <p>Living in time with the body&rsquo;s cycles: the night, the day, and the year.</p>
+    <ul class="tlist">
+      <li id="sleep"><h3>Sleep</h3><p>Rest as the foundation everything else is built on.</p><span class="soon">Coming soon</span></li>
+      <li id="daily-rhythm"><h3>Daily rhythm</h3><p>Light, timing and routine across the day.</p><span class="soon">Coming soon</span></li>
+      <li id="seasons"><h3>Seasons &amp; cycles</h3><p>The body through the seasons, and the cycles within it.</p><span class="soon">Coming soon</span></li>
+    </ul>
+  </section>
+  <p class="note">This is educational material, not medical advice. Talk to a qualified practitioner before making changes to your health.</p>
 </main>
 <footer class="wrap"><a href="../index.html" aria-label="Back to home">&larr; <svg class="sun-mark" viewBox="0 0 20 20" width="1em" height="1em" aria-hidden="true" style="width:2.2em;height:2.2em;vertical-align:-.75em;overflow:visible"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="10" cy="10" r="2.6" fill="currentColor"/></svg></a></footer>
 </body>
