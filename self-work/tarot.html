@@ -69,7 +69,26 @@
   .draw-face img{width:100%;height:100%;object-fit:cover;display:block}
   .draw-face.front{transform:rotateY(180deg)}
   .draw-face .missing{height:100%}
-  .draw-name{font-family:var(--serif);font-size:1.3rem;min-height:1.6em;margin:22px 0 14px}
+  .draw-name{font-family:var(--serif);font-size:1.3rem;min-height:1.6em;margin:22px 0 2px}
+  .draw-orient{font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;color:var(--accent);min-height:1.4em;margin:0 0 14px}
+  .draw-face.front.reversed img{transform:rotate(180deg)}
+
+  /* spreads: an outline of the common layouts, each with a small map of where the cards go */
+  .spreads{border-top:1px solid var(--hair);padding:56px 0 64px}
+  .spreads > h2{font-family:var(--serif);font-weight:500;color:var(--accent);text-align:center;font-size:clamp(1.9rem,5vw,2.6rem);margin:0 0 10px}
+  .spreads > .intro{font-family:var(--serif);text-align:center;max-width:56ch;margin:0 auto 32px;opacity:.85}
+  .sp-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+  .sp{border:1px solid var(--hair);background:var(--panel);padding:22px 22px 20px;display:grid;grid-template-columns:110px 1fr;gap:6px 18px;align-items:start}
+  .sp-map{grid-row:1/4;position:relative;width:110px;height:110px}
+  .sp-map i{position:absolute;width:13px;height:21px;margin:-10.5px 0 0 -6.5px;border:1px solid var(--accent);background:rgba(209,162,78,.12);
+    font-style:normal;font-size:8px;line-height:19px;text-align:center;color:var(--accent)}
+  .sp-map i[style*="rotate(90deg)"]{line-height:19px}
+  .sp h3{font-family:var(--serif);font-weight:500;font-size:1.3rem;margin:0}
+  .sp .n{font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;opacity:.6}
+  .sp p{margin:0;font-size:.92rem;opacity:.85}
+  .sp ol{grid-column:1/-1;margin:10px 0 0;padding-left:1.3em;font-size:.88rem;opacity:.85;columns:2;column-gap:18px}
+  .sp ol li{break-inside:avoid;margin:0 0 3px}
+  @media(max-width:420px){ .sp ol{columns:1} }
   .draw-btn{font:inherit;font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);
     background:none;border:1px solid var(--accent);padding:12px 26px;cursor:pointer;transition:background .2s}
   .draw-btn:hover{background:rgba(209,162,78,.1)}
@@ -138,7 +157,14 @@
       </button>
     </div>
     <p class="draw-name" id="drawName" aria-live="polite"></p>
+    <p class="draw-orient" id="drawOrient"></p>
     <button type="button" class="draw-btn" id="drawBtn">Draw a card</button>
+  </section>
+  <section class="spreads" id="spreads">
+    <h2>Spreads</h2>
+    <p class="intro">A spread is a pattern for laying out several cards, where each position asks its own question.
+      Start small; the same card reads differently depending on where it falls.</p>
+    <div class="sp-list" id="spList"></div>
   </section>
   <section class="calculators" id="calculators">
   <h2>Keys to your personality</h2>
@@ -179,7 +205,7 @@
     '05_The_Hierophant','06_The_Lovers','07_The_Chariot','08_Strength','09_The_Hermit','10_Wheel_of_Fortune',
     '11_Justice','12_The_Hanged_Man','13_Death','14_Temperance','15_The_Devil','16_The_Tower','17_The_Star',
     '18_The_Moon','19_The_Sun','20_Judgement','21_The_World'];
-  const CROWLEY_FILES = {"major":["Thot-T-00_fool","Thot-T-01_magus","Thot-T-02_priestess","Thot-T-03_empress","Thot-T-04_emporer","Thot-T-05_hierophant","Thot-T-06_lovers","Thot-T-07_chariot","Thot-T-08_adjustment","Thot-T-09_hermit","Thot-T-10_fortune","Thot-T-11_lust","Thot-T-12_hanged-man","Thot-T-13_death","Thot-T-14_art","Thot-T-15_devil","Thot-T-16_tower","Thot-T-17_star","Thot-T-18_moon","Thot-T-19_sun","Thot-T-20_aeon","Thot-T-21_universe"],"wands":["Thot-W-02_dominion","Thot-W-03_virtue","Thot-W-04_completion","Thot-W-05_strife","Thot-W-06_victory","Thot-W-07_valour","Thot-W-08_swiftness","Thot-W-09_strength","Thot-W-0A","Thot-W-10_oppression","Thot-W-KN","Thot-W-PN","Thot-W-PS","Thot-W-QU"],"cups":["Thot-C-02_love","Thot-C-04_luxury","Thot-C-05_disappointment","Thot-C-06_pleasure","Thot-C-07_debauch","Thot-C-08_indolence","Thot-C-09_happiness","Thot-C-0A","Thot-C-10_satiety","Thot-C-KN","Thot-C-PN","Thot-C-PS","Thot-C-QU"],"swords":["Thot-S-02_peace","Thot-S-03_sorrow","Thot-S-04_truce","Thot-S-05_defeat","Thot-S-06_science","Thot-S-07_futility","Thot-S-08_interference","Thot-S-09_cruelty","Thot-S-0A","Thot-S-10_ruin","Thot-S-KN","Thot-S-PN","Thot-S-PS","Thot-S-QU"],"earth":["Thot-D-02_change","Thot-D-03_works","Thot-D-04_power","Thot-D-05_worry","Thot-D-06_success","Thot-D-07_failure","Thot-D-08_prudence","Thot-D-09_gain","Thot-D-0A","Thot-D-10_wealth","Thot-D-KN","Thot-D-PN","Thot-D-PS","Thot-D-QU"]};
+  const CROWLEY_FILES = {"major":["Thot-T-00_fool","Thot-T-01_magus","Thot-T-02_priestess","Thot-T-03_empress","Thot-T-04_emporer","Thot-T-05_hierophant","Thot-T-06_lovers","Thot-T-07_chariot","Thot-T-08_adjustment","Thot-T-09_hermit","Thot-T-10_fortune","Thot-T-11_lust","Thot-T-12_hanged-man","Thot-T-13_death","Thot-T-14_art","Thot-T-15_devil","Thot-T-16_tower","Thot-T-17_star","Thot-T-18_moon","Thot-T-19_sun","Thot-T-20_aeon","Thot-T-21_universe"],"wands":["Thot-W-02_dominion","Thot-W-03_virtue","Thot-W-04_completion","Thot-W-05_strife","Thot-W-06_victory","Thot-W-07_valour","Thot-W-08_swiftness","Thot-W-09_strength","Thot-W-0A","Thot-W-10_oppression","Thot-W-KN","Thot-W-PN","Thot-W-PS","Thot-W-QU"],"cups":["Thot-C-02_love","Thot-C-03_abundance","Thot-C-04_luxury","Thot-C-05_disappointment","Thot-C-06_pleasure","Thot-C-07_debauch","Thot-C-08_indolence","Thot-C-09_happiness","Thot-C-0A","Thot-C-10_satiety","Thot-C-KN","Thot-C-PN","Thot-C-PS","Thot-C-QU"],"swords":["Thot-S-02_peace","Thot-S-03_sorrow","Thot-S-04_truce","Thot-S-05_defeat","Thot-S-06_science","Thot-S-07_futility","Thot-S-08_interference","Thot-S-09_cruelty","Thot-S-0A","Thot-S-10_ruin","Thot-S-KN","Thot-S-PN","Thot-S-PS","Thot-S-QU"],"earth":["Thot-D-02_change","Thot-D-03_works","Thot-D-04_power","Thot-D-05_worry","Thot-D-06_success","Thot-D-07_failure","Thot-D-08_prudence","Thot-D-09_gain","Thot-D-0A","Thot-D-10_wealth","Thot-D-KN","Thot-D-PN","Thot-D-PS","Thot-D-QU"]};
   const THOTH_MAJOR = ['The Fool','The Magus','The Priestess','The Empress','The Emperor','The Hierophant','The Lovers',
     'The Chariot','Adjustment','The Hermit','Fortune','Lust','The Hanged Man','Death','Art','The Devil','The Tower',
     'The Star','The Moon','The Sun','The Aeon','The Universe'];
@@ -240,24 +266,67 @@
   const drawCard = document.getElementById('drawCard'), drawBack = document.getElementById('drawBack'),
         drawFront = document.getElementById('drawFront'), drawName = document.getElementById('drawName'),
         drawBtn = document.getElementById('drawBtn');
-  let lastDrawn = null;
-  function resetDraw(){ drawCard.classList.remove('flipped'); drawName.textContent = ''; drawBtn.textContent = 'Draw a card'; }
+  /* A fair draw: every card in the deck equally likely each time (as if the
+     last card were shuffled back in), then a separate fair coin for upright
+     or reversed. Uses the browser's cryptographic random source, and turns
+     its 32-bit numbers into a choice of n without bias by throwing away the
+     few values above the largest multiple of n ("rejection sampling"). */
+  function randomBelow(n){
+    const buf = new Uint32Array(1), limit = Math.floor(0x100000000 / n) * n;
+    if (!(window.crypto && crypto.getRandomValues)) return Math.floor(Math.random() * n);   // very old browsers only
+    do { crypto.getRandomValues(buf); } while (buf[0] >= limit);
+    return buf[0] % n;
+  }
+  const drawOrient = document.getElementById('drawOrient');
+  function resetDraw(){ drawCard.classList.remove('flipped'); drawName.textContent = ''; drawOrient.textContent = ''; drawBtn.textContent = 'Draw a card'; }
   function draw(){
-    const all = SET_KEYS.flatMap(k => cards(k)).filter(c => c.src && c.src !== lastDrawn);
-    const c = all[Math.floor(Math.random() * all.length)];
-    lastDrawn = c.src;
+    const all = SET_KEYS.flatMap(k => cards(k)).filter(c => c.src);
+    const c = all[randomBelow(all.length)], reversed = randomBelow(2) === 1;
     const reveal = () => {
       drawFront.innerHTML = cardImg(c, false);
+      drawFront.classList.toggle('reversed', reversed);
       drawCard.classList.add('flipped');
       drawName.textContent = c.title;
+      drawOrient.textContent = reversed ? 'Reversed' : 'Upright';
       drawBtn.textContent = 'Draw again';
     };
     if (drawCard.classList.contains('flipped')) {   // turn the last card back over first
-      drawCard.classList.remove('flipped'); drawName.textContent = '';
+      drawCard.classList.remove('flipped'); drawName.textContent = ''; drawOrient.textContent = '';
       setTimeout(reveal, 650);
     } else reveal();
   }
   drawBtn.addEventListener('click', draw);
+
+  /* ---------- spreads: positions on a 0-100 map, then what each one asks ---------- */
+  const SPREADS = [
+    {name:'Single card', use:'A daily pull, or one clear question. The simplest and often the most honest reading.',
+      map:[[50,50]], pos:['The message']},
+    {name:'Three cards', use:'The workhorse spread: a short story with a beginning, middle and end. The positions can change to suit the question.',
+      map:[[22,50],[50,50],[78,50]], pos:['Past · or situation · or mind','Present · or action · or body','Future · or outcome · or spirit']},
+    {name:'Five-card cross', use:'A step up from three: the heart of a matter, with what lies behind it and what is pushing on it.',
+      map:[[50,50],[22,50],[78,50],[50,82],[50,18]], pos:['The present','The past','The future','The root of it','What could come of it']},
+    {name:'Two paths', use:'For a decision between two options: what each brings and where it tends to lead.',
+      map:[[50,80],[25,48],[25,16],[75,48],[75,16]], pos:['You, and the choice','Path one: what it brings','Path one: where it leads','Path two: what it brings','Path two: where it leads']},
+    {name:'Relationship', use:'Two people and the space between them.',
+      map:[[22,30],[78,30],[50,50],[22,74],[78,74],[50,88]], pos:['You','The other','The connection','What you need','What they need','Where it is heading']},
+    {name:'Horseshoe', use:'Seven cards in an open arc, a broad reading of a situation with practical advice in it.',
+      map:[[12,22],[19,48],[31,72],[50,84],[69,72],[81,48],[88,22]], pos:['The past','The present','Hidden influences','Obstacles','Others around you','Advice','The likely outcome']},
+    {name:'Celtic Cross', use:'The classic ten-card reading: a cross for the situation itself and a staff beside it for the person within it.',
+      map:[[36,50],[36,50,90],[36,82],[14,50],[36,18],[58,50],[86,88],[86,64],[86,40],[86,16]],
+      pos:['The present','What crosses it','The foundation','The recent past','What could be','The near future','You','Your surroundings','Hopes and fears','The outcome']},
+    {name:'Chakras', use:'Seven cards up the body, from the base of the spine to the crown, as a check-in on each centre.',
+      map:[[50,92,90],[50,78,90],[50,64,90],[50,50,90],[50,36,90],[50,22,90],[50,8,90]], pos:['Root: safety, the body','Sacral: feeling, pleasure','Solar plexus: will, power','Heart: love, connection','Throat: voice, truth','Third eye: insight','Crown: spirit, meaning']},
+    {name:'Year ahead', use:'Twelve cards round a circle, one for each month or astrological house, with a theme for the year in the middle.',
+      map:Array.from({length:12},(_,i)=>{const a=(i/12)*2*Math.PI-Math.PI/2;return [50+38*Math.cos(a),50+38*Math.sin(a)]}).concat([[50,50]]),
+      pos:['January (or 1st house)','February','March','April','May','June','July','August','September','October','November','December','The theme of the year']}
+  ];
+  document.getElementById('spList').innerHTML = SPREADS.map(sp => `<article class="sp">
+      <div class="sp-map" aria-hidden="true">${sp.map.map((m,i) => `<i style="left:${m[0].toFixed(1)}%;top:${m[1].toFixed(1)}%${m[2]?`;transform:rotate(${m[2]}deg)`:''}">${i+1}</i>`).join('')}</div>
+      <h3>${sp.name}</h3>
+      <span class="n">${sp.map.length} card${sp.map.length>1?'s':''}</span>
+      <p>${sp.use}</p>
+      <ol>${sp.pos.map(p => `<li>${p}</li>`).join('')}</ol>
+    </article>`).join('');
   drawCard.addEventListener('click', draw);
 
   function setDeck(d){
