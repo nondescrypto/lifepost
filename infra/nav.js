@@ -24,7 +24,6 @@
       {name: 'Energy', href: 'ground-work/energy.html', items: [['Generating power', 'ground-work/energy.html#generating'], ['Storing & using it', 'ground-work/energy.html#storing'], ['Designing the system', 'ground-work/energy.html#energy-sovereignty']]},
       {name: 'Land', href: 'ground-work/land.html', items: [['Water', 'ground-work/land.html#water'], ['Food', 'ground-work/land.html#food'], ['Regeneration', 'ground-work/land.html#regeneration']]},
       {name: 'Shelter', href: 'ground-work/shelter.html', items: [['Living small', 'ground-work/shelter.html#living'], ['Building', 'ground-work/shelter.html#building']]}
-    ]}
     ]},
     {name: 'World Work', href: 'world-work/index.html', accent: '#8193d0', groups: [
       {name: 'Community', href: 'world-work/community.html', items: [['Village Networks', 'world-work/community.html#village-networks'], ['Parallel Systems', 'world-work/community.html#parallel-systems']]},
