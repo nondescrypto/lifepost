@@ -18,7 +18,10 @@
   .decks button[aria-pressed="true"] span{color:var(--accent)}
   .missing{display:flex;align-items:center;justify-content:center;background:var(--panel);border:1px dashed var(--hair);
     font-size:.8rem;opacity:.6;text-align:center;padding:12px}
-  .suits{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0 0 28px}
+  /* the Major Arcana as one big button, the four suits evenly spaced beneath it */
+  .suits{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:640px;margin:0 auto 28px}
+  .suits button[data-set="major"]{grid-column:1/-1;font-size:.95rem;letter-spacing:.24em;padding:18px 16px}
+  @media(max-width:480px){ .suits{grid-template-columns:repeat(2,1fr)} }
   .suits button{font:inherit;font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;
     background:none;color:var(--paper);border:1px solid var(--hair);padding:9px 16px;cursor:pointer;
     transition:border-color .2s,color .2s}
