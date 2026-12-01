@@ -1,6 +1,6 @@
 /* Site navigation, shared by every page. Each page loads this file with a
-   relative path (nav.js, ../nav.js); the links are resolved against this
-   file's own location, so they work from any depth and from file:// too.
+   relative path (infra/nav.js, ../infra/nav.js); the links are resolved
+   against this file's own location (one level up, since it lives in infra/), so they work from any depth and from file:// too.
 
    Desktop: a slim bar fixed to the top. Hovering (or focusing) a sphere drops
    a panel with all of its topics; clicking a sphere, group or topic goes to
@@ -10,7 +10,7 @@
 (function () {
   'use strict';
   var script = document.currentScript;
-  var root = new URL('.', script.src);
+  var root = new URL('..', script.src);                      // this file lives in infra/; the site is one level up
   var url = function (href) { return new URL(href, root).href; };
 
   var NAV = [

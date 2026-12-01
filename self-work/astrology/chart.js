@@ -1,5 +1,5 @@
 /* Birth chart calculations.
-   Planet positions come from astronomy-engine (lib/astronomy-engine-*.min.js),
+   Planet positions come from astronomy-engine (infra/lib/astronomy-engine-*.min.js),
    a VSOP87/ELP-based ephemeris that runs in the browser; everything else here
    (angles, houses, nodes, Lilith, aspects, time zones) is computed locally.
    Longitudes are tropical, measured on the true ecliptic of date. */
