@@ -17,8 +17,8 @@
     {name: 'Self Work', href: 'self-work/index.html', accent: '#d1a24e', groups: [
       {name: 'Mind', href: 'self-work/mind.html', items: [['Meditation', 'self-work/mind.html#meditation'], ['Philosophy', 'self-work/mind.html#philosophy'], ['Journaling', 'self-work/mind.html#journaling']]},
       {name: 'Body', href: 'self-work/body.html', items: [['Movement', 'self-work/body.html#movement'], ['Nutrition', 'self-work/body.html#nutrition'], ['Rhythm', 'self-work/body.html#rhythm']]},
-      {name: 'Path', href: 'self-work/path.html', items: [['Astrology', 'self-work/astrology.html'], ['Human Design', 'self-work/human-design.html'],
-        ['Enneagram', 'self-work/enneagram.html'], ['Tarot', 'self-work/tarot.html']]}
+      {name: 'Path', href: 'self-work/path.html', items: [['Astrology', 'self-work/astrology.html'], ['Human Design', 'self-work/human-design-basics.html'],
+        ['Enneagram', 'self-work/enneagram-symbol.html'], ['Tarot', 'self-work/tarot.html']]}
     ]},
     {name: 'Ground Work', href: 'ground-work/index.html', accent: '#7c9a6a', groups: [
       {name: 'Energy', href: 'ground-work/energy.html', items: [['Water Conservation', 'ground-work/energy.html#water-conservation'], ['Energy Sovereignty', 'ground-work/energy.html#energy-sovereignty']]},

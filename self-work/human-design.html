@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Human Design</title>
+<title>Human Design Calculator</title>
 <link rel="stylesheet" href="../infra/subpage.css?v=4">
 <link rel="stylesheet" href="astrology/birth-form.css">
 <style>
@@ -45,40 +45,20 @@
   .detail .section ul{display:block}
   .detail .section li{margin:0 0 4px;font-size:.92rem}
   .note{font-size:.88rem;opacity:.7;text-align:center;max-width:62ch;margin:16px auto 0}
+  .next{text-align:center;margin:56px 0 0}
+  .next a{font-family:var(--serif);font-size:1.25rem;color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(209,162,78,.4);padding-bottom:2px}
 </style>
-<script src="../infra/nav.js?v=4" defer></script>
+<script src="../infra/nav.js?v=5" defer></script>
 </head>
 <body class="self">
-<nav class="wrap crumbs" aria-label="Breadcrumb"><a href="../index.html" class="crumb-home" aria-label="Home"><svg class="sun-mark" viewBox="0 0 20 20" width="1em" height="1em" aria-hidden="true" style="width:2.2em;height:2.2em;vertical-align:-.75em;overflow:visible"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="10" cy="10" r="2.6" fill="currentColor"/></svg></a> <span>/</span> <a href="index.html">Self Work</a> <span>/</span> <a href="path.html">Path</a> <span>/</span> <span style="margin:0;opacity:.9">Human Design</span></nav>
+<nav class="wrap crumbs" aria-label="Breadcrumb"><a href="../index.html" class="crumb-home" aria-label="Home"><svg class="sun-mark" viewBox="0 0 20 20" width="1em" height="1em" aria-hidden="true" style="width:2.2em;height:2.2em;vertical-align:-.75em;overflow:visible"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="10" cy="10" r="2.6" fill="currentColor"/></svg></a> <span>/</span> <a href="index.html">Self Work</a> <span>/</span> <a href="path.html">Path</a> <span>/</span> <span style="margin:0;opacity:.9">Human Design Calculator</span></nav>
 <header class="wrap page-head">
-  <h1>Human Design</h1>
-  <p class="lede">A synthesis of many systems for understanding one&rsquo;s constitution and method of moving through the world.</p>
+  <h1>Human Design Calculator</h1>
+  <p class="lede">Your bodygraph, from the moment and place you were born.</p>
 </header>
 <main class="wrap">
 
-  <h2 class="part" id="how">How a design is made</h2>
-  <p class="part-lede">Human Design was first set out by Ra Uru Hu in 1987. It weaves together astrology, the I Ching, the Kabbalah's
-    Tree of Life and the chakra system. A design is calculated from two moments in time.</p>
-  <div class="steps">
-    <section class="section"><h3>Two moments</h3>
-      <p>The <span class="pd p">Personality</span> is the sky at the moment of birth: the parts of you that you know consciously.
-      The <span class="pd d">Design</span> is the sky when the Sun stood exactly 88° earlier, about three months before birth,
-      when the body and brain are said to have formed. These are the parts that work beneath awareness.</p></section>
-    <section class="section"><h3>Thirteen positions</h3>
-      <p>For each moment, the positions of the Sun, Earth, Moon, the lunar nodes and the planets Mercury to Pluto are taken.
-      That gives 26 activations in all.</p></section>
-    <section class="section"><h3>The 64 gates</h3>
-      <p>The zodiac wheel is divided into 64 gates, one for each hexagram of the I Ching. Each gate is divided into six lines.
-      Every planetary position therefore lands on a gate and line, written as gate.line (e.g. 51.5).</p></section>
-    <section class="section"><h3>Channels &amp; centres</h3>
-      <p>Each gate belongs to one of nine centres in the bodygraph. When both gates at the ends of a channel are activated,
-      the channel is defined, and so are the two centres it joins. Coloured centres are consistent energy, and white centres are open to others.</p></section>
-    <section class="section"><h3>Type, authority, profile</h3>
-      <p>Which centres are defined, and how they connect, sets the <b>type</b> and its strategy, and the inner <b>authority</b> for decisions.
-      The lines of the two Suns give the <b>profile</b>. The four Sun and Earth gates make the <b>incarnation cross</b>.</p></section>
-  </div>
-
-  <h2 class="part" id="calculator">Calculator</h2>
+  <h2 class="part" id="calculator">Calculate your design</h2>
   <p class="part-lede">Your birth time matters: the Moon moves through a gate in about half a day, so use the most exact time you have.</p>
 
   <form class="form" id="form" autocomplete="off" novalidate>
@@ -119,6 +99,7 @@
       <section class="section"><h2>Channels</h2><ul id="channelList"></ul></section>
     </div>
   </section>
+  <p class="next"><a href="human-design-basics.html">&larr; Fundamentals of Human Design</a></p>
 </main>
 <footer class="wrap"><a href="../index.html" aria-label="Back to home">&larr; <svg class="sun-mark" viewBox="0 0 20 20" width="1em" height="1em" aria-hidden="true" style="width:2.2em;height:2.2em;vertical-align:-.75em;overflow:visible"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="10" cy="10" r="2.6" fill="currentColor"/></svg></a></footer>
 
