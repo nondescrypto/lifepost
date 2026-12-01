@@ -21,9 +21,9 @@
         ['Enneagram', 'self-work/enneagram-symbol.html'], ['Tarot', 'self-work/tarot.html']]}
     ]},
     {name: 'Ground Work', href: 'ground-work/index.html', accent: '#7c9a6a', groups: [
-      {name: 'Energy', href: 'ground-work/energy.html', items: [['Generating power', 'ground-work/energy.html#generating'], ['Storing & using it', 'ground-work/energy.html#storing'], ['Designing the system', 'ground-work/energy.html#energy-sovereignty']]},
+      {name: 'Energy', href: 'ground-work/energy.html', items: [['Power generation', 'ground-work/energy.html#generating'], ['Energy storage', 'ground-work/energy.html#storing'], ['System design', 'ground-work/energy.html#energy-sovereignty']]},
       {name: 'Land', href: 'ground-work/land.html', items: [['Water', 'ground-work/land.html#water'], ['Food', 'ground-work/land.html#food'], ['Regeneration', 'ground-work/land.html#regeneration']]},
-      {name: 'Shelter', href: 'ground-work/shelter.html', items: [['Living small', 'ground-work/shelter.html#living'], ['Building', 'ground-work/shelter.html#building']]}
+      {name: 'Shelter', href: 'ground-work/shelter.html', items: [['Modest living', 'ground-work/shelter.html#modest-living'], ['Shared spaces', 'ground-work/shelter.html#shared-spaces'], ['Materials', 'ground-work/shelter.html#materials']]}
     ]},
     {name: 'World Work', href: 'world-work/index.html', accent: '#8193d0', groups: [
       {name: 'Community', href: 'world-work/community.html', items: [['Village Networks', 'world-work/community.html#village-networks'], ['Parallel Systems', 'world-work/community.html#parallel-systems']]},
