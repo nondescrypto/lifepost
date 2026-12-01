@@ -63,3 +63,10 @@ footer a:hover .sun-mark,.crumbs a:hover .sun-mark{filter:drop-shadow(0 0 4px va
 /* the footer's home link: arrow and sun centred on one line, with clear space above the rule */
 footer.wrap{padding-top:40px;padding-bottom:56px}   /* .wrap's own padding would otherwise win */
 footer a[aria-label="Back to home"]{display:inline-flex;align-items:center;gap:.45em;line-height:1}
+
+/* sections that hold a short list of topics (Ground Work pages) */
+.section .tlist{display:block;margin:16px 0 0}
+.section .tlist li{border-top:1px solid var(--hair);padding:14px 0 6px;scroll-margin-top:80px}
+.section .tlist li:target h3{color:var(--accent)}
+.tlist h3{font-family:var(--serif);font-weight:500;font-size:1.15rem;margin:0 0 4px}
+.tlist p{margin:0 0 6px;font-size:.92rem}
