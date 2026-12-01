@@ -422,12 +422,15 @@
   .ch-world .ch-body{grid-column:1;justify-self:end;text-align:right}
   .ch-world .ch-body p{margin-left:auto}
   .ch-world .ch-title{grid-column:3;color:#8193d0}
+  /* centre the World Work row on the globe rather than on the screen */
+  .ch-world{top:calc(var(--globe-y,50vh) - 50vh);bottom:auto;height:100%}
   .ch-world .ch-link{color:#8193d0}
   @media(max-width:760px){
     .ch-self,.ch-world{display:flex;flex-direction:column;justify-content:space-between;align-items:center;
       text-align:center;padding:11vh 24px 9vh}
     .ch-self .ch-title,.ch-world .ch-title{text-align:center;font-size:clamp(2.6rem,13vw,4rem)}
-    .ch-world{justify-content:flex-end;gap:14px}
+    /* phones: the words start a clear gap below the globe */
+    .ch-world{top:0;justify-content:flex-start;gap:14px;padding-top:calc(var(--globe-bottom,60vh) + 36px)}
     .ch-world .ch-title{order:-1}
     .ch-world .ch-body,.ch-self .ch-body{text-align:center;justify-self:auto}
     .ch-body p,.ch-world .ch-body p{margin:0 auto 14px}
@@ -1232,13 +1235,17 @@
       var lineY=H*(mobile?.5:.55);
       var Lw=Math.min(W*.88,900), k=Lw/340;                       // k: px per unit of the plants' drawing
       line.setAttribute('d','M'+f1(cx-170*k)+','+f1(lineY)+' Q'+f1(cx)+','+f1(lineY-8*k)+' '+f1(cx+170*k)+','+f1(lineY));
-      var R=mobile?Math.min(W*.3,H*.16):Math.min(W*.17,H*.2);
+      var R=mobile?Math.min(W*.28,H*.14):Math.min(W*.17,H*.2);
       var P=lineY-H*(mobile?.07:.1);                              // how far the view pans down
-      var gcy=H*(mobile?.46:.57)+P, tipY=gcy-R;                    // globe centre and the roots' point (scene coords)
+      var gy=H*(mobile?.4:.57), gcy=gy+P, tipY=gcy-R;                // globe centre on screen, and in scene coords
       G={W:W,H:H,cx:cx,cs:cs,crystalY:H*(mobile?.44:.47),crystalHigh:H*(mobile?.24:.26),lineY:lineY,k:k,R:R,P:P,gcy:gcy,tipY:tipY,
          treeH:Math.min(H*.38,lineY-H*.08)};
       stage.style.setProperty('--ground-top',(lineY+16+6*k)+'px');
       stage.style.setProperty('--mid',Math.max(cs*44*1.8,R*2.5)+'px');
+      // where the finished globe sits on screen (it drops 22px as it breaks free),
+      // so the World Work words can line up with its centre, or start below it on phones
+      stage.style.setProperty('--globe-y',(gy+22)+'px');
+      stage.style.setProperty('--globe-bottom',(gy+22+R)+'px');
       build();
     }
     function onLine(x){                                          // the line is a shallow arch: find its height at x
