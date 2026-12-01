@@ -59,3 +59,7 @@ footer a{text-decoration:none}
 .sun-mark{color:var(--accent)}   /* size and shape are set on the symbol itself, so it can't balloon if this file is cached or missing */
 .crumbs .crumb-home{opacity:.85}
 footer a:hover .sun-mark,.crumbs a:hover .sun-mark{filter:drop-shadow(0 0 4px var(--accent))}
+
+/* the footer's home link: arrow and sun centred on one line, with clear space above the rule */
+footer.wrap{padding-top:40px;padding-bottom:56px}   /* .wrap's own padding would otherwise win */
+footer a[aria-label="Back to home"]{display:inline-flex;align-items:center;gap:.45em;line-height:1}
