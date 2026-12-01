@@ -14,18 +14,18 @@
   var url = function (href) { return new URL(href, root).href; };
 
   var NAV = [
-    {name: 'Self Work', href: 'self-work.html', accent: '#d1a24e', groups: [
+    {name: 'Self Work', href: 'self-work/index.html', accent: '#d1a24e', groups: [
       {name: 'Mind', href: 'self-work/mind.html', items: [['Meditation', 'self-work/mind.html#meditation']]},
       {name: 'Body', href: 'self-work/body.html', items: [['Ayurveda', 'self-work/body.html#ayurveda'], ['Chinese herbs', 'self-work/body.html#chinese-herbs']]},
       {name: 'Path', href: 'self-work/path.html', items: [['Astrology', 'self-work/astrology.html'], ['Human Design', 'self-work/human-design.html'],
         ['Enneagram', 'self-work/enneagram.html'], ['Tarot', 'self-work/tarot.html']]}
     ]},
-    {name: 'Ground Work', href: 'ground-work.html', accent: '#7c9a6a', groups: [
+    {name: 'Ground Work', href: 'ground-work/index.html', accent: '#7c9a6a', groups: [
       {name: 'Energy', href: 'ground-work/energy.html', items: [['Water Conservation', 'ground-work/energy.html#water-conservation'], ['Energy Sovereignty', 'ground-work/energy.html#energy-sovereignty']]},
       {name: 'Land', href: 'ground-work/land.html', items: [['Permaculture Design', 'ground-work/land.html#permaculture-design'], ['Forest Regeneration', 'ground-work/land.html#forest-regeneration']]},
       {name: 'Shelter', href: 'ground-work/shelter.html', items: [['Tiny Home Architecture', 'ground-work/shelter.html#tiny-home-architecture'], ['Mobile Home Creations', 'ground-work/shelter.html#mobile-home-creations']]}
     ]},
-    {name: 'World Work', href: 'world-work.html', accent: '#8193d0', groups: [
+    {name: 'World Work', href: 'world-work/index.html', accent: '#8193d0', groups: [
       {name: 'Community', href: 'world-work/community.html', items: [['Village Networks', 'world-work/community.html#village-networks'], ['Parallel Systems', 'world-work/community.html#parallel-systems']]},
       {name: 'Technology', href: 'world-work/technology.html', items: [['Blockchain Technology', 'world-work/technology.html#blockchain-technology'], ['Artificial Intelligence', 'world-work/technology.html#artificial-intelligence']]},
       {name: 'Exchange', href: 'world-work/exchange.html', items: [['Circular Economies', 'world-work/exchange.html#circular-economies'], ['Markets & Trading', 'world-work/exchange.html#markets-trading']]}
