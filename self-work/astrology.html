@@ -201,7 +201,7 @@
     </div>
   </section>
 
-  <p class="learn"><a id="learnLink" href="astrology-basics.html#tropical">Learn the fundamentals of tropical astrology <span aria-hidden="true">→</span></a></p>
+  <p class="learn"><a id="learnLink" href="astrology-basics.html#tropical">Learn the fundamentals of astrology <span aria-hidden="true">→</span></a></p>
 </main>
 <footer class="wrap"><a href="../index.html" aria-label="Back to home">&larr; <svg class="sun-mark" viewBox="0 0 20 20" width="1em" height="1em" aria-hidden="true" style="width:2.2em;height:2.2em;vertical-align:-.75em;overflow:visible"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="10" cy="10" r="2.6" fill="currentColor"/></svg></a></footer>
 
@@ -270,10 +270,10 @@
     state.view = VIEWS.includes(v) ? v : 'tropical';
     document.querySelectorAll('.tabs [role="tab"]').forEach(b => b.setAttribute('aria-selected', b.dataset.view === state.view));
     VIEWS.forEach(k => { $('view-' + k).hidden = k !== state.view; });
+    // the wording stays the same; the link opens the fundamentals on the tab for the system you're viewing
     const LEARN = {tropical: ['tropical', 'tropical astrology'], vedic: ['vedic', 'Vedic astrology'], bazi: ['bazi', 'Chinese astrology'],
       synthesis: ['tropical', 'tropical, Vedic and Chinese astrology']}[state.view];
     $('learnLink').href = 'astrology-basics.html#' + LEARN[0];
-    $('learnLink').firstChild.textContent = `Learn the fundamentals of ${LEARN[1]} `;
   }
   document.querySelectorAll('.tabs [role="tab"]').forEach(b => b.addEventListener('click', () => { showView(b.dataset.view); saveUrl(); }));
   function renderBazi(){
