@@ -111,7 +111,7 @@ body.has-nav:not(.nav-home){padding-top:56px}\
     rings += '<circle class="sn-ring" cx="22" cy="28" r="' + rr.toFixed(1) + '" style="--o:' + (.55 - k * .06).toFixed(2) +
       ';animation-delay:' + (k * .35).toFixed(2) + 's"/>';
   }
-  var mark = '<a class="sn-mark" href="' + url('index.html') + '" aria-label="Life by design, home">' +
+  var mark = '<a class="sn-mark" href="' + url('index.html') + '" aria-label="Home">' +
     '<svg viewBox="0 0 220 56" preserveAspectRatio="xMinYMid slice" aria-hidden="true">' + rings +
     '<circle cx="22" cy="28" r="4.5" fill="#fff"/></svg></a>';
   var grid = '', xs = [12, 20, 28];

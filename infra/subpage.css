@@ -54,3 +54,9 @@ a{color:inherit}
 footer{border-top:1px solid var(--hair);padding:32px 0 56px;font-size:.82rem;opacity:.6}
 footer a{text-decoration:none}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+/* the sun symbol, standing in for the site's name: in breadcrumbs and footers */
+.sun-mark{width:1.15em;height:1.15em;vertical-align:-.22em;fill:none;stroke:var(--accent);stroke-width:1.6}
+.sun-mark .core{fill:var(--accent);stroke:none}
+.crumbs .crumb-home{opacity:.85}
+footer a:hover .sun-mark,.crumbs a:hover .sun-mark{filter:drop-shadow(0 0 4px var(--accent))}
