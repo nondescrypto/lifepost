@@ -53,6 +53,27 @@
   .count{text-align:center;font-size:.78rem;letter-spacing:.18em;opacity:.55;margin:8px 0 72px}
 
   /* calculators */
+  /* draw a card: one card, face down at the heart of a slowly turning mandala */
+  .draw{border-top:1px solid var(--hair);padding:56px 0 64px;text-align:center}
+  .draw h2{font-family:var(--serif);font-weight:500;color:var(--accent);font-size:clamp(1.9rem,5vw,2.6rem);margin:0 0 28px}
+  .mandala-wrap{position:relative;width:min(560px,92vw);aspect-ratio:1;margin:0 auto}
+  .mandala{position:absolute;inset:0;width:100%;height:100%;animation:mandala-turn 120s linear infinite}
+  .mandala *{fill:none;stroke:var(--accent);vector-effect:non-scaling-stroke}
+  @keyframes mandala-turn{to{transform:rotate(360deg)}}
+  .draw-card{position:absolute;left:50%;top:50%;width:30%;aspect-ratio:var(--ratio);transform:translate(-50%,-50%);
+    perspective:1200px;border:0;padding:0;background:none;cursor:pointer}
+  .draw-inner{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.3,.7,.2,1)}
+  .draw-card.flipped .draw-inner{transform:rotateY(180deg)}
+  .draw-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+    box-shadow:0 0 0 1px var(--hair),0 0 40px rgba(209,162,78,.25)}
+  .draw-face img{width:100%;height:100%;object-fit:cover;display:block}
+  .draw-face.front{transform:rotateY(180deg)}
+  .draw-face .missing{height:100%}
+  .draw-name{font-family:var(--serif);font-size:1.3rem;min-height:1.6em;margin:22px 0 14px}
+  .draw-btn{font:inherit;font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);
+    background:none;border:1px solid var(--accent);padding:12px 26px;cursor:pointer;transition:background .2s}
+  .draw-btn:hover{background:rgba(209,162,78,.1)}
+  @media(prefers-reduced-motion:reduce){ .mandala{animation:none} .draw-inner{transition:none} }
   .calculators{border-top:1px solid var(--hair);padding:56px 0 72px}
   .calculators > h2{font-family:var(--serif);font-weight:500;color:var(--accent);text-align:center;
     font-size:clamp(1.9rem,5vw,2.6rem);margin:0 0 8px}
@@ -104,6 +125,20 @@
     <button type="button" class="nav-btn next" aria-label="Next card">&rarr;</button>
   </div>
   <p class="count" id="count" aria-live="polite"></p>
+  <section class="draw" id="draw">
+    <h2>Draw a card</h2>
+    <div class="mandala-wrap">
+      <svg class="mandala" id="mandala" viewBox="-100 -100 200 200" aria-hidden="true"></svg>
+      <button type="button" class="draw-card" id="drawCard" aria-label="Draw a card">
+        <span class="draw-inner">
+          <span class="draw-face back"><img id="drawBack" alt=""></span>
+          <span class="draw-face front" id="drawFront"></span>
+        </span>
+      </button>
+    </div>
+    <p class="draw-name" id="drawName" aria-live="polite"></p>
+    <button type="button" class="draw-btn" id="drawBtn">Draw a card</button>
+  </section>
   <section class="calculators" id="calculators">
   <h2>Keys to your personality</h2>
   <div class="calc" id="decan">
@@ -200,12 +235,55 @@
   const suitsEl = document.getElementById('suits');
   let list = [], set = 'major';
 
+  /* ---------- draw a card ---------- */
+  (function mandala(){                         // fine-line mandala: rings of petals, arcs and dots
+    const svg = document.getElementById('mandala'), f = n => n.toFixed(2);
+    let m = '';
+    [96, 88, 62, 40, 30].forEach((r, i) => { m += `<circle r="${r}" stroke-width="${i === 0 ? 1 : .6}" opacity="${i === 0 ? .55 : .35}"/>`; });
+    for (let i = 0; i < 24; i++) {            // outer petals
+      const a = i * 15;
+      m += `<ellipse rx="5" ry="13" transform="rotate(${a}) translate(0 -75)" stroke-width=".6" opacity=".5"/>`;
+      m += `<circle r="1.2" transform="rotate(${a + 7.5}) translate(0 -92)" opacity=".6"/>`;
+    }
+    for (let i = 0; i < 12; i++) {            // middle petals and arches
+      const a = i * 30;
+      m += `<path d="M0,-40 C9,-46 9,-56 0,-62 C-9,-56 -9,-46 0,-40 Z" transform="rotate(${a})" stroke-width=".7" opacity=".55"/>`;
+      m += `<path d="M${f(62*Math.sin(Math.PI/12))},${f(-62*Math.cos(Math.PI/12))} A12 12 0 0 1 ${f(-62*Math.sin(Math.PI/12))},${f(-62*Math.cos(Math.PI/12))}" transform="rotate(${a + 15})" stroke-width=".5" opacity=".4"/>`;
+    }
+    for (let i = 0; i < 48; i++) m += `<line x1="0" y1="-88" x2="0" y2="-96" transform="rotate(${i * 7.5})" stroke-width=".4" opacity=".35"/>`;
+    svg.innerHTML = m;
+  })();
+  const drawCard = document.getElementById('drawCard'), drawBack = document.getElementById('drawBack'),
+        drawFront = document.getElementById('drawFront'), drawName = document.getElementById('drawName'),
+        drawBtn = document.getElementById('drawBtn');
+  let lastDrawn = null;
+  function resetDraw(){ drawCard.classList.remove('flipped'); drawName.textContent = ''; drawBtn.textContent = 'Draw a card'; }
+  function draw(){
+    const all = SET_KEYS.flatMap(k => cards(k)).filter(c => c.src && c.src !== lastDrawn);
+    const c = all[Math.floor(Math.random() * all.length)];
+    lastDrawn = c.src;
+    const reveal = () => {
+      drawFront.innerHTML = cardImg(c, false);
+      drawCard.classList.add('flipped');
+      drawName.textContent = c.title;
+      drawBtn.textContent = 'Draw again';
+    };
+    if (drawCard.classList.contains('flipped')) {   // turn the last card back over first
+      drawCard.classList.remove('flipped'); drawName.textContent = '';
+      setTimeout(reveal, 650);
+    } else reveal();
+  }
+  drawBtn.addEventListener('click', draw);
+  drawCard.addEventListener('click', draw);
+
   function setDeck(d){
     deck = DECKS[d] ? d : 'rws';
     const D = DECKS[deck];
     document.querySelectorAll('.decks button').forEach(b => b.setAttribute('aria-pressed', b.dataset.deck === deck));
     document.getElementById('lede').textContent = D.lede + ' Scroll through the cards, or find your own below.';
     document.body.style.setProperty('--ratio', D.ratio);
+    const back = document.getElementById('drawBack');
+    if (back) back.src = deck === 'crowley' ? 'tarot_decks/crowley/Thot-X-BA_cover.jpg' : 'tarot_decks/rider-waite-smith/RWS_cover.jpg';
     document.querySelectorAll('.earthName').forEach(e => { e.textContent = D.names.earth; });
     suitsEl.innerHTML = SET_KEYS.map(k => `<button type="button" data-set="${k}">${D.names[k]}</button>`).join('');
   }
@@ -240,7 +318,7 @@
 
   suitsEl.addEventListener('click', e => { const b = e.target.closest('button'); if (b) show(b.dataset.set); });
   document.querySelectorAll('.decks button').forEach(b => b.addEventListener('click', () => {
-    setDeck(b.dataset.deck); show(set); renderDecan();
+    setDeck(b.dataset.deck); show(set); renderDecan(); resetDraw();
   }));
   document.querySelector('.prev').addEventListener('click', () => go(current() - 1));
   document.querySelector('.next').addEventListener('click', () => go(current() + 1));
