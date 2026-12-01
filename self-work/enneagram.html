@@ -52,6 +52,28 @@
   .type dd a:hover{border-color:var(--accent)}
   .next{text-align:center;margin:56px 0 0}
   .next a{font-family:var(--serif);font-size:1.25rem;color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(209,162,78,.4);padding-bottom:2px}
+  /* finding your type */
+  .guide{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+  .guide .section h3{font-family:var(--serif);font-weight:500;font-size:1.15rem;margin:0 0 6px}
+  .guide .section p{font-size:.92rem}
+  h3.sub{font-family:var(--serif);font-weight:500;color:var(--accent);text-align:center;font-size:1.6rem;margin:48px 0 8px}
+  .sorter{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  @media(max-width:760px){.sorter{grid-template-columns:1fr}}
+  .sorter fieldset{border:1px solid var(--hair);background:var(--panel);margin:0;padding:18px 20px 12px}
+  .sorter legend{font-family:var(--serif);font-size:1.1rem;padding:0 6px}
+  .sorter label{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--hair);cursor:pointer;font-size:.92rem}
+  .sorter label:first-of-type{border-top:0}
+  .sorter input{accent-color:var(--accent);margin-top:4px}
+  .sorter-result{grid-column:1/-1;border:1px solid var(--accent);padding:20px 22px;text-align:center}
+  .sorter-result .t{font-family:var(--serif);font-size:1.6rem;margin:0}
+  .sorter-result .t a{text-decoration:none;border-bottom:1px solid rgba(209,162,78,.4)}
+  .sorter-result p{margin:8px auto 0;max-width:60ch;font-size:.92rem}
+  .dim{opacity:.6}
+  .refs{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+  .refs li{border:1px solid var(--hair);background:var(--panel);padding:14px 18px}
+  .refs a{font-family:var(--serif);font-size:1.1rem;color:var(--accent);text-decoration:none}
+  .refs a:hover{text-decoration:underline}
+  .refs span{display:block;font-size:.88rem;opacity:.75;margin-top:3px}
 </style>
 <script src="../infra/nav.js?v=5" defer></script>
 </head>
@@ -101,6 +123,54 @@
   <h2 class="part" id="types">The nine types</h2>
   <p class="part-lede">Read each description and notice which one you recognise from the inside, by its motivation, not just its behaviour.</p>
   <div class="types" id="typeList"></div>
+
+  <h2 class="part" id="finding">Finding your type</h2>
+  <p class="part-lede">No test can tell you who you are; at best it points you somewhere worth looking. These are tools, not verdicts.</p>
+  <div class="guide">
+    <section class="section"><h3>Motivation, not behaviour</h3>
+      <p>Several types can do the same thing for different reasons. Ask <em>why</em> you do something, not <em>what</em> you do.</p></section>
+    <section class="section"><h3>Start with your centre</h3>
+      <p>Do you lead with your gut (anger, autonomy, control), your heart (image, connection, worth) or your head (fear, security, understanding)?
+        That narrows nine to three.</p></section>
+    <section class="section"><h3>The fear that stings</h3>
+      <p>The right type usually stings a little to read. It describes what you avoid and defend against, not only what you like about yourself.</p></section>
+    <section class="section"><h3>Check the arrows</h3>
+      <p>Notice how you act under strain and when you are at your best. Your type&rsquo;s stress and growth points should ring true.</p></section>
+    <section class="section"><h3>Ask, and give it time</h3>
+      <p>Those who know you well often see your type before you do. Many people settle on their type only after months of noticing.</p></section>
+  </div>
+
+  <h3 class="sub" id="sorter">A two-question sorter</h3>
+  <p class="part-lede">Each type sits where two groups of three meet: how you go after what you want, and how you react when things go wrong.
+    Pick the answer that fits you most of the time, over your whole life rather than this week.</p>
+  <div class="sorter">
+    <fieldset>
+      <legend>1. When you want something, you tend to&hellip;</legend>
+      <label><input type="radio" name="q1" value="assertive"><span><b>Go after it directly.</b> You push, take charge, make it happen, and expect to be met.</span></label>
+      <label><input type="radio" name="q1" value="compliant"><span><b>Earn it by doing what&rsquo;s right.</b> You meet expectations, serve, and follow your inner rules or duties.</span></label>
+      <label><input type="radio" name="q1" value="withdrawn"><span><b>Step back into yourself.</b> You pull inward, to your own space, feelings or thoughts, and wait.</span></label>
+    </fieldset>
+    <fieldset>
+      <legend>2. When things go wrong, you tend to&hellip;</legend>
+      <label><input type="radio" name="q2" value="positive"><span><b>Look on the bright side.</b> You reframe, stay upbeat, and play down the problem.</span></label>
+      <label><input type="radio" name="q2" value="competent"><span><b>Get objective and competent.</b> You set feelings aside and work out what to do.</span></label>
+      <label><input type="radio" name="q2" value="reactive"><span><b>Feel it strongly.</b> You react emotionally and need others to respond to how you feel.</span></label>
+    </fieldset>
+    <div class="sorter-result" id="sorterResult" aria-live="polite"><p class="dim">Choose an answer to each question.</p></div>
+  </div>
+
+  <h3 class="sub" id="tests">Going deeper</h3>
+  <p class="part-lede">For a fuller picture, these established tests ask many more questions. The first two are paid; the others are free.</p>
+  <ul class="refs">
+    <li><a href="https://www.enneagraminstitute.com/rheti" target="_blank" rel="noopener">The Enneagram Institute: RHETI</a>
+      <span>Riso and Hudson&rsquo;s test, the best known, from the authors of the type names used here.</span></li>
+    <li><a href="https://www.integrative9.com/" target="_blank" rel="noopener">Integrative9: iEQ9</a>
+      <span>A detailed assessment with a full report on type, wings, instincts and centres.</span></li>
+    <li><a href="https://www.truity.com/test/enneagram-personality-test" target="_blank" rel="noopener">Truity: Enneagram personality test</a>
+      <span>A free online test with a summary of your scores across all nine types.</span></li>
+    <li><a href="https://www.eclecticenergies.com/enneagram/test" target="_blank" rel="noopener">Eclectic Energies: Enneagram test</a>
+      <span>A free test, with descriptions of the types, wings and instincts.</span></li>
+  </ul>
   <p class="next"><a href="enneagram-symbol.html">&larr; The Enneagram Symbol</a></p>
 </main>
 <footer class="wrap"><a href="../index.html" aria-label="Back to home">&larr; <svg class="sun-mark" viewBox="0 0 20 20" width="1em" height="1em" aria-hidden="true" style="width:2.2em;height:2.2em;vertical-align:-.75em;overflow:visible"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="10" cy="10" r="2.6" fill="currentColor"/></svg></a></footer>
@@ -195,6 +265,26 @@
   document.querySelectorAll('.type').forEach(t => {
     t.addEventListener('mouseenter', () => highlight(+t.dataset.n));
     t.addEventListener('mouseleave', () => highlight(0));
+  });
+  // the sorter: each type is where one group from each question meets
+  const GROUPS = {
+    assertive: [3, 7, 8], compliant: [1, 2, 6], withdrawn: [4, 5, 9],
+    positive: [2, 7, 9], competent: [1, 3, 5], reactive: [4, 6, 8]
+  };
+  const NAMES = {assertive: 'go after it', compliant: 'earn it', withdrawn: 'step back',
+                 positive: 'look on the bright side', competent: 'get competent', reactive: 'feel it strongly'};
+  const out = document.getElementById('sorterResult');
+  const tlink = n => `<a href="#type-${n}">${n} ${TYPES[n].name}</a>`;
+  document.querySelector('.sorter').addEventListener('change', () => {
+    const a = document.querySelector('input[name="q1"]:checked'), b = document.querySelector('input[name="q2"]:checked');
+    if (!a || !b) return;
+    const n = GROUPS[a.value].find(x => GROUPS[b.value].includes(x));
+    const near = [...new Set(GROUPS[a.value].concat(GROUPS[b.value]))].filter(x => x !== n);
+    out.innerHTML = `<p class="dim">You ${NAMES[a.value]}, and you ${NAMES[b.value]}. That points to</p>
+      <p class="t">${tlink(n)}</p>
+      <p>Read it alongside the types that share one of your answers: ${near.map(tlink).join(', ')}.
+        If one of those stings more, trust that over this.</p>`;
+    highlight(n);
   });
 })();
 </script>
