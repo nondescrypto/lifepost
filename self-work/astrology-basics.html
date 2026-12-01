@@ -47,6 +47,27 @@
   .wuxing{width:min(360px,100%);height:auto;display:block;margin:0 auto}
   .back{text-align:center;margin:56px 0 0}
   .back a{font-family:var(--serif);font-size:1.2rem;color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(209,162,78,.4)}
+  /* the four elements in a circle, turning clockwise: fire, earth, air, water */
+  .el-cycle{position:relative;display:grid;grid-template-columns:1fr 1fr 1fr;grid-template-areas:"nw fire ne" "water mid earth" "sw air se";gap:18px;align-items:center}
+  .ec-ring{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+  .ec-ring ellipse{fill:none;stroke:var(--accent);stroke-width:1.2;stroke-dasharray:3 6;opacity:.5;vector-effect:non-scaling-stroke}
+  .el-cycle .card{position:relative;z-index:1}
+  .ec-fire{grid-area:fire} .ec-earth{grid-area:earth} .ec-air{grid-area:air} .ec-water{grid-area:water}
+  .ec-arrow{position:relative;z-index:1;justify-self:center;width:46px;height:46px}
+  .ec-arrow.ne{grid-area:ne} .ec-arrow.se{grid-area:se} .ec-arrow.sw{grid-area:sw} .ec-arrow.nw{grid-area:nw}
+  .ec-arrow svg{width:100%;height:100%;fill:none;stroke:var(--accent);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+  .ec-mid{grid-area:mid;text-align:center;font-family:var(--serif);font-style:italic;opacity:.8;margin:0;position:relative;z-index:1}
+  /* phones: a column, each element flowing into the next, and back round */
+  @media(max-width:760px){
+    .el-cycle{grid-template-columns:1fr;grid-template-areas:"fire" "ne" "earth" "se" "air" "sw" "water" "nw" "mid"}
+    .ec-ring{display:none}
+    .ec-arrow svg{transform:rotate(90deg) !important}
+    .ec-arrow.nw::after{content:"back to fire";display:block;text-align:center;font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin-top:2px}
+    .ec-arrow.nw svg{transform:rotate(-90deg) !important}
+    .ec-arrow.nw{height:auto;width:auto}
+    .ec-arrow.nw svg{width:46px;height:46px;display:block;margin:0 auto}
+    .ec-mid{display:none}
+  }
 </style>
 <script src="../infra/nav.js?v=5" defer></script>
 </head>
@@ -72,15 +93,22 @@
 
     <h2 class="part" id="elements">The four elements</h2>
     <p class="part-lede">Each sign belongs to an element, a basic temperament. A chart heavy in one element leans on its strengths, and a missing element is often a place of effort or fascination.</p>
-    <div class="cards">
-      <article class="card"><h3 class="fire">Fire</h3><p class="meta">Aries · Leo · Sagittarius</p>
+    <!-- the elements turn in a cycle: fire to earth, earth to air, air to water, water back to fire -->
+    <div class="el-cycle">
+      <svg class="ec-ring" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><ellipse cx="50" cy="50" rx="33.3" ry="34"/></svg>
+      <article class="card ec-fire"><h3 class="fire">Fire</h3><p class="meta">Aries · Leo · Sagittarius</p>
         <p>Spirit, will and enthusiasm. Fire acts, inspires and believes before it has proof. It brings courage, warmth and vision. Too much burns out or runs over others, and too little lacks spark and confidence.</p></article>
-      <article class="card"><h3 class="earth">Earth</h3><p class="meta">Taurus · Virgo · Capricorn</p>
+      <span class="ec-arrow ne" aria-hidden="true"><svg viewBox="0 0 24 24" style="transform:rotate(45deg)"><path d="M3,12 H19 M13,6 L19,12 L13,18"/></svg></span>
+      <article class="card ec-earth"><h3 class="earth">Earth</h3><p class="meta">Taurus · Virgo · Capricorn</p>
         <p>The body, matter and the practical. Earth builds, maintains and makes things real. It brings patience, reliability and skill. Too much becomes rigid or materialistic, and too little struggles to ground ideas.</p></article>
-      <article class="card"><h3 class="air">Air</h3><p class="meta">Gemini · Libra · Aquarius</p>
+      <span class="ec-arrow se" aria-hidden="true"><svg viewBox="0 0 24 24" style="transform:rotate(135deg)"><path d="M3,12 H19 M13,6 L19,12 L13,18"/></svg></span>
+      <article class="card ec-air"><h3 class="air">Air</h3><p class="meta">Gemini · Libra · Aquarius</p>
         <p>Mind, language and connection. Air thinks, communicates and sees patterns and relationships. It brings perspective, fairness and ideas. Too much is detached from feeling, and too little finds it hard to step back and reflect.</p></article>
-      <article class="card"><h3 class="water">Water</h3><p class="meta">Cancer · Scorpio · Pisces</p>
+      <span class="ec-arrow sw" aria-hidden="true"><svg viewBox="0 0 24 24" style="transform:rotate(225deg)"><path d="M3,12 H19 M13,6 L19,12 L13,18"/></svg></span>
+      <article class="card ec-water"><h3 class="water">Water</h3><p class="meta">Cancer · Scorpio · Pisces</p>
         <p>Feeling, intuition and bonding. Water senses what is unspoken and merges with others. It brings empathy, depth and imagination. Too much is overwhelmed by moods, and too little is guarded or out of touch with emotion.</p></article>
+      <span class="ec-arrow nw" aria-hidden="true"><svg viewBox="0 0 24 24" style="transform:rotate(315deg)"><path d="M3,12 H19 M13,6 L19,12 L13,18"/></svg></span>
+      <p class="ec-mid">Fire becomes earth,<br>earth becomes air,<br>air becomes water,<br>water returns to fire.</p>
     </div>
 
     <h2 class="part" id="modes">The three modes</h2>
