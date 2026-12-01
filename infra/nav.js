@@ -26,9 +26,9 @@
       {name: 'Shelter', href: 'ground-work/shelter.html', items: [['Modest living', 'ground-work/shelter.html#modest-living'], ['Village design', 'ground-work/shelter.html#village-design'], ['Materials', 'ground-work/shelter.html#materials']]}
     ]},
     {name: 'World Work', href: 'world-work/index.html', accent: '#8193d0', groups: [
-      {name: 'Community', href: 'world-work/community.html', items: [['Village Networks', 'world-work/community.html#village-networks'], ['Parallel Systems', 'world-work/community.html#parallel-systems']]},
-      {name: 'Technology', href: 'world-work/technology.html', items: [['Blockchain Technology', 'world-work/technology.html#blockchain-technology'], ['Artificial Intelligence', 'world-work/technology.html#artificial-intelligence']]},
-      {name: 'Exchange', href: 'world-work/exchange.html', items: [['Circular Economies', 'world-work/exchange.html#circular-economies'], ['Markets & Trading', 'world-work/exchange.html#markets-trading']]}
+      {name: 'Community', href: 'world-work/community.html', items: [['Intentional living', 'world-work/community.html#intentional-living'], ['Village networks', 'world-work/community.html#village-networks'], ['Parallel systems', 'world-work/community.html#parallel-systems']]},
+      {name: 'Technology', href: 'world-work/technology.html', items: [['Artificial intelligence', 'world-work/technology.html#artificial-intelligence'], ['Blockchain', 'world-work/technology.html#blockchain-technology'], ['Computing & open source', 'world-work/technology.html#computing-open-source'], ['Networks & the internet', 'world-work/technology.html#networks-internet'], ['Designed disconnection', 'world-work/technology.html#designed-disconnection']]},
+      {name: 'Exchange', href: 'world-work/exchange.html', items: [['Money', 'world-work/exchange.html#money'], ['Markets & trading', 'world-work/exchange.html#markets-trading'], ['Circular economy', 'world-work/exchange.html#circular-economies'], ['From self to world', 'world-work/exchange.html#self-to-world']]}
     ]}
   ];
   var EXTRA = [['Writing', 'index.html#writing'], ['Connect', 'index.html#connect']];
