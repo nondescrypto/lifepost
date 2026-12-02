@@ -1,0 +1,22 @@
+/* The Human Design chart, shared by the calculator and the astrology page. */
+:root{--pers:#e9e3d6;--des:#c9553f}
+.hd-view .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:0 0 28px}
+.hd-view .facts div{border:1px solid var(--hair);background:var(--panel);padding:14px 16px}
+.hd-view .facts b{display:block;font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;opacity:.6;font-weight:500;margin-bottom:4px}
+.hd-view .facts span{font-family:var(--serif);font-size:1.15rem}
+.hd-view .chart{display:grid;grid-template-columns:120px minmax(0,460px) 120px;justify-content:center;gap:16px;align-items:start}
+.hd-view .col h4{font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;font-weight:500;margin:8px 0 10px;text-align:center}
+.hd-view .col.d h4{color:var(--des)} .hd-view .col.p h4{color:var(--pers)}
+.hd-view .col ol{list-style:none;margin:0;padding:0}
+.hd-view .col li{display:flex;justify-content:space-between;gap:8px;padding:5px 8px;border-bottom:1px solid var(--hair);font-variant-numeric:tabular-nums}
+.hd-view .col.d li{color:var(--des)} .hd-view .col.p li{color:var(--pers)}
+.hd-view .col li .g{opacity:.85}
+.hd-view .bodygraph{width:100%;height:auto;display:block}
+.hd-view .bodygraph text{font-family:var(--sans)}
+@media (max-width:700px){
+  .hd-view .chart{grid-template-columns:1fr 1fr}
+  .hd-view .chart .bg{grid-column:1/-1;grid-row:1}
+}
+.hd-view .detail{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;margin-top:28px}
+.hd-view .detail .section ul{display:block}
+.hd-view .detail .section li{margin:0 0 4px;font-size:.92rem}

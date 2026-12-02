@@ -6,6 +6,7 @@
 <title>Astrology</title>
 <link rel="stylesheet" href="../infra/subpage.css?v=5">
 <link rel="stylesheet" href="astrology/birth-form.css">
+<link rel="stylesheet" href="human-design/hd-view.css">
 <style>
   :root{--fire:#c0673f;--earth:#7c9a6a;--air:#d1a24e;--water:#6f80c0;
     --glyph:"Noto Sans Symbols 2","Noto Sans Symbols","Segoe UI Symbol","Apple Symbols","DejaVu Sans",sans-serif}
@@ -203,6 +204,7 @@
       <button type="button" role="tab" data-view="vedic" aria-controls="view-vedic">Vedic</button>
       <button type="button" role="tab" data-view="bazi" aria-controls="view-bazi">Bazi</button>
       <button type="button" role="tab" data-view="tarot" aria-controls="view-tarot">Tarot</button>
+      <button type="button" role="tab" data-view="humandesign" aria-controls="view-humandesign">Human Design</button>
       <button type="button" role="tab" data-view="synthesis" aria-controls="view-synthesis">Synthesis</button>
     </div>
     <div class="view" id="view-tropical" role="tabpanel">
@@ -224,6 +226,7 @@
     <div class="view" id="view-vedic" role="tabpanel" hidden></div>
     <div class="view" id="view-bazi" role="tabpanel" hidden></div>
     <div class="view" id="view-tarot" role="tabpanel" hidden></div>
+    <div class="view" id="view-humandesign" role="tabpanel" hidden></div>
     <div class="view" id="view-synthesis" role="tabpanel" hidden>
       <div class="pending"><h3>Synthesis: pending</h3>
         <p class="dim">This view will bring the Tropical, Vedic and Bazi readings together. It is not built yet.</p></div>
@@ -243,6 +246,8 @@
 <script src="astrology/bazi.js"></script>
 <script src="astrology/views.js"></script>
 <script src="astrology/tarot-view.js"></script>
+<script src="human-design/hd.js"></script>
+<script src="human-design/hd-view.js"></script>
 <script>
 (() => {
   const C = window.AstroChart;
@@ -289,6 +294,7 @@
     window.AstroViews.renderVedic($('view-vedic'), window.Vedic.compute(chart), {timeKnown: inp.timeKnown});
     renderBazi();
     window.TarotView.renderTarot($('view-tarot'), chart);
+    renderHumanDesign();
     showView(state.view);
     if (updateUrl) saveUrl();
     $('copyLink').hidden = false;
@@ -296,18 +302,32 @@
 
   /* ---------- system selector ---------- */
   const state = {view: 'tropical', sex: '', trueSolar: true, ziAt23: true};   // Bazi uses true solar time unless switched off
-  const VIEWS = ['tropical', 'vedic', 'bazi', 'tarot', 'synthesis'];
+  const VIEWS = ['tropical', 'vedic', 'bazi', 'tarot', 'humandesign', 'synthesis'];
   function showView(v){
     state.view = VIEWS.includes(v) ? v : 'tropical';
     document.querySelectorAll('.tabs [role="tab"]').forEach(b => b.setAttribute('aria-selected', b.dataset.view === state.view));
     VIEWS.forEach(k => { $('view-' + k).hidden = k !== state.view; });
     // the wording stays the same; the link opens the fundamentals on the tab for the system you're viewing
     const LEARN = {tropical: ['tropical', 'tropical astrology'], vedic: ['vedic', 'Vedic astrology'], bazi: ['bazi', 'Chinese astrology'],
-      tarot: ['tropical', 'tropical astrology'],
+      tarot: ['tropical', 'tropical astrology'], humandesign: ['tropical', 'tropical astrology'],
       synthesis: ['tropical', 'tropical, Vedic and Chinese astrology']}[state.view];
     $('learnLink').href = 'astrology-basics.html#' + LEARN[0];
   }
   document.querySelectorAll('.tabs [role="tab"]').forEach(b => b.addEventListener('click', () => { showView(b.dataset.view); saveUrl(); }));
+  // Human Design depends on the time of birth, so without one there is no chart to show
+  function renderHumanDesign(){
+    const el = $('view-humandesign');
+    if (!state.inp.timeKnown){
+      el.innerHTML = `<div class="pending"><h3>Needs a birth time</h3>
+        <p class="dim">A Human Design chart can change within hours, so it can't be drawn without a time of birth.</p></div>`;
+      return;
+    }
+    const r = window.HumanDesign.compute(state.utc);
+    const when = r.design.toLocaleString('en-GB', {day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit', timeZone: 'UTC'});
+    el.innerHTML = `<p class="view-note">Design moment, when the Sun was 88° earlier: ${when} UTC</p><div class="hd-view"></div>
+      <p class="note"><a href="human-design-basics.html">Learn the fundamentals of Human Design</a></p>`;
+    window.HumanDesignView.render(el.querySelector('.hd-view'), r);
+  }
   function renderBazi(){
     const {inp, utc, offset} = state;
     const b = window.Bazi.compute({utc, offsetMin: offset, lon: inp.lon, timeKnown: inp.timeKnown,
