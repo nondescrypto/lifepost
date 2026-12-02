@@ -1,6 +1,7 @@
 /* The Tarot view on the astrology page: the Thoth trumps for the Sun sign, its
-   ruling planet and its element, then the small card for the Sun's decan (the
-   10° slice of the sign it sits in). Attributions are the Golden Dawn's, as used in
+   ruling planet and its element; then, in a section below, the small card for
+   the Sun's decan (the 10° slice of the sign it sits in) and the same number in
+   the other three suits. Attributions are the Golden Dawn's, as used in
    the Thoth deck: seven traditional planets, so Scorpio is ruled by Mars,
    Aquarius by Saturn and Pisces by Jupiter. Saturn and Earth share the Universe,
    so Capricorn has one card for both. */
@@ -50,6 +51,7 @@
     ['Cups', 'C', ['love', 'abundance', 'luxury', 'disappointment', 'pleasure', 'debauch', 'indolence', 'happiness', 'satiety']]
   ];
   const NUMS = ['Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten'];
+  const PLURALS = ['twos', 'threes', 'fours', 'fives', 'sixes', 'sevens', 'eights', 'nines', 'tens'];
   // decan rulers run in this order from 0° Aries, over and over
   const DECAN_PLANETS = ['mars', 'sun', 'venus', 'mercury', 'moon', 'saturn', 'jupiter'];
 
@@ -61,6 +63,14 @@
       title: `${NUMS[i]} of ${suit}`, caption: `${NUMS[i]} of ${suit}`,
       line: `${word[0].toUpperCase() + word.slice(1)}: ${planet[0] === 'Sun' || planet[0] === 'Moon' ? 'the ' : ''}${planet[0]} in ${AC.SIGNS[s]}, the ${['first', 'second', 'third'][d]} decan.`};
   }
+
+  // the same number in the other suits: the same decan of the three other signs
+  // of the same mode, which sit a quarter of the zodiac (9 decans) apart
+  const kinOf = k => [9, 18, 27].map(n => (k + n) % 36).sort((a, b) => a - b).map(decanCard);
+
+  const figure = c => `<figure><div class="t-role"><b>${c.role}</b><span>${c.of}</span></div>
+      <img src="${c.src}" alt="${c.title}, Thoth tarot" decoding="async">
+      <figcaption>${c.caption}<small>${c.line}</small></figcaption></figure>`;
 
   function cardsFor(s) {
     const [pName, pGlyph, pTrump] = PLANET[RULER[s]], [el, elTrump] = ELEMENT[s % 4];
@@ -77,24 +87,28 @@
   function renderTarot(el, chart) {
     const sun = chart.points.find(p => p.key === 'sun'), s = sun.sign.index, lon = AC.norm(sun.lon), deg = lon % 30;
     const k = Math.floor(lon / 10), within = lon % 10;
-    const notes = [];
+    const notes = [], decanNotes = [];
     if (!chart.timeKnown && (deg < .55 || deg > 29.45)) {
       const other = AC.SIGNS[(s + (deg < 15 ? 11 : 1)) % 12];
       notes.push(`The Sun changed signs around this date. Without a birth time, your Sun sign could also be ${other}.`);
     }
     if (!chart.timeKnown && (within < .55 || within > 9.45)) {
-      notes.push(`The Sun crossed into a new decan around this date. Without a birth time, your decan card could also be the ${decanCard((k + (within < 5 ? 35 : 1)) % 36).title}.`);
+      decanNotes.push(`The Sun crossed into a new decan around this date. Without a birth time, your decan card could also be the ${decanCard((k + (within < 5 ? 35 : 1)) % 36).title}.`);
     }
     if (s === 7 || s === 10 || s === 11) notes.push(`The Thoth deck uses the traditional planets, so ${AC.SIGNS[s]} is ruled here by ${PLANET[RULER[s]][0]}.`);
     if (s === 9) notes.push('Saturn and Earth share one card, the Universe, so Capricorn has one card for both its ruler and its element.');
-    const list = [...cardsFor(s), decanCard(k)];
+    const list = cardsFor(s), plural = PLURALS[(s % 3) * 3 + k % 3];
     el.innerHTML = `<p class="view-note">The Thoth cards for your tropical Sun sign, ${AC.SIGNS[s]}.</p>
-      <div class="thoth n${list.length}">${list.map(c => `<figure><div class="t-role"><b>${c.role}</b><span>${c.of}</span></div>
-          <img src="${c.src}" alt="${c.title}, Thoth tarot" decoding="async">
-          <figcaption>${c.caption}<small>${c.line}</small></figcaption></figure>`).join('')}</div>
+      <div class="thoth n${list.length}">${list.map(figure).join('')}</div>
       ${notes.map(n => `<p class="note">${n}</p>`).join('')}
+      <section class="decan"><h3>Your decan</h3>
+        <div class="decan-main">${figure(decanCard(k))}</div>
+        ${decanNotes.map(n => `<p class="note">${n}</p>`).join('')}
+        <h4>The other ${plural}</h4>
+        <div class="thoth kin">${kinOf(k).map(figure).join('')}</div>
+      </section>
       <p class="note"><a href="tarot.html#crowley-major">See the whole Thoth deck</a></p>`;
   }
 
-  global.TarotView = {renderTarot, cardsFor, decanCard};
+  global.TarotView = {renderTarot, cardsFor, decanCard, kinOf};
 })(window);
