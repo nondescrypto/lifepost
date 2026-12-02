@@ -46,7 +46,8 @@
   .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;align-items:start}
   .wuxing{width:min(360px,100%);height:auto;display:block;margin:0 auto}
   .sources{border-top:1px solid var(--hair);margin-top:64px}
-  .sources .sub{font-family:var(--serif);font-weight:500;color:var(--accent);text-align:center;font-size:1.6rem;margin:48px 0 8px}
+  .sources .sub{font-family:var(--serif);font-weight:500;color:var(--accent);text-align:center;font-size:1.6rem;margin:48px 0 24px}
+  .sources h2.part{margin-bottom:24px}
   .refs{list-style:none;margin:0;padding:0;display:grid;gap:12px}
   .refs li{border:1px solid var(--hair);background:var(--panel);padding:14px 18px}
   .refs a{font-family:var(--serif);font-size:1.1rem;color:var(--accent);text-decoration:none}
@@ -360,7 +361,6 @@
   <!-- data-for: the tabs each entry belongs to; show() hides the rest -->
   <section class="sources" id="sources">
   <h2 class="part">Sources</h2>
-  <p class="part-lede">What the charts are calculated with.</p>
   <ul class="refs">
     <li data-for="tropical vedic bazi"><a href="https://github.com/cosinekitty/astronomy" target="_blank" rel="noopener">Astronomy Engine</a>
       <span>Don Cross. The open-source library behind the positions of the Sun, Moon and planets.</span></li>
@@ -372,7 +372,6 @@
       <span>Finds the birth place. What you type in that field is sent to its search service.</span></li>
   </ul>
   <h3 class="sub">Further reading</h3>
-  <p class="part-lede">For going deeper.</p>
   <ul class="refs">
     <li data-for="tropical"><a href="https://en.wikipedia.org/wiki/Tetrabiblos" target="_blank" rel="noopener"><em>Tetrabiblos</em></a>
       <span>Ptolemy. A founding text of Western astrology.</span></li>
