@@ -148,6 +148,9 @@
   }
 
   /* Enneagram */
+  .enn-pick{display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px}
+  .enn-pick select:disabled{opacity:.45}
+  @media (max-width:560px){ .enn-pick{grid-template-columns:1fr 1fr} .enn-pick select:first-child{grid-column:1/-1} }
   .enn-head{text-align:center}
   .enn-head b{font-family:var(--serif);font-weight:500;font-size:2.2rem;line-height:1.2}
   .enn-head h3{font-family:var(--serif);font-weight:500;font-size:1.5rem;color:var(--accent);margin:4px 0 0}
@@ -199,9 +202,14 @@
         <option value="equal">Equal</option>
         <option value="porphyry">Porphyry</option>
       </select></label>
-    <label class="field"><span>Enneagram type (optional)</span>
-      <input id="enneagram" type="text" maxlength="40" placeholder="7, 7w8 or social 7w8" aria-describedby="ennInfo">
-      <small class="place-info" id="ennInfo" aria-live="polite"></small></label>
+    <div class="field wide" role="group" aria-labelledby="ennLabel">
+      <span id="ennLabel">Enneagram (optional)</span>
+      <div class="enn-pick">
+        <select id="ennInstinct" aria-label="Instinct"><option value="">Instinct</option></select>
+        <select id="ennType" aria-label="Type"><option value="">Type</option></select>
+        <select id="ennWing" aria-label="Wing" disabled><option value="">Wing</option></select>
+      </div>
+    </div>
     <div class="actions">
       <button class="btn" type="submit">Calculate chart</button>
       <button class="btn ghost" type="button" id="copyLink" hidden>Copy link to chart</button>
@@ -331,13 +339,24 @@
     $('learnLink').href = 'astrology-basics.html#' + LEARN[0];
   }
   document.querySelectorAll('.tabs [role="tab"]').forEach(b => b.addEventListener('click', () => { showView(b.dataset.view); saveUrl(); }));
-  // the Enneagram type is typed in, not calculated, so it can change without recalculating
-  function renderEnneagram(){
-    const r = window.EnneagramView.parse($('enneagram').value);
-    $('ennInfo').textContent = r && r.error || '';
-    window.EnneagramView.render($('view-enneagram'), $('enneagram').value);
+  // the Enneagram type is chosen, not calculated, so it can change without recalculating
+  const EV = window.EnneagramView;
+  const addOptions = (sel, pairs) => pairs.forEach(([v, t]) => sel.add(new Option(t, v)));
+  addOptions($('ennInstinct'), Object.entries(EV.INSTINCTS));
+  addOptions($('ennType'), [1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => [n, n]));
+  function fillWings(){               // only the type's two neighbours can be its wing
+    const type = +$('ennType').value, sel = $('ennWing');
+    sel.length = 1;                   // a new type starts with no wing chosen
+    if (type) addOptions(sel, window.Enneagram.wings(type).map(w => [w, `${type}w${w}`]));
+    sel.disabled = !type;
   }
-  $('enneagram').addEventListener('change', () => { renderEnneagram(); saveUrl(); });
+  function enneagram(){               // null until a type is chosen
+    const type = +$('ennType').value;
+    return type ? {type, wing: +$('ennWing').value || null, instinct: $('ennInstinct').value || null} : null;
+  }
+  const renderEnneagram = () => EV.render($('view-enneagram'), enneagram());
+  $('ennType').addEventListener('change', fillWings);
+  ['ennInstinct', 'ennType', 'ennWing'].forEach(id => $(id).addEventListener('change', () => { renderEnneagram(); saveUrl(); }));
   // Human Design depends on the time of birth, so without one there is no chart to show
   function renderHumanDesign(){
     const el = $('view-humandesign');
@@ -371,7 +390,7 @@
     if (!inp) return;
     const q = new URLSearchParams({d: inp.date, t: inp.timeKnown ? inp.time : 'unknown', lat: inp.lat, lon: inp.lon, tz: inp.tz, p: inp.label, hs: inp.hs});
     if (inp.name) q.set('n', inp.name);
-    if ($('enneagram').value.trim()) q.set('e', $('enneagram').value.trim());
+    if (enneagram()) q.set('e', EV.format(enneagram()));
     if (state.view !== 'tropical') q.set('view', state.view);
     if (state.sex) q.set('sex', state.sex);
     if (!state.trueSolar) q.set('tst', '0');
@@ -541,7 +560,11 @@
   if (q.get('d')){
     $('date').value = q.get('d');
     if (q.get('t') === 'unknown'){ $('noTime').checked = true; $('time').disabled = true; } else if (q.get('t')) $('time').value = q.get('t');
-    if (q.get('e')) $('enneagram').value = q.get('e').slice(0, 40);
+    const enn = EV.parse(q.get('e') || '');
+    if (enn){
+      $('ennInstinct').value = enn.instinct || ''; $('ennType').value = enn.type;
+      fillWings(); $('ennWing').value = enn.wing || '';
+    }
     if (q.get('n')) $('name').value = q.get('n');
     if (q.get('hs')) $('hs').value = q.get('hs');
     if (q.get('sex') === 'm' || q.get('sex') === 'f') state.sex = q.get('sex');
