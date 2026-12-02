@@ -102,9 +102,10 @@
   #symbol .cards .section h3{font-family:var(--serif);font-weight:500;font-size:1.25rem;margin:0 0 8px}
   #symbol .cards .section p{font-size:.94rem}
   #symbol .cards .who{font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);display:block;margin:0 0 8px}
-  /* each law's figure, faded behind its text */
+  /* each law's figure, faded behind its text: cropped to its own edges (plus half the line), so it
+     grows until it touches the box, keeping its proportions */
   #symbol .law{position:relative;isolation:isolate;overflow:hidden}
-  #symbol .law svg{position:absolute;z-index:-1;left:50%;top:50%;width:min(88%,300px);aspect-ratio:1;transform:translate(-50%,-50%);
+  #symbol .law svg{position:absolute;z-index:-1;inset:0;width:100%;height:100%;
     fill:none;stroke:var(--accent);stroke-width:4;stroke-linejoin:round;opacity:.2}
   #symbol blockquote{font-family:var(--serif);font-style:italic;font-size:1.15rem;max-width:46ch;margin:0 auto;text-align:center;opacity:.9}
 </style>
@@ -141,14 +142,14 @@
   <h2 class="part" id="laws">The three laws</h2>
   <p class="part-lede">The figure holds three laws, one inside the other: the whole, the forces that act within it, and the stages every process passes through.</p>
   <div class="cards">
-    <section class="section law"><svg viewBox="20 20 360 360" aria-hidden="true"><circle cx="200" cy="200" r="170"/></svg><h3>The Law of One</h3><span class="who">The circle</span>
+    <section class="section law"><svg viewBox="28 28 344 344" aria-hidden="true"><circle cx="200" cy="200" r="170"/></svg><h3>The Law of One</h3><span class="who">The circle</span>
       <p>Everything is one whole. The circle is that unity: a single process that closes on itself, its end a new beginning. This is why
         Gurdjieff called the Enneagram a symbol of perpetual motion, and said that anything which can be fully understood can be placed on it.</p></section>
-    <section class="section law"><svg viewBox="20 20 360 360" aria-hidden="true"><polygon points="200.00,30.00 347.22,285.00 52.78,285.00"/></svg><h3>The Law of Three</h3><span class="who">The triangle</span>
+    <section class="section law"><svg viewBox="50.78 28 298.44 259" aria-hidden="true"><polygon points="200.00,30.00 347.22,285.00 52.78,285.00"/></svg><h3>The Law of Three</h3><span class="who">The triangle</span>
       <p>Within the whole, every event needs three forces: one active, one passive, and a third that reconciles them. Without the third,
         the other two simply oppose each other and nothing new happens. The triangle joins points 3, 6 and 9, which stand outside the
         sequence of the other six.</p></section>
-    <section class="section law"><svg viewBox="20 20 360 360" aria-hidden="true"><polygon points="309.27,69.77 258.14,359.75 367.42,170.48 90.73,69.77 141.86,359.75 32.58,170.48"/></svg><h3>The Law of Seven</h3><span class="who">The six-sided figure</span>
+    <section class="section law"><svg viewBox="30.58 67.77 338.84 293.98" aria-hidden="true"><polygon points="309.27,69.77 258.14,359.75 367.42,170.48 90.73,69.77 141.86,359.75 32.58,170.48"/></svg><h3>The Law of Seven</h3><span class="who">The six-sided figure</span>
       <p>Every process unfolds in seven stages, like the notes of an octave, and its steps are not evenly spaced. The six-sided figure follows
         1-4-2-8-5-7, the repeating digits of one divided by seven (0.142857&hellip;). Its six points never touch the multiples of three,
         which belong to the triangle.</p></section>
