@@ -16,7 +16,7 @@
   var NAV = [
     {name: 'Self Work', href: 'self-work/index.html', accent: '#d1a24e', groups: [
       {name: 'Mind', href: 'self-work/mind.html', items: [['Meditation', 'self-work/mind.html#meditation'], ['Philosophy', 'self-work/mind.html#philosophy'], ['Journaling', 'self-work/mind.html#journaling']]},
-      {name: 'Body', href: 'self-work/body.html', button: ['Merging Pathways', 'self-work/merging-pathways.html'], items: [['Yoga', 'self-work/yoga.html'], ['Chinese Medicine', 'self-work/chinese-medicine.html'], ['Western Medicine', 'self-work/western-medicine.html']]},
+      {name: 'Body', href: 'self-work/body.html', button: ['Mapping the Body', 'self-work/mapping-the-body.html'], items: [['Yoga', 'self-work/yoga.html'], ['Chinese Medicine', 'self-work/chinese-medicine.html'], ['Western Medicine', 'self-work/western-medicine.html']]},
       {name: 'Path', href: 'self-work/path.html', button: ['Charting Pathways', 'self-work/astrology.html'], items: [['Astrology', 'self-work/astrology-basics.html'], ['Human Design', 'self-work/human-design-basics.html'],
         ['Enneagram', 'self-work/enneagram.html'], ['Tarot', 'self-work/tarot.html']]}
     ]},
@@ -65,6 +65,9 @@
 .sn-item.open .sn-panel{opacity:1;visibility:visible;transform:none}\
 .sn-group h3{margin:0 0 8px;font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;font-weight:500}\
 .sn-group h3 a{color:var(--acc)}\
+.sn-panel .sn-group{display:flex;flex-direction:column;align-items:flex-start}\
+.sn-panel .sn-group .sn-btn{margin-top:auto}\
+.sn-panel .sn-group ul{padding-bottom:6px}\
 .sn-group .sn-btn,.sn-sheet .sn-group a.sn-btn,.sn-sheet .sn-group a.sn-btn:hover{display:inline-block;margin:6px 0 0;padding:5px 10px;white-space:nowrap;\
   font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;font-size:.95rem;line-height:1.4;color:var(--acc);border:1px solid var(--acc) !important;transition:background .2s,color .2s}\
 .sn-group .sn-btn:hover,.sn-group .sn-btn[aria-current],.sn-sheet .sn-group a.sn-btn:hover,.sn-sheet .sn-group a.sn-btn[aria-current]{background:var(--acc);color:#0a0a0b}\
