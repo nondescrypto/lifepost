@@ -45,6 +45,13 @@
   .tbl .dim{opacity:.6}
   .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;align-items:start}
   .wuxing{width:min(360px,100%);height:auto;display:block;margin:0 auto}
+  .sources{border-top:1px solid var(--hair);margin-top:64px}
+  .sources .sub{font-family:var(--serif);font-weight:500;color:var(--accent);text-align:center;font-size:1.6rem;margin:48px 0 8px}
+  .refs{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+  .refs li{border:1px solid var(--hair);background:var(--panel);padding:14px 18px}
+  .refs a{font-family:var(--serif);font-size:1.1rem;color:var(--accent);text-decoration:none}
+  .refs a:hover{text-decoration:underline}
+  .refs span{display:block;font-size:.88rem;opacity:.75;margin-top:3px}
   .back{text-align:center;margin:56px 0 0}
   .back a{font-family:var(--serif);font-size:1.2rem;color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(209,162,78,.4)}
   /* the four elements in a circle, turning clockwise: fire, earth, air, water */
@@ -348,6 +355,35 @@
         <p>From a starting age set by the distance from birth to the nearest solar term (three days = one year), life moves through 10-year luck pillars.
           These run forward or backward from the month pillar, depending on the year's polarity and your sex. Each brings its own element into the chart.</p></article>
     </div>
+  </section>
+
+  <section class="sources" id="sources">
+  <h2 class="part">Sources</h2>
+  <p class="part-lede">What the charts are calculated with.</p>
+  <ul class="refs">
+    <li><a href="https://github.com/cosinekitty/astronomy" target="_blank" rel="noopener">Astronomy Engine</a>
+      <span>Don Cross. The open-source library behind the planet positions and the Bazi solar terms.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Jean_Meeus" target="_blank" rel="noopener">Jean Meeus</a>
+      <span>Author of <em>Astronomical Algorithms</em>, the source of the lunar node formulas.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Ayan%C4%81%E1%B9%83%C5%9Ba" target="_blank" rel="noopener">Lahiri ayanamsa</a>
+      <span>The offset between the tropical and sidereal zodiacs used for the Vedic charts.</span></li>
+    <li><a href="https://open-meteo.com/en/docs/geocoding-api" target="_blank" rel="noopener">Open-Meteo</a>
+      <span>Finds the birth place. What you type in that field is sent to its search service.</span></li>
+  </ul>
+  <h3 class="sub">Further reading</h3>
+  <p class="part-lede">Books on each tradition, for going deeper.</p>
+  <ul class="refs">
+    <li><a href="https://en.wikipedia.org/wiki/Tetrabiblos" target="_blank" rel="noopener"><em>Tetrabiblos</em></a>
+      <span>Ptolemy. A founding text of Western astrology.</span></li>
+    <li><a href="https://openroadmedia.com/ebook/horoscope-symbols/9781507300428" target="_blank" rel="noopener"><em>Horoscope Symbols</em></a>
+      <span>Robert Hand, 1981. Modern meanings of the planets, signs, houses and aspects.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Brihat_Parashara_Hora_Shastra" target="_blank" rel="noopener"><em>Brihat Parashara Hora Shastra</em></a>
+      <span>Attributed to Parashara. A foundational text of Vedic astrology.</span></li>
+    <li><a href="https://www.penguin.co.in/book/light-on-life/" target="_blank" rel="noopener"><em>Light on Life: An Introduction to the Astrology of India</em></a>
+      <span>Hart de Fouw and Robert Svoboda.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Yuanhai_Ziping" target="_blank" rel="noopener"><em>Yuanhai Ziping</em></a>
+      <span>The first systematic book on the Four Pillars.</span></li>
+  </ul>
   </section>
 
   <p class="back"><a href="astrology.html#chart">← Charting Pathways</a></p>
