@@ -16,7 +16,7 @@
   var NAV = [
     {name: 'Self Work', href: 'self-work/index.html', accent: '#d1a24e', groups: [
       {name: 'Mind', href: 'self-work/mind.html', items: [['Meditation', 'self-work/mind.html#meditation'], ['Philosophy', 'self-work/mind.html#philosophy'], ['Journaling', 'self-work/mind.html#journaling']]},
-      {name: 'Body', href: 'self-work/body.html', items: [['Movement', 'self-work/body.html#movement'], ['Nutrition', 'self-work/body.html#nutrition'], ['Rhythm', 'self-work/body.html#rhythm']]},
+      {name: 'Body', href: 'self-work/body.html', button: ['Merging Pathways', 'self-work/merging-pathways.html'], items: [['Yoga', 'self-work/yoga.html'], ['Chinese Medicine', 'self-work/chinese-medicine.html'], ['Western Medicine', 'self-work/western-medicine.html']]},
       {name: 'Path', href: 'self-work/path.html', button: ['Charting Pathways', 'self-work/astrology.html'], items: [['Astrology', 'self-work/astrology-basics.html'], ['Human Design', 'self-work/human-design-basics.html'],
         ['Enneagram', 'self-work/enneagram.html'], ['Tarot', 'self-work/tarot.html']]}
     ]},
