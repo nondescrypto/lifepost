@@ -1,5 +1,5 @@
 /* Shared styles for every page except the home page: the sphere pages
-   (self-work/, ground-work/, world-work/index.html) and the topic pages in
+   (self-work/, ground-work/, net-work/index.html) and the topic pages in
    those folders. Matches the dark line-art look of the home page. Set the
    accent per sphere with a class on <body>: .self (gold), .ground (sage),
    .world (indigo). */

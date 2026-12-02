@@ -25,10 +25,10 @@
       {name: 'Land', href: 'ground-work/land.html', items: [['Water', 'ground-work/land.html#water'], ['Food', 'ground-work/land.html#food'], ['Regeneration', 'ground-work/land.html#regeneration']]},
       {name: 'Shelter', href: 'ground-work/shelter.html', items: [['Modest living', 'ground-work/shelter.html#modest-living'], ['Village design', 'ground-work/shelter.html#village-design'], ['Materials', 'ground-work/shelter.html#materials']]}
     ]},
-    {name: 'World Work', href: 'world-work/index.html', accent: '#8193d0', groups: [
-      {name: 'Community', href: 'world-work/community.html', items: [['Intentional living', 'world-work/community.html#intentional-living'], ['Village networks', 'world-work/community.html#village-networks'], ['Parallel systems', 'world-work/community.html#parallel-systems'], ['Networks & privacy', 'world-work/community.html#networks-privacy']]},
-      {name: 'Technology', href: 'world-work/technology.html', items: [['Artificial intelligence', 'world-work/technology.html#artificial-intelligence'], ['Blockchain', 'world-work/technology.html#blockchain-technology'], ['Computing & open source', 'world-work/technology.html#computing-open-source'], ['Designed disconnection', 'world-work/technology.html#designed-disconnection']]},
-      {name: 'Exchange', href: 'world-work/exchange.html', items: [['Money', 'world-work/exchange.html#money'], ['Markets & trading', 'world-work/exchange.html#markets-trading'], ['Circular economy', 'world-work/exchange.html#circular-economies'], ['From self to world', 'world-work/exchange.html#self-to-world']]}
+    {name: 'Net Work', href: 'net-work/index.html', accent: '#8193d0', groups: [
+      {name: 'Community', href: 'net-work/community.html', items: [['Intentional living', 'net-work/community.html#intentional-living'], ['Village networks', 'net-work/community.html#village-networks'], ['Parallel systems', 'net-work/community.html#parallel-systems'], ['Networks & privacy', 'net-work/community.html#networks-privacy']]},
+      {name: 'Technology', href: 'net-work/technology.html', items: [['Artificial intelligence', 'net-work/technology.html#artificial-intelligence'], ['Blockchain', 'net-work/technology.html#blockchain-technology'], ['Computing & open source', 'net-work/technology.html#computing-open-source']]},
+      {name: 'Exchange', href: 'net-work/exchange.html', items: [['Money', 'net-work/exchange.html#money'], ['Markets & trading', 'net-work/exchange.html#markets-trading'], ['Circular economy', 'net-work/exchange.html#circular-economies']]}
     ]}
   ];
   var EXTRA = [['Writing', 'index.html#writing'], ['Connect', 'index.html#connect']];

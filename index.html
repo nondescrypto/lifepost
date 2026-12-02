@@ -376,7 +376,7 @@
   /* A tall section with a pinned full-screen stage. The script maps scroll
      position through the section to the scene: the crystal arrives (Self
      Work), shatters into seeds on a line that flowers (Ground Work), and the
-     plants' roots braid down into a ball that becomes a globe (World Work). */
+     plants' roots braid down into a ball that becomes a globe (Net Work). */
   .journey{position:relative;height:560vh}
   .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
   .scene{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
@@ -422,7 +422,7 @@
   .ch-world .ch-body{grid-column:1;justify-self:end;text-align:right}
   .ch-world .ch-body p{margin-left:auto}
   .ch-world .ch-title{grid-column:3;color:#8193d0}
-  /* centre the World Work row on the globe rather than on the screen */
+  /* centre the Net Work row on the globe rather than on the screen */
   .ch-world{top:calc(var(--globe-y,50vh) - 50vh);bottom:auto;height:100%}
   .ch-world .ch-link{color:#8193d0}
   @media(max-width:760px){
@@ -510,7 +510,7 @@
   }
   :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 </style>
-<script src="infra/nav.js?v=11" defer></script>
+<script src="infra/nav.js?v=12" defer></script>
 </head>
 <body>
 <a id="top"></a>
@@ -1009,7 +1009,7 @@
 <main>
   <!-- The work, told as one scroll: the hero's crystal follows you down
        (Self Work), shatters into seeds that flower on a line (Ground Work),
-       whose roots braid down into a ball that becomes a globe (World Work).
+       whose roots braid down into a ball that becomes a globe (Net Work).
        The scene is pinned while you scroll through it; scrolling back up
        plays it in reverse. -->
   <section class="journey" id="the-work" aria-label="The work">
@@ -1045,9 +1045,9 @@
       <div class="chapter ch-world" id="ch-world">
         <div class="ch-body">
           <p>Networking within and without our local communities. How is modern technology assisting our global effort, and how is it disconnecting us?</p>
-          <a class="ch-link" href="world-work/index.html">Explore World Work <span aria-hidden="true">&rarr;</span></a>
+          <a class="ch-link" href="net-work/index.html">Explore Net Work <span aria-hidden="true">&rarr;</span></a>
         </div>
-        <h2 class="ch-title">World Work</h2>
+        <h2 class="ch-title">Net Work</h2>
       </div>
     </div>
   </section>
@@ -1078,6 +1078,8 @@
     </header>
     <ul class="posts">
       <li><a href="writings/ancestral-future.html">Ancestral Future</a></li>
+      <li><a href="writings/from-self-to-world.html">From Self to World</a></li>
+      <li><a href="writings/designed-disconnection.html">Designed Disconnection</a></li>
     </ul>
   </section>
 </main>
@@ -1202,7 +1204,7 @@
        q .68-.82   they bend in and coil round into a ball
        q .80-.84   the strands holding it snap and pull back up; it drops free
        q .80-.87   it gathers dirt
-       q .84-.94   and becomes a globe, which keeps slowly turning   World Work
+       q .84-.94   and becomes a globe, which keeps slowly turning   Net Work
      q runs 0-1 through the pinned part of the section. */
   (function(){
     var journey=document.getElementById('the-work');
@@ -1243,7 +1245,7 @@
       stage.style.setProperty('--ground-top',(lineY+16+6*k)+'px');
       stage.style.setProperty('--mid',Math.max(cs*44*1.8,R*2.5)+'px');
       // where the finished globe sits on screen (it drops 22px as it breaks free),
-      // so the World Work words can line up with its centre, or start below it on phones
+      // so the Net Work words can line up with its centre, or start below it on phones
       stage.style.setProperty('--globe-y',(gy+22)+'px');
       stage.style.setProperty('--globe-bottom',(gy+22+R)+'px');
       build();
