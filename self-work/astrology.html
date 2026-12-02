@@ -61,6 +61,11 @@
   #view-synastry .form{margin-bottom:36px}
   .tr-dir{display:block;font-size:.75rem;line-height:1.2;opacity:.6}
 
+  .orb{display:flex;justify-content:center;align-items:center;gap:12px;margin:4px 0 10px;font-size:.85rem}
+  .orb > span{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;opacity:.7}
+  .orb input{width:min(240px,42vw);accent-color:var(--accent);cursor:pointer}
+  .orb output{min-width:9.5em;font-variant-numeric:tabular-nums;opacity:.85}
+
   /* system selector */
   .tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:8px 0 28px}
   .tabs button{font:inherit;font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;background:none;color:var(--paper);
@@ -253,6 +258,7 @@
     <div class="view" id="view-tropical" role="tabpanel">
     <div class="big3" id="big3"></div>
     <div class="wheel-wrap"><svg class="wheel" id="wheel" viewBox="-40 -40 720 720" role="img" aria-label="Birth chart wheel"></svg></div>
+    <label class="orb"><span>Orbs</span><input type="range" data-orb="birth" min="0.5" max="10" step="0.5" aria-label="Orb for conjunctions, in degrees"><output id="orb-birth"></output></label>
     <p class="note" id="chartNote"></p>
     <div class="legend">
       <span class="k-neutral"><span class="g">☌︎</span> Conjunction</span><span class="k-hard"><span class="g">☍︎</span> Opposition</span>
@@ -274,6 +280,7 @@
       </div>
       <p class="view-note" id="trNote" aria-live="polite"></p>
       <div class="wheel-wrap"><svg class="wheel" id="trWheel" role="img" aria-label="Transit wheel"></svg></div>
+      <label class="orb"><span>Orbs</span><input type="range" data-orb="transits" min="0.5" max="5" step="0.5" aria-label="Orb for conjunctions, in degrees"><output id="orb-transits"></output></label>
       <div class="legend" id="trLegend"></div>
       <div class="tables">
         <div class="tbl"><h4>The sky</h4><table id="trSky"></table></div>
@@ -311,6 +318,7 @@
       <div id="s-results" hidden>
         <p class="view-note" id="s-note"></p>
         <div class="wheel-wrap"><svg class="wheel" id="s-wheel" role="img" aria-label="Synastry wheel"></svg></div>
+        <label class="orb"><span>Orbs</span><input type="range" data-orb="synastry" min="0.5" max="10" step="0.5" aria-label="Orb for conjunctions, in degrees"><output id="orb-synastry"></output></label>
         <div class="legend" id="s-legend"></div>
         <div class="tables"><div class="tbl"><h4>Aspects between you</h4><table id="s-asp"></table></div></div>
         <div class="tables" id="s-houses"></div>
@@ -334,8 +342,8 @@
 
 <script src="../infra/lib/astronomy-engine-2.1.19.min.js"></script>
 <script src="astrology/chiron.js"></script>
-<script src="astrology/chart.js?v=2"></script>
-<script src="astrology/transits.js?v=3"></script>
+<script src="astrology/chart.js?v=3"></script>
+<script src="astrology/transits.js?v=4"></script>
 <script src="astrology/signs.js"></script>
 <script src="astrology/cities.js"></script>
 <script src="astrology/place-search.js?v=2"></script>
@@ -392,7 +400,7 @@
     $('error').textContent = inp.error || '';
     if (inp.error) return false;
     const {utc, offset} = C.localToUtc(inp.y, inp.mo, inp.d, inp.h, inp.mi, inp.tz);
-    const chart = C.compute({utc, lat: inp.lat, lon: inp.lon, houseSystem: inp.hs, timeKnown: inp.timeKnown});
+    const chart = C.compute({utc, lat: inp.lat, lon: inp.lon, houseSystem: inp.hs, timeKnown: inp.timeKnown, orb: state.orbs.birth});
     state.inp = inp; state.utc = utc; state.offset = offset; state.chart = chart;
     $('results').classList.remove('sky-only');
     render(chart, inp, offset);
@@ -411,7 +419,7 @@
   }
 
   /* ---------- system selector ---------- */
-  const state = {view: 'tropical', sex: '', trueSolar: true, ziAt23: true, when: null, over: true, other: null};   // Bazi uses true solar time unless switched off
+  const state = {view: 'tropical', sex: '', trueSolar: true, ziAt23: true, when: null, over: true, other: null, orbs: {birth: 6, transits: 2, synastry: 4}};   // Bazi uses true solar time unless switched off
   const VIEWS = ['tropical', 'transits', 'synastry', 'vedic', 'bazi', 'tarot', 'humandesign', 'enneagram', 'synthesis'];
   const WESTERN = ['tropical', 'transits', 'synastry'];
   function showView(v){
@@ -428,6 +436,19 @@
     $('learnLink').href = 'astrology-basics.html#' + LEARN[0];
   }
   document.querySelectorAll('.tabs [role="tab"]').forEach(b => b.addEventListener('click', () => { showView(b.dataset.view); saveUrl(); }));
+  /* ---------- orb dials: each sets the orb for a conjunction, and the other aspects follow in proportion ---------- */
+  const ORB_DEFAULT = {...state.orbs};
+  const showOrb = (k, count) => { $('orb-' + k).textContent = `${state.orbs[k]}° · ${count} aspect${count === 1 ? '' : 's'}`; document.querySelector(`[data-orb="${k}"]`).value = state.orbs[k]; };
+  document.querySelectorAll('[data-orb]').forEach(el => {
+    el.addEventListener('input', () => {
+      const k = el.dataset.orb;
+      state.orbs[k] = +el.value;
+      if (k === 'birth'){ state.chart.aspects = C.aspects(state.chart.points, state.orbs.birth); render(state.chart, state.inp, state.offset); }
+      else if (k === 'transits') renderTransits();
+      else compare();
+    });
+    el.addEventListener('change', saveUrl);
+  });
   /* ---------- transits ---------- */
   // state.when is null for "now", so a shared link shows the sky when it is opened
   const localValue = d => new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
@@ -437,8 +458,10 @@
     $('trWhen').value = localValue(when);
     $('trNote').textContent = `${when.toLocaleString('en-GB', {day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit'})}, in your device's time zone.` +
       (natal ? ' Your birth chart is inside; the sky is outside.' + (natal.timeKnown ? '' : ' Without a birth time there are no houses or angles, and your Moon may be up to about 6° off.') : '');
-    const asp = natal ? T.toNatal(sky, natal) : sky.aspects.slice().sort((x, y) => x.orb - y.orb);
+    sky.aspects = C.aspects(sky.points, state.orbs.transits);
+    const asp = natal ? T.toNatal(sky, natal, state.orbs.transits) : sky.aspects.slice().sort((x, y) => x.orb - y.orb);
     drawWheel(natal || sky, $('trWheel'), natal ? {sky, aspects: asp} : null);
+    showOrb('transits', asp.length);
     $('trLegend').innerHTML = document.querySelector('#view-tropical .legend').innerHTML;
     const cusps = natal && natal.houses && natal.houses.cusps;
     $('trSky').innerHTML = `<thead><tr><th>Planet</th><th>Sign</th><th>Position</th>${cusps ? '<th>House</th>' : ''}</tr></thead><tbody>` + sky.points.map(p => {
@@ -478,11 +501,12 @@
     if (inp.error) return false;
     const {utc} = C.localToUtc(inp.y, inp.mo, inp.d, inp.h, inp.mi, inp.tz);
     const one = state.chart, two = C.compute({utc, lat: inp.lat, lon: inp.lon, houseSystem: inp.hs, timeKnown: inp.timeKnown});
-    const n1 = state.inp.name || 'You', n2 = inp.name || 'Them', asp = window.Transits.synastry(one, two);
+    const n1 = state.inp.name || 'You', n2 = inp.name || 'Them', asp = window.Transits.synastry(one, two, state.orbs.synastry);
     state.other = inp;
     $('s-results').hidden = false; $('s-clear').hidden = false;
     $('s-note').textContent = `${n1} inside, ${n2} outside in gold.` + (one.timeKnown && two.timeKnown ? '' : ' Where a birth time is unknown there are no houses or angles, and that Moon may be up to about 6° off.');
     drawWheel(one, $('s-wheel'), {sky: two, aspects: asp, label: n2});
+    showOrb('synastry', asp.length);
     $('s-legend').innerHTML = document.querySelector('#view-tropical .legend').innerHTML;
     $('s-asp').innerHTML = `<thead><tr><th>${esc(n1)}</th><th>Aspect</th><th>${esc(n2)}</th><th>Orb</th></tr></thead><tbody>` + (asp.map(x => `<tr><td>${x.a.name}</td>
       <td class="k-${x.aspect.kind}"><span class="g">${x.aspect.glyph + VS}</span> ${x.aspect.name}</td><td>${x.b.name}</td><td class="num">${C.fmtDeg(x.orb)}</td></tr>`).join('') || '<tr><td colspan="4">No close aspects</td></tr>') + '</tbody>';
@@ -545,7 +569,8 @@
     renderBazi(); saveUrl();
   });
   function saveUrl(){
-    const inp = state.inp, sky = q => { if (state.view === 'transits' && state.when) q.set('tr', state.when.toISOString().slice(0, 16)); return q; };
+    const inp = state.inp, sky = q => { if (state.view === 'transits' && state.when) q.set('tr', state.when.toISOString().slice(0, 16));
+      Object.entries(state.orbs).forEach(([k, v]) => { if (v !== ORB_DEFAULT[k]) q.set('orb-' + k, v); }); return q; };
     if (!inp){
       if (state.view === 'transits') history.replaceState(null, '', '?' + sky(new URLSearchParams({view: 'transits'})) + '#chart');
       return;
@@ -631,6 +656,7 @@
     });
     $('aspectGrid').innerHTML = g + '</tbody>';
 
+    showOrb('birth', chart.aspects.length);
     drawWheel(chart);
   }
 
@@ -741,6 +767,7 @@
   if (q.get('view')) state.view = q.get('view');        // a link can choose the tab without carrying a chart
   if (q.get('tr') && !isNaN(new Date(q.get('tr') + 'Z'))) state.when = new Date(q.get('tr') + 'Z');
   state.over = q.get('over') !== '0';
+  Object.keys(state.orbs).forEach(k => { const v = parseFloat(q.get('orb-' + k)); if (v >= .5 && v <= 10) state.orbs[k] = v; });
   const enn = EV.parse(q.get('e') || '');
   if (enn){
     $('ennInstinct').value = enn.instinct || ''; $('ennType').value = enn.type || '';

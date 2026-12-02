@@ -155,7 +155,7 @@
     return {index: s, name: SIGNS[s], element: ELEMENTS[s % 4], mode: MODES[s % 3], deg: norm(lon) - 30 * s};
   }
 
-  function compute({utc, lat, lon, houseSystem = 'placidus', timeKnown = true}) {
+  function compute({utc, lat, lon, houseSystem = 'placidus', timeKnown = true, orb = 8}) {
     const time = A.MakeTime(utc);
     const later = A.MakeTime(new Date(utc.getTime() + 86400000));
     const points = BODIES.filter(b => b.key !== 'chiron' || global.Chiron).map(b => {
@@ -175,11 +175,12 @@
       points.push({key: 'asc', name: 'Ascendant', glyph: 'AC', lon: asc, sign: signOf(asc), angle: true},
                   {key: 'mc',  name: 'Midheaven', glyph: 'MC', lon: mc,  sign: signOf(mc),  angle: true});
     }
-    chart.aspects = aspects(points);
+    chart.aspects = aspects(points, orb);
     return chart;
   }
 
-  function aspects(points) {
+  // maxOrb is the orb for a conjunction between planets; every other orb keeps its proportion to it
+  function aspects(points, maxOrb = 8) {
     const list = [];
     const small = p => p.angle || ['node', 'lilith', 'chiron'].includes(p.key);       // tighter orbs
     const luminary = p => p.key === 'sun' || p.key === 'moon';
@@ -189,7 +190,7 @@
       if ((a.key === 'node' && b.key === 'lilith') || (a.key === 'lilith' && b.key === 'node')) continue;
       const sep = Math.abs(((b.lon - a.lon + 540) % 360) - 180);
       for (const asp of ASPECTS) {
-        const orb = asp.orb + (luminary(a) || luminary(b) ? 2 : 0) - (small(a) || small(b) ? 3 : 0);
+        const orb = (asp.orb + (luminary(a) || luminary(b) ? 2 : 0) - (small(a) || small(b) ? 3 : 0)) * maxOrb / 8;
         const diff = Math.abs(sep - asp.angle);
         if (diff <= orb) { list.push({a, b, aspect: asp, orb: diff}); break; }
       }
@@ -208,6 +209,6 @@
     return {sign: s, text: `${Math.floor(rest / 60)}°${String(rest % 60).padStart(2, '0')}′`};
   }
 
-  global.AstroChart = {compute, localToUtc, zoneOffset, signOf, fmtDeg, fmtPos, norm, SIGNS, ELEMENTS, MODES, BODIES, ASPECTS,
+  global.AstroChart = {compute, aspects, localToUtc, zoneOffset, signOf, fmtDeg, fmtPos, norm, SIGNS, ELEMENTS, MODES, BODIES, ASPECTS,
     _internal: {ascendant, midheaven, placidus, koch, porphyry, houses, longitudeOf}};
 })(typeof window !== 'undefined' ? window : globalThis);

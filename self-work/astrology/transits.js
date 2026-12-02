@@ -14,13 +14,15 @@
   const sky = utc => C.compute({utc, lat: 0, lon: 0, timeKnown: false});
 
   // closest first; small = the widest orb for angles, node, Lilith and Chiron
-  function between(one, two, ORB) {
+  // maxOrb: the orb for a conjunction; the others keep their proportion to it
+  function between(one, two, ORB, maxOrb = ORB.conjunction) {
+    const scale = maxOrb / ORB.conjunction;
     const list = [];
     one.points.forEach(a => two.points.forEach(b => {
       if (minor(a) && minor(b) && !(a.key === 'asc' && b.key === 'asc')) return;
       for (const aspect of C.ASPECTS) {
         const orb = off(a.lon, b.lon, aspect.angle);
-        if (orb <= Math.min(ORB[aspect.key], small(a) || small(b) ? ORB.small : 9)) {
+        if (orb <= scale * Math.min(ORB[aspect.key], small(a) || small(b) ? ORB.small : 9)) {
           list.push({a, b, aspect, orb, applying: off(C.norm(a.lon + (a.speed || 0) * .001), b.lon, aspect.angle) < orb});
           break;
         }
@@ -28,8 +30,8 @@
     }));
     return list.sort((x, y) => x.orb - y.orb);
   }
-  const toNatal = (now, natal) => between(now, natal, TRANSIT);      // a = transiting planet, b = birth chart
-  const synastry = (one, two) => between(one, two, SYNASTRY);
+  const toNatal = (now, natal, maxOrb) => between(now, natal, TRANSIT, maxOrb);      // a = transiting planet, b = birth chart
+  const synastry = (one, two, maxOrb) => between(one, two, SYNASTRY, maxOrb);
   const houseOf = (lon, cusps) => cusps.findIndex((c, i) => C.norm(lon - c) < C.norm(cusps[(i + 1) % 12] - c)) + 1;
 
   global.Transits = {sky, toNatal, synastry, houseOf};
