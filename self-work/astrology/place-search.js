@@ -1,9 +1,10 @@
 /* Birth-place search shared by the astrology and human design pages.
    Looks places up with Open-Meteo's geocoding service; if that can't be reached
    it falls back to the built-in city list (cities.js). Expects elements with the
-   ids place, suggest, placeInfo, lat, lon and tz. */
-window.PlaceSearch = {init() {
-  const $ = id => document.getElementById(id);
+   ids place, suggest, placeInfo, lat, lon and tz, each with the given prefix (a page
+   can hold more than one person's details). */
+window.PlaceSearch = {init(prefix = '') {
+  const $ = id => document.getElementById(prefix + id);
   const placeEl = $('place'), suggestEl = $('suggest'), info = $('placeInfo'), tzSel = $('tz');
   const C = window.AstroChart;
   const zones = (Intl.supportedValuesOf ? Intl.supportedValuesOf('timeZone') : []).concat(['UTC']);
@@ -26,7 +27,7 @@ window.PlaceSearch = {init() {
   function closeList(){ suggestEl.hidden = true; placeEl.setAttribute('aria-expanded', 'false'); active = -1; }
   function showList(){
     if (!results.length){ closeList(); return; }
-    suggestEl.innerHTML = results.map((r, i) => `<li role="option" id="opt${i}" aria-selected="${i === active}" data-i="${i}">${esc(r.name)}<small>${esc(r.region)}</small></li>`).join('');
+    suggestEl.innerHTML = results.map((r, i) => `<li role="option" id="${prefix}opt${i}" aria-selected="${i === active}" data-i="${i}">${esc(r.name)}<small>${esc(r.region)}</small></li>`).join('');
     suggestEl.hidden = false; placeEl.setAttribute('aria-expanded', 'true');
   }
   const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -73,7 +74,7 @@ window.PlaceSearch = {init() {
     if (e.key === 'ArrowDown' || e.key === 'ArrowUp'){
       e.preventDefault();
       active = (active + (e.key === 'ArrowDown' ? 1 : -1) + results.length) % results.length;
-      showList(); placeEl.setAttribute('aria-activedescendant', 'opt' + active);
+      showList(); placeEl.setAttribute('aria-activedescendant', prefix + 'opt' + active);
     } else if (e.key === 'Enter' && active >= 0){ e.preventDefault(); pick(active); }
     else if (e.key === 'Escape') closeList();
   });

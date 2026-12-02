@@ -58,6 +58,7 @@
   .tr-controls input[type="datetime-local"]{font:inherit;background:var(--panel);color:var(--paper);border:1px solid var(--hair);padding:8px 10px;color-scheme:dark}
   .tr-controls input[type="checkbox"]{accent-color:var(--accent)}
   .tr-controls .btn{padding:9px 16px}
+  #view-synastry .form{margin-bottom:36px}
   .tr-dir{display:block;font-size:.75rem;line-height:1.2;opacity:.6}
 
   /* system selector */
@@ -233,6 +234,7 @@
     <div class="tabs" role="tablist" aria-label="Astrological system">
       <button type="button" role="tab" data-view="tropical" aria-controls="view-tropical">Tropical</button>
       <button type="button" role="tab" data-view="transits" aria-controls="view-transits">Transits</button>
+      <button type="button" role="tab" data-view="synastry" aria-controls="view-synastry">Synastry</button>
       <button type="button" role="tab" data-view="vedic" aria-controls="view-vedic">Vedic</button>
       <button type="button" role="tab" data-view="bazi" aria-controls="view-bazi">Bazi</button>
       <button type="button" role="tab" data-view="tarot" aria-controls="view-tarot">Tarot</button>
@@ -270,6 +272,43 @@
         <div class="tbl"><h4 id="trAspTitle"></h4><table id="trAsp"></table></div>
       </div>
     </div>
+    <div class="view" id="view-synastry" role="tabpanel" hidden>
+      <p class="view-note">Two birth charts, one laid over the other. Enter the second person&rsquo;s details; yours stay as they are above.</p>
+      <form class="form" id="s-form" autocomplete="off" novalidate aria-label="Second person">
+        <label class="field"><span>Name (optional)</span><input id="s-name" type="text" maxlength="60"></label>
+        <label class="field"><span>Date of birth</span><input id="s-date" type="date" min="1800-01-01" max="2199-12-31" required></label>
+        <div class="field"><label for="s-time" class="lbl">Time of birth</label>
+          <input id="s-time" type="time" value="12:00">
+          <label class="check"><input id="s-noTime" type="checkbox"> Time unknown</label></div>
+        <div class="field wide">
+          <label for="s-place" class="lbl">Place of birth</label>
+          <input id="s-place" type="text" placeholder="Start typing a city…" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="s-suggest">
+          <ul class="suggest" id="s-suggest" role="listbox" hidden></ul>
+          <div class="place-info" id="s-placeInfo" aria-live="polite"></div>
+        </div>
+        <details class="manual">
+          <summary>Or enter coordinates manually</summary>
+          <div class="row">
+            <label class="field"><span>Latitude (N +, S −)</span><input id="s-lat" type="number" step="0.0001" min="-90" max="90"></label>
+            <label class="field"><span>Longitude (E +, W −)</span><input id="s-lon" type="number" step="0.0001" min="-180" max="180"></label>
+            <label class="field"><span>Time zone</span><select id="s-tz"></select></label>
+          </div>
+        </details>
+        <div class="actions">
+          <button class="btn" type="submit">Compare charts</button>
+          <button class="btn ghost" type="button" id="s-clear" hidden>Remove</button>
+          <span class="error" id="s-error" role="alert"></span>
+        </div>
+      </form>
+      <div id="s-results" hidden>
+        <p class="view-note" id="s-note"></p>
+        <div class="wheel-wrap"><svg class="wheel" id="s-wheel" role="img" aria-label="Synastry wheel"></svg></div>
+        <div class="legend" id="s-legend"></div>
+        <div class="tables"><div class="tbl"><h4>Aspects between you</h4><table id="s-asp"></table></div></div>
+        <div class="tables" id="s-houses"></div>
+        <p class="note">A copied link now carries both people&rsquo;s birth details. Share it only if they are happy with that.</p>
+      </div>
+    </div>
     <div class="view" id="view-vedic" role="tabpanel" hidden></div>
     <div class="view" id="view-bazi" role="tabpanel" hidden></div>
     <div class="view" id="view-tarot" role="tabpanel" hidden></div>
@@ -288,10 +327,10 @@
 <script src="../infra/lib/astronomy-engine-2.1.19.min.js"></script>
 <script src="astrology/chiron.js"></script>
 <script src="astrology/chart.js?v=2"></script>
-<script src="astrology/transits.js?v=2"></script>
+<script src="astrology/transits.js?v=3"></script>
 <script src="astrology/signs.js"></script>
 <script src="astrology/cities.js"></script>
-<script src="astrology/place-search.js"></script>
+<script src="astrology/place-search.js?v=2"></script>
 <script src="astrology/vedic.js"></script>
 <script src="astrology/bazi.js"></script>
 <script src="astrology/views.js"></script>
@@ -313,9 +352,10 @@
   const $ = id => document.getElementById(id);
   const form = $('form'), placeEl = $('place');
   const tzSel = $('tz');
-  $('noTime').addEventListener('change', e => { $('time').disabled = e.target.checked; });
+  ['', 's-'].forEach(x => $(x + 'noTime').addEventListener('change', e => { $(x + 'time').disabled = e.target.checked; }));
 
   const {setPlace, fmtLat, fmtLon, esc} = window.PlaceSearch.init();
+  const setOtherPlace = window.PlaceSearch.init('s-').setPlace;
 
   /* ---------- calculate ---------- */
   form.addEventListener('submit', e => {
@@ -325,10 +365,10 @@
   });
   $('hs').addEventListener('change', () => { if (state.chart) calculate(true); });
 
-  function readInputs(){
-    const date = $('date').value, timeKnown = !$('noTime').checked;
-    const time = timeKnown ? ($('time').value || '12:00') : '12:00';
-    const lat = parseFloat($('lat').value), lon = parseFloat($('lon').value), tz = tzSel.value;
+  function readInputs(x = ''){           // x = 's-' reads the second person in the Synastry tab
+    const date = $(x + 'date').value, timeKnown = !$(x + 'noTime').checked;
+    const time = timeKnown ? ($(x + 'time').value || '12:00') : '12:00';
+    const lat = parseFloat($(x + 'lat').value), lon = parseFloat($(x + 'lon').value), tz = $(x + 'tz').value;
     if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return {error: 'Enter a date of birth.'};
     const [y, mo, d] = date.split('-').map(Number);
     if (y < 1800 || y > 2199) return {error: 'Dates between 1800 and 2199 are supported.'};
@@ -336,7 +376,7 @@
       return {error: 'Choose a place of birth from the list, or enter latitude, longitude and time zone.'};
     const [h, mi] = time.split(':').map(Number);
     return {y, mo, d, h, mi, lat, lon, tz, timeKnown, date, time,
-      name: $('name').value.trim(), label: placeEl.value.trim() || `${fmtLat(lat)}, ${fmtLon(lon)}`, hs: $('hs').value};
+      name: $(x + 'name').value.trim(), label: $(x + 'place').value.trim() || `${fmtLat(lat)}, ${fmtLon(lon)}`, hs: $('hs').value};
   }
 
   function calculate(updateUrl){
@@ -350,6 +390,7 @@
     render(chart, inp, offset);
     $('trOver').checked = state.over;
     renderTransits();
+    if (state.other) compare();
     window.AstroViews.renderVedic($('view-vedic'), window.Vedic.compute(chart), {timeKnown: inp.timeKnown});
     renderBazi();
     window.TarotView.renderTarot($('view-tarot'), chart);
@@ -362,14 +403,14 @@
   }
 
   /* ---------- system selector ---------- */
-  const state = {view: 'tropical', sex: '', trueSolar: true, ziAt23: true, when: null, over: true};   // Bazi uses true solar time unless switched off
-  const VIEWS = ['tropical', 'transits', 'vedic', 'bazi', 'tarot', 'humandesign', 'enneagram', 'synthesis'];
+  const state = {view: 'tropical', sex: '', trueSolar: true, ziAt23: true, when: null, over: true, other: null};   // Bazi uses true solar time unless switched off
+  const VIEWS = ['tropical', 'transits', 'synastry', 'vedic', 'bazi', 'tarot', 'humandesign', 'enneagram', 'synthesis'];
   function showView(v){
     state.view = VIEWS.includes(v) ? v : 'tropical';
     document.querySelectorAll('.tabs [role="tab"]').forEach(b => b.setAttribute('aria-selected', b.dataset.view === state.view));
     VIEWS.forEach(k => { $('view-' + k).hidden = k !== state.view; });
     // the wording stays the same; the link opens the fundamentals on the tab for the system you're viewing
-    const LEARN = {tropical: ['tropical', 'tropical astrology'], transits: ['tropical', 'tropical astrology'], vedic: ['vedic', 'Vedic astrology'], bazi: ['bazi', 'Chinese astrology'],
+    const LEARN = {tropical: ['tropical', 'tropical astrology'], transits: ['tropical', 'tropical astrology'], synastry: ['tropical', 'tropical astrology'], vedic: ['vedic', 'Vedic astrology'], bazi: ['bazi', 'Chinese astrology'],
       tarot: ['tropical', 'tropical astrology'], humandesign: ['tropical', 'tropical astrology'], enneagram: ['tropical', 'tropical astrology'],
       synthesis: ['tropical', 'tropical, Vedic and Chinese astrology']}[state.view];
     $('learnLink').href = 'astrology-basics.html#' + LEARN[0];
@@ -417,6 +458,33 @@
       return;
     }
     renderTransits(); saveUrl();
+  });
+  /* ---------- synastry: this chart inside, the second person's outside ---------- */
+  function compare(){
+    const inp = readInputs('s-');
+    $('s-error').textContent = inp.error || '';
+    if (inp.error) return false;
+    const {utc} = C.localToUtc(inp.y, inp.mo, inp.d, inp.h, inp.mi, inp.tz);
+    const one = state.chart, two = C.compute({utc, lat: inp.lat, lon: inp.lon, houseSystem: inp.hs, timeKnown: inp.timeKnown});
+    const n1 = state.inp.name || 'You', n2 = inp.name || 'Them', asp = window.Transits.synastry(one, two);
+    state.other = inp;
+    $('s-results').hidden = false; $('s-clear').hidden = false;
+    $('s-note').textContent = `${n1} inside, ${n2} outside in gold.` + (one.timeKnown && two.timeKnown ? '' : ' Where a birth time is unknown there are no houses or angles, and that Moon may be up to about 6° off.');
+    drawWheel(one, $('s-wheel'), {sky: two, aspects: asp, label: n2});
+    $('s-legend').innerHTML = document.querySelector('#view-tropical .legend').innerHTML;
+    $('s-asp').innerHTML = `<thead><tr><th>${esc(n1)}</th><th>Aspect</th><th>${esc(n2)}</th><th>Orb</th></tr></thead><tbody>` + (asp.map(x => `<tr><td>${x.a.name}</td>
+      <td class="k-${x.aspect.kind}"><span class="g">${x.aspect.glyph + VS}</span> ${x.aspect.name}</td><td>${x.b.name}</td><td class="num">${C.fmtDeg(x.orb)}</td></tr>`).join('') || '<tr><td colspan="4">No close aspects</td></tr>') + '</tbody>';
+    // each person's planets, and the house of the other's chart they fall in
+    const placed = (name, chart, otherName, other) => `<div class="tbl"><h4>${esc(name)}</h4><table><thead><tr><th>Planet</th><th>Sign</th><th>Position</th>${other.houses ? `<th>House (${esc(otherName)})</th>` : ''}</tr></thead><tbody>` +
+      chart.points.map(p => { const pos = C.fmtPos(p.lon); return `<tr><td><span class="g">${p.angle ? '' : p.glyph + VS}</span> ${p.name}</td><td>${signLink(pos.sign)}</td><td class="num">${pos.text}</td>
+        ${other.houses ? `<td class="num">${window.Transits.houseOf(p.lon, other.houses.cusps)}</td>` : ''}</tr>`; }).join('') + '</tbody></table></div>';
+    $('s-houses').innerHTML = placed(n1, one, n2, two) + placed(n2, two, n1, one);
+    return true;
+  }
+  $('s-form').addEventListener('submit', e => { e.preventDefault(); if (compare()) saveUrl(); });
+  $('s-clear').addEventListener('click', () => {
+    state.other = null; $('s-form').reset(); $('s-time').disabled = false; $('s-placeInfo').textContent = '';
+    $('s-results').hidden = true; $('s-clear').hidden = true; saveUrl();
   });
   // the Enneagram type is chosen, not calculated, so it can change without recalculating
   const EV = window.EnneagramView;
@@ -479,6 +547,8 @@
     if (!state.ziAt23) q.set('zi', '0');
     if (!state.over) q.set('over', '0');
     sky(q);
+    const o = state.other;
+    if (o) Object.entries({d2: o.date, t2: o.timeKnown ? o.time : 'unknown', lat2: o.lat, lon2: o.lon, tz2: o.tz, p2: o.label, n2: o.name}).forEach(([k, v]) => { if (v !== '') q.set(k, v); });
     history.replaceState(null, '', '?' + q + '#chart');
   }
   $('copyLink').addEventListener('click', async () => {
@@ -611,8 +681,8 @@
     });
 
     // planets, spread apart where they crowd together
-    const spread = (points, MIN) => {
-      const bodies = points.filter(p => !p.angle).map(p => ({p, d: p.lon}));
+    const spread = (points, MIN, angles = false) => {
+      const bodies = points.filter(p => angles || !p.angle).map(p => ({p, d: p.lon}));
       for (let iter = 0; iter < 80; iter++){
         bodies.sort((a, b) => C.norm(a.d - ref) - C.norm(b.d - ref));
         let moved = false;
@@ -643,11 +713,11 @@
     });
     if (over){
       s += `<circle cx="${c}" cy="${c}" r="${R.out + 58}" fill="none" stroke="rgba(242,239,233,.14)"/>`;
-      spread(over.sky.points, 7.5).forEach(({p, d}) => {
+      spread(over.sky.points, 7.5, true).forEach(({p, d}) => {
         const pos = C.fmtPos(p.lon), [gx, gy] = pt(R.out + 24, d), [dx, dy] = pt(R.out + 45, d);
         s += line(R.out, R.out + 8, p.lon, 'stroke="var(--accent)" stroke-width="2"');
-        s += `<g><title>Transiting ${p.name} ${pos.text} ${C.SIGNS[pos.sign]}${p.retro ? ' (retrograde)' : ''}</title>
-          <text class="gl" x="${f(gx)}" y="${f(gy)}" font-size="20" fill="var(--accent)" text-anchor="middle" dominant-baseline="central">${p.glyph + VS}</text>
+        s += `<g><title>${over.label ? esc(over.label) + ':' : 'Transiting'} ${p.name} ${pos.text} ${C.SIGNS[pos.sign]}${p.retro ? ' (retrograde)' : ''}</title>
+          <text ${p.angle ? 'font-weight="600"' : 'class="gl"'} x="${f(gx)}" y="${f(gy)}" font-size="${p.angle ? 12 : 20}" fill="var(--accent)" text-anchor="middle" dominant-baseline="central">${p.angle ? p.glyph : p.glyph + VS}</text>
           <text x="${f(dx)}" y="${f(dy)}" font-size="11" fill="rgba(242,239,233,.7)" text-anchor="middle" dominant-baseline="central">${pos.text.split('°')[0]}°${p.retro ? '℞' : ''}</text></g>`;
       });
     }
@@ -674,7 +744,15 @@
     state.ziAt23 = q.get('zi') !== '0';
     const lat = parseFloat(q.get('lat')), lon = parseFloat(q.get('lon')), tz = q.get('tz');
     if (isFinite(lat) && isFinite(lon) && tz) setPlace({label: q.get('p') || `${fmtLat(lat)}, ${fmtLon(lon)}`, lat, lon, tz});
+    if (q.get('d2')){
+      $('s-date').value = q.get('d2'); $('s-name').value = q.get('n2') || '';
+      if (q.get('t2') === 'unknown'){ $('s-noTime').checked = true; $('s-time').disabled = true; } else if (q.get('t2')) $('s-time').value = q.get('t2');
+      const la = parseFloat(q.get('lat2')), lo = parseFloat(q.get('lon2'));
+      if (isFinite(la) && isFinite(lo) && q.get('tz2')) setOtherPlace({label: q.get('p2') || `${fmtLat(la)}, ${fmtLon(lo)}`, lat: la, lon: lo, tz: q.get('tz2')});
+      state.other = true;                      // calculate() draws the comparison
+    }
     calculate(false);
+    if (state.other === true) state.other = null;         // the second person's details couldn't be read
   } else if (state.view === 'transits') openSky();
 })();
 </script>
