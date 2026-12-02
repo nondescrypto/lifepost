@@ -1,8 +1,9 @@
 /* The Tarot view on the astrology page: the Thoth trumps for the Sun sign, its
-   ruling planet and its element. Attributions are the Golden Dawn's, as used in
+   ruling planet and its element, then the small card for the Sun's decan (the
+   10° slice of the sign it sits in). Attributions are the Golden Dawn's, as used in
    the Thoth deck: seven traditional planets, so Scorpio is ruled by Mars,
    Aquarius by Saturn and Pisces by Jupiter. Saturn and Earth share the Universe,
-   so Capricorn has two cards rather than three. */
+   so Capricorn has one card for both. */
 (function (global) {
   'use strict';
   const AC = global.AstroChart, VS = '︎';
@@ -41,35 +42,59 @@
   const ELEMENT = [['Fire', 20], ['Earth', 21], ['Air', 0], ['Water', 12]];
   const GLYPHS = ['♈', '♉', '♊', '♋', '♌', '♍', '♎', '♏', '♐', '♑', '♒', '♓'];
 
+  // the small cards: suit by element, 2-4 cardinal, 5-7 fixed, 8-10 mutable
+  const SUITS = [
+    ['Wands', 'W', ['dominion', 'virtue', 'completion', 'strife', 'victory', 'valour', 'swiftness', 'strength', 'oppression']],
+    ['Disks', 'D', ['change', 'works', 'power', 'worry', 'success', 'failure', 'prudence', 'gain', 'wealth']],
+    ['Swords', 'S', ['peace', 'sorrow', 'truce', 'defeat', 'science', 'futility', 'interference', 'cruelty', 'ruin']],
+    ['Cups', 'C', ['love', 'abundance', 'luxury', 'disappointment', 'pleasure', 'debauch', 'indolence', 'happiness', 'satiety']]
+  ];
+  const NUMS = ['Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten'];
+  // decan rulers run in this order from 0° Aries, over and over
+  const DECAN_PLANETS = ['mars', 'sun', 'venus', 'mercury', 'moon', 'saturn', 'jupiter'];
+
+  function decanCard(k) {            // k = 0-35, counted from 0° Aries
+    const s = Math.floor(k / 3), d = k % 3, i = (s % 3) * 3 + d, [suit, code, words] = SUITS[s % 4];
+    const word = words[i], planet = PLANET[DECAN_PLANETS[k % 7]];
+    return {role: 'Decan', of: `${d * 10}°–${d * 10 + 10}° ${AC.SIGNS[s]}`,
+      src: `tarot_decks/crowley/minor_arcana/${suit.toLowerCase()}/Thot-${code}-${String(i + 2).padStart(2, '0')}_${word}.jpg`,
+      title: `${NUMS[i]} of ${suit}`, caption: `${NUMS[i]} of ${suit}`,
+      line: `${word[0].toUpperCase() + word.slice(1)}: ${planet[0] === 'Sun' || planet[0] === 'Moon' ? 'the ' : ''}${planet[0]} in ${AC.SIGNS[s]}, the ${['first', 'second', 'third'][d]} decan.`};
+  }
+
   function cardsFor(s) {
     const [pName, pGlyph, pTrump] = PLANET[RULER[s]], [el, elTrump] = ELEMENT[s % 4];
     const planet = `<span class="g">${pGlyph}${VS}</span> ${pName}`;
     const list = [{role: 'Sun sign', of: `<span class="g">${GLYPHS[s]}${VS}</span> ${AC.SIGNS[s]}`, trump: SIGN_TRUMP[s]}];
     if (pTrump === elTrump) list.push({role: 'Ruler and element', of: `${planet} · ${el}`, trump: pTrump});
     else list.push({role: 'Ruling planet', of: planet, trump: pTrump}, {role: 'Element', of: el, trump: elTrump});
-    return list;
+    return list.map(c => {
+      const [file, num, title, line] = TRUMPS[c.trump];
+      return {...c, src: `${BASE}${file}.jpg`, title, caption: `${num} · ${title}`, line};
+    });
   }
 
   function renderTarot(el, chart) {
-    const sun = chart.points.find(p => p.key === 'sun'), s = sun.sign.index, deg = AC.norm(sun.lon) % 30;
+    const sun = chart.points.find(p => p.key === 'sun'), s = sun.sign.index, lon = AC.norm(sun.lon), deg = lon % 30;
+    const k = Math.floor(lon / 10), within = lon % 10;
     const notes = [];
     if (!chart.timeKnown && (deg < .55 || deg > 29.45)) {
       const other = AC.SIGNS[(s + (deg < 15 ? 11 : 1)) % 12];
       notes.push(`The Sun changed signs around this date. Without a birth time, your Sun sign could also be ${other}.`);
     }
+    if (!chart.timeKnown && (within < .55 || within > 9.45)) {
+      notes.push(`The Sun crossed into a new decan around this date. Without a birth time, your decan card could also be the ${decanCard((k + (within < 5 ? 35 : 1)) % 36).title}.`);
+    }
     if (s === 7 || s === 10 || s === 11) notes.push(`The Thoth deck uses the traditional planets, so ${AC.SIGNS[s]} is ruled here by ${PLANET[RULER[s]][0]}.`);
-    if (s === 9) notes.push('Saturn and Earth share one card, the Universe, so Capricorn has two cards instead of three.');
-    const list = cardsFor(s);
+    if (s === 9) notes.push('Saturn and Earth share one card, the Universe, so Capricorn has one card for both its ruler and its element.');
+    const list = [...cardsFor(s), decanCard(k)];
     el.innerHTML = `<p class="view-note">The Thoth cards for your tropical Sun sign, ${AC.SIGNS[s]}.</p>
-      <div class="thoth n${list.length}">${list.map(c => {
-        const [file, num, title, line] = TRUMPS[c.trump];
-        return `<figure><div class="t-role"><b>${c.role}</b><span>${c.of}</span></div>
-          <img src="${BASE}${file}.jpg" alt="${title}, Thoth tarot" decoding="async">
-          <figcaption>${num} · ${title}<small>${line}</small></figcaption></figure>`;
-      }).join('')}</div>
+      <div class="thoth n${list.length}">${list.map(c => `<figure><div class="t-role"><b>${c.role}</b><span>${c.of}</span></div>
+          <img src="${c.src}" alt="${c.title}, Thoth tarot" decoding="async">
+          <figcaption>${c.caption}<small>${c.line}</small></figcaption></figure>`).join('')}</div>
       ${notes.map(n => `<p class="note">${n}</p>`).join('')}
       <p class="note"><a href="tarot.html#crowley-major">See the whole Thoth deck</a></p>`;
   }
 
-  global.TarotView = {renderTarot, cardsFor, TRUMPS};
+  global.TarotView = {renderTarot, cardsFor, decanCard};
 })(window);
