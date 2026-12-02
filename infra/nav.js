@@ -65,7 +65,7 @@
 .sn-item.open .sn-panel{opacity:1;visibility:visible;transform:none}\
 .sn-group h3{margin:0 0 8px;font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;font-weight:500}\
 .sn-group h3 a{color:var(--acc)}\
-.sn-group .sn-btn,.sn-sheet .sn-group a.sn-btn,.sn-sheet .sn-group a.sn-btn:hover{display:inline-block;margin:2px 0 12px;padding:5px 10px;white-space:nowrap;\
+.sn-group .sn-btn,.sn-sheet .sn-group a.sn-btn,.sn-sheet .sn-group a.sn-btn:hover{display:inline-block;margin:6px 0 0;padding:5px 10px;white-space:nowrap;\
   font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;font-size:.95rem;line-height:1.4;color:var(--acc);border:1px solid var(--acc) !important;transition:background .2s,color .2s}\
 .sn-group .sn-btn:hover,.sn-group .sn-btn[aria-current],.sn-sheet .sn-group a.sn-btn:hover,.sn-sheet .sn-group a.sn-btn[aria-current]{background:var(--acc);color:#0a0a0b}\
 .sn-group ul{list-style:none;margin:0;padding:0}\
@@ -100,9 +100,10 @@ body.has-nav:not(.nav-home){padding-top:56px}\
 
   function groupHTML(g, acc) {
     return '<div class="sn-group"><h3><a href="' + url(g.href) + '"' + (isHere(g.href) ? ' aria-current="page"' : '') + '>' + esc(g.name) + '</a></h3>' +
-      (g.button ? '<a class="sn-btn" href="' + url(g.button[1]) + '"' + (isHere(g.button[1]) ? ' aria-current="page"' : '') + '>' + esc(g.button[0]) + '</a>' : '') + '<ul>' +
+      '<ul>' +
       g.items.map(function (it) { return '<li><a href="' + url(it[1]) + '"' + (isHere(it[1]) ? ' aria-current="page"' : '') + '>' + esc(it[0]) + '</a></li>'; }).join('') +
-      '</ul></div>';
+      '</ul>' +
+      (g.button ? '<a class="sn-btn" href="' + url(g.button[1]) + '"' + (isHere(g.button[1]) ? ' aria-current="page"' : '') + '>' + esc(g.button[0]) + '</a>' : '') + '</div>';
   }
   var bar = document.createElement('nav');
   bar.className = 'site-nav'; bar.setAttribute('aria-label', 'Site');
