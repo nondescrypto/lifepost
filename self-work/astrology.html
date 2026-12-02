@@ -116,6 +116,24 @@
   .luck .lg{font-size:.6rem;opacity:.6;line-height:1.2}
   @media (max-width:560px){ .pillars{grid-template-columns:repeat(2,1fr)} }
 
+  /* Tarot: the sign's card, its ruler's and its element's */
+  .thoth{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin:0 auto 28px}
+  .thoth.n2{grid-template-columns:repeat(2,1fr);max-width:580px}
+  .thoth figure{margin:0;text-align:center}
+  .t-role{margin-bottom:12px}
+  .t-role b{display:block;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;opacity:.6;font-weight:500}
+  .t-role > span{display:block;height:1.8em;line-height:1.8em;font-family:var(--serif);font-size:1.2rem}   /* fixed height, so labels with and without a glyph line up */
+  .t-role .g{line-height:1}
+  .thoth img{display:block;width:100%;aspect-ratio:2180/3250;object-fit:contain;background:var(--panel);border:1px solid var(--hair)}
+  .thoth figure:first-child img{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+  .thoth figcaption{font-family:var(--serif);font-size:1.15rem;margin-top:12px}
+  .thoth small{display:block;font-family:var(--sans);font-size:.85rem;line-height:1.45;opacity:.7;margin-top:4px}
+  @media (max-width:640px){
+    .thoth,.thoth.n2{grid-template-columns:repeat(2,1fr);gap:28px 14px}
+    .thoth figure:first-child{grid-column:1/-1;width:min(320px,78vw);margin:0 auto}
+    .thoth.n2 figure:last-child{grid-column:1/-1;width:min(320px,78vw);margin:0 auto}
+  }
+
   .learn{text-align:center;margin:56px 0 64px}
   .learn a{font-family:var(--serif);font-size:1.25rem;color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(209,162,78,.4);padding-bottom:2px}
   .learn a:hover{border-color:var(--accent)}
@@ -175,6 +193,7 @@
       <button type="button" role="tab" data-view="tropical" aria-controls="view-tropical">Tropical</button>
       <button type="button" role="tab" data-view="vedic" aria-controls="view-vedic">Vedic</button>
       <button type="button" role="tab" data-view="bazi" aria-controls="view-bazi">Bazi</button>
+      <button type="button" role="tab" data-view="tarot" aria-controls="view-tarot">Tarot</button>
       <button type="button" role="tab" data-view="synthesis" aria-controls="view-synthesis">Synthesis</button>
     </div>
     <div class="view" id="view-tropical" role="tabpanel">
@@ -195,6 +214,7 @@
     </div>
     <div class="view" id="view-vedic" role="tabpanel" hidden></div>
     <div class="view" id="view-bazi" role="tabpanel" hidden></div>
+    <div class="view" id="view-tarot" role="tabpanel" hidden></div>
     <div class="view" id="view-synthesis" role="tabpanel" hidden>
       <div class="pending"><h3>Synthesis: pending</h3>
         <p class="dim">This view will bring the Tropical, Vedic and Bazi readings together. It is not built yet.</p></div>
@@ -213,6 +233,7 @@
 <script src="astrology/vedic.js"></script>
 <script src="astrology/bazi.js"></script>
 <script src="astrology/views.js"></script>
+<script src="astrology/tarot-view.js"></script>
 <script>
 (() => {
   const C = window.AstroChart;
@@ -258,6 +279,7 @@
     render(chart, inp, offset);
     window.AstroViews.renderVedic($('view-vedic'), window.Vedic.compute(chart), {timeKnown: inp.timeKnown});
     renderBazi();
+    window.TarotView.renderTarot($('view-tarot'), chart);
     showView(state.view);
     if (updateUrl) saveUrl();
     $('copyLink').hidden = false;
@@ -265,13 +287,14 @@
 
   /* ---------- system selector ---------- */
   const state = {view: 'tropical', sex: '', trueSolar: true, ziAt23: true};   // Bazi uses true solar time unless switched off
-  const VIEWS = ['tropical', 'vedic', 'bazi', 'synthesis'];
+  const VIEWS = ['tropical', 'vedic', 'bazi', 'tarot', 'synthesis'];
   function showView(v){
     state.view = VIEWS.includes(v) ? v : 'tropical';
     document.querySelectorAll('.tabs [role="tab"]').forEach(b => b.setAttribute('aria-selected', b.dataset.view === state.view));
     VIEWS.forEach(k => { $('view-' + k).hidden = k !== state.view; });
     // the wording stays the same; the link opens the fundamentals on the tab for the system you're viewing
     const LEARN = {tropical: ['tropical', 'tropical astrology'], vedic: ['vedic', 'Vedic astrology'], bazi: ['bazi', 'Chinese astrology'],
+      tarot: ['tropical', 'tropical astrology'],
       synthesis: ['tropical', 'tropical, Vedic and Chinese astrology']}[state.view];
     $('learnLink').href = 'astrology-basics.html#' + LEARN[0];
   }
