@@ -32,7 +32,7 @@
       <p class="enn-text">${t.text}</p>
       <div class="facts">${facts.map(([k, v]) => `<div><b>${k}</b><span>${v}</span></div>`).join('')}</div>
       ${r.wing || r.instinct ? `<div class="tables">${r.wing ? soon('Wing', link(r.wing)) : ''}${r.instinct ? soon('Instinct', INSTINCTS[r.instinct]) : ''}</div>` : ''}
-      <p class="note"><a href="enneagram.html">The Enneagram of Personality</a></p>`;
+      <p class="note"><a href="enneagram.html#personality">The Enneagram of Personality</a></p>`;
   }
 
   global.EnneagramView = {parse, format, render, INSTINCTS};

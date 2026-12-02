@@ -3,28 +3,28 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Enneagram of Personality</title>
+<title>The Enneagram</title>
 <link rel="stylesheet" href="../infra/subpage.css?v=5">
 <style>
   :root{--gut:#e6c84a;--heart:#c0673f;--head:#6f80c0;--grow:#7fb069;--strain:#f08a24}
   main{padding-bottom:72px}
   .symbol-wrap{display:flex;flex-direction:column;align-items:center;margin:8px 0 12px}
-  .symbol{width:min(460px,100%);height:auto;display:block;overflow:visible}
-  .symbol .ring{fill:none;stroke:rgba(242,239,233,.55);stroke-width:1.5}
-  .symbol .tri, .symbol .hex{fill:none;stroke:rgba(242,239,233,.35);stroke-width:1.5;stroke-linejoin:round}
-  .symbol .flow{stroke-width:3;fill:none;animation:fade .25s ease-out}
+  #personality .symbol{width:min(460px,100%);height:auto;display:block;overflow:visible}
+  #personality .symbol .ring{fill:none;stroke:rgba(242,239,233,.55);stroke-width:1.5}
+  #personality .symbol .tri, #personality .symbol .hex{fill:none;stroke:rgba(242,239,233,.35);stroke-width:1.5;stroke-linejoin:round}
+  #personality .symbol .flow{stroke-width:3;fill:none;animation:fade .25s ease-out}
   @keyframes fade{from{opacity:0}}
-  .symbol .flow.growth{stroke:var(--grow)}
-  .symbol .flow.stress{stroke:var(--strain);stroke-dasharray:7 6}
-  .symbol a{cursor:pointer;text-decoration:none}
-  .symbol .pt{stroke:var(--black);stroke-width:3}
-  .symbol a:focus{outline:none}
-  .symbol a:focus-visible .pt{stroke:var(--accent)}
-  .symbol .num{font-family:var(--serif);font-size:22px;fill:var(--paper);text-anchor:middle;dominant-baseline:central}
-  .symbol .lbl{font-family:var(--sans);font-size:10px;letter-spacing:.14em;text-transform:uppercase;fill:rgba(242,239,233,.55);text-anchor:middle;dominant-baseline:central}
+  #personality .symbol .flow.growth{stroke:var(--grow)}
+  #personality .symbol .flow.stress{stroke:var(--strain);stroke-dasharray:7 6}
+  #personality .symbol a{cursor:pointer;text-decoration:none}
+  #personality .symbol .pt{stroke:var(--black);stroke-width:3}
+  #personality .symbol a:focus{outline:none}
+  #personality .symbol a:focus-visible .pt{stroke:var(--accent)}
+  #personality .symbol .num{font-family:var(--serif);font-size:22px;fill:var(--paper);text-anchor:middle;dominant-baseline:central}
+  #personality .symbol .lbl{font-family:var(--sans);font-size:10px;letter-spacing:.14em;text-transform:uppercase;fill:rgba(242,239,233,.55);text-anchor:middle;dominant-baseline:central}
   .gut{fill:var(--gut);color:var(--gut)} .heart{fill:var(--heart);color:var(--heart)} .head{fill:var(--head);color:var(--head)}
-  .caption{min-height:3em;text-align:center;font-size:.92rem;opacity:.85;max-width:52ch;margin:8px auto 0}
-  .caption .g{color:var(--grow)} .caption .s{color:var(--strain)}
+  #personality .caption{min-height:3em;text-align:center;font-size:.92rem;opacity:.85;max-width:52ch;margin:8px auto 0}
+  #personality .caption .g{color:var(--grow)} #personality .caption .s{color:var(--strain)}
   .key{display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:center;font-size:.8rem;opacity:.75;margin-top:10px}
   .key i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
   .key s{display:inline-block;width:22px;height:0;border-top:3px solid var(--grow);margin-right:6px;vertical-align:3px;text-decoration:none}
@@ -37,7 +37,7 @@
   .intro .section li{margin:0 0 6px;font-size:.92rem}
 
   .types{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
-  .type{border:1px solid var(--hair);background:var(--panel);padding:24px 24px 26px;scroll-margin-top:24px;transition:border-color .2s}
+  .type{border:1px solid var(--hair);background:var(--panel);padding:24px 24px 26px;scroll-margin-top:130px;transition:border-color .2s}
   .type:target, .type.on{border-color:var(--accent)}
   .type header{display:flex;gap:14px;align-items:baseline}
   .type .n{font-family:var(--serif);font-size:2.4rem;line-height:1}
@@ -49,8 +49,6 @@
   .type dd{margin:0;opacity:.85}
   .type dd a{text-decoration:none;border-bottom:1px solid var(--hair)}
   .type dd a:hover{border-color:var(--accent)}
-  .next{text-align:center;margin:56px 0 0}
-  .next a{font-family:var(--serif);font-size:1.25rem;color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(209,162,78,.4);padding-bottom:2px}
   /* finding your type */
   .guide{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
   .guide .section h3{font-family:var(--serif);font-weight:500;font-size:1.15rem;margin:0 0 6px}
@@ -77,19 +75,131 @@
   .refs a{font-family:var(--serif);font-size:1.1rem;color:var(--accent);text-decoration:none}
   .refs a:hover{text-decoration:underline}
   .refs span{display:block;font-size:.88rem;opacity:.75;margin-top:3px}
+
+  /* the two tabs, as on the astrology page */
+  .tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0 0 8px;position:sticky;top:56px;z-index:5;
+    background:var(--black);padding:12px 0}
+  .tabs button{font:inherit;font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;background:none;color:var(--paper);
+    border:1px solid var(--hair);padding:10px 18px;cursor:pointer}
+  .tabs button:hover{border-color:var(--accent)}
+  .tabs button[aria-selected="true"]{border-color:var(--accent);color:var(--accent)}
+  .panel[hidden]{display:none}
+  .panel{scroll-margin-top:130px}   /* clear of the site nav and the tabs */
+  .panel > h2.part:first-child{margin-top:32px}
+  .panel h2[id], .panel h3[id]{scroll-margin-top:130px}
+
+  /* the symbol tab */
+  #symbol .symbol{display:block;width:min(440px,90vw);height:auto;margin:8px auto 0}
+  #symbol .symbol *{fill:none;stroke:var(--accent);stroke-width:2;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+  #symbol .symbol .ring{stroke-width:2.4}
+  #symbol .symbol.labelled{width:min(480px,92vw);margin:0 auto 28px}
+  #symbol .symbol .pt{fill:var(--accent);stroke:none}
+  #symbol .symbol .sh{fill:var(--black);stroke:var(--accent);stroke-width:2}
+  #symbol .symbol text{fill:var(--paper);stroke:none;font-family:var(--serif);font-size:19px;text-anchor:middle;dominant-baseline:central}
+  #symbol .symbol text.sht{fill:var(--accent);font-family:var(--sans);font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+  #symbol .caption{min-height:0;text-align:center;font-size:.88rem;opacity:.65;max-width:52ch;margin:16px auto 0}
+  #symbol .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+  #symbol .cards .section h3{font-family:var(--serif);font-weight:500;font-size:1.25rem;margin:0 0 8px}
+  #symbol .cards .section p{font-size:.94rem}
+  #symbol .cards .who{font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);display:block;margin:0 0 8px}
+  #symbol blockquote{font-family:var(--serif);font-style:italic;font-size:1.15rem;max-width:46ch;margin:0 auto;text-align:center;opacity:.9}
 </style>
-<script src="../infra/nav.js?v=17" defer></script>
+<script src="../infra/nav.js?v=18" defer></script>
 </head>
 <body class="self">
-<nav class="wrap crumbs" aria-label="Breadcrumb"><a href="../index.html" class="crumb-home" aria-label="Home"><svg class="sun-mark" viewBox="0 0 20 20" width="1em" height="1em" aria-hidden="true" style="width:2.2em;height:2.2em;vertical-align:-.75em;overflow:visible"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="10" cy="10" r="2.6" fill="currentColor"/></svg></a> <span>/</span> <a href="index.html">Self Work</a> <span>/</span> <a href="path.html">Path</a> <span>/</span> <span style="margin:0;opacity:.9">The Enneagram of Personality</span></nav>
+<nav class="wrap crumbs" aria-label="Breadcrumb"><a href="../index.html" class="crumb-home" aria-label="Home"><svg class="sun-mark" viewBox="0 0 20 20" width="1em" height="1em" aria-hidden="true" style="width:2.2em;height:2.2em;vertical-align:-.75em;overflow:visible"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="10" cy="10" r="2.6" fill="currentColor"/></svg></a> <span>/</span> <a href="index.html">Self Work</a> <span>/</span> <a href="path.html">Path</a> <span>/</span> <span style="margin:0;opacity:.9">The Enneagram</span></nav>
 <header class="wrap page-head">
-  <h1>The Enneagram of Personality</h1>
-  <p class="lede">Nine types, and the patterns of attention and motivation behind each, drawn from the Enneagram symbol by Oscar Ichazo and Claudio Naranjo.</p>
+  <h1>The Enneagram</h1>
 </header>
 <main class="wrap">
+  <div class="tabs" role="tablist" aria-label="The Enneagram">
+    <button type="button" role="tab" data-view="symbol" aria-controls="symbol">Symbol</button>
+    <button type="button" role="tab" data-view="personality" aria-controls="personality">Personality</button>
+  </div>
+
+  <!-- ====================== SYMBOL ====================== -->
+  <section class="panel" id="symbol" role="tabpanel">
+  <h2 class="part">The Enneagram Symbol</h2>
+  <p class="part-lede">A symbol for perpetual motion.</p>
+  <svg class="symbol" viewBox="0 0 400 400" role="img" aria-label="The Enneagram: a circle, a triangle within it, and a six-pointed figure drawn through it">
+    <circle class="ring" cx="200" cy="200" r="170"/>
+    <polygon points="200.00,30.00 347.22,285.00 52.78,285.00"/>
+    <polygon points="309.27,69.77 258.14,359.75 367.42,170.48 90.73,69.77 141.86,359.75 32.58,170.48"/>
+  </svg>
+  <p class="caption">Three figures in one: the circle, the triangle, and the six-sided figure that runs through it.</p>
+
+  <h2 class="part" id="origins">Origins of the Enneagram</h2>
+  <p class="part-lede">G. I. Gurdjieff taught the Enneagram to his students in Russia around 1916. He presented it as ancient and esoteric,
+    preserved by a hidden tradition; where it really came from is unknown. It first reached print in P. D. Ouspensky&rsquo;s
+    account of that teaching, <em>In Search of the Miraculous</em> (1949).</p>
+  <blockquote>A person alone in the desert, Gurdjieff said, could trace the Enneagram in the sand and read in it the eternal laws of the universe.</blockquote>
+
+  <h2 class="part" id="laws">The three laws</h2>
+  <p class="part-lede">The figure holds three laws, one inside the other: the whole, the forces that act within it, and the stages every process passes through.</p>
+  <div class="cards">
+    <section class="section"><h3>The Law of One</h3><span class="who">The circle</span>
+      <p>Everything is one whole. The circle is that unity: a single process that closes on itself, its end a new beginning. This is why
+        Gurdjieff called the Enneagram a symbol of perpetual motion, and said that anything which can be fully understood can be placed on it.</p></section>
+    <section class="section"><h3>The Law of Three</h3><span class="who">The triangle</span>
+      <p>Within the whole, every event needs three forces: one active, one passive, and a third that reconciles them. Without the third,
+        the other two simply oppose each other and nothing new happens. The triangle joins points 3, 6 and 9, which stand outside the
+        sequence of the other six.</p></section>
+    <section class="section"><h3>The Law of Seven</h3><span class="who">The six-sided figure</span>
+      <p>Every process unfolds in seven stages, like the notes of an octave, and its steps are not evenly spaced. The six-sided figure follows
+        1-4-2-8-5-7, the repeating digits of one divided by seven (0.142857&hellip;). Its six points never touch the multiples of three,
+        which belong to the triangle.</p></section>
+  </div>
+
+  <h2 class="part" id="octave">An octave</h2>
+  <p class="part-lede">The Law of Seven is pictured as a musical octave laid around the circle. Its notes, and the places where it needs help, are what make
+    the Enneagram a map of any complete process.</p>
+  <div class="octave">
+    <svg class="symbol labelled" viewBox="-40 -40 480 480" role="img" aria-label="The Enneagram with the notes of the octave at its points: do at 9, re at 1, mi at 2, fa at 4, sol at 5, la at 7, si at 8, and shocks at 3 and 6"><circle class="ring" cx="200" cy="200" r="150"/><polygon points="200.0,50.0 329.9,275.0 70.1,275.0"/><polygon points="296.4,85.1 251.3,341.0 347.7,174.0 103.6,85.1 148.7,341.0 52.3,174.0"/><circle class="pt" cx="200.0" cy="50.0" r="5"/><text class="nt" x="200.0" y="20.0">do</text><circle class="pt" cx="296.4" cy="85.1" r="5"/><text class="nt" x="315.7" y="62.1">re</text><circle class="pt" cx="347.7" cy="174.0" r="5"/><text class="nt" x="377.3" y="168.7">mi</text><circle class="sh" cx="329.9" cy="275.0" r="7"/><text class="sht" x="355.9" y="290.0">shock</text><circle class="pt" cx="251.3" cy="341.0" r="5"/><text class="nt" x="261.6" y="369.1">fa</text><circle class="pt" cx="148.7" cy="341.0" r="5"/><text class="nt" x="138.4" y="369.1">sol</text><circle class="sh" cx="70.1" cy="275.0" r="7"/><text class="sht" x="44.1" y="290.0">shock</text><circle class="pt" cx="52.3" cy="174.0" r="5"/><text class="nt" x="22.7" y="168.7">la</text><circle class="pt" cx="103.6" cy="85.1" r="5"/><text class="nt" x="84.3" y="62.1">si</text></svg>
+    <div class="cards">
+      <section class="section"><h3>The notes</h3><span class="who">do re mi fa sol la si do</span>
+        <p>The octave begins and ends at 9: do. It rises through re at 1, mi at 2, fa at 4, sol at 5, la at 7 and si at 8, and returns to do
+          at 9, a full turn of the circle and the start of the next octave.</p></section>
+      <section class="section"><h3>The intervals</h3><span class="who">Mi&ndash;fa and si&ndash;do</span>
+        <p>Most steps of the scale are whole tones, but two are half-steps: between mi and fa, and between si and do. At these points a process
+          slows, loses force and tends to drift off course. Left alone, it either fails or turns into something other than it set out to be.</p></section>
+      <section class="section"><h3>The shocks</h3><span class="who">Points 3 and 6</span>
+        <p>To carry a process through an interval, energy has to come from outside it: a &ldquo;shock&rdquo;. The triangle&rsquo;s points are where
+          shocks enter. Point 3 sits in the mi&ndash;fa interval, where you would expect it. Point 6 sits between sol and la rather than at si&ndash;do,
+          and point 9 closes the octave. That displacement is one of the riddles Gurdjieff left in the symbol.</p></section>
+      <section class="section"><h3>In practice</h3><span class="who">Any complete process</span>
+        <p>Starting something is easy; the first interval comes once the initial push runs out, and the second just before completion. Knowing
+          where they fall lets you prepare the shock: new effort, new input, or someone else&rsquo;s help. His students also danced the figure:
+          some of Gurdjieff&rsquo;s sacred Movements are performed on it, drawn on the floor.</p></section>
+    </div>
+  </div>
+
+  <h2 class="part" id="lineage">People that have studied the Enneagram</h2>
+  <div class="cards">
+    <section class="section"><h3>G. I. Gurdjieff</h3><span class="who">c. 1866&ndash;1949</span>
+      <p>Taught it as a universal symbol of process and cosmic law, not of personality. Knowledge, he said, that can&rsquo;t be put on the
+        Enneagram isn&rsquo;t yet understood.</p></section>
+    <section class="section"><h3>P. D. Ouspensky</h3><span class="who">1878&ndash;1947</span>
+      <p>Recorded Gurdjieff&rsquo;s explanation of the symbol, the two laws and the octave in <em>In Search of the Miraculous</em>,
+        which made it public.</p></section>
+    <section class="section"><h3>Maurice Nicoll</h3><span class="who">1884&ndash;1953</span>
+      <p>A pupil of both. His <em>Psychological Commentaries</em> use the Enneagram to explore inner work as a process of transformation.</p></section>
+    <section class="section"><h3>J. G. Bennett</h3><span class="who">1897&ndash;1974</span>
+      <p>Applied it to real processes, from cooking to organising work, showing that any complete activity passes through nine stages.
+        His <em>Enneagram Studies</em> appeared in 1983.</p></section>
+    <section class="section"><h3>Oscar Ichazo and after</h3><span class="who">1960s onward</span>
+      <p>Ichazo mapped nine fixations of the ego onto the points, and Claudio Naranjo developed them into personality types. That turn, from a
+        symbol of process to a map of character, became the Enneagram of Personality.</p></section>
+  </div>
+
+  </section>
+
+  <!-- ====================== PERSONALITY ====================== -->
+  <section class="panel" id="personality" role="tabpanel" hidden>
+  <h2 class="part">The Enneagram of Personality</h2>
+  <p class="part-lede">Nine types, and the patterns of attention and motivation behind each, drawn from the Enneagram symbol by Oscar Ichazo and Claudio Naranjo.</p>
 
   <div class="symbol-wrap">
-    <svg class="symbol" id="symbol" viewBox="0 0 400 400" role="img" aria-labelledby="symTitle">
+    <svg class="symbol" id="typeSymbol" viewBox="0 0 400 400" role="img" aria-labelledby="symTitle">
       <title id="symTitle">The Enneagram symbol: a circle with nine points, an inner triangle joining 3, 6 and 9, and a hexad joining 1, 4, 2, 8, 5 and 7</title>
     </svg>
     <p class="caption" id="caption">Hover over or tap a number to see its lines of growth and stress.</p>
@@ -217,7 +327,7 @@
       <span>Author of <em>The Complete Enneagram</em>, on the 27 subtypes.</span>
       <span class="book"><a href="https://openlibrary.org/works/OL19974252W" target="_blank" rel="noopener">The Complete Enneagram</a>, She Writes Press, 2013</span></li>
   </ul>
-  <p class="next"><a href="enneagram-symbol.html">&larr; The Enneagram Symbol</a></p>
+  </section>
 </main>
 <footer class="wrap"><a href="../index.html" aria-label="Back to home">&larr; <svg class="sun-mark" viewBox="0 0 20 20" width="1em" height="1em" aria-hidden="true" style="width:2.2em;height:2.2em;vertical-align:-.75em;overflow:visible"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="10" cy="10" r="2.6" fill="currentColor"/></svg></a></footer>
 
@@ -243,7 +353,7 @@
       <circle class="pt ${TYPES[n].center}" cx="${f(x)}" cy="${f(y)}" r="9"/>
       <text class="num" x="${f(lx)}" y="${f(ly)}">${n}</text></a>`;
   }
-  const svg = document.getElementById('symbol');
+  const svg = document.getElementById('typeSymbol');
   svg.insertAdjacentHTML('beforeend', s);
 
   // arrowheads for the growth / stress lines
@@ -334,6 +444,25 @@
     }
   }
   document.getElementById('instinctSorter').addEventListener('change', sortInstinct);
+
+  // the tabs: #symbol and #personality pick one; a link to anything inside a tab opens that tab and goes there
+  const PANELS = ['symbol', 'personality'];
+  function show(view, scrollTo){
+    PANELS.forEach(p => { document.getElementById(p).hidden = p !== view; });
+    document.querySelectorAll('.tabs [role="tab"]').forEach(b => b.setAttribute('aria-selected', b.dataset.view === view));
+    if (scrollTo) requestAnimationFrame(() => scrollTo.scrollIntoView({block: 'start'}));
+  }
+  function fromHash(){
+    const id = decodeURIComponent(location.hash.slice(1));
+    if (PANELS.includes(id)) return show(id);
+    const el = id && document.getElementById(id), panel = el && el.closest('.panel');
+    show(panel ? panel.id : 'symbol', panel ? el : null);
+  }
+  document.querySelectorAll('.tabs [role="tab"]').forEach(b => b.addEventListener('click', () => {
+    history.replaceState(null, '', '#' + b.dataset.view); show(b.dataset.view);
+  }));
+  window.addEventListener('hashchange', fromHash);
+  fromHash();
 })();
 </script>
 </body>

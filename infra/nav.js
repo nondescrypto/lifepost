@@ -18,7 +18,7 @@
       {name: 'Mind', href: 'self-work/mind.html', items: [['Meditation', 'self-work/mind.html#meditation'], ['Philosophy', 'self-work/mind.html#philosophy'], ['Journaling', 'self-work/mind.html#journaling']]},
       {name: 'Body', href: 'self-work/body.html', items: [['Movement', 'self-work/body.html#movement'], ['Nutrition', 'self-work/body.html#nutrition'], ['Rhythm', 'self-work/body.html#rhythm']]},
       {name: 'Path', href: 'self-work/path.html', button: ['Charting Pathways', 'self-work/astrology.html'], items: [['Astrology', 'self-work/astrology-basics.html'], ['Human Design', 'self-work/human-design-basics.html'],
-        ['Enneagram', 'self-work/enneagram-symbol.html'], ['Tarot', 'self-work/tarot.html']]}
+        ['Enneagram', 'self-work/enneagram.html'], ['Tarot', 'self-work/tarot.html']]}
     ]},
     {name: 'Ground Work', href: 'ground-work/index.html', accent: '#7c9a6a', groups: [
       {name: 'Energy', href: 'ground-work/energy.html', items: [['Power generation', 'ground-work/energy.html#generating'], ['Energy storage', 'ground-work/energy.html#storing'], ['System design', 'ground-work/energy.html#energy-sovereignty']]},
