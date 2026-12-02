@@ -6,12 +6,13 @@
   const {TYPES, STRESS, GROWTH, CENTER_NAME, wings} = global.Enneagram;
   const INSTINCTS = {sp: 'Self-preservation', so: 'Social', sx: 'Sexual'};
 
-  // reads the text in a link, including the spelled-out instincts of older links; null if it makes no sense
+  // reads the text in a link, including the spelled-out instincts of older links; null if it makes no
+  // sense. An instinct on its own ("so") is fine, and leaves the type to be chosen.
   function parse(text) {
-    const m = text.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim().match(/^(?:(sp|self|so|sx|sexual)[a-z ]*?)? ?([1-9])(?:w([1-9]))?$/);
-    if (!m) return null;
-    const type = +m[2], wing = +m[3] || null;
-    return {type, wing: wings(type).includes(wing) ? wing : null, instinct: {self: 'sp', sexual: 'sx'}[m[1]] || m[1] || null};
+    const m = text.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim().match(/^(?:(sp|self|so|sx|sexual)[a-z ]*?)? ?(?:([1-9])(?:w([1-9]))?)?$/);
+    if (!m || !(m[1] || m[2])) return null;
+    const type = +m[2] || null, wing = +m[3] || null;
+    return {type, wing: type && wings(type).includes(wing) ? wing : null, instinct: {self: 'sp', sexual: 'sx'}[m[1]] || m[1] || null};
   }
   const format = r => (r.instinct ? r.instinct + ' ' : '') + r.type + (r.wing ? 'w' + r.wing : '');
 

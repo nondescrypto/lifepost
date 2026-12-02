@@ -57,6 +57,8 @@
   .guide .section p{font-size:.92rem}
   h3.sub{font-family:var(--serif);font-weight:500;color:var(--accent);text-align:center;font-size:1.6rem;margin:48px 0 8px}
   .sorter{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .sorter.three{grid-template-columns:repeat(3,1fr)}
+  @media(max-width:880px){.sorter.three{grid-template-columns:1fr}}
   @media(max-width:760px){.sorter{grid-template-columns:1fr}}
   .sorter fieldset{border:1px solid var(--hair);background:var(--panel);margin:0;padding:18px 20px 12px}
   .sorter legend{font-family:var(--serif);font-size:1.1rem;padding:0 6px}
@@ -158,6 +160,31 @@
     <div class="sorter-result" id="sorterResult" aria-live="polite"><p class="dim">Choose an answer to each question.</p></div>
   </div>
 
+  <h3 class="sub" id="instinct">A three-question instinct sorter</h3>
+  <p class="part-lede">Alongside your type, one of three instincts tends to lead: self-preservation, social or sexual. The last is also called
+    one-to-one, as it is about intensity and attraction in general. Everyone has all three. Answer for your whole life rather than this week.</p>
+  <div class="sorter three" id="instinctSorter">
+    <fieldset>
+      <legend>1. At a party, you notice&hellip;</legend>
+      <label><input type="radio" name="i1" value="sp"><span><b>The comforts.</b> The food, the seating, the temperature, the way out.</span></label>
+      <label><input type="radio" name="i1" value="so"><span><b>The group.</b> Who is here, who knows whom, and where you fit.</span></label>
+      <label><input type="radio" name="i1" value="sx"><span><b>The spark.</b> The one person, or thing, that draws you in.</span></label>
+    </fieldset>
+    <fieldset>
+      <legend>2. You worry most about&hellip;</legend>
+      <label><input type="radio" name="i2" value="sp"><span><b>Running out.</b> Of money, health, rest or security.</span></label>
+      <label><input type="radio" name="i2" value="so"><span><b>Being left out.</b> Or not mattering to the people around you.</span></label>
+      <label><input type="radio" name="i2" value="sx"><span><b>Losing the connection.</b> The closeness or the chemistry fading.</span></label>
+    </fieldset>
+    <fieldset>
+      <legend>3. You most neglect&hellip;</legend>
+      <label><input type="radio" name="i3" value="sp"><span><b>Looking after yourself.</b> Practical matters, routines, your body.</span></label>
+      <label><input type="radio" name="i3" value="so"><span><b>Groups and community.</b> Keeping up with people and taking part.</span></label>
+      <label><input type="radio" name="i3" value="sx"><span><b>One-to-one intensity.</b> Letting yourself be deeply drawn to someone or something.</span></label>
+    </fieldset>
+    <div class="sorter-result" id="instinctResult" aria-live="polite"><p class="dim">Choose an answer to each question.</p></div>
+  </div>
+
   <h3 class="sub" id="tests">Going deeper</h3>
   <p class="part-lede">For a fuller picture, these established tests ask many more questions. The first two are paid; the others are free.</p>
   <ul class="refs">
@@ -250,6 +277,7 @@
   };
   const NAMES = {assertive: 'go after it', compliant: 'earn it', withdrawn: 'step back',
                  positive: 'look on the bright side', competent: 'get competent', reactive: 'feel it strongly'};
+  let sortedType = null;              // the type sorter's answer, carried into the instinct sorter's links
   const out = document.getElementById('sorterResult');
   const tlink = n => `<a href="#type-${n}">${n} ${TYPES[n].name}</a>`;
   document.querySelector('.sorter').addEventListener('change', () => {
@@ -262,7 +290,30 @@
       <p>Read it alongside the types that share one of your answers: ${near.map(tlink).join(', ')}.
         If one of those stings more, trust that over this.</p>`;
     highlight(n);
+    sortedType = n; sortInstinct();
   });
+
+  // the instinct sorter: questions 1 and 2 point to the leading instinct, 3 to the weakest
+  const INST = {sp: 'Self-preservation', so: 'Social', sx: 'Sexual'};
+  const iOut = document.getElementById('instinctResult');
+  const take = k => `<a href="astrology.html?view=enneagram&amp;e=${k}${sortedType ? '+' + sortedType : ''}#chart">${INST[k]}${sortedType ? ' ' + sortedType : ''}</a>`;
+  function sortInstinct(){
+    const [a, b, low] = ['i1', 'i2', 'i3'].map(q => (document.querySelector(`input[name="${q}"]:checked`) || {}).value);
+    if (!a || !b || !low) return;
+    const carry = '<p class="dim">Follow the link to take it to Charting Pathways.</p>';
+    if (a === b && low === a){
+      iOut.innerHTML = `<p class="t">Not clear yet</p><p>You lead with the ${INST[a].toLowerCase()} instinct in two answers and neglect it in the third.
+        It may be on your mind because it is hard for you, or the third answer may need another look.</p>`;
+    } else if (a !== b && low !== a && low !== b){
+      iOut.innerHTML = `<p class="dim">That points to one of two</p><p class="t">${take(a)} or ${take(b)}</p>
+        <p>${INST[low]} looks like your weakest. Of the other two, trust the one you can least imagine living without.</p>${carry}`;
+    } else {
+      const lead = low === a ? b : a, mid = Object.keys(INST).find(k => k !== lead && k !== low);
+      iOut.innerHTML = `<p class="dim">That points to</p><p class="t">${take(lead)}</p>
+        <p>Your likely order, strongest first: ${[lead, mid, low].map(k => INST[k].toLowerCase()).join(', ')}.</p>${carry}`;
+    }
+  }
+  document.getElementById('instinctSorter').addEventListener('change', sortInstinct);
 })();
 </script>
 </body>

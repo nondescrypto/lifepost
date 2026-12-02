@@ -557,14 +557,14 @@
   /* ---------- restore a shared chart from the URL ---------- */
   const q = new URLSearchParams(location.search);
   if (q.get('view')) state.view = q.get('view');        // a link can choose the tab without carrying a chart
+  const enn = EV.parse(q.get('e') || '');
+  if (enn){
+    $('ennInstinct').value = enn.instinct || ''; $('ennType').value = enn.type || '';
+    fillWings(); $('ennWing').value = enn.wing || '';
+  }
   if (q.get('d')){
     $('date').value = q.get('d');
     if (q.get('t') === 'unknown'){ $('noTime').checked = true; $('time').disabled = true; } else if (q.get('t')) $('time').value = q.get('t');
-    const enn = EV.parse(q.get('e') || '');
-    if (enn){
-      $('ennInstinct').value = enn.instinct || ''; $('ennType').value = enn.type;
-      fillWings(); $('ennWing').value = enn.wing || '';
-    }
     if (q.get('n')) $('name').value = q.get('n');
     if (q.get('hs')) $('hs').value = q.get('hs');
     if (q.get('sex') === 'm' || q.get('sex') === 'f') state.sex = q.get('sex');
