@@ -29,7 +29,7 @@
   .wheel .gl{font-family:var(--glyph)}
   .note{font-size:.88rem;opacity:.7;text-align:center;max-width:60ch;margin:8px auto}
   .tables{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px;margin-top:32px}
-  .tbl{border:1px solid var(--hair);background:var(--panel);padding:18px 18px 12px;overflow-x:auto}
+  .tbl{border:1px solid var(--hair);background:var(--panel);padding:18px 18px 12px;overflow-x:auto;scrollbar-width:thin;scrollbar-color:rgba(242,239,233,.2) transparent}
   .tbl h4{font-family:var(--serif);font-weight:500;font-size:1.2rem;color:var(--accent);margin:0 0 10px}
   .tbl table{width:100%;border-collapse:collapse;font-size:.92rem}
   .tbl th, .tbl td{padding:6px 6px;border-bottom:1px solid var(--hair);text-align:left;white-space:nowrap}
@@ -49,6 +49,16 @@
   .grid-aspects td small{display:block;font-size:.58rem;opacity:.7;line-height:1;margin-top:-2px}
   .k-soft{color:#7d93d6} .k-hard{color:#d0694a} .k-neutral{color:var(--air)} .k-minor{color:var(--earth)}
   .legend{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:center;font-size:.82rem;opacity:.8;margin-top:12px}
+
+  /* transits: the sky alone needs no birth details, so the rest of the results stay out of the way */
+  .sky-only .summary,.sky-only .tabs{display:none}
+  .results.sky-only{margin-top:40px}
+  .tr-controls{display:flex;flex-wrap:wrap;gap:12px 20px;justify-content:center;align-items:center;margin-bottom:12px;font-size:.9rem}
+  .tr-controls label{display:flex;align-items:center;gap:8px;cursor:pointer}
+  .tr-controls input[type="datetime-local"]{font:inherit;background:var(--panel);color:var(--paper);border:1px solid var(--hair);padding:8px 10px;color-scheme:dark}
+  .tr-controls input[type="checkbox"]{accent-color:var(--accent)}
+  .tr-controls .btn{padding:9px 16px}
+  .tr-dir{display:block;font-size:.75rem;line-height:1.2;opacity:.6}
 
   /* system selector */
   .tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:8px 0 28px}
@@ -212,6 +222,7 @@
     </div>
     <div class="actions">
       <button class="btn" type="submit">Calculate chart</button>
+      <button class="btn ghost" type="button" id="skyNow">The sky now</button>
       <button class="btn ghost" type="button" id="copyLink" hidden>Copy link to chart</button>
       <span class="error" id="error" role="alert"></span>
     </div>
@@ -221,6 +232,7 @@
     <div class="summary" id="summary"></div>
     <div class="tabs" role="tablist" aria-label="Astrological system">
       <button type="button" role="tab" data-view="tropical" aria-controls="view-tropical">Tropical</button>
+      <button type="button" role="tab" data-view="transits" aria-controls="view-transits">Transits</button>
       <button type="button" role="tab" data-view="vedic" aria-controls="view-vedic">Vedic</button>
       <button type="button" role="tab" data-view="bazi" aria-controls="view-bazi">Bazi</button>
       <button type="button" role="tab" data-view="tarot" aria-controls="view-tarot">Tarot</button>
@@ -244,6 +256,20 @@
     </div>
     <div class="tables"><div class="tbl grid-aspects"><h4>Aspects</h4><table id="aspectGrid"></table></div></div>
     </div>
+    <div class="view" id="view-transits" role="tabpanel" hidden>
+      <div class="tr-controls">
+        <label>Date and time <input id="trWhen" type="datetime-local" min="1800-01-01T00:00" max="2199-12-31T23:59"></label>
+        <button class="btn ghost" type="button" id="trNow">Now</button>
+        <label><input id="trOver" type="checkbox"> Lay over my birth chart</label>
+      </div>
+      <p class="view-note" id="trNote" aria-live="polite"></p>
+      <div class="wheel-wrap"><svg class="wheel" id="trWheel" role="img" aria-label="Transit wheel"></svg></div>
+      <div class="legend" id="trLegend"></div>
+      <div class="tables">
+        <div class="tbl"><h4>The sky</h4><table id="trSky"></table></div>
+        <div class="tbl"><h4 id="trAspTitle"></h4><table id="trAsp"></table></div>
+      </div>
+    </div>
     <div class="view" id="view-vedic" role="tabpanel" hidden></div>
     <div class="view" id="view-bazi" role="tabpanel" hidden></div>
     <div class="view" id="view-tarot" role="tabpanel" hidden></div>
@@ -261,6 +287,7 @@
 
 <script src="../infra/lib/astronomy-engine-2.1.19.min.js"></script>
 <script src="astrology/chart.js"></script>
+<script src="astrology/transits.js"></script>
 <script src="astrology/signs.js"></script>
 <script src="astrology/cities.js"></script>
 <script src="astrology/place-search.js"></script>
@@ -290,8 +317,12 @@
   const {setPlace, fmtLat, fmtLon, esc} = window.PlaceSearch.init();
 
   /* ---------- calculate ---------- */
-  form.addEventListener('submit', e => { e.preventDefault(); calculate(true); });
-  $('hs').addEventListener('change', () => { if (!$('results').hidden) calculate(true); });
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    if (!state.chart) state.view = state.view === 'transits' ? 'tropical' : state.view;   // coming from the sky alone, show the birth chart
+    calculate(true);
+  });
+  $('hs').addEventListener('change', () => { if (state.chart) calculate(true); });
 
   function readInputs(){
     const date = $('date').value, timeKnown = !$('noTime').checked;
@@ -310,11 +341,14 @@
   function calculate(updateUrl){
     const inp = readInputs();
     $('error').textContent = inp.error || '';
-    if (inp.error) return;
+    if (inp.error) return false;
     const {utc, offset} = C.localToUtc(inp.y, inp.mo, inp.d, inp.h, inp.mi, inp.tz);
     const chart = C.compute({utc, lat: inp.lat, lon: inp.lon, houseSystem: inp.hs, timeKnown: inp.timeKnown});
     state.inp = inp; state.utc = utc; state.offset = offset; state.chart = chart;
+    $('results').classList.remove('sky-only');
     render(chart, inp, offset);
+    $('trOver').checked = state.over;
+    renderTransits();
     window.AstroViews.renderVedic($('view-vedic'), window.Vedic.compute(chart), {timeKnown: inp.timeKnown});
     renderBazi();
     window.TarotView.renderTarot($('view-tarot'), chart);
@@ -323,22 +357,66 @@
     showView(state.view);
     if (updateUrl) saveUrl();
     $('copyLink').hidden = false;
+    return true;
   }
 
   /* ---------- system selector ---------- */
-  const state = {view: 'tropical', sex: '', trueSolar: true, ziAt23: true};   // Bazi uses true solar time unless switched off
-  const VIEWS = ['tropical', 'vedic', 'bazi', 'tarot', 'humandesign', 'enneagram', 'synthesis'];
+  const state = {view: 'tropical', sex: '', trueSolar: true, ziAt23: true, when: null, over: true};   // Bazi uses true solar time unless switched off
+  const VIEWS = ['tropical', 'transits', 'vedic', 'bazi', 'tarot', 'humandesign', 'enneagram', 'synthesis'];
   function showView(v){
     state.view = VIEWS.includes(v) ? v : 'tropical';
     document.querySelectorAll('.tabs [role="tab"]').forEach(b => b.setAttribute('aria-selected', b.dataset.view === state.view));
     VIEWS.forEach(k => { $('view-' + k).hidden = k !== state.view; });
     // the wording stays the same; the link opens the fundamentals on the tab for the system you're viewing
-    const LEARN = {tropical: ['tropical', 'tropical astrology'], vedic: ['vedic', 'Vedic astrology'], bazi: ['bazi', 'Chinese astrology'],
+    const LEARN = {tropical: ['tropical', 'tropical astrology'], transits: ['tropical', 'tropical astrology'], vedic: ['vedic', 'Vedic astrology'], bazi: ['bazi', 'Chinese astrology'],
       tarot: ['tropical', 'tropical astrology'], humandesign: ['tropical', 'tropical astrology'], enneagram: ['tropical', 'tropical astrology'],
       synthesis: ['tropical', 'tropical, Vedic and Chinese astrology']}[state.view];
     $('learnLink').href = 'astrology-basics.html#' + LEARN[0];
   }
   document.querySelectorAll('.tabs [role="tab"]').forEach(b => b.addEventListener('click', () => { showView(b.dataset.view); saveUrl(); }));
+  /* ---------- transits ---------- */
+  // state.when is null for "now", so a shared link shows the sky when it is opened
+  const localValue = d => new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
+  function renderTransits(){
+    const T = window.Transits, when = state.when || new Date(), sky = T.sky(when);
+    const natal = state.chart && state.over ? state.chart : null;
+    $('trWhen').value = localValue(when);
+    $('trNote').textContent = `${when.toLocaleString('en-GB', {day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit'})}, in your device's time zone.` +
+      (natal ? ' Your birth chart is inside; the sky is outside.' + (natal.timeKnown ? '' : ' Without a birth time there are no houses or angles, and your Moon may be up to about 6° off.') : '');
+    const asp = natal ? T.toNatal(sky, natal) : sky.aspects.slice().sort((x, y) => x.orb - y.orb);
+    drawWheel(natal || sky, $('trWheel'), natal ? {sky, aspects: asp} : null);
+    $('trLegend').innerHTML = document.querySelector('#view-tropical .legend').innerHTML;
+    const cusps = natal && natal.houses && natal.houses.cusps;
+    $('trSky').innerHTML = `<thead><tr><th>Planet</th><th>Sign</th><th>Position</th>${cusps ? '<th>House</th>' : ''}</tr></thead><tbody>` + sky.points.map(p => {
+      const pos = C.fmtPos(p.lon);
+      return `<tr><td><span class="g">${p.glyph + VS}</span> ${p.name}</td><td>${signLink(pos.sign)}</td>
+        <td class="num">${pos.text}${p.retro ? '<span class="rx" title="Retrograde">℞</span>' : ''}</td>${cusps ? `<td class="num">${T.houseOf(p.lon, cusps)}</td>` : ''}</tr>`;
+    }).join('') + '</tbody>';
+    $('trAspTitle').textContent = natal ? 'Transits to your chart' : 'Aspects in the sky';
+    $('trAsp').innerHTML = `<thead><tr><th>${natal ? 'Transiting' : 'Planet'}</th><th>Aspect</th><th>${natal ? 'Your' : 'Planet'}</th><th>Orb</th></tr></thead><tbody>` +
+      (asp.map(x => `<tr><td>${x.a.name}</td><td class="k-${x.aspect.kind}"><span class="g">${x.aspect.glyph + VS}</span> ${x.aspect.name}</td><td>${x.b.name}</td>
+        <td class="num">${C.fmtDeg(x.orb)}${natal ? `<span class="tr-dir">${x.applying ? 'applying' : 'separating'}</span>` : ''}</td></tr>`).join('') || '<tr><td colspan="4">No close aspects</td></tr>') + '</tbody>';
+  }
+  function openSky(){
+    $('results').hidden = false;
+    if (!state.chart){ $('results').classList.add('sky-only'); $('trOver').checked = false; }
+    renderTransits(); showView('transits');
+  }
+  $('skyNow').addEventListener('click', () => { state.when = null; openSky(); saveUrl(); $('view-transits').scrollIntoView({block: 'start'}); });
+  $('trNow').addEventListener('click', () => { state.when = null; renderTransits(); saveUrl(); });
+  $('trWhen').addEventListener('change', e => {
+    const d = new Date(e.target.value), y = d.getFullYear();
+    if (!(y >= 1800 && y <= 2199)) return;      // cleared, or outside the supported years
+    state.when = d; renderTransits(); saveUrl();
+  });
+  $('trOver').addEventListener('change', e => {
+    state.over = e.target.checked;
+    if (state.over && !state.chart){            // no chart yet: try the details in the form
+      if (!calculate(true)){ e.target.checked = false; $('trNote').textContent = 'Enter your birth details in the form above first. ' + $('error').textContent; }
+      return;
+    }
+    renderTransits(); saveUrl();
+  });
   // the Enneagram type is chosen, not calculated, so it can change without recalculating
   const EV = window.EnneagramView;
   const addOptions = (sel, pairs) => pairs.forEach(([v, t]) => sel.add(new Option(t, v)));
@@ -386,8 +464,11 @@
     renderBazi(); saveUrl();
   });
   function saveUrl(){
-    const inp = state.inp;
-    if (!inp) return;
+    const inp = state.inp, sky = q => { if (state.view === 'transits' && state.when) q.set('tr', state.when.toISOString().slice(0, 16)); return q; };
+    if (!inp){
+      if (state.view === 'transits') history.replaceState(null, '', '?' + sky(new URLSearchParams({view: 'transits'})) + '#chart');
+      return;
+    }
     const q = new URLSearchParams({d: inp.date, t: inp.timeKnown ? inp.time : 'unknown', lat: inp.lat, lon: inp.lon, tz: inp.tz, p: inp.label, hs: inp.hs});
     if (inp.name) q.set('n', inp.name);
     if (enneagram()) q.set('e', EV.format(enneagram()));
@@ -395,6 +476,8 @@
     if (state.sex) q.set('sex', state.sex);
     if (!state.trueSolar) q.set('tst', '0');
     if (!state.ziAt23) q.set('zi', '0');
+    if (!state.over) q.set('over', '0');
+    sky(q);
     history.replaceState(null, '', '?' + q + '#chart');
   }
   $('copyLink').addEventListener('click', async () => {
@@ -469,8 +552,10 @@
   }
 
   /* ---------- wheel ---------- */
-  function drawWheel(chart){
-    const svg = $('wheel'), c = 320;
+  // over = {sky, aspects} draws transiting planets in a ring outside the chart, with their aspects to it
+  function drawWheel(chart, svg = $('wheel'), over = null){
+    const c = 320;
+    svg.setAttribute('viewBox', over ? '-80 -80 800 800' : '-40 -40 720 720');
     const R = {out: 300, zod: 256, glyph: 228, deg: 205, num: 156, asp: 140};
     const ref = chart.angles ? chart.angles.asc : 0;        // Ascendant on the left
     const ang = lon => (180 + lon - ref) * Math.PI / 180;
@@ -508,15 +593,16 @@
       });
       const a = chart.angles;
       [['AC', a.asc], ['DC', a.dsc], ['MC', a.mc], ['IC', a.ic]].forEach(([lbl, lon]) => {
-        s += line(R.out, R.out + 14, lon, 'stroke="var(--accent)" stroke-width="1.6"');
-        const [tx, ty] = pt(R.out + 26, lon);
+        const reach = over ? 58 : 14;
+        s += line(R.out, R.out + reach, lon, `stroke="var(--accent)" stroke-width="${over ? 1 : 1.6}" ${over ? 'stroke-opacity=".5"' : ''}`);
+        const [tx, ty] = pt(R.out + reach + 12, lon);
         s += `<text x="${f(tx)}" y="${f(ty)}" font-size="13" font-weight="600" fill="var(--accent)" text-anchor="middle" dominant-baseline="central">${lbl}</text>`;
       });
     }
 
     // aspects
     const KIND = {soft: '#7d93d6', hard: '#d0694a', minor: '#7c9a6a'};
-    chart.aspects.forEach(x => {
+    (over ? over.aspects : chart.aspects).forEach(x => {
       if (x.aspect.kind === 'neutral') return;
       const [x1, y1] = pt(R.asp, x.a.lon), [x2, y2] = pt(R.asp, x.b.lon);
       s += `<line x1="${f(x1)}" y1="${f(y1)}" x2="${f(x2)}" y2="${f(y2)}" stroke="${KIND[x.aspect.kind]}" stroke-width="${x.orb < 2 ? 1.6 : 1}"
@@ -524,18 +610,21 @@
     });
 
     // planets, spread apart where they crowd together
-    const bodies = chart.points.filter(p => !p.angle).map(p => ({p, d: p.lon}));
-    const MIN = 9.5;
-    for (let iter = 0; iter < 80; iter++){
-      bodies.sort((a, b) => C.norm(a.d - ref) - C.norm(b.d - ref));
-      let moved = false;
-      for (let i = 0; i < bodies.length; i++){
-        const a = bodies[i], b = bodies[(i + 1) % bodies.length];
-        const gap = C.norm(b.d - a.d);
-        if (gap < MIN){ const push = (MIN - gap) / 2 + 0.01; a.d = C.norm(a.d - push); b.d = C.norm(b.d + push); moved = true; }
+    const spread = (points, MIN) => {
+      const bodies = points.filter(p => !p.angle).map(p => ({p, d: p.lon}));
+      for (let iter = 0; iter < 80; iter++){
+        bodies.sort((a, b) => C.norm(a.d - ref) - C.norm(b.d - ref));
+        let moved = false;
+        for (let i = 0; i < bodies.length; i++){
+          const a = bodies[i], b = bodies[(i + 1) % bodies.length];
+          const gap = C.norm(b.d - a.d);
+          if (gap < MIN){ const push = (MIN - gap) / 2 + 0.01; a.d = C.norm(a.d - push); b.d = C.norm(b.d + push); moved = true; }
+        }
+        if (!moved) break;
       }
-      if (!moved) break;
-    }
+      return bodies;
+    };
+    const bodies = spread(chart.points, 9.5);
     bodies.forEach(({p, d}) => {
       const col = elemColor[p.sign.index % 4];
       s += line(R.zod - 10, R.zod - 18, p.lon, `stroke="${col}" stroke-width="2"`);
@@ -551,12 +640,24 @@
         t(R.deg - 14, 10, 'rgba(242,239,233,.55)', min) +
         (p.retro ? t(R.deg - 27, 10, 'var(--fire)', '℞') : '') + '</g>';
     });
+    if (over){
+      s += `<circle cx="${c}" cy="${c}" r="${R.out + 58}" fill="none" stroke="rgba(242,239,233,.14)"/>`;
+      spread(over.sky.points, 7.5).forEach(({p, d}) => {
+        const pos = C.fmtPos(p.lon), [gx, gy] = pt(R.out + 24, d), [dx, dy] = pt(R.out + 45, d);
+        s += line(R.out, R.out + 8, p.lon, 'stroke="var(--accent)" stroke-width="2"');
+        s += `<g><title>Transiting ${p.name} ${pos.text} ${C.SIGNS[pos.sign]}${p.retro ? ' (retrograde)' : ''}</title>
+          <text class="gl" x="${f(gx)}" y="${f(gy)}" font-size="20" fill="var(--accent)" text-anchor="middle" dominant-baseline="central">${p.glyph + VS}</text>
+          <text x="${f(dx)}" y="${f(dy)}" font-size="11" fill="rgba(242,239,233,.7)" text-anchor="middle" dominant-baseline="central">${pos.text.split('°')[0]}°${p.retro ? '℞' : ''}</text></g>`;
+      });
+    }
     svg.innerHTML = s;
   }
 
   /* ---------- restore a shared chart from the URL ---------- */
   const q = new URLSearchParams(location.search);
   if (q.get('view')) state.view = q.get('view');        // a link can choose the tab without carrying a chart
+  if (q.get('tr') && !isNaN(new Date(q.get('tr') + 'Z'))) state.when = new Date(q.get('tr') + 'Z');
+  state.over = q.get('over') !== '0';
   const enn = EV.parse(q.get('e') || '');
   if (enn){
     $('ennInstinct').value = enn.instinct || ''; $('ennType').value = enn.type || '';
@@ -573,7 +674,7 @@
     const lat = parseFloat(q.get('lat')), lon = parseFloat(q.get('lon')), tz = q.get('tz');
     if (isFinite(lat) && isFinite(lon) && tz) setPlace({label: q.get('p') || `${fmtLat(lat)}, ${fmtLon(lon)}`, lat, lon, tz});
     calculate(false);
-  }
+  } else if (state.view === 'transits') openSky();
 })();
 </script>
 </body>
