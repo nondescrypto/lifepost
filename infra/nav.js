@@ -26,8 +26,8 @@
       {name: 'Shelter', href: 'ground-work/shelter.html', items: [['Modest living', 'ground-work/shelter.html#modest-living'], ['Village design', 'ground-work/shelter.html#village-design'], ['Materials', 'ground-work/shelter.html#materials']]}
     ]},
     {name: 'Net Work', href: 'net-work/index.html', accent: '#8193d0', groups: [
-      {name: 'Community', href: 'net-work/community.html', items: [['Intentional living', 'net-work/community.html#intentional-living'], ['Village networks', 'net-work/community.html#village-networks'], ['Parallel systems', 'net-work/community.html#parallel-systems'], ['Networks & privacy', 'net-work/community.html#networks-privacy']]},
-      {name: 'Technology', href: 'net-work/technology.html', items: [['Artificial intelligence', 'net-work/technology.html#artificial-intelligence'], ['Blockchain', 'net-work/technology.html#blockchain-technology'], ['Computing & open source', 'net-work/technology.html#computing-open-source']]},
+      {name: 'Community', href: 'net-work/community.html', items: [['Intentional living', 'net-work/community.html#intentional-living'], ['Village networks', 'net-work/community.html#village-networks'], ['Parallel systems', 'net-work/community.html#parallel-systems']]},
+      {name: 'Technology', href: 'net-work/technology.html', items: [['Artificial intelligence', 'net-work/technology.html#artificial-intelligence'], ['Blockchain', 'net-work/technology.html#blockchain-technology'], ['Computing & open source', 'net-work/technology.html#computing-open-source'], ['Networks & privacy', 'net-work/technology.html#networks-privacy']]},
       {name: 'Exchange', href: 'net-work/exchange.html', items: [['Money', 'net-work/exchange.html#money'], ['Markets & trading', 'net-work/exchange.html#markets-trading'], ['Circular economy', 'net-work/exchange.html#circular-economies']]}
     ]}
   ];
