@@ -23,6 +23,7 @@
   .tabs button:hover{border-color:var(--accent)}
   .tabs button[aria-selected="true"]{border-color:var(--accent);color:var(--accent)}
   .panel[hidden]{display:none}
+  .panel h2[id]{scroll-margin-top:130px}   /* clear of the site nav and the tabs */
   .panel > h2.part:first-child{margin-top:32px}
 
   .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
@@ -191,6 +192,37 @@
     <h2 class="part" id="signs">The twelve signs</h2>
     <p class="part-lede">Each sign combines an element with a mode. Every element meets every mode once, which gives twelve distinct temperaments.</p>
     <div class="cards" id="signList"></div>
+
+    <h2 class="part" id="degrees">Degree theory</h2>
+    <p class="part-lede">Each sign spans 30 degrees, from 0° to 29°. Degree theory asks whether the degree itself adds something to a placement.
+      Only the whole number counts: 12°58′ is read as 12°.</p>
+    <div class="cards">
+      <article class="card"><h3>A sign in each degree</h3><p class="meta">Nikola Stojanović</p>
+        <p>The degrees repeat the order of the zodiac, starting with 1° as Aries. The degree adds a second, quieter sign: a Sun at 12° Leo is still Leo, with a note of Pisces.</p></article>
+      <article class="card"><h3>0°</h3><p class="meta">The threshold</p>
+        <p>A planet that has just entered its sign, often read as that sign at its purest. Accounts of the theory disagree on which sign 0° carries, so it is left out of the table.</p></article>
+      <article class="card"><h3>29°</h3><p class="meta">The anaretic degree</p>
+        <p>The last degree before the next sign. Read as urgency, and as finishing something.</p></article>
+      <article class="card"><h3>Critical degrees</h3><p class="meta">An older, separate idea</p>
+        <p>Points where a planet is thought to speak more strongly. Cardinal signs: 0°, 13°, 26°. Fixed: 8&ndash;9°, 21&ndash;22°. Mutable: 4°, 17°.</p></article>
+    </div>
+    <div class="tbl" style="margin-top:20px"><table>
+      <thead><tr><th>Sign</th><th>Degrees</th></tr></thead>
+      <tbody>
+        <tr><td><span class="g fire">♈︎</span> Aries</td><td>1°, 13°, 25°</td></tr>
+        <tr><td><span class="g earth">♉︎</span> Taurus</td><td>2°, 14°, 26°</td></tr>
+        <tr><td><span class="g air">♊︎</span> Gemini</td><td>3°, 15°, 27°</td></tr>
+        <tr><td><span class="g water">♋︎</span> Cancer</td><td>4°, 16°, 28°</td></tr>
+        <tr><td><span class="g fire">♌︎</span> Leo</td><td>5°, 17°, 29°</td></tr>
+        <tr><td><span class="g earth">♍︎</span> Virgo</td><td>6°, 18°</td></tr>
+        <tr><td><span class="g air">♎︎</span> Libra</td><td>7°, 19°</td></tr>
+        <tr><td><span class="g water">♏︎</span> Scorpio</td><td>8°, 20°</td></tr>
+        <tr><td><span class="g fire">♐︎</span> Sagittarius</td><td>9°, 21°</td></tr>
+        <tr><td><span class="g earth">♑︎</span> Capricorn</td><td>10°, 22°</td></tr>
+        <tr><td><span class="g air">♒︎</span> Aquarius</td><td>11°, 23°</td></tr>
+        <tr><td><span class="g water">♓︎</span> Pisces</td><td>12°, 24°</td></tr>
+      </tbody></table></div>
+    <p class="part-lede" style="margin-top:24px">Stojanović&rsquo;s system is recent, first published in 2002, and not every astrologer uses it. Read the planet, sign, house and aspects first.</p>
   </section>
 
   <!-- ====================== VEDIC ====================== -->
@@ -368,6 +400,12 @@
       <span>NASA&rsquo;s Jet Propulsion Laboratory. The source of Chiron&rsquo;s positions.</span></li>
     <li data-for="tropical vedic"><a href="https://en.wikipedia.org/wiki/Jean_Meeus" target="_blank" rel="noopener">Jean Meeus</a>
       <span>Author of <em>Astronomical Algorithms</em>, the source of the lunar node formulas.</span></li>
+    <li data-for="tropical"><a href="https://www.astrology.com/article/degree-theory-astrology/" target="_blank" rel="noopener">What Is Degree Theory?</a>
+      <span>Astrology.com. Stojanović&rsquo;s system.</span></li>
+    <li data-for="tropical"><a href="https://www.augurine.com/degree-theory" target="_blank" rel="noopener">Degree Theory in Astrology</a>
+      <span>Augurine. The sign of each degree, and the dates of publication.</span></li>
+    <li data-for="tropical"><a href="https://cafeastrology.com/criticaldegrees.html" target="_blank" rel="noopener">Critical Degrees and the 29th Degree</a>
+      <span>Cafe Astrology.</span></li>
     <li data-for="vedic"><a href="https://en.wikipedia.org/wiki/Ayan%C4%81%E1%B9%83%C5%9Ba" target="_blank" rel="noopener">Lahiri ayanamsa</a>
       <span>The offset between the tropical and sidereal zodiacs used for the Vedic charts.</span></li>
     <li data-for="tropical vedic bazi"><a href="https://open-meteo.com/en/docs/geocoding-api" target="_blank" rel="noopener">Open-Meteo</a>
