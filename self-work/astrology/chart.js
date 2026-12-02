@@ -27,6 +27,7 @@
     {key:'uranus',  name:'Uranus',     glyph:'♅', body:'Uranus'},
     {key:'neptune', name:'Neptune',    glyph:'♆', body:'Neptune'},
     {key:'pluto',   name:'Pluto',      glyph:'♇', body:'Pluto'},
+    {key:'chiron',  name:'Chiron',     glyph:'⚷'},     // needs chiron.js
     {key:'node',    name:'North Node', glyph:'☊'},
     {key:'lilith',  name:'Lilith',     glyph:'⚸'}
   ];
@@ -54,6 +55,7 @@
     switch (b.key) {
       case 'sun':  return A.SunPosition(time).elon;
       case 'moon': return A.EclipticGeoMoon(time).lon;
+      case 'chiron': return global.Chiron.lon(time);
       case 'node': {                 // true node (Meeus ch. 47)
         const {D, M, Mp, F} = lunarArgs(T);
         const mean = 125.0445479 - 1934.1362891 * T + 0.0020754 * T*T + T*T*T / 467441 - T*T*T*T / 60616000;
@@ -156,7 +158,7 @@
   function compute({utc, lat, lon, houseSystem = 'placidus', timeKnown = true}) {
     const time = A.MakeTime(utc);
     const later = A.MakeTime(new Date(utc.getTime() + 86400000));
-    const points = BODIES.map(b => {
+    const points = BODIES.filter(b => b.key !== 'chiron' || global.Chiron).map(b => {
       const l = longitudeOf(b, time);
       const speed = ((longitudeOf(b, later) - l + 540) % 360) - 180;   // degrees per day
       return Object.assign({}, b, {lon: l, speed, retro: speed < 0 && b.key !== 'node' && b.key !== 'lilith', sign: signOf(l)});
@@ -179,6 +181,7 @@
 
   function aspects(points) {
     const list = [];
+    const small = p => p.angle || ['node', 'lilith', 'chiron'].includes(p.key);       // tighter orbs
     const luminary = p => p.key === 'sun' || p.key === 'moon';
     for (let i = 0; i < points.length; i++) for (let j = i + 1; j < points.length; j++) {
       const a = points[i], b = points[j];
@@ -186,7 +189,7 @@
       if ((a.key === 'node' && b.key === 'lilith') || (a.key === 'lilith' && b.key === 'node')) continue;
       const sep = Math.abs(((b.lon - a.lon + 540) % 360) - 180);
       for (const asp of ASPECTS) {
-        const orb = asp.orb + (luminary(a) || luminary(b) ? 2 : 0) - (a.angle || b.angle || a.key === 'node' || b.key === 'node' || a.key === 'lilith' || b.key === 'lilith' ? 3 : 0);
+        const orb = asp.orb + (luminary(a) || luminary(b) ? 2 : 0) - (small(a) || small(b) ? 3 : 0);
         const diff = Math.abs(sep - asp.angle);
         if (diff <= orb) { list.push({a, b, aspect: asp, orb: diff}); break; }
       }

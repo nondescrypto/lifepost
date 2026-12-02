@@ -286,8 +286,9 @@
 <footer class="wrap"><a href="../index.html" aria-label="Back to home">&larr; <svg class="sun-mark" viewBox="0 0 20 20" width="1em" height="1em" aria-hidden="true" style="width:2.2em;height:2.2em;vertical-align:-.75em;overflow:visible"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="10" cy="10" r="2.6" fill="currentColor"/></svg></a></footer>
 
 <script src="../infra/lib/astronomy-engine-2.1.19.min.js"></script>
-<script src="astrology/chart.js"></script>
-<script src="astrology/transits.js"></script>
+<script src="astrology/chiron.js"></script>
+<script src="astrology/chart.js?v=2"></script>
+<script src="astrology/transits.js?v=2"></script>
 <script src="astrology/signs.js"></script>
 <script src="astrology/cities.js"></script>
 <script src="astrology/place-search.js"></script>
@@ -295,7 +296,7 @@
 <script src="astrology/bazi.js"></script>
 <script src="astrology/views.js"></script>
 <script src="astrology/tarot-view.js"></script>
-<script src="human-design/hd.js"></script>
+<script src="human-design/hd.js?v=2"></script>
 <script src="human-design/hd-view.js"></script>
 <script src="enneagram/types.js"></script>
 <script src="enneagram/enneagram-view.js"></script>
@@ -527,7 +528,7 @@
       chart.houses.cusps.map((c, i) => { const pos = C.fmtPos(c); return `<tr><td>${ord(i + 1)}${i === 0 ? ' (AC)' : i === 9 && chart.houses.system !== 'whole' && chart.houses.system !== 'equal' ? ' (MC)' : ''}</td><td>${signLink(pos.sign)}</td><td class="num">${pos.text}</td></tr>`; }).join('') + '</tbody>';
 
     // elements & modes: Sun to Pluto, plus the Ascendant when known
-    const counted = bodies.filter(p => p.key !== 'node' && p.key !== 'lilith').concat(asc ? [asc] : []);
+    const counted = bodies.filter(p => !['node', 'lilith', 'chiron'].includes(p.key)).concat(asc ? [asc] : []);
     const tally = (arr, f) => arr.map(x => [x, counted.filter(p => f(p) === x)]);
     const bar = (label, list, cls, max) => `<span class="${cls}">${label}</span><span class="bar"><i style="width:${list.length / max * 100}%;background:${cls ? 'var(--' + cls + ')' : 'var(--accent)'}"></i></span>
       <span title="${list.map(p => p.name).join(', ')}">${list.length}</span>`;

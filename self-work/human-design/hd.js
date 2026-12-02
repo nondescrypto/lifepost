@@ -66,7 +66,7 @@
   function activations(date) {
     const time = A.MakeTime(date);
     const lon = {};
-    AC.BODIES.forEach(b => { if (b.key !== 'lilith') lon[b.key] = AC._internal.longitudeOf(b, time); });
+    AC.BODIES.forEach(b => { if (b.key !== 'lilith' && b.key !== 'chiron') lon[b.key] = AC._internal.longitudeOf(b, time); });
     lon.earth = norm(lon.sun + 180);
     lon.snode = norm(lon.node + 180);
     return POINTS.map(p => Object.assign({}, p, {lon: lon[p.key]}, gateOf(lon[p.key])));
