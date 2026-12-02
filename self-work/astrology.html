@@ -68,6 +68,11 @@
   .tabs button:hover{border-color:var(--accent)}
   .tabs button[aria-selected="true"]{border-color:var(--accent);color:var(--accent)}
   .view[hidden]{display:none}
+  /* the Western charts, on a second line under Tropical */
+  .tabs:has(+ .subtabs:not([hidden])){margin-bottom:12px}
+  .subtabs[hidden]{display:none}
+  .subtabs button{border-color:transparent;border-bottom-color:var(--hair);padding:7px 14px;font-size:.7rem}
+  .subtabs button:hover,.subtabs button[aria-selected="true"]{border-color:transparent;border-bottom-color:var(--accent)}
   .view-note{text-align:center;font-size:.85rem;opacity:.7;margin:0 0 20px}
   .dim{opacity:.6} .small{font-size:.85rem}
   .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:0 0 28px}
@@ -233,14 +238,17 @@
     <div class="summary" id="summary"></div>
     <div class="tabs" role="tablist" aria-label="Astrological system">
       <button type="button" role="tab" data-view="tropical" aria-controls="view-tropical">Tropical</button>
-      <button type="button" role="tab" data-view="transits" aria-controls="view-transits">Transits</button>
-      <button type="button" role="tab" data-view="synastry" aria-controls="view-synastry">Synastry</button>
       <button type="button" role="tab" data-view="vedic" aria-controls="view-vedic">Vedic</button>
       <button type="button" role="tab" data-view="bazi" aria-controls="view-bazi">Bazi</button>
       <button type="button" role="tab" data-view="tarot" aria-controls="view-tarot">Tarot</button>
       <button type="button" role="tab" data-view="humandesign" aria-controls="view-humandesign">Human Design</button>
       <button type="button" role="tab" data-view="enneagram" aria-controls="view-enneagram">Enneagram</button>
       <button type="button" role="tab" data-view="synthesis" aria-controls="view-synthesis">Synthesis</button>
+    </div>
+    <div class="tabs subtabs" id="western" role="tablist" aria-label="Western astrology">
+      <button type="button" role="tab" data-view="tropical" aria-controls="view-tropical">Birth chart</button>
+      <button type="button" role="tab" data-view="transits" aria-controls="view-transits">Transits</button>
+      <button type="button" role="tab" data-view="synastry" aria-controls="view-synastry">Synastry</button>
     </div>
     <div class="view" id="view-tropical" role="tabpanel">
     <div class="big3" id="big3"></div>
@@ -405,9 +413,13 @@
   /* ---------- system selector ---------- */
   const state = {view: 'tropical', sex: '', trueSolar: true, ziAt23: true, when: null, over: true, other: null};   // Bazi uses true solar time unless switched off
   const VIEWS = ['tropical', 'transits', 'synastry', 'vedic', 'bazi', 'tarot', 'humandesign', 'enneagram', 'synthesis'];
+  const WESTERN = ['tropical', 'transits', 'synastry'];
   function showView(v){
     state.view = VIEWS.includes(v) ? v : 'tropical';
-    document.querySelectorAll('.tabs [role="tab"]').forEach(b => b.setAttribute('aria-selected', b.dataset.view === state.view));
+    const western = WESTERN.includes(state.view);       // these three share Tropical's place in the main line
+    $('western').hidden = !western;
+    document.querySelectorAll('.tabs [role="tab"]').forEach(b => b.setAttribute('aria-selected',
+      b.dataset.view === (western && !b.closest('.subtabs') ? 'tropical' : state.view)));
     VIEWS.forEach(k => { $('view-' + k).hidden = k !== state.view; });
     // the wording stays the same; the link opens the fundamentals on the tab for the system you're viewing
     const LEARN = {tropical: ['tropical', 'tropical astrology'], transits: ['tropical', 'tropical astrology'], synastry: ['tropical', 'tropical astrology'], vedic: ['vedic', 'Vedic astrology'], bazi: ['bazi', 'Chinese astrology'],
