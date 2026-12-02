@@ -147,6 +147,12 @@
     .kin figcaption{font-size:.95rem} .kin small{font-size:.75rem}
   }
 
+  /* Enneagram */
+  .enn-head{text-align:center}
+  .enn-head b{font-family:var(--serif);font-weight:500;font-size:2.2rem;line-height:1.2}
+  .enn-head h3{font-family:var(--serif);font-weight:500;font-size:1.5rem;color:var(--accent);margin:4px 0 0}
+  .enn-text{font-family:var(--serif);font-size:1.1rem;max-width:60ch;margin:18px auto 32px;opacity:.9}
+
   .learn{text-align:center;margin:56px 0 64px}
   .learn a{font-family:var(--serif);font-size:1.25rem;color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(209,162,78,.4);padding-bottom:2px}
   .learn a:hover{border-color:var(--accent)}
@@ -193,6 +199,9 @@
         <option value="equal">Equal</option>
         <option value="porphyry">Porphyry</option>
       </select></label>
+    <label class="field"><span>Enneagram type (optional)</span>
+      <input id="enneagram" type="text" maxlength="40" placeholder="7, 7w8 or social 7w8" aria-describedby="ennInfo">
+      <small class="place-info" id="ennInfo" aria-live="polite"></small></label>
     <div class="actions">
       <button class="btn" type="submit">Calculate chart</button>
       <button class="btn ghost" type="button" id="copyLink" hidden>Copy link to chart</button>
@@ -208,6 +217,7 @@
       <button type="button" role="tab" data-view="bazi" aria-controls="view-bazi">Bazi</button>
       <button type="button" role="tab" data-view="tarot" aria-controls="view-tarot">Tarot</button>
       <button type="button" role="tab" data-view="humandesign" aria-controls="view-humandesign">Human Design</button>
+      <button type="button" role="tab" data-view="enneagram" aria-controls="view-enneagram">Enneagram</button>
       <button type="button" role="tab" data-view="synthesis" aria-controls="view-synthesis">Synthesis</button>
     </div>
     <div class="view" id="view-tropical" role="tabpanel">
@@ -230,6 +240,7 @@
     <div class="view" id="view-bazi" role="tabpanel" hidden></div>
     <div class="view" id="view-tarot" role="tabpanel" hidden></div>
     <div class="view" id="view-humandesign" role="tabpanel" hidden></div>
+    <div class="view" id="view-enneagram" role="tabpanel" hidden></div>
     <div class="view" id="view-synthesis" role="tabpanel" hidden>
       <div class="pending"><h3>Synthesis: pending</h3>
         <p class="dim">This view will bring the Tropical, Vedic and Bazi readings together. It is not built yet.</p></div>
@@ -251,6 +262,8 @@
 <script src="astrology/tarot-view.js"></script>
 <script src="human-design/hd.js"></script>
 <script src="human-design/hd-view.js"></script>
+<script src="enneagram/types.js"></script>
+<script src="enneagram/enneagram-view.js"></script>
 <script>
 (() => {
   const C = window.AstroChart;
@@ -298,6 +311,7 @@
     renderBazi();
     window.TarotView.renderTarot($('view-tarot'), chart);
     renderHumanDesign();
+    renderEnneagram();
     showView(state.view);
     if (updateUrl) saveUrl();
     $('copyLink').hidden = false;
@@ -305,18 +319,25 @@
 
   /* ---------- system selector ---------- */
   const state = {view: 'tropical', sex: '', trueSolar: true, ziAt23: true};   // Bazi uses true solar time unless switched off
-  const VIEWS = ['tropical', 'vedic', 'bazi', 'tarot', 'humandesign', 'synthesis'];
+  const VIEWS = ['tropical', 'vedic', 'bazi', 'tarot', 'humandesign', 'enneagram', 'synthesis'];
   function showView(v){
     state.view = VIEWS.includes(v) ? v : 'tropical';
     document.querySelectorAll('.tabs [role="tab"]').forEach(b => b.setAttribute('aria-selected', b.dataset.view === state.view));
     VIEWS.forEach(k => { $('view-' + k).hidden = k !== state.view; });
     // the wording stays the same; the link opens the fundamentals on the tab for the system you're viewing
     const LEARN = {tropical: ['tropical', 'tropical astrology'], vedic: ['vedic', 'Vedic astrology'], bazi: ['bazi', 'Chinese astrology'],
-      tarot: ['tropical', 'tropical astrology'], humandesign: ['tropical', 'tropical astrology'],
+      tarot: ['tropical', 'tropical astrology'], humandesign: ['tropical', 'tropical astrology'], enneagram: ['tropical', 'tropical astrology'],
       synthesis: ['tropical', 'tropical, Vedic and Chinese astrology']}[state.view];
     $('learnLink').href = 'astrology-basics.html#' + LEARN[0];
   }
   document.querySelectorAll('.tabs [role="tab"]').forEach(b => b.addEventListener('click', () => { showView(b.dataset.view); saveUrl(); }));
+  // the Enneagram type is typed in, not calculated, so it can change without recalculating
+  function renderEnneagram(){
+    const r = window.EnneagramView.parse($('enneagram').value);
+    $('ennInfo').textContent = r && r.error || '';
+    window.EnneagramView.render($('view-enneagram'), $('enneagram').value);
+  }
+  $('enneagram').addEventListener('change', () => { renderEnneagram(); saveUrl(); });
   // Human Design depends on the time of birth, so without one there is no chart to show
   function renderHumanDesign(){
     const el = $('view-humandesign');
@@ -350,6 +371,7 @@
     if (!inp) return;
     const q = new URLSearchParams({d: inp.date, t: inp.timeKnown ? inp.time : 'unknown', lat: inp.lat, lon: inp.lon, tz: inp.tz, p: inp.label, hs: inp.hs});
     if (inp.name) q.set('n', inp.name);
+    if ($('enneagram').value.trim()) q.set('e', $('enneagram').value.trim());
     if (state.view !== 'tropical') q.set('view', state.view);
     if (state.sex) q.set('sex', state.sex);
     if (!state.trueSolar) q.set('tst', '0');
@@ -519,6 +541,7 @@
   if (q.get('d')){
     $('date').value = q.get('d');
     if (q.get('t') === 'unknown'){ $('noTime').checked = true; $('time').disabled = true; } else if (q.get('t')) $('time').value = q.get('t');
+    if (q.get('e')) $('enneagram').value = q.get('e').slice(0, 40);
     if (q.get('n')) $('name').value = q.get('n');
     if (q.get('hs')) $('hs').value = q.get('hs');
     if (q.get('sex') === 'm' || q.get('sex') === 'f') state.sex = q.get('sex');
