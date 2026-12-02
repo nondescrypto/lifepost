@@ -1,5 +1,5 @@
 /* The nine types, their lines and their wings. Shared by the Enneagram of
-   Personality page and the birth chart calculator. */
+   Personality page and the Charting Pathways calculator. */
 window.Enneagram = (() => {
   const TYPES = {
     1: {name:'The Reformer', center:'gut', fear:'Being corrupt, wrong or defective', desire:'To be good, right and in integrity',

@@ -17,7 +17,7 @@
     {name: 'Self Work', href: 'self-work/index.html', accent: '#d1a24e', groups: [
       {name: 'Mind', href: 'self-work/mind.html', items: [['Meditation', 'self-work/mind.html#meditation'], ['Philosophy', 'self-work/mind.html#philosophy'], ['Journaling', 'self-work/mind.html#journaling']]},
       {name: 'Body', href: 'self-work/body.html', items: [['Movement', 'self-work/body.html#movement'], ['Nutrition', 'self-work/body.html#nutrition'], ['Rhythm', 'self-work/body.html#rhythm']]},
-      {name: 'Path', href: 'self-work/path.html', items: [['Astrology', 'self-work/astrology.html'], ['Human Design', 'self-work/human-design-basics.html'],
+      {name: 'Path', href: 'self-work/path.html', items: [['Astrology', 'self-work/astrology-basics.html'], ['Human Design', 'self-work/human-design-basics.html'],
         ['Enneagram', 'self-work/enneagram-symbol.html'], ['Tarot', 'self-work/tarot.html']]}
     ]},
     {name: 'Ground Work', href: 'ground-work/index.html', accent: '#7c9a6a', groups: [
@@ -31,6 +31,7 @@
       {name: 'Exchange', href: 'net-work/exchange.html', items: [['Money', 'net-work/exchange.html#money'], ['Markets & trading', 'net-work/exchange.html#markets-trading'], ['Circular economy', 'net-work/exchange.html#circular-economies'], ['Parallel systems', 'net-work/exchange.html#parallel-systems']]}
     ]}
   ];
+  var FIRST = ['Charting Pathways', 'self-work/astrology.html'];   // the calculator: a button ahead of everything else
   var EXTRA = [['Writing', 'index.html#writing'], ['Connect', 'index.html#connect']];
 
   var esc = function (s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;'); };
@@ -58,6 +59,11 @@
 .sn-top .car{font-size:.6rem;opacity:.6;transition:transform .25s}\
 .sn-item.open .car{transform:rotate(180deg)}\
 .sn-item{position:relative}\
+.sn-first{display:inline-block;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;white-space:nowrap;\
+  padding:8px 14px;border:1px solid #d1a24e;transition:background .2s,color .2s}\
+.site-nav .sn-first,.sn-sheet a.sn-first{color:#d1a24e}\
+.site-nav .sn-first:hover,.site-nav .sn-first[aria-current]{background:#d1a24e;color:#0a0a0b}\
+.sn-sheet a.sn-first,.sn-sheet a.sn-first:hover{display:block;text-align:center;font-size:.8rem;padding:15px 14px;border:1px solid #d1a24e !important}\
 .sn-panel{position:absolute;top:100%;left:var(--px,-28px);min-width:520px;display:grid;grid-template-columns:repeat(3,1fr);gap:22px 28px;\
   padding:24px 28px 22px;background:rgba(14,14,16,.97);border:1px solid rgba(242,239,233,.12);border-top:2px solid var(--acc);\
   box-shadow:0 18px 40px rgba(0,0,0,.55);opacity:0;visibility:hidden;transform:translateY(-6px);\
@@ -88,8 +94,8 @@
 .sn-sheet .sn-group li{margin:0 0 10px;line-height:1.35}\
 .sn-sheet .sn-extra a{display:block;font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;padding:14px 0}\
 .site-nav :focus-visible,.sn-sheet :focus-visible{outline:2px solid var(--acc,#d1a24e);outline-offset:3px}\
-@media (max-width:860px),(hover:none){.sn-list{display:none}.sn-menu{display:block}}\
-@media (min-width:861px) and (hover:hover){.sn-sheet{display:none !important}}\
+@media (max-width:1060px),(hover:none){.sn-list{display:none}.sn-menu{display:block}}\
+@media (min-width:1061px) and (hover:hover){.sn-sheet{display:none !important}}\
 body.has-nav:not(.nav-home){padding-top:56px}\
 @media (prefers-reduced-motion:reduce){.sn-panel,.site-nav,.sn-top,.car{transition:none}}';
 
@@ -100,6 +106,7 @@ body.has-nav:not(.nav-home){padding-top:56px}\
       g.items.map(function (it) { return '<li><a href="' + url(it[1]) + '"' + (isHere(it[1]) ? ' aria-current="page"' : '') + '>' + esc(it[0]) + '</a></li>'; }).join('') +
       '</ul></div>';
   }
+  var first = '<a class="sn-first" href="' + url(FIRST[1]) + '"' + (isHere(FIRST[1]) ? ' aria-current="page"' : '') + '>' + FIRST[0] + '</a>';
   var bar = document.createElement('nav');
   bar.className = 'site-nav'; bar.setAttribute('aria-label', 'Site');
   // the mark: a white dot at the left edge with seven rings rippling out from
@@ -118,7 +125,7 @@ body.has-nav:not(.nav-home){padding-top:56px}\
   xs.forEach(function (x) { xs.forEach(function (y) { grid += 'M' + (x - 2.5) + ',' + y + 'h5M' + x + ',' + (y - 2.5) + 'v5'; }); });
   var icon = '<svg viewBox="0 0 40 40" aria-hidden="true"><path class="grid" d="' + grid + '"/><path class="x" d="M13,13 L27,27 M27,13 L13,27"/></svg>';
   bar.innerHTML = mark +
-    '<ul class="sn-list">' + NAV.map(function (s, i) {
+    '<ul class="sn-list"><li>' + first + '</li>' + NAV.map(function (s, i) {
       return '<li class="sn-item" style="--acc:' + s.accent + '"><a class="sn-top" href="' + url(s.href) + '" aria-haspopup="true" aria-expanded="false" aria-controls="sn-p' + i + '"' +
         (isHere(s.href) ? ' aria-current="page"' : '') + '>' + esc(s.name) + ' <span class="car" aria-hidden="true">&#9662;</span></a>' +
         '<div class="sn-panel" id="sn-p' + i + '">' + s.groups.map(function (g) { return groupHTML(g); }).join('') +
@@ -127,7 +134,7 @@ body.has-nav:not(.nav-home){padding-top:56px}\
     '<button class="sn-menu" type="button" aria-expanded="false" aria-controls="sn-sheet" aria-label="Menu">' + icon + '</button>';
   var sheet = document.createElement('div');
   sheet.className = 'sn-sheet'; sheet.id = 'sn-sheet';
-  sheet.innerHTML = NAV.map(function (s) {
+  sheet.innerHTML = first + NAV.map(function (s) {
     return '<section style="--acc:' + s.accent + '"><a class="sn-sphere" href="' + url(s.href) + '">' + esc(s.name) + '</a><div class="sn-groups">' +
       s.groups.map(function (g) { return groupHTML(g); }).join('') + '</div></section>';
   }).join('') + '<div class="sn-extra">' + EXTRA.map(function (e) { return '<a href="' + url(e[1]) + '">' + e[0] + '</a>'; }).join('') + '</div>';

@@ -1,4 +1,4 @@
-/* The Human Design view of the birth chart calculator. */
+/* The Human Design view of the Charting Pathways calculator. */
 :root{--pers:#e9e3d6;--des:#c9553f}
 .hd-view .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:0 0 28px}
 .hd-view .facts div{border:1px solid var(--hair);background:var(--panel);padding:14px 16px}
