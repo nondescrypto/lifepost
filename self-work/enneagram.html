@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../infra/subpage.css?v=5">
 <style>
   :root{--gut:#e6c84a;--heart:#c0673f;--head:#6f80c0;--grow:#7fb069;--strain:#f08a24}
-  main{padding-bottom:72px}
+  main.wrap{padding-bottom:72px}
   .symbol-wrap{display:flex;flex-direction:column;align-items:center;margin:8px 0 12px}
   #personality .symbol{width:min(460px,100%);height:auto;display:block;overflow:visible}
   #personality .symbol .ring{fill:none;stroke:rgba(242,239,233,.55);stroke-width:1.5}
@@ -68,8 +68,8 @@
   .sorter-result .t a{text-decoration:none;border-bottom:1px solid rgba(209,162,78,.4)}
   .sorter-result p{margin:8px auto 0;max-width:60ch;font-size:.92rem}
   .dim{opacity:.6}
-  #sources{margin-bottom:24px}
-  .refs .book a{font-size:.95rem;font-style:italic}
+  #sources, #symbol-sources{margin-bottom:24px}
+  .refs .book a, .refs .book cite{font-family:var(--serif);font-size:.95rem;font-style:italic}
   .refs{list-style:none;margin:0;padding:0;display:grid;gap:12px}
   .refs li{border:1px solid var(--hair);background:var(--panel);padding:14px 18px}
   .refs a{font-family:var(--serif);font-size:1.1rem;color:var(--accent);text-decoration:none}
@@ -173,24 +173,24 @@
     </div>
   </div>
 
-  <h2 class="part" id="lineage">People that have studied the Enneagram</h2>
-  <div class="cards">
-    <section class="section"><h3>G. I. Gurdjieff</h3><span class="who">c. 1866&ndash;1949</span>
-      <p>Taught it as a universal symbol of process and cosmic law, not of personality. Knowledge, he said, that can&rsquo;t be put on the
-        Enneagram isn&rsquo;t yet understood.</p></section>
-    <section class="section"><h3>P. D. Ouspensky</h3><span class="who">1878&ndash;1947</span>
-      <p>Recorded Gurdjieff&rsquo;s explanation of the symbol, the two laws and the octave in <em>In Search of the Miraculous</em>,
-        which made it public.</p></section>
-    <section class="section"><h3>Maurice Nicoll</h3><span class="who">1884&ndash;1953</span>
-      <p>A pupil of both. His <em>Psychological Commentaries</em> use the Enneagram to explore inner work as a process of transformation.</p></section>
-    <section class="section"><h3>J. G. Bennett</h3><span class="who">1897&ndash;1974</span>
-      <p>Applied it to real processes, from cooking to organising work, showing that any complete activity passes through nine stages.
-        His <em>Enneagram Studies</em> appeared in 1983.</p></section>
-    <section class="section"><h3>Oscar Ichazo and after</h3><span class="who">1960s onward</span>
-      <p>Ichazo mapped nine fixations of the ego onto the points, and Claudio Naranjo developed them into personality types. That turn, from a
-        symbol of process to a map of character, became the Enneagram of Personality.</p></section>
-  </div>
-
+  <h3 class="sub" id="symbol-sources">Sources</h3>
+  <ul class="refs">
+    <li><a href="https://en.wikipedia.org/wiki/George_Gurdjieff" target="_blank" rel="noopener">G. I. Gurdjieff</a>
+      <span>Taught it as a universal symbol of process and cosmic law, not of personality. His three books form the series <em>All and Everything</em>.</span>
+      <span class="book"><a href="https://en.wikipedia.org/wiki/Beelzebub%27s_Tales_to_His_Grandson" target="_blank" rel="noopener">Beelzebub&rsquo;s Tales to His Grandson</a>, 1950</span>
+      <span class="book"><a href="https://en.wikipedia.org/wiki/Meetings_with_Remarkable_Men" target="_blank" rel="noopener">Meetings with Remarkable Men</a>, 1963</span>
+      <span class="book"><cite>Life Is Real Only Then, When &ldquo;I Am&rdquo;</cite>, privately printed 1974</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/P._D._Ouspensky" target="_blank" rel="noopener">P. D. Ouspensky</a>
+      <span>Recorded Gurdjieff&rsquo;s explanation of the symbol, the laws and the octave, which made it public.</span>
+      <span class="book"><a href="https://en.wikipedia.org/wiki/In_Search_of_the_Miraculous" target="_blank" rel="noopener">In Search of the Miraculous: Fragments of an Unknown Teaching</a>, 1949</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Maurice_Nicoll" target="_blank" rel="noopener">Maurice Nicoll</a>
+      <span>Psychiatrist and pupil of Jung, Gurdjieff and Ouspensky, who used the Enneagram to explore inner work.</span>
+      <span class="book"><cite>Psychological Commentaries on the Teaching of Gurdjieff and Ouspensky</cite>, five volumes of talks, 1941&ndash;1953</span>
+      <span class="book"><cite>Living Time and the Integration of the Life</cite>, 1952</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/John_G._Bennett" target="_blank" rel="noopener">J. G. Bennett</a>
+      <span>Applied it to real processes, from cooking to organising work.</span>
+      <span class="book"><a href="https://www.simonandschuster.co.uk/books/Enneagram-Studies/John-Godolphin-Bennett/9781881408253" target="_blank" rel="noopener">Enneagram Studies</a>, Samuel Weiser, 1983</span></li>
+  </ul>
   </section>
 
   <!-- ====================== PERSONALITY ====================== -->
