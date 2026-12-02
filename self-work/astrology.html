@@ -134,6 +134,9 @@
   .decan h4{font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;font-weight:500;opacity:.6;text-align:center;margin:44px 0 20px}
   .decan-main{width:min(320px,78vw);margin:0 auto}
   .thoth.kin{max-width:720px}
+  .decan-intro{font-family:var(--serif);text-align:center;max-width:52ch;margin:0 auto 32px;opacity:.85}
+  .decan-all{max-width:720px;margin:40px auto 28px}
+  .decan-all summary{cursor:pointer;font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;opacity:.75;margin-bottom:14px}
   .decan .t-role b{display:none}   /* the section heading already says it */
   @media (max-width:640px){
     .thoth:not(.kin){grid-template-columns:repeat(2,1fr);gap:28px 14px}
@@ -512,12 +515,12 @@
 
   /* ---------- restore a shared chart from the URL ---------- */
   const q = new URLSearchParams(location.search);
+  if (q.get('view')) state.view = q.get('view');        // a link can choose the tab without carrying a chart
   if (q.get('d')){
     $('date').value = q.get('d');
     if (q.get('t') === 'unknown'){ $('noTime').checked = true; $('time').disabled = true; } else if (q.get('t')) $('time').value = q.get('t');
     if (q.get('n')) $('name').value = q.get('n');
     if (q.get('hs')) $('hs').value = q.get('hs');
-    if (q.get('view')) state.view = q.get('view');
     if (q.get('sex') === 'm' || q.get('sex') === 'f') state.sex = q.get('sex');
     state.trueSolar = q.get('tst') !== '0';
     state.ziAt23 = q.get('zi') !== '0';

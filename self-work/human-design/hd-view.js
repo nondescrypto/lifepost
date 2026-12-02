@@ -1,6 +1,6 @@
 /* Draws a Human Design chart (from hd.js) into an element: the key facts, the
    bodygraph between its Design and Personality columns, and the centres and
-   channels. Shared by the calculator and the astrology page. */
+   channels. Used by the birth chart calculator. */
 (function (global) {
   'use strict';
   const H = global.HumanDesign;

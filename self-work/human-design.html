@@ -3,147 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Human Design Calculator</title>
-<link rel="stylesheet" href="../infra/subpage.css?v=5">
-<link rel="stylesheet" href="astrology/birth-form.css">
-<link rel="stylesheet" href="human-design/hd-view.css">
-<style>
-  :root{--glyph:"Noto Sans Symbols 2","Noto Sans Symbols","Segoe UI Symbol","Apple Symbols","DejaVu Sans",sans-serif}
-  main{padding-bottom:72px}
-  .g{font-family:var(--glyph)}
-  .steps{counter-reset:step;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
-  .steps .section{position:relative;padding-top:22px}
-  .steps .section::before{counter-increment:step;content:counter(step);font-family:var(--serif);font-size:2rem;color:var(--accent);
-    display:block;line-height:1;margin-bottom:8px}
-  .steps .section h3{font-family:var(--serif);font-weight:500;font-size:1.25rem;margin:0 0 8px}
-  .steps .section p{font-size:.94rem}
-  .pd{display:inline-block;padding:0 6px;border:1px solid var(--hair);font-size:.85rem}
-  .pd.p{color:var(--pers)} .pd.d{color:var(--des)}
-
-  .results[hidden]{display:none}
-  .summary{text-align:center;margin:48px 0 20px}
-  .summary h3{font-family:var(--serif);font-weight:500;font-size:1.6rem;margin:0}
-  .summary p{margin:6px 0 0;opacity:.7;font-size:.9rem}
-  .note{font-size:.88rem;opacity:.7;text-align:center;max-width:62ch;margin:16px auto 0}
-  .next{text-align:center;margin:56px 0 0}
-  .next a{font-family:var(--serif);font-size:1.25rem;color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(209,162,78,.4);padding-bottom:2px}
-</style>
-<script src="../infra/nav.js?v=14" defer></script>
-</head>
-<body class="self">
-<nav class="wrap crumbs" aria-label="Breadcrumb"><a href="../index.html" class="crumb-home" aria-label="Home"><svg class="sun-mark" viewBox="0 0 20 20" width="1em" height="1em" aria-hidden="true" style="width:2.2em;height:2.2em;vertical-align:-.75em;overflow:visible"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="10" cy="10" r="2.6" fill="currentColor"/></svg></a> <span>/</span> <a href="index.html">Self Work</a> <span>/</span> <a href="path.html">Path</a> <span>/</span> <span style="margin:0;opacity:.9">Human Design Calculator</span></nav>
-<header class="wrap page-head">
-  <h1>Human Design Calculator</h1>
-  <p class="lede">Your bodygraph, from the moment and place you were born.</p>
-</header>
-<main class="wrap">
-
-  <h2 class="part" id="calculator">Calculate your design</h2>
-  <p class="part-lede">Your birth time matters: the Moon moves through a gate in about half a day, so use the most exact time you have.</p>
-
-  <form class="form" id="form" autocomplete="off" novalidate>
-    <label class="field"><span>Name (optional)</span><input id="name" type="text" maxlength="60"></label>
-    <label class="field"><span>Date of birth</span><input id="date" type="date" min="1800-01-01" max="2199-12-31" required></label>
-    <label class="field"><span>Time of birth</span><input id="time" type="time" value="12:00" required></label>
-    <div class="field wide">
-      <label for="place" class="lbl">Place of birth</label>
-      <input id="place" type="text" placeholder="Start typing a city…" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="suggest">
-      <ul class="suggest" id="suggest" role="listbox" hidden></ul>
-      <div class="place-info" id="placeInfo" aria-live="polite"></div>
-    </div>
-    <details class="manual">
-      <summary>Or enter coordinates manually</summary>
-      <div class="row">
-        <label class="field"><span>Latitude (N +, S −)</span><input id="lat" type="number" step="0.0001" min="-90" max="90"></label>
-        <label class="field"><span>Longitude (E +, W −)</span><input id="lon" type="number" step="0.0001" min="-180" max="180"></label>
-        <label class="field"><span>Time zone</span><select id="tz"></select></label>
-      </div>
-    </details>
-    <div class="actions">
-      <button class="btn" type="submit">Calculate design</button>
-      <button class="btn ghost" type="button" id="copyLink" hidden>Copy link to chart</button>
-      <span class="error" id="error" role="alert"></span>
-    </div>
-  </form>
-
-  <section class="results" id="results" hidden aria-live="polite">
-    <div class="summary" id="summary"></div>
-    <div class="hd-view" id="design"></div>
-  </section>
-  <p class="next"><a href="human-design-basics.html">&larr; Fundamentals of Human Design</a></p>
-</main>
-<footer class="wrap"><a href="../index.html" aria-label="Back to home">&larr; <svg class="sun-mark" viewBox="0 0 20 20" width="1em" height="1em" aria-hidden="true" style="width:2.2em;height:2.2em;vertical-align:-.75em;overflow:visible"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="10" cy="10" r="2.6" fill="currentColor"/></svg></a></footer>
-
-<script src="../infra/lib/astronomy-engine-2.1.19.min.js"></script>
-<script src="astrology/chart.js"></script>
-<script src="astrology/cities.js"></script>
-<script src="astrology/place-search.js"></script>
-<script src="human-design/hd.js"></script>
-<script src="human-design/hd-view.js"></script>
+<title>Human Design</title>
+<!-- The Human Design calculator is now a tab of the birth chart calculator.
+     This page only forwards old links, keeping any birth details they carry. -->
 <script>
-(() => {
-  const C = window.AstroChart, H = window.HumanDesign;
-  const $ = id => document.getElementById(id);
-  const {setPlace, fmtLat, fmtLon, esc} = window.PlaceSearch.init();
-
-  /* ---------- form ---------- */
-  $('form').addEventListener('submit', e => { e.preventDefault(); calculate(true); });
-
-  function readInputs(){
-    const date = $('date').value, time = $('time').value;
-    const lat = parseFloat($('lat').value), lon = parseFloat($('lon').value), tz = $('tz').value;
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return {error: 'Enter a date of birth.'};
-    if (!/^\d{2}:\d{2}/.test(time)) return {error: 'Enter a time of birth.'};
-    const [y, mo, d] = date.split('-').map(Number);
-    if (y < 1800 || y > 2199) return {error: 'Dates between 1800 and 2199 are supported.'};
-    if (!isFinite(lat) || !isFinite(lon) || Math.abs(lat) > 90 || Math.abs(lon) > 180 || !tz)
-      return {error: 'Choose a place of birth from the list, or enter latitude, longitude and time zone.'};
-    const [h, mi] = time.split(':').map(Number);
-    return {y, mo, d, h, mi, lat, lon, tz, date, time: time.slice(0, 5), name: $('name').value.trim(),
-      label: $('place').value.trim() || `${fmtLat(lat)}, ${fmtLon(lon)}`};
-  }
-
-  function calculate(updateUrl){
-    const inp = readInputs();
-    $('error').textContent = inp.error || '';
-    if (inp.error) return;
-    const {utc, offset} = C.localToUtc(inp.y, inp.mo, inp.d, inp.h, inp.mi, inp.tz);
-    render(H.compute(utc), inp, offset);
-    if (updateUrl){
-      const q = new URLSearchParams({d: inp.date, t: inp.time, lat: inp.lat, lon: inp.lon, tz: inp.tz, p: inp.label});
-      if (inp.name) q.set('n', inp.name);
-      history.replaceState(null, '', '?' + q + '#calculator');
-    }
-    $('copyLink').hidden = false;
-  }
-  $('copyLink').addEventListener('click', async () => {
-    try { await navigator.clipboard.writeText(location.href); $('copyLink').textContent = 'Link copied'; }
-    catch { $('copyLink').textContent = 'Copy the address bar'; }
-    setTimeout(() => { $('copyLink').textContent = 'Copy link to chart'; }, 2000);
-  });
-
-  function render(r, inp, offset){
-    $('results').hidden = false;
-    const off = `UTC${offset >= 0 ? '+' : '−'}${String(Math.floor(Math.abs(offset) / 60)).padStart(2, '0')}:${String(Math.abs(offset) % 60).padStart(2, '0')}`;
-    const fmtDate = (dt, opts) => dt.toLocaleString('en-GB', Object.assign({day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC'}, opts));
-    $('summary').innerHTML = `<h3>${inp.name ? esc(inp.name) : 'Your design'}</h3>
-      <p>Born ${fmtDate(new Date(Date.UTC(inp.y, inp.mo - 1, inp.d)))}, ${inp.time} (${off}) · ${esc(inp.label)}</p>
-      <p>Design moment: ${fmtDate(r.design, {hour: '2-digit', minute: '2-digit'})} UTC</p>`;
-
-    window.HumanDesignView.render($('design'), r);
-  }
-
-  /* ---------- restore a shared chart from the URL ---------- */
   const q = new URLSearchParams(location.search);
-  if (q.get('d')){
-    $('date').value = q.get('d');
-    if (q.get('t')) $('time').value = q.get('t');
-    if (q.get('n')) $('name').value = q.get('n');
-    const lat = parseFloat(q.get('lat')), lon = parseFloat(q.get('lon')), tz = q.get('tz');
-    if (isFinite(lat) && isFinite(lon) && tz) setPlace({label: q.get('p') || `${fmtLat(lat)}, ${fmtLon(lon)}`, lat, lon, tz});
-    calculate(false);
-  }
-})();
+  q.set('view', 'humandesign');
+  location.replace('astrology.html?' + q + '#chart');
 </script>
+</head>
+<body>
+<p><a href="astrology.html?view=humandesign#chart">The Human Design calculator is now part of the birth chart calculator.</a></p>
 </body>
 </html>

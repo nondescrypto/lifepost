@@ -68,6 +68,27 @@
   // of the same mode, which sit a quarter of the zodiac (9 decans) apart
   const kinOf = k => [9, 18, 27].map(n => (k + n) % 36).sort((a, b) => a - b).map(decanCard);
 
+  // Dates for each decan, found by stepping the Sun through the year 2000; the
+  // exact day shifts by up to one from year to year.
+  let ranges;
+  function decanDates() {
+    if (ranges) return ranges;
+    const DAY = 86400000, starts = {}, A = global.Astronomy;
+    const fmt = t => new Date(t).toLocaleDateString('en-US', {month: 'short', day: 'numeric', timeZone: 'UTC'});
+    let prev = null;
+    for (let t = Date.UTC(1999, 11, 1, 12); t <= Date.UTC(2000, 11, 31, 12); t += DAY) {
+      const k = Math.floor(A.SunPosition(A.MakeTime(new Date(t))).elon / 10) % 36;
+      if (prev !== null && k !== prev) starts[k] = t;
+      prev = k;
+    }
+    return ranges = Array.from({length: 36}, (_, k) => `${fmt(starts[k])} – ${fmt(starts[(k + 1) % 36] - DAY)}`);
+  }
+  const decanRows = mine => decanDates().map((dates, k) => {
+    const s = Math.floor(k / 3), d = k % 3;
+    return `<tr class="${k === mine ? 'hl' : ''}"><td>${d ? '' : `<span class="g">${GLYPHS[s]}${VS}</span> ${AC.SIGNS[s]}`}</td>
+      <td>${d * 10}°–${d * 10 + 10}°</td><td>${dates}</td><td>${decanCard(k).title}</td></tr>`;
+  }).join('');
+
   const figure = c => `<figure><div class="t-role"><b>${c.role}</b><span>${c.of}</span></div>
       <img src="${c.src}" alt="${c.title}, Thoth tarot" decoding="async">
       <figcaption>${c.caption}<small>${c.line}</small></figcaption></figure>`;
@@ -102,10 +123,17 @@
       <div class="thoth n${list.length}">${list.map(figure).join('')}</div>
       ${notes.map(n => `<p class="note">${n}</p>`).join('')}
       <section class="decan"><h3>Your decan</h3>
+        <p class="decan-intro">Tarot has an intimate relationship with symbolism and astrology. The progression of the minor arcana can be mapped onto
+          the zodiac, considering both a sign&rsquo;s element (Fire = Wands, Air = Swords, Water = Cups, Earth = Disks)
+          and mode (Cardinal = 2&ndash;4, Fixed = 5&ndash;7, Mutable = 8&ndash;10). To determine which card is yours depends on your Sun sign&rsquo;s
+          decan, be it early, middle, or late. Alongside your main card, be sure to look at the same number across all the suits&hellip;</p>
         <div class="decan-main">${figure(decanCard(k))}</div>
         ${decanNotes.map(n => `<p class="note">${n}</p>`).join('')}
         <h4>The other ${plural}</h4>
         <div class="thoth kin">${kinOf(k).map(figure).join('')}</div>
+        <details class="decan-all"><summary>All 36 decans</summary>
+          <div class="tbl"><table><thead><tr><th>Sign</th><th>Degrees</th><th>Dates</th><th>Card</th></tr></thead>
+            <tbody>${decanRows(k)}</tbody></table></div></details>
       </section>
       <p class="note"><a href="tarot.html#crowley-major">See the whole Thoth deck</a></p>`;
   }
