@@ -26,9 +26,9 @@
       {name: 'Shelter', href: 'ground-work/shelter.html', items: [['Modest living', 'ground-work/shelter.html#modest-living'], ['Village design', 'ground-work/shelter.html#village-design'], ['Materials', 'ground-work/shelter.html#materials']]}
     ]},
     {name: 'Net Work', href: 'net-work/index.html', accent: '#8193d0', groups: [
-      {name: 'Community', href: 'net-work/community.html', items: [['Intentional living', 'net-work/community.html#intentional-living'], ['Village networks', 'net-work/community.html#village-networks'], ['Parallel systems', 'net-work/community.html#parallel-systems']]},
-      {name: 'Technology', href: 'net-work/technology.html', items: [['Artificial intelligence', 'net-work/technology.html#artificial-intelligence'], ['Blockchain', 'net-work/technology.html#blockchain-technology'], ['Computing & open source', 'net-work/technology.html#computing-open-source'], ['Networks & privacy', 'net-work/technology.html#networks-privacy']]},
-      {name: 'Exchange', href: 'net-work/exchange.html', items: [['Money', 'net-work/exchange.html#money'], ['Markets & trading', 'net-work/exchange.html#markets-trading'], ['Circular economy', 'net-work/exchange.html#circular-economies']]}
+      {name: 'Community', href: 'net-work/community.html', items: [['Intentional living', 'net-work/community.html#intentional-living'], ['Village networks', 'net-work/community.html#village-networks'], ['Free Open Source Software', 'net-work/community.html#free-open-source-software']]},
+      {name: 'Technology', href: 'net-work/technology.html', items: [['Artificial intelligence', 'net-work/technology.html#artificial-intelligence'], ['Blockchain', 'net-work/technology.html#blockchain-technology'], ['Compute', 'net-work/technology.html#compute'], ['Privacy', 'net-work/technology.html#privacy']]},
+      {name: 'Exchange', href: 'net-work/exchange.html', items: [['Money', 'net-work/exchange.html#money'], ['Markets & trading', 'net-work/exchange.html#markets-trading'], ['Circular economy', 'net-work/exchange.html#circular-economies'], ['Parallel systems', 'net-work/exchange.html#parallel-systems']]}
     ]}
   ];
   var EXTRA = [['Writing', 'index.html#writing'], ['Connect', 'index.html#connect']];
