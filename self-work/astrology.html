@@ -47,7 +47,10 @@
   .grid-aspects th{border:none;font-weight:400;opacity:.85}
   .grid-aspects td.blank{border:none}
   .grid-aspects td small{display:block;font-size:.58rem;opacity:.7;line-height:1;margin-top:-2px}
-  .k-soft{color:#7d93d6} .k-hard{color:#d0694a} .k-neutral{color:var(--air)} .k-minor{color:var(--earth)}
+  /* one colour per aspect; the wheels read the same variables */
+  :root{--conjunction:#39ff14;--opposition:#d0694a;--square:#ff7ab8;--trine:#7d93d6;--sextile:#7c9a6a;--quincunx:#a678e0}
+  .k-conjunction{color:var(--conjunction)} .k-opposition{color:var(--opposition)} .k-square{color:var(--square)}
+  .k-trine{color:var(--trine)} .k-sextile{color:var(--sextile)} .k-quincunx{color:var(--quincunx)}
   .legend{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:center;font-size:.82rem;opacity:.8;margin-top:12px}
 
   /* transits: the sky alone needs no birth details, so the rest of the results stay out of the way */
@@ -261,9 +264,9 @@
     <label class="orb"><span>Orbs</span><input type="range" data-orb="birth" min="0.5" max="10" step="0.5" aria-label="Orb for conjunctions, in degrees"><output id="orb-birth"></output></label>
     <p class="note" id="chartNote"></p>
     <div class="legend">
-      <span class="k-neutral"><span class="g">☌︎</span> Conjunction</span><span class="k-hard"><span class="g">☍︎</span> Opposition</span>
-      <span class="k-hard"><span class="g">□︎</span> Square</span><span class="k-soft"><span class="g">△︎</span> Trine</span>
-      <span class="k-soft"><span class="g">⚹︎</span> Sextile</span><span class="k-minor"><span class="g">⚻︎</span> Quincunx</span>
+      <span class="k-conjunction"><span class="g">☌︎</span> Conjunction</span><span class="k-opposition"><span class="g">☍︎</span> Opposition</span>
+      <span class="k-square"><span class="g">□︎</span> Square</span><span class="k-trine"><span class="g">△︎</span> Trine</span>
+      <span class="k-sextile"><span class="g">⚹︎</span> Sextile</span><span class="k-quincunx"><span class="g">⚻︎</span> Quincunx</span>
     </div>
     <div class="tables">
       <div class="tbl"><h4>Planets</h4><table id="planets"></table></div>
@@ -471,7 +474,7 @@
     }).join('') + '</tbody>';
     $('trAspTitle').textContent = natal ? 'Transits to your chart' : 'Aspects in the sky';
     $('trAsp').innerHTML = `<thead><tr><th>${natal ? 'Transiting' : 'Planet'}</th><th>Aspect</th><th>${natal ? 'Your' : 'Planet'}</th><th>Orb</th></tr></thead><tbody>` +
-      (asp.map(x => `<tr><td>${x.a.name}</td><td class="k-${x.aspect.kind}"><span class="g">${x.aspect.glyph + VS}</span> ${x.aspect.name}</td><td>${x.b.name}</td>
+      (asp.map(x => `<tr><td>${x.a.name}</td><td class="k-${x.aspect.key}"><span class="g">${x.aspect.glyph + VS}</span> ${x.aspect.name}</td><td>${x.b.name}</td>
         <td class="num">${C.fmtDeg(x.orb)}${natal ? `<span class="tr-dir">${x.applying ? 'applying' : 'separating'}</span>` : ''}</td></tr>`).join('') || '<tr><td colspan="4">No close aspects</td></tr>') + '</tbody>';
   }
   function openSky(){
@@ -509,7 +512,7 @@
     showOrb('synastry', asp.length);
     $('s-legend').innerHTML = document.querySelector('#view-tropical .legend').innerHTML;
     $('s-asp').innerHTML = `<thead><tr><th>${esc(n1)}</th><th>Aspect</th><th>${esc(n2)}</th><th>Orb</th></tr></thead><tbody>` + (asp.map(x => `<tr><td>${x.a.name}</td>
-      <td class="k-${x.aspect.kind}"><span class="g">${x.aspect.glyph + VS}</span> ${x.aspect.name}</td><td>${x.b.name}</td><td class="num">${C.fmtDeg(x.orb)}</td></tr>`).join('') || '<tr><td colspan="4">No close aspects</td></tr>') + '</tbody>';
+      <td class="k-${x.aspect.key}"><span class="g">${x.aspect.glyph + VS}</span> ${x.aspect.name}</td><td>${x.b.name}</td><td class="num">${C.fmtDeg(x.orb)}</td></tr>`).join('') || '<tr><td colspan="4">No close aspects</td></tr>') + '</tbody>';
     // each person's planets, and the house of the other's chart they fall in
     const placed = (name, chart, otherName, other) => `<div class="tbl"><h4>${esc(name)}</h4><table><thead><tr><th>Planet</th><th>Sign</th><th>Position</th>${other.houses ? `<th>House (${esc(otherName)})</th>` : ''}</tr></thead><tbody>` +
       chart.points.map(p => { const pos = C.fmtPos(p.lon); return `<tr><td><span class="g">${p.angle ? '' : p.glyph + VS}</span> ${p.name}</td><td>${signLink(pos.sign)}</td><td class="num">${pos.text}</td>
@@ -650,7 +653,7 @@
       g += '<tr>';
       for (let j = 0; j < i; j++){
         const x = find(row, pts[j]);
-        g += x ? `<td class="k-${x.aspect.kind}" title="${row.name} ${x.aspect.name.toLowerCase()} ${pts[j].name}, orb ${C.fmtDeg(x.orb)}"><span class="g">${x.aspect.glyph}${VS}</span><small>${C.fmtDeg(x.orb).replace(/′$/, '')}</small></td>` : '<td></td>';
+        g += x ? `<td class="k-${x.aspect.key}" title="${row.name} ${x.aspect.name.toLowerCase()} ${pts[j].name}, orb ${C.fmtDeg(x.orb)}"><span class="g">${x.aspect.glyph}${VS}</span><small>${C.fmtDeg(x.orb).replace(/′$/, '')}</small></td>` : '<td></td>';
       }
       g += `<th title="${row.name}"><span class="g">${row.angle ? '' : row.glyph + VS}</span>${row.angle ? row.glyph : ''}</th></tr>`;
     });
@@ -710,11 +713,10 @@
     }
 
     // aspects
-    const KIND = {soft: '#7d93d6', hard: '#d0694a', minor: '#7c9a6a'};
     (over ? over.aspects : chart.aspects).forEach(x => {
       if (x.aspect.kind === 'neutral') return;
       const [x1, y1] = pt(R.asp, x.a.lon), [x2, y2] = pt(R.asp, x.b.lon);
-      s += `<line x1="${f(x1)}" y1="${f(y1)}" x2="${f(x2)}" y2="${f(y2)}" stroke="${KIND[x.aspect.kind]}" stroke-width="${x.orb < 2 ? 1.6 : 1}"
+      s += `<line x1="${f(x1)}" y1="${f(y1)}" x2="${f(x2)}" y2="${f(y2)}" stroke="var(--${x.aspect.key})" stroke-width="${x.orb < 2 ? 1.6 : 1}"
         stroke-opacity="${(0.9 - x.orb / 12).toFixed(2)}" ${x.aspect.kind === 'minor' ? 'stroke-dasharray="4 3"' : ''}><title>${x.a.name} ${x.aspect.name.toLowerCase()} ${x.b.name}</title></line>`;
     });
 
