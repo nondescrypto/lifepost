@@ -70,3 +70,13 @@ footer a[aria-label="Back to home"]{display:inline-flex;align-items:center;gap:.
 .section .tlist li:target h3{color:var(--accent)}
 .tlist h3{font-family:var(--serif);font-weight:500;font-size:1.15rem;margin:0 0 4px}
 .tlist p{margin:0 0 6px;font-size:.92rem}
+
+/* one large link across the page */
+.big-link{margin-top:0;margin-bottom:72px}
+.wrap.big-link{padding:0}   /* as wide as the sections above it */
+.big-link a{display:block;border:1px solid var(--accent);padding:34px 24px;text-align:center;text-decoration:none;
+  font-family:var(--serif);font-size:clamp(1.6rem,4.5vw,2.3rem);line-height:1.2;color:var(--accent);transition:background .2s,color .2s}
+.big-link a:hover{background:var(--accent);color:var(--black)}
+.big-link small{display:block;font-size:1rem;line-height:1.5;margin-top:8px;opacity:.85}
+.sections:has(+ .big-link){padding-bottom:20px}
+.panel .big-link{margin-bottom:20px}

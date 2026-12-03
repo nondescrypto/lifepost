@@ -14,8 +14,8 @@
   var url = function (href) { return new URL(href, root).href; };
 
   var NAV = [
-    {name: 'Self Work', href: 'self-work/index.html', accent: '#d1a24e', groups: [
-      {name: 'Mind', href: 'self-work/mind.html', button: ['Mapping the Mind', 'self-work/mapping-the-mind.html'], items: [['Meditation', 'self-work/meditation.html'], ['Perennial Philosophy', 'self-work/perennial-philosophy.html'], ['Journaling', 'self-work/journaling.html']]},
+    {name: 'Self Work', href: 'self-work/index.html', accent: '#d1a24e', wide: ['Insights and Origin Stories', 'self-work/insights.html'], groups: [
+      {name: 'Mind', href: 'self-work/mind.html', button: ['Mapping the Mind', 'self-work/mapping-the-mind.html'], items: [['Meditation', 'self-work/meditation.html'], ['Journaling', 'self-work/journaling.html']]},
       {name: 'Body', href: 'self-work/body.html', button: ['Feeling the Body', 'self-work/feeling-the-body.html'], items: [['Prana – India', 'self-work/prana.html'], ['Qi – China', 'self-work/qi.html'], ['Pneuma – Greece', 'self-work/pneuma.html'], ['Modern Science', 'self-work/modern-science.html']]},
       {name: 'Path', href: 'self-work/path.html', button: ['Charting Pathways', 'self-work/astrology.html'], items: [['Astrology', 'self-work/astrology-basics.html'], ['Human Design', 'self-work/human-design-basics.html'],
         ['Enneagram', 'self-work/enneagram.html'], ['Tarot', 'self-work/tarot.html']]}
@@ -71,6 +71,8 @@
 .sn-group .sn-btn,.sn-sheet .sn-group a.sn-btn,.sn-sheet .sn-group a.sn-btn:hover{display:inline-block;margin:6px 0 0;padding:5px 10px;white-space:nowrap;\
   font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;font-size:.95rem;line-height:1.4;color:var(--acc);border:1px solid var(--acc) !important;transition:background .2s,color .2s}\
 .sn-group .sn-btn:hover,.sn-group .sn-btn[aria-current],.sn-sheet .sn-group a.sn-btn:hover,.sn-sheet .sn-group a.sn-btn[aria-current]{background:var(--acc);color:#0a0a0b}\
+.sn-wide{grid-column:1/-1}\
+.sn-group.sn-wide .sn-btn,.sn-sheet .sn-group.sn-wide a.sn-btn,.sn-sheet .sn-group.sn-wide a.sn-btn:hover{display:block;width:100%;margin:0;padding:12px 10px;text-align:center;font-size:1.1rem}\
 .sn-group ul{list-style:none;margin:0;padding:0}\
 .sn-group li{margin:0 0 6px}\
 .sn-group li a,.sn-all{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;font-size:1rem;opacity:.85;transition:opacity .2s,color .2s}\
@@ -108,6 +110,10 @@ body.has-nav:not(.nav-home){padding-top:56px}\
       '</ul>' +
       (g.button ? '<a class="sn-btn" href="' + url(g.button[1]) + '"' + (isHere(g.button[1]) ? ' aria-current="page"' : '') + '>' + esc(g.button[0]) + '</a>' : '') + '</div>';
   }
+  // one link as wide as the whole sphere, under its groups
+  function wideHTML(s) {
+    return s.wide ? '<div class="sn-group sn-wide"><a class="sn-btn" href="' + url(s.wide[1]) + '"' + (isHere(s.wide[1]) ? ' aria-current="page"' : '') + '>' + esc(s.wide[0]) + '</a></div>' : '';
+  }
   var bar = document.createElement('nav');
   bar.className = 'site-nav'; bar.setAttribute('aria-label', 'Site');
   // the mark: a white dot at the left edge with seven rings rippling out from
@@ -129,7 +135,7 @@ body.has-nav:not(.nav-home){padding-top:56px}\
     '<ul class="sn-list">' + NAV.map(function (s, i) {
       return '<li class="sn-item" style="--acc:' + s.accent + '"><a class="sn-top" href="' + url(s.href) + '" aria-haspopup="true" aria-expanded="false" aria-controls="sn-p' + i + '"' +
         (isHere(s.href) ? ' aria-current="page"' : '') + '>' + esc(s.name) + ' <span class="car" aria-hidden="true">&#9662;</span></a>' +
-        '<div class="sn-panel" id="sn-p' + i + '">' + s.groups.map(function (g) { return groupHTML(g); }).join('') +
+        '<div class="sn-panel" id="sn-p' + i + '">' + s.groups.map(function (g) { return groupHTML(g); }).join('') + wideHTML(s) +
         '<a class="sn-all" href="' + url(s.href) + '">All of ' + esc(s.name) + ' &rarr;</a></div></li>';
     }).join('') + EXTRA.map(function (e) { return '<li><a class="sn-top" href="' + url(e[1]) + '">' + e[0] + '</a></li>'; }).join('') + '</ul>' +
     '<button class="sn-menu" type="button" aria-expanded="false" aria-controls="sn-sheet" aria-label="Menu">' + icon + '</button>';
@@ -137,7 +143,7 @@ body.has-nav:not(.nav-home){padding-top:56px}\
   sheet.className = 'sn-sheet'; sheet.id = 'sn-sheet';
   sheet.innerHTML = NAV.map(function (s) {
     return '<section style="--acc:' + s.accent + '"><a class="sn-sphere" href="' + url(s.href) + '">' + esc(s.name) + '</a><div class="sn-groups">' +
-      s.groups.map(function (g) { return groupHTML(g); }).join('') + '</div></section>';
+      s.groups.map(function (g) { return groupHTML(g); }).join('') + wideHTML(s) + '</div></section>';
   }).join('') + '<div class="sn-extra">' + EXTRA.map(function (e) { return '<a href="' + url(e[1]) + '">' + e[0] + '</a>'; }).join('') + '</div>';
   document.body.insertBefore(sheet, document.body.firstChild);
   document.body.insertBefore(bar, document.body.firstChild);
