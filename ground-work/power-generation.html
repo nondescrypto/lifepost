@@ -21,6 +21,8 @@
   .cell .lamp{fill:rgba(209,162,78,.25);stroke:var(--gold);stroke-width:2}.cell .lx{stroke:var(--gold)}
   @media (max-width:600px){.cell{padding:14px 8px}.cell svg{font-size:20px}.cell .dim{font-size:17px}}
   .cell figcaption{text-align:center;font-size:.85rem;opacity:.7;margin-top:10px}
+  .split{display:flex;height:44px;margin:0 0 20px}
+  .split i{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:.9rem;color:#fff}
   .calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px;border:1px solid var(--accent);padding:22px}
   .calc label{font-size:.8rem;opacity:.9}
   .calc input{display:block;box-sizing:border-box;width:100%;margin-top:6px;font:inherit;font-size:1rem;color:var(--paper);background:var(--black);border:1px solid var(--hair);padding:10px 12px}
@@ -76,9 +78,24 @@
     <section class="section"><h3>4. A circuit lets them home</h3><span class="who">Current</span>
       <p>The electrons travel through your lamp to meet the holes again. Each cell gives roughly 0.6 volts, so many are joined in series.</p></section>
   </div>
-  <div class="together"><h3>Why not 100%?</h3>
-    <p>Some light carries too little energy, and some carries more than the cell can use, which becomes heat. An ordinary silicon cell can reach about 29% at best. Good commercial panels today are just under 25%.</p>
-    <p><b>Heat matters.</b> Panels like bright, cool days. Most lose around 0.3 to 0.4% of their power for each degree Celsius above 25.</p></div>
+  <h3 class="sub" id="solar-efficiency">Why not 100%?</h3>
+  <p class="part-lede">Sunlight is a mix of colours, and each colour carries a different amount of energy. Silicon is tuned to one amount. Out of every 100 units of sunlight, roughly:</p>
+  <div class="split" aria-hidden="true"><i style="flex:19;background:#5b6b8c">19</i><i style="flex:33;background:#a4522f">33</i><i style="flex:19;background:#6f665a">19</i><i style="flex:29;background:#7c9a6a">29</i></div>
+  <div class="cards four">
+    <section class="section" style="border-top:3px solid #5b6b8c"><h3>Too weak</h3><span class="who">about 19</span>
+      <p>Infrared light with less than 1.1 electronvolts cannot free an electron. It passes through or becomes heat.</p></section>
+    <section class="section" style="border-top:3px solid #a4522f"><h3>Too strong</h3><span class="who">about 33</span>
+      <p>Blue light may carry 2.5 or more, but one photon still frees just one electron. The extra energy becomes heat.</p></section>
+    <section class="section" style="border-top:3px solid #6f665a"><h3>Lost inside</h3><span class="who">about 19</span>
+      <p>Some electrons fall back into holes before they get out, and the cell&rsquo;s voltage is always lower than the full 1.1.</p></section>
+    <section class="section" style="border-top:3px solid #7c9a6a"><h3>Electricity</h3><span class="who">about 29</span>
+      <p>The most an ordinary silicon cell can give, even if it is built perfectly.</p></section>
+  </div>
+  <div class="together"><h3>From 29 to the panel on your roof</h3>
+    <p><b>Real panels reach about 20 to 25%.</b> A little more is lost to reflection, the shadow of the metal lines, resistance in the wiring and the gaps between cells.</p>
+    <p><b>Could it go higher?</b> Yes, by stacking materials tuned to different colours. These tandem cells have passed 30% in the lab, and are only beginning to reach the market.</p>
+    <p><b>Does it matter?</b> Less than it sounds. The sunlight is free, so efficiency mostly decides how much space you need. In full sun, about 1,000 watts fall on a square metre, and a 22% panel turns 220 of them into electricity.</p>
+    <p><b>Heat matters too.</b> Panels like bright, cool days. Most lose around 0.3 to 0.4% of their power for each degree Celsius above 25.</p></div>
   <h2 class="part" id="solar-system">How it works</h2>
   <p class="part-lede">From sunlight to a socket. An off-grid system has five parts.</p>
   <div class="flow"><div class="node"><b>Panels</b>Make direct current (DC)</div><i></i><div class="node"><b>Charge controller</b>Protects the battery. MPPT types harvest more than PWM</div><i></i><div class="node"><b>Battery</b>Holds the day for the night</div><i></i><div class="node"><b>Inverter</b>Turns DC into household AC</div><i></i><div class="node"><b>Your home</b>Lights, fridge, pump, tools</div></div>
@@ -197,6 +214,8 @@
       <span>Plug-in systems and the rules by country.</span></li>
     <li><a href="https://en.wikipedia.org/wiki/Solar_cell" target="_blank" rel="noopener">Solar cell</a>
       <span>The physics in more depth.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Shockley%E2%80%93Queisser_limit" target="_blank" rel="noopener">Shockley&ndash;Queisser limit</a>
+      <span>Why a single-material cell has a ceiling.</span></li>
     <li><a href="https://pvwatts.nlr.gov/" target="_blank" rel="noopener">PVWatts</a>
       <span>National Laboratory of the Rockies. A fuller calculator for your own address.</span></li>
   </ul>
