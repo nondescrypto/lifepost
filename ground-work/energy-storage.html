@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Energy Storage</title>
+<link rel="stylesheet" href="../infra/subpage.css?v=6">
+<script src="../infra/nav.js?v=29" defer></script>
+<link rel="stylesheet" href="../self-work/body/body.css">
+<style>
+  .jump{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;margin:0;padding:0}
+  .jump a{text-decoration:none;border-bottom:1px solid var(--hair)}.jump a:hover{border-color:var(--accent)}
+  .cell{margin:0 0 24px;border:1px solid var(--hair);background:var(--panel);padding:20px}
+  .cell svg{display:block;width:100%;max-width:640px;margin:0 auto;font-family:var(--sans);font-size:13px}
+  .cell text{fill:var(--paper)}.cell .dim{opacity:.6;font-size:11px}
+  .cell path{fill:none;stroke-width:2}.cell marker path{stroke:none}
+  .cell .n{fill:#33506b}.cell .p{fill:#4a3a2c}.cell .m{fill:#b9b4a8}.cell .j{stroke:var(--paper);stroke-dasharray:5 5;opacity:.6}
+  .cell .e{fill:#8fb8e0}.cell .h{fill:#e0a37f}.cell .sign,.cell .hs{fill:#0a0a0b;font-weight:700}
+  .cell .lamp{fill:rgba(209,162,78,.25);stroke:var(--gold);stroke-width:2}.cell .lx{stroke:var(--gold)}
+  @media (max-width:600px){.cell{padding:14px 8px}.cell svg{font-size:20px}.cell .dim{font-size:17px}}
+  .cell figcaption{text-align:center;font-size:.85rem;opacity:.7;margin-top:10px}
+  @media (max-width:700px){.tabs{position:static}.tabs button{padding:9px 12px;letter-spacing:.12em}}   /* too many rows to keep on screen */
+  .tabs .row{flex-basis:100%;height:0}   /* the basics sit above the kinds */
+  .cell .wire{stroke:#b9b4a8}.cell .thick{stroke-width:5}.cell .loop{fill:none;stroke:#c98a4b;stroke-width:4}
+  .split{display:flex;height:44px;margin:0 0 20px}
+  .split i{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:.9rem;color:#fff}
+  .calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px;border:1px solid var(--accent);padding:22px}
+  .cards + .cards,.cards + .flow{margin-top:20px}
+  .calc{align-items:end}
+  .calc label{font-size:.8rem;opacity:.9}
+  .calc input{display:block;box-sizing:border-box;width:100%;margin-top:6px;font:inherit;font-size:1rem;color:var(--paper);background:var(--black);border:1px solid var(--hair);padding:10px 12px}
+  .calc output{grid-column:1/-1;text-align:center;font-family:var(--serif);font-size:1.1rem}
+  .calc output b{display:block;font-weight:500;font-size:1.9rem;color:var(--accent)}
+</style>
+</head>
+<body class="ground">
+<nav class="wrap crumbs" aria-label="Breadcrumb"><a href="../index.html" class="crumb-home" aria-label="Home"><svg class="sun-mark" viewBox="0 0 20 20" width="1em" height="1em" aria-hidden="true" style="width:2.2em;height:2.2em;vertical-align:-.75em;overflow:visible"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="10" cy="10" r="2.6" fill="currentColor"/></svg></a> <span>/</span> <a href="index.html">Ground Work</a> <span>/</span> <a href="energy.html">Energy</a> <span>/</span> <span style="margin:0;opacity:.9">Energy Storage</span></nav>
+<header class="wrap page-head">
+  <h1>Energy Storage</h1>
+  <p class="lede">Keeping power for later: how batteries work, what they are made of, and what it takes to build one.</p>
+</header>
+<main class="wrap">
+  <div class="tabs" role="tablist" aria-label="Energy storage">
+    <button type="button" role="tab" data-view="basics" aria-controls="basics">Basics</button>
+    <button type="button" role="tab" data-view="choosing" aria-controls="choosing">Choosing</button>
+    <button type="button" role="tab" data-view="build" aria-controls="build">Build</button>
+    <span class="row" role="presentation"></span>
+    <button type="button" role="tab" data-view="lead" aria-controls="lead">Lead-Acid</button>
+    <button type="button" role="tab" data-view="lithium" aria-controls="lithium">Lithium</button>
+    <button type="button" role="tab" data-view="sodium" aria-controls="sodium">Sodium</button>
+    <button type="button" role="tab" data-view="nickel-iron" aria-controls="nickel-iron">Nickel-Iron</button>
+    <button type="button" role="tab" data-view="flow" aria-controls="flow">Flow and Air</button>
+    <button type="button" role="tab" data-view="beyond" aria-controls="beyond">Heat, Water, Motion</button>
+  </div>
+
+  <section class="panel" id="basics" role="tabpanel">
+  <h2 class="part" id="basics-big">The big picture</h2>
+  <p class="part-lede">A battery does not store electricity. It stores a chemical imbalance, and makes electricity as the imbalance settles.</p>
+  <ul class="jump"><li><a href="#basics-science">The science</a></li><li><a href="#basics-parts">The parts</a></li><li><a href="#basics-words">The words</a></li><li><a href="#basics-wear">Why they wear out</a></li></ul>
+  <h2 class="part" id="basics-science">The science</h2>
+  <p class="part-lede">One material wants to give electrons away. Another wants them. Keep them apart, and the only way across is through your wire.</p>
+  <figure class="cell">
+    <svg viewBox="8 8 624 304" role="img" aria-label="A zinc and a copper plate stand in electrolyte. Electrons leave the zinc, pass through a lamp and reach the copper, while ions move through the liquid.">
+      <defs><marker id="ba-e" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:#8fb8e0"/></marker><marker id="ba-i" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:#e0a37f"/></marker></defs>
+      <rect x="150" y="130" width="330" height="170" style="fill:#33506b"/><rect x="190" y="100" width="36" height="180" style="fill:#8d96a0"/><rect x="404" y="100" width="36" height="180" style="fill:#b9703f"/><path d="M208 100V46H280" style="stroke:#8fb8e0;marker-end:url(#ba-e)"/><circle cx="312" cy="46" r="22" class="lamp"/><path d="M297 31L327 61M327 31L297 61" class="lx"/><path d="M336 46H422V92" style="stroke:#8fb8e0;marker-end:url(#ba-e)"/><text x="196" y="60" text-anchor="end">electrons</text><text x="140" y="196" text-anchor="end">zinc (&minus;)</text><text x="490" y="196" text-anchor="start">copper (+)</text><path d="M240 200H392" style="stroke:#e0a37f;marker-end:url(#ba-i)"/><text x="316" y="186" text-anchor="middle">ions</text><text x="316" y="262" text-anchor="middle">electrolyte</text>
+    </svg>
+    <figcaption>The wire carries electrons. The liquid carries ions. Both paths are needed, or everything stops.</figcaption>
+  </figure>
+  <div class="cards four">
+    <section class="section"><h3>1. Give</h3><span class="who">Negative side (anode)</span>
+      <p>Atoms let go of electrons. This is called oxidation.</p></section>
+    <section class="section"><h3>2. Travel</h3><span class="who">The circuit</span>
+      <p>Electrons do the work on their way round.</p></section>
+    <section class="section"><h3>3. Receive</h3><span class="who">Positive side (cathode)</span>
+      <p>Electrons are taken in. This is called reduction.</p></section>
+    <section class="section"><h3>4. Balance</h3><span class="who">The electrolyte</span>
+      <p>Ions cross inside, so charge does not pile up.</p></section>
+  </div>
+  <div class="together"><h3>Charging</h3>
+    <p>Push electrons back the other way with a higher voltage, and in some materials the chemistry reverses. Those are rechargeable. In others it does not reverse cleanly, so never try to charge an ordinary disposable battery.</p>
+    <p><b>Voltage comes from the pair of materials.</b> Size does not change it. A bigger cell lasts longer, and more cells in a row give more volts. See <a href="power-generation.html#electricity">series and parallel</a>.</p></div>
+  <h2 class="part" id="basics-parts">The parts</h2>
+  <p class="part-lede">Nearly every battery has these five.</p>
+  <div class="scroll"><table><thead><tr><th>Part</th><th>Job</th><th>In a lithium cell</th></tr></thead><tbody>
+    <tr><td>Negative electrode</td><td>Gives electrons</td><td>Graphite on copper foil</td></tr>
+    <tr><td>Positive electrode</td><td>Takes electrons</td><td>Iron phosphate, or nickel with cobalt, on aluminium foil</td></tr>
+    <tr><td>Electrolyte</td><td>Carries ions, not electrons</td><td>A lithium salt in solvent</td></tr>
+    <tr><td>Separator</td><td>Keeps the sides from touching</td><td>Plastic film full of tiny holes</td></tr>
+    <tr><td>Case and terminals</td><td>Hold it and connect it</td><td>Steel, aluminium or pouch</td></tr>
+  </tbody></table></div>
+  <h2 class="part" id="basics-words">The words</h2>
+  <p class="part-lede">What the label is telling you.</p>
+  <div class="cards">
+    <section class="section"><h3>Capacity</h3><span class="who">Ah and kWh</span>
+      <p>Amp-hours times volts gives watt-hours. 100 Ah at 12.8 V is 1.28 kWh.</p></section>
+    <section class="section"><h3>Depth of discharge</h3><span class="who">How much you use</span>
+      <p>Using less each time makes most batteries last longer.</p></section>
+    <section class="section"><h3>Cycles</h3><span class="who">Full uses</span>
+      <p>Often counted until 80% of the capacity is left.</p></section>
+    <section class="section"><h3>C-rate</h3><span class="who">How fast</span>
+      <p>1C empties it in an hour. 0.2C takes five hours, and is gentler.</p></section>
+    <section class="section"><h3>Round trip</h3><span class="who">What you get back</span>
+      <p>Put in 10 kWh, get out 9: 90%.</p></section>
+    <section class="section"><h3>BMS</h3><span class="who">The guardian</span>
+      <p>Battery management system. Cuts off too much charge, discharge, current or heat.</p></section>
+  </div>
+  <h2 class="part" id="basics-wear">Why they wear out</h2>
+  <p class="part-lede">The same reactions, never perfectly reversed.</p>
+  <div class="cards">
+    <section class="section"><h3>Heat</h3><span class="who">The great ager</span>
+      <p>As a rule of thumb, ten degrees Celsius hotter can halve the life.</p></section>
+    <section class="section"><h3>Extremes</h3><span class="who">Too full, too empty</span>
+      <p>Lithium dislikes waiting at full. Lead dislikes waiting empty.</p></section>
+    <section class="section"><h3>Cold charging</h3><span class="who">Lithium below 0&deg;C</span>
+      <p>Metal can plate onto the graphite and damage the cell for good.</p></section>
+  </div>
+  <h3 class="sub">Sources</h3>
+  <ul class="refs">
+    <li><a href="https://en.wikipedia.org/wiki/Electric_battery" target="_blank" rel="noopener">Electric battery</a>
+      <span>Overview.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Galvanic_cell" target="_blank" rel="noopener">Galvanic cell</a>
+      <span>The zinc and copper cell.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Standard_electrode_potential_(data_page)" target="_blank" rel="noopener">Electrode potentials</a>
+      <span>Where each voltage comes from.</span></li>
+  </ul>
+  </section>
+
+  <section class="panel" id="choosing" role="tabpanel" hidden>
+  <h2 class="part" id="choosing-big">Choosing</h2>
+  <p class="part-lede">No battery is best at everything. Weight matters in a car, and hardly at all in a shed.</p>
+  <div class="scroll"><table><thead><tr><th>Kind</th><th>Wh per kg</th><th>Cycles</th><th>Round trip</th><th>Good for</th></tr></thead><tbody>
+    <tr><td><a href="#lead">Lead-acid</a></td><td>35&ndash;40</td><td>300&ndash;1,500</td><td>about 80%</td><td>Starting engines, cheap backup</td></tr>
+    <tr><td><a href="#lithium">Lithium iron phosphate</a></td><td>95&ndash;170</td><td>2,500&ndash;9,000</td><td>90&ndash;95%</td><td>Most homes today</td></tr>
+    <tr><td><a href="#lithium">Lithium nickel (NMC)</a></td><td>150&ndash;300</td><td>1,000&ndash;3,000</td><td>90&ndash;95%</td><td>Cars, phones, tools</td></tr>
+    <tr><td><a href="#sodium">Sodium-ion</a></td><td>75&ndash;200</td><td>Thousands</td><td>about 90%</td><td>Cold places, and soon homes</td></tr>
+    <tr><td><a href="#nickel-iron">Nickel-iron</a></td><td>19&ndash;25</td><td>30&ndash;50 years</td><td>under 65%</td><td>Those who think in decades</td></tr>
+    <tr><td><a href="#flow">Vanadium flow</a></td><td>10&ndash;20</td><td>12,000 or more</td><td>70&ndash;80%</td><td>Villages and grids</td></tr>
+  </tbody></table></div>
+  <p class="part-lede" style="margin-top:20px">Ranges are wide because makers test differently. Several come from sellers or from the makers themselves. Ask for the test conditions.</p>
+  <div class="together"><h3>The short answer</h3>
+    <p>For a home with solar, choose a certified lithium iron phosphate battery. It is the safest common lithium type, has no cobalt or nickel, and lasts many years.</p></div>
+  <h3 class="sub">How big?</h3>
+  <form class="calc" id="size-calc" onsubmit="return false">
+    <label>Use in a day (kWh)<input type="number" id="si-k" value="2" min="0.1" max="200" step="0.1"></label>
+    <label>Days without sun<input type="number" id="si-d" value="2" min="0.5" max="14" step="0.5"></label>
+    <label>Part you will use (%)<input type="number" id="si-u" value="80" min="20" max="100" step="5"></label>
+    <label>Inverter and wiring efficiency (%)<input type="number" id="si-e" value="90" min="50" max="100" step="1"></label>
+    <label>Battery voltage (V)<input type="number" id="si-v" value="51.2" min="12" max="800" step="0.1"></label>
+    <output for="si-k si-d si-u si-e si-v" id="si-out" aria-live="polite"></output>
+  </form>
+  <p class="part-lede" style="margin-top:20px">Use about 80% for lithium iron phosphate and 50% for lead-acid. Cutting what you use is nearly always cheaper than a bigger battery.</p>
+  <h3 class="sub">Where to put it</h3>
+  <div class="cards">
+    <section class="section"><h3>Temperate</h3><span class="who">10&ndash;25&deg;C is ideal</span>
+      <p>A garage, shed or utility room that does not freeze or bake.</p></section>
+    <section class="section"><h3>Away from sleep and exits</h3><span class="who">For any type</span>
+      <p>Never in a bedroom, under stairs or on the only way out.</p></section>
+    <section class="section"><h3>Dry and solid</h3><span class="who">On a firm surface</span>
+      <p>A 10 kWh lithium battery can weigh 100 kg.</p></section>
+  </div>
+  <h3 class="sub">Sources</h3>
+  <ul class="refs">
+    <li><a href="https://en.wikipedia.org/wiki/Lead%E2%80%93acid_battery" target="_blank" rel="noopener">Lead-acid battery</a></li>
+    <li><a href="https://en.wikipedia.org/wiki/Lithium_iron_phosphate_battery" target="_blank" rel="noopener">Lithium iron phosphate battery</a></li>
+    <li><a href="https://en.wikipedia.org/wiki/Vanadium_redox_battery" target="_blank" rel="noopener">Vanadium redox battery</a></li>
+    <li><a href="https://www.portlandiaelectric.supply/pages/battery-chemistry-comparison" target="_blank" rel="noopener">Chemistry comparison guide</a>
+      <span>A seller&rsquo;s table, for the cycle ranges.</span></li>
+  </ul>
+  </section>
+
+  <section class="panel" id="build" role="tabpanel" hidden>
+  <h2 class="part" id="build-big">What it takes to build one</h2>
+  <p class="part-lede">Three levels: a battery in an afternoon, a cell in a factory, and a pack for a home.</p>
+  <ul class="jump"><li><a href="#build-hand">By hand</a></li><li><a href="#build-factory">In a factory</a></li><li><a href="#build-pack">A home pack</a></li></ul>
+  <h2 class="part" id="build-hand">By hand</h2>
+  <p class="part-lede">Volta did this in about 1799, with metal discs and cloth soaked in brine. It is still the best way to understand batteries.</p>
+  <div class="cards four">
+    <section class="section"><h3>Copper</h3><span class="who">One per cell</span>
+      <p>Copper tape, pipe pieces or washers.</p></section>
+    <section class="section"><h3>Zinc</h3><span class="who">One per cell</span>
+      <p>Galvanised washers.</p></section>
+    <section class="section"><h3>Cardboard</h3><span class="who">Soaked</span>
+      <p>In salt water or vinegar. Damp, not dripping.</p></section>
+    <section class="section"><h3>A meter and an LED</h3><span class="who">To see it</span>
+      <p>A red LED needs about 2 volts.</p></section>
+  </div>
+  <div class="flow"><div class="node"><b>Copper</b>Start the stack</div><i></i><div class="node"><b>Damp cardboard</b>The electrolyte</div><i></i><div class="node"><b>Zinc</b>One cell, up to about a volt</div><i></i><div class="node"><b>Repeat</b>Copper straight onto zinc, five or six times</div><i></i><div class="node"><b>Connect</b>Long leg of the LED to the copper end</div></div>
+  <div class="together"><h3>What you learn</h3>
+    <p>The zinc is slowly used up. That is the fuel. The current is tiny because the surfaces are small and the electrolyte resists. Every battery improvement since has worked on those same things.</p>
+    <p><b>Try next.</b> Aluminium foil, a salty paper towel and activated charcoal make an aluminium-air cell, which breathes oxygen.</p>
+    <p><b>Safety.</b> Do not eat any food you used, since metal dissolves into it. Never open a bought battery for its parts.</p></div>
+  <h2 class="part" id="build-factory">In a factory</h2>
+  <p class="part-lede">A lithium cell cannot be made safely at home. It needs very pure materials, micrometre precision and air drier than any desert.</p>
+  <div class="flow"><div class="node"><b>Mix</b>Active powder, carbon and binder become a slurry</div><i></i><div class="node"><b>Coat and dry</b>Spread thinly on metal foil</div><i></i><div class="node"><b>Press and cut</b>Rollers squeeze it to an exact thickness</div><i></i><div class="node"><b>Stack or wind</b>With separator between, in a dry room</div><i></i><div class="node"><b>Fill and seal</b>Electrolyte goes in</div><i></i><div class="node"><b>Form and age</b>The first slow charges, then up to three weeks of rest and testing</div></div>
+  <div class="together"><h3>The energy it takes</h3>
+    <p>Studies of large factories put it at roughly 30 to 55 kWh to make one kWh of cells, before counting the mining and refining. Drying and the dry rooms use most of it. A home battery cycled daily passes that much energy through in a couple of months.</p></div>
+  <h3 class="sub">What goes in</h3>
+  <div class="scroll"><table><thead><tr><th>Material</th><th>Used in</th><th>Worth knowing</th></tr></thead><tbody>
+    <tr><td>Lithium</td><td>All lithium cells</td><td>Australian rock, South American brine and China. Batteries take about 88% of world use</td></tr>
+    <tr><td>Cobalt</td><td>NMC, not iron phosphate</td><td>About 73% came from the DR Congo in 2025. Part is dug by hand, with reports of child labour</td></tr>
+    <tr><td>Nickel</td><td>NMC, nickel-iron</td><td>Indonesian mining has cleared forest</td></tr>
+    <tr><td>Graphite</td><td>Most lithium cells</td><td>Mostly processed in China</td></tr>
+    <tr><td>Iron and phosphate</td><td>LFP</td><td>Plentiful. Phosphate is also needed for food</td></tr>
+    <tr><td>Lead</td><td>Lead-acid</td><td>Toxic, and recycled better than almost anything</td></tr>
+    <tr><td>Vanadium</td><td>Flow batteries</td><td>Costly, but the liquid can be used again and again</td></tr>
+  </tbody></table></div>
+  <h2 class="part" id="build-pack">A home pack</h2>
+  <p class="part-lede">You buy finished cells and join them. People do this well, and people have burned down sheds. Start with a small 12 volt pack and a mentor, or buy a certified one.</p>
+  <div class="scroll"><table><thead><tr><th>Part</th><th>Why</th><th>Look for</th></tr></thead><tbody>
+    <tr><td>LFP prismatic cells</td><td>The store</td><td>Same batch, matched, from a seller who shows test reports</td></tr>
+    <tr><td>BMS</td><td>Guards every cell</td><td>Right cell count, current to spare, low-temperature cut-off</td></tr>
+    <tr><td>Main fuse</td><td>Stops a short circuit</td><td>Able to break thousands of amps. Class T is the usual choice, next to the positive terminal</td></tr>
+    <tr><td>Busbars and cable</td><td>Carry the current</td><td>Sized for the fuse, bolts set with a torque wrench</td></tr>
+    <tr><td>Fixture</td><td>Holds the cells</td><td>Insulation between cells, and the pressure the cell maker asks for</td></tr>
+    <tr><td>Disconnect and box</td><td>Control and shelter</td><td>Non-flammable, and no loose metal near terminals</td></tr>
+  </tbody></table></div>
+  <p class="part-lede" style="margin-top:20px">Four cells in series make 12.8 V, eight make 25.6 V and sixteen make 51.2 V. Sixteen cells of 280 Ah hold about 14 kWh.</p>
+  <div class="flow"><div class="node"><b>Check</b>Voltage and resistance of each cell. Reject swollen ones</div><i></i><div class="node"><b>Balance</b>Bring every cell to the same full voltage, with a proper supply that is never left alone</div><i></i><div class="node"><b>Assemble</b>One connection at a time, with insulated tools</div><i></i><div class="node"><b>Wire the BMS</b>Exactly in the maker&rsquo;s order</div><i></i><div class="node"><b>Test</b>Every protection, at low current, outdoors</div><i></i><div class="node"><b>Inspect</b>Have a qualified person check it before it meets a house</div></div>
+  <div class="together"><h3>Safety</h3>
+    <p><b>A pack cannot be switched off.</b> The cells are always live. A dropped spanner can weld itself in place and spray molten metal. Remove rings and watches, wear eye protection, cover terminals, and work on one at a time.</p>
+    <p><b>Fire.</b> LFP resists thermal runaway better than other lithium types, but it can still vent toxic, flammable gas. If a battery hisses, swells or smokes, get out, stay out and call the fire service.</p>
+    <p><b>Rules.</b> Home-built packs may break local code or void insurance. Ask first. In the US, ask about UL 9540 and NFPA 855.</p>
+    <p><b>Avoid</b> packs made from salvaged laptop cells. Their history is unknown, and they burn far more readily.</p></div>
+  <h3 class="sub">Sources</h3>
+  <ul class="refs">
+    <li><a href="https://en.wikipedia.org/wiki/Voltaic_pile" target="_blank" rel="noopener">Voltaic pile</a>
+      <span>Volta&rsquo;s first battery.</span></li>
+    <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8050716" target="_blank" rel="noopener">Lithium-ion manufacturing</a>
+      <span>A review of each step and its energy.</span></li>
+    <li><a href="https://www.ffb.fraunhofer.de/en/Events/skill---scale-up/Manufacturing_Chemistry_Battery_Cell.html" target="_blank" rel="noopener">How a cell is produced</a>
+      <span>Fraunhofer.</span></li>
+    <li><a href="https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-lithium.pdf" target="_blank" rel="noopener">Lithium, 2026</a>
+      <span>US Geological Survey.</span></li>
+    <li><a href="https://www.cobaltinstitute.org/wp-content/uploads/2026/05/Cobalt-Market-Report-2025.pdf" target="_blank" rel="noopener">Cobalt market report 2025</a>
+      <span>Cobalt Institute, an industry body.</span></li>
+    <li><a href="https://www.eesi.org/files/FactSheet_CriticalMinerals_Cobalt.pdf" target="_blank" rel="noopener">Cobalt fact sheet</a>
+      <span>Environmental and Energy Study Institute.</span></li>
+    <li><a href="https://www.diysolarforum.com/ewr-carta/handbook/" target="_blank" rel="noopener">DIY solar handbook</a>
+      <span>Community knowledge. Check it against makers&rsquo; manuals.</span></li>
+  </ul>
+  </section>
+
+  <section class="panel" id="lead" role="tabpanel" hidden>
+  <h2 class="part" id="lead-big">Lead-acid</h2>
+  <p class="part-lede">From 1859, and still under the bonnet of most cars.</p>
+  <div class="cards">
+    <section class="section"><h3>Negative</h3><span class="who">Spongy lead</span>
+      <p>Becomes lead sulphate as it discharges.</p></section>
+    <section class="section"><h3>Positive</h3><span class="who">Lead dioxide</span>
+      <p>Becomes lead sulphate too.</p></section>
+    <section class="section"><h3>Electrolyte</h3><span class="who">Sulphuric acid</span>
+      <p>It is used up as the battery empties, so its density shows the charge.</p></section>
+  </div>
+  <p class="part-lede" style="margin-top:20px">About 2.1 volts a cell. Six cells make 12 volts.</p>
+  <h3 class="sub">What it takes to build</h3>
+  <p class="part-lede">Cast lead grids, pressed with lead oxide paste, cured, stacked with separators and filled with acid. The factory is simple beside a lithium one, but lead dust and acid make it dangerous to do at home.</p>
+  <h3 class="sub">Living with it</h3>
+  <div class="scroll"><table><thead><tr><th>Type</th><th>Life</th><th>Care</th></tr></thead><tbody>
+    <tr><td>Flooded</td><td>3&ndash;7 years</td><td>Top up with distilled water, in moving air</td></tr>
+    <tr><td>AGM and gel (sealed)</td><td>3&ndash;8 years</td><td>No watering. Needs the right charge voltage</td></tr>
+    <tr><td>Deep-cycle</td><td>5&ndash;10 years, well kept</td><td>Use about half, then refill fully</td></tr>
+  </tbody></table></div>
+  <div class="together"><h3>Care and ending</h3>
+    <p>Recharge it soon. Left empty, hard crystals of sulphate form and it dies. Charging gives off hydrogen, so ventilate and keep sparks away. Wear goggles.</p>
+    <p><b>Recycling.</b> Industry studies put US recycling at about 98 to 99%, the best of any battery. Where it is done informally, lead has poisoned whole neighbourhoods, so use a proper collector.</p></div>
+  <h3 class="sub">Sources</h3>
+  <ul class="refs">
+    <li><a href="https://en.wikipedia.org/wiki/Lead%E2%80%93acid_battery" target="_blank" rel="noopener">Lead-acid battery</a>
+      <span>Chemistry and figures.</span></li>
+    <li><a href="https://www.epa.gov/system/files/documents/2026-05/battery-collection-best-practices-report-to-congress_508.pdf" target="_blank" rel="noopener">Battery collection report</a>
+      <span>US EPA, 2026.</span></li>
+  </ul>
+  </section>
+
+  <section class="panel" id="lithium" role="tabpanel" hidden>
+  <h2 class="part" id="lithium-big">Lithium-ion</h2>
+  <p class="part-lede">Sold since 1991, and honoured with the 2019 Nobel Prize in Chemistry.</p>
+  <figure class="cell">
+    <svg viewBox="8 8 624 304" role="img" aria-label="Lithium ions move between layers of graphite and a metal oxide or phosphate, while electrons pass through the outside circuit.">
+      <defs><marker id="li-e" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:#8fb8e0"/></marker><marker id="li-i" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:#e0a37f"/></marker></defs>
+      <path d="M110 130H240" style="stroke:#8b867c;stroke-width:7"/><path d="M110 166H240" style="stroke:#8b867c;stroke-width:7"/><path d="M110 202H240" style="stroke:#8b867c;stroke-width:7"/><path d="M110 238H240" style="stroke:#8b867c;stroke-width:7"/><path d="M390 130H520" style="stroke:#7c9a6a;stroke-width:7"/><path d="M390 166H520" style="stroke:#7c9a6a;stroke-width:7"/><path d="M390 202H520" style="stroke:#7c9a6a;stroke-width:7"/><path d="M390 238H520" style="stroke:#7c9a6a;stroke-width:7"/><path d="M315 112V256" style="stroke:#f2ecdc;stroke-dasharray:6 6;opacity:.7"/><circle cx="140" cy="148" r="8" class="h"/><circle cx="180" cy="184" r="8" class="h"/><circle cx="150" cy="220" r="8" class="h"/><circle cx="420" cy="148" r="8" class="h"/><circle cx="470" cy="220" r="8" class="h"/><path d="M250 184H380" style="stroke:#e0a37f;marker-end:url(#li-i)"/><text x="262" y="172" text-anchor="start">Li+</text><path d="M175 118V46H280" style="stroke:#8fb8e0;marker-end:url(#li-e)"/><circle cx="312" cy="46" r="22" class="lamp"/><path d="M297 31L327 61M327 31L297 61" class="lx"/><path d="M336 46H455V118" style="stroke:#8fb8e0;marker-end:url(#li-e)"/><text x="166" y="66" text-anchor="end">electrons</text><text x="175" y="280" text-anchor="middle">graphite (&minus;)</text><text x="455" y="280" text-anchor="middle">cathode (+)</text><text x="315" y="304" text-anchor="middle">separator</text>
+    </svg>
+    <figcaption>Discharging. The ions slip out from between the layers of one side and into the other. Charging sends them back, like a rocking chair.</figcaption>
+  </figure>
+  <div class="cards">
+    <section class="section"><h3>LFP</h3><span class="who">Iron phosphate, 3.2 V</span>
+      <p>Long life, calmer in a fault, no cobalt. Heavier. The choice for homes.</p></section>
+    <section class="section"><h3>NMC and NCA</h3><span class="who">Nickel, 3.6&ndash;3.7 V</span>
+      <p>Lighter for the same energy. Can burn fiercely.</p></section>
+    <section class="section"><h3>LTO</h3><span class="who">Titanate, 2.3 V</span>
+      <p>Very long life, charges fast and in the cold. Costly and bulky.</p></section>
+  </div>
+  <div class="together"><h3>Solid-state</h3>
+    <p>Replaces the liquid with a solid, for more energy and perhaps more safety. As of early 2026 it had not reached the market at scale.</p></div>
+  <h3 class="sub">What it takes to build</h3>
+  <p class="part-lede">A factory for the cells. Cells, a BMS and care for a pack. See <a href="#build">Build</a>.</p>
+  <h3 class="sub">Living with it</h3>
+  <div class="scroll"><table><thead><tr><th>Do</th><th>Why</th></tr></thead><tbody>
+    <tr><td>Keep it mostly between 20 and 80% if you can</td><td>Less strain</td></tr>
+    <tr><td>Let LFP reach full now and then</td><td>The BMS needs it to balance and to count</td></tr>
+    <tr><td>Never charge below 0&deg;C unless it has a heater</td><td>Permanent damage</td></tr>
+    <tr><td>Use the right charger</td><td>Overcharging can start a fire</td></tr>
+  </tbody></table></div>
+  <div class="together"><h3>Ending</h3>
+    <p><b>Second life.</b> Many car batteries keep useful capacity for years of gentler work.</p>
+    <p><b>Recycling.</b> Good plants report recovering around 95% of the lithium, nickel and cobalt that reaches them. Much never arrives: the EPA assumes the US rate is low. LFP pays less, because it lacks nickel and cobalt.</p>
+    <p>Never put one in household rubbish. Crushed cells start fires in trucks and sorting plants. Tape the terminals and take it to a collection point.</p></div>
+  <h3 class="sub">Sources</h3>
+  <ul class="refs">
+    <li><a href="https://en.wikipedia.org/wiki/Lithium-ion_battery" target="_blank" rel="noopener">Lithium-ion battery</a>
+      <span>History, chemistry and safety.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Lithium_iron_phosphate_battery" target="_blank" rel="noopener">Lithium iron phosphate battery</a>
+      <span>LFP in detail.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Thermal_runaway" target="_blank" rel="noopener">Thermal runaway</a>
+      <span>How battery fires feed themselves.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Solid-state_battery" target="_blank" rel="noopener">Solid-state battery</a>
+      <span>Where it stands.</span></li>
+    <li><a href="https://www.epa.gov/recycle/used-lithium-ion-batteries" target="_blank" rel="noopener">Used lithium-ion batteries</a>
+      <span>US EPA. How to dispose of them.</span></li>
+  </ul>
+  </section>
+
+  <section class="panel" id="sodium" role="tabpanel" hidden>
+  <h2 class="part" id="sodium-big">Sodium-ion</h2>
+  <p class="part-lede">The same rocking chair, with an element found in salt.</p>
+  <div class="cards">
+    <section class="section"><h3>Negative</h3><span class="who">Hard carbon</span>
+      <p>Sodium ions do not fit well in graphite.</p></section>
+    <section class="section"><h3>Positive</h3><span class="who">Oxides or Prussian white</span>
+      <p>Often with no cobalt or nickel. Prussian white is a cousin of the blue pigment.</p></section>
+    <section class="section"><h3>Foil</h3><span class="who">Aluminium on both sides</span>
+      <p>Copper is not needed, which saves money.</p></section>
+  </div>
+  <p class="part-lede" style="margin-top:20px">About 3 volts a cell. It can usually be emptied fully for shipping, and works better in the cold than LFP.</p>
+  <h3 class="sub">What it takes to build</h3>
+  <p class="part-lede">Nearly the same machines as lithium-ion, which is why it has grown so quickly. It still needs a factory.</p>
+  <h3 class="sub">Living with it</h3>
+  <div class="together"><h3>Where it stands</h3>
+    <p>CATL, the largest battery maker, reports cells of up to 175 Wh per kg and planned large-scale use in 2026. Claims of 15,000 cycles and lower cost come from makers and have yet to be proven in the field.</p>
+    <p><b>For a home.</b> Check that the inverter accepts its wide voltage swing. Otherwise treat it with the same respect as lithium, since the electrolyte can still burn.</p>
+    <p><b>Ending.</b> Little of value inside, so recycling may need rules or fees to pay for it.</p></div>
+  <h3 class="sub">Sources</h3>
+  <ul class="refs">
+    <li><a href="https://en.wikipedia.org/wiki/Sodium-ion_battery" target="_blank" rel="noopener">Sodium-ion battery</a>
+      <span>Materials and history.</span></li>
+    <li><a href="https://carnewschina.com/2025/12/28/catl-confirms-2026-large-scale-sodium-ion-battery-deployment-in-multiple-sectors/" target="_blank" rel="noopener">CATL&rsquo;s 2026 plans</a>
+      <span>CarNewsChina. Company claims.</span></li>
+  </ul>
+  </section>
+
+  <section class="panel" id="nickel-iron" role="tabpanel" hidden>
+  <h2 class="part" id="nickel-iron-big">Nickel-iron</h2>
+  <p class="part-lede">Developed by Jungner and Edison around 1900. Some old cells still work.</p>
+  <div class="cards">
+    <section class="section"><h3>Negative</h3><span class="who">Iron</span>
+      <p>Turns to iron hydroxide.</p></section>
+    <section class="section"><h3>Positive</h3><span class="who">Nickel oxide-hydroxide</span>
+      <p>Turns to nickel hydroxide.</p></section>
+    <section class="section"><h3>Electrolyte</h3><span class="who">Potassium hydroxide</span>
+      <p>Strongly alkaline. It carries ions and is not used up.</p></section>
+  </div>
+  <p class="part-lede" style="margin-top:20px">About 1.2 volts a cell, so ten make a 12 volt battery.</p>
+  <h3 class="sub">What it takes to build</h3>
+  <p class="part-lede">Of the rechargeable types here, the closest to a workshop build: plates, separators and a caustic liquid. Experimenters have made small ones. Lye burns skin and eyes, and nickel compounds can cause cancer, so it is work for a proper lab.</p>
+  <h3 class="sub">Living with it</h3>
+  <div class="together"><h3>The bargain</h3>
+    <p><b>For.</b> 30 to 50 years. It forgives deep discharge, overcharge and neglect. No lead, cobalt or lithium.</p>
+    <p><b>Against.</b> Gives back less than 65% of what you put in, loses 20 to 30% a month standing idle, is heavy and costly, and needs water often. It gives off hydrogen as it charges, so it needs real ventilation.</p>
+    <p><b>Ending.</b> The electrolyte can be renewed, and steel and nickel are recyclable.</p></div>
+  <p class="part-lede" style="margin-top:20px"><b>Its cousins.</b> Nickel-cadmium is tough but toxic. Nickel-metal hydride is the safe, familiar rechargeable AA, and a good first choice for small things.</p>
+  <h3 class="sub">Sources</h3>
+  <ul class="refs">
+    <li><a href="https://en.wikipedia.org/wiki/Nickel%E2%80%93iron_battery" target="_blank" rel="noopener">Nickel-iron battery</a>
+      <span>Figures and history.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Nickel%E2%80%93metal_hydride_battery" target="_blank" rel="noopener">Nickel-metal hydride battery</a>
+      <span>The rechargeable AA.</span></li>
+  </ul>
+  </section>
+
+  <section class="panel" id="flow" role="tabpanel" hidden>
+  <h2 class="part" id="flow-big">Flow and air</h2>
+  <p class="part-lede">Two ways to store a great deal: keep the energy in tanks, or borrow half the battery from the air.</p>
+  <figure class="cell">
+    <svg viewBox="8 8 624 270" role="img" aria-label="Two tanks of liquid are pumped through a cell on either side of a membrane.">
+      <defs><marker id="fl-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:#8fb8e0"/></marker><marker id="fl-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:#e0a37f"/></marker></defs>
+      <rect x="30" y="60" width="130" height="170" rx="5" style="fill:#4d4468"/><text x="95.0" y="151.0" text-anchor="middle">tank &minus;</text><rect x="480" y="60" width="130" height="170" rx="5" style="fill:#7a5a2c"/><text x="545.0" y="151.0" text-anchor="middle">tank +</text><rect x="262" y="70" width="50" height="150" style="fill:#4d4468"/><rect x="328" y="70" width="50" height="150" style="fill:#7a5a2c"/><path d="M320 64V226" style="stroke:#f2ecdc;stroke-dasharray:6 6"/><path d="M160 100H254" style="stroke:#8fb8e0;marker-end:url(#fl-a)"/><path d="M262 196H168" style="stroke:#8fb8e0;marker-end:url(#fl-a)"/><path d="M480 100H386" style="stroke:#e0a37f;marker-end:url(#fl-b)"/><path d="M378 196H472" style="stroke:#e0a37f;marker-end:url(#fl-b)"/><text x="320" y="50" text-anchor="middle">cell</text><text x="320" y="256" text-anchor="middle">membrane</text><text x="210" y="90" text-anchor="middle">pump</text><text x="430" y="90" text-anchor="middle">pump</text>
+    </svg>
+    <figcaption>A flow battery. Bigger tanks hold more energy. A bigger cell gives more power.</figcaption>
+  </figure>
+  <div class="cards">
+    <section class="section"><h3>Vanadium flow</h3><span class="who">One metal, four charges</span>
+      <p>The same element on both sides, so leaks across the membrane can be put right. 20 years or more.</p></section>
+    <section class="section"><h3>Iron-air</h3><span class="who">Rusting, reversed</span>
+      <p>Breathes in oxygen and rusts to discharge. Form Energy aims for 100 hours. Its first utility pilot, in Minnesota, was being delivered in 2026.</p></section>
+    <section class="section"><h3>Zinc-air</h3><span class="who">Hearing aids</span>
+      <p>Very light, as the air is free. Hard to recharge.</p></section>
+  </div>
+  <h3 class="sub">What it takes to build</h3>
+  <p class="part-lede">Tanks, pumps, a membrane, carbon felt and control electronics. Hobbyists make small zinc-iodide or iron flow cells to learn. Vanadium runs in strong acid, and leaks are the constant trouble.</p>
+  <h3 class="sub">Living with it</h3>
+  <div class="together"><h3>In practice</h3>
+    <p><b>For.</b> Vanadium flow does not burn, and holds its capacity for thousands of cycles. Iron and air are cheap and plentiful.</p>
+    <p><b>Against.</b> Bulky, with pumps to maintain. Vanadium gives back about 70 to 80%. Iron-air is thought to return less than half, which is acceptable only when power is cheap and the wait is long.</p>
+    <p><b>For a home.</b> Rarely. For a village or a neighbourhood, worth a look.</p></div>
+  <h3 class="sub">Sources</h3>
+  <ul class="refs">
+    <li><a href="https://en.wikipedia.org/wiki/Flow_battery" target="_blank" rel="noopener">Flow battery</a>
+      <span>Types and principles.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Vanadium_redox_battery" target="_blank" rel="noopener">Vanadium redox battery</a>
+      <span>Figures.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Iron%E2%80%93air_battery" target="_blank" rel="noopener">Metal-air batteries</a>
+      <span>Iron, zinc and others.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Form_Energy" target="_blank" rel="noopener">Form Energy</a>
+      <span>The iron-air company.</span></li>
+  </ul>
+  </section>
+
+  <section class="panel" id="beyond" role="tabpanel" hidden>
+  <h2 class="part" id="beyond-big">Heat, water and motion</h2>
+  <p class="part-lede">Chemistry is one medium. Anything you can heat, lift, squeeze or spin can hold energy too.</p>
+  <ul class="jump"><li><a href="#beyond-heat">Heat</a></li><li><a href="#beyond-water">Water and weight</a></li><li><a href="#beyond-motion">Motion and air</a></li><li><a href="#beyond-field">Electric field</a></li><li><a href="#beyond-life">Life</a></li></ul>
+  <h2 class="part" id="beyond-heat">Heat</h2>
+  <p class="part-lede">If you need warmth in the end, store warmth. It is the cheapest storage most homes can have.</p>
+  <div class="scroll"><table><thead><tr><th>Medium</th><th>Holds about</th><th>At home</th></tr></thead><tbody>
+    <tr><td>Hot water</td><td>9 kWh in 200 litres warmed by 40&deg;C</td><td>Run the tank heater from midday solar</td></tr>
+    <tr><td>Stone, brick, cob</td><td>About a fifth as much as water, by weight</td><td>A thick bench, wall or floor in the sun</td></tr>
+    <tr><td>Sand</td><td>Can go far hotter than water</td><td>A town in Finland heats homes from 100 MWh of crushed stone</td></tr>
+    <tr><td>Ice</td><td>93 kWh in a tonne, as it melts</td><td>Make ice by day, stay cool by night</td></tr>
+    <tr><td>Wax and salts</td><td>Melt at a chosen temperature</td><td>Panels and heat packs</td></tr>
+  </tbody></table></div>
+  <div class="together"><h3>What it takes to build</h3>
+    <p>An insulated tank or a mass, something to heat it and a way to move the heat. <b>Safety:</b> a sealed water tank can explode without its pressure and temperature relief valve. Store water at 60&deg;C against legionella, and fit a mixing valve against scalds.</p></div>
+  <h2 class="part" id="beyond-water">Water and weight</h2>
+  <p class="part-lede">Lift something now, let it down later.</p>
+  <div class="cards">
+    <section class="section"><h3>Pumped hydro</h3><span class="who">The giant</span>
+      <p>Over 90% of the world&rsquo;s long-duration storage. Gives back 70&ndash;80%.</p></section>
+    <section class="section"><h3>Why not at home?</h3><span class="who">Do the sum</span>
+      <p>A cubic metre of water raised 10 metres holds just 0.027 kWh. A phone holds about half that.</p></section>
+    <section class="section"><h3>What does work</h3><span class="who">A high tank</span>
+      <p>Pump water up while the sun shines, and let gravity water the garden. Store the water, not the power.</p></section>
+  </div>
+  <h2 class="part" id="beyond-motion">Motion and air</h2>
+  <p class="part-lede">Fast in, fast out.</p>
+  <div class="cards">
+    <section class="section"><h3>Flywheel</h3><span class="who">Up to about 85&ndash;90%</span>
+      <p>A heavy wheel in a vacuum. Good for seconds and minutes. A burst wheel is like a bomb, so not a home project.</p></section>
+    <section class="section"><h3>Compressed air</h3><span class="who">Up to about 70%</span>
+      <p>Squeezing air makes heat, and efficiency depends on keeping it. Salt caverns suit it best. Small tanks waste most of it.</p></section>
+    <section class="section"><h3>Springs</h3><span class="who">Tiny</span>
+      <p>Clocks and crank radios.</p></section>
+  </div>
+  <h2 class="part" id="beyond-field">Electric field</h2>
+  <p class="part-lede">A supercapacitor holds charge on the surface of very porous carbon, with almost no chemistry.</p>
+  <div class="cards">
+    <section class="section"><h3>Strength</h3><span class="who">Speed and long life</span>
+      <p>Seconds to charge, and up to a million cycles.</p></section>
+    <section class="section"><h3>Weakness</h3><span class="who">Little energy</span>
+      <p>Usually under 10 Wh per kg, and it leaks away.</p></section>
+    <section class="section"><h3>Build</h3><span class="who">Try it small</span>
+      <p>Activated charcoal, salt water, foil and paper make a weak one.</p></section>
+  </div>
+  <h2 class="part" id="beyond-life">Life</h2>
+  <p class="part-lede">The oldest storage of all.</p>
+  <div class="together"><h3>Wood, seed and soil</h3>
+    <p>A kilogram of dry wood holds about 4 to 5 kWh of heat, many times any battery, and keeps for years. Fuels are storage too: see <a href="power-generation.html#hydrogen">hydrogen</a> and <a href="power-generation.html#more-biogas">biogas</a>. A full larder and a warm, well-insulated house are batteries of a kind.</p></div>
+  <h3 class="sub">Sources</h3>
+  <ul class="refs">
+    <li><a href="https://en.wikipedia.org/wiki/Thermal_energy_storage" target="_blank" rel="noopener">Thermal energy storage</a>
+      <span>Water, stone, salts and ice.</span></li>
+    <li><a href="https://www.euronews.com/2025/06/15/sand-batteries-could-be-key-breakthrough-in-storing-solar-and-wind-energy-year-round" target="_blank" rel="noopener">Finland&rsquo;s sand battery</a>
+      <span>Euronews, 2025.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Pumped-storage_hydroelectricity" target="_blank" rel="noopener">Pumped-storage hydroelectricity</a>
+      <span>The world's largest store.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Flywheel_energy_storage" target="_blank" rel="noopener">Flywheel energy storage</a>
+      <span>Spinning mass.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Compressed-air_energy_storage" target="_blank" rel="noopener">Compressed-air energy storage</a>
+      <span>Caverns and heat.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Supercapacitor" target="_blank" rel="noopener">Supercapacitor</a>
+      <span>Charge on carbon.</span></li>
+  </ul>
+  </section>
+</main>
+<footer class="wrap"><a href="../index.html" aria-label="Back to home">&larr; <svg class="sun-mark" viewBox="0 0 20 20" width="1em" height="1em" aria-hidden="true" style="width:2.2em;height:2.2em;vertical-align:-.75em;overflow:visible"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="10" cy="10" r="2.6" fill="currentColor"/></svg></a></footer>
+<script src="../self-work/body/tabs.js"></script>
+<script>
+/* Battery size: daily use x days, divided by the part used and by what the inverter passes on */
+(() => {
+  const $ = id => document.getElementById(id), ids = ['si-k', 'si-d', 'si-u', 'si-e', 'si-v'];
+  function run(){
+    const [k, d, u, e, v] = ids.map(id => parseFloat($(id).value));
+    if (![k, d, u, e, v].every(isFinite) || Math.min(k, d, u, e, v) <= 0 || u > 100 || e > 100) { $('si-out').textContent = 'Fill in all five numbers.'; return; }
+    const kwh = k * d / (u / 100) / (e / 100);
+    $('si-out').innerHTML = `<b>about ${kwh.toFixed(kwh < 10 ? 1 : 0)} kWh</b>That is ${Math.round(kwh * 1000 / v).toLocaleString('en-US')} Ah at ${v} volts.`;
+  }
+  ids.forEach(id => $(id).addEventListener('input', run));
+  run();
+})();
+</script>
+</body>
+</html>
