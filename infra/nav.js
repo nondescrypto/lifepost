@@ -21,7 +21,7 @@
         ['Enneagram', 'self-work/enneagram.html'], ['Tarot', 'self-work/tarot.html']]}
     ]},
     {name: 'Ground Work', href: 'ground-work/index.html', accent: '#7c9a6a', groups: [
-      {name: 'Energy', href: 'ground-work/energy.html', items: [['Power generation', 'ground-work/power-generation.html'], ['Energy storage', 'ground-work/energy-storage.html'], ['Heat', 'ground-work/heat.html'], ['System design', 'ground-work/system-design.html']]},
+      {name: 'Energy', href: 'ground-work/energy.html', button: ['System Design', 'ground-work/system-design.html'], items: [['Power generation', 'ground-work/power-generation.html'], ['Energy storage', 'ground-work/energy-storage.html'], ['Heat', 'ground-work/heat.html']]},
       {name: 'Land', href: 'ground-work/land.html', items: [['Water', 'ground-work/land.html#water'], ['Food', 'ground-work/land.html#food'], ['Regeneration', 'ground-work/land.html#regeneration']]},
       {name: 'Shelter', href: 'ground-work/shelter.html', items: [['Modest living', 'ground-work/shelter.html#modest-living'], ['Village design', 'ground-work/shelter.html#village-design'], ['Materials', 'ground-work/shelter.html#materials']]}
     ]},
