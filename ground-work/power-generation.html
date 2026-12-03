@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Power Generation</title>
+<link rel="stylesheet" href="../infra/subpage.css?v=6">
+<script src="../infra/nav.js?v=28" defer></script>
+<link rel="stylesheet" href="../self-work/body/body.css">
+<style>
+  .jump{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;margin:0;padding:0}
+  .jump a{text-decoration:none;border-bottom:1px solid var(--hair)}.jump a:hover{border-color:var(--accent)}
+  .cell{margin:0 0 24px;border:1px solid var(--hair);background:var(--panel);padding:20px}
+  .cell svg{display:block;width:100%;max-width:640px;margin:0 auto;font-family:var(--sans);font-size:13px}
+  .cell text{fill:var(--paper)}.cell .dim{opacity:.6;font-size:11px}
+  .cell path{fill:none;stroke-width:2}.cell marker path{stroke:none}
+  .cell .sun path{stroke:var(--gold);marker-end:url(#a-sun)}
+  .cell .n{fill:#33506b}.cell .p{fill:#4a3a2c}.cell .m{fill:#b9b4a8}.cell .j{stroke:var(--paper);stroke-dasharray:5 5;opacity:.6}
+  .cell .e{fill:#8fb8e0}.cell .h{fill:#e0a37f}.cell .sign,.cell .hs{fill:#0a0a0b;font-weight:700}
+  .cell .ea{stroke:#8fb8e0;marker-end:url(#a-e)}.cell .ha{stroke:#e0a37f;marker-end:url(#a-h)}
+  .cell .lamp{fill:rgba(209,162,78,.25);stroke:var(--gold);stroke-width:2}.cell .lx{stroke:var(--gold)}
+  @media (max-width:600px){.cell{padding:14px 8px}.cell svg{font-size:20px}.cell .dim{font-size:17px}}
+  .cell figcaption{text-align:center;font-size:.85rem;opacity:.7;margin-top:10px}
+  .calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px;border:1px solid var(--accent);padding:22px}
+  .calc label{font-size:.8rem;opacity:.9}
+  .calc input{display:block;box-sizing:border-box;width:100%;margin-top:6px;font:inherit;font-size:1rem;color:var(--paper);background:var(--black);border:1px solid var(--hair);padding:10px 12px}
+  .calc output{grid-column:1/-1;text-align:center;font-family:var(--serif);font-size:1.1rem}
+  .calc output b{display:block;font-weight:500;font-size:1.9rem;color:var(--accent)}
+</style>
+</head>
+<body class="ground">
+<nav class="wrap crumbs" aria-label="Breadcrumb"><a href="../index.html" class="crumb-home" aria-label="Home"><svg class="sun-mark" viewBox="0 0 20 20" width="1em" height="1em" aria-hidden="true" style="width:2.2em;height:2.2em;vertical-align:-.75em;overflow:visible"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="10" cy="10" r="2.6" fill="currentColor"/></svg></a> <span>/</span> <a href="index.html">Ground Work</a> <span>/</span> <a href="energy.html">Energy</a> <span>/</span> <span style="margin:0;opacity:.9">Power Generation</span></nav>
+<header class="wrap page-head">
+  <h1>Power Generation</h1>
+  <p class="lede">Making your own electricity from what the place you live provides.</p>
+</header>
+<main class="wrap">
+  <div class="tabs" role="tablist" aria-label="Power generation">
+    <button type="button" role="tab" data-view="solar" aria-controls="solar">Solar</button>
+    <button type="button" role="tab" data-view="wind" aria-controls="wind">Wind</button>
+    <button type="button" role="tab" data-view="hydro" aria-controls="hydro">Hydro</button>
+    <button type="button" role="tab" data-view="more" aria-controls="more">More</button>
+  </div>
+
+  <section class="panel" id="solar" role="tabpanel">
+  <h2 class="part" id="solar-big">The big picture</h2>
+  <p class="part-lede">More energy reaches the Earth from the sun in a couple of hours than humanity uses in a year. A panel turns a little of it into electricity, with no moving parts.</p>
+  <ul class="jump"><li><a href="#solar-science">The science</a></li><li><a href="#solar-system">How it works</a></li><li><a href="#solar-materials">Materials</a></li><li><a href="#solar-life">Lifespan</a></li><li><a href="#solar-recycling">Recycling</a></li><li><a href="#solar-yard">In your yard</a></li></ul>
+  <h2 class="part" id="solar-science">The science</h2>
+  <p class="part-lede">The photovoltaic effect: light frees electrons, and a built-in electric field gives them a direction.</p>
+  <figure class="cell">
+    <svg viewBox="8 10 624 292" role="img" aria-label="A solar cell in cross-section. Light frees an electron near the junction. The electron leaves from the top, passes through a lamp and returns at the bottom.">
+      <defs><marker id="a-sun" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:#d1a24e"/></marker><marker id="a-e" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:#8fb8e0"/></marker><marker id="a-h" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:#e0a37f"/></marker></defs>
+      <text x="60" y="40" text-anchor="end">Light</text>
+      <rect x="60" y="100" width="360" height="50" class="n"/><rect x="60" y="150" width="360" height="110" class="p"/>
+      <path d="M60 150H420" class="j"/>
+      <rect x="60" y="260" width="360" height="10" class="m"/>
+      <g class="m"><rect x="110" y="93" width="26" height="7"/><rect x="180" y="93" width="26" height="7"/><rect x="330" y="93" width="26" height="7"/><rect x="394" y="93" width="26" height="7"/></g>
+      <text x="72" y="130">n-type silicon</text><text x="72" y="245">p-type silicon</text><text x="72" y="168" class="dim">junction</text>
+      <g class="sun"><path d="M90 20L150 92"/><path d="M160 20L220 92"/><path d="M230 20L284 146"/></g>
+      <circle cx="300" cy="158" r="9" class="e"/><text x="300" y="162" text-anchor="middle" class="sign">&minus;</text><path d="M300 146V108" class="ea"/>
+      <circle cx="330" cy="172" r="9" class="h"/><text x="330" y="176" text-anchor="middle" class="hs">+</text><path d="M330 184V250" class="ha"/>
+      <text x="344" y="215">hole</text><text x="314" y="125">electron</text>
+      <path d="M420 97H540V158" class="ea"/><circle cx="540" cy="182" r="22" class="lamp"/><path d="M525 167L555 197M555 167L525 197" class="lx"/><path d="M540 206V265H424" class="ea"/>
+      <text x="572" y="187">Lamp</text><text x="435" y="86">electrons flow</text><text x="72" y="292" class="dim">metal contact</text>
+    </svg>
+    <figcaption>A solar cell from the side, not to scale. The whole wafer is under a fifth of a millimetre thick.</figcaption>
+  </figure>
+  <div class="cards four">
+    <section class="section"><h3>1. A photon arrives</h3><span class="who">Energy</span>
+      <p>Light comes in packets. In silicon, a packet needs about 1.1 electronvolts to free an electron. Weaker light passes through or warms the cell.</p></section>
+    <section class="section"><h3>2. An electron breaks free</h3><span class="who">Charge</span>
+      <p>It leaves behind a gap, called a hole, which acts like a positive charge.</p></section>
+    <section class="section"><h3>3. The junction sorts them</h3><span class="who">Direction</span>
+      <p>Phosphorus makes one side rich in electrons, boron makes the other rich in holes. Where they meet, a field sends electrons one way and holes the other.</p></section>
+    <section class="section"><h3>4. A circuit lets them home</h3><span class="who">Current</span>
+      <p>The electrons travel through your lamp to meet the holes again. Each cell gives roughly 0.6 volts, so many are joined in series.</p></section>
+  </div>
+  <div class="together"><h3>Why not 100%?</h3>
+    <p>Some light carries too little energy, and some carries more than the cell can use, which becomes heat. An ordinary silicon cell can reach about 29% at best. Good commercial panels today are just under 25%.</p>
+    <p><b>Heat matters.</b> Panels like bright, cool days. Most lose around 0.3 to 0.4% of their power for each degree Celsius above 25.</p></div>
+  <h2 class="part" id="solar-system">How it works</h2>
+  <p class="part-lede">From sunlight to a socket. An off-grid system has five parts.</p>
+  <div class="flow"><div class="node"><b>Panels</b>Make direct current (DC)</div><i></i><div class="node"><b>Charge controller</b>Protects the battery. MPPT types harvest more than PWM</div><i></i><div class="node"><b>Battery</b>Holds the day for the night</div><i></i><div class="node"><b>Inverter</b>Turns DC into household AC</div><i></i><div class="node"><b>Your home</b>Lights, fridge, pump, tools</div></div>
+  <div class="cards">
+    <section class="section"><h3>Off-grid</h3><span class="who">Independent</span>
+      <p>Panels, battery and careful use. You carry every cloudy day yourself.</p></section>
+    <section class="section"><h3>Grid-tied</h3><span class="who">Simplest for a house</span>
+      <p>No battery needed. It normally shuts off in a power cut, to protect line workers.</p></section>
+    <section class="section"><h3>Hybrid</h3><span class="who">Both</span>
+      <p>Grid-tied with a battery, and backup power if it is designed for it.</p></section>
+  </div>
+  <h2 class="part" id="solar-materials">What it is made of</h2>
+  <p class="part-lede">By weight, a typical silicon panel is mostly glass.</p>
+  <div class="scroll"><table><thead><tr><th>Material</th><th>Share</th><th>What it does</th></tr></thead><tbody>
+    <tr><td>Glass</td><td>about 76%</td><td>Protects the cells and lets light in</td></tr>
+    <tr><td>Polymers</td><td>about 10%</td><td>Seal the cells and back the panel</td></tr>
+    <tr><td>Aluminium</td><td>about 8%</td><td>The frame</td></tr>
+    <tr><td>Silicon</td><td>about 5%</td><td>The cells themselves</td></tr>
+    <tr><td>Copper</td><td>about 1%</td><td>Carries the current</td></tr>
+    <tr><td>Silver and others</td><td>under 0.1%</td><td>Fine contact lines. Some panels also contain lead in the solder</td></tr>
+  </tbody></table></div>
+  <h3 class="sub">From sand to panel</h3>
+  <div class="cards four">
+    <section class="section"><h3>Quartz</h3><span class="who">Mined</span>
+      <p>High-purity quartz is heated with carbon in an arc furnace to make raw silicon.</p></section>
+    <section class="section"><h3>Polysilicon</h3><span class="who">Purified</span>
+      <p>Refined chemically until almost nothing else is left. This step takes a lot of energy.</p></section>
+    <section class="section"><h3>Ingot and wafer</h3><span class="who">Grown and sliced</span>
+      <p>Melted at about 1,414&deg;C, grown into a crystal, then cut into thin wafers.</p></section>
+    <section class="section"><h3>Cell and panel</h3><span class="who">Assembled</span>
+      <p>Doped, coated, printed with contacts, wired together and sealed under glass.</p></section>
+  </div>
+  <div class="together"><h3>The honest cost</h3>
+    <p><b>Energy.</b> A panel repays the energy used to make it in roughly one year, depending on where it is made and used. It then runs for decades.</p>
+    <p><b>People and power.</b> China holds over 80% of every main manufacturing stage. The US Department of Labor reports forced labour in polysilicon made in Xinjiang. Ask sellers where the polysilicon comes from, or buy used.</p></div>
+  <h2 class="part" id="solar-life">How long it lasts</h2>
+  <p class="part-lede">Panels fade slowly. The parts around them usually go first.</p>
+  <div class="scroll"><table><thead><tr><th>Part</th><th>Typical life</th><th>What to know</th></tr></thead><tbody>
+    <tr><td>Panels</td><td>25&ndash;30 years or more</td><td>The median loss is about 0.5% a year, which leaves roughly 88% after 25 years. Whole systems in the field lose more, about 0.75%, and hot climates are harder on them</td></tr>
+    <tr><td>Inverter</td><td>10&ndash;15 years</td><td>Plan to replace it once</td></tr>
+    <tr><td>Charge controller</td><td>10&ndash;15 years</td><td>Keep it cool and dry</td></tr>
+    <tr><td>Lithium iron phosphate battery</td><td>10&ndash;15 years</td><td>Do not charge it below freezing unless it is built for that</td></tr>
+    <tr><td>Lead-acid battery</td><td>3&ndash;7 years</td><td>Cheaper. Dislikes deep discharge</td></tr>
+    <tr><td>Mounts</td><td>25 years or more</td><td>Galvanised steel or aluminium</td></tr>
+  </tbody></table></div>
+  <p class="part-lede" style="margin-top:24px"><b>Care.</b> Keep shade off, rinse away heavy dust when the glass is cool, and check the cables and bolts once a year.</p>
+  <h2 class="part" id="solar-recycling">What happens at the end</h2>
+  <p class="part-lede">Most of a panel can be recycled. Often it is not, because the valuable parts are thin and hard to reach.</p>
+  <div class="flow"><div class="node"><b>Test and reuse</b>Many retired panels still work</div><i></i><div class="node"><b>Take apart</b>Frame, junction box and cable come off first</div><i></i><div class="node"><b>Separate</b>Heat, blades, crushing or chemicals free the glass from the cells</div><i></i><div class="node"><b>Recover</b>Glass, aluminium and copper. With further treatment, silicon and silver too</div></div>
+  <div class="cards">
+    <section class="section"><h3>The easy part</h3><span class="who">Glass, aluminium, copper</span>
+      <p>Most of the weight. Ordinary recyclers can handle much of it.</p></section>
+    <section class="section"><h3>The hard part</h3><span class="who">Silicon and silver</span>
+      <p>Needs specialised plants. In simpler processes the cells are burned or lost.</p></section>
+    <section class="section"><h3>The gap</h3><span class="who">Money and rules</span>
+      <p>Industry estimates put US recycling at about $15&ndash;45 a panel, against $1&ndash;5 for landfill. The EU treats panels as electronic waste, and producers must fund take-back.</p></section>
+  </div>
+  <div class="together"><h3>What you can do</h3>
+    <p>Buy panels that will last. Reuse before recycling: an old panel can still run a pump or a shed. Never break panels or put them in household waste. Ask the seller about take-back before you buy.</p></div>
+  <h2 class="part" id="solar-yard">In your yard</h2>
+  <p class="part-lede">Start small, learn, then grow.</p>
+  <div class="cards">
+    <section class="section"><h3>One panel</h3><span class="who">100&ndash;200 W</span>
+      <p>Phones, lights, a fan or a small pump. A panel, a controller, a fused battery. The best teacher.</p></section>
+    <section class="section"><h3>Plug-in solar</h3><span class="who">Up to about 800 W</span>
+      <p>One or two panels and a small inverter that plugs into the home. Common in Germany, not allowed everywhere. Check your local rules.</p></section>
+    <section class="section"><h3>Ground mount</h3><span class="who">2&ndash;4 kW</span>
+      <p>Roughly 5 to 10 panels, and 10 to 20 square metres of glass plus space between rows. A serious share of an efficient home.</p></section>
+  </div>
+  <h3 class="sub">What could you make?</h3>
+  <form class="calc" id="sun-calc" onsubmit="return false">
+    <label>Panels<input type="number" id="c-n" value="2" min="1" max="200" step="1"></label>
+    <label>Watts each<input type="number" id="c-w" value="400" min="5" max="1000" step="5"></label>
+    <label>Peak sun hours a day<input type="number" id="c-h" value="4" min="0.5" max="9" step="0.1"></label>
+    <label>Lost along the way (%)<input type="number" id="c-l" value="25" min="0" max="80" step="1"></label>
+    <output for="c-n c-w c-h c-l" id="c-out" aria-live="polite"></output>
+  </form>
+  <p class="part-lede" style="margin-top:20px">Peak sun hours measure how much sun a place gets, not how long the day is. Look yours up in the <a href="https://globalsolaratlas.info/" target="_blank" rel="noopener">Global Solar Atlas</a> (a yearly figure divided by 365) and size for your darkest month.</p>
+  <h3 class="sub">Seven steps</h3>
+  <div class="cards">
+    <section class="section"><h3>1. Use less</h3><span class="who">First</span>
+      <p>Add up what you use in a day, in watt-hours. Every one you save is one you need not make.</p></section>
+    <section class="section"><h3>2. Watch the shade</h3><span class="who">A day, in each season</span>
+      <p>Note what is in full sun from 9 to 3. A little shade on one panel can cost a lot.</p></section>
+    <section class="section"><h3>3. Face the sun</h3><span class="who">Aim</span>
+      <p>Toward the equator: south in the north, north in the south. A tilt close to your latitude is a good start.</p></section>
+    <section class="section"><h3>4. Check the rules</h3><span class="who">Before buying</span>
+      <p>Permits, grid connection, setbacks, and what your insurer says.</p></section>
+    <section class="section"><h3>5. Anchor it</h3><span class="who">Wind</span>
+      <p>A panel is a sail. Use ground screws, posts or enough ballast.</p></section>
+    <section class="section"><h3>6. Match the parts</h3><span class="who">Design</span>
+      <p>Panel voltage rises in the cold. Keep it within the limit of the controller or inverter.</p></section>
+    <section class="section"><h3>7. Measure</h3><span class="who">Always</span>
+      <p>Log what you make and use for a month. Then decide what to add.</p></section>
+  </div>
+  <div class="together"><h3>Safety</h3>
+    <p>Panels are live whenever there is light. Batteries can deliver enough current to start a fire. Fuse every battery, use cable and switches rated for DC, and earth the system as your code requires.</p>
+    <p>Anything that connects to house wiring or the grid is work for a licensed electrician. Never feed a house through an improvised plug.</p></div>
+  <h3 class="sub">Sources</h3>
+  <ul class="refs">
+    <li><a href="https://www.nlr.gov/pv/lifetime" target="_blank" rel="noopener">Photovoltaic lifetime</a>
+      <span>National Laboratory of the Rockies, formerly NREL. How fast panels lose power.</span></li>
+    <li><a href="https://www.ise.fraunhofer.de/en/publications/studies/photovoltaics-report.html" target="_blank" rel="noopener">Photovoltaics Report</a>
+      <span>Fraunhofer ISE. Efficiency and energy payback.</span></li>
+    <li><a href="https://blog.ucsusa.org/charlie-hoffs/how-are-solar-panels-made/" target="_blank" rel="noopener">How Are Solar Panels Made?</a>
+      <span>Union of Concerned Scientists. Materials by weight.</span></li>
+    <li><a href="https://www.epa.gov/hw/solar-panel-recycling" target="_blank" rel="noopener">Solar panel recycling</a>
+      <span>US Environmental Protection Agency.</span></li>
+    <li><a href="https://www.iea.org/reports/solar-pv-global-supply-chains/executive-summary" target="_blank" rel="noopener">Solar PV global supply chains</a>
+      <span>International Energy Agency, 2022.</span></li>
+    <li><a href="https://www.dol.gov/agencies/ilab/reports/child-labor/list-of-goods/supply-chains/solar" target="_blank" rel="noopener">Solar supply chain</a>
+      <span>US Department of Labor, on forced labour.</span></li>
+    <li><a href="https://solarcalculatorhq.com/calculators/solar-panel-recycling-cost-calculator/" target="_blank" rel="noopener">Recycling cost calculator</a>
+      <span>Solar Calculator HQ. Industry estimates, so treat them as rough.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Balcony_solar_power" target="_blank" rel="noopener">Balcony solar power</a>
+      <span>Plug-in systems and the rules by country.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Solar_cell" target="_blank" rel="noopener">Solar cell</a>
+      <span>The physics in more depth.</span></li>
+    <li><a href="https://pvwatts.nlr.gov/" target="_blank" rel="noopener">PVWatts</a>
+      <span>National Laboratory of the Rockies. A fuller calculator for your own address.</span></li>
+  </ul>
+  </section>
+
+  <section class="panel" id="wind" role="tabpanel" hidden>
+  <h2 class="part" id="wind-big">Wind</h2>
+  <p class="part-lede">Moving air turns a rotor, and the rotor turns a generator.</p>
+  <p style="text-align:center"><span class="soon">Coming soon</span></p>
+  </section>
+
+  <section class="panel" id="hydro" role="tabpanel" hidden>
+  <h2 class="part" id="hydro-big">Hydro</h2>
+  <p class="part-lede">Falling or flowing water, where there is a stream.</p>
+  <p style="text-align:center"><span class="soon">Coming soon</span></p>
+  </section>
+
+  <section class="panel" id="more" role="tabpanel" hidden>
+  <h2 class="part" id="more-big">More ways</h2>
+  <p class="part-lede">Biogas, wood gas, geothermal and human power.</p>
+  <p style="text-align:center"><span class="soon">Coming soon</span></p>
+  </section>
+</main>
+<footer class="wrap"><a href="../index.html" aria-label="Back to home">&larr; <svg class="sun-mark" viewBox="0 0 20 20" width="1em" height="1em" aria-hidden="true" style="width:2.2em;height:2.2em;vertical-align:-.75em;overflow:visible"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="10" cy="10" r="2.6" fill="currentColor"/></svg></a></footer>
+<script src="../self-work/body/tabs.js"></script>
+<script>
+/* The yard calculator: panels x watts x peak sun hours, less what is lost on the way */
+(() => {
+  const $ = id => document.getElementById(id), ids = ['c-n', 'c-w', 'c-h', 'c-l'];
+  function run(){
+    const [n, w, h, l] = ids.map(id => parseFloat($(id).value));
+    if (![n, w, h, l].every(isFinite) || n <= 0 || w <= 0 || h <= 0 || l < 0 || l >= 100) { $('c-out').textContent = 'Fill in all four numbers.'; return; }
+    const kwh = n * w * h * (1 - l / 100) / 1000;
+    $('c-out').innerHTML = `<b>about ${kwh.toFixed(kwh < 10 ? 1 : 0)} kWh a day</b>` + (kwh < .3 ? 'Enough for lights and phones.' : kwh < 1.5 ? 'Lights, phones, a laptop and perhaps a small efficient fridge.'
+      : kwh < 5 ? 'An efficient fridge, lights, devices and a small pump.' : kwh < 12 ? 'Much of a careful household, without electric heating.' : 'A whole household in many places, depending on heating and cooling.');
+  }
+  ids.forEach(id => $(id).addEventListener('input', run));
+  run();
+})();
+</script>
+</body>
+</html>
