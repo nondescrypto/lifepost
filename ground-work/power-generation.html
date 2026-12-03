@@ -21,6 +21,7 @@
   .cell .lamp{fill:rgba(209,162,78,.25);stroke:var(--gold);stroke-width:2}.cell .lx{stroke:var(--gold)}
   @media (max-width:600px){.cell{padding:14px 8px}.cell svg{font-size:20px}.cell .dim{font-size:17px}}
   .cell figcaption{text-align:center;font-size:.85rem;opacity:.7;margin-top:10px}
+  @media (max-width:700px){.tabs{position:static}.tabs button{padding:9px 12px;letter-spacing:.12em}}   /* too many rows to keep on screen */
   .tabs .row{flex-basis:100%;height:0}   /* the two foundations sit above the sources */
   .cell .wire{stroke:#b9b4a8}.cell .thick{stroke-width:5}.cell .loop{fill:none;stroke:#c98a4b;stroke-width:4}
   .split{display:flex;height:44px;margin:0 0 20px}
@@ -46,6 +47,11 @@
     <button type="button" role="tab" data-view="solar" aria-controls="solar">Solar</button>
     <button type="button" role="tab" data-view="wind" aria-controls="wind">Wind</button>
     <button type="button" role="tab" data-view="hydro" aria-controls="hydro">Hydro</button>
+    <button type="button" role="tab" data-view="fossil" aria-controls="fossil">Fossil Fuels</button>
+    <button type="button" role="tab" data-view="nuclear" aria-controls="nuclear">Nuclear</button>
+    <button type="button" role="tab" data-view="geothermal" aria-controls="geothermal">Geothermal</button>
+    <button type="button" role="tab" data-view="human" aria-controls="human">Human Power</button>
+    <button type="button" role="tab" data-view="hydrogen" aria-controls="hydrogen">Hydrogen Cells</button>
     <button type="button" role="tab" data-view="more" aria-controls="more">More</button>
   </div>
 
@@ -398,9 +404,169 @@
   </section>
 
   <section class="panel" id="wind" role="tabpanel" hidden>
-  <h2 class="part" id="wind-big">Wind</h2>
-  <p class="part-lede">Moving air turns a rotor, and the rotor turns a generator.</p>
-  <p style="text-align:center"><span class="soon">Coming soon</span></p>
+  <h2 class="part" id="wind-big">The big picture</h2>
+  <p class="part-lede">The sun warms the Earth unevenly, warm air rises, cooler air moves in, and the planet&rsquo;s turning bends its path. Wind is sunlight in motion.</p>
+  <ul class="jump"><li><a href="#wind-science">The science</a></li><li><a href="#wind-system">How it works</a></li><li><a href="#wind-materials">Materials</a></li><li><a href="#wind-life">Lifespan</a></li><li><a href="#wind-recycling">Recycling</a></li><li><a href="#wind-yard">In your yard</a></li></ul>
+  <h2 class="part" id="wind-science">The science</h2>
+  <p class="part-lede">Air has weight, about 1.2 kilograms per cubic metre at sea level. When it moves, it carries energy.</p>
+  <figure class="cell">
+    <svg viewBox="8 8 624 324" role="img" aria-label="A wind turbine from the side. Fast air arrives in a narrow stream, slows at the rotor and leaves in a wider, slower stream.">
+      <defs><marker id="w-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:#8fb8e0"/></marker></defs>
+      <path d="M30 78C180 78 230 60 316 46C400 34 480 22 600 20M30 162C180 162 230 180 316 194C400 206 480 218 600 220" style="stroke:#8fb8e0;stroke-dasharray:5 6;opacity:.7"/>
+      <g style="stroke:#8fb8e0"><path d="M50 100H170M50 120H170M50 140H170" style="marker-end:url(#w-a)"/><path d="M50 100H170" style="marker-end:url(#w-a)"/><path d="M50 120H170" style="marker-end:url(#w-a)"/><path d="M480 75H535" style="marker-end:url(#w-a)"/><path d="M480 165H535" style="marker-end:url(#w-a)"/></g>
+      <text x="50" y="64">fast air in</text><text x="466" y="125">slower air out</text>
+      <path d="M316 120C308 95 310 70 316 46C322 70 324 95 316 120C308 145 310 170 316 194C322 170 324 145 316 120" style="fill:#d8cdb6"/>
+      <rect x="322" y="108" width="84" height="24" rx="5" class="m"/><path d="M352 132L346 318H374L368 132z" style="fill:#8b867c"/><path d="M290 318H430" class="wire"/>
+      <text x="300" y="212" text-anchor="end">blades</text><text x="364" y="98">generator</text><text x="386" y="250">tower</text>
+    </svg>
+    <figcaption>The rotor slows the air, so the air spreads out behind it. The energy it gives up is what you can use.</figcaption>
+  </figure>
+  <div class="cards four">
+    <section class="section"><h3>1. Lift</h3><span class="who">Like a wing</span>
+      <p>Air flowing over a shaped blade makes a force across the flow. That force, more than a simple push, turns the rotor.</p></section>
+    <section class="section"><h3>2. Area</h3><span class="who">Diameter squared</span>
+      <p>Double the blade length and you sweep four times the area, for four times the power.</p></section>
+    <section class="section"><h3>3. Speed</h3><span class="who">Cubed</span>
+      <p>Double the wind speed and there is eight times the power. Nothing matters more.</p></section>
+    <section class="section"><h3>4. Induction</h3><span class="who">Magnets and coils</span>
+      <p>The rotor turns magnets past coils. See <a href="#magnetism-induction">Magnetism</a>.</p></section>
+  </div>
+  <h3 class="sub">P = &frac12; &rho; A v&sup3;</h3>
+  <p class="part-lede">Power is half the air density, times the swept area, times the wind speed cubed. For each square metre of rotor:</p>
+  <div class="scroll"><table><thead><tr><th>Wind speed</th><th>Feels like</th><th>Power in the wind</th></tr></thead><tbody>
+    <tr><td>3 m/s</td><td>Leaves rustle</td><td>about 17 W</td></tr>
+    <tr><td>5 m/s</td><td>Leaves and small twigs keep moving</td><td>about 77 W</td></tr>
+    <tr><td>7 m/s</td><td>Small branches move</td><td>about 210 W</td></tr>
+    <tr><td>10 m/s</td><td>Small trees sway</td><td>about 610 W</td></tr>
+  </tbody></table></div>
+  <h3 class="sub" id="wind-efficiency">Why not 100%?</h3>
+  <p class="part-lede">Here is roughly where the energy in the wind goes:</p>
+  <div class="split" aria-hidden="true"><i style="flex:41;background:#5b6b8c">41%</i><i style="flex:14;background:#6f665a">14%</i><i style="flex:45;background:#7c9a6a">45%</i></div>
+  <div class="cards">
+    <section class="section" style="border-top:3px solid #5b6b8c"><h3>Must keep moving</h3><span class="who">about 41%</span>
+      <p>Air that stopped would block the air behind it. So at least 41% of the energy has to pass through or around. This is the Betz limit.</p></section>
+    <section class="section" style="border-top:3px solid #6f665a"><h3>Lost in the machine</h3><span class="who">about 14%</span>
+      <p>Drag on the blades, swirling air at the tips and in the wake, and friction and heat in the gears and generator.</p></section>
+    <section class="section" style="border-top:3px solid #7c9a6a"><h3>Electricity</h3><span class="who">about 45%</span>
+      <p>About what a good large turbine reaches at its best wind speed. The limit for any open rotor is 59.3%.</p></section>
+  </div>
+  <div class="together"><h3>What it means for you</h3>
+    <p>Small turbines usually turn 20 to 30% of the wind&rsquo;s energy into electricity at their best, and less over a whole year. Because speed is cubed, a better site beats a better machine.</p></div>
+  <h2 class="part" id="wind-system">How it works</h2>
+  <p class="part-lede">From moving air to a socket.</p>
+  <div class="flow"><div class="node"><b>Rotor</b>Usually three blades</div><i></i><div class="node"><b>Generator</b>Small ones are often driven directly. Many large ones use a gearbox</div><i></i><div class="node"><b>Controller and dump load</b>Charges the battery, and burns off the extra so the rotor never runs free</div><i></i><div class="node"><b>Battery or grid</b>Holds it or shares it</div><i></i><div class="node"><b>Inverter</b>Makes household AC</div></div>
+  <div class="cards">
+    <section class="section"><h3>Horizontal axis</h3><span class="who">The familiar shape</span>
+      <p>The most efficient. It turns to face the wind, and needs clean, steady air.</p></section>
+    <section class="section"><h3>Vertical axis</h3><span class="who">Savonius, Darrieus</span>
+      <p>Takes wind from any side. Usually makes less for its size, and makes a fine teaching project.</p></section>
+    <section class="section"><h3>Storm protection</h3><span class="who">Furling, pitch, brake</span>
+      <p>Every turbine needs a way to shed power in high wind.</p></section>
+  </div>
+  <h2 class="part" id="wind-materials">What it is made of</h2>
+  <p class="part-lede">Large turbines, by weight.</p>
+  <div class="scroll"><table><thead><tr><th>Material</th><th>Share</th><th>Where</th></tr></thead><tbody>
+    <tr><td>Steel</td><td>66&ndash;79%</td><td>Tower, shaft and frame</td></tr>
+    <tr><td>Fibreglass, resin or plastic</td><td>11&ndash;16%</td><td>Blades and the generator housing</td></tr>
+    <tr><td>Iron or cast iron</td><td>5&ndash;17%</td><td>Hub and castings</td></tr>
+    <tr><td>Copper</td><td>about 1%</td><td>Generator and cables</td></tr>
+    <tr><td>Aluminium</td><td>0&ndash;2%</td><td>Housing and fittings</td></tr>
+  </tbody></table></div>
+  <div class="together"><h3>The honest cost</h3>
+    <p><b>Energy.</b> Studies of large turbines find they repay the energy used to make them in under a year. Poorly sited small ones may take far longer, or never manage it.</p>
+    <p><b>Foundations.</b> Large turbines also need a great deal of concrete, which is not in the table.</p>
+    <p><b>Rare earths.</b> Many use neodymium magnets, with the mining costs described under <a href="#magnetism-home">Magnetism</a>.</p>
+    <p><b>Wildlife.</b> A USGS-led study estimated over 1.5 million bat deaths a year at US wind farms since 2021. Estimates for birds run to the hundreds of thousands, far fewer than from buildings and cats. Siting matters, and so does slowing rotors on calm nights, when bats are most at risk.</p></div>
+  <h2 class="part" id="wind-life">How long it lasts</h2>
+  <p class="part-lede">It has moving parts, outdoors, in the windiest place you can find. Expect to look after it.</p>
+  <div class="scroll"><table><thead><tr><th>Part</th><th>Typical life</th><th>What to know</th></tr></thead><tbody>
+    <tr><td>Large turbine</td><td>20&ndash;25 years</td><td>Often extended, or replaced with a bigger one</td></tr>
+    <tr><td>Small turbine</td><td>10&ndash;20 years</td><td>Depends on quality, site and care</td></tr>
+    <tr><td>Blades</td><td>10&ndash;20 years or more</td><td>The leading edge wears. Inspect for cracks</td></tr>
+    <tr><td>Bearings</td><td>5&ndash;15 years</td><td>Listen for new noises</td></tr>
+    <tr><td>Controller and inverter</td><td>10&ndash;15 years</td><td>Plan to replace them once</td></tr>
+    <tr><td>Tower and guy wires</td><td>20 years or more</td><td>Check tension, bolts and rust every year</td></tr>
+  </tbody></table></div>
+  <h2 class="part" id="wind-recycling">What happens at the end</h2>
+  <p class="part-lede">Most of a turbine is metal, and easy to recycle. The blades are the problem.</p>
+  <div class="cards">
+    <section class="section"><h3>The easy part</h3><span class="who">85&ndash;90%</span>
+      <p>Steel, iron, copper and aluminium. This share leaves out the foundation and buried cables.</p></section>
+    <section class="section"><h3>The hard part</h3><span class="who">Blades</span>
+      <p>Glass fibre locked in a resin that will not melt. Made to last, and hard to take apart.</p></section>
+    <section class="section"><h3>The ways through</h3><span class="who">Today</span>
+      <p>Burning in cement kilns, where the ash replaces raw material. Grinding for filler. Reuse as bridges, shelters and walls.</p></section>
+  </div>
+  <div class="together"><h3>Where it is going</h3>
+    <p>Germany, Austria, Finland and the Netherlands are reported to ban blades from landfill. New resins that can be dissolved or melted are being tried, so future blades may come apart cleanly.</p>
+    <p><b>At small scale.</b> Wooden blades can be carved, oiled and repaired at home, and wood is easier to part with than fibreglass.</p></div>
+  <h2 class="part" id="wind-yard">In your yard</h2>
+  <p class="part-lede">An honest answer: most small yards are poor places for wind. Find out before you spend.</p>
+  <div class="together"><h3>Good signs</h3>
+    <p>Open land of at least half an acre. An average wind of 10 mph (4.5 m/s) or more at the height of the rotor. A tower that puts the blades at least 30 feet (9 m) above anything within 500 feet (150 m). Rules that allow it, and neighbours who agree.</p>
+    <p><b>If not.</b> In a UK trial of 39 turbines mounted on buildings, most in towns and suburbs made under 25 kWh a year for each square metre of rotor. Good rural sites made 100 to 280. In town, <a href="#solar-yard">solar</a> is nearly always the better choice, or a share in a community turbine.</p></div>
+  <h3 class="sub">What could you make?</h3>
+  <form class="calc" id="wind-calc" onsubmit="return false">
+    <label>Rotor diameter (m)<input type="number" id="w-d" value="2" min="0.3" max="30" step="0.1"></label>
+    <label>Average wind speed (m/s)<input type="number" id="w-v" value="4" min="1" max="15" step="0.1"></label>
+    <label>Overall efficiency (%)<input type="number" id="w-e" value="20" min="1" max="45" step="1"></label>
+    <output for="w-d w-v w-e" id="w-out" aria-live="polite"></output>
+  </form>
+  <p class="part-lede" style="margin-top:20px">A rough estimate that assumes a typical spread of wind speeds. Look up your place in the <a href="https://globalwindatlas.info/" target="_blank" rel="noopener">Global Wind Atlas</a>, then expect less: its lowest height is 10 metres, and it cannot see your trees and fences.</p>
+  <h3 class="sub">Six steps</h3>
+  <div class="cards">
+    <section class="section"><h3>1. Look</h3><span class="who">Today</span>
+      <p>Flags, bent trees, where the snow drifts. Local airport records help.</p></section>
+    <section class="section"><h3>2. Measure</h3><span class="who">Months, ideally a year</span>
+      <p>Put an anemometer on a pole at the height you plan to use.</p></section>
+    <section class="section"><h3>3. Check the rules</h3><span class="who">Before buying</span>
+      <p>Many places limit height to about 35 feet. Ask about noise and setbacks too.</p></section>
+    <section class="section"><h3>4. Go high</h3><span class="who">Not on the roof</span>
+      <p>Roof air is turbulent, and the house carries the vibration. In open country, doubling the height gives roughly a third more power.</p></section>
+    <section class="section"><h3>5. Ignore the big number</h3><span class="who">Rated power</span>
+      <p>It is reached only in strong wind. Compare swept area and yearly kWh at your average speed.</p></section>
+    <section class="section"><h3>6. Pair it with solar</h3><span class="who">Balance</span>
+      <p>In many climates winter is windier and summer sunnier, so they cover for each other.</p></section>
+  </div>
+  <h3 class="sub">Or build one</h3>
+  <div class="cards">
+    <section class="section"><h3>A first project</h3><span class="who">Under a metre</span>
+      <p>A small rotor on a salvaged motor, lighting an LED. It teaches everything on this page.</p></section>
+    <section class="section"><h3>Build your own</h3><span class="who">2&ndash;4 m rotor</span>
+      <p>Hugh Piggott&rsquo;s open designs use carved wooden blades and hand-wound coils. Learn with a group or a course first.</p></section>
+  </div>
+  <div class="together"><h3>Safety</h3>
+    <p>Never stand under or near a spinning rotor, and never climb a tower alone or untrained. A tilt-down tower lets you work on the ground. Keep the whole fall zone clear of houses, paths and power lines.</p>
+    <p>Never disconnect a spinning turbine from its load: it can overspeed and break apart. Have the tower and the grid connection checked by professionals.</p></div>
+  <h3 class="sub">Sources</h3>
+  <ul class="refs">
+    <li><a href="https://windexchange.energy.gov/small-wind-guidebook" target="_blank" rel="noopener">Small Wind Guidebook</a>
+      <span>US Department of Energy. The best place to start.</span></li>
+    <li><a href="https://www.energy.gov/sites/prod/files/guide_to_small_wind_energy_systems.pdf" target="_blank" rel="noopener">Guide to Small Wind Energy Systems</a>
+      <span>US Department of Energy, 2010. Land, height and wind speed.</span></li>
+    <li><a href="https://eprints.soton.ac.uk/184639/" target="_blank" rel="noopener">UK field trial of building-mounted turbines</a>
+      <span>James and others, Energy Policy, 2010. The town and rural yields.</span></li>
+    <li><a href="https://eprints.whiterose.ac.uk/id/eprint/162396/" target="_blank" rel="noopener">The Scoraig wind trials</a>
+      <span>Leary, Piggott and Howell, 2021. Home-built turbines measured in the field.</span></li>
+    <li><a href="https://www.usgs.gov/faqs/what-materials-are-used-make-wind-turbines" target="_blank" rel="noopener">What materials are used to make wind turbines?</a>
+      <span>US Geological Survey.</span></li>
+    <li><a href="https://www.energy.gov/eere/wind/wind-turbine-recycling" target="_blank" rel="noopener">Wind turbine recycling</a>
+      <span>US Department of Energy.</span></li>
+    <li><a href="https://cen.acs.org/articles/102/i31/Wind-turbine-blade-recycling-picks.html" target="_blank" rel="noopener">Blade recycling picks up speed</a>
+      <span>Chemical &amp; Engineering News, 2024.</span></li>
+    <li><a href="https://www.usgs.gov/news/featured-story/usgs-study-outlines-scope-and-severity-bat-fatalities-us-wind-energy-facilities" target="_blank" rel="noopener">Bat fatalities at wind facilities</a>
+      <span>US Geological Survey.</span></li>
+    <li><a href="https://tethys.pnnl.gov/publications/impacts-wind-energy-development-birds-bats-looking-problem" target="_blank" rel="noopener">Impacts on birds and bats</a>
+      <span>Tethys, Pacific Northwest National Laboratory.</span></li>
+    <li><a href="https://ui.adsabs.harvard.edu/abs/2012REne...37...37G" target="_blank" rel="noopener">Life cycle of two 2 MW turbines</a>
+      <span>Energy payback of about seven months.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Betz%27s_law" target="_blank" rel="noopener">Betz&rsquo;s law</a>
+      <span>Why 59.3% is the limit.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Wind_turbine_design" target="_blank" rel="noopener">Wind turbine design</a>
+      <span>Blades, control and towers.</span></li>
+    <li><a href="https://scoraigwind.co.uk/" target="_blank" rel="noopener">Scoraig Wind</a>
+      <span>Hugh Piggott&rsquo;s home-built turbines.</span></li>
+  </ul>
   </section>
 
   <section class="panel" id="hydro" role="tabpanel" hidden>
@@ -409,9 +575,39 @@
   <p style="text-align:center"><span class="soon">Coming soon</span></p>
   </section>
 
+  <section class="panel" id="fossil" role="tabpanel" hidden>
+  <h2 class="part" id="fossil-big">Fossil Fuels</h2>
+  <p class="part-lede">Ancient sunlight, stored as coal, oil and gas. What they gave us, and what they cost.</p>
+  <p style="text-align:center"><span class="soon">Coming soon</span></p>
+  </section>
+
+  <section class="panel" id="nuclear" role="tabpanel" hidden>
+  <h2 class="part" id="nuclear-big">Nuclear</h2>
+  <p class="part-lede">Splitting heavy atoms for heat, and the hope of joining light ones.</p>
+  <p style="text-align:center"><span class="soon">Coming soon</span></p>
+  </section>
+
+  <section class="panel" id="geothermal" role="tabpanel" hidden>
+  <h2 class="part" id="geothermal-big">Geothermal</h2>
+  <p class="part-lede">Heat from within the Earth.</p>
+  <p style="text-align:center"><span class="soon">Coming soon</span></p>
+  </section>
+
+  <section class="panel" id="human" role="tabpanel" hidden>
+  <h2 class="part" id="human-big">Human Power</h2>
+  <p class="part-lede">What a body can do with pedals, cranks and patience.</p>
+  <p style="text-align:center"><span class="soon">Coming soon</span></p>
+  </section>
+
+  <section class="panel" id="hydrogen" role="tabpanel" hidden>
+  <h2 class="part" id="hydrogen-big">Hydrogen Cells</h2>
+  <p class="part-lede">Hydrogen and oxygen make electricity and water. The hydrogen has to be made first, so it carries energy more than it supplies it.</p>
+  <p style="text-align:center"><span class="soon">Coming soon</span></p>
+  </section>
+
   <section class="panel" id="more" role="tabpanel" hidden>
   <h2 class="part" id="more-big">More ways</h2>
-  <p class="part-lede">Biogas, wood gas, geothermal and human power.</p>
+  <p class="part-lede">Biogas, wood gas, tides and waves.</p>
   <p style="text-align:center"><span class="soon">Coming soon</span></p>
   </section>
 </main>
@@ -430,6 +626,18 @@
   }
   ids.forEach(id => $(id).addEventListener('input', run));
   run();
+
+  /* Wind: half x air density x swept area x the average of speed cubed. For a typical
+     (Rayleigh) spread of speeds, that average is 1.91 times the average speed cubed. */
+  const wids = ['w-d', 'w-v', 'w-e'];
+  function wind(){
+    const [d, v, e] = wids.map(id => parseFloat($(id).value));
+    if (![d, v, e].every(isFinite) || d <= 0 || v <= 0 || e <= 0 || e > 59.3) { $('w-out').textContent = 'Fill in all three numbers. No open rotor can pass 59.3%.'; return; }
+    const day = .5 * 1.225 * Math.PI * d * d / 4 * 1.91 * v ** 3 * e / 100 * 24 / 1000;
+    $('w-out').innerHTML = `<b>about ${day.toFixed(day < 10 ? 1 : 0)} kWh a day</b>Roughly ${Math.round(day * 365).toLocaleString('en-US')} kWh a year, on average. Some days will give nothing.`;
+  }
+  wids.forEach(id => $(id).addEventListener('input', wind));
+  wind();
 })();
 </script>
 </body>

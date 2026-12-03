@@ -8,7 +8,7 @@
     tabs.forEach(b => b.setAttribute('aria-selected', b.dataset.view === view));
     if (scrollTo) requestAnimationFrame(() => {
       // clear the site bar and the tabs, which take several rows on a phone
-      scrollTo.style.scrollMarginTop = 56 + tabs[0].parentElement.offsetHeight + 12 + 'px';
+      scrollTo.style.scrollMarginTop = 56 + (getComputedStyle(tabs[0].parentElement).position === 'sticky' ? tabs[0].parentElement.offsetHeight : 0) + 12 + 'px';
       scrollTo.scrollIntoView({block: 'start'});
     });
   }
