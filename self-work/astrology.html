@@ -141,27 +141,30 @@
   .luck .lg{font-size:.6rem;opacity:.6;line-height:1.2}
   @media (max-width:560px){ .pillars{grid-template-columns:repeat(2,1fr)} }
 
-  /* Tarot: the sign's card, its ruler's and its element's; then the decan card and its kin */
+  /* Tarot: the life path cards; the sign's card, its ruler's and its element's; then the decan card and its kin */
   .thoth{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin:0 auto 28px}
   .thoth.n2{grid-template-columns:repeat(2,1fr);max-width:580px}
+  .thoth.n1{grid-template-columns:1fr;max-width:320px}
   .thoth figure,.decan-main figure{margin:0;text-align:center}
   .t-role{margin-bottom:12px}
   .t-role b{display:block;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;opacity:.6;font-weight:500}
   .t-role > span{display:block;height:1.8em;line-height:1.8em;font-family:var(--serif);font-size:1.2rem}   /* fixed height, so labels with and without a glyph line up */
   .t-role .g{line-height:1}
   .thoth img,.decan-main img{display:block;width:100%;aspect-ratio:2180/3250;object-fit:contain;background:var(--panel);border:1px solid var(--hair)}
-  .thoth:not(.kin) figure:first-child img,.decan-main img{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+  .thoth:not(.kin) figure:first-child img,.lifepath .thoth img,.decan-main img{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
   .thoth figcaption,.decan-main figcaption{font-family:var(--serif);font-size:1.15rem;margin-top:12px}
   .thoth small,.decan-main small{display:block;font-family:var(--sans);font-size:.85rem;line-height:1.45;opacity:.7;margin-top:4px}
   .decan{border-top:1px solid var(--hair);margin-top:48px;padding-top:40px}
-  .decan h3{font-family:var(--serif);font-weight:500;font-size:1.6rem;color:var(--accent);text-align:center;margin:0 0 20px}
+  .decan h3,.lifepath h3{font-family:var(--serif);font-weight:500;font-size:1.6rem;color:var(--accent);text-align:center;margin:0 0 20px}
   .decan h4{font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;font-weight:500;opacity:.6;text-align:center;margin:44px 0 20px}
   .decan-main{width:min(320px,78vw);margin:0 auto}
   .thoth.kin{max-width:720px}
   .decan-intro{font-family:var(--serif);text-align:center;max-width:52ch;margin:0 auto 32px;opacity:.85}
   .decan-all{max-width:720px;margin:40px auto 28px}
   .decan-all summary{cursor:pointer;font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;opacity:.75;margin-bottom:14px}
-  .decan .t-role b{display:none}   /* the section heading already says it */
+  .path-sum{font-family:var(--serif);font-size:1.3rem;text-align:center;margin:0 0 32px}
+  .path-sum span{display:block}
+  .lifepath .t-role b,.decan-main .t-role b,.kin .t-role b{display:none}   /* the section heading already says it */
   @media (max-width:640px){
     .thoth:not(.kin){grid-template-columns:repeat(2,1fr);gap:28px 14px}
     .thoth:not(.kin) figure:first-child{grid-column:1/-1;width:min(320px,78vw);margin:0 auto}
@@ -412,7 +415,7 @@
     if (state.other) compare();
     window.AstroViews.renderVedic($('view-vedic'), window.Vedic.compute(chart), {timeKnown: inp.timeKnown});
     renderBazi();
-    window.TarotView.renderTarot($('view-tarot'), chart);
+    window.TarotView.renderTarot($('view-tarot'), chart, inp);
     renderHumanDesign();
     renderEnneagram();
     showView(state.view);

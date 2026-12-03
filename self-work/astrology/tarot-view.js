@@ -1,5 +1,6 @@
-/* The Tarot view on the astrology page: the Thoth trumps for the Sun sign, its
-   ruling planet and its element; then, in a section below, the small card for
+/* The Tarot view on the astrology page: first the Thoth trumps for the life path
+   number (the digits of the birthday, summed and reduced); then those for the Sun
+   sign, its ruling planet and its element; then the small card for
    the Sun's decan (the 10° slice of the sign it sits in) and the same number in
    the other three suits. Attributions are the Golden Dawn's, as used in
    the Thoth deck: seven traditional planets, so Scorpio is ruled by Mars,
@@ -105,7 +106,26 @@
     });
   }
 
-  function renderTarot(el, chart) {
+  // The life path: add every digit of the birthday, then the digits of that total,
+  // down to a single digit. 48 gives 48, 12, 3. Totals above 22 have no trump;
+  // 22 is the Fool, the twenty-second card, whose own number is 0.
+  function lifePath({y, mo, d}) {
+    const digits = n => [...String(n)].map(Number), sum = a => a.reduce((t, n) => t + n, 0);
+    const parts = [mo, d, y].flatMap(digits), numbers = [sum(parts)], steps = [`${parts.join(' + ')} = ${numbers[0]}`];
+    for (let n = numbers[0]; n > 9;) {
+      const next = digits(n);
+      n = sum(next);
+      numbers.push(n);
+      steps.push(`${next.join(' + ')} = ${n}`);
+    }
+    const cards = numbers.filter(n => n <= 22).map(n => {
+      const [file, num, title, line] = TRUMPS[n % 22];
+      return {role: 'Life path', of: String(n), src: `${BASE}${file}.jpg`, title, caption: `${num} · ${title}`, line};
+    });
+    return {numbers, steps, cards};
+  }
+
+  function renderTarot(el, chart, birth) {
     const sun = chart.points.find(p => p.key === 'sun'), s = sun.sign.index, lon = AC.norm(sun.lon), deg = lon % 30;
     const k = Math.floor(lon / 10), within = lon % 10;
     const notes = [], decanNotes = [];
@@ -119,9 +139,20 @@
     if (s === 7 || s === 10 || s === 11) notes.push(`The Thoth deck uses the traditional planets, so ${AC.SIGNS[s]} is ruled here by ${PLANET[RULER[s]][0]}.`);
     if (s === 9) notes.push('Saturn and Earth share one card, the Universe, so Capricorn has one card for both its ruler and its element.');
     const list = cardsFor(s), plural = PLURALS[(s % 3) * 3 + k % 3];
-    el.innerHTML = `<p class="view-note">The Thoth cards for your tropical Sun sign, ${AC.SIGNS[s]}.</p>
-      <div class="thoth n${list.length}">${list.map(figure).join('')}</div>
-      ${notes.map(n => `<p class="note">${n}</p>`).join('')}
+    const path = lifePath(birth), top = path.numbers[0];
+    el.innerHTML = `<section class="lifepath"><h3>Your life path</h3>
+        <p class="decan-intro">Add up every digit of your birthday, then keep adding the digits of the total until one is left.
+          Each number on the way that matches a trump is one of your cards.</p>
+        <p class="path-sum">${path.steps.map(t => `<span>${t}</span>`).join('')}</p>
+        <div class="thoth n${path.cards.length}">${path.cards.map(figure).join('')}</div>
+        ${top > 22 ? `<p class="note">The trumps end before ${top}, so your cards begin with ${path.cards[0].of}.</p>` : ''}
+        ${top === 22 ? '<p class="note">The Fool is numbered 0, but as the twenty-second trump it also stands for 22.</p>' : ''}
+      </section>
+      <section class="decan"><h3>Your Sun sign</h3>
+        <p class="decan-intro">The Thoth cards for your tropical Sun sign, ${AC.SIGNS[s]}.</p>
+        <div class="thoth n${list.length}">${list.map(figure).join('')}</div>
+        ${notes.map(n => `<p class="note">${n}</p>`).join('')}
+      </section>
       <section class="decan"><h3>Your decan</h3>
         <p class="decan-intro">Tarot has an intimate relationship with symbolism and astrology. The progression of the minor arcana can be mapped onto
           the zodiac, considering both a sign&rsquo;s element (Fire = Wands, Air = Swords, Water = Cups, Earth = Disks)
@@ -138,5 +169,5 @@
       <p class="note"><a href="tarot.html#crowley-major">See the whole Thoth deck</a></p>`;
   }
 
-  global.TarotView = {renderTarot, cardsFor, decanCard, kinOf};
+  global.TarotView = {renderTarot, lifePath, cardsFor, decanCard, kinOf};
 })(window);
