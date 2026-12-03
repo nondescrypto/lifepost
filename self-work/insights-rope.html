@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Rope</title>
+<link rel="stylesheet" href="../infra/subpage.css?v=6">
+<script src="../infra/nav.js?v=27" defer></script>
+<style>
+  /* one colour per family of threads */
+  .rope-page{--o:#c9714b;--n:#8193d0;--i:#d1a24e;--c:#b8574f;--g:#7c9a6a;--m:#d8cdb6;--s:#5fa8a8}
+  [data-f=o]{--t:var(--o)}[data-f=n]{--t:var(--n)}[data-f=i]{--t:var(--i)}[data-f=c]{--t:var(--c)}[data-f=g]{--t:var(--g)}[data-f=m]{--t:var(--m)}[data-f=s]{--t:var(--s)}
+  .rope-note{max-width:60ch;margin:0 auto 24px;text-align:center;font-family:var(--serif);opacity:.85}
+  .legend{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px;list-style:none;margin:0 0 56px;padding:0;font-size:.8rem}
+  .legend li::before{content:"";display:inline-block;width:22px;height:3px;border-radius:2px;background:var(--t);vertical-align:middle;margin-right:8px}
+  .rope{position:relative;padding-bottom:340px}
+  .rope svg{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+  .rope path{fill:none;stroke-linecap:round;stroke-linejoin:round;transition:opacity .25s}
+  .rope svg.lit .s{opacity:.16}.rope svg.lit .s.on{opacity:1}
+  .rope ol{list-style:none;margin:0;padding:0;position:relative}
+  .thread{box-sizing:border-box;width:calc(50% - 110px);margin:0 0 -34px;border:1px solid var(--hair);border-top:2px solid var(--t);background:var(--panel);padding:14px 18px 16px;transition:border-color .2s}
+  .thread:hover,.thread:focus-within{border-color:var(--t)}
+  .thread.r{margin-left:auto}
+  .thread h3{font-family:var(--serif);font-weight:500;font-size:1.2rem;line-height:1.3;margin:2px 0 4px}
+  .thread h3 a{text-decoration:none}.thread h3 a:hover{text-decoration:underline;text-underline-offset:4px}
+  .thread p{margin:0;font-size:.88rem;line-height:1.5;opacity:.85}
+  .when{font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--t)}
+  /* an era is a binding wrapped around the rope */
+  .era{position:relative;width:min(380px,100%);margin:100px auto 48px;text-align:center;background:var(--black);border:1px solid var(--accent);padding:16px 20px}
+  .era:first-child{margin-top:0}
+  .era h2{font-family:var(--serif);font-weight:500;font-size:1.5rem;color:var(--accent);margin:0}
+  .era p{margin:4px 0 0;font-size:.86rem;opacity:.8}
+  .rope-end{text-align:center;font-family:var(--serif);font-size:1.4rem;color:var(--accent);margin:24px 0 80px}
+  @media (max-width:700px){
+    .thread,.thread.r{width:auto;margin:0 0 18px 84px}
+    .era{margin:48px 0 28px;width:auto}
+  }
+</style>
+</head>
+<body class="self rope-page">
+<nav class="wrap crumbs" aria-label="Breadcrumb"><a href="../index.html" class="crumb-home" aria-label="Home"><svg class="sun-mark" viewBox="0 0 20 20" width="1em" height="1em" aria-hidden="true" style="width:2.2em;height:2.2em;vertical-align:-.75em;overflow:visible"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="10" cy="10" r="2.6" fill="currentColor"/></svg></a> <span>/</span> <a href="index.html">Self Work</a> <span>/</span> <a href="insights.html">Insights and Origin Stories</a> <span>/</span> <span style="margin:0;opacity:.9">The Rope</span></nav>
+<header class="wrap page-head">
+  <h1>The Rope</h1>
+  <p class="lede">Many threads, twisting together.</p>
+</header>
+<main class="wrap">
+  <p class="rope-note">Each thread joins roughly where it began, or where it was first recorded. Many dates are approximate. The rope is an image, not a family tree: some of these shaped one another, some never met, and some disagree.</p>
+  <ul class="legend" aria-label="Thread colours"><li data-f="o">Indigenous</li><li data-f="n">Near East and Abrahamic</li><li data-f="i">India</li><li data-f="c">China and Zen</li><li data-f="g">Greek and Hermetic</li><li data-f="m">Modern teachers</li><li data-f="s">Science and psychology</li></ul>
+  <div class="rope">
+    <svg aria-hidden="true"></svg>
+    <ol>
+    <li class="era"><h2>Before writing</h2><p>Living oral traditions. Their age is unknown, so their order here is not a ranking.</p></li>
+    <li class="thread l" data-f="o"><span class="when">Oral, age unknown</span><h3><a href="https://en.wikipedia.org/wiki/The_Dreaming" target="_blank" rel="noopener">The Dreaming</a></h3><p>Aboriginal Australia. Ancestral beings shape the land, and are still present in it. Among the oldest continuous cultures on Earth.</p></li>
+    <li class="thread r" data-f="o"><span class="when">Oral, age unknown</span><h3><a href="https://en.wikipedia.org/wiki/Yoruba_religion" target="_blank" rel="noopener">Yoruba creation</a></h3><p>West Africa. Olodumare sends Obatala to make land upon the waters.</p></li>
+    <li class="thread l" data-f="o"><span class="when">Oral, recorded 16th century</span><h3><a href="https://en.wikipedia.org/wiki/Viracocha" target="_blank" rel="noopener">Viracocha</a></h3><p>The Andes. The creator rises from Lake Titicaca and brings light.</p></li>
+    <li class="thread r" data-f="o"><span class="when">Oral, age unknown</span><h3><a href="https://en.wikipedia.org/wiki/Hopi_mythology" target="_blank" rel="noopener">Hopi emergence</a></h3><p>North America. The people climb through earlier worlds into this one.</p></li>
+    <li class="era"><h2>The first writing</h2><p>Stories that were old before anyone wrote them down.</p></li>
+    <li class="thread l" data-f="n"><span class="when">c. 2400 BCE</span><h3><a href="https://en.wikipedia.org/wiki/Pyramid_Texts" target="_blank" rel="noopener">Pyramid Texts</a></h3><p>Egypt. Atum, the self-created, and the waters of Nun.</p></li>
+    <li class="thread r" data-f="n"><span class="when">2nd millennium BCE</span><h3><a href="https://en.wikipedia.org/wiki/En%C5%ABma_Eli%C5%A1" target="_blank" rel="noopener">En&#363;ma Eli&#353;</a></h3><p>Mesopotamia. Heaven and earth are made from the body of Tiamat.</p></li>
+    <li class="thread l" data-f="i"><span class="when">c. 1500&ndash;1000 BCE</span><h3><a href="https://en.wikipedia.org/wiki/Nasadiya_Sukta" target="_blank" rel="noopener">Rig Veda</a></h3><p>India. The Nasadiya Sukta asks whether anyone knows how it began.</p></li>
+    <li class="thread r" data-f="n"><span class="when">c. 1500&ndash;500 BCE, disputed</span><h3><a href="https://en.wikipedia.org/wiki/Zoroastrianism" target="_blank" rel="noopener">Zoroaster</a></h3><p>Persia. Truth and the lie, and a choice between them.</p></li>
+    <li class="thread l" data-f="n"><span class="when">c. 900&ndash;400 BCE</span><h3><a href="https://en.wikipedia.org/wiki/Genesis_creation_narrative" target="_blank" rel="noopener">Genesis and the Torah</a></h3><p>One God, who made heaven and earth.</p></li>
+    <li class="thread r" data-f="i"><span class="when">c. 800&ndash;300 BCE</span><h3><a href="https://en.wikipedia.org/wiki/Upanishads" target="_blank" rel="noopener">Upanishads</a></h3><p>Atman and Brahman: the self and the whole.</p></li>
+    <li class="era"><h2>The great teachers</h2><p>Within a few centuries, across Eurasia.</p></li>
+    <li class="thread l" data-f="i"><span class="when">c. 5th century BCE</span><h3><a href="https://en.wikipedia.org/wiki/The_Buddha" target="_blank" rel="noopener">The Buddha</a></h3><p>Suffering, its end, and no fixed self.</p></li>
+    <li class="thread r" data-f="c"><span class="when">551&ndash;479 BCE</span><h3><a href="https://en.wikipedia.org/wiki/Confucius" target="_blank" rel="noopener">Confucius</a></h3><p>Humaneness, practised in every relationship.</p></li>
+    <li class="thread l" data-f="c"><span class="when">c. 4th century BCE</span><h3><a href="https://en.wikipedia.org/wiki/Tao_Te_Ching" target="_blank" rel="noopener">Tao Te Ching</a></h3><p>The Tao produced One, and One became the many.</p></li>
+    <li class="thread r" data-f="g"><span class="when">c. 428&ndash;348 BCE</span><h3><a href="https://en.wikipedia.org/wiki/Plato" target="_blank" rel="noopener">Plato</a></h3><p>The visible world as a shadow of the real.</p></li>
+    <li class="thread l" data-f="g"><span class="when">c. 300 BCE</span><h3><a href="https://en.wikipedia.org/wiki/Stoicism" target="_blank" rel="noopener">Stoicism</a></h3><p>Logos, and what is up to us.</p></li>
+    <li class="thread r" data-f="o"><span class="when">Painted c. 100 BCE, written 1550s</span><h3><a href="https://en.wikipedia.org/wiki/Popol_Vuh" target="_blank" rel="noopener">Maya creation</a></h3><p>The Popol Vuh: people made of maize. Related scenes appear in the San Bartolo murals.</p></li>
+    <li class="thread l" data-f="n"><span class="when">1st century</span><h3><a href="https://en.wikipedia.org/wiki/Christianity" target="_blank" rel="noopener">Christianity</a></h3><p>God is love. Later, theosis: becoming like God.</p></li>
+    <li class="era"><h2>The hidden streams</h2><p>Direct knowing, carried beside the great religions and within them.</p></li>
+    <li class="thread r" data-f="g"><span class="when">1st&ndash;2nd century</span><h3><a href="https://en.wikipedia.org/wiki/Gnosticism" target="_blank" rel="noopener">Gnosticism</a></h3><p>A divine spark, asleep in matter.</p></li>
+    <li class="thread l" data-f="g"><span class="when">c. 100&ndash;300</span><h3><a href="https://en.wikipedia.org/wiki/Hermeticism" target="_blank" rel="noopener">Hermeticism</a></h3><p>As above, so below. That phrase comes from the later Emerald Tablet.</p></li>
+    <li class="thread r" data-f="g"><span class="when">3rd century</span><h3><a href="https://en.wikipedia.org/wiki/Neoplatonism" target="_blank" rel="noopener">Neoplatonism</a></h3><p>Plotinus: all flows from the One, and returns.</p></li>
+    <li class="thread l" data-f="g"><span class="when">c. 300</span><h3><a href="https://en.wikipedia.org/wiki/Alchemy" target="_blank" rel="noopener">Alchemy</a></h3><p>Zosimos of Panopolis. Changing metals, and the soul.</p></li>
+    <li class="thread r" data-f="c"><span class="when">c. 6th century</span><h3><a href="https://en.wikipedia.org/wiki/Zen" target="_blank" rel="noopener">Chan and Zen</a></h3><p>Seeing into one&rsquo;s own nature.</p></li>
+    <li class="thread l" data-f="n"><span class="when">7th century</span><h3><a href="https://en.wikipedia.org/wiki/Tawhid" target="_blank" rel="noopener">Islam</a></h3><p>Tawhid: God is indivisibly one.</p></li>
+    <li class="thread r" data-f="n"><span class="when">from the 8th century</span><h3><a href="https://en.wikipedia.org/wiki/Sufism" target="_blank" rel="noopener">Sufism</a></h3><p>The self passes away in God. Later, Ibn Arabi and Rumi.</p></li>
+    <li class="thread l" data-f="i"><span class="when">c. 8th century</span><h3><a href="https://en.wikipedia.org/wiki/Advaita_Vedanta" target="_blank" rel="noopener">Advaita Vedanta</a></h3><p>Shankara: not two.</p></li>
+    <li class="thread r" data-f="n"><span class="when">12th&ndash;13th century</span><h3><a href="https://en.wikipedia.org/wiki/Kabbalah" target="_blank" rel="noopener">Kabbalah</a></h3><p>The Zohar, and the Tree of Life.</p></li>
+    <li class="thread l" data-f="n"><span class="when">c. 1260&ndash;1328</span><h3><a href="https://en.wikipedia.org/wiki/Meister_Eckhart" target="_blank" rel="noopener">Meister Eckhart</a></h3><p>The ground of the soul and the ground of God.</p></li>
+    <li class="thread r" data-f="g"><span class="when">15th century</span><h3><a href="https://en.wikipedia.org/wiki/Tarot" target="_blank" rel="noopener">Tarot</a></h3><p>First a card game in Italy. Its esoteric reading came in the 18th century.</p></li>
+    <li class="thread l" data-f="g"><span class="when">15th century</span><h3><a href="https://en.wikipedia.org/wiki/Perennial_philosophy" target="_blank" rel="noopener">Ficino and Pico</a></h3><p>One ancient wisdom behind many teachings. Steuco named it perennial philosophy in 1540.</p></li>
+    <li class="thread r" data-f="g"><span class="when">1614</span><h3><a href="https://en.wikipedia.org/wiki/Rosicrucianism" target="_blank" rel="noopener">Rosicrucians</a></h3><p>Manifestos of a hidden brotherhood.</p></li>
+    <li class="era"><h2>East and West meet</h2><p>The threads are gathered on purpose.</p></li>
+    <li class="thread l" data-f="m"><span class="when">1875</span><h3><a href="insights.html#theosophy">Theosophy</a></h3><p>Blavatsky, Olcott and, later, Besant.</p></li>
+    <li class="thread r" data-f="m"><span class="when">1888</span><h3><a href="https://en.wikipedia.org/wiki/Hermetic_Order_of_the_Golden_Dawn" target="_blank" rel="noopener">The Golden Dawn</a></h3><p>Tarot, Kabbalah and astrology joined in one system.</p></li>
+    <li class="thread l" data-f="i"><span class="when">1893</span><h3><a href="https://en.wikipedia.org/wiki/Swami_Vivekananda" target="_blank" rel="noopener">Vivekananda</a></h3><p>Vedanta at the Parliament of the World&rsquo;s Religions in Chicago.</p></li>
+    <li class="thread r" data-f="s"><span class="when">1902</span><h3><a href="https://en.wikipedia.org/wiki/The_Varieties_of_Religious_Experience" target="_blank" rel="noopener">William James</a></h3><p><em>The Varieties of Religious Experience</em>.</p></li>
+    <li class="thread l" data-f="m"><span class="when">c. 1912</span><h3><a href="insights.html#gurdjieff">Gurdjieff</a></h3><p>The Fourth Way: waking up in ordinary life.</p></li>
+    <li class="thread r" data-f="m"><span class="when">1912&ndash;13</span><h3><a href="insights.html#steiner">Steiner</a></h3><p>Anthroposophy, a path of knowledge.</p></li>
+    <li class="thread l" data-f="i"><span class="when">from 1914</span><h3><a href="https://en.wikipedia.org/wiki/Sri_Aurobindo" target="_blank" rel="noopener">Sri Aurobindo and the Mother</a></h3><p>Integral Yoga. Auroville follows in 1968.</p></li>
+    <li class="thread r" data-f="s"><span class="when">1916</span><h3><a href="https://en.wikipedia.org/wiki/Collective_unconscious" target="_blank" rel="noopener">Jung</a></h3><p>The collective unconscious.</p></li>
+    <li class="thread l" data-f="m"><span class="when">1921</span><h3><a href="https://en.wikipedia.org/wiki/Ren%C3%A9_Gu%C3%A9non" target="_blank" rel="noopener">Ren&eacute; Gu&eacute;non</a></h3><p>Traditionalism, and a critique of Theosophy.</p></li>
+    <li class="thread r" data-f="s"><span class="when">1927</span><h3><a href="https://en.wikipedia.org/wiki/Big_Bang" target="_blank" rel="noopener">The Big Bang</a></h3><p>Lema&icirc;tre&rsquo;s expanding universe. The scientific origin story.</p></li>
+    <li class="thread l" data-f="m"><span class="when">1928</span><h3><a href="https://en.wikipedia.org/wiki/Manly_P._Hall" target="_blank" rel="noopener">Manly P. Hall</a></h3><p><em>The Secret Teachings of All Ages</em>.</p></li>
+    <li class="thread r" data-f="s"><span class="when">1929</span><h3><a href="https://en.wikipedia.org/wiki/Process_philosophy" target="_blank" rel="noopener">Whitehead</a></h3><p><em>Process and Reality</em>: a world still becoming.</p></li>
+    <li class="thread l" data-f="m"><span class="when">1929</span><h3><a href="https://en.wikipedia.org/wiki/Jiddu_Krishnamurti" target="_blank" rel="noopener">Krishnamurti</a></h3><p>&ldquo;Truth is a pathless land.&rdquo;</p></li>
+    <li class="thread r" data-f="s"><span class="when">from 1932</span><h3><a href="https://en.wikipedia.org/wiki/Pauli%E2%80%93Jung_conjecture" target="_blank" rel="noopener">Pauli and Jung</a></h3><p>A physicist and a psychologist on mind and matter.</p></li>
+    <li class="thread l" data-f="s"><span class="when">1944</span><h3><a href="https://en.wikipedia.org/wiki/What_Is_Life%3F" target="_blank" rel="noopener">Schr&ouml;dinger</a></h3><p><em>What Is Life?</em> closes with the Upanishads.</p></li>
+    <li class="thread r" data-f="m"><span class="when">1945</span><h3><a href="perennial-philosophy.html">Aldous Huxley</a></h3><p><em>The Perennial Philosophy</em>.</p></li>
+    <li class="thread l" data-f="i"><span class="when">1946</span><h3><a href="https://en.wikipedia.org/wiki/Autobiography_of_a_Yogi" target="_blank" rel="noopener">Yogananda</a></h3><p><em>Autobiography of a Yogi</em>.</p></li>
+    <li class="thread r" data-f="m"><span class="when">1948</span><h3><a href="https://en.wikipedia.org/wiki/Frithjof_Schuon" target="_blank" rel="noopener">Frithjof Schuon</a></h3><p>Religions differ outwardly, and meet inwardly.</p></li>
+    <li class="thread l" data-f="m"><span class="when">1949</span><h3><a href="https://en.wikipedia.org/wiki/Jean_Gebser" target="_blank" rel="noopener">Jean Gebser</a></h3><p>Structures of consciousness, unfolding.</p></li>
+    <li class="thread r" data-f="s"><span class="when">1955</span><h3><a href="https://en.wikipedia.org/wiki/Pierre_Teilhard_de_Chardin" target="_blank" rel="noopener">Teilhard de Chardin</a></h3><p>Evolution drawn toward an Omega Point.</p></li>
+    <li class="thread l" data-f="m"><span class="when">1958</span><h3><a href="https://en.wikipedia.org/wiki/Huston_Smith" target="_blank" rel="noopener">Huston Smith</a></h3><p>The book that became <em>The World&rsquo;s Religions</em>.</p></li>
+    <li class="era"><h2>The open end</h2><p>Still being twisted, and still being questioned.</p></li>
+    <li class="thread r" data-f="s"><span class="when">from the 1960s</span><h3><a href="https://en.wikipedia.org/wiki/David_Bohm" target="_blank" rel="noopener">Bohm and Krishnamurti</a></h3><p>A physicist and a teacher in long dialogue.</p></li>
+    <li class="thread l" data-f="m"><span class="when">1977</span><h3><a href="https://en.wikipedia.org/wiki/Ken_Wilber" target="_blank" rel="noopener">Ken Wilber</a></h3><p><em>The Spectrum of Consciousness</em>, then integral theory.</p></li>
+    <li class="thread r" data-f="s"><span class="when">1978</span><h3><a href="https://en.wikipedia.org/wiki/Steven_T._Katz" target="_blank" rel="noopener">Steven Katz</a></h3><p>The strand that questions the rope: tradition shapes the experience itself.</p></li>
+    <li class="thread l" data-f="m"><span class="when">1987</span><h3><a href="human-design-basics.html">Human Design</a></h3><p>Astrology, the I Ching, Kabbalah and the chakras combined.</p></li>
+    <li class="thread r" data-f="s"><span class="when">1995</span><h3><a href="https://en.wikipedia.org/wiki/Hard_problem_of_consciousness" target="_blank" rel="noopener">The hard problem</a></h3><p>David Chalmers names it. Panpsychism and idealism find new readers.</p></li>
+    <li class="thread l" data-f="s"><span class="when">2006</span><h3><a href="https://en.wikipedia.org/wiki/Psilocybin_therapy" target="_blank" rel="noopener">Psilocybin studies</a></h3><p>Johns Hopkins researchers study mystical-type experience.</p></li>
+    </ol>
+  </div>
+  <p class="rope-end">What will you add?</p>
+</main>
+<footer class="wrap"><a href="../index.html" aria-label="Back to home">&larr; <svg class="sun-mark" viewBox="0 0 20 20" width="1em" height="1em" aria-hidden="true" style="width:2.2em;height:2.2em;vertical-align:-.75em;overflow:visible"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="10" cy="10" r="2.6" fill="currentColor"/></svg></a></footer>
+<script>
+/* The rope. Every .thread card sends a strand to the centre, where it joins the
+   others in one helix. Strands sit round a cylinder: the half facing us is drawn
+   bright, the half behind is drawn first and dim. At the bottom the rope frays. */
+(() => {
+  const rope = document.querySelector('.rope'), svg = rope.querySelector('svg'), cards = [...rope.querySelectorAll('.thread')];
+  const PITCH = 300, STEP = 8, FRAY = 300, GOLDEN = Math.PI * (3 - Math.sqrt(5));
+  const ease = t => t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t);
+  function draw(){
+    const W = rope.clientWidth, H = rope.clientHeight, small = matchMedia('(max-width:700px)').matches;
+    const cx = small ? 32 : W / 2, grow = small ? .28 : .54, width = small ? 2.4 : 3.6, run = small ? 70 : 150;
+    const top = rope.getBoundingClientRect().top;
+    const strands = cards.map((el, i) => {
+      const b = el.getBoundingClientRect(), left = el.classList.contains('l') && !small;
+      const y = b.top - top + Math.min(b.height / 2, 60);
+      return {el, i, y, x: left ? el.offsetLeft + el.offsetWidth : el.offsetLeft, phase: i * GOLDEN};
+    });
+    const radius = y => strands.reduce((r, s) => r + grow * ease((y - s.y) / run), small ? 5 : 9);
+    const radii = [];
+    for (let k = 0; k * STEP <= H + STEP; k++) radii.push(radius(k * STEP));
+    const end = H - FRAY, n = strands.length;
+    let back = '', front = '';
+    strands.forEach(s => {
+      const place = (s.i * 23) % n / (n - 1), spread = small ? place * W * .75 - 22 : (place - .5) * Math.min(W * .8, 620);   // where this strand's loose end falls
+      const stop = H - 10 - (s.i * 37 % 90);
+      let f = '', b = '', was = null;
+      for (let y = s.y, first = true; y <= stop; y += STEP, first = false) {
+        const k = y / STEP, j = Math.floor(k), r = radii[j] + (radii[j + 1] - radii[j]) * (k - j);
+        const a = 2 * Math.PI * y / PITCH + s.phase, joined = ease((y - s.y) / run), loose = Math.max(0, (y - end) / FRAY);
+        let x = cx + r * Math.sin(a) * (1 - ease(loose * 1.6));
+        x = s.x + (x - s.x) * joined + spread * loose * loose;
+        const ahead = joined < 1 || loose > 0 || Math.cos(a) > 0, p = x.toFixed(1) + ' ' + y.toFixed(1);
+        if (first) f += 'M' + p;
+        else if (ahead === was) ahead ? f += 'L' + p : b += 'L' + p;
+        else if (ahead) { b += 'L' + p; f += 'M' + p; }
+        else { f += 'L' + p; b += 'M' + p; }
+        was = ahead;
+      }
+      const c = `var(--${s.el.dataset.f})`;
+      if (b) back += `<path class="s" data-i="${s.i}" d="${b}" stroke="${c}" stroke-opacity=".35" stroke-width="${width}"/>`;
+      front += `<g class="s" data-i="${s.i}"><path d="${f}" stroke="#0a0a0b" stroke-width="${width + 2}"/><path d="${f}" stroke="${c}" stroke-width="${width}"/></g>`;
+    });
+    svg.innerHTML = back + front;
+  }
+  // pointing at a card picks out its strand all the way down
+  const light = i => { svg.classList.toggle('lit', i !== null); svg.querySelectorAll('.s').forEach(g => g.classList.toggle('on', +g.dataset.i === i)); };
+  cards.forEach((el, i) => {
+    el.addEventListener('mouseenter', () => light(i)); el.addEventListener('mouseleave', () => light(null));
+    el.addEventListener('focusin', () => light(i)); el.addEventListener('focusout', () => light(null));
+  });
+  new ResizeObserver(draw).observe(rope);
+  draw();
+})();
+</script>
+</body>
+</html>
