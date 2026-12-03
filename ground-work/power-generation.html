@@ -21,6 +21,8 @@
   .cell .lamp{fill:rgba(209,162,78,.25);stroke:var(--gold);stroke-width:2}.cell .lx{stroke:var(--gold)}
   @media (max-width:600px){.cell{padding:14px 8px}.cell svg{font-size:20px}.cell .dim{font-size:17px}}
   .cell figcaption{text-align:center;font-size:.85rem;opacity:.7;margin-top:10px}
+  .tabs .row{flex-basis:100%;height:0}   /* the two foundations sit above the sources */
+  .cell .wire{stroke:#b9b4a8}.cell .thick{stroke-width:5}.cell .loop{fill:none;stroke:#c98a4b;stroke-width:4}
   .split{display:flex;height:44px;margin:0 0 20px}
   .split i{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:.9rem;color:#fff}
   .calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px;border:1px solid var(--accent);padding:22px}
@@ -38,13 +40,187 @@
 </header>
 <main class="wrap">
   <div class="tabs" role="tablist" aria-label="Power generation">
+    <button type="button" role="tab" data-view="electricity" aria-controls="electricity">Electricity</button>
+    <button type="button" role="tab" data-view="magnetism" aria-controls="magnetism">Magnetism</button>
+    <span class="row" role="presentation"></span>
     <button type="button" role="tab" data-view="solar" aria-controls="solar">Solar</button>
     <button type="button" role="tab" data-view="wind" aria-controls="wind">Wind</button>
     <button type="button" role="tab" data-view="hydro" aria-controls="hydro">Hydro</button>
     <button type="button" role="tab" data-view="more" aria-controls="more">More</button>
   </div>
 
-  <section class="panel" id="solar" role="tabpanel">
+  <section class="panel" id="electricity" role="tabpanel">
+  <h2 class="part" id="electricity-big">Electricity</h2>
+  <p class="part-lede">Charge, and what happens when it moves. Every source on this page ends here.</p>
+  <ul class="jump"><li><a href="#electricity-words">Five words</a></li><li><a href="#electricity-current">AC and DC</a></li><li><a href="#electricity-join">Series and parallel</a></li><li><a href="#electricity-home">At home</a></li></ul>
+  <h2 class="part" id="electricity-what">What it is</h2>
+  <p class="part-lede">Electrons carry negative charge, protons positive. Opposites attract. In a metal, some electrons are free to drift, and a voltage pushes them round a loop.</p>
+  <figure class="cell">
+    <svg viewBox="8 22 592 224" role="img" aria-label="A battery, a switch and a lamp in a loop. Electrons leave the negative end, pass through the lamp and return to the positive end.">
+      <defs><marker id="b-e" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:#8fb8e0"/></marker><marker id="b-c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:#d1a24e"/></marker></defs>
+      <path d="M130 122V60H300" class="wire"/><path d="M340 60H500V118" class="wire"/><path d="M500 162V230H130V168" class="wire"/><path d="M300 60L338 60" class="wire"/>
+      <circle cx="300" cy="60" r="4" class="m"/><circle cx="340" cy="60" r="4" class="m"/><text x="320" y="46" text-anchor="middle">Switch, closed</text>
+      <path d="M100 122H160M100 154H160" class="wire"/><path d="M115 138H145M115 168H145" class="wire thick"/>
+      <text x="168" y="127">+</text><text x="168" y="174">&minus;</text><text x="88" y="150" text-anchor="end">Battery</text>
+      <circle cx="500" cy="140" r="22" class="lamp"/><path d="M485 125L515 155M515 125L485 155" class="lx"/><text x="532" y="145">Lamp</text>
+      <path d="M200 210H400" style="stroke:#8fb8e0;marker-end:url(#b-e)"/><text x="300" y="200" text-anchor="middle">electrons</text>
+      <path d="M200 80H400" style="stroke:#d1a24e;marker-end:url(#b-c)"/><text x="300" y="100" text-anchor="middle">conventional current</text>
+    </svg>
+    <figcaption>Current is drawn from plus to minus, by a convention older than the discovery of the electron. Electrons really travel the other way round.</figcaption>
+  </figure>
+  <div class="together"><h3>A strange fact</h3>
+    <p>The electrons themselves drift slowly, often less than a millimetre a second. The lamp lights almost at once because the electromagnetic field that moves them travels along the wire at a large fraction of the speed of light.</p></div>
+  <h2 class="part" id="electricity-words">Five words</h2>
+  <p class="part-lede">Water in a pipe is a useful picture, though not a perfect one.</p>
+  <div class="scroll"><table><thead><tr><th>Word</th><th>Unit</th><th>In the water picture</th><th>What it means</th></tr></thead><tbody>
+    <tr><td>Voltage</td><td>volt (V)</td><td>Pressure</td><td>How hard the charge is pushed</td></tr>
+    <tr><td>Current</td><td>ampere (A)</td><td>Flow</td><td>How much charge passes each second</td></tr>
+    <tr><td>Resistance</td><td>ohm (&Omega;)</td><td>A narrow pipe</td><td>How much the path holds it back</td></tr>
+    <tr><td>Power</td><td>watt (W)</td><td>Force of the jet</td><td>How fast energy is used or made</td></tr>
+    <tr><td>Energy</td><td>watt-hour (Wh)</td><td>Water in the bucket</td><td>Power over time. 1,000 Wh is 1 kWh</td></tr>
+  </tbody></table></div>
+  <h3 class="sub">Three small equations</h3>
+  <div class="cards">
+    <section class="section"><h3>V = I &times; R</h3><span class="who">Ohm&rsquo;s law</span>
+      <p>Voltage is current times resistance. 12 volts across 6 ohms gives 2 amperes.</p></section>
+    <section class="section"><h3>P = V &times; I</h3><span class="who">Power</span>
+      <p>Volts times amperes. 12 volts at 2 amperes is 24 watts.</p></section>
+    <section class="section"><h3>E = P &times; t</h3><span class="who">Energy</span>
+      <p>Watts times hours. A 24 W lamp for 5 hours uses 120 Wh.</p></section>
+  </div>
+  <h2 class="part" id="electricity-current">AC and DC</h2>
+  <p class="part-lede">Two ways of moving.</p>
+  <div class="cards">
+    <section class="section"><h3>Direct current</h3><span class="who">DC</span>
+      <p>Flows one way. Solar panels, batteries, phones and LEDs.</p></section>
+    <section class="section"><h3>Alternating current</h3><span class="who">AC</span>
+      <p>Swings back and forth, 50 or 60 times a second. Wall sockets, most generators and the grid.</p></section>
+    <section class="section"><h3>Between them</h3><span class="who">Converters</span>
+      <p>An inverter turns DC into AC. A rectifier, like the one in a phone charger, turns AC into DC. Each step loses a little.</p></section>
+  </div>
+  <h2 class="part" id="electricity-join">Series and parallel</h2>
+  <p class="part-lede">How you join panels or batteries decides what you get. Take two 12 V batteries of 100 Ah.</p>
+  <div class="scroll"><table><thead><tr><th>Join</th><th>How</th><th>Result</th><th>Energy</th></tr></thead><tbody>
+    <tr><td>Series</td><td>Plus to minus, in a line</td><td>24 V, 100 Ah</td><td>2,400 Wh</td></tr>
+    <tr><td>Parallel</td><td>Plus to plus, minus to minus</td><td>12 V, 200 Ah</td><td>2,400 Wh</td></tr>
+  </tbody></table></div>
+  <div class="together"><h3>Why higher voltage helps</h3>
+    <p>Heat lost in a wire grows with the square of the current. Moving 480 watts takes 40 amperes at 12 V, and only 10 at 48 V. A quarter of the current means a sixteenth of the loss in the same wire.</p>
+    <p>This is why larger home systems use 48 V batteries, and why the grid uses very high voltages over distance.</p></div>
+  <h2 class="part" id="electricity-home">At home</h2>
+  <p class="part-lede">Learn your own numbers before you build anything.</p>
+  <div class="cards four">
+    <section class="section"><h3>Read the label</h3><span class="who">Today</span>
+      <p>Look for watts. If there are only volts and amperes, multiply them for a rough maximum.</p></section>
+    <section class="section"><h3>Measure</h3><span class="who">This week</span>
+      <p>A plug-in energy meter shows what each thing really uses, including when it is &ldquo;off&rdquo;.</p></section>
+    <section class="section"><h3>Make a list</h3><span class="who">One page</span>
+      <p>Watts times hours for everything in a day. That total sizes your whole system.</p></section>
+    <section class="section"><h3>Build a circuit</h3><span class="who">Hands on</span>
+      <p>One AA battery, a 1.5 V bulb and two wires. Then add a second bulb, in series and in parallel.</p></section>
+  </div>
+  <div class="together"><h3>Safety</h3>
+    <p>Treat anything above about 50 volts as able to kill, and less than that when wet. Low-voltage batteries can still cause severe burns and fire if shorted. Fuses protect the wire, so match the fuse to the wire.</p>
+    <p>Practise on small batteries, never on house wiring.</p></div>
+  <h3 class="sub">Sources</h3>
+  <ul class="refs">
+    <li><a href="https://en.wikipedia.org/wiki/Electricity" target="_blank" rel="noopener">Electricity</a>
+      <span>The wider story.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Ohm%27s_law" target="_blank" rel="noopener">Ohm&rsquo;s law</a>
+      <span>Voltage, current and resistance.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Drift_velocity" target="_blank" rel="noopener">Drift velocity</a>
+      <span>How slowly electrons move.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Joule_heating" target="_blank" rel="noopener">Joule heating</a>
+      <span>Why current warms a wire.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Series_and_parallel_circuits" target="_blank" rel="noopener">Series and parallel circuits</a>
+      <span>Joining parts together.</span></li>
+  </ul>
+  </section>
+
+  <section class="panel" id="magnetism" role="tabpanel" hidden>
+  <h2 class="part" id="magnetism-big">Magnetism</h2>
+  <p class="part-lede">The other face of electricity. Move one and you get the other, and most of the world&rsquo;s power is made this way.</p>
+  <ul class="jump"><li><a href="#magnetism-what">What it is</a></li><li><a href="#magnetism-induction">Induction</a></li><li><a href="#magnetism-machines">Machines</a></li><li><a href="#magnetism-sources">Where it is used</a></li><li><a href="#magnetism-home">At home</a></li></ul>
+  <h2 class="part" id="magnetism-what">What it is</h2>
+  <p class="part-lede">Moving charge makes a magnetic field. So does the spin of electrons.</p>
+  <div class="cards">
+    <section class="section"><h3>Permanent magnets</h3><span class="who">Iron, ferrite, neodymium</span>
+      <p>In a few materials, the spins of countless electrons line up and stay that way.</p></section>
+    <section class="section"><h3>Electromagnets</h3><span class="who">Current in a coil</span>
+      <p>Wind a wire into a coil and its field adds up. Switch off the current and it is gone.</p></section>
+    <section class="section"><h3>The Earth</h3><span class="who">A planet-sized field</span>
+      <p>Made by moving, molten iron in the outer core. It turns a compass, and helps shield us from the solar wind.</p></section>
+  </div>
+  <h2 class="part" id="magnetism-induction">Induction</h2>
+  <p class="part-lede">In 1831 Michael Faraday showed that a changing magnetic field makes a voltage in a coil.</p>
+  <figure class="cell">
+    <svg viewBox="40 10 560 270" role="img" aria-label="A bar magnet moves into a coil of wire. A meter joined to the coil shows a voltage.">
+      <defs><marker id="g-m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:#d1a24e"/></marker></defs>
+      <rect x="90" y="105" width="75" height="50" style="fill:#5b6b8c"/><rect x="165" y="105" width="75" height="50" style="fill:#a4522f"/><text x="127" y="136" text-anchor="middle">S</text><text x="202" y="136" text-anchor="middle">N</text>
+      <path d="M110 80H235" style="stroke:#d1a24e;marker-end:url(#g-m)"/><text x="165" y="66" text-anchor="middle">magnet moves</text>
+      <g><ellipse cx="330" cy="130" rx="13" ry="52" class="loop"/><ellipse cx="354" cy="130" rx="13" ry="52" class="loop"/><ellipse cx="378" cy="130" rx="13" ry="52" class="loop"/><ellipse cx="402" cy="130" rx="13" ry="52" class="loop"/><ellipse cx="426" cy="130" rx="13" ry="52" class="loop"/><ellipse cx="450" cy="130" rx="13" ry="52" class="loop"/></g><text x="390" y="62" text-anchor="middle">copper coil</text>
+      <path d="M330 182V235H372M450 182V235H428" class="wire"/><circle cx="400" cy="235" r="28" class="lamp"/><path d="M400 250L414 218" class="lx"/><text x="440" y="262">meter moves too</text>
+    </svg>
+    <figcaption>Hold the magnet still and the meter falls back to zero. Only change makes a voltage.</figcaption>
+  </figure>
+  <div class="cards">
+    <section class="section"><h3>More voltage</h3><span class="who">Three ways</span>
+      <p>Move faster, use a stronger magnet, or wind more turns.</p></section>
+    <section class="section"><h3>Nothing is free</h3><span class="who">Lenz&rsquo;s law</span>
+      <p>The current makes its own field, which pushes back. You feel it as drag, and that push is the energy you are turning into electricity.</p></section>
+  </div>
+  <h2 class="part" id="magnetism-machines">Three machines</h2>
+  <p class="part-lede">One principle, used three ways.</p>
+  <div class="cards">
+    <section class="section"><h3>Generator</h3><span class="who">Motion to electricity</span>
+      <p>Turn magnets past coils, or coils past magnets.</p></section>
+    <section class="section"><h3>Motor</h3><span class="who">Electricity to motion</span>
+      <p>The same machine in reverse. Many motors can also generate.</p></section>
+    <section class="section"><h3>Transformer</h3><span class="who">Voltage to voltage</span>
+      <p>Two coils share a changing field. Twice the turns gives twice the voltage and half the current. It needs AC.</p></section>
+  </div>
+  <h2 class="part" id="magnetism-sources">Where each source uses it</h2>
+  <p class="part-lede">Most differ only in what does the turning.</p>
+  <div class="scroll"><table><thead><tr><th>Source</th><th>What turns the generator</th></tr></thead><tbody>
+    <tr><td>Wind</td><td>Moving air</td></tr>
+    <tr><td>Hydro</td><td>Falling or flowing water</td></tr>
+    <tr><td>Coal, gas, nuclear, geothermal</td><td>Mostly steam, or hot gas</td></tr>
+    <tr><td>Bicycle or hand crank</td><td>You</td></tr>
+    <tr><td>Solar panels</td><td>Nothing. Light moves the electrons directly</td></tr>
+  </tbody></table></div>
+  <div class="together"><h3>One thing, not two</h3>
+    <p>In the 1860s James Clerk Maxwell joined electricity and magnetism into one theory. It predicted waves in the electromagnetic field, moving at the speed of light. Light is such a wave, so sunlight on a panel belongs to the same story.</p></div>
+  <h2 class="part" id="magnetism-home">At home</h2>
+  <p class="part-lede">Three experiments for a table in the yard.</p>
+  <div class="cards">
+    <section class="section"><h3>See the field</h3><span class="who">Iron filings</span>
+      <p>Put a magnet under paper and sprinkle filings on top. Tap gently.</p></section>
+    <section class="section"><h3>Make a magnet</h3><span class="who">Nail, wire, battery</span>
+      <p>Wind about 50 turns of thin insulated copper wire round an iron nail and touch the ends to one AA battery. A few seconds only, because it gets hot.</p></section>
+    <section class="section"><h3>Make a current</h3><span class="who">Coil, magnet, meter</span>
+      <p>Wind a few hundred turns round a tube, join it to a multimeter on millivolts, and drop a magnet through.</p></section>
+  </div>
+  <div class="together"><h3>Safety and cost</h3>
+    <p>Keep strong magnets away from children and from pacemakers. Swallowing more than one can be fatal.</p>
+    <p>The strongest magnets use neodymium, a rare earth whose mining and refining can do serious harm to land and water. Salvage them from old hard drives and motors where you can.</p></div>
+  <h3 class="sub">Sources</h3>
+  <ul class="refs">
+    <li><a href="https://en.wikipedia.org/wiki/Magnetism" target="_blank" rel="noopener">Magnetism</a>
+      <span>Its causes and kinds.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Electromagnetic_induction" target="_blank" rel="noopener">Electromagnetic induction</a>
+      <span>Faraday and Lenz.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Electric_generator" target="_blank" rel="noopener">Electric generator</a>
+      <span>How they are built.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Transformer" target="_blank" rel="noopener">Transformer</a>
+      <span>Turns and voltage.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Maxwell%27s_equations" target="_blank" rel="noopener">Maxwell&rsquo;s equations</a>
+      <span>The joined theory.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Neodymium_magnet" target="_blank" rel="noopener">Neodymium magnet</a>
+      <span>Strength, hazards and materials.</span></li>
+  </ul>
+  </section>
+
+  <section class="panel" id="solar" role="tabpanel" hidden>
   <h2 class="part" id="solar-big">The big picture</h2>
   <p class="part-lede">More energy reaches the Earth from the sun in a couple of hours than humanity uses in a year. A panel turns a little of it into electricity, with no moving parts.</p>
   <ul class="jump"><li><a href="#solar-science">The science</a></li><li><a href="#solar-system">How it works</a></li><li><a href="#solar-materials">Materials</a></li><li><a href="#solar-life">Lifespan</a></li><li><a href="#solar-recycling">Recycling</a></li><li><a href="#solar-yard">In your yard</a></li></ul>
