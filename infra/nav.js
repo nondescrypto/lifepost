@@ -22,7 +22,7 @@
     ]},
     {name: 'Ground Work', href: 'ground-work/index.html', accent: '#7c9a6a', groups: [
       {name: 'Energy', href: 'ground-work/energy.html', button: ['System Design', 'ground-work/system-design.html'], items: [['Power generation', 'ground-work/power-generation.html'], ['Energy storage', 'ground-work/energy-storage.html'], ['Heat', 'ground-work/heat.html']]},
-      {name: 'Land', href: 'ground-work/land.html', items: [['Water', 'ground-work/land.html#water'], ['Food', 'ground-work/land.html#food'], ['Regeneration', 'ground-work/land.html#regeneration']]},
+      {name: 'Land', href: 'ground-work/land.html', items: [['Water', 'ground-work/water.html'], ['Food', 'ground-work/food.html'], ['Regeneration', 'ground-work/regeneration.html']]},
       {name: 'Shelter', href: 'ground-work/shelter.html', items: [['Modest living', 'ground-work/shelter.html#modest-living'], ['Village design', 'ground-work/shelter.html#village-design'], ['Materials', 'ground-work/shelter.html#materials']]}
     ]},
     {name: 'Net Work', href: 'net-work/index.html', accent: '#8193d0', groups: [
