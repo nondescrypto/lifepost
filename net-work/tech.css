@@ -1,4 +1,4 @@
-/* Shared by the Technology pages: AI, Blockchain, Compute, Privacy */
+/* Shared by the Net Work deep-dive pages: Technology and Exchange */
 .jump{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;margin:0;padding:0}
 .jump a{text-decoration:none;border-bottom:1px solid var(--hair)}.jump a:hover{border-color:var(--accent)}
 @media (max-width:700px){.tabs{position:static}.tabs button{padding:9px 12px;letter-spacing:.12em}}
@@ -21,7 +21,7 @@
 .calc{border:1px solid var(--accent);padding:22px;display:grid;gap:16px}
 .calc label{font-size:.8rem;opacity:.9}
 .calc input[type=range]{display:block;width:100%;margin-top:8px;accent-color:var(--accent)}
-.calc input[type=text],.calc textarea{display:block;box-sizing:border-box;width:100%;margin-top:6px;font:inherit;font-size:1rem;color:var(--paper);background:var(--black);border:1px solid var(--hair);padding:10px 12px}
+.calc input[type=text],.calc textarea,.calc select{display:block;box-sizing:border-box;width:100%;margin-top:6px;font:inherit;font-size:1rem;color:var(--paper);background:var(--black);border:1px solid var(--hair);padding:10px 12px}
 .calc button{justify-self:center;font:inherit;font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;
   background:var(--accent);color:var(--black);border:1px solid var(--accent);padding:12px 24px;transition:background .2s,color .2s}
 .calc button:hover{background:none;color:var(--accent)}
@@ -75,3 +75,11 @@
 .ladder .what{padding:16px 18px;font-size:.92rem}
 .ladder .what p{margin:0 0 6px}.ladder .what p:last-child{margin:0;opacity:.7;font-size:.85rem}
 @media (max-width:600px){.ladder .step{grid-template-columns:1fr}.ladder .lv{border-right:0;border-bottom:1px solid var(--hair);padding:10px}}
+
+/* small chart inside a hands-on box */
+.calc svg{display:block;width:100%;max-width:640px;margin:0 auto;font-family:var(--sans);font-size:12px}
+.calc svg text{fill:var(--paper)}.calc svg .dim{opacity:.6}
+.calc .note{font-size:.85rem;opacity:.75;text-align:center;margin:0}
+.picks{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.calc .picks button{font-size:.68rem;padding:8px 12px;background:none;color:var(--paper);border-color:var(--hair);justify-self:auto}
+.calc .picks button[aria-pressed="true"],.calc .picks button:hover{border-color:var(--accent);color:var(--accent)}

@@ -28,7 +28,7 @@
     {name: 'Net Work', href: 'net-work/index.html', accent: '#8193d0', groups: [
       {name: 'Community', href: 'net-work/community.html', items: [['Intentional living', 'net-work/intentional-living.html'], ['Parallel systems', 'net-work/parallel-systems.html'], ['Free Open Source Software', 'net-work/foss.html']]},
       {name: 'Technology', href: 'net-work/technology.html', items: [['Artificial intelligence', 'net-work/ai.html'], ['Blockchain', 'net-work/blockchain.html'], ['Compute', 'net-work/compute.html'], ['Privacy', 'net-work/privacy.html']]},
-      {name: 'Exchange', href: 'net-work/exchange.html', items: [['Money', 'net-work/exchange.html#money'], ['Markets & trading', 'net-work/exchange.html#markets-trading'], ['Circular economy', 'net-work/exchange.html#circular-economies']]}
+      {name: 'Exchange', href: 'net-work/exchange.html', items: [['Money', 'net-work/money.html'], ['Markets', 'net-work/markets.html'], ['Circular economy', 'net-work/circular-economy.html'], ['Post-money', 'net-work/post-money.html']]}
     ]}
   ];
   var EXTRA = [['Writing', 'index.html#writing'], ['Connect', 'index.html#connect']];
