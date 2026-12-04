@@ -1,0 +1,77 @@
+/* Shared by the Technology pages: AI, Blockchain, Compute, Privacy */
+.jump{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;margin:0;padding:0}
+.jump a{text-decoration:none;border-bottom:1px solid var(--hair)}.jump a:hover{border-color:var(--accent)}
+@media (max-width:700px){.tabs{position:static}.tabs button{padding:9px 12px;letter-spacing:.12em}}
+.tabs .row{flex-basis:100%;height:0}
+.cards + .cards,.cards + .flow,.together + .cards,.together + .flow,.scroll + .flow,.together + .together,.scroll + .together,
+.cell + .cards,.cell + .together,.calc + .together,.flow + .together{margin-top:20px}
+
+/* figures */
+.cell{margin:0 0 24px;border:1px solid var(--hair);background:var(--panel);padding:20px}
+.cell svg{display:block;width:100%;max-width:640px;margin:0 auto;font-family:var(--sans);font-size:13px}
+.cell text{fill:var(--paper)}.cell .dim{opacity:.65;font-size:11px}.cell .head{font-family:var(--serif);font-size:18px}
+.cell line,.cell .wire{stroke:var(--paper);stroke-width:1.5;stroke-opacity:.45;fill:none}
+.cell .node{fill:var(--accent)}.cell .hub{fill:var(--paper)}.cell .bad{fill:#d9785f}.cell .badline{stroke:#d9785f;stroke-opacity:.9}
+.cell .box{fill:none;stroke:var(--accent);stroke-width:1.5}.cell .faint{fill:none;stroke:var(--paper);stroke-opacity:.35;stroke-width:1.5}
+.cell .lamp{fill:rgba(209,162,78,.25);stroke:var(--gold);stroke-width:2}
+@media (max-width:600px){.cell{padding:14px 8px}.cell svg{font-size:19px}.cell .dim{font-size:14px}.cell .head{font-size:22px}}
+.cell figcaption{text-align:center;font-size:.85rem;opacity:.7;margin-top:10px}
+
+/* hands-on boxes */
+.calc{border:1px solid var(--accent);padding:22px;display:grid;gap:16px}
+.calc label{font-size:.8rem;opacity:.9}
+.calc input[type=range]{display:block;width:100%;margin-top:8px;accent-color:var(--accent)}
+.calc input[type=text],.calc textarea{display:block;box-sizing:border-box;width:100%;margin-top:6px;font:inherit;font-size:1rem;color:var(--paper);background:var(--black);border:1px solid var(--hair);padding:10px 12px}
+.calc button{justify-self:center;font:inherit;font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;
+  background:var(--accent);color:var(--black);border:1px solid var(--accent);padding:12px 24px;transition:background .2s,color .2s}
+.calc button:hover{background:none;color:var(--accent)}
+.calc output{text-align:center;font-family:var(--serif);font-size:1.1rem}
+.calc output b{display:block;font-weight:500;font-size:1.9rem;color:var(--accent)}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.82rem;word-break:break-all}
+
+/* next word */
+.ai-demo .prompt{font-family:var(--serif);font-size:1.4rem;text-align:center;margin:0}
+.ai-demo .prompt span{color:var(--accent);border-bottom:1px solid var(--accent)}
+.bars{display:grid;gap:6px}
+.bar{display:grid;grid-template-columns:70px 1fr 44px;align-items:center;gap:10px;font-size:.88rem}
+.bar i{display:block;height:14px;background:rgba(242,239,233,.06)}
+.bar b{display:block;height:100%;background:var(--accent);transition:width .2s}
+.bar em{font-style:normal;text-align:right;opacity:.8}
+
+/* switches */
+.switches{display:flex;justify-content:center;gap:16px;flex-wrap:wrap}
+.calc .sw{font:inherit;cursor:pointer;min-width:64px;padding:12px 16px;border:1px solid var(--accent);background:none;color:var(--paper);font-size:1.1rem;letter-spacing:0;text-transform:none;justify-self:auto}
+.calc .sw:hover{background:rgba(129,147,208,.15);color:var(--paper)}
+.calc .sw[aria-pressed="true"]{background:var(--accent);color:var(--black)}
+.gates{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px}
+.gate{border:1px solid var(--hair);padding:10px;text-align:center;font-size:.85rem}
+.gate b{display:block;font-family:var(--serif);font-weight:500;font-size:1.6rem;color:var(--paper);opacity:.35}
+.gate.on b{color:var(--accent);opacity:1}
+.gate .dim{opacity:.6;font-size:.75rem}
+.bits{display:flex;justify-content:center;gap:6px;flex-wrap:wrap}
+.calc .bits .sw{min-width:0;width:42px;padding:10px 0;text-align:center}
+.bits small{display:block;font-size:.65rem;opacity:.7}
+
+/* blocks */
+.chain{display:grid;gap:14px}
+.block{border:1px solid var(--accent);padding:14px 16px;display:grid;gap:8px}
+.block.broken{border-color:#d9785f}
+.block h4{margin:0;font-family:var(--serif);font-weight:500;font-size:1.15rem;display:flex;justify-content:space-between;align-items:center}
+.block h4 span{font-family:var(--sans);font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+.block.broken h4 span{color:#d9785f}
+.block .row2{font-size:.8rem;opacity:.85}
+.block .row2 em{font-style:normal;opacity:.7;margin-right:6px}
+.block button{justify-self:start;font:inherit;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;
+  background:var(--accent);color:var(--black);border:1px solid var(--accent);padding:9px 18px;transition:background .2s,color .2s}
+.block button:hover{background:none;color:var(--accent)}.block button:disabled{opacity:.6;cursor:wait}
+
+/* privacy ladder */
+.ladder{display:grid;gap:0;border:1px solid var(--hair)}
+.ladder .step{display:grid;grid-template-columns:130px 1fr;border-top:1px solid var(--hair)}
+.ladder .step:first-child{border-top:0}
+.ladder .lv{padding:16px;border-right:1px solid var(--hair);text-align:center;font-family:var(--serif);color:var(--accent)}
+.ladder .lv b{display:block;font-size:1.8rem;font-weight:500}
+.ladder .lv span{font-size:.95rem}
+.ladder .what{padding:16px 18px;font-size:.92rem}
+.ladder .what p{margin:0 0 6px}.ladder .what p:last-child{margin:0;opacity:.7;font-size:.85rem}
+@media (max-width:600px){.ladder .step{grid-template-columns:1fr}.ladder .lv{border-right:0;border-bottom:1px solid var(--hair);padding:10px}}
