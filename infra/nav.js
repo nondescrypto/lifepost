@@ -20,8 +20,8 @@
       {name: 'Path', href: 'self-work/path.html', button: ['Charting Pathways', 'self-work/astrology.html'], items: [['Astrology', 'self-work/astrology-basics.html'], ['Human Design', 'self-work/human-design-basics.html'],
         ['Enneagram', 'self-work/enneagram.html'], ['Tarot', 'self-work/tarot.html']]}
     ]},
-    {name: 'Ground Work', href: 'ground-work/index.html', accent: '#7c9a6a', groups: [
-      {name: 'Energy', href: 'ground-work/energy.html', button: ['System Design', 'ground-work/system-design.html'], items: [['Power generation', 'ground-work/power-generation.html'], ['Energy storage', 'ground-work/energy-storage.html'], ['Heat', 'ground-work/heat.html']]},
+    {name: 'Ground Work', href: 'ground-work/index.html', accent: '#7c9a6a', wide: ['System Design', 'ground-work/system-design.html'], groups: [
+      {name: 'Energy', href: 'ground-work/energy.html', items: [['Power generation', 'ground-work/power-generation.html'], ['Energy storage', 'ground-work/energy-storage.html'], ['Heat', 'ground-work/heat.html']]},
       {name: 'Land', href: 'ground-work/land.html', items: [['Water', 'ground-work/water.html'], ['Food', 'ground-work/food.html'], ['Regeneration', 'ground-work/regeneration.html']]},
       {name: 'Shelter', href: 'ground-work/shelter.html', items: [['Modest living', 'ground-work/modest-living.html'], ['Village design', 'ground-work/village-design.html'], ['Materials', 'ground-work/materials.html']]}
     ]},
