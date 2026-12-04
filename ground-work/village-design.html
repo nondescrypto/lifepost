@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Village Design</title>
+<link rel="stylesheet" href="../infra/subpage.css?v=6">
+<script src="../infra/nav.js?v=34" defer></script>
+<link rel="stylesheet" href="../self-work/body/body.css">
+<style>
+  .jump{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;margin:0;padding:0}
+  .jump a{text-decoration:none;border-bottom:1px solid var(--hair)}.jump a:hover{border-color:var(--accent)}
+  @media (max-width:700px){.tabs{position:static}.tabs button{padding:9px 12px;letter-spacing:.12em}}   /* too many rows to keep on screen */
+  .tabs .row{flex-basis:100%;height:0}   /* the basics sit above the kinds */
+  .cards + .cards,.cards + .flow,.together + .cards,.scroll + .flow,.together + .together{margin-top:20px}
+  .calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px;border:1px solid var(--accent);padding:22px;align-items:end}
+  .calc label{font-size:.8rem;opacity:.9}
+  .calc input{display:block;box-sizing:border-box;width:100%;margin-top:6px;font:inherit;font-size:1rem;color:var(--paper);background:var(--black);border:1px solid var(--hair);padding:10px 12px}
+  .calc output{grid-column:1/-1;text-align:center;font-family:var(--serif);font-size:1.1rem}
+  .calc output b{display:block;font-weight:500;font-size:1.9rem;color:var(--accent)}
+</style>
+</head>
+<body class="ground">
+<nav class="wrap crumbs" aria-label="Breadcrumb"><a href="../index.html" class="crumb-home" aria-label="Home"><svg class="sun-mark" viewBox="0 0 20 20" width="1em" height="1em" aria-hidden="true" style="width:2.2em;height:2.2em;vertical-align:-.75em;overflow:visible"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="10" cy="10" r="2.6" fill="currentColor"/></svg></a> <span>/</span> <a href="index.html">Ground Work</a> <span>/</span> <a href="shelter.html">Shelter</a> <span>/</span> <span style="margin:0;opacity:.9">Village Design</span></nav>
+<header class="wrap page-head">
+  <h1>Village Design</h1>
+  <p class="lede">Community where you live, not somewhere you go: shared spaces, private homes, and villages that belong to the land.</p>
+</header>
+<main class="wrap">
+  <div class="tabs" role="tablist" aria-label="Village Design">
+    <button type="button" role="tab" data-view="basics" aria-controls="basics">Basics</button>
+    <button type="button" role="tab" data-view="privacy" aria-controls="privacy">Privacy</button>
+    <button type="button" role="tab" data-view="choosing" aria-controls="choosing">Choosing</button>
+    <span class="row" role="presentation"></span>
+    <button type="button" role="tab" data-view="cohousing" aria-controls="cohousing">Cohousing</button>
+    <button type="button" role="tab" data-view="coliving" aria-controls="coliving">Co-living</button>
+    <button type="button" role="tab" data-view="shared" aria-controls="shared">Shared Spaces</button>
+    <button type="button" role="tab" data-view="layout" aria-controls="layout">Layout</button>
+    <button type="button" role="tab" data-view="land" aria-controls="land">With the Land</button>
+    <button type="button" role="tab" data-view="eco" aria-controls="eco">Ecovillages</button>
+    <button type="button" role="tab" data-view="lasting" aria-controls="lasting">Making It Last</button>
+  </div>
+
+  <section class="panel" id="basics" role="tabpanel">
+  <h2 class="part" id="basics-big">The big picture</h2>
+  <p class="part-lede">Most of us leave home to find community: a class, a club, a retreat. In a village, it is simply where you live. No separation, and still a door you can close.</p>
+  <ul class="jump"><li><a href="#basics-why">Why</a></li><li><a href="#basics-scale">Scale</a></li></ul>
+  <h2 class="part" id="basics-why">Why</h2>
+  <div class="cards">
+    <section class="section"><h3>Health</h3><span class="who">Connection</span>
+      <p>A 2010 review of 148 studies found people with strong social ties had about 50% better odds of survival over the study periods. Loneliness carries a risk compared with smoking.</p></section>
+    <section class="section"><h3>Time</h3><span class="who">Shared work</span>
+      <p>Cook once a week for everyone, eat well every night. Childcare, repairs and lifts become favours, not bills.</p></section>
+    <section class="section"><h3>Resources</h3><span class="who">Less each</span>
+      <p>One workshop, one laundry, one guest room for thirty homes, instead of thirty of each.</p></section>
+    <section class="section"><h3>Resilience</h3><span class="who">When things go wrong</span>
+      <p>Neighbours who know you are the first help in a storm, an illness or a hard year.</p></section>
+  </div>
+  <h2 class="part" id="basics-scale">Scale</h2>
+  <p class="part-lede">Human groups seem to have natural sizes.</p>
+  <div class="scroll"><table><thead><tr><th>Size</th><th>Feels like</th><th>Example</th></tr></thead><tbody>
+    <tr><td>5&ndash;15 people</td><td>A household, close friends</td><td>A shared house</td></tr>
+    <tr><td>8&ndash;12 homes</td><td>A cluster round a green</td><td>A cottage court</td></tr>
+    <tr><td>20&ndash;40 homes</td><td>Everyone knows everyone</td><td>Cohousing</td></tr>
+    <tr><td>About 150 people</td><td>The limit of knowing each person well</td><td>A village, by Dunbar&rsquo;s estimate</td></tr>
+    <tr><td>Hundreds to thousands</td><td>A town of neighbourhoods</td><td>Auroville, Findhorn</td></tr>
+  </tbody></table></div>
+  <h3 class="sub">Sources</h3>
+  <ul class="refs">
+    <li><a href="https://journals.plos.org/plosmedicine/article?id=10.1371/journal.pmed.1000316" target="_blank" rel="noopener">Social relationships and mortality risk</a>
+      <span>Holt-Lunstad and others, 2010.</span></li>
+    <li><a href="https://www.hhs.gov/sites/default/files/surgeon-general-social-connection-advisory.pdf" target="_blank" rel="noopener">Our Epidemic of Loneliness and Isolation</a>
+      <span>US Surgeon General, 2023.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Dunbar%27s_number" target="_blank" rel="noopener">Dunbar&rsquo;s number</a>
+      <span>The idea, and its critics.</span></li>
+  </ul>
+  </section>
+
+  <section class="panel" id="privacy" role="tabpanel" hidden>
+  <h2 class="part" id="privacy-big">Privacy</h2>
+  <p class="part-lede">Community works when people can choose, moment to moment, how close to be.</p>
+  <ul class="jump"><li><a href="#privacy-gradient">The gradient</a></li><li><a href="#privacy-edges">Soft edges</a></li></ul>
+  <h2 class="part" id="privacy-gradient">The gradient</h2>
+  <p class="part-lede">Christopher Alexander called it the intimacy gradient: from the most public to the most private, each step a little more inward.</p>
+  <div class="flow"><div class="node"><b>Common</b>Paths, green, common house, workshop</div><i></i><div class="node"><b>Threshold</b>Porch, front garden, a bench by the door</div><i></i><div class="node"><b>Home</b>Kitchen and living room</div><i></i><div class="node"><b>Private</b>Bedrooms, a back garden, a quiet nook</div></div>
+  <h2 class="part" id="privacy-edges">Soft edges</h2>
+  <div class="cards">
+    <section class="section"><h3>The porch</h3><span class="who">Half in, half out</span>
+      <p>Sit out and people stop to talk. Go in and you are left alone. The architect Jan Gehl found these edges are where neighbourhood life happens.</p></section>
+    <section class="section"><h3>Kitchen to the path</h3><span class="who">Cohousing design</span>
+      <p>Kitchen windows face the common path, bedrooms face away.</p></section>
+    <section class="section"><h3>Clear signals</h3><span class="who">Culture</span>
+      <p>A closed door, a flag, a word at a meeting: agreed ways of saying &ldquo;not today&rdquo;.</p></section>
+  </div>
+  <h3 class="sub">Sources</h3>
+  <ul class="refs">
+    <li><a href="https://en.wikipedia.org/wiki/A_Pattern_Language" target="_blank" rel="noopener">A Pattern Language</a>
+      <span>Christopher Alexander and others, 1977.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Jan_Gehl" target="_blank" rel="noopener">Jan Gehl</a>
+      <span>Life Between Buildings.</span></li>
+  </ul>
+  </section>
+
+  <section class="panel" id="choosing" role="tabpanel" hidden>
+  <h2 class="part" id="choosing-big">Choosing</h2>
+  <p class="part-lede">How much to share, and with whom.</p>
+  <div class="scroll"><table><thead><tr><th>Form</th><th>Private</th><th>Shared</th><th>Suits</th></tr></thead><tbody>
+    <tr><td>Good neighbours</td><td>Everything</td><td>Tools, a street meal</td><td>Anyone, starting today</td></tr>
+    <tr><td>Multigenerational home</td><td>Rooms or flats</td><td>Kitchen, garden, care</td><td>Families</td></tr>
+    <tr><td>Co-living house</td><td>A bedroom</td><td>Kitchen, living, bathrooms</td><td>Singles, couples, a stage of life</td></tr>
+    <tr><td>Cohousing</td><td>A full small home</td><td>Common house, meals, land</td><td>Families and elders, long term</td></tr>
+    <tr><td>Ecovillage</td><td>A home</td><td>Land, food, energy, work, decisions</td><td>Those who want a whole way of life</td></tr>
+    <tr><td>Income-sharing community</td><td>Little</td><td>Money, work, almost everything</td><td>A strong shared purpose</td></tr>
+  </tbody></table></div>
+  <div class="together"><h3>Start where you are</h3>
+    <p>A tool shelf on the street, a weekly shared dinner, a gate in the back fence: neighbourhoods have become villages this way, one step at a time, without anyone moving.</p></div>
+  </section>
+
+  <section class="panel" id="cohousing" role="tabpanel" hidden>
+  <h2 class="part" id="cohousing-big">Cohousing</h2>
+  <p class="part-lede">Private homes, each with its own kitchen, around a common house and shared land. Designed and run by the people who live there.</p>
+  <ul class="jump"><li><a href="#cohousing-how">How it works</a></li><li><a href="#cohousing-history">Where it began</a></li><li><a href="#cohousing-build">What it takes</a></li></ul>
+  <h2 class="part" id="cohousing-how">How it works</h2>
+  <div class="cards">
+    <section class="section"><h3>Small homes</h3><span class="who">Private</span>
+      <p>Often smaller than usual, because the common house holds what they leave out.</p></section>
+    <section class="section"><h3>Common house</h3><span class="who">The heart</span>
+      <p>A big kitchen and dining room, laundry, guest rooms, children&rsquo;s room, workshop.</p></section>
+    <section class="section"><h3>Shared meals</h3><span class="who">Two to four a week</span>
+      <p>A small team cooks for everyone, and each person cooks perhaps once a month.</p></section>
+    <section class="section"><h3>Cars at the edge</h3><span class="who">Paths in the middle</span>
+      <p>Children play safely; neighbours meet walking home.</p></section>
+  </div>
+  <h2 class="part" id="cohousing-history">Where it began</h2>
+  <div class="together"><h3>Denmark, 1972</h3>
+    <p>Families at S&aelig;ttedammen, near Copenhagen, moved into what is usually counted the first modern cohousing. The Danish name means living community. The architects Kathryn McCamant and Charles Durrett brought the idea to the United States with their 1988 book, and it has spread across Europe, North America and Australia, including many groups built for older people.</p></div>
+  <h2 class="part" id="cohousing-build">What it takes</h2>
+  <div class="flow"><div class="node"><b>A group</b>A core of committed households</div><i></i><div class="node"><b>Land and money</b>Often the longest step</div><i></i><div class="node"><b>Design together</b>With an architect who knows cohousing</div><i></i><div class="node"><b>Build, move in</b>Often 3&ndash;6 years from start</div></div>
+  <p class="part-lede">Retrofit cohousing skips most of it: neighbours on a street take down fences and share a house as the common house.</p>
+  <h3 class="sub">Sources</h3>
+  <ul class="refs">
+    <li><a href="https://en.wikipedia.org/wiki/Cohousing" target="_blank" rel="noopener">Cohousing</a>
+      <span>History and practice.</span></li>
+    <li><a href="https://www.cohousing.org/" target="_blank" rel="noopener">Cohousing Association of the United States</a>
+      <span>Guides and a directory.</span></li>
+    <li><a href="https://cohousing.org.uk/" target="_blank" rel="noopener">UK Cohousing Network</a>
+      <span>Groups and resources in Britain.</span></li>
+  </ul>
+  </section>
+
+  <section class="panel" id="coliving" role="tabpanel" hidden>
+  <h2 class="part" id="coliving-big">Co-living</h2>
+  <p class="part-lede">Sharing one house. The oldest way people have lived, and the easiest to try.</p>
+  <ul class="jump"><li><a href="#coliving-kinds">The kinds</a></li><li><a href="#coliving-agree">Agreements</a></li><li><a href="#coliving-honest">An honest look</a></li></ul>
+  <h2 class="part" id="coliving-kinds">The kinds</h2>
+  <div class="cards">
+    <section class="section"><h3>Shared house</h3><span class="who">Friends</span>
+      <p>A few adults, one kitchen, shared bills and meals.</p></section>
+    <section class="section"><h3>Many generations</h3><span class="who">Family</span>
+      <p>Grandparents, parents and children, with separate rooms or small flats and a shared heart.</p></section>
+    <section class="section"><h3>Homeshare</h3><span class="who">Young and old</span>
+      <p>An older person with a spare room, a younger one who helps out for lower rent.</p></section>
+    <section class="section"><h3>Housing co-op</h3><span class="who">Owned together</span>
+      <p>Residents own and run the house as a cooperative, so no landlord profits.</p></section>
+  </div>
+  <h2 class="part" id="coliving-agree">Agreements</h2>
+  <p class="part-lede">Write down early what usually goes unsaid.</p>
+  <div class="scroll"><table><thead><tr><th>About</th><th>Agree</th></tr></thead><tbody>
+    <tr><td>Money</td><td>How bills, food and repairs are split</td></tr>
+    <tr><td>Work</td><td>A rota for cleaning, cooking, the garden</td></tr>
+    <tr><td>Guests</td><td>How often, how long, who says</td></tr>
+    <tr><td>Quiet</td><td>Hours, and which rooms</td></tr>
+    <tr><td>Meetings</td><td>A regular time to talk, before things build up</td></tr>
+    <tr><td>Leaving</td><td>Notice, and how a new person is chosen</td></tr>
+  </tbody></table></div>
+  <h2 class="part" id="coliving-honest">An honest look</h2>
+  <div class="together"><h3>Shared walls, or shared life?</h3>
+    <p>Some commercial &ldquo;co-living&rdquo; is small rooms at high rents with an events calendar. Real co-living comes from people choosing each other and deciding together.</p></div>
+  <h3 class="sub">Sources</h3>
+  <ul class="refs">
+    <li><a href="https://en.wikipedia.org/wiki/Housing_cooperative" target="_blank" rel="noopener">Housing cooperative</a>
+      <span>How they are owned and run.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Extended_family" target="_blank" rel="noopener">Extended family</a>
+      <span>Living together across ages.</span></li>
+  </ul>
+  </section>
+
+  <section class="panel" id="shared" role="tabpanel" hidden>
+  <h2 class="part" id="shared-big">Shared spaces</h2>
+  <p class="part-lede">Own less, use more. Most tools sit idle almost all of their lives.</p>
+  <ul class="jump"><li><a href="#shared-what">What to share</a></li><li><a href="#shared-much">How much it saves</a></li><li><a href="#shared-run">Running it</a></li></ul>
+  <h2 class="part" id="shared-what">What to share</h2>
+  <div class="cards">
+    <section class="section"><h3>Kitchen</h3><span class="who">Common house</span>
+      <p>A big kitchen for meals together, preserving the harvest, and parties.</p></section>
+    <section class="section"><h3>Workshop</h3><span class="who">Tools</span>
+      <p>Wood, metal, bikes, sewing. Better tools than any one home could afford.</p></section>
+    <section class="section"><h3>Tool library</h3><span class="who">Borrow</span>
+      <p>Ladders, saws, mowers, pressure washers, tents, cider press.</p></section>
+    <section class="section"><h3>Laundry</h3><span class="who">Machines</span>
+      <p>Two good machines and a drying room for a dozen homes.</p></section>
+    <section class="section"><h3>Guest rooms</h3><span class="who">Space</span>
+      <p>No spare room in each house, standing empty most of the year.</p></section>
+    <section class="section"><h3>Cars and bikes</h3><span class="who">Transport</span>
+      <p>A shared car or two, cargo bikes, a booking sheet.</p></section>
+  </div>
+  <h2 class="part" id="shared-much">How much it saves</h2>
+  <p class="part-lede">Try it with the cost of the tools and machines each home buys.</p>
+  <form class="calc" id="share-calc" onsubmit="return false">
+    <label>Homes<input type="number" id="sh-n" value="20" min="1" max="1000" step="1"></label>
+    <label>Cost of tools and machines in each home<input type="number" id="sh-c" value="5000" min="1" max="1000000" step="100"></label>
+    <label>Homes sharing one set<input type="number" id="sh-k" value="5" min="1" max="1000" step="1"></label>
+    <output for="sh-n sh-c sh-k" id="sh-out" aria-live="polite"></output>
+  </form>
+  <p class="part-lede" style="margin-top:20px">Shared tools can be better, so a shared set may cost more than one home&rsquo;s. Even at double, the saving is large.</p>
+  <h2 class="part" id="shared-run">Running it</h2>
+  <div class="together"><h3>Someone has to care</h3>
+    <p>Shared things fail when no one is responsible. Name a keeper for each space, keep a simple booking and repair log, and put a little money aside each month for replacements.</p></div>
+  <h3 class="sub">Sources</h3>
+  <ul class="refs">
+    <li><a href="https://en.wikipedia.org/wiki/Tool_library" target="_blank" rel="noopener">Tool library</a>
+      <span>How they work, and where.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Sharing_economy" target="_blank" rel="noopener">Sharing economy</a>
+      <span>Community and commercial sharing.</span></li>
+  </ul>
+  </section>
+
+  <section class="panel" id="layout" role="tabpanel" hidden>
+  <h2 class="part" id="layout-big">Layout</h2>
+  <p class="part-lede">How homes, paths and common spaces are placed decides whether people meet.</p>
+  <ul class="jump"><li><a href="#layout-patterns">The patterns</a></li><li><a href="#layout-proof">Who has done it</a></li></ul>
+  <h2 class="part" id="layout-patterns">The patterns</h2>
+  <div class="cards">
+    <section class="section"><h3>Cluster</h3><span class="who">Homes close together</span>
+      <p>Grouped homes leave most of the land open for food, forest and play.</p></section>
+    <section class="section"><h3>Paths, not roads</h3><span class="who">Cars at the edge</span>
+      <p>Walk the last few minutes home, past each other&rsquo;s doors.</p></section>
+    <section class="section"><h3>A heart</h3><span class="who">Common house, square</span>
+      <p>On the way to everything, so people pass through it daily.</p></section>
+    <section class="section"><h3>Work nearby</h3><span class="who">Mixed use</span>
+      <p>Workshops, studios and gardens among the homes keep the village alive in the day.</p></section>
+  </div>
+  <h2 class="part" id="layout-proof">Who has done it</h2>
+  <div class="cards">
+    <section class="section"><h3>Village Homes</h3><span class="who">Davis, California</span>
+      <p>Built from the 1970s by Michael and Judy Corbett: homes facing the sun, narrow streets, rain led to open swales instead of drains, and shared orchards and vineyards.</p></section>
+    <section class="section"><h3>Pocket neighbourhoods</h3><span class="who">Pacific Northwest</span>
+      <p>Ross Chapin&rsquo;s small cottages around shared greens.</p></section>
+  </div>
+  <h3 class="sub">Sources</h3>
+  <ul class="refs">
+    <li><a href="https://en.wikipedia.org/wiki/Village_Homes" target="_blank" rel="noopener">Village Homes</a>
+      <span>Davis, California.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Pocket_neighborhood" target="_blank" rel="noopener">Pocket neighbourhood</a>
+      <span>Ross Chapin.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Conservation_development" target="_blank" rel="noopener">Conservation development</a>
+      <span>Clustering homes to keep land open.</span></li>
+  </ul>
+  </section>
+
+  <section class="panel" id="land" role="tabpanel" hidden>
+  <h2 class="part" id="land-big">With the land</h2>
+  <p class="part-lede">Fit the village to the land, rather than flattening the land to fit the plan.</p>
+  <ul class="jump"><li><a href="#land-rules">The rules</a></li><li><a href="#land-steps">The steps</a></li></ul>
+  <h2 class="part" id="land-rules">The rules</h2>
+  <div class="cards">
+    <section class="section"><h3>Build on the worst</h3><span class="who">Site repair</span>
+      <p>Put homes on the poorest ground. Keep the best soil, trees and water for food and wildlife.</p></section>
+    <section class="section"><h3>Follow the contour</h3><span class="who">Shape</span>
+      <p>Paths and rows of homes along the slope. Less digging, less runoff.</p></section>
+    <section class="section"><h3>Keep out of the way</h3><span class="who">Water and fire</span>
+      <p>Off floodplains and wetlands, away from the steepest slopes and the fire-prone ridge.</p></section>
+    <section class="section"><h3>Face the sun</h3><span class="who">Climate</span>
+      <p>Homes oriented for winter sun and summer shade need little heating or cooling. See <a href="heat.html#sun">Passive Sun</a>.</p></section>
+    <section class="section"><h3>Leave corridors</h3><span class="who">Wildlife</span>
+      <p>Hedges, streams and wild strips run through the village, not round it.</p></section>
+    <section class="section"><h3>Close the loops</h3><span class="who">Water, waste, food</span>
+      <p>Rain caught, greywater to orchards, compost to fields. See <a href="land.html">Land</a>.</p></section>
+  </div>
+  <h2 class="part" id="land-steps">The steps</h2>
+  <div class="flow"><div class="node"><b>Live on it</b>A year in tents or a cabin, watching</div><i></i><div class="node"><b>Map</b>Water, sun, wind, soil, wildlife, old paths</div><i></i><div class="node"><b>Water and access first</b>Earthworks, then paths</div><i></i><div class="node"><b>Build small, in stages</b>Learn from each</div></div>
+  <h3 class="sub">Sources</h3>
+  <ul class="refs">
+    <li><a href="https://en.wikipedia.org/wiki/A_Pattern_Language" target="_blank" rel="noopener">A Pattern Language</a>
+      <span>Including Site Repair.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Permaculture" target="_blank" rel="noopener">Permaculture</a>
+      <span>Design that starts with the land. See also <a href="food.html#design">Design</a>.</span></li>
+  </ul>
+  </section>
+
+  <section class="panel" id="eco" role="tabpanel" hidden>
+  <h2 class="part" id="eco-big">Ecovillages</h2>
+  <p class="part-lede">Whole communities built around land, food, energy and each other.</p>
+  <ul class="jump"><li><a href="#eco-places">Places</a></li><li><a href="#eco-visit">Visiting</a></li></ul>
+  <h2 class="part" id="eco-places">Places</h2>
+  <div class="cards">
+    <section class="section"><h3>Auroville</h3><span class="who">Tamil Nadu, India, 1968</span>
+      <p>A township of people from dozens of countries, grown on reforested land. Home of Sadhana Forest and the Auroville Earth Institute.</p></section>
+    <section class="section"><h3>Findhorn</h3><span class="who">Scotland, 1962</span>
+      <p>A spiritual community grown into an ecovillage, with homes made from whisky barrels, wind turbines and a living machine for sewage.</p></section>
+    <section class="section"><h3>Crystal Waters</h3><span class="who">Queensland, Australia, 1980s</span>
+      <p>One of the first permaculture villages, with most of the land held in common.</p></section>
+    <section class="section"><h3>Tamera</h3><span class="who">Portugal, 1995</span>
+      <p>A peace research community with a water retention landscape.</p></section>
+    <section class="section"><h3>Sieben Linden</h3><span class="who">Germany, 1997</span>
+      <p>Straw bale homes, and a footprint measured at a fraction of the German average.</p></section>
+    <section class="section"><h3>Earthaven</h3><span class="who">North Carolina, USA, 1994</span>
+      <p>Neighbourhoods in the forest, off the grid.</p></section>
+  </div>
+  <h2 class="part" id="eco-visit">Visiting</h2>
+  <p class="part-lede">Most welcome visitors, volunteers and short courses. Stay a while in a few before choosing, or building, one.</p>
+  <h3 class="sub">Sources</h3>
+  <ul class="refs">
+    <li><a href="https://ecovillage.org/" target="_blank" rel="noopener">Global Ecovillage Network</a>
+      <span>A map of ecovillages worldwide.</span></li>
+    <li><a href="https://www.ic.org/" target="_blank" rel="noopener">Foundation for Intentional Community</a>
+      <span>A directory of communities.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Ecovillage" target="_blank" rel="noopener">Ecovillage</a>
+      <span>History and examples.</span></li>
+  </ul>
+  </section>
+
+  <section class="panel" id="lasting" role="tabpanel" hidden>
+  <h2 class="part" id="lasting-big">Making it last</h2>
+  <p class="part-lede">Buildings are the easy part. Most communities that fail, fail between people.</p>
+  <ul class="jump"><li><a href="#lasting-honest">An honest look</a></li><li><a href="#lasting-ways">What helps</a></li><li><a href="#lasting-own">Owning together</a></li></ul>
+  <h2 class="part" id="lasting-honest">An honest look</h2>
+  <div class="together"><h3>Most never begin</h3>
+    <p>Diana Leafe Christian, who has studied intentional communities for decades, estimates that about nine in ten new community groups never get as far as living together. The usual causes: no clear shared purpose, money, land deals and unresolved conflict.</p></div>
+  <h2 class="part" id="lasting-ways">What helps</h2>
+  <div class="cards">
+    <section class="section"><h3>A clear purpose</h3><span class="who">Written</span>
+      <p>Why you are together, in a page. Read it when you disagree.</p></section>
+    <section class="section"><h3>A way to decide</h3><span class="who">Sociocracy, consent</span>
+      <p>Small circles decide their own area; a proposal goes ahead unless someone has a reasoned objection.</p></section>
+    <section class="section"><h3>A way to disagree</h3><span class="who">Conflict</span>
+      <p>Regular check-ins, a trained mediator, nonviolent communication.</p></section>
+    <section class="section"><h3>Clear money</h3><span class="who">Agreements</span>
+      <p>Who owns what, who pays what, and what happens when someone leaves.</p></section>
+  </div>
+  <h2 class="part" id="lasting-own">Owning together</h2>
+  <div class="scroll"><table><thead><tr><th>Form</th><th>How</th><th>Note</th></tr></thead><tbody>
+    <tr><td>Housing cooperative</td><td>Members own shares in the whole</td><td>Democratic, can keep homes affordable</td></tr>
+    <tr><td>Community land trust</td><td>A trust holds the land forever; homes sit on long leases</td><td>Takes land off the market for good</td></tr>
+    <tr><td>Strata or condominium</td><td>Own your home, share the rest</td><td>Familiar to banks</td></tr>
+    <tr><td>Company or charity</td><td>An organisation owns, members use</td><td>Common for ecovillages</td></tr>
+  </tbody></table></div>
+  <h3 class="sub">Sources</h3>
+  <ul class="refs">
+    <li><a href="https://en.wikipedia.org/wiki/Intentional_community" target="_blank" rel="noopener">Intentional community</a>
+      <span>History, kinds and why many fail. See also Diana Leafe Christian&rsquo;s book Creating a Life Together.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Sociocracy" target="_blank" rel="noopener">Sociocracy</a>
+      <span>Deciding by consent in circles.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Community_land_trust" target="_blank" rel="noopener">Community land trust</a>
+      <span>Land held in common, forever.</span></li>
+  </ul>
+  </section>
+</main>
+<footer class="wrap"><a href="../index.html" aria-label="Back to home">&larr; <svg class="sun-mark" viewBox="0 0 20 20" width="1em" height="1em" aria-hidden="true" style="width:2.2em;height:2.2em;vertical-align:-.75em;overflow:visible"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="10" cy="10" r="2.6" fill="currentColor"/></svg></a></footer>
+<script src="../self-work/body/tabs.js"></script>
+<script>
+/* Tools bought by every home, against one set shared by a few */
+(() => {
+  const $ = id => document.getElementById(id), ids = ['sh-n', 'sh-c', 'sh-k'];
+  function run(){
+    const [n, c, k] = ids.map(id => parseFloat($(id).value));
+    if (![n, c, k].every(isFinite) || Math.min(n, c, k) <= 0) { $('sh-out').textContent = 'Fill in all three numbers.'; return; }
+    const f = x => Math.round(x).toLocaleString('en-US'), alone = n * c, sets = Math.ceil(n / Math.min(k, n)), shared = sets * c;
+    $('sh-out').innerHTML = `<b>${f(alone - shared)} saved</b>${sets} shared ${sets === 1 ? 'set' : 'sets'} cost ${f(shared)}, against ${f(alone)} with each home buying its own.`;
+  }
+  ids.forEach(id => $(id).addEventListener('input', run));
+  run();
+})();
+</script>
+</body>
+</html>
