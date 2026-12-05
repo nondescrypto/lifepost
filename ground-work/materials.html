@@ -11,7 +11,8 @@
   .jump{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;margin:0;padding:0}
   .jump a{text-decoration:none;border-bottom:1px solid var(--hair)}.jump a:hover{border-color:var(--accent)}
   @media (max-width:700px){.tabs{position:static}.tabs button{padding:9px 12px;letter-spacing:.12em}}   /* too many rows to keep on screen */
-  .tabs .row{flex-basis:100%;height:0}   /* the basics, then the old ways, then the new */
+  .tabs .row{flex-basis:100%;height:0}   /* the old ways, then the new */
+  .tabs .group{flex-basis:100%;text-align:center;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;opacity:.6;margin-top:6px}
   .cards + .cards,.cards + .flow,.together + .cards,.scroll + .flow,.together + .together{margin-top:20px}
 </style>
 </head>
@@ -24,9 +25,8 @@
 <main class="wrap">
   <div class="tabs" role="tablist" aria-label="Materials">
     <button type="button" role="tab" data-view="basics" aria-controls="basics">Basics</button>
-    <button type="button" role="tab" data-view="choosing" aria-controls="choosing">Choosing</button>
-    <button type="button" role="tab" data-view="merging" aria-controls="merging">Merging Old and New</button>
-    <span class="row" role="presentation"></span>
+    <button type="button" role="tab" data-view="merging" aria-controls="merging">Ancient Meets Modernity</button>
+    <span class="group" role="presentation">Materials</span>
     <button type="button" role="tab" data-view="earth" aria-controls="earth">Earth</button>
     <button type="button" role="tab" data-view="timber" aria-controls="timber">Timber</button>
     <button type="button" role="tab" data-view="stone" aria-controls="stone">Stone and Lime</button>
@@ -81,28 +81,10 @@
   </ul>
   </section>
 
-  <section class="panel" id="choosing" role="tabpanel" hidden>
-  <h2 class="part" id="choosing-big">Choosing</h2>
-  <p class="part-lede">A rough guide. Lifespans assume good design and care; any of these fails fast if water gets in.</p>
-  <div class="scroll"><table><thead><tr><th>Material</th><th>Holds up</th><th>Insulates</th><th>Mass</th><th>Lifespan</th><th>Upkeep</th><th>By hand</th><th>Carbon</th></tr></thead><tbody>
-    <tr><td>Cob, adobe</td><td>Yes, low</td><td>Poorly</td><td>High</td><td>Centuries</td><td>Replaster every few years</td><td>Easy</td><td>Very low</td></tr>
-    <tr><td>Rammed earth</td><td>Yes</td><td>Poorly</td><td>High</td><td>Centuries</td><td>Low</td><td>Hard work</td><td>Low</td></tr>
-    <tr><td>Timber frame, log</td><td>Yes</td><td>Fair (log)</td><td>Low</td><td>Centuries if dry</td><td>Watch for rot and insects</td><td>Skilled</td><td>Stores carbon</td></tr>
-    <tr><td>Stone with lime</td><td>Yes</td><td>Poorly</td><td>Very high</td><td>Centuries to millennia</td><td>Repoint every 50+ years</td><td>Skilled</td><td>Low if local</td></tr>
-    <tr><td>Straw bale</td><td>Small homes</td><td>Very well</td><td>Low</td><td>Over a century</td><td>Keep the plaster sound</td><td>Easy</td><td>Stores carbon</td></tr>
-    <tr><td>Bamboo</td><td>Yes, light</td><td>No</td><td>Low</td><td>Years untreated, decades treated</td><td>Keep dry and treated</td><td>Skilled joints</td><td>Stores carbon</td></tr>
-    <tr><td>Reinforced concrete</td><td>Yes, strong</td><td>No</td><td>High</td><td>50&ndash;100 years designed</td><td>Low, until steel rusts</td><td>No</td><td>High</td></tr>
-    <tr><td>Light timber frame</td><td>Yes</td><td>With infill</td><td>Low</td><td>50&ndash;100+ years</td><td>Low</td><td>Yes</td><td>Low</td></tr>
-    <tr><td>Hempcrete</td><td>No, infill</td><td>Well</td><td>Some</td><td>Long, still being learned</td><td>Low</td><td>Yes</td><td>Stores carbon</td></tr>
-    <tr><td>Aircrete</td><td>Light loads</td><td>Fairly</td><td>Some</td><td>Decades</td><td>Seal it, watch cracks</td><td>Yes (foamed)</td><td>Medium</td></tr>
-    <tr><td>Pumice and lava concrete</td><td>Yes</td><td>Fairly</td><td>Medium</td><td>Like concrete</td><td>Low</td><td>Yes</td><td>Lower than plain concrete</td></tr>
-  </tbody></table></div>
-  </section>
-
   <section class="panel" id="merging" role="tabpanel" hidden>
-  <h2 class="part" id="merging-big">Merging old and new</h2>
+  <h2 class="part" id="merging-big">Ancient meets modernity</h2>
   <p class="part-lede">Each material where it is best. Natural walls with modern foundations, insulation and glass; old wisdom about water, sun and breath inside modern standards.</p>
-  <ul class="jump"><li><a href="#merging-pairs">Good pairings</a></li><li><a href="#merging-mistakes">Mistakes to avoid</a></li><li><a href="#merging-quakes">Earthquakes</a></li></ul>
+  <ul class="jump"><li><a href="#merging-pairs">Good pairings</a></li><li><a href="#merging-mistakes">Mistakes to avoid</a></li><li><a href="#merging-quakes">Earthquakes</a></li><li><a href="#choosing">Choosing</a></li></ul>
   <h2 class="part" id="merging-pairs">Good pairings</h2>
   <div class="cards">
     <section class="section"><h3>Timber frame and straw</h3><span class="who">Frame holds, straw insulates</span>
@@ -124,6 +106,21 @@
   <h2 class="part" id="merging-quakes">Earthquakes</h2>
   <div class="together"><h3>Heavy walls need ties</h3>
     <p>Unreinforced earth and stone kill in earthquakes: most of the roughly 26,000 deaths at Bam, Iran, in 2003 came from collapsing mud brick. Traditional builders in quake zones had answers, such as the timber-laced walls of Kashmir and Turkey. Modern ones add ring beams, mesh, bamboo or steel. Light timber and bamboo homes do best of all.</p></div>
+  <h2 class="part" id="choosing">Choosing</h2>
+  <p class="part-lede">A rough guide. Lifespans assume good design and care; any of these fails fast if water gets in.</p>
+  <div class="scroll"><table><thead><tr><th>Material</th><th>Holds up</th><th>Insulates</th><th>Mass</th><th>Lifespan</th><th>Upkeep</th><th>By hand</th><th>Carbon</th></tr></thead><tbody>
+    <tr><td>Cob, adobe</td><td>Yes, low</td><td>Poorly</td><td>High</td><td>Centuries</td><td>Replaster every few years</td><td>Easy</td><td>Very low</td></tr>
+    <tr><td>Rammed earth</td><td>Yes</td><td>Poorly</td><td>High</td><td>Centuries</td><td>Low</td><td>Hard work</td><td>Low</td></tr>
+    <tr><td>Timber frame, log</td><td>Yes</td><td>Fair (log)</td><td>Low</td><td>Centuries if dry</td><td>Watch for rot and insects</td><td>Skilled</td><td>Stores carbon</td></tr>
+    <tr><td>Stone with lime</td><td>Yes</td><td>Poorly</td><td>Very high</td><td>Centuries to millennia</td><td>Repoint every 50+ years</td><td>Skilled</td><td>Low if local</td></tr>
+    <tr><td>Straw bale</td><td>Small homes</td><td>Very well</td><td>Low</td><td>Over a century</td><td>Keep the plaster sound</td><td>Easy</td><td>Stores carbon</td></tr>
+    <tr><td>Bamboo</td><td>Yes, light</td><td>No</td><td>Low</td><td>Years untreated, decades treated</td><td>Keep dry and treated</td><td>Skilled joints</td><td>Stores carbon</td></tr>
+    <tr><td>Reinforced concrete</td><td>Yes, strong</td><td>No</td><td>High</td><td>50&ndash;100 years designed</td><td>Low, until steel rusts</td><td>No</td><td>High</td></tr>
+    <tr><td>Light timber frame</td><td>Yes</td><td>With infill</td><td>Low</td><td>50&ndash;100+ years</td><td>Low</td><td>Yes</td><td>Low</td></tr>
+    <tr><td>Hempcrete</td><td>No, infill</td><td>Well</td><td>Some</td><td>Long, still being learned</td><td>Low</td><td>Yes</td><td>Stores carbon</td></tr>
+    <tr><td>Aircrete</td><td>Light loads</td><td>Fairly</td><td>Some</td><td>Decades</td><td>Seal it, watch cracks</td><td>Yes (foamed)</td><td>Medium</td></tr>
+    <tr><td>Pumice and lava concrete</td><td>Yes</td><td>Fairly</td><td>Medium</td><td>Like concrete</td><td>Low</td><td>Yes</td><td>Lower than plain concrete</td></tr>
+  </tbody></table></div>
   <h3 class="sub">Sources</h3>
   <ul class="refs">
     <li><a href="https://www.spab.org.uk/advice/technical-advice-notes" target="_blank" rel="noopener">Technical advice</a>
