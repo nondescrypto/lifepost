@@ -20,7 +20,8 @@
   @media (max-width:600px){.cell{padding:14px 8px}.cell svg{font-size:20px}.cell .dim{font-size:17px}}
   .cell figcaption{text-align:center;font-size:.85rem;opacity:.7;margin-top:10px}
   @media (max-width:700px){.tabs{position:static}.tabs button{padding:9px 12px;letter-spacing:.12em}}   /* too many rows to keep on screen */
-  .tabs .row{flex-basis:100%;height:0}   /* the basics sit above the kinds */
+  .tabs .group{flex-basis:100%;text-align:center;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;opacity:.6;margin-top:6px}   /* Storage's basics sit above the Materials */
+  .tabs .group:first-child{margin-top:0}
   .cell .wire{stroke:#b9b4a8}.cell .thick{stroke-width:5}.cell .loop{fill:none;stroke:#c98a4b;stroke-width:4}
   .split{display:flex;height:44px;margin:0 0 20px}
   .split i{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:.9rem;color:#fff}
@@ -41,10 +42,10 @@
 </header>
 <main class="wrap">
   <div class="tabs" role="tablist" aria-label="Energy storage">
+    <span class="group" role="presentation">Storage</span>
     <button type="button" role="tab" data-view="basics" aria-controls="basics">Basics</button>
-    <button type="button" role="tab" data-view="choosing" aria-controls="choosing">Choosing</button>
     <button type="button" role="tab" data-view="build" aria-controls="build">Build</button>
-    <span class="row" role="presentation"></span>
+    <span class="group" role="presentation">Material</span>
     <button type="button" role="tab" data-view="lead" aria-controls="lead">Lead-Acid</button>
     <button type="button" role="tab" data-view="lithium" aria-controls="lithium">Lithium</button>
     <button type="button" role="tab" data-view="sodium" aria-controls="sodium">Sodium</button>
@@ -125,53 +126,10 @@
   </ul>
   </section>
 
-  <section class="panel" id="choosing" role="tabpanel" hidden>
-  <h2 class="part" id="choosing-big">Choosing</h2>
-  <p class="part-lede">No battery is best at everything. Weight matters in a car, and hardly at all in a shed.</p>
-  <div class="scroll"><table><thead><tr><th>Kind</th><th>Wh per kg</th><th>Cycles</th><th>Round trip</th><th>Good for</th></tr></thead><tbody>
-    <tr><td><a href="#lead">Lead-acid</a></td><td>35&ndash;40</td><td>300&ndash;1,500</td><td>about 80%</td><td>Starting engines, cheap backup</td></tr>
-    <tr><td><a href="#lithium">Lithium iron phosphate</a></td><td>95&ndash;170</td><td>2,500&ndash;9,000</td><td>90&ndash;95%</td><td>Most homes today</td></tr>
-    <tr><td><a href="#lithium">Lithium nickel (NMC)</a></td><td>150&ndash;300</td><td>1,000&ndash;3,000</td><td>90&ndash;95%</td><td>Cars, phones, tools</td></tr>
-    <tr><td><a href="#sodium">Sodium-ion</a></td><td>75&ndash;200</td><td>Thousands</td><td>about 90%</td><td>Cold places, and soon homes</td></tr>
-    <tr><td><a href="#nickel-iron">Nickel-iron</a></td><td>19&ndash;25</td><td>30&ndash;50 years</td><td>under 65%</td><td>Those who think in decades</td></tr>
-    <tr><td><a href="#flow">Vanadium flow</a></td><td>10&ndash;20</td><td>12,000 or more</td><td>70&ndash;80%</td><td>Villages and grids</td></tr>
-  </tbody></table></div>
-  <p class="part-lede" style="margin-top:20px">Ranges are wide because makers test differently. Several come from sellers or from the makers themselves. Ask for the test conditions.</p>
-  <div class="together"><h3>The short answer</h3>
-    <p>For a home with solar, choose a certified lithium iron phosphate battery. It is the safest common lithium type, has no cobalt or nickel, and lasts many years.</p></div>
-  <h3 class="sub">How big?</h3>
-  <form class="calc" id="size-calc" onsubmit="return false">
-    <label>Use in a day (kWh)<input type="number" id="si-k" value="2" min="0.1" max="200" step="0.1"></label>
-    <label>Days without sun<input type="number" id="si-d" value="2" min="0.5" max="14" step="0.5"></label>
-    <label>Part you will use (%)<input type="number" id="si-u" value="80" min="20" max="100" step="5"></label>
-    <label>Inverter and wiring efficiency (%)<input type="number" id="si-e" value="90" min="50" max="100" step="1"></label>
-    <label>Battery voltage (V)<input type="number" id="si-v" value="51.2" min="12" max="800" step="0.1"></label>
-    <output for="si-k si-d si-u si-e si-v" id="si-out" aria-live="polite"></output>
-  </form>
-  <p class="part-lede" style="margin-top:20px">Use about 80% for lithium iron phosphate and 50% for lead-acid. Cutting what you use is nearly always cheaper than a bigger battery.</p>
-  <h3 class="sub">Where to put it</h3>
-  <div class="cards">
-    <section class="section"><h3>Temperate</h3><span class="who">10&ndash;25&deg;C is ideal</span>
-      <p>A garage, shed or utility room that does not freeze or bake.</p></section>
-    <section class="section"><h3>Away from sleep and exits</h3><span class="who">For any type</span>
-      <p>Never in a bedroom, under stairs or on the only way out.</p></section>
-    <section class="section"><h3>Dry and solid</h3><span class="who">On a firm surface</span>
-      <p>A 10 kWh lithium battery can weigh 100 kg.</p></section>
-  </div>
-  <h3 class="sub">Sources</h3>
-  <ul class="refs">
-    <li><a href="https://en.wikipedia.org/wiki/Lead%E2%80%93acid_battery" target="_blank" rel="noopener">Lead-acid battery</a></li>
-    <li><a href="https://en.wikipedia.org/wiki/Lithium_iron_phosphate_battery" target="_blank" rel="noopener">Lithium iron phosphate battery</a></li>
-    <li><a href="https://en.wikipedia.org/wiki/Vanadium_redox_battery" target="_blank" rel="noopener">Vanadium redox battery</a></li>
-    <li><a href="https://www.portlandiaelectric.supply/pages/battery-chemistry-comparison" target="_blank" rel="noopener">Chemistry comparison guide</a>
-      <span>A seller&rsquo;s table, for the cycle ranges.</span></li>
-  </ul>
-  </section>
-
   <section class="panel" id="build" role="tabpanel" hidden>
   <h2 class="part" id="build-big">What it takes to build one</h2>
-  <p class="part-lede">Three levels: a battery in an afternoon, a cell in a factory, and a pack for a home.</p>
-  <ul class="jump"><li><a href="#build-hand">By hand</a></li><li><a href="#build-factory">In a factory</a></li><li><a href="#build-pack">A home pack</a></li></ul>
+  <p class="part-lede">Three levels: a battery in an afternoon, a cell in a factory, and a pack for a home. Then how to choose one, how big, and where it goes.</p>
+  <ul class="jump"><li><a href="#build-hand">By hand</a></li><li><a href="#build-factory">In a factory</a></li><li><a href="#build-pack">A home pack</a></li><li><a href="#choosing">Choosing</a></li></ul>
   <h2 class="part" id="build-hand">By hand</h2>
   <p class="part-lede">Volta did this in about 1799, with metal discs and cloth soaked in brine. It is still the best way to understand batteries.</p>
   <div class="cards four">
@@ -221,6 +179,38 @@
     <p><b>Fire.</b> LFP resists thermal runaway better than other lithium types, but it can still vent toxic, flammable gas. If a battery hisses, swells or smokes, get out, stay out and call the fire service.</p>
     <p><b>Rules.</b> Home-built packs may break local code or void insurance. Ask first. In the US, ask about UL 9540 and NFPA 855.</p>
     <p><b>Avoid</b> packs made from salvaged laptop cells. Their history is unknown, and they burn far more readily.</p></div>
+  <h2 class="part" id="choosing">Choosing</h2>
+  <p class="part-lede">No battery is best at everything. Weight matters in a car, and hardly at all in a shed.</p>
+  <div class="scroll"><table><thead><tr><th>Kind</th><th>Wh per kg</th><th>Cycles</th><th>Round trip</th><th>Good for</th></tr></thead><tbody>
+    <tr><td><a href="#lead">Lead-acid</a></td><td>35&ndash;40</td><td>300&ndash;1,500</td><td>about 80%</td><td>Starting engines, cheap backup</td></tr>
+    <tr><td><a href="#lithium">Lithium iron phosphate</a></td><td>95&ndash;170</td><td>2,500&ndash;9,000</td><td>90&ndash;95%</td><td>Most homes today</td></tr>
+    <tr><td><a href="#lithium">Lithium nickel (NMC)</a></td><td>150&ndash;300</td><td>1,000&ndash;3,000</td><td>90&ndash;95%</td><td>Cars, phones, tools</td></tr>
+    <tr><td><a href="#sodium">Sodium-ion</a></td><td>75&ndash;200</td><td>Thousands</td><td>about 90%</td><td>Cold places, and soon homes</td></tr>
+    <tr><td><a href="#nickel-iron">Nickel-iron</a></td><td>19&ndash;25</td><td>30&ndash;50 years</td><td>under 65%</td><td>Those who think in decades</td></tr>
+    <tr><td><a href="#flow">Vanadium flow</a></td><td>10&ndash;20</td><td>12,000 or more</td><td>70&ndash;80%</td><td>Villages and grids</td></tr>
+  </tbody></table></div>
+  <p class="part-lede" style="margin-top:20px">Ranges are wide because makers test differently. Several come from sellers or from the makers themselves. Ask for the test conditions.</p>
+  <div class="together"><h3>The short answer</h3>
+    <p>For a home with solar, choose a certified lithium iron phosphate battery. It is the safest common lithium type, has no cobalt or nickel, and lasts many years.</p></div>
+  <h3 class="sub">How big?</h3>
+  <form class="calc" id="size-calc" onsubmit="return false">
+    <label>Use in a day (kWh)<input type="number" id="si-k" value="2" min="0.1" max="200" step="0.1"></label>
+    <label>Days without sun<input type="number" id="si-d" value="2" min="0.5" max="14" step="0.5"></label>
+    <label>Part you will use (%)<input type="number" id="si-u" value="80" min="20" max="100" step="5"></label>
+    <label>Inverter and wiring efficiency (%)<input type="number" id="si-e" value="90" min="50" max="100" step="1"></label>
+    <label>Battery voltage (V)<input type="number" id="si-v" value="51.2" min="12" max="800" step="0.1"></label>
+    <output for="si-k si-d si-u si-e si-v" id="si-out" aria-live="polite"></output>
+  </form>
+  <p class="part-lede" style="margin-top:20px">Use about 80% for lithium iron phosphate and 50% for lead-acid. Cutting what you use is nearly always cheaper than a bigger battery.</p>
+  <h3 class="sub">Where to put it</h3>
+  <div class="cards">
+    <section class="section"><h3>Temperate</h3><span class="who">10&ndash;25&deg;C is ideal</span>
+      <p>A garage, shed or utility room that does not freeze or bake.</p></section>
+    <section class="section"><h3>Away from sleep and exits</h3><span class="who">For any type</span>
+      <p>Never in a bedroom, under stairs or on the only way out.</p></section>
+    <section class="section"><h3>Dry and solid</h3><span class="who">On a firm surface</span>
+      <p>A 10 kWh lithium battery can weigh 100 kg.</p></section>
+  </div>
   <h3 class="sub">Sources</h3>
   <ul class="refs">
     <li><a href="https://en.wikipedia.org/wiki/Voltaic_pile" target="_blank" rel="noopener">Voltaic pile</a>
@@ -237,6 +227,11 @@
       <span>Environmental and Energy Study Institute.</span></li>
     <li><a href="https://www.diysolarforum.com/ewr-carta/handbook/" target="_blank" rel="noopener">DIY solar handbook</a>
       <span>Community knowledge. Check it against makers&rsquo; manuals.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Lead%E2%80%93acid_battery" target="_blank" rel="noopener">Lead-acid battery</a></li>
+    <li><a href="https://en.wikipedia.org/wiki/Lithium_iron_phosphate_battery" target="_blank" rel="noopener">Lithium iron phosphate battery</a></li>
+    <li><a href="https://en.wikipedia.org/wiki/Vanadium_redox_battery" target="_blank" rel="noopener">Vanadium redox battery</a></li>
+    <li><a href="https://www.portlandiaelectric.supply/pages/battery-chemistry-comparison" target="_blank" rel="noopener">Chemistry comparison guide</a>
+      <span>A seller&rsquo;s table, for the cycle ranges.</span></li>
   </ul>
   </section>
 
