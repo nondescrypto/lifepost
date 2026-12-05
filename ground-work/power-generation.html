@@ -22,7 +22,8 @@
   @media (max-width:600px){.cell{padding:14px 8px}.cell svg{font-size:20px}.cell .dim{font-size:17px}}
   .cell figcaption{text-align:center;font-size:.85rem;opacity:.7;margin-top:10px}
   @media (max-width:700px){.tabs{position:static}.tabs button{padding:9px 12px;letter-spacing:.12em}}   /* too many rows to keep on screen */
-  .tabs .row{flex-basis:100%;height:0}   /* the two foundations sit above the sources */
+  .tabs .group{flex-basis:100%;text-align:center;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;opacity:.6;margin-top:6px}   /* Power's two foundations sit above Generation's sources */
+  .tabs .group:first-child{margin-top:0}
   .cell .wire{stroke:#b9b4a8}.cell .thick{stroke-width:5}.cell .loop{fill:none;stroke:#c98a4b;stroke-width:4}
   .split{display:flex;height:44px;margin:0 0 20px}
   .split i{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:.9rem;color:#fff}
@@ -43,9 +44,10 @@
 </header>
 <main class="wrap">
   <div class="tabs" role="tablist" aria-label="Power generation">
+    <span class="group" role="presentation">Power</span>
     <button type="button" role="tab" data-view="electricity" aria-controls="electricity">Electricity</button>
     <button type="button" role="tab" data-view="magnetism" aria-controls="magnetism">Magnetism</button>
-    <span class="row" role="presentation"></span>
+    <span class="group" role="presentation">Generation</span>
     <button type="button" role="tab" data-view="solar" aria-controls="solar">Solar</button>
     <button type="button" role="tab" data-view="wind" aria-controls="wind">Wind</button>
     <button type="button" role="tab" data-view="hydro" aria-controls="hydro">Hydro</button>
