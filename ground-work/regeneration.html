@@ -11,7 +11,7 @@
   .jump{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;margin:0;padding:0}
   .jump a{text-decoration:none;border-bottom:1px solid var(--hair)}.jump a:hover{border-color:var(--accent)}
   @media (max-width:700px){.tabs{position:static}.tabs button{padding:9px 12px;letter-spacing:.12em}}   /* too many rows to keep on screen */
-  .tabs .row{flex-basis:100%;height:0}   /* the basics sit above the kinds */
+  .tabs .group{flex-basis:100%;text-align:center;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;opacity:.6;margin-top:6px}   /* the basics sit above the process */
   .cards + .cards,.cards + .flow,.together + .cards,.scroll + .flow,.together + .together{margin-top:20px}
 </style>
 </head>
@@ -25,8 +25,7 @@
   <div class="tabs" role="tablist" aria-label="Regeneration">
     <button type="button" role="tab" data-view="basics" aria-controls="basics">Basics</button>
     <button type="button" role="tab" data-view="principles" aria-controls="principles">Principles</button>
-    <button type="button" role="tab" data-view="choosing" aria-controls="choosing">Choosing</button>
-    <span class="row" role="presentation"></span>
+    <span class="group" role="presentation">Process</span>
     <button type="button" role="tab" data-view="water" aria-controls="water">Water First</button>
     <button type="button" role="tab" data-view="forest" aria-controls="forest">Reforestation</button>
     <button type="button" role="tab" data-view="soil" aria-controls="soil">Soil</button>
@@ -71,7 +70,7 @@
   <section class="panel" id="principles" role="tabpanel" hidden>
   <h2 class="part" id="principles-big">Principles</h2>
   <p class="part-lede">Restore toward what the place was, not toward what we would like it to be.</p>
-  <ul class="jump"><li><a href="#principles-succession">Succession</a></li><li><a href="#principles-rules">The rules</a></li></ul>
+  <ul class="jump"><li><a href="#principles-succession">Succession</a></li><li><a href="#principles-rules">The rules</a></li><li><a href="#choosing">Choosing</a></li></ul>
   <h2 class="part" id="principles-succession">Succession</h2>
   <p class="part-lede">Bare ground heals in stages. Each one builds the soil and shade the next one needs.</p>
   <div class="flow"><div class="node"><b>Pioneers</b>Weeds, grasses, nitrogen fixers</div><i></i><div class="node"><b>Shrubs</b>Thorny, fast, they shelter seedlings from sun and grazers</div><i></i><div class="node"><b>Young forest</b>Fast trees that live short lives</div><i></i><div class="node"><b>Mature forest</b>Slow, long-lived trees and a deep web of life</div></div>
@@ -91,17 +90,7 @@
     <section class="section"><h3>With the people</h3><span class="who">Always</span>
       <p>Land heals for good only when those who live on it gain from it and want it.</p></section>
   </div>
-  <h3 class="sub">Sources</h3>
-  <ul class="refs">
-    <li><a href="https://www.ser.org/page/SERStandards" target="_blank" rel="noopener">International Principles and Standards</a>
-      <span>Society for Ecological Restoration.</span></li>
-    <li><a href="https://en.wikipedia.org/wiki/Ecological_succession" target="_blank" rel="noopener">Ecological succession</a>
-      <span>How life returns in stages.</span></li>
-  </ul>
-  </section>
-
-  <section class="panel" id="choosing" role="tabpanel" hidden>
-  <h2 class="part" id="choosing-big">Choosing</h2>
+  <h2 class="part" id="choosing">Choosing</h2>
   <p class="part-lede">Start with what is wrong, and what is still left.</p>
   <div class="scroll"><table><thead><tr><th>The land</th><th>First</th><th>Then</th></tr></thead><tbody>
     <tr><td>Bare, crusted, dry</td><td>Half-moons, zai pits, stone lines</td><td>Hardy pioneers, then trees</td></tr>
@@ -115,6 +104,13 @@
   </tbody></table></div>
   <div class="together"><h3>Protect what is whole</h3>
     <p>Restoring a forest takes decades to centuries. Keeping one standing costs almost nothing in comparison. Old forests, peat bogs and wetlands hold carbon and life that no planting can quickly replace.</p></div>
+  <h3 class="sub">Sources</h3>
+  <ul class="refs">
+    <li><a href="https://www.ser.org/page/SERStandards" target="_blank" rel="noopener">International Principles and Standards</a>
+      <span>Society for Ecological Restoration.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Ecological_succession" target="_blank" rel="noopener">Ecological succession</a>
+      <span>How life returns in stages.</span></li>
+  </ul>
   </section>
 
   <section class="panel" id="water" role="tabpanel" hidden>
