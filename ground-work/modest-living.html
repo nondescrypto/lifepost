@@ -11,7 +11,7 @@
   .jump{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;margin:0;padding:0}
   .jump a{text-decoration:none;border-bottom:1px solid var(--hair)}.jump a:hover{border-color:var(--accent)}
   @media (max-width:700px){.tabs{position:static}.tabs button{padding:9px 12px;letter-spacing:.12em}}   /* too many rows to keep on screen */
-  .tabs .row{flex-basis:100%;height:0}   /* the basics sit above the kinds */
+  .tabs .group{flex-basis:100%;text-align:center;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;opacity:.6;margin-top:6px}   /* the basics sit above the homes */
   .cards + .cards,.cards + .flow,.together + .cards,.scroll + .flow,.together + .together{margin-top:20px}
   .calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px;border:1px solid var(--accent);padding:22px;align-items:end}
   .calc label{font-size:.8rem;opacity:.9}
@@ -30,9 +30,7 @@
   <div class="tabs" role="tablist" aria-label="Modest Living">
     <button type="button" role="tab" data-view="basics" aria-controls="basics">Basics</button>
     <button type="button" role="tab" data-view="minimalism" aria-controls="minimalism">Minimalism</button>
-    <button type="button" role="tab" data-view="chores" aria-controls="chores">Fewer Chores</button>
-    <button type="button" role="tab" data-view="tech" aria-controls="tech">Enough Tech</button>
-    <span class="row" role="presentation"></span>
+    <span class="group" role="presentation">Homes</span>
     <button type="button" role="tab" data-view="tiny" aria-controls="tiny">Tiny Homes</button>
     <button type="button" role="tab" data-view="wheels" aria-controls="wheels">On Wheels</button>
     <button type="button" role="tab" data-view="boats" aria-controls="boats">On Water</button>
@@ -80,7 +78,7 @@
   <section class="panel" id="minimalism" role="tabpanel" hidden>
   <h2 class="part" id="minimalism-big">Minimalism</h2>
   <p class="part-lede">As an idea, it is very old. As a way of living, it is a practice, not a look.</p>
-  <ul class="jump"><li><a href="#minimalism-idea">The idea</a></li><li><a href="#minimalism-practice">The practice</a></li><li><a href="#minimalism-honest">An honest look</a></li></ul>
+  <ul class="jump"><li><a href="#minimalism-idea">The idea</a></li><li><a href="#minimalism-practice">The practice</a></li><li><a href="#minimalism-honest">An honest look</a></li><li><a href="#chores">Fewer chores</a></li><li><a href="#tech">Enough tech</a></li></ul>
   <h2 class="part" id="minimalism-idea">The idea</h2>
   <p class="part-lede">Nearly every tradition has said the same thing.</p>
   <div class="cards">
@@ -110,19 +108,7 @@
   <h2 class="part" id="minimalism-honest">An honest look</h2>
   <div class="together"><h3>Not another thing to buy</h3>
     <p>Minimalism has become a style: white rooms, expensive plain objects, and buying new things to replace the old. Throwing out useful things to buy &ldquo;better&rdquo; ones wastes more than keeping them. The point is freedom and care, not emptiness.</p></div>
-  <h3 class="sub">Sources</h3>
-  <ul class="refs">
-    <li><a href="https://en.wikipedia.org/wiki/Simple_living" target="_blank" rel="noopener">Simple living</a>
-      <span>History across traditions.</span></li>
-    <li><a href="https://en.wikipedia.org/wiki/Aparigraha" target="_blank" rel="noopener">Aparigraha</a>
-      <span>Non-possessiveness.</span></li>
-    <li><a href="https://en.wikipedia.org/wiki/Walden" target="_blank" rel="noopener">Walden</a>
-      <span>Henry David Thoreau.</span></li>
-  </ul>
-  </section>
-
-  <section class="panel" id="chores" role="tabpanel" hidden>
-  <h2 class="part" id="chores-big">Fewer chores</h2>
+  <h2 class="part" id="chores">Fewer chores</h2>
   <p class="part-lede">Design the work out, rather than buying a machine to do it.</p>
   <ul class="jump"><li><a href="#chores-ways">The ways</a></li><li><a href="#chores-room">Room by room</a></li></ul>
   <h2 class="part" id="chores-ways">The ways</h2>
@@ -146,17 +132,7 @@
     <tr><td>Paper and money</td><td>Automatic payments, one folder, few accounts</td><td>Admin</td></tr>
     <tr><td>Shared work</td><td>Cook and clean in turns with neighbours</td><td>Most of it. See <a href="village-design.html#cohousing">Cohousing</a></td></tr>
   </tbody></table></div>
-  <h3 class="sub">Sources</h3>
-  <ul class="refs">
-    <li><a href="https://en.wikipedia.org/wiki/Capsule_wardrobe" target="_blank" rel="noopener">Capsule wardrobe</a>
-      <span>A small set of clothes that work together.</span></li>
-    <li><a href="https://en.wikipedia.org/wiki/A_Pattern_Language" target="_blank" rel="noopener">A Pattern Language</a>
-      <span>Christopher Alexander, on designing homes for how people live.</span></li>
-  </ul>
-  </section>
-
-  <section class="panel" id="tech" role="tabpanel" hidden>
-  <h2 class="part" id="tech-big">Enough tech</h2>
+  <h2 class="part" id="tech">Enough tech</h2>
   <p class="part-lede">Some machines give back far more than they take. Many add complexity, failure and screens.</p>
   <ul class="jump"><li><a href="#tech-test">The test</a></li><li><a href="#tech-sort">Sorting</a></li><li><a href="#tech-honest">An honest look</a></li></ul>
   <h2 class="part" id="tech-test">The test</h2>
@@ -183,6 +159,16 @@
     <p>The historian Ruth Schwartz Cowan found that a century of household machines did not cut the hours spent on housework: standards rose instead. Cleaner clothes, more varied meals, bigger houses. E. F. Schumacher (Small Is Beautiful) and Ivan Illich (Tools for Conviviality) both argued for tools people can understand, mend and control. That is the idea here: appropriate technology.</p></div>
   <h3 class="sub">Sources</h3>
   <ul class="refs">
+    <li><a href="https://en.wikipedia.org/wiki/Simple_living" target="_blank" rel="noopener">Simple living</a>
+      <span>History across traditions.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Aparigraha" target="_blank" rel="noopener">Aparigraha</a>
+      <span>Non-possessiveness.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Walden" target="_blank" rel="noopener">Walden</a>
+      <span>Henry David Thoreau.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Capsule_wardrobe" target="_blank" rel="noopener">Capsule wardrobe</a>
+      <span>A small set of clothes that work together.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/A_Pattern_Language" target="_blank" rel="noopener">A Pattern Language</a>
+      <span>Christopher Alexander, on designing homes for how people live.</span></li>
     <li><a href="https://en.wikipedia.org/wiki/Appropriate_technology" target="_blank" rel="noopener">Appropriate technology</a>
       <span>Schumacher and the movement.</span></li>
     <li><a href="https://en.wikipedia.org/wiki/More_Work_for_Mother" target="_blank" rel="noopener">More Work for Mother</a>
