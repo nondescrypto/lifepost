@@ -11,7 +11,7 @@
   .jump{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;margin:0;padding:0}
   .jump a{text-decoration:none;border-bottom:1px solid var(--hair)}.jump a:hover{border-color:var(--accent)}
   @media (max-width:700px){.tabs{position:static}.tabs button{padding:9px 12px;letter-spacing:.12em}}   /* too many rows to keep on screen */
-  .tabs .row{flex-basis:100%;height:0}   /* the basics sit above the kinds */
+  .tabs .group{flex-basis:100%;text-align:center;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;opacity:.6;margin-top:6px}   /* the basics sit above sourcing and cycling */
   .cards + .cards,.cards + .flow,.together + .cards,.scroll + .flow{margin-top:20px}
   .calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px;border:1px solid var(--accent);padding:22px;align-items:end}
   .calc label{font-size:.8rem;opacity:.9}
@@ -29,12 +29,12 @@
 <main class="wrap">
   <div class="tabs" role="tablist" aria-label="Water">
     <button type="button" role="tab" data-view="basics" aria-controls="basics">Basics</button>
-    <button type="button" role="tab" data-view="conserve" aria-controls="conserve">Conserve</button>
-    <button type="button" role="tab" data-view="landscape" aria-controls="landscape">Slow, Spread, Sink</button>
-    <span class="row" role="presentation"></span>
+    <button type="button" role="tab" data-view="conservation" aria-controls="conservation">Conservation</button>
+    <span class="group" role="presentation">Sourcing</span>
     <button type="button" role="tab" data-view="rain" aria-controls="rain">Rain</button>
     <button type="button" role="tab" data-view="finding" aria-controls="finding">Finding Water</button>
     <button type="button" role="tab" data-view="wells" aria-controls="wells">Wells and Springs</button>
+    <span class="group" role="presentation">Cycling</span>
     <button type="button" role="tab" data-view="purifying" aria-controls="purifying">Purifying</button>
     <button type="button" role="tab" data-view="greywater" aria-controls="greywater">Greywater</button>
     <button type="button" role="tab" data-view="sewage" aria-controls="sewage">Sewage</button>
@@ -62,7 +62,7 @@
   <p class="part-lede">The same rule as heat: the cheapest water is the water you do not need.</p>
   <div class="cards">
     <section class="section"><h3>Use less</h3><span class="who">First</span>
-      <p>Leaks, fittings, habits and the garden. See <a href="#conserve">Conserve</a>.</p></section>
+      <p>Leaks, fittings, habits and the garden. See <a href="#conservation">Conservation</a>.</p></section>
     <section class="section"><h3>Catch and keep</h3><span class="who">Next</span>
       <p>Rain from the roof, water sunk into the land, then a well or spring.</p></section>
     <section class="section"><h3>Clean and return</h3><span class="who">Always</span>
@@ -79,10 +79,10 @@
   </ul>
   </section>
 
-  <section class="panel" id="conserve" role="tabpanel" hidden>
-  <h2 class="part" id="conserve-big">Conserve</h2>
-  <p class="part-lede">Do this before you dig, buy a tank or drill. Every litre saved is a litre you never have to catch, pump or clean.</p>
-  <ul class="jump"><li><a href="#conserve-where">Where it goes</a></li><li><a href="#conserve-house">In the house</a></li><li><a href="#conserve-garden">In the garden</a></li></ul>
+  <section class="panel" id="conservation" role="tabpanel" hidden>
+  <h2 class="part" id="conservation-big">Conservation</h2>
+  <p class="part-lede">Do this before you dig, buy a tank or drill. Use less of what you have, and keep the rain that falls. Every litre saved is a litre you never have to catch, pump or clean.</p>
+  <ul class="jump"><li><a href="#conserve-where">Where it goes</a></li><li><a href="#conserve-house">In the house</a></li><li><a href="#conserve-garden">In the garden</a></li><li><a href="#landscape">Slow, spread, sink</a></li></ul>
   <h2 class="part" id="conserve-where">Where it goes</h2>
   <p class="part-lede">Inside a typical US home, by the EPA&rsquo;s count.</p>
   <div class="scroll"><table><thead><tr><th>Use</th><th>Share</th><th>The fix</th></tr></thead><tbody>
@@ -115,19 +115,7 @@
     <section class="section"><h3>Plant for the place</h3><span class="who">Natives, perennials</span>
       <p>Plants that belong to your rainfall need little help once rooted. Lawn needs the most.</p></section>
   </div>
-  <h3 class="sub">Sources</h3>
-  <ul class="refs">
-    <li><a href="https://www.epa.gov/watersense/how-we-use-water" target="_blank" rel="noopener">How we use water</a>
-      <span>US EPA WaterSense.</span></li>
-    <li><a href="https://en.wikipedia.org/wiki/Drip_irrigation" target="_blank" rel="noopener">Drip irrigation</a>
-      <span>How it works and what it saves.</span></li>
-    <li><a href="https://en.wikipedia.org/wiki/Olla" target="_blank" rel="noopener">Olla</a>
-      <span>Watering with buried clay pots.</span></li>
-  </ul>
-  </section>
-
-  <section class="panel" id="landscape" role="tabpanel" hidden>
-  <h2 class="part" id="landscape-big">Slow, spread, sink</h2>
+  <h2 class="part" id="landscape">Slow, spread, sink</h2>
   <p class="part-lede">The biggest tank you will ever own is the soil and the ground beneath it. Shape the land so rain stays where it falls.</p>
   <ul class="jump"><li><a href="#landscape-how">How it works</a></li><li><a href="#landscape-tools">The tools</a></li><li><a href="#landscape-proof">Who has done it</a></li><li><a href="#landscape-yard">At home</a></li></ul>
   <h2 class="part" id="landscape-how">How it works</h2>
@@ -171,6 +159,12 @@
     <p>Never sink water above a steep slope, a septic field or near a foundation: wet ground can slide, and wet walls rot. Spillways matter more than the dam itself, because an overtopped dam fails. Ponds need a gentle edge and a fence where small children live. Large dams and changes to streams usually need a permit, and may affect neighbours downstream.</p></div>
   <h3 class="sub">Sources</h3>
   <ul class="refs">
+    <li><a href="https://www.epa.gov/watersense/how-we-use-water" target="_blank" rel="noopener">How we use water</a>
+      <span>US EPA WaterSense.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Drip_irrigation" target="_blank" rel="noopener">Drip irrigation</a>
+      <span>How it works and what it saves.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Olla" target="_blank" rel="noopener">Olla</a>
+      <span>Watering with buried clay pots.</span></li>
     <li><a href="https://en.wikipedia.org/wiki/Swale_(landform)" target="_blank" rel="noopener">Swale</a>
       <span>The landform and its use in permaculture.</span></li>
     <li><a href="https://en.wikipedia.org/wiki/Keyline_design" target="_blank" rel="noopener">Keyline design</a>
