@@ -391,7 +391,7 @@
   .t-glint{fill:#fff}
   .t-drop{fill:#6f80c0;filter:drop-shadow(0 0 6px rgba(120,140,220,.85))}
   .t-mote{fill:#fff;filter:drop-shadow(0 0 3px rgba(255,255,255,.9))}
-  .seed{fill:#f2efe9;filter:drop-shadow(0 0 4px rgba(255,255,255,.9))}
+  .seed{fill:#f2efe9;filter:drop-shadow(0 0 4px rgba(255,255,255,.9));transition:opacity .8s}
   .root{fill:none;stroke:#a07a55;stroke-linecap:round;stroke-dasharray:1 1;stroke-dashoffset:1}
   .dirt{fill:#6e4a2c}
   .g-ocean{fill:#5566a0}
@@ -443,7 +443,8 @@
   }
 
   /* The ground: seeds that landed on the line grow, in stages set by the
-     script. First (.g5) the banyan at the centre: its trunk rises, limbs
+     script once the crystal's dust has landed, on their own timing rather
+     than the scroll's. First (.g5) the banyan at the centre: its trunk rises, limbs
      spread, the crown fills in, and its aerial roots drop to the ground. Then
      the seedlings (.g2 two leaves unfurl, .g3 a stem rises between them, .g4
      a small flower opens on top). Flat shapes in the same palette as the
@@ -1551,6 +1552,19 @@
     ['wheel','touchstart','keydown','pointerdown'].forEach(function(ev){
       addEventListener(ev,function(){ if(fresh){ fresh=false; stage.classList.remove('instant'); } },{passive:true});
     });
+    /* The ground grows by itself once the crystal's dust has landed: the banyan
+       first (trunk, limbs, crown, then its aerial roots dropping, the last
+       touching the ground about 4.2s in), then the flowers (leaves, stems,
+       blooms), and the seeds they came from fade. */
+    var grown=false, sprouted=false;
+    function grow(instant){
+      if(grown) return; grown=true;
+      plants.classList.add('g5');
+      [['g2',4300],['g3',4900],['g4',5600]].forEach(function(st,i){
+        var go=function(){ plants.classList.add(st[0]); if(!i){ sprouted=true; seeds.forEach(function(s){s.style.opacity=0}); } };
+        instant?go():setTimeout(go,st[1]);
+      });
+    }
     function update(){
       var y=sy, H=G.H||innerHeight, jTop=journey.offsetTop, jH=journey.offsetHeight;
       var pre=clamp(y/Math.max(1,jTop),0,1), qLive=clamp((y-jTop)/Math.max(1,jH-H),0,1);
@@ -1623,11 +1637,9 @@
       });
       // the line, the seeds, and what grows from them
       var lp=ease(seg(q,.18,.27)); line.style.strokeDashoffset=1-lp; line.style.opacity=lp>0?'':0;
-      var so=(seg(B,.34,.38)*(1-seg(q,.41,.45))).toFixed(2);
-      seeds.forEach(function(s){s.setAttribute('opacity',so)});
-      var qp=B<B1?Math.min(q,B):q;                                  // nothing sprouts before its seed has landed
-      // the banyan first (trunk, limbs, crown, then its aerial roots dropping), then the flowers
-      plants.classList.toggle('g5',qp>=.38); plants.classList.toggle('g2',qp>=.43); plants.classList.toggle('g3',qp>=.46); plants.classList.toggle('g4',qp>=.49);
+      var so=sprouted?0:seg(B,.34,.38);
+      seeds.forEach(function(s){s.style.opacity=so.toFixed(2)});
+      if(B>=B1) grow(stage.classList.contains('instant'));        // the dust has landed: the ground starts to grow
       // roots grow straight down, bend in to the ball and wind round it, all
       // spinning together into a sphere; then each breaks just short of the
       // ball, and the loose end left hanging from its plant swings back to
