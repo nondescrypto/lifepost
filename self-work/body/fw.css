@@ -21,29 +21,7 @@
   .fw .tabs{position:static}                          /* phones: only the top row stays put */
   .fw .tabs button{padding:9px 12px}
 }
-/* the circles either side of a title: each opens one of the page's extra views
-   (sources, further reading); its words run round the outside of the ring */
 .fw-extra[hidden]{display:none}
-.orb-row{display:flex;align-items:center;justify-content:center;gap:clamp(12px,4vw,44px)}
-.orb-row h1{margin:0}
-.orb{flex:none;width:clamp(56px,8vw,80px);aspect-ratio:1;padding:0;background:none;border:0;color:var(--accent);cursor:pointer}
-.orb svg{display:block;width:100%;height:100%;overflow:visible}
-.orb circle{fill:var(--accent);transition:fill .3s}
-.orb text{fill:currentColor;font-family:var(--sans);font-size:9.5px;letter-spacing:.24em;text-transform:uppercase}
-/* hovering, or open: the disc brightens and its rays come out, turning slowly and flickering in length like a sun's */
-.orb .rays{stroke:#f2c45a;stroke-width:1.6;stroke-linecap:round;transform-origin:50px 50px;transform:scale(.7);opacity:0;
-  transition:opacity .3s,transform .3s}
-.orb:hover .rays,.orb:focus-visible .rays,.orb[aria-pressed="true"] .rays{opacity:1;transform:scale(1);animation:orb-turn 16s linear infinite}
-.orb .rays line:nth-child(odd){animation:orb-flick 1.8s ease-in-out infinite alternate}
-.orb .rays line:nth-child(even){animation:orb-flick 1.8s ease-in-out -.9s infinite alternate}
-.orb:hover circle,.orb:focus-visible circle,.orb[aria-pressed="true"] circle{fill:#f2c45a}
-@keyframes orb-turn{to{transform:rotate(360deg)}}
-@keyframes orb-flick{from{opacity:1} to{opacity:.45}}
-@media (prefers-reduced-motion:reduce){.orb .rays,.orb .rays line{animation:none !important}}
-.orb-head .lede{margin-top:18px}
-@media (max-width:600px){.orb{width:52px}.orb text{font-size:11px}}
-/* phones: the title gives way so the two circles fit beside it */
-@media (max-width:600px){.orb-row{gap:8px}.orb-row h1{font-size:clamp(1.7rem,8.5vw,2.6rem)}}
 /* Sources and Readings at the two far ends of the line of systems, a size smaller */
 .fw-line{display:grid;grid-template-columns:1fr auto 1fr;align-items:end}
 .fw-line .fw-mid{display:flex;flex-wrap:wrap;justify-content:center}

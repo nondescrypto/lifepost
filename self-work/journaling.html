@@ -11,19 +11,19 @@
 </head>
 <body class="self">
 <nav class="wrap crumbs" aria-label="Breadcrumb"><a href="../index.html" class="crumb-home" aria-label="Home"><svg class="sun-mark" viewBox="0 0 20 20" width="1em" height="1em" aria-hidden="true" style="width:2.2em;height:2.2em;vertical-align:-.75em;overflow:visible"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="10" cy="10" r="2.6" fill="currentColor"/></svg></a> <span>/</span> <a href="index.html">Self Work</a> <span>/</span> <a href="mind.html">Mind</a> <span>/</span> <span style="margin:0;opacity:.9">Journaling</span></nav>
-<header class="wrap page-head orb-head">
-  <div class="orb-row">
-    <button type="button" class="orb" data-extra="sources" aria-pressed="false" aria-label="Sources"><svg viewBox="0 0 100 100" aria-hidden="true"><g class="rays"><line x1="50.0" y1="24.5" x2="50.0" y2="18.0"/><line x1="62.8" y1="27.9" x2="64.8" y2="24.5"/><line x1="72.1" y1="37.2" x2="77.7" y2="34.0"/><line x1="75.5" y1="50.0" x2="79.5" y2="50.0"/><line x1="72.1" y1="62.8" x2="77.7" y2="66.0"/><line x1="62.8" y1="72.1" x2="64.8" y2="75.5"/><line x1="50.0" y1="75.5" x2="50.0" y2="82.0"/><line x1="37.3" y1="72.1" x2="35.3" y2="75.5"/><line x1="27.9" y1="62.8" x2="22.3" y2="66.0"/><line x1="24.5" y1="50.0" x2="20.5" y2="50.0"/><line x1="27.9" y1="37.2" x2="22.3" y2="34.0"/><line x1="37.2" y1="27.9" x2="35.2" y2="24.5"/></g><circle cx="50" cy="50" r="21"/><path id="sources-low" d="M8,50 A42,42 0 0,0 92,50" fill="none"/><text><textPath href="#sources-low" startOffset="50%" text-anchor="middle">Sources</textPath></text></svg></button>
-    <h1>Journaling</h1>
-    <button type="button" class="orb" data-extra="further-reading" aria-pressed="false" aria-label="Readings"><svg viewBox="0 0 100 100" aria-hidden="true"><g class="rays"><line x1="50.0" y1="24.5" x2="50.0" y2="18.0"/><line x1="62.8" y1="27.9" x2="64.8" y2="24.5"/><line x1="72.1" y1="37.2" x2="77.7" y2="34.0"/><line x1="75.5" y1="50.0" x2="79.5" y2="50.0"/><line x1="72.1" y1="62.8" x2="77.7" y2="66.0"/><line x1="62.8" y1="72.1" x2="64.8" y2="75.5"/><line x1="50.0" y1="75.5" x2="50.0" y2="82.0"/><line x1="37.3" y1="72.1" x2="35.3" y2="75.5"/><line x1="27.9" y1="62.8" x2="22.3" y2="66.0"/><line x1="24.5" y1="50.0" x2="20.5" y2="50.0"/><line x1="27.9" y1="37.2" x2="22.3" y2="34.0"/><line x1="37.2" y1="27.9" x2="35.2" y2="24.5"/></g><circle cx="50" cy="50" r="21"/><path id="further-reading-low" d="M8,50 A42,42 0 0,0 92,50" fill="none"/><text><textPath href="#further-reading-low" startOffset="50%" text-anchor="middle">Readings</textPath></text></svg></button>
-  </div>
+<header class="wrap page-head">
+  <h1>Journaling</h1>
   <p class="lede">Moving what&rsquo;s inside onto the page, where it can be seen.</p>
 </header>
 <main class="wrap">
-  <div class="fw-tabs" role="tablist" aria-label="Journaling">
-    <button type="button" role="tab" data-fw="questions" aria-controls="questions">Questions</button>
-    <button type="button" role="tab" data-fw="expression" aria-controls="expression">Expression</button>
-    <button type="button" role="tab" data-fw="records" aria-controls="records">Records</button>
+  <div class="fw-tabs fw-line" aria-label="Journaling">
+    <button type="button" class="fw-side" data-extra="sources" aria-pressed="false">Sources</button>
+    <div class="fw-mid" role="tablist" aria-label="Journaling">
+      <button type="button" role="tab" data-fw="questions" aria-controls="questions">Questions</button>
+      <button type="button" role="tab" data-fw="expression" aria-controls="expression">Expression</button>
+      <button type="button" role="tab" data-fw="records" aria-controls="records">Records</button>
+    </div>
+    <button type="button" class="fw-side" data-extra="further-reading" aria-pressed="false">Readings</button>
   </div>
 
   <section class="fw" id="questions" role="tabpanel">
@@ -128,7 +128,7 @@
     </section>
   </section>
 
-  <!-- opened by the circles either side of the title -->
+  <!-- opened by Sources and Readings at either end of the line -->
   <section class="fw-extra" id="sources" hidden>
     <h2 class="part">Sources</h2>
     <ul class="refs">
