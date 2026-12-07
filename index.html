@@ -93,8 +93,8 @@
      on screen instead through --sw, which the script sets to 1 / (screen px
      per art unit). */
   /* the sun's rays are fire: a soft tapering flame per ray, with wisps that
-     lick outward, coloured by a gradient that runs from the sun out to the
-     self ring and flares to flame colours as the pulse peaks */
+     lick outward, colored by a gradient that runs from the sun out to the
+     self ring and flares to flame colors as the pulse peaks */
   .fire{animation:ray-fade 9s ease-in-out infinite}
   .w-body{stroke-width:calc(4.5 * var(--sw,1.4));opacity:.55}
   .w-core{stroke-width:calc(1.8 * var(--sw,1.4));stroke-dasharray:1 0;animation:lick-core 9s linear infinite}
@@ -230,7 +230,7 @@
   /* merged drop: r=18; two beads of r=8 merge to r~11.3, so it starts at .63.
      The drop is also the crystal's body: after it falls and settles, the same
      shape morphs from round water into a six-sided prism (SVG <animate> on d,
-     on the 9s clock) while its colour slides from indigo to a white/grey
+     on the 9s clock) while its color slides from indigo to a white/grey
      frost and its glow turns white. At the end of the first cycle it hands
      over to the crystal body, which sits exactly where it is. */
   .droplet{fill:url(#drop-fill);opacity:0;
@@ -564,7 +564,7 @@
            its edge out to the self ring all the way around (every 15deg) -->
       <g class="ray fire" fill="none" stroke="url(#fire-grad)" stroke-linecap="round" stroke-linejoin="round">
         <defs>
-          <!-- flame colour by distance from the sun: hot at the base, red at the tips -->
+          <!-- flame color by distance from the sun: hot at the base, red at the tips -->
           <radialGradient id="fire-grad" gradientUnits="userSpaceOnUse" cx="600" cy="0" r="740">
             <stop class="fg fg-1" offset=".4"/>
             <stop class="fg fg-2" offset=".7"/>
@@ -838,7 +838,7 @@
            ring (24 of them, every 7.5deg, each with finer wisps beside it) -->
       <g class="ray ray-home" fill="none" stroke="url(#air-grad)" stroke-linejoin="round">
         <defs>
-          <!-- air takes its colour from the green ring it leaves, paling to mist as it travels -->
+          <!-- air takes its color from the green ring it leaves, paling to mist as it travels -->
           <radialGradient id="air-grad" gradientUnits="userSpaceOnUse" cx="600" cy="0" r="1080">
             <stop offset=".84" stop-color="#7c9a6a"/>
             <stop offset=".93" stop-color="#b7c9b0"/>
@@ -1688,7 +1688,7 @@
       lands=mk('g',{'clip-path':'url(#globe-clip)',opacity:0},globeG);
       grat=mk('g',{opacity:0},globeG);
       // the world's land, simplified: outlines in [longitude, latitude],
-      // coloured by kind (green land, white ice); inland seas
+      // colored by kind (green land, white ice); inland seas
       // are cut back out as water through a mask
       var GREEN='#7c9a6a', DEEP='#6f8a5e', ICE='#d9d6cc';
       var LAND=[

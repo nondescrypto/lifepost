@@ -53,7 +53,7 @@
 
   function drawBodygraph(r){
     let s = '';
-    // channels: an empty tube for each, then each half coloured by its own gate
+    // channels: an empty tube for each, then each half colored by its own gate
     H.CHANNELS.forEach(([a, b]) => {
       const pts = [GATE_XY[a], ...(ROUTES[`${a}-${b}`] || []), GATE_XY[b]];
       s += poly(pts, 'stroke="rgba(242,239,233,.13)" stroke-width="7"');
