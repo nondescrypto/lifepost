@@ -38,6 +38,7 @@
   .samkhya .cols{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
   .samkhya h5{margin:0 0 8px;font-size:.78rem;font-weight:600;line-height:1.3}
   .samkhya .cols p{margin:0;font-size:.85rem;line-height:1.5;opacity:.85}
+  .samkhya .cols .kind{margin:-4px 0 8px;font-size:.78rem;opacity:.7}
   .samkhya .cols li{margin:0 0 3px;opacity:.85}
   .samkhya .gunas li{text-align:center;margin:0 0 10px;font-size:.85rem}
   .samkhya .gunas li b{display:block;font-weight:600;font-size:.95rem}      /* the sense, then beneath it: is the guna of the element */
@@ -136,9 +137,9 @@
       <div class="unfold">
         <div class="organic"><h4>Organic</h4>
           <div class="cols">
-            <div><h5>Five sense faculties</h5><ul><li>ears</li><li>skin</li><li>eyes</li><li>tongue</li><li>nose</li></ul></div>
-            <div><h5>Five motor organs</h5><ul><li>mouth</li><li>hands</li><li>feet</li><li>reproductive organs</li><li>excretory organs</li></ul></div>
-            <div><h5>Mind</h5><p>an organ of both action and cognition</p></div>
+            <div><h5>Five sense faculties</h5><p class="kind"><em>organs of cognition</em></p><ul><li>ears</li><li>skin</li><li>eyes</li><li>tongue</li><li>nose</li></ul></div>
+            <div><h5>Five motor organs</h5><p class="kind"><em>organs of action</em></p><ul><li>mouth</li><li>hands</li><li>feet</li><li>reproductive organs</li><li>excretory organs</li></ul></div>
+            <div><h5>Mind</h5><p class="kind"><em>an organ of both</em></p><p>action and cognition</p></div>
           </div></div>
         <div class="inorganic"><h4>Inorganic</h4>
           <ul class="gunas">
