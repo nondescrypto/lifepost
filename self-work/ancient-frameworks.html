@@ -13,7 +13,7 @@
   .samkhya{max-width:640px;margin:12px auto 48px}
   .samkhya svg{display:block;width:100%;font-family:var(--serif)}
   .samkhya .node,.samkhya .satva{fill:var(--panel);stroke:var(--accent);stroke-width:1.4}
-  .samkhya .satva.in{fill:none;stroke-opacity:.45}
+  .samkhya .satva.in{fill:none;stroke-opacity:.45;vector-effect:non-scaling-stroke}
   .samkhya .loop{fill:none;stroke:var(--accent);stroke-width:1;stroke-dasharray:2 5;stroke-linecap:round;opacity:.8}
   .samkhya .rajas ellipse{fill:none;stroke:var(--accent);stroke-width:1.2;opacity:.85}
   .samkhya .rajas .swirl{fill:none;stroke:var(--accent);stroke-width:1.2}   /* four oval lines carry on inside the circle, turning one way: motion */
@@ -116,8 +116,8 @@
         <!-- the three gunas -->
         <path class="flowl dash" d="M294,320 Q220,340 150,356" marker-end="url(#sk-a)"/>
         <path class="flowl dash" d="M306,320 Q380,340 450,356" marker-end="url(#sk-a)"/>
-        <circle class="satva" cx="120" cy="392" r="34"/><circle class="satva in" cx="120" cy="392" r="29"/>
-        <text class="name" x="120" y="398">Satva</text>
+        <path class="satva" d="M127,324 C123,342 152,366 152,400 A32,32 0 0 1 88,400 C88,377 107,363 114,349 C119,340 116,333 127,324 Z"/><path class="satva in" d="M127,324 C123,342 152,366 152,400 A32,32 0 0 1 88,400 C88,377 107,363 114,349 C119,340 116,333 127,324 Z" transform="translate(120 401) scale(.84) translate(-120 -401)"/>
+        <text class="name" x="120" y="406">Satva</text>
         <g class="rajas"><ellipse cx="300" cy="392" rx="46" ry="15" transform="rotate(0 300 392)"/><ellipse cx="300" cy="392" rx="46" ry="15" transform="rotate(45 300 392)"/><ellipse cx="300" cy="392" rx="46" ry="15" transform="rotate(90 300 392)"/><ellipse cx="300" cy="392" rx="46" ry="15" transform="rotate(135 300 392)"/><circle class="core" cx="300" cy="392" r="26.5"/><path class="swirl" d="M323.2,405.0 L322.2,405.1 L321.2,405.3 L320.1,405.5 L319.1,405.6 L318.0,405.8 L317.0,405.9 L315.9,406.1 L314.8,406.2"/><path class="arr" d="M-5,-3.6 L4,0 L-5,3.6 Z" transform="translate(314.8 406.2) rotate(173)"/><path class="swirl" d="M287.0,415.2 L286.9,414.2 L286.7,413.2 L286.5,412.1 L286.4,411.1 L286.2,410.0 L286.1,409.0 L285.9,407.9 L285.8,406.8"/><path class="arr" d="M-5,-3.6 L4,0 L-5,3.6 Z" transform="translate(285.8 406.8) rotate(-97)"/><path class="swirl" d="M276.8,379.0 L277.9,378.9 L278.9,378.7 L279.9,378.5 L280.9,378.3 L282.0,378.2 L283.0,378.1 L284.1,377.9 L285.2,377.8"/><path class="arr" d="M-5,-3.6 L4,0 L-5,3.6 Z" transform="translate(285.2 377.8) rotate(-7)"/><path class="swirl" d="M313.0,368.8 L313.1,369.9 L313.3,370.9 L313.5,371.9 L313.7,372.9 L313.8,374.0 L313.9,375.0 L314.1,376.1 L314.2,377.2"/><path class="arr" d="M-5,-3.6 L4,0 L-5,3.6 Z" transform="translate(314.2 377.2) rotate(83)"/></g><text class="name small" x="300" y="397">Rajas</text>
         <path class="flowl" d="M250,392 L162,392" marker-end="url(#sk-a)"/><path class="flowl" d="M350,392 L438,392" marker-end="url(#sk-a)"/>
         <circle class="satva" cx="480" cy="392" r="34"/><circle class="satva in" cx="480" cy="392" r="29"/><text class="name" x="480" y="398">Tamas</text>
