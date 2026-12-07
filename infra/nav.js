@@ -219,9 +219,9 @@ body.has-nav:not(.nav-home){padding-top:56px}\
     // 4 to the side) bites into the Moon, leaving two pointed horns
     if (name === 'Waxing Crescent') path = 'M7.22,2.5 A8,8 0 1 1 7.22,17.5 A7.6,7.6 0 0 0 7.22,2.5 Z';
     if (name === 'Waning Crescent') path = 'M12.78,2.5 A8,8 0 1 0 12.78,17.5 A7.6,7.6 0 0 1 12.78,2.5 Z';
-    var svg = function (size) {
+    var svg = function (size, line) {
       return '<svg viewBox="0 0 20 20" width="' + size + '" height="' + size + '" aria-hidden="true" style="overflow:visible">' +
-        '<path d="' + path + '" fill="currentColor"/><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>';
+        '<path d="' + path + '" fill="currentColor"/><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="' + (line || 1.6) + '"/></svg>';
     };
     var date = now.toLocaleDateString('en-GB', {day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC'});
     var age = 'About ' + Math.round(e / 360 * 29.53) + ' days since the new moon';
@@ -229,7 +229,7 @@ body.has-nav:not(.nav-home){padding-top:56px}\
     var top = document.createElement('span');
     top.className = 'sn-moon-top'; top.setAttribute('role', 'img');
     top.setAttribute('aria-label', 'The Moon: ' + name); top.title = name + '. ' + age;
-    top.innerHTML = svg('33.75');                           // its circle (r 8 of 20) is 27px across: the bar mark's first ring (r 13.5)
+    top.innerHTML = svg('30', 1.2);                         // about the size of the bar mark's sun and first ring (27px across), with a lighter line so it doesn't read heavier
     bar.appendChild(top);
     var css = document.createElement('style');
     css.textContent = '.sn-moon{display:inline-flex;align-items:center;gap:.6em;margin:0 0 0 auto;font-size:.82rem;letter-spacing:.04em;line-height:1;text-align:right}' +
