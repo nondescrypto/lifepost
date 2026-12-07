@@ -7,6 +7,7 @@
 <link rel="stylesheet" href="../infra/subpage.css?v=6">
 <script src="../infra/nav.js?v=55" defer></script>
 <link rel="stylesheet" href="../self-work/body/body.css">
+<link rel="stylesheet" href="../self-work/body/fw.css?v=2">
 <link rel="stylesheet" href="tech.css">
 </head>
 <body class="world">
@@ -16,272 +17,293 @@
   <p class="lede">From shells to gold to paper to numbers on a screen: what money is, how it is made, and why in the end it rests on belief.</p>
 </header>
 <main class="wrap">
-  <div class="tabs" role="tablist" aria-label="Money">
-    <button type="button" role="tab" data-view="basics" aria-controls="basics">What Money Is</button>
-    <button type="button" role="tab" data-view="history" aria-controls="history">A Short History</button>
-    <button type="button" role="tab" data-view="things" aria-controls="things">Shells and Metal</button>
-    <button type="button" role="tab" data-view="paper" aria-controls="paper">Paper and Promises</button>
-    <span class="row" role="presentation"></span>
-    <button type="button" role="tab" data-view="debt" aria-controls="debt">Debt</button>
-    <button type="button" role="tab" data-view="digital" aria-controls="digital">Ones and Zeros</button>
-    <button type="button" role="tab" data-view="strange" aria-controls="strange">Strange Money</button>
-    <button type="button" role="tab" data-view="test" aria-controls="test">Is It Money?</button>
-    <button type="button" role="tab" data-view="belief" aria-controls="belief">Belief</button>
-    <button type="button" role="tab" data-view="vision" aria-controls="vision">Vision</button>
+  <div class="fw-tabs fw-line fw-below" aria-label="Money">
+    <button type="button" class="fw-side" data-extra="sources" aria-pressed="false">Sources</button>
+    <div class="fw-mid" role="tablist" aria-label="Money">
+      <button type="button" role="tab" data-fw="basics" aria-controls="basics">What Money Is</button>
+      <button type="button" role="tab" data-fw="its-history" aria-controls="its-history">Its History</button>
+      <button type="button" role="tab" data-fw="its-nature" aria-controls="its-nature">Its Nature</button>
+      <button type="button" role="tab" data-fw="vision" aria-controls="vision">Vision</button>
+    </div>
+    <button type="button" class="fw-side" data-extra="further-reading" aria-pressed="false">Readings</button>
   </div>
 
-  <section class="panel" id="basics" role="tabpanel">
-  <h2 class="part" id="basics-big">What money is</h2>
-  <p class="part-lede">Money is whatever a group agrees to accept in payment. Many things have done the job. Economists judge them the same way: by what money does, and by what makes a thing good at doing it.</p>
-  <ul class="jump"><li><a href="#basics-jobs">Three jobs</a></li><li><a href="#basics-qualities">Six qualities</a></li></ul>
-  <h2 class="part" id="basics-jobs">Three jobs</h2>
-  <div class="cards">
-    <section class="section"><h3>Medium of exchange</h3><span class="who">Swap</span>
-      <p>It saves the &ldquo;double coincidence of wants&rdquo;: you need not find someone who has your bread and wants your shoes.</p></section>
-    <section class="section"><h3>Unit of account</h3><span class="who">Measure</span>
-      <p>One ruler for value, so a goat, an hour of work and a house can be compared.</p></section>
-    <section class="section"><h3>Store of value</h3><span class="who">Keep</span>
-      <p>It lets you carry today&rsquo;s work into next month or next year, if it holds its worth.</p></section>
-  </div>
-  <h2 class="part" id="basics-qualities">Six qualities</h2>
-  <div class="scroll"><table><thead><tr><th>Quality</th><th>Meaning</th><th>Good</th><th>Poor</th></tr></thead><tbody>
-    <tr><td>Durable</td><td>Lasts</td><td>Gold, shells</td><td>Fish, grain</td></tr>
-    <tr><td>Portable</td><td>Easy to carry</td><td>Notes, numbers</td><td>Cattle, stone discs</td></tr>
-    <tr><td>Divisible</td><td>Can be split for small trades</td><td>Coins, digital money</td><td>Cows, diamonds</td></tr>
-    <tr><td>Uniform</td><td>One unit is as good as another</td><td>Minted coins</td><td>Gems, livestock</td></tr>
-    <tr><td>Scarce</td><td>Cannot be made at will</td><td>Gold; money issued by rules</td><td>Leaves</td></tr>
-    <tr><td>Accepted</td><td>Others will take it</td><td>Whatever people trust</td><td>Whatever they do not</td></tr>
-  </tbody></table></div>
-  <div class="together"><h3>The last one decides</h3>
-    <p>The first five make a thing convenient. Only the sixth makes it money. A gold bar on a desert island buys nothing. A paper note worth nothing as paper buys dinner, because everyone believes the next person will take it too. See <a href="#test">Is It Money?</a> and <a href="#belief">Belief</a>.</p></div>
-  <h3 class="sub">Sources</h3>
-  <ul class="refs">
+  <section class="fw" id="basics" role="tabpanel">
+    <h2 class="part" id="basics-big">What money is</h2>
+    <p class="part-lede">Money is whatever a group agrees to accept in payment. Many things have done the job. Economists judge them the same way: by what money does, and by what makes a thing good at doing it.</p>
+    <ul class="jump"><li><a href="#basics-jobs">Three jobs</a></li><li><a href="#basics-qualities">Six qualities</a></li></ul>
+    <h2 class="part" id="basics-jobs">Three jobs</h2>
+    <div class="cards">
+      <section class="section"><h3>Medium of exchange</h3><span class="who">Swap</span>
+        <p>It saves the &ldquo;double coincidence of wants&rdquo;: you need not find someone who has your bread and wants your shoes.</p></section>
+      <section class="section"><h3>Unit of account</h3><span class="who">Measure</span>
+        <p>One ruler for value, so a goat, an hour of work and a house can be compared.</p></section>
+      <section class="section"><h3>Store of value</h3><span class="who">Keep</span>
+        <p>It lets you carry today&rsquo;s work into next month or next year, if it holds its worth.</p></section>
+    </div>
+    <h2 class="part" id="basics-qualities">Six qualities</h2>
+    <div class="scroll"><table><thead><tr><th>Quality</th><th>Meaning</th><th>Good</th><th>Poor</th></tr></thead><tbody>
+      <tr><td>Durable</td><td>Lasts</td><td>Gold, shells</td><td>Fish, grain</td></tr>
+      <tr><td>Portable</td><td>Easy to carry</td><td>Notes, numbers</td><td>Cattle, stone discs</td></tr>
+      <tr><td>Divisible</td><td>Can be split for small trades</td><td>Coins, digital money</td><td>Cows, diamonds</td></tr>
+      <tr><td>Uniform</td><td>One unit is as good as another</td><td>Minted coins</td><td>Gems, livestock</td></tr>
+      <tr><td>Scarce</td><td>Cannot be made at will</td><td>Gold; money issued by rules</td><td>Leaves</td></tr>
+      <tr><td>Accepted</td><td>Others will take it</td><td>Whatever people trust</td><td>Whatever they do not</td></tr>
+    </tbody></table></div>
+    <div class="together"><h3>The last one decides</h3>
+      <p>The first five make a thing convenient. Only the sixth makes it money. A gold bar on a desert island buys nothing. A paper note worth nothing as paper buys dinner, because everyone believes the next person will take it too. See <a href="#test">Is It Money?</a> and <a href="#belief">Belief</a>.</p></div>
+  </section>
+
+  <section class="fw" id="its-history" role="tabpanel" hidden>
+    <div class="tabs" role="tablist" aria-label="Its History">
+      <button type="button" role="tab" data-view="history" aria-controls="history">A Short History</button>
+      <button type="button" role="tab" data-view="things" aria-controls="things">Shells and Metal</button>
+      <button type="button" role="tab" data-view="paper" aria-controls="paper">Paper and Promises</button>
+      <button type="button" role="tab" data-view="debt" aria-controls="debt">Debt</button>
+      <button type="button" role="tab" data-view="digital" aria-controls="digital">Ones and Zeros</button>
+    </div>
+    <section class="panel" id="history" role="tabpanel">
+      <h2 class="part" id="history-big">A short history</h2>
+      <p class="part-lede">Five thousand years, from barley to bits. Each step made money lighter, and leaned harder on trust.</p>
+      <figure class="cell">
+        <svg viewBox="0 0 640 500" role="img" aria-label="Timeline of money: about 3000 BC barley, silver and clay tablets in Mesopotamia; about 1200 BC cowrie shells; about 600 BC the first coins in Lydia; 1024 paper money in Song China; 1694 the Bank of England; 1944 Bretton Woods; 1971 the gold link is cut; 2007 M-Pesa; 2009 Bitcoin; 2020 the Bahamas' Sand Dollar.">
+          <line x1="150" y1="20" x2="150" y2="480"/>
+          <g><circle class="hub" cx="150" cy="30" r="6"/><text x="135" y="35" text-anchor="end" class="dim">c. 3000 BC</text><text x="170" y="30">Barley, silver and clay</text><text x="170" y="48" class="dim">Mesopotamia: debts kept on clay tablets</text></g>
+          <g><circle class="hub" cx="150" cy="78" r="6"/><text x="135" y="83" text-anchor="end" class="dim">c. 1200 BC</text><text x="170" y="78">Cowrie shells</text><text x="170" y="96" class="dim">From China to India and Africa</text></g>
+          <g><circle class="hub" cx="150" cy="126" r="6"/><text x="135" y="131" text-anchor="end" class="dim">c. 600 BC</text><text x="170" y="126">The first coins</text><text x="170" y="144" class="dim">Lydia, in today&rsquo;s Turkey</text></g>
+          <g><circle class="hub" cx="150" cy="174" r="6"/><text x="135" y="179" text-anchor="end" class="dim">1024</text><text x="170" y="174">Paper money</text><text x="170" y="192" class="dim">Song dynasty China</text></g>
+          <g><circle class="node" cx="150" cy="222" r="6"/><text x="135" y="227" text-anchor="end" class="dim">1694</text><text x="170" y="222">Bank of England</text><text x="170" y="240" class="dim">Notes you could swap for gold</text></g>
+          <g><circle class="node" cx="150" cy="270" r="6"/><text x="135" y="275" text-anchor="end" class="dim">1944</text><text x="170" y="270">Bretton Woods</text><text x="170" y="288" class="dim">Currencies tied to the dollar, the dollar to gold</text></g>
+          <g><circle class="bad" cx="150" cy="318" r="7"/><text x="135" y="323" text-anchor="end" class="dim">1971</text><text x="170" y="318">The gold link is cut</text><text x="170" y="336" class="dim">Money backed by trust alone: fiat</text></g>
+          <g><circle class="node" cx="150" cy="366" r="6"/><text x="135" y="371" text-anchor="end" class="dim">2007</text><text x="170" y="366">M-Pesa</text><text x="170" y="384" class="dim">Money sent by text message in Kenya</text></g>
+          <g><circle class="node" cx="150" cy="414" r="6"/><text x="135" y="419" text-anchor="end" class="dim">2009</text><text x="170" y="414">Bitcoin</text><text x="170" y="432" class="dim">Money with no issuer</text></g>
+          <g><circle class="node" cx="150" cy="462" r="6"/><text x="135" y="467" text-anchor="end" class="dim">2020</text><text x="170" y="462">Sand Dollar</text><text x="170" y="480" class="dim">The Bahamas: first national digital currency</text></g>
+        </svg>
+        <figcaption>Light dots: money as a thing. Blue: money as a promise. Red: the day the promise stood alone.</figcaption>
+      </figure>
+      <div class="together"><h3>Not a neat line</h3>
+        <p>These forms overlapped. Credit came first and never left; shells were still used in parts of Africa in the twentieth century; gold coins and paper ran side by side for centuries. Each new form added a layer rather than replacing the last.</p></div>
+    </section>
+    <section class="panel" id="things" role="tabpanel" hidden>
+      <h2 class="part" id="things-big">Shells and metal</h2>
+      <p class="part-lede">The first money was useful or beautiful in itself, so it seemed to carry its own worth.</p>
+      <div class="cards">
+        <section class="section"><h3>Cattle and grain</h3><span class="who">Wealth that eats</span>
+          <p>Herds were wealth across the ancient world. The Latin <i>pecus</i>, cattle, gives us &ldquo;pecuniary&rdquo;. Barley measured wages and debts in Mesopotamia.</p></section>
+        <section class="section"><h3>Cowrie shells</h3><span class="who">The first world currency</span>
+          <p>Small, tough, hard to fake and found in only a few seas. Used for over three thousand years from China to West Africa, where shiploads from the Maldives later fed the slave trade.</p></section>
+        <section class="section"><h3>Wampum</h3><span class="who">North America</span>
+          <p>Shell beads, woven into belts that recorded treaties. Colonists used them as currency until mass production cheapened them.</p></section>
+        <section class="section"><h3>Silver and gold</h3><span class="who">Weighed</span>
+          <p>Rare, shiny and unchanging. At first weighed out at each trade. The shekel began as a weight of barley, then of silver.</p></section>
+        <section class="section"><h3>Coins</h3><span class="who">Stamped</span>
+          <p>Lydia, about 600 BC, stamped lumps of electrum, a gold and silver mix, with a lion. The stamp was a promise of weight, from a king. Trust in the issuer had begun.</p></section>
+      </div>
+      <div class="together"><h3>Rulers and soldiers</h3>
+        <p>Coins spread with armies. A king paid soldiers in coin, then demanded taxes in the same coin, so everyone had to sell things to soldiers to get it. Money and the state grew up together.</p></div>
+    </section>
+    <section class="panel" id="paper" role="tabpanel" hidden>
+      <h2 class="part" id="paper-big">Paper and promises</h2>
+      <p class="part-lede">Metal is heavy. So people began trading the receipts instead of the metal, and the receipts became money.</p>
+      <div class="flow"><div class="node"><b>Song China, 1024</b>Merchants&rsquo; iron-coin receipts become state-issued paper money. Marco Polo marvels at it later. Over-printing follows.</div><i></i><div class="node"><b>Goldsmiths, 1600s</b>London goldsmiths store gold and give receipts. People pay with the receipts. Goldsmiths notice not everyone comes back at once, and lend out more receipts than gold</div><i></i><div class="node"><b>Banknotes</b>The Bank of England, 1694, issues notes &ldquo;promising to pay the bearer&rdquo; in gold. The words are still printed on British notes</div><i></i><div class="node"><b>Gold standard</b>From the 1800s, major currencies are fixed to gold. After 1944, to the dollar, which is fixed to gold</div><i></i><div class="node"><b>Fiat, 1971</b>On 15 August, the US stops swapping dollars for gold. Money is now backed by law, taxes and trust: <i>fiat</i>, &ldquo;let it be&rdquo;</div></div>
+      <div class="cards">
+        <section class="section"><h3>For gold</h3><span class="who">Limits</span>
+          <p>Hard to inflate away; trusted across borders. But the money supply depends on mining, and in a crisis it cannot grow, which deepened the Great Depression.</p></section>
+        <section class="section"><h3>For fiat</h3><span class="who">Flexible</span>
+          <p>Central banks can create money in a crisis and steer interest rates. But nothing but discipline stops them over-printing.</p></section>
+      </div>
+    </section>
+    <section class="panel" id="debt" role="tabpanel" hidden>
+      <h2 class="part" id="debt-big">Debt</h2>
+      <p class="part-lede">The textbook story says barter came first, then money, then credit. The evidence says the reverse: credit came first. And today, most money is made as debt.</p>
+      <div class="together"><h3>The barter myth</h3>
+        <p>No one has found a society that ran on barter between neighbours. People kept tabs: you owe me one. The oldest written records, Mesopotamian clay tablets, are largely accounts of debts. Anthropologist David Graeber traced this in <i>Debt: The First 5,000 Years</i> (2011). Ancient rulers even held &ldquo;clean slates&rdquo;, cancelling debts so farmers were not sold into bondage.</p></div>
+      <div class="together"><h3>Tally sticks</h3>
+        <p>For six centuries the English Exchequer recorded debts on notched hazel sticks, split in two so each side kept half. They circulated like money. When they were finally burned in 1834, the fire spread and burned down the Houses of Parliament.</p></div>
+      <h2 class="part" id="debt-made">How money is made today</h2>
+      <p class="part-lede">Most money is not printed. When a bank lends, it types a new deposit into your account. Money appears; when the loan is repaid, it disappears.</p>
+      <figure class="cell">
+        <svg viewBox="0 0 640 150" role="img" aria-label="Of money held by the public in the UK, about 3% is notes and coins, about 97% is bank deposits created by bank lending.">
+          <rect x="20" y="40" width="18" height="50" class="lamp"/>
+          <rect x="40" y="40" width="580" height="50" style="fill:rgba(129,147,208,.35);stroke:#8193d0"/>
+          <text x="29" y="28" text-anchor="middle" class="dim">3%</text>
+          <text x="330" y="70" text-anchor="middle">About 97%: bank deposits, made by lending</text>
+          <text x="20" y="118" class="dim">Notes and coins: about 3%</text>
+          <text x="620" y="118" text-anchor="end" class="dim">UK, Bank of England, 2014</text>
+        </svg>
+        <figcaption>The cash in your wallet is a sliver. Nearly all money is a number at a bank, and each one began as someone&rsquo;s loan.</figcaption>
+      </figure>
+      <div class="flow"><div class="node"><b>You borrow</b>A bank approves a loan for a house</div><i></i><div class="node"><b>Money is born</b>The bank writes the sum into your account. No one else&rsquo;s savings are touched</div><i></i><div class="node"><b>It circulates</b>The seller spends it; it moves bank to bank</div><i></i><div class="node"><b>It dies</b>As you repay, the money vanishes, but the interest stays with the bank</div></div>
+      <div class="together"><h3>What follows</h3>
+        <p>If most money is borrowed into being, the economy needs ever more borrowing to keep money in supply, and someone is always owing interest. This is why some see debt as built into the system, not a personal failing.</p></div>
+    </section>
+    <section class="panel" id="digital" role="tabpanel" hidden>
+      <h2 class="part" id="digital-big">Ones and zeros</h2>
+      <p class="part-lede">Money became information long ago. Now we see it.</p>
+      <div class="scroll"><table><thead><tr><th>Form</th><th>Who issues it</th><th>Example</th></tr></thead><tbody>
+        <tr><td>Bank balances and cards</td><td>Commercial banks</td><td>Most money in the world</td></tr>
+        <tr><td>Phone money</td><td>Phone companies and apps</td><td>M-Pesa (Kenya, 2007); India&rsquo;s UPI, many billions of payments a month</td></tr>
+        <tr><td>Cryptocurrency</td><td>No one: rules in code</td><td>Bitcoin, 2009. See <a href="blockchain.html">Blockchain</a></td></tr>
+        <tr><td>Stablecoins</td><td>Companies holding dollars</td><td>Tokens meant to stay at one dollar</td></tr>
+        <tr><td>Central bank digital currency</td><td>The central bank itself</td><td>Bahamas&rsquo; Sand Dollar (2020), China&rsquo;s e-CNY; around 130 countries are exploring one, 49 piloting (2025)</td></tr>
+      </tbody></table></div>
+      <div class="cards">
+        <section class="section"><h3>The good</h3><span class="who">Reach</span>
+          <p>Phone money brought banking to millions who never had an account. Sending money home became cheap and instant.</p></section>
+        <section class="section"><h3>The worry</h3><span class="who">Watching</span>
+          <p>Cash is private. Digital money records every payment, and can be frozen, limited or programmed by whoever runs it. See <a href="privacy.html">Privacy</a>.</p></section>
+      </div>
+    </section>
+  </section>
+
+  <section class="fw" id="its-nature" role="tabpanel" hidden>
+    <div class="tabs" role="tablist" aria-label="Its Nature">
+      <button type="button" role="tab" data-view="strange" aria-controls="strange">Strange Money</button>
+      <button type="button" role="tab" data-view="test" aria-controls="test">Is It Money?</button>
+      <button type="button" role="tab" data-view="belief" aria-controls="belief">Belief</button>
+    </div>
+    <section class="panel" id="strange" role="tabpanel">
+      <h2 class="part" id="strange-big">Strange money</h2>
+      <p class="part-lede">When people need a way to trade, they find one. These show money is an agreement, not a substance.</p>
+      <div class="cards">
+        <section class="section"><h3>Rai stones</h3><span class="who">Yap, Pacific</span>
+          <p>Stone discs up to a few metres wide, too heavy to move. Ownership changed by agreement while the stone stayed put. One sank in the sea on the way home; it was still counted as wealth.</p></section>
+        <section class="section"><h3>Cigarettes</h3><span class="who">Prison camps</span>
+          <p>In a Second World War prison camp, cigarettes from Red Cross parcels became the currency, with prices, inflation and even credit, as one inmate economist recorded in 1945.</p></section>
+        <section class="section"><h3>Tinned mackerel</h3><span class="who">US prisons</span>
+          <p>After smoking bans, sealed packets of mackerel, worth about a dollar and wanted by no one, became the unit of trade.</p></section>
+        <section class="section"><h3>Parmesan</h3><span class="who">Italy</span>
+          <p>An Italian bank accepts wheels of Parmigiano as collateral for loans, and ages them in its own vaults.</p></section>
+        <section class="section"><h3>Points and miles</h3><span class="who">Everywhere</span>
+          <p>Air miles and loyalty points are issued, hoarded and devalued at will by companies. Game gold is traded for real money.</p></section>
+        <section class="section"><h3>Hours</h3><span class="who">Time banks</span>
+          <p>An hour of anyone&rsquo;s help earns an hour from someone else. See <a href="post-money.html#credit">Post-Money</a>.</p></section>
+      </div>
+    </section>
+    <section class="panel" id="test" role="tabpanel" hidden>
+      <h2 class="part" id="test-big">Is it money?</h2>
+      <p class="part-lede">Score anything on the six qualities. Then move the belief slider, and watch the verdict follow belief, not the metal.</p>
+      <div class="calc">
+        <label>Pick a candidate <select id="m-pick"></select></label>
+        <div class="bars" id="m-bars"></div>
+        <label>How many people will accept it: <b id="m-bv"></b><input type="range" id="m-belief" min="0" max="3" step="1"></label>
+        <output id="m-out"></output>
+      </div>
+      <div class="together"><h3>What you just saw</h3>
+        <p>Gold scores high on everything, but with no one to take it, it is just metal. A paper note scores poorly as a thing, but with everyone accepting it, it works. The test that matters is the social one.</p></div>
+    </section>
+    <section class="panel" id="belief" role="tabpanel" hidden>
+      <h2 class="part" id="belief-big">Belief</h2>
+      <p class="part-lede">&ldquo;Money is the most universal and most efficient system of mutual trust ever devised.&rdquo; Yuval Noah Harari, <i>Sapiens</i>.</p>
+      <div class="cards">
+        <section class="section"><h3>When belief breaks</h3><span class="who">Hyperinflation</span>
+          <p>Germany, 1923: prices doubled every few days. Zimbabwe, 2008: a 100 trillion dollar note. Once people expect money to lose value, they spend it at once, and it does.</p></section>
+        <section class="section"><h3>When belief runs</h3><span class="who">Bank runs</span>
+          <p>A bank holds only a little cash. If everyone asks at once, it fails, even if it was sound. Fear makes itself true.</p></section>
+        <section class="section"><h3>Who keeps it</h3><span class="who">Institutions</span>
+          <p>Today belief rests on central banks, courts, taxes payable only in the national money, and the habit of billions.</p></section>
+      </div>
+      <div class="together"><h3>A story we tell together</h3>
+        <p>That is not a weakness to hide. It means money is something people made and can remake. If money is shared belief, then other shared beliefs, in local credit, in hours, in gifts, can carry value too. See <a href="post-money.html">Post-Money</a>.</p></div>
+    </section>
+  </section>
+
+  <section class="fw" id="vision" role="tabpanel" hidden>
+    <h2 class="part" id="vision-big">Vision</h2>
+    <p class="part-lede">Money as a tool we shape on purpose, many kinds for many jobs, rather than one master we serve.</p>
+    <div class="cards four">
+      <section class="section"><h3>Many monies</h3><span class="who">Fit for purpose</span>
+        <p>National money for taxes and trade, local money to keep wealth circulating at home, hours for care, and gifts for what should never be priced.</p></section>
+      <section class="section"><h3>Money that serves</h3><span class="who">Created for need</span>
+        <p>If money can be created by lending for houses, it can be created for soil, forests and care, not only for what pays interest.</p></section>
+      <section class="section"><h3>Private cash</h3><span class="who">Keep a choice</span>
+        <p>Whatever goes digital, keep a form of payment that is private and cannot be switched off.</p></section>
+      <section class="section"><h3>Understood</h3><span class="who">Literacy</span>
+        <p>Teach how money is made. People who know it is an agreement can take part in remaking it.</p></section>
+    </div>
+  </section>
+
+  <!-- opened by Sources and Readings beneath the line -->
+  <section class="fw-extra" id="sources" hidden>
+    <h2 class="part">Sources</h2>
+    <h3 class="sub">What Money Is</h3>
+    <ul class="refs">
     <li><a href="https://en.wikipedia.org/wiki/Money" target="_blank" rel="noopener">Money</a>
       <span>Functions and properties.</span></li>
     <li><a href="https://en.wikipedia.org/wiki/Coincidence_of_wants" target="_blank" rel="noopener">Coincidence of wants</a>
       <span>The problem money solves.</span></li>
-  </ul>
-  </section>
-
-  <section class="panel" id="history" role="tabpanel" hidden>
-  <h2 class="part" id="history-big">A short history</h2>
-  <p class="part-lede">Five thousand years, from barley to bits. Each step made money lighter, and leaned harder on trust.</p>
-  <figure class="cell">
-    <svg viewBox="0 0 640 500" role="img" aria-label="Timeline of money: about 3000 BC barley, silver and clay tablets in Mesopotamia; about 1200 BC cowrie shells; about 600 BC the first coins in Lydia; 1024 paper money in Song China; 1694 the Bank of England; 1944 Bretton Woods; 1971 the gold link is cut; 2007 M-Pesa; 2009 Bitcoin; 2020 the Bahamas' Sand Dollar.">
-      <line x1="150" y1="20" x2="150" y2="480"/>
-      <g><circle class="hub" cx="150" cy="30" r="6"/><text x="135" y="35" text-anchor="end" class="dim">c. 3000 BC</text><text x="170" y="30">Barley, silver and clay</text><text x="170" y="48" class="dim">Mesopotamia: debts kept on clay tablets</text></g>
-      <g><circle class="hub" cx="150" cy="78" r="6"/><text x="135" y="83" text-anchor="end" class="dim">c. 1200 BC</text><text x="170" y="78">Cowrie shells</text><text x="170" y="96" class="dim">From China to India and Africa</text></g>
-      <g><circle class="hub" cx="150" cy="126" r="6"/><text x="135" y="131" text-anchor="end" class="dim">c. 600 BC</text><text x="170" y="126">The first coins</text><text x="170" y="144" class="dim">Lydia, in today&rsquo;s Turkey</text></g>
-      <g><circle class="hub" cx="150" cy="174" r="6"/><text x="135" y="179" text-anchor="end" class="dim">1024</text><text x="170" y="174">Paper money</text><text x="170" y="192" class="dim">Song dynasty China</text></g>
-      <g><circle class="node" cx="150" cy="222" r="6"/><text x="135" y="227" text-anchor="end" class="dim">1694</text><text x="170" y="222">Bank of England</text><text x="170" y="240" class="dim">Notes you could swap for gold</text></g>
-      <g><circle class="node" cx="150" cy="270" r="6"/><text x="135" y="275" text-anchor="end" class="dim">1944</text><text x="170" y="270">Bretton Woods</text><text x="170" y="288" class="dim">Currencies tied to the dollar, the dollar to gold</text></g>
-      <g><circle class="bad" cx="150" cy="318" r="7"/><text x="135" y="323" text-anchor="end" class="dim">1971</text><text x="170" y="318">The gold link is cut</text><text x="170" y="336" class="dim">Money backed by trust alone: fiat</text></g>
-      <g><circle class="node" cx="150" cy="366" r="6"/><text x="135" y="371" text-anchor="end" class="dim">2007</text><text x="170" y="366">M-Pesa</text><text x="170" y="384" class="dim">Money sent by text message in Kenya</text></g>
-      <g><circle class="node" cx="150" cy="414" r="6"/><text x="135" y="419" text-anchor="end" class="dim">2009</text><text x="170" y="414">Bitcoin</text><text x="170" y="432" class="dim">Money with no issuer</text></g>
-      <g><circle class="node" cx="150" cy="462" r="6"/><text x="135" y="467" text-anchor="end" class="dim">2020</text><text x="170" y="462">Sand Dollar</text><text x="170" y="480" class="dim">The Bahamas: first national digital currency</text></g>
-    </svg>
-    <figcaption>Light dots: money as a thing. Blue: money as a promise. Red: the day the promise stood alone.</figcaption>
-  </figure>
-  <div class="together"><h3>Not a neat line</h3>
-    <p>These forms overlapped. Credit came first and never left; shells were still used in parts of Africa in the twentieth century; gold coins and paper ran side by side for centuries. Each new form added a layer rather than replacing the last.</p></div>
-  <h3 class="sub">Sources</h3>
-  <ul class="refs">
+    </ul>
+    <h3 class="sub">A Short History</h3>
+    <ul class="refs">
     <li><a href="https://en.wikipedia.org/wiki/History_of_money" target="_blank" rel="noopener">History of money</a>
       <span>An overview.</span></li>
     <li><a href="https://www.britishmuseum.org/collection/galleries/money" target="_blank" rel="noopener">Money gallery</a>
       <span>British Museum.</span></li>
-  </ul>
-  </section>
-
-  <section class="panel" id="things" role="tabpanel" hidden>
-  <h2 class="part" id="things-big">Shells and metal</h2>
-  <p class="part-lede">The first money was useful or beautiful in itself, so it seemed to carry its own worth.</p>
-  <div class="cards">
-    <section class="section"><h3>Cattle and grain</h3><span class="who">Wealth that eats</span>
-      <p>Herds were wealth across the ancient world. The Latin <i>pecus</i>, cattle, gives us &ldquo;pecuniary&rdquo;. Barley measured wages and debts in Mesopotamia.</p></section>
-    <section class="section"><h3>Cowrie shells</h3><span class="who">The first world currency</span>
-      <p>Small, tough, hard to fake and found in only a few seas. Used for over three thousand years from China to West Africa, where shiploads from the Maldives later fed the slave trade.</p></section>
-    <section class="section"><h3>Wampum</h3><span class="who">North America</span>
-      <p>Shell beads, woven into belts that recorded treaties. Colonists used them as currency until mass production cheapened them.</p></section>
-    <section class="section"><h3>Silver and gold</h3><span class="who">Weighed</span>
-      <p>Rare, shiny and unchanging. At first weighed out at each trade. The shekel began as a weight of barley, then of silver.</p></section>
-    <section class="section"><h3>Coins</h3><span class="who">Stamped</span>
-      <p>Lydia, about 600 BC, stamped lumps of electrum, a gold and silver mix, with a lion. The stamp was a promise of weight, from a king. Trust in the issuer had begun.</p></section>
-  </div>
-  <div class="together"><h3>Rulers and soldiers</h3>
-    <p>Coins spread with armies. A king paid soldiers in coin, then demanded taxes in the same coin, so everyone had to sell things to soldiers to get it. Money and the state grew up together.</p></div>
-  <h3 class="sub">Sources</h3>
-  <ul class="refs">
+    </ul>
+    <h3 class="sub">Shells and Metal</h3>
+    <ul class="refs">
     <li><a href="https://en.wikipedia.org/wiki/Shell_money" target="_blank" rel="noopener">Shell money</a>
       <span>Cowries and wampum.</span></li>
     <li><a href="https://en.wikipedia.org/wiki/Lydia" target="_blank" rel="noopener">Lydia</a>
       <span>The first coins.</span></li>
-  </ul>
-  </section>
-
-  <section class="panel" id="paper" role="tabpanel" hidden>
-  <h2 class="part" id="paper-big">Paper and promises</h2>
-  <p class="part-lede">Metal is heavy. So people began trading the receipts instead of the metal, and the receipts became money.</p>
-  <div class="flow"><div class="node"><b>Song China, 1024</b>Merchants&rsquo; iron-coin receipts become state-issued paper money. Marco Polo marvels at it later. Over-printing follows.</div><i></i><div class="node"><b>Goldsmiths, 1600s</b>London goldsmiths store gold and give receipts. People pay with the receipts. Goldsmiths notice not everyone comes back at once, and lend out more receipts than gold</div><i></i><div class="node"><b>Banknotes</b>The Bank of England, 1694, issues notes &ldquo;promising to pay the bearer&rdquo; in gold. The words are still printed on British notes</div><i></i><div class="node"><b>Gold standard</b>From the 1800s, major currencies are fixed to gold. After 1944, to the dollar, which is fixed to gold</div><i></i><div class="node"><b>Fiat, 1971</b>On 15 August, the US stops swapping dollars for gold. Money is now backed by law, taxes and trust: <i>fiat</i>, &ldquo;let it be&rdquo;</div></div>
-  <div class="cards">
-    <section class="section"><h3>For gold</h3><span class="who">Limits</span>
-      <p>Hard to inflate away; trusted across borders. But the money supply depends on mining, and in a crisis it cannot grow, which deepened the Great Depression.</p></section>
-    <section class="section"><h3>For fiat</h3><span class="who">Flexible</span>
-      <p>Central banks can create money in a crisis and steer interest rates. But nothing but discipline stops them over-printing.</p></section>
-  </div>
-  <h3 class="sub">Sources</h3>
-  <ul class="refs">
+    </ul>
+    <h3 class="sub">Paper and Promises</h3>
+    <ul class="refs">
     <li><a href="https://en.wikipedia.org/wiki/Jiaozi_(currency)" target="_blank" rel="noopener">Jiaozi</a>
       <span>The first paper money.</span></li>
     <li><a href="https://en.wikipedia.org/wiki/Nixon_shock" target="_blank" rel="noopener">Nixon shock</a>
       <span>The end of the gold link, 1971.</span></li>
-  </ul>
-  </section>
-
-  <section class="panel" id="debt" role="tabpanel" hidden>
-  <h2 class="part" id="debt-big">Debt</h2>
-  <p class="part-lede">The textbook story says barter came first, then money, then credit. The evidence says the reverse: credit came first. And today, most money is made as debt.</p>
-  <div class="together"><h3>The barter myth</h3>
-    <p>No one has found a society that ran on barter between neighbours. People kept tabs: you owe me one. The oldest written records, Mesopotamian clay tablets, are largely accounts of debts. Anthropologist David Graeber traced this in <i>Debt: The First 5,000 Years</i> (2011). Ancient rulers even held &ldquo;clean slates&rdquo;, cancelling debts so farmers were not sold into bondage.</p></div>
-  <div class="together"><h3>Tally sticks</h3>
-    <p>For six centuries the English Exchequer recorded debts on notched hazel sticks, split in two so each side kept half. They circulated like money. When they were finally burned in 1834, the fire spread and burned down the Houses of Parliament.</p></div>
-  <h2 class="part" id="debt-made">How money is made today</h2>
-  <p class="part-lede">Most money is not printed. When a bank lends, it types a new deposit into your account. Money appears; when the loan is repaid, it disappears.</p>
-  <figure class="cell">
-    <svg viewBox="0 0 640 150" role="img" aria-label="Of money held by the public in the UK, about 3% is notes and coins, about 97% is bank deposits created by bank lending.">
-      <rect x="20" y="40" width="18" height="50" class="lamp"/>
-      <rect x="40" y="40" width="580" height="50" style="fill:rgba(129,147,208,.35);stroke:#8193d0"/>
-      <text x="29" y="28" text-anchor="middle" class="dim">3%</text>
-      <text x="330" y="70" text-anchor="middle">About 97%: bank deposits, made by lending</text>
-      <text x="20" y="118" class="dim">Notes and coins: about 3%</text>
-      <text x="620" y="118" text-anchor="end" class="dim">UK, Bank of England, 2014</text>
-    </svg>
-    <figcaption>The cash in your wallet is a sliver. Nearly all money is a number at a bank, and each one began as someone&rsquo;s loan.</figcaption>
-  </figure>
-  <div class="flow"><div class="node"><b>You borrow</b>A bank approves a loan for a house</div><i></i><div class="node"><b>Money is born</b>The bank writes the sum into your account. No one else&rsquo;s savings are touched</div><i></i><div class="node"><b>It circulates</b>The seller spends it; it moves bank to bank</div><i></i><div class="node"><b>It dies</b>As you repay, the money vanishes, but the interest stays with the bank</div></div>
-  <div class="together"><h3>What follows</h3>
-    <p>If most money is borrowed into being, the economy needs ever more borrowing to keep money in supply, and someone is always owing interest. This is why some see debt as built into the system, not a personal failing.</p></div>
-  <h3 class="sub">Sources</h3>
-  <ul class="refs">
+    </ul>
+    <h3 class="sub">Debt</h3>
+    <ul class="refs">
     <li><a href="https://www.bankofengland.co.uk/quarterly-bulletin/2014/q1/money-creation-in-the-modern-economy" target="_blank" rel="noopener">Money creation in the modern economy</a>
       <span>Bank of England, 2014.</span></li>
     <li><a href="https://en.wikipedia.org/wiki/Debt:_The_First_5000_Years" target="_blank" rel="noopener">Debt: The First 5,000 Years</a>
       <span>David Graeber, 2011.</span></li>
     <li><a href="https://en.wikipedia.org/wiki/Tally_stick" target="_blank" rel="noopener">Tally stick</a>
       <span>And the fire of 1834.</span></li>
-  </ul>
-  </section>
-
-  <section class="panel" id="digital" role="tabpanel" hidden>
-  <h2 class="part" id="digital-big">Ones and zeros</h2>
-  <p class="part-lede">Money became information long ago. Now we see it.</p>
-  <div class="scroll"><table><thead><tr><th>Form</th><th>Who issues it</th><th>Example</th></tr></thead><tbody>
-    <tr><td>Bank balances and cards</td><td>Commercial banks</td><td>Most money in the world</td></tr>
-    <tr><td>Phone money</td><td>Phone companies and apps</td><td>M-Pesa (Kenya, 2007); India&rsquo;s UPI, many billions of payments a month</td></tr>
-    <tr><td>Cryptocurrency</td><td>No one: rules in code</td><td>Bitcoin, 2009. See <a href="blockchain.html">Blockchain</a></td></tr>
-    <tr><td>Stablecoins</td><td>Companies holding dollars</td><td>Tokens meant to stay at one dollar</td></tr>
-    <tr><td>Central bank digital currency</td><td>The central bank itself</td><td>Bahamas&rsquo; Sand Dollar (2020), China&rsquo;s e-CNY; around 130 countries are exploring one, 49 piloting (2025)</td></tr>
-  </tbody></table></div>
-  <div class="cards">
-    <section class="section"><h3>The good</h3><span class="who">Reach</span>
-      <p>Phone money brought banking to millions who never had an account. Sending money home became cheap and instant.</p></section>
-    <section class="section"><h3>The worry</h3><span class="who">Watching</span>
-      <p>Cash is private. Digital money records every payment, and can be frozen, limited or programmed by whoever runs it. See <a href="privacy.html">Privacy</a>.</p></section>
-  </div>
-  <h3 class="sub">Sources</h3>
-  <ul class="refs">
+    </ul>
+    <h3 class="sub">Ones and Zeros</h3>
+    <ul class="refs">
     <li><a href="https://www.atlanticcouncil.org/cbdctracker/" target="_blank" rel="noopener">Central Bank Digital Currency Tracker</a>
       <span>Atlantic Council.</span></li>
     <li><a href="https://en.wikipedia.org/wiki/M-Pesa" target="_blank" rel="noopener">M-Pesa</a>
       <span>Phone money in Kenya.</span></li>
-  </ul>
-  </section>
-
-  <section class="panel" id="strange" role="tabpanel" hidden>
-  <h2 class="part" id="strange-big">Strange money</h2>
-  <p class="part-lede">When people need a way to trade, they find one. These show money is an agreement, not a substance.</p>
-  <div class="cards">
-    <section class="section"><h3>Rai stones</h3><span class="who">Yap, Pacific</span>
-      <p>Stone discs up to a few metres wide, too heavy to move. Ownership changed by agreement while the stone stayed put. One sank in the sea on the way home; it was still counted as wealth.</p></section>
-    <section class="section"><h3>Cigarettes</h3><span class="who">Prison camps</span>
-      <p>In a Second World War prison camp, cigarettes from Red Cross parcels became the currency, with prices, inflation and even credit, as one inmate economist recorded in 1945.</p></section>
-    <section class="section"><h3>Tinned mackerel</h3><span class="who">US prisons</span>
-      <p>After smoking bans, sealed packets of mackerel, worth about a dollar and wanted by no one, became the unit of trade.</p></section>
-    <section class="section"><h3>Parmesan</h3><span class="who">Italy</span>
-      <p>An Italian bank accepts wheels of Parmigiano as collateral for loans, and ages them in its own vaults.</p></section>
-    <section class="section"><h3>Points and miles</h3><span class="who">Everywhere</span>
-      <p>Air miles and loyalty points are issued, hoarded and devalued at will by companies. Game gold is traded for real money.</p></section>
-    <section class="section"><h3>Hours</h3><span class="who">Time banks</span>
-      <p>An hour of anyone&rsquo;s help earns an hour from someone else. See <a href="post-money.html#credit">Post-Money</a>.</p></section>
-  </div>
-  <h3 class="sub">Sources</h3>
-  <ul class="refs">
+    </ul>
+    <h3 class="sub">Strange Money</h3>
+    <ul class="refs">
     <li><a href="https://en.wikipedia.org/wiki/Rai_stones" target="_blank" rel="noopener">Rai stones</a>
       <span>Yap.</span></li>
     <li><a href="https://en.wikipedia.org/wiki/Commodity_money" target="_blank" rel="noopener">Commodity money</a>
       <span>Including the prison camp economy.</span></li>
-  </ul>
-  </section>
-
-  <section class="panel" id="test" role="tabpanel" hidden>
-  <h2 class="part" id="test-big">Is it money?</h2>
-  <p class="part-lede">Score anything on the six qualities. Then move the belief slider, and watch the verdict follow belief, not the metal.</p>
-  <div class="calc">
-    <label>Pick a candidate <select id="m-pick"></select></label>
-    <div class="bars" id="m-bars"></div>
-    <label>How many people will accept it: <b id="m-bv"></b><input type="range" id="m-belief" min="0" max="3" step="1"></label>
-    <output id="m-out"></output>
-  </div>
-  <div class="together"><h3>What you just saw</h3>
-    <p>Gold scores high on everything, but with no one to take it, it is just metal. A paper note scores poorly as a thing, but with everyone accepting it, it works. The test that matters is the social one.</p></div>
-  </section>
-
-  <section class="panel" id="belief" role="tabpanel" hidden>
-  <h2 class="part" id="belief-big">Belief</h2>
-  <p class="part-lede">&ldquo;Money is the most universal and most efficient system of mutual trust ever devised.&rdquo; Yuval Noah Harari, <i>Sapiens</i>.</p>
-  <div class="cards">
-    <section class="section"><h3>When belief breaks</h3><span class="who">Hyperinflation</span>
-      <p>Germany, 1923: prices doubled every few days. Zimbabwe, 2008: a 100 trillion dollar note. Once people expect money to lose value, they spend it at once, and it does.</p></section>
-    <section class="section"><h3>When belief runs</h3><span class="who">Bank runs</span>
-      <p>A bank holds only a little cash. If everyone asks at once, it fails, even if it was sound. Fear makes itself true.</p></section>
-    <section class="section"><h3>Who keeps it</h3><span class="who">Institutions</span>
-      <p>Today belief rests on central banks, courts, taxes payable only in the national money, and the habit of billions.</p></section>
-  </div>
-  <div class="together"><h3>A story we tell together</h3>
-    <p>That is not a weakness to hide. It means money is something people made and can remake. If money is shared belief, then other shared beliefs, in local credit, in hours, in gifts, can carry value too. See <a href="post-money.html">Post-Money</a>.</p></div>
-  <h3 class="sub">Sources</h3>
-  <ul class="refs">
+    </ul>
+    <h3 class="sub">Belief</h3>
+    <ul class="refs">
     <li><a href="https://en.wikipedia.org/wiki/Hyperinflation_in_the_Weimar_Republic" target="_blank" rel="noopener">Hyperinflation in the Weimar Republic</a>
       <span>1921&ndash;1923.</span></li>
     <li><a href="https://en.wikipedia.org/wiki/Hyperinflation_in_Zimbabwe" target="_blank" rel="noopener">Hyperinflation in Zimbabwe</a>
       <span>2007&ndash;2009.</span></li>
-  </ul>
-  </section>
-
-  <section class="panel" id="vision" role="tabpanel" hidden>
-  <h2 class="part" id="vision-big">Vision</h2>
-  <p class="part-lede">Money as a tool we shape on purpose, many kinds for many jobs, rather than one master we serve.</p>
-  <div class="cards four">
-    <section class="section"><h3>Many monies</h3><span class="who">Fit for purpose</span>
-      <p>National money for taxes and trade, local money to keep wealth circulating at home, hours for care, and gifts for what should never be priced.</p></section>
-    <section class="section"><h3>Money that serves</h3><span class="who">Created for need</span>
-      <p>If money can be created by lending for houses, it can be created for soil, forests and care, not only for what pays interest.</p></section>
-    <section class="section"><h3>Private cash</h3><span class="who">Keep a choice</span>
-      <p>Whatever goes digital, keep a form of payment that is private and cannot be switched off.</p></section>
-    <section class="section"><h3>Understood</h3><span class="who">Literacy</span>
-      <p>Teach how money is made. People who know it is an agreement can take part in remaking it.</p></section>
-  </div>
-  <h3 class="sub">Sources</h3>
-  <ul class="refs">
+    </ul>
+    <h3 class="sub">Vision</h3>
+    <ul class="refs">
     <li><a href="https://en.wikipedia.org/wiki/Sacred_Economics" target="_blank" rel="noopener">Sacred Economics</a>
       <span>Charles Eisenstein, 2011.</span></li>
     <li><a href="https://en.wikipedia.org/wiki/Complementary_currency" target="_blank" rel="noopener">Complementary currency</a>
       <span>Money alongside money.</span></li>
-  </ul>
+    </ul>
+  </section>
+  <section class="fw-extra" id="further-reading" hidden>
+    <h2 class="part">Readings</h2>
+    <ul class="refs">
+      <li><a href="https://openlibrary.org/works/OL14909099W" target="_blank" rel="noopener"><em>Debt: The First 5,000 Years</em></a>
+        <span>David Graeber, 2011. Money as credit and obligation, from the first cities on.</span></li>
+      <li><a href="https://openlibrary.org/works/OL792952W" target="_blank" rel="noopener"><em>The Ascent of Money</em></a>
+        <span>Niall Ferguson, 2008. A financial history of the world.</span></li>
+    </ul>
   </section>
 </main>
 <footer class="wrap"><a href="../index.html" aria-label="Back to home">&larr; <svg class="sun-mark" viewBox="0 0 20 20" width="1em" height="1em" aria-hidden="true" style="width:2.2em;height:2.2em;vertical-align:-.75em;overflow:visible"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="10" cy="10" r="2.6" fill="currentColor"/></svg></a></footer>
-<script src="../self-work/body/tabs.js"></script>
+<script src="../self-work/body/fw-tabs.js"></script>
 <script>
 /* Score a candidate on five practical qualities, then let belief decide */
 (() => {

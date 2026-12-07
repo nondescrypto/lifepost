@@ -7,6 +7,7 @@
 <link rel="stylesheet" href="../infra/subpage.css?v=6">
 <script src="../infra/nav.js?v=55" defer></script>
 <link rel="stylesheet" href="../self-work/body/body.css">
+<link rel="stylesheet" href="../self-work/body/fw.css?v=2">
 <link rel="stylesheet" href="tech.css">
 </head>
 <body class="world">
@@ -16,246 +17,268 @@
   <p class="lede">A shared record that no one owns and no one can quietly change: what problem it solves, how, and when it is the wrong tool.</p>
 </header>
 <main class="wrap">
-  <div class="tabs" role="tablist" aria-label="Blockchain">
-    <button type="button" role="tab" data-view="basics" aria-controls="basics">Basics</button>
-    <button type="button" role="tab" data-view="hashes" aria-controls="hashes">Hashes</button>
-    <button type="button" role="tab" data-view="generals" aria-controls="generals">Byzantine Generals</button>
-    <button type="button" role="tab" data-view="consensus" aria-controls="consensus">Consensus</button>
-    <button type="button" role="tab" data-view="chain" aria-controls="chain">Try a Chain</button>
-    <span class="row" role="presentation"></span>
-    <button type="button" role="tab" data-view="useful" aria-controls="useful">Why It Is Useful</button>
-    <button type="button" role="tab" data-view="silly" aria-controls="silly">Why It Is Silly</button>
-    <button type="button" role="tab" data-view="need" aria-controls="need">Do You Need One?</button>
-    <button type="button" role="tab" data-view="vision" aria-controls="vision">Vision</button>
+  <div class="fw-tabs fw-line fw-below" aria-label="Blockchain">
+    <button type="button" class="fw-side" data-extra="sources" aria-pressed="false">Sources</button>
+    <div class="fw-mid" role="tablist" aria-label="Blockchain">
+      <button type="button" role="tab" data-fw="basics" aria-controls="basics">Basics</button>
+      <button type="button" role="tab" data-fw="how-it-works" aria-controls="how-it-works">How It Works</button>
+      <button type="button" role="tab" data-fw="weighing-it" aria-controls="weighing-it">Weighing It</button>
+      <button type="button" role="tab" data-fw="vision" aria-controls="vision">Vision</button>
+    </div>
+    <button type="button" class="fw-side" data-extra="further-reading" aria-pressed="false">Readings</button>
   </div>
 
-  <section class="panel" id="basics" role="tabpanel">
-  <h2 class="part" id="basics-big">The big picture</h2>
-  <p class="part-lede">Every bank account, land registry and shop till is a database: a record someone keeps. The question blockchain answers is: what if there is no keeper everyone trusts?</p>
-  <ul class="jump"><li><a href="#basics-keeper">The keeper</a></li><li><a href="#basics-double">Spending twice</a></li><li><a href="#basics-what">What a blockchain is</a></li></ul>
-  <h2 class="part" id="basics-keeper">The keeper</h2>
-  <div class="cards">
-    <section class="section"><h3>One keeper</h3><span class="who">Ordinary database</span>
-      <p>A bank keeps the ledger. Fast and cheap, but the bank can freeze, censor, err or fail, and you must trust it.</p></section>
-    <section class="section"><h3>Many copies</h3><span class="who">The problem</span>
-      <p>Give everyone a copy and no one is in charge. But then whose copy is right when they differ, and what stops someone lying?</p></section>
-  </div>
-  <h2 class="part" id="basics-double">Spending twice</h2>
-  <div class="together"><h3>Digital money&rsquo;s old problem</h3>
-    <p>A digital coin is just data, and data copies. Without a keeper, what stops me sending the same coin to two people at once? Everyone must agree which payment came first. In 2008, the pseudonymous Satoshi Nakamoto published Bitcoin, the first practical answer without a central keeper.</p></div>
-  <h2 class="part" id="basics-what">What a blockchain is</h2>
-  <div class="flow"><div class="node"><b>Records</b>Payments or other entries are gathered into a block</div><i></i><div class="node"><b>Sealed</b>Each block carries a fingerprint (hash) of the one before</div><i></i><div class="node"><b>Shared</b>Thousands of computers keep full copies</div><i></i><div class="node"><b>Agreed</b>A set of rules decides which new block everyone accepts</div></div>
-  <h3 class="sub">Sources</h3>
-  <ul class="refs">
+  <section class="fw" id="basics" role="tabpanel">
+    <h2 class="part" id="basics-big">The big picture</h2>
+    <p class="part-lede">Every bank account, land registry and shop till is a database: a record someone keeps. The question blockchain answers is: what if there is no keeper everyone trusts?</p>
+    <ul class="jump"><li><a href="#basics-keeper">The keeper</a></li><li><a href="#basics-double">Spending twice</a></li><li><a href="#basics-what">What a blockchain is</a></li></ul>
+    <h2 class="part" id="basics-keeper">The keeper</h2>
+    <div class="cards">
+      <section class="section"><h3>One keeper</h3><span class="who">Ordinary database</span>
+        <p>A bank keeps the ledger. Fast and cheap, but the bank can freeze, censor, err or fail, and you must trust it.</p></section>
+      <section class="section"><h3>Many copies</h3><span class="who">The problem</span>
+        <p>Give everyone a copy and no one is in charge. But then whose copy is right when they differ, and what stops someone lying?</p></section>
+    </div>
+    <h2 class="part" id="basics-double">Spending twice</h2>
+    <div class="together"><h3>Digital money&rsquo;s old problem</h3>
+      <p>A digital coin is just data, and data copies. Without a keeper, what stops me sending the same coin to two people at once? Everyone must agree which payment came first. In 2008, the pseudonymous Satoshi Nakamoto published Bitcoin, the first practical answer without a central keeper.</p></div>
+    <h2 class="part" id="basics-what">What a blockchain is</h2>
+    <div class="flow"><div class="node"><b>Records</b>Payments or other entries are gathered into a block</div><i></i><div class="node"><b>Sealed</b>Each block carries a fingerprint (hash) of the one before</div><i></i><div class="node"><b>Shared</b>Thousands of computers keep full copies</div><i></i><div class="node"><b>Agreed</b>A set of rules decides which new block everyone accepts</div></div>
+  </section>
+
+  <section class="fw" id="how-it-works" role="tabpanel" hidden>
+    <div class="tabs" role="tablist" aria-label="How It Works">
+      <button type="button" role="tab" data-view="hashes" aria-controls="hashes">Hashes</button>
+      <button type="button" role="tab" data-view="generals" aria-controls="generals">Byzantine Generals</button>
+      <button type="button" role="tab" data-view="consensus" aria-controls="consensus">Consensus</button>
+      <button type="button" role="tab" data-view="chain" aria-controls="chain">Try a Chain</button>
+    </div>
+    <section class="panel" id="hashes" role="tabpanel">
+      <h2 class="part" id="hashes-big">Hashes</h2>
+      <p class="part-lede">A hash is a fingerprint for data. Any text goes in; a fixed-length code comes out. Change one letter and the whole code changes. No one can work backwards from the code to the text.</p>
+      <div class="calc">
+        <label>Type anything<input type="text" id="h-in" value="The farmer planted the seeds" autocomplete="off" spellcheck="false"></label>
+        <div><div style="font-size:.8rem;opacity:.8;margin-bottom:6px">SHA-256 fingerprint</div><div class="mono" id="h-out"></div></div>
+      </div>
+      <div class="cards" style="margin-top:20px">
+        <section class="section"><h3>Same in, same out</h3><span class="who">Always</span>
+          <p>Anyone can check a fingerprint by hashing the data again.</p></section>
+        <section class="section"><h3>Tiny change, total change</h3><span class="who">Tamper-evident</span>
+          <p>Add a full stop above and watch it all change.</p></section>
+        <section class="section"><h3>One way</h3><span class="who">Cannot be reversed</span>
+          <p>The only way to find text with a given hash is to guess, billions of times.</p></section>
+      </div>
+      <div class="together"><h3>Why chain them?</h3>
+        <p>Each block includes the hash of the block before it. Alter an old block and its hash changes, which breaks the next block&rsquo;s link, and the next. History becomes tamper-evident. Try it in <a href="#chain">Try a Chain</a>.</p></div>
+    </section>
+    <section class="panel" id="generals" role="tabpanel" hidden>
+      <h2 class="part" id="generals-big">The Byzantine generals</h2>
+      <p class="part-lede">A puzzle from 1982, by Leslie Lamport, Robert Shostak and Marshall Pease, about agreeing when some of those you hear from may lie.</p>
+      <ul class="jump"><li><a href="#generals-story">The story</a></li><li><a href="#generals-picture">In pictures</a></li><li><a href="#generals-computers">For computers</a></li></ul>
+      <h2 class="part" id="generals-story">The story</h2>
+      <div class="together"><h3>Attack or retreat?</h3>
+        <p>Several divisions of an army surround a city. They win only if they all attack together; a half attack is a disaster. They can talk only by messenger. And some generals are traitors, who will send different orders to different people to split the army. How can the loyal generals be sure to agree?</p></div>
+      <h2 class="part" id="generals-picture">In pictures</h2>
+      <figure class="cell">
+        <svg viewBox="0 0 640 330" role="img" aria-label="Left: three generals with a traitorous commander who tells one lieutenant attack and the other retreat; they cannot tell who lied. Right: four generals with one traitorous lieutenant; the two loyal lieutenants each hear attack twice and retreat once, so the majority is attack and they agree.">
+          <defs>
+            <marker id="bg-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:#b9b4a8"/></marker>
+            <marker id="bg-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:#d9785f"/></marker>
+          </defs>
+          <text x="155" y="20" text-anchor="middle" class="head">Three generals</text>
+          <line class="badline" x1="140" y1="72" x2="72" y2="178" marker-end="url(#bg-r)"/>
+          <line class="badline" x1="170" y1="72" x2="238" y2="178" marker-end="url(#bg-r)"/>
+          <line x1="80" y1="200" x2="230" y2="200" stroke-dasharray="5 5"/>
+          <circle class="bad" cx="155" cy="55" r="16"/><text x="155" y="60" text-anchor="middle" class="dim" style="fill:#0a0a0b;opacity:1">C</text>
+          <circle class="node" cx="60" cy="200" r="16"/><circle class="node" cx="250" cy="200" r="16"/>
+          <text x="85" y="120" text-anchor="end">&ldquo;Attack&rdquo;</text><text x="225" y="120">&ldquo;Retreat&rdquo;</text>
+          <text x="155" y="192" text-anchor="middle" class="dim">&ldquo;He told me&hellip;&rdquo;</text>
+          <text x="155" y="40" text-anchor="middle" class="dim" dy="-6">traitor</text>
+          <text x="155" y="255" text-anchor="middle">Who is lying?</text>
+          <text x="155" y="275" text-anchor="middle" class="dim">Each loyal one hears a different story</text>
+          <text x="155" y="295" text-anchor="middle" class="dim">and cannot tell which general lied.</text>
+          <text x="155" y="320" text-anchor="middle" style="fill:#d9785f">No agreement</text>
+          <text x="485" y="20" text-anchor="middle" class="head">Four generals</text>
+          <line x1="470" y1="70" x2="392" y2="170" marker-end="url(#bg-p)"/>
+          <line x1="485" y1="74" x2="485" y2="182" marker-end="url(#bg-p)"/>
+          <line x1="500" y1="70" x2="578" y2="170" marker-end="url(#bg-p)"/>
+          <line class="badline" x1="574" y1="196" x2="506" y2="204" marker-end="url(#bg-r)"/>
+          <path class="wire badline" d="M582 206 Q485 260 394 206" marker-end="url(#bg-r)"/>
+          <circle class="hub" cx="485" cy="55" r="16"/><text x="485" y="60" text-anchor="middle" class="dim" style="fill:#0a0a0b;opacity:1">C</text>
+          <circle class="node" cx="380" cy="190" r="16"/><circle class="node" cx="485" cy="200" r="16"/><circle class="bad" cx="590" cy="190" r="16"/>
+          <text x="420" y="120" text-anchor="end">&ldquo;Attack&rdquo;</text><text x="550" y="120">&ldquo;Attack&rdquo;</text>
+          <text x="610" y="160" text-anchor="middle" class="dim">traitor</text>
+          <text x="485" y="250" text-anchor="middle" class="dim" style="fill:#d9785f;opacity:1">&ldquo;Retreat&rdquo;</text>
+          <text x="485" y="275" text-anchor="middle" class="dim">Each hears: attack, attack, retreat.</text>
+          <text x="485" y="295" text-anchor="middle" class="dim">They go with the majority.</text>
+          <text x="485" y="320" text-anchor="middle" style="fill:var(--accent)">Agreement</text>
+        </svg>
+        <figcaption>With messages that can be forged, agreement needs more than three times as many generals as traitors: four to survive one, seven to survive two.</figcaption>
+      </figure>
+      <h2 class="part" id="generals-computers">For computers</h2>
+      <div class="cards">
+        <section class="section"><h3>Generals are computers</h3><span class="who">The same problem</span>
+          <p>Aircraft controls, databases spread across the world, and payment networks all need parts to agree even when some fail or misbehave.</p></section>
+        <section class="section"><h3>The open-door problem</h3><span class="who">Fake voices</span>
+          <p>Lamport&rsquo;s answer counts votes. On an open network, one liar can create a million fake identities and outvote everyone.</p></section>
+        <section class="section"><h3>Bitcoin&rsquo;s answer</h3><span class="who">Make votes cost</span>
+          <p>A vote is not a person but proof of work done. Faking votes means paying for real computing. See <a href="#consensus">Consensus</a>.</p></section>
+      </div>
+    </section>
+    <section class="panel" id="consensus" role="tabpanel" hidden>
+      <h2 class="part" id="consensus-big">Consensus</h2>
+      <p class="part-lede">How thousands of strangers agree on one history.</p>
+      <ul class="jump"><li><a href="#consensus-work">Proof of work</a></li><li><a href="#consensus-fork">Forks</a></li><li><a href="#consensus-stake">Proof of stake</a></li></ul>
+      <h2 class="part" id="consensus-work">Proof of work</h2>
+      <div class="flow"><div class="node"><b>Gather</b>Miners collect waiting payments into a block</div><i></i><div class="node"><b>Search</b>They try number after number until the block&rsquo;s hash starts with enough zeros</div><i></i><div class="node"><b>Announce</b>The first to find one shares it; anyone can check it in an instant</div><i></i><div class="node"><b>Reward</b>The winner earns new coins and fees</div><i></i><div class="node"><b>Build on</b>Everyone starts on the next block</div></div>
+      <h2 class="part" id="consensus-fork">Forks</h2>
+      <figure class="cell">
+        <svg viewBox="0 0 640 220" role="img" aria-label="A chain of blocks splits in two. One branch keeps growing and is accepted; the shorter branch is abandoned.">
+          <line x1="80" y1="110" x2="110" y2="110"/><line x1="170" y1="110" x2="200" y2="110"/>
+          <line x1="260" y1="105" x2="290" y2="62"/><line x1="260" y1="115" x2="290" y2="158"/>
+          <line x1="350" y1="60" x2="380" y2="60"/><line x1="440" y1="60" x2="470" y2="60"/><line x1="530" y1="60" x2="560" y2="60"/>
+          <rect class="box" x="20" y="90" width="60" height="40"/><rect class="box" x="110" y="90" width="60" height="40"/><rect class="box" x="200" y="90" width="60" height="40"/>
+          <rect class="box" x="290" y="40" width="60" height="40"/><rect class="box" x="380" y="40" width="60" height="40"/><rect class="box" x="470" y="40" width="60" height="40"/><rect class="box" x="560" y="40" width="60" height="40"/>
+          <rect class="faint" x="290" y="140" width="60" height="40" stroke-dasharray="5 4"/>
+          <text x="455" y="105" text-anchor="middle">Longest chain: accepted</text>
+          <text x="380" y="165" class="dim">Shorter branch: abandoned</text>
+          <text x="140" y="160" text-anchor="middle" class="dim">Shared history</text>
+        </svg>
+        <figcaption>Two miners sometimes find a block at once. The branch that grows longest, with the most work behind it, wins.</figcaption>
+      </figure>
+      <div class="together"><h3>The 51% rule</h3>
+        <p>To rewrite history, a cheat must redo the work of every block since, faster than everyone else combined: more than half the network&rsquo;s computing power. On a big network that costs billions. On a small one it has been done.</p></div>
+      <h2 class="part" id="consensus-stake">Proof of stake</h2>
+      <div class="scroll"><table><thead><tr><th></th><th>Proof of work</th><th>Proof of stake</th></tr></thead><tbody>
+        <tr><td>A vote is</td><td>Computing power</td><td>Coins locked up as a bond</td></tr>
+        <tr><td>Cheating costs</td><td>Electricity and machines</td><td>Your bond, taken away (&ldquo;slashed&rdquo;)</td></tr>
+        <tr><td>Energy</td><td>Very high: Bitcoin uses as much as a mid-sized country</td><td>Tiny: Ethereum cut its use by about 99.95% when it switched in 2022</td></tr>
+        <tr><td>Worry</td><td>Waste, mining pools</td><td>Those with most coins have most say</td></tr>
+      </tbody></table></div>
+    </section>
+    <section class="panel" id="chain" role="tabpanel" hidden>
+      <h2 class="part" id="chain-big">Try a chain</h2>
+      <p class="part-lede">Three real blocks, sealed with SHA-256. A block is valid when its hash starts with <span class="mono">00</span> and it points to the true hash of the block before. Change a payment and see what breaks. Then mine it again.</p>
+      <div class="chain" id="chain-box"></div>
+      <div class="together"><h3>What you just saw</h3>
+        <p>Changing one old entry breaks every block after it. Repairing them takes new work for each. Here, a few hundred guesses. On Bitcoin, more computing than most countries own, while everyone else keeps adding blocks. That is what makes the history hard to rewrite.</p></div>
+    </section>
+  </section>
+
+  <section class="fw" id="weighing-it" role="tabpanel" hidden>
+    <div class="tabs" role="tablist" aria-label="Weighing It">
+      <button type="button" role="tab" data-view="useful" aria-controls="useful">Why It Is Useful</button>
+      <button type="button" role="tab" data-view="silly" aria-controls="silly">Why It Is Silly</button>
+      <button type="button" role="tab" data-view="need" aria-controls="need">Do You Need One?</button>
+    </div>
+    <section class="panel" id="useful" role="tabpanel">
+      <h2 class="part" id="useful-big">Why it is useful</h2>
+      <p class="part-lede">Where no keeper can be trusted, or where keepers can be pressured, a shared record is a real gift.</p>
+      <div class="cards">
+        <section class="section"><h3>Money no one can freeze</h3><span class="who">Censorship resistance</span>
+          <p>When WikiLeaks was cut off by card companies in 2010, and when banks failed people in crises, open networks kept payments flowing.</p></section>
+        <section class="section"><h3>Shelter from inflation</h3><span class="who">Stable digital dollars</span>
+          <p>In Argentina, Nigeria and Turkey, many people hold stablecoins to escape a falling currency.</p></section>
+        <section class="section"><h3>Sending home</h3><span class="who">Remittances</span>
+          <p>Money across borders in minutes, often for less than wire services charge.</p></section>
+        <section class="section"><h3>Proof of existence</h3><span class="who">Timestamps</span>
+          <p>Put a document&rsquo;s hash on a chain to prove it existed on that date, without revealing it.</p></section>
+        <section class="section"><h3>Open shared rules</h3><span class="who">Smart contracts</span>
+          <p>Programs anyone can read that hold and move value exactly as written.</p></section>
+        <section class="section"><h3>Self-custody</h3><span class="who">Your keys</span>
+          <p>Your savings held by you, not a bank or exchange.</p></section>
+      </div>
+    </section>
+    <section class="panel" id="silly" role="tabpanel" hidden>
+      <h2 class="part" id="silly-big">Why it is silly</h2>
+      <p class="part-lede">Most of what has been sold as blockchain did not need one, and much of the rest was speculation or fraud.</p>
+      <div class="scroll"><table><thead><tr><th>Problem</th><th>What happened</th></tr></thead><tbody>
+        <tr><td>Slow and costly</td><td>A shared database where everyone checks everything is far slower than one good server</td></tr>
+        <tr><td>Garbage in</td><td>A chain can prove a record was not changed, not that it was true. &ldquo;Organic mango&rdquo; on a chain is only as honest as whoever typed it</td></tr>
+        <tr><td>Corporate chains</td><td>IBM and Maersk closed their shipping blockchain, TradeLens, in 2023; Australia&rsquo;s stock exchange wrote off its blockchain project in 2022</td></tr>
+        <tr><td>The buzzword</td><td>In 2017, Long Island Iced Tea renamed itself Long Blockchain and its shares leapt. It made drinks</td></tr>
+        <tr><td>Bubbles</td><td>Most NFTs and many coins lost nearly all their value</td></tr>
+        <tr><td>Fraud</td><td>FTX, a large exchange, collapsed in 2022 with billions of customers&rsquo; money gone. It was a company holding keys, the very thing blockchains were meant to avoid</td></tr>
+        <tr><td>Lost keys</td><td>Lose your key and your money is gone forever. No one can help</td></tr>
+      </tbody></table></div>
+    </section>
+    <section class="panel" id="need" role="tabpanel" hidden>
+      <h2 class="part" id="need-big">Do you need one?</h2>
+      <p class="part-lede">Work down the questions. The first &ldquo;no&rdquo; means an ordinary database is better.</p>
+      <div class="flow"><div class="node"><b>Do several parties need to write to the same record?</b>If not: a database</div><i></i><div class="node"><b>Is there no keeper they all trust?</b>If there is one: let them keep a database</div><i></i><div class="node"><b>Do the writers distrust each other?</b>If they trust each other: a shared database</div><i></i><div class="node"><b>Must it resist censorship, or be open to anyone?</b>If not: a few known parties signing a shared log</div><i></i><div class="node"><b>Then a blockchain may help</b>Prefer an existing, well-tested one, and proof of stake</div></div>
+    </section>
+  </section>
+
+  <section class="fw" id="vision" role="tabpanel" hidden>
+    <h2 class="part" id="vision-big">Vision</h2>
+    <p class="part-lede">A quiet tool for networks of communities: where trust has to stretch across many places and no centre should hold it.</p>
+    <div class="cards">
+      <section class="section"><h3>Credit between villages</h3><span class="who">Exchange</span>
+        <p>A mutual credit system across a network, so a village with surplus grain can supply one with surplus tools, without a bank in the middle. See <a href="post-money.html#credit">Credit and Hours</a>.</p></section>
+      <section class="section"><h3>Open treasuries</h3><span class="who">Trust</span>
+        <p>A community fund where every member can see every coin in and out.</p></section>
+      <section class="section"><h3>Funding the commons</h3><span class="who">Shared goods</span>
+        <p>Pooled funds matched to the projects most people back, such as wells, seed banks and open software.</p></section>
+      <section class="section"><h3>Records that outlast</h3><span class="who">Memory</span>
+        <p>Land agreements and decisions that no single office, flood or regime can erase.</p></section>
+      <section class="section"><h3>People first</h3><span class="who">Governance</span>
+        <p>The chain records what people decide; it does not decide for them. Use it only where trust cannot be built face to face. See <a href="parallel-systems.html">Parallel Systems</a>.</p></section>
+    </div>
+  </section>
+
+  <!-- opened by Sources and Readings beneath the line -->
+  <section class="fw-extra" id="sources" hidden>
+    <h2 class="part">Sources</h2>
+    <h3 class="sub">Basics</h3>
+    <ul class="refs">
     <li><a href="https://bitcoin.org/bitcoin.pdf" target="_blank" rel="noopener">Bitcoin: A Peer-to-Peer Electronic Cash System</a>
       <span>Satoshi Nakamoto, 2008. Nine pages.</span></li>
     <li><a href="https://en.wikipedia.org/wiki/Double-spending" target="_blank" rel="noopener">Double-spending</a>
       <span>The problem in detail.</span></li>
-  </ul>
-  </section>
-
-  <section class="panel" id="hashes" role="tabpanel" hidden>
-  <h2 class="part" id="hashes-big">Hashes</h2>
-  <p class="part-lede">A hash is a fingerprint for data. Any text goes in; a fixed-length code comes out. Change one letter and the whole code changes. No one can work backwards from the code to the text.</p>
-  <div class="calc">
-    <label>Type anything<input type="text" id="h-in" value="The farmer planted the seeds" autocomplete="off" spellcheck="false"></label>
-    <div><div style="font-size:.8rem;opacity:.8;margin-bottom:6px">SHA-256 fingerprint</div><div class="mono" id="h-out"></div></div>
-  </div>
-  <div class="cards" style="margin-top:20px">
-    <section class="section"><h3>Same in, same out</h3><span class="who">Always</span>
-      <p>Anyone can check a fingerprint by hashing the data again.</p></section>
-    <section class="section"><h3>Tiny change, total change</h3><span class="who">Tamper-evident</span>
-      <p>Add a full stop above and watch it all change.</p></section>
-    <section class="section"><h3>One way</h3><span class="who">Cannot be reversed</span>
-      <p>The only way to find text with a given hash is to guess, billions of times.</p></section>
-  </div>
-  <div class="together"><h3>Why chain them?</h3>
-    <p>Each block includes the hash of the block before it. Alter an old block and its hash changes, which breaks the next block&rsquo;s link, and the next. History becomes tamper-evident. Try it in <a href="#chain">Try a Chain</a>.</p></div>
-  </section>
-
-  <section class="panel" id="generals" role="tabpanel" hidden>
-  <h2 class="part" id="generals-big">The Byzantine generals</h2>
-  <p class="part-lede">A puzzle from 1982, by Leslie Lamport, Robert Shostak and Marshall Pease, about agreeing when some of those you hear from may lie.</p>
-  <ul class="jump"><li><a href="#generals-story">The story</a></li><li><a href="#generals-picture">In pictures</a></li><li><a href="#generals-computers">For computers</a></li></ul>
-  <h2 class="part" id="generals-story">The story</h2>
-  <div class="together"><h3>Attack or retreat?</h3>
-    <p>Several divisions of an army surround a city. They win only if they all attack together; a half attack is a disaster. They can talk only by messenger. And some generals are traitors, who will send different orders to different people to split the army. How can the loyal generals be sure to agree?</p></div>
-  <h2 class="part" id="generals-picture">In pictures</h2>
-  <figure class="cell">
-    <svg viewBox="0 0 640 330" role="img" aria-label="Left: three generals with a traitorous commander who tells one lieutenant attack and the other retreat; they cannot tell who lied. Right: four generals with one traitorous lieutenant; the two loyal lieutenants each hear attack twice and retreat once, so the majority is attack and they agree.">
-      <defs>
-        <marker id="bg-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:#b9b4a8"/></marker>
-        <marker id="bg-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:#d9785f"/></marker>
-      </defs>
-      <text x="155" y="20" text-anchor="middle" class="head">Three generals</text>
-      <line class="badline" x1="140" y1="72" x2="72" y2="178" marker-end="url(#bg-r)"/>
-      <line class="badline" x1="170" y1="72" x2="238" y2="178" marker-end="url(#bg-r)"/>
-      <line x1="80" y1="200" x2="230" y2="200" stroke-dasharray="5 5"/>
-      <circle class="bad" cx="155" cy="55" r="16"/><text x="155" y="60" text-anchor="middle" class="dim" style="fill:#0a0a0b;opacity:1">C</text>
-      <circle class="node" cx="60" cy="200" r="16"/><circle class="node" cx="250" cy="200" r="16"/>
-      <text x="85" y="120" text-anchor="end">&ldquo;Attack&rdquo;</text><text x="225" y="120">&ldquo;Retreat&rdquo;</text>
-      <text x="155" y="192" text-anchor="middle" class="dim">&ldquo;He told me&hellip;&rdquo;</text>
-      <text x="155" y="40" text-anchor="middle" class="dim" dy="-6">traitor</text>
-      <text x="155" y="255" text-anchor="middle">Who is lying?</text>
-      <text x="155" y="275" text-anchor="middle" class="dim">Each loyal one hears a different story</text>
-      <text x="155" y="295" text-anchor="middle" class="dim">and cannot tell which general lied.</text>
-      <text x="155" y="320" text-anchor="middle" style="fill:#d9785f">No agreement</text>
-      <text x="485" y="20" text-anchor="middle" class="head">Four generals</text>
-      <line x1="470" y1="70" x2="392" y2="170" marker-end="url(#bg-p)"/>
-      <line x1="485" y1="74" x2="485" y2="182" marker-end="url(#bg-p)"/>
-      <line x1="500" y1="70" x2="578" y2="170" marker-end="url(#bg-p)"/>
-      <line class="badline" x1="574" y1="196" x2="506" y2="204" marker-end="url(#bg-r)"/>
-      <path class="wire badline" d="M582 206 Q485 260 394 206" marker-end="url(#bg-r)"/>
-      <circle class="hub" cx="485" cy="55" r="16"/><text x="485" y="60" text-anchor="middle" class="dim" style="fill:#0a0a0b;opacity:1">C</text>
-      <circle class="node" cx="380" cy="190" r="16"/><circle class="node" cx="485" cy="200" r="16"/><circle class="bad" cx="590" cy="190" r="16"/>
-      <text x="420" y="120" text-anchor="end">&ldquo;Attack&rdquo;</text><text x="550" y="120">&ldquo;Attack&rdquo;</text>
-      <text x="610" y="160" text-anchor="middle" class="dim">traitor</text>
-      <text x="485" y="250" text-anchor="middle" class="dim" style="fill:#d9785f;opacity:1">&ldquo;Retreat&rdquo;</text>
-      <text x="485" y="275" text-anchor="middle" class="dim">Each hears: attack, attack, retreat.</text>
-      <text x="485" y="295" text-anchor="middle" class="dim">They go with the majority.</text>
-      <text x="485" y="320" text-anchor="middle" style="fill:var(--accent)">Agreement</text>
-    </svg>
-    <figcaption>With messages that can be forged, agreement needs more than three times as many generals as traitors: four to survive one, seven to survive two.</figcaption>
-  </figure>
-  <h2 class="part" id="generals-computers">For computers</h2>
-  <div class="cards">
-    <section class="section"><h3>Generals are computers</h3><span class="who">The same problem</span>
-      <p>Aircraft controls, databases spread across the world, and payment networks all need parts to agree even when some fail or misbehave.</p></section>
-    <section class="section"><h3>The open-door problem</h3><span class="who">Fake voices</span>
-      <p>Lamport&rsquo;s answer counts votes. On an open network, one liar can create a million fake identities and outvote everyone.</p></section>
-    <section class="section"><h3>Bitcoin&rsquo;s answer</h3><span class="who">Make votes cost</span>
-      <p>A vote is not a person but proof of work done. Faking votes means paying for real computing. See <a href="#consensus">Consensus</a>.</p></section>
-  </div>
-  <h3 class="sub">Sources</h3>
-  <ul class="refs">
+    </ul>
+    <h3 class="sub">Byzantine Generals</h3>
+    <ul class="refs">
     <li><a href="https://lamport.azurewebsites.net/pubs/byz.pdf" target="_blank" rel="noopener">The Byzantine Generals Problem</a>
       <span>Lamport, Shostak and Pease, 1982.</span></li>
     <li><a href="https://en.wikipedia.org/wiki/Byzantine_fault" target="_blank" rel="noopener">Byzantine fault</a>
       <span>Overview.</span></li>
     <li><a href="https://en.wikipedia.org/wiki/Sybil_attack" target="_blank" rel="noopener">Sybil attack</a>
       <span>Many fake identities.</span></li>
-  </ul>
-  </section>
-
-  <section class="panel" id="consensus" role="tabpanel" hidden>
-  <h2 class="part" id="consensus-big">Consensus</h2>
-  <p class="part-lede">How thousands of strangers agree on one history.</p>
-  <ul class="jump"><li><a href="#consensus-work">Proof of work</a></li><li><a href="#consensus-fork">Forks</a></li><li><a href="#consensus-stake">Proof of stake</a></li></ul>
-  <h2 class="part" id="consensus-work">Proof of work</h2>
-  <div class="flow"><div class="node"><b>Gather</b>Miners collect waiting payments into a block</div><i></i><div class="node"><b>Search</b>They try number after number until the block&rsquo;s hash starts with enough zeros</div><i></i><div class="node"><b>Announce</b>The first to find one shares it; anyone can check it in an instant</div><i></i><div class="node"><b>Reward</b>The winner earns new coins and fees</div><i></i><div class="node"><b>Build on</b>Everyone starts on the next block</div></div>
-  <h2 class="part" id="consensus-fork">Forks</h2>
-  <figure class="cell">
-    <svg viewBox="0 0 640 220" role="img" aria-label="A chain of blocks splits in two. One branch keeps growing and is accepted; the shorter branch is abandoned.">
-      <line x1="80" y1="110" x2="110" y2="110"/><line x1="170" y1="110" x2="200" y2="110"/>
-      <line x1="260" y1="105" x2="290" y2="62"/><line x1="260" y1="115" x2="290" y2="158"/>
-      <line x1="350" y1="60" x2="380" y2="60"/><line x1="440" y1="60" x2="470" y2="60"/><line x1="530" y1="60" x2="560" y2="60"/>
-      <rect class="box" x="20" y="90" width="60" height="40"/><rect class="box" x="110" y="90" width="60" height="40"/><rect class="box" x="200" y="90" width="60" height="40"/>
-      <rect class="box" x="290" y="40" width="60" height="40"/><rect class="box" x="380" y="40" width="60" height="40"/><rect class="box" x="470" y="40" width="60" height="40"/><rect class="box" x="560" y="40" width="60" height="40"/>
-      <rect class="faint" x="290" y="140" width="60" height="40" stroke-dasharray="5 4"/>
-      <text x="455" y="105" text-anchor="middle">Longest chain: accepted</text>
-      <text x="380" y="165" class="dim">Shorter branch: abandoned</text>
-      <text x="140" y="160" text-anchor="middle" class="dim">Shared history</text>
-    </svg>
-    <figcaption>Two miners sometimes find a block at once. The branch that grows longest, with the most work behind it, wins.</figcaption>
-  </figure>
-  <div class="together"><h3>The 51% rule</h3>
-    <p>To rewrite history, a cheat must redo the work of every block since, faster than everyone else combined: more than half the network&rsquo;s computing power. On a big network that costs billions. On a small one it has been done.</p></div>
-  <h2 class="part" id="consensus-stake">Proof of stake</h2>
-  <div class="scroll"><table><thead><tr><th></th><th>Proof of work</th><th>Proof of stake</th></tr></thead><tbody>
-    <tr><td>A vote is</td><td>Computing power</td><td>Coins locked up as a bond</td></tr>
-    <tr><td>Cheating costs</td><td>Electricity and machines</td><td>Your bond, taken away (&ldquo;slashed&rdquo;)</td></tr>
-    <tr><td>Energy</td><td>Very high: Bitcoin uses as much as a mid-sized country</td><td>Tiny: Ethereum cut its use by about 99.95% when it switched in 2022</td></tr>
-    <tr><td>Worry</td><td>Waste, mining pools</td><td>Those with most coins have most say</td></tr>
-  </tbody></table></div>
-  <h3 class="sub">Sources</h3>
-  <ul class="refs">
+    </ul>
+    <h3 class="sub">Consensus</h3>
+    <ul class="refs">
     <li><a href="https://ccaf.io/cbnsi/cbeci" target="_blank" rel="noopener">Cambridge Bitcoin Electricity Consumption Index</a>
       <span>University of Cambridge.</span></li>
     <li><a href="https://ethereum.org/en/roadmap/merge/" target="_blank" rel="noopener">The Merge</a>
       <span>Ethereum&rsquo;s move to proof of stake.</span></li>
-  </ul>
-  </section>
-
-  <section class="panel" id="chain" role="tabpanel" hidden>
-  <h2 class="part" id="chain-big">Try a chain</h2>
-  <p class="part-lede">Three real blocks, sealed with SHA-256. A block is valid when its hash starts with <span class="mono">00</span> and it points to the true hash of the block before. Change a payment and see what breaks. Then mine it again.</p>
-  <div class="chain" id="chain-box"></div>
-  <div class="together"><h3>What you just saw</h3>
-    <p>Changing one old entry breaks every block after it. Repairing them takes new work for each. Here, a few hundred guesses. On Bitcoin, more computing than most countries own, while everyone else keeps adding blocks. That is what makes the history hard to rewrite.</p></div>
-  </section>
-
-  <section class="panel" id="useful" role="tabpanel" hidden>
-  <h2 class="part" id="useful-big">Why it is useful</h2>
-  <p class="part-lede">Where no keeper can be trusted, or where keepers can be pressured, a shared record is a real gift.</p>
-  <div class="cards">
-    <section class="section"><h3>Money no one can freeze</h3><span class="who">Censorship resistance</span>
-      <p>When WikiLeaks was cut off by card companies in 2010, and when banks failed people in crises, open networks kept payments flowing.</p></section>
-    <section class="section"><h3>Shelter from inflation</h3><span class="who">Stable digital dollars</span>
-      <p>In Argentina, Nigeria and Turkey, many people hold stablecoins to escape a falling currency.</p></section>
-    <section class="section"><h3>Sending home</h3><span class="who">Remittances</span>
-      <p>Money across borders in minutes, often for less than wire services charge.</p></section>
-    <section class="section"><h3>Proof of existence</h3><span class="who">Timestamps</span>
-      <p>Put a document&rsquo;s hash on a chain to prove it existed on that date, without revealing it.</p></section>
-    <section class="section"><h3>Open shared rules</h3><span class="who">Smart contracts</span>
-      <p>Programs anyone can read that hold and move value exactly as written.</p></section>
-    <section class="section"><h3>Self-custody</h3><span class="who">Your keys</span>
-      <p>Your savings held by you, not a bank or exchange.</p></section>
-  </div>
-  </section>
-
-  <section class="panel" id="silly" role="tabpanel" hidden>
-  <h2 class="part" id="silly-big">Why it is silly</h2>
-  <p class="part-lede">Most of what has been sold as blockchain did not need one, and much of the rest was speculation or fraud.</p>
-  <div class="scroll"><table><thead><tr><th>Problem</th><th>What happened</th></tr></thead><tbody>
-    <tr><td>Slow and costly</td><td>A shared database where everyone checks everything is far slower than one good server</td></tr>
-    <tr><td>Garbage in</td><td>A chain can prove a record was not changed, not that it was true. &ldquo;Organic mango&rdquo; on a chain is only as honest as whoever typed it</td></tr>
-    <tr><td>Corporate chains</td><td>IBM and Maersk closed their shipping blockchain, TradeLens, in 2023; Australia&rsquo;s stock exchange wrote off its blockchain project in 2022</td></tr>
-    <tr><td>The buzzword</td><td>In 2017, Long Island Iced Tea renamed itself Long Blockchain and its shares leapt. It made drinks</td></tr>
-    <tr><td>Bubbles</td><td>Most NFTs and many coins lost nearly all their value</td></tr>
-    <tr><td>Fraud</td><td>FTX, a large exchange, collapsed in 2022 with billions of customers&rsquo; money gone. It was a company holding keys, the very thing blockchains were meant to avoid</td></tr>
-    <tr><td>Lost keys</td><td>Lose your key and your money is gone forever. No one can help</td></tr>
-  </tbody></table></div>
-  <h3 class="sub">Sources</h3>
-  <ul class="refs">
+    </ul>
+    <h3 class="sub">Why It Is Silly</h3>
+    <ul class="refs">
     <li><a href="https://www.maersk.com/news/articles/2022/11/29/maersk-and-ibm-to-discontinue-tradelens" target="_blank" rel="noopener">Maersk and IBM to discontinue TradeLens</a>
       <span>Maersk, 2022.</span></li>
     <li><a href="https://en.wikipedia.org/wiki/Bankruptcy_of_FTX" target="_blank" rel="noopener">Bankruptcy of FTX</a>
       <span>What went wrong.</span></li>
     <li><a href="https://www.web3isgoinggreat.com/" target="_blank" rel="noopener">Web3 Is Going Just Great</a>
       <span>Molly White&rsquo;s running record of failures.</span></li>
-  </ul>
-  </section>
-
-  <section class="panel" id="need" role="tabpanel" hidden>
-  <h2 class="part" id="need-big">Do you need one?</h2>
-  <p class="part-lede">Work down the questions. The first &ldquo;no&rdquo; means an ordinary database is better.</p>
-  <div class="flow"><div class="node"><b>Do several parties need to write to the same record?</b>If not: a database</div><i></i><div class="node"><b>Is there no keeper they all trust?</b>If there is one: let them keep a database</div><i></i><div class="node"><b>Do the writers distrust each other?</b>If they trust each other: a shared database</div><i></i><div class="node"><b>Must it resist censorship, or be open to anyone?</b>If not: a few known parties signing a shared log</div><i></i><div class="node"><b>Then a blockchain may help</b>Prefer an existing, well-tested one, and proof of stake</div></div>
-  <h3 class="sub">Sources</h3>
-  <ul class="refs">
+    </ul>
+    <h3 class="sub">Do You Need One?</h3>
+    <ul class="refs">
     <li><a href="https://eprint.iacr.org/2017/375.pdf" target="_blank" rel="noopener">Do you need a blockchain?</a>
       <span>W&uuml;st and Gervais, 2017.</span></li>
-  </ul>
+    </ul>
   </section>
-
-  <section class="panel" id="vision" role="tabpanel" hidden>
-  <h2 class="part" id="vision-big">Vision</h2>
-  <p class="part-lede">A quiet tool for networks of communities: where trust has to stretch across many places and no centre should hold it.</p>
-  <div class="cards">
-    <section class="section"><h3>Credit between villages</h3><span class="who">Exchange</span>
-      <p>A mutual credit system across a network, so a village with surplus grain can supply one with surplus tools, without a bank in the middle. See <a href="post-money.html#credit">Credit and Hours</a>.</p></section>
-    <section class="section"><h3>Open treasuries</h3><span class="who">Trust</span>
-      <p>A community fund where every member can see every coin in and out.</p></section>
-    <section class="section"><h3>Funding the commons</h3><span class="who">Shared goods</span>
-      <p>Pooled funds matched to the projects most people back, such as wells, seed banks and open software.</p></section>
-    <section class="section"><h3>Records that outlast</h3><span class="who">Memory</span>
-      <p>Land agreements and decisions that no single office, flood or regime can erase.</p></section>
-    <section class="section"><h3>People first</h3><span class="who">Governance</span>
-      <p>The chain records what people decide; it does not decide for them. Use it only where trust cannot be built face to face. See <a href="parallel-systems.html">Parallel Systems</a>.</p></section>
-  </div>
+  <section class="fw-extra" id="further-reading" hidden>
+    <h2 class="part">Readings</h2>
+    <ul class="refs">
+      <li><a href="https://openlibrary.org/works/OL19547324W" target="_blank" rel="noopener"><em>Mastering Bitcoin</em></a>
+        <span>Andreas M. Antonopoulos, 2014. How Bitcoin works, down to the code.</span></li>
+      <li><a href="https://openlibrary.org/works/OL22832079W" target="_blank" rel="noopener"><em>Attack of the 50 Foot Blockchain</em></a>
+        <span>David Gerard, 2017. The sceptic&rsquo;s case.</span></li>
+    </ul>
   </section>
 </main>
 <footer class="wrap"><a href="../index.html" aria-label="Back to home">&larr; <svg class="sun-mark" viewBox="0 0 20 20" width="1em" height="1em" aria-hidden="true" style="width:2.2em;height:2.2em;vertical-align:-.75em;overflow:visible"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="10" cy="10" r="2.6" fill="currentColor"/></svg></a></footer>
-<script src="../self-work/body/tabs.js"></script>
+<script src="../self-work/body/fw-tabs.js"></script>
 <script>
 /* SHA-256 in the browser, a fingerprint box, and a three-block chain to break and re-mine */
 (() => {

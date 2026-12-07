@@ -7,6 +7,7 @@
 <link rel="stylesheet" href="../infra/subpage.css?v=6">
 <script src="../infra/nav.js?v=55" defer></script>
 <link rel="stylesheet" href="../self-work/body/body.css">
+<link rel="stylesheet" href="../self-work/body/fw.css?v=2">
 <style>
   .jump{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;margin:0;padding:0}
   .jump a{text-decoration:none;border-bottom:1px solid var(--hair)}.jump a:hover{border-color:var(--accent)}
@@ -22,146 +23,166 @@
   <p class="lede">Communities around the world, where to find them, and how to find the one that fits.</p>
 </header>
 <main class="wrap">
-  <div class="tabs" role="tablist" aria-label="Intentional Living">
-    <button type="button" role="tab" data-view="basics" aria-controls="basics">Basics</button>
-    <button type="button" role="tab" data-view="directories" aria-controls="directories">Directories</button>
-    <button type="button" role="tab" data-view="fit" aria-controls="fit">Finding Your Fit</button>
-    <button type="button" role="tab" data-view="visiting" aria-controls="visiting">Visiting</button>
-    <button type="button" role="tab" data-view="flags" aria-controls="flags">Red Flags</button>
-    <button type="button" role="tab" data-view="starting" aria-controls="starting">Starting One</button>
+  <div class="fw-tabs fw-line fw-below" aria-label="Intentional Living">
+    <button type="button" class="fw-side" data-extra="sources" aria-pressed="false">Sources</button>
+    <div class="fw-mid" role="tablist" aria-label="Intentional Living">
+      <button type="button" role="tab" data-fw="basics" aria-controls="basics">Basics</button>
+      <button type="button" role="tab" data-fw="finding" aria-controls="finding">Finding</button>
+      <button type="button" role="tab" data-fw="starting" aria-controls="starting">Starting One</button>
+    </div>
+    <button type="button" class="fw-side" data-extra="further-reading" aria-pressed="false">Readings</button>
   </div>
 
-  <section class="panel" id="basics" role="tabpanel">
-  <h2 class="part" id="basics-big">The big picture</h2>
-  <p class="part-lede">An intentional community is a group of people who choose to live together around shared values. There are thousands around the world, and people have formed them for as long as there are records.</p>
-  <ul class="jump"><li><a href="#basics-history">A short history</a></li><li><a href="#basics-kinds">The kinds</a></li></ul>
-  <h2 class="part" id="basics-history">A short history</h2>
-  <div class="flow"><div class="node"><b>Monasteries and ashrams</b>Shared life around practice, for millennia</div><i></i><div class="node"><b>Religious settlements</b>Hutterites, Shakers, Moravians</div><i></i><div class="node"><b>Kibbutzim</b>From 1910 in Palestine, later Israel: shared land, work and income</div><i></i><div class="node"><b>Communes</b>The back-to-the-land wave of the 1960s and 70s</div><i></i><div class="node"><b>Ecovillages and cohousing</b>From the 1970s and 90s, now worldwide</div></div>
-  <h2 class="part" id="basics-kinds">The kinds</h2>
-  <div class="scroll"><table><thead><tr><th>Kind</th><th>Shares</th><th>Example</th></tr></thead><tbody>
-    <tr><td>Ecovillage</td><td>Land, food, energy, decisions</td><td>Findhorn, Sieben Linden, Auroville</td></tr>
-    <tr><td>Cohousing</td><td>Common house, meals, land</td><td>Thousands across Denmark, Europe, North America</td></tr>
-    <tr><td>Spiritual community</td><td>A practice or teacher</td><td>Plum Village, Taiz&eacute;, ashrams</td></tr>
-    <tr><td>Income-sharing</td><td>Money, work, almost everything</td><td>Twin Oaks in Virginia, since 1967</td></tr>
-    <tr><td>Kibbutz</td><td>Traditionally all income; many now partly private</td><td>Over 250 in Israel</td></tr>
-    <tr><td>Care community</td><td>Life with people with disabilities</td><td>Camphill villages, since 1939</td></tr>
-    <tr><td>Student and housing co-op</td><td>A house, chores, meals</td><td>Many university towns</td></tr>
-  </tbody></table></div>
-  <p class="part-lede">For how to design and build one, see <a href="../ground-work/village-design.html">Village Design</a>.</p>
-  <h3 class="sub">Sources</h3>
-  <ul class="refs">
+  <section class="fw" id="basics" role="tabpanel">
+    <h2 class="part" id="basics-big">The big picture</h2>
+    <p class="part-lede">An intentional community is a group of people who choose to live together around shared values. There are thousands around the world, and people have formed them for as long as there are records.</p>
+    <ul class="jump"><li><a href="#basics-history">A short history</a></li><li><a href="#basics-kinds">The kinds</a></li></ul>
+    <h2 class="part" id="basics-history">A short history</h2>
+    <div class="flow"><div class="node"><b>Monasteries and ashrams</b>Shared life around practice, for millennia</div><i></i><div class="node"><b>Religious settlements</b>Hutterites, Shakers, Moravians</div><i></i><div class="node"><b>Kibbutzim</b>From 1910 in Palestine, later Israel: shared land, work and income</div><i></i><div class="node"><b>Communes</b>The back-to-the-land wave of the 1960s and 70s</div><i></i><div class="node"><b>Ecovillages and cohousing</b>From the 1970s and 90s, now worldwide</div></div>
+    <h2 class="part" id="basics-kinds">The kinds</h2>
+    <div class="scroll"><table><thead><tr><th>Kind</th><th>Shares</th><th>Example</th></tr></thead><tbody>
+      <tr><td>Ecovillage</td><td>Land, food, energy, decisions</td><td>Findhorn, Sieben Linden, Auroville</td></tr>
+      <tr><td>Cohousing</td><td>Common house, meals, land</td><td>Thousands across Denmark, Europe, North America</td></tr>
+      <tr><td>Spiritual community</td><td>A practice or teacher</td><td>Plum Village, Taiz&eacute;, ashrams</td></tr>
+      <tr><td>Income-sharing</td><td>Money, work, almost everything</td><td>Twin Oaks in Virginia, since 1967</td></tr>
+      <tr><td>Kibbutz</td><td>Traditionally all income; many now partly private</td><td>Over 250 in Israel</td></tr>
+      <tr><td>Care community</td><td>Life with people with disabilities</td><td>Camphill villages, since 1939</td></tr>
+      <tr><td>Student and housing co-op</td><td>A house, chores, meals</td><td>Many university towns</td></tr>
+    </tbody></table></div>
+    <p class="part-lede">For how to design and build one, see <a href="../ground-work/village-design.html">Village Design</a>.</p>
+  </section>
+
+  <section class="fw" id="finding" role="tabpanel" hidden>
+    <div class="tabs" role="tablist" aria-label="Finding">
+      <button type="button" role="tab" data-view="directories" aria-controls="directories">Directories</button>
+      <button type="button" role="tab" data-view="fit" aria-controls="fit">Finding Your Fit</button>
+      <button type="button" role="tab" data-view="visiting" aria-controls="visiting">Visiting</button>
+      <button type="button" role="tab" data-view="flags" aria-controls="flags">Red Flags</button>
+    </div>
+    <section class="panel" id="directories" role="tabpanel">
+      <h2 class="part" id="directories-big">Directories</h2>
+      <p class="part-lede">Where communities list themselves. Most are free to search.</p>
+      <ul class="jump"><li><a href="#directories-world">Worldwide</a></li><li><a href="#directories-region">By region</a></li><li><a href="#directories-stay">To stay and work</a></li></ul>
+      <h2 class="part" id="directories-world">Worldwide</h2>
+      <div class="scroll"><table><thead><tr><th>Directory</th><th>Lists</th><th>Good for</th></tr></thead><tbody>
+        <tr><td><a href="https://www.ic.org/directory/" target="_blank" rel="noopener">Foundation for Intentional Community</a></td><td>Communities of every kind, worldwide; searchable by type, size and values</td><td>The broadest starting point. Also publishes Communities magazine</td></tr>
+        <tr><td><a href="https://ecovillage.org/" target="_blank" rel="noopener">Global Ecovillage Network</a></td><td>Ecovillages and projects on a world map, with regional networks</td><td>Ecovillages, especially outside the West</td></tr>
+        <tr><td><a href="https://numundo.org/" target="_blank" rel="noopener">NuMundo</a></td><td>Regenerative centres, farms and retreats</td><td>Visits, courses and volunteering</td></tr>
+        <tr><td><a href="https://ecobasa.org/" target="_blank" rel="noopener">Ecobasa</a></td><td>Communities that trade a stay for your skills</td><td>Skill-sharing travel between communities</td></tr>
+      </tbody></table></div>
+      <h2 class="part" id="directories-region">By region</h2>
+      <div class="scroll"><table><thead><tr><th>Directory</th><th>Where</th><th>Note</th></tr></thead><tbody>
+        <tr><td><a href="https://eurotopia.de/en/" target="_blank" rel="noopener">Eurotopia</a></td><td>Europe</td><td>A long-running directory, in print and online</td></tr>
+        <tr><td><a href="https://www.diggersanddreamers.org.uk/" target="_blank" rel="noopener">Diggers &amp; Dreamers</a></td><td>Britain</td><td>Communities and cohousing in the UK</td></tr>
+        <tr><td><a href="https://www.cohousing.org/" target="_blank" rel="noopener">Cohousing Association</a></td><td>United States</td><td>Cohousing, built and forming</td></tr>
+        <tr><td><a href="https://www.auroville.org/" target="_blank" rel="noopener">Auroville</a></td><td>India</td><td>Volunteering and newcomer programmes, and many smaller communities around it</td></tr>
+        <tr><td><a href="https://vikalpsangam.org/" target="_blank" rel="noopener">Vikalp Sangam</a></td><td>India</td><td>Stories and contacts for hundreds of alternatives. See <a href="parallel-systems.html#india">Parallel Systems</a></td></tr>
+      </tbody></table></div>
+      <h2 class="part" id="directories-stay">To stay and work</h2>
+      <div class="scroll"><table><thead><tr><th>Network</th><th>What</th><th>Note</th></tr></thead><tbody>
+        <tr><td><a href="https://wwoof.net/" target="_blank" rel="noopener">WWOOF</a></td><td>Organic farms host volunteers for food and a bed</td><td>National groups in many countries, small fee</td></tr>
+        <tr><td><a href="https://www.workaway.info/" target="_blank" rel="noopener">Workaway</a></td><td>Hosts of all kinds, including communities</td><td>Membership fee, very broad</td></tr>
+        <tr><td><a href="https://www.helpx.net/" target="_blank" rel="noopener">HelpX</a></td><td>Farms, homesteads, hostels</td><td>Similar to Workaway</td></tr>
+        <tr><td><a href="https://sadhanaforest.org/" target="_blank" rel="noopener">Sadhana Forest</a></td><td>Reforestation in India, Haiti and Kenya</td><td>Volunteers live in the community</td></tr>
+      </tbody></table></div>
+      <div class="together"><h3>Listings are written by the community</h3>
+        <p>A directory page is a community describing itself. Many listings are out of date, and some groups exist only on paper. Write first, ask questions, and visit before deciding anything.</p></div>
+    </section>
+    <section class="panel" id="fit" role="tabpanel" hidden>
+      <h2 class="part" id="fit-big">Finding your fit</h2>
+      <p class="part-lede">The right place depends less on the buildings than on how people decide, share and disagree.</p>
+      <h2 class="part" id="fit-ask">Questions to ask</h2>
+      <div class="scroll"><table><thead><tr><th>About</th><th>Ask</th></tr></thead><tbody>
+        <tr><td>Purpose</td><td>Why does this community exist? Is it written down?</td></tr>
+        <tr><td>Decisions</td><td>Who decides, and how? Consensus, consent, voting, a leader?</td></tr>
+        <tr><td>Money</td><td>What does it cost to join and to live here? What happens to my money if I leave?</td></tr>
+        <tr><td>Land</td><td>Who owns it? Could it be sold from under us?</td></tr>
+        <tr><td>Work</td><td>How many hours of shared work are expected?</td></tr>
+        <tr><td>Joining</td><td>How long is the trial? Who says yes?</td></tr>
+        <tr><td>Conflict</td><td>What happened the last time people disagreed badly?</td></tr>
+        <tr><td>Daily life</td><td>Meals, children, guests, food rules, alcohol, screens, spiritual practice</td></tr>
+        <tr><td>Leaving</td><td>Why did the last few people leave?</td></tr>
+      </tbody></table></div>
+      <h2 class="part" id="fit-self">Know yourself</h2>
+      <div class="cards">
+        <section class="section"><h3>How close?</h3><span class="who">Privacy</span>
+          <p>Your own kitchen, or meals every day together?</p></section>
+        <section class="section"><h3>How shared?</h3><span class="who">Money</span>
+          <p>Own your home, or share all income?</p></section>
+        <section class="section"><h3>How rural?</h3><span class="who">Place</span>
+          <p>Off the grid, or near a town, a school and a hospital?</p></section>
+        <section class="section"><h3>How long?</h3><span class="who">Time</span>
+          <p>A season of learning, or the rest of your life?</p></section>
+      </div>
+    </section>
+    <section class="panel" id="visiting" role="tabpanel" hidden>
+      <h2 class="part" id="visiting-big">Visiting</h2>
+      <p class="part-lede">Take years to choose, not days. Most communities expect several visits before membership.</p>
+      <div class="flow"><div class="node"><b>Read and write</b>Website, listing, a polite email with who you are</div><i></i><div class="node"><b>Visit</b>An open day, a guest week, a course</div><i></i><div class="node"><b>Stay</b>A season as a volunteer or guest</div><i></i><div class="node"><b>Trial</b>Months as a provisional member</div><i></i><div class="node"><b>Join</b>With clear agreements, and a way out</div></div>
+      <h2 class="part" id="visiting-guest">Being a good guest</h2>
+      <div class="cards">
+        <section class="section"><h3>Arrive to learn</h3><span class="who">Listen</span>
+          <p>Hold back your ideas for improvement until you understand why things are as they are.</p></section>
+        <section class="section"><h3>Work well</h3><span class="who">Show up</span>
+          <p>On time, whatever the task. The dishes count as much as the garden.</p></section>
+        <section class="section"><h3>Meet everyone</h3><span class="who">Not just the founders</span>
+          <p>The newest members and those on the edges tell you the most.</p></section>
+      </div>
+    </section>
+    <section class="panel" id="flags" role="tabpanel" hidden>
+      <h2 class="part" id="flags-big">Red flags</h2>
+      <p class="part-lede">Most communities are ordinary people doing their best. A few are harmful. These signs are worth taking seriously.</p>
+      <div class="scroll"><table><thead><tr><th>Sign</th><th>What it looks like</th></tr></thead><tbody>
+        <tr><td>One unaccountable leader</td><td>Their word overrides any agreement; questioning them is disloyal</td></tr>
+        <tr><td>Pressure to give</td><td>Money, property or all your time, early and urgently</td></tr>
+        <tr><td>Cutting you off</td><td>Discouraging calls and visits to family and old friends</td></tr>
+        <tr><td>Secrets</td><td>Rules, money or history you only learn later</td></tr>
+        <tr><td>No way out</td><td>No clear process, or penalties, for leaving</td></tr>
+        <tr><td>Us and them</td><td>Outsiders are lost, asleep or dangerous</td></tr>
+        <tr><td>Silence about harm</td><td>Past abuse denied or blamed on those who spoke up</td></tr>
+      </tbody></table></div>
+      <div class="together"><h3>Trust your doubts</h3>
+        <p>Keep your own money and an address outside until you are sure. A healthy community is glad you ask hard questions.</p></div>
+    </section>
+  </section>
+
+  <section class="fw" id="starting" role="tabpanel" hidden>
+    <h2 class="part" id="starting-big">Starting one</h2>
+    <p class="part-lede">Join an existing community for a while first. You will learn in a year what takes a new group a decade.</p>
+    <div class="cards">
+      <section class="section"><h3>Design</h3><span class="who">Ground Work</span>
+        <p>Layout, shared spaces and fitting the land. See <a href="../ground-work/village-design.html">Village Design</a>.</p></section>
+      <section class="section"><h3>Making it last</h3><span class="who">People</span>
+        <p>Purpose, decisions, conflict and owning land together. See <a href="../ground-work/village-design.html#lasting">Making It Last</a>.</p></section>
+      <section class="section"><h3>Connecting</h3><span class="who">Networks</span>
+        <p>No community is an island. See <a href="parallel-systems.html">Parallel Systems</a>.</p></section>
+    </div>
+  </section>
+
+  <!-- opened by Sources and Readings beneath the line -->
+  <section class="fw-extra" id="sources" hidden>
+    <h2 class="part">Sources</h2>
+    <h3 class="sub">Basics</h3>
+    <ul class="refs">
     <li><a href="https://en.wikipedia.org/wiki/Intentional_community" target="_blank" rel="noopener">Intentional community</a>
       <span>History and kinds.</span></li>
     <li><a href="https://en.wikipedia.org/wiki/Kibbutz" target="_blank" rel="noopener">Kibbutz</a>
       <span>The largest movement of its kind.</span></li>
     <li><a href="https://www.twinoaks.org/" target="_blank" rel="noopener">Twin Oaks</a>
       <span>An income-sharing community in Virginia.</span></li>
-  </ul>
+    </ul>
   </section>
-
-  <section class="panel" id="directories" role="tabpanel" hidden>
-  <h2 class="part" id="directories-big">Directories</h2>
-  <p class="part-lede">Where communities list themselves. Most are free to search.</p>
-  <ul class="jump"><li><a href="#directories-world">Worldwide</a></li><li><a href="#directories-region">By region</a></li><li><a href="#directories-stay">To stay and work</a></li></ul>
-  <h2 class="part" id="directories-world">Worldwide</h2>
-  <div class="scroll"><table><thead><tr><th>Directory</th><th>Lists</th><th>Good for</th></tr></thead><tbody>
-    <tr><td><a href="https://www.ic.org/directory/" target="_blank" rel="noopener">Foundation for Intentional Community</a></td><td>Communities of every kind, worldwide; searchable by type, size and values</td><td>The broadest starting point. Also publishes Communities magazine</td></tr>
-    <tr><td><a href="https://ecovillage.org/" target="_blank" rel="noopener">Global Ecovillage Network</a></td><td>Ecovillages and projects on a world map, with regional networks</td><td>Ecovillages, especially outside the West</td></tr>
-    <tr><td><a href="https://numundo.org/" target="_blank" rel="noopener">NuMundo</a></td><td>Regenerative centres, farms and retreats</td><td>Visits, courses and volunteering</td></tr>
-    <tr><td><a href="https://ecobasa.org/" target="_blank" rel="noopener">Ecobasa</a></td><td>Communities that trade a stay for your skills</td><td>Skill-sharing travel between communities</td></tr>
-  </tbody></table></div>
-  <h2 class="part" id="directories-region">By region</h2>
-  <div class="scroll"><table><thead><tr><th>Directory</th><th>Where</th><th>Note</th></tr></thead><tbody>
-    <tr><td><a href="https://eurotopia.de/en/" target="_blank" rel="noopener">Eurotopia</a></td><td>Europe</td><td>A long-running directory, in print and online</td></tr>
-    <tr><td><a href="https://www.diggersanddreamers.org.uk/" target="_blank" rel="noopener">Diggers &amp; Dreamers</a></td><td>Britain</td><td>Communities and cohousing in the UK</td></tr>
-    <tr><td><a href="https://www.cohousing.org/" target="_blank" rel="noopener">Cohousing Association</a></td><td>United States</td><td>Cohousing, built and forming</td></tr>
-    <tr><td><a href="https://www.auroville.org/" target="_blank" rel="noopener">Auroville</a></td><td>India</td><td>Volunteering and newcomer programmes, and many smaller communities around it</td></tr>
-    <tr><td><a href="https://vikalpsangam.org/" target="_blank" rel="noopener">Vikalp Sangam</a></td><td>India</td><td>Stories and contacts for hundreds of alternatives. See <a href="parallel-systems.html#india">Parallel Systems</a></td></tr>
-  </tbody></table></div>
-  <h2 class="part" id="directories-stay">To stay and work</h2>
-  <div class="scroll"><table><thead><tr><th>Network</th><th>What</th><th>Note</th></tr></thead><tbody>
-    <tr><td><a href="https://wwoof.net/" target="_blank" rel="noopener">WWOOF</a></td><td>Organic farms host volunteers for food and a bed</td><td>National groups in many countries, small fee</td></tr>
-    <tr><td><a href="https://www.workaway.info/" target="_blank" rel="noopener">Workaway</a></td><td>Hosts of all kinds, including communities</td><td>Membership fee, very broad</td></tr>
-    <tr><td><a href="https://www.helpx.net/" target="_blank" rel="noopener">HelpX</a></td><td>Farms, homesteads, hostels</td><td>Similar to Workaway</td></tr>
-    <tr><td><a href="https://sadhanaforest.org/" target="_blank" rel="noopener">Sadhana Forest</a></td><td>Reforestation in India, Haiti and Kenya</td><td>Volunteers live in the community</td></tr>
-  </tbody></table></div>
-  <div class="together"><h3>Listings are written by the community</h3>
-    <p>A directory page is a community describing itself. Many listings are out of date, and some groups exist only on paper. Write first, ask questions, and visit before deciding anything.</p></div>
-  </section>
-
-  <section class="panel" id="fit" role="tabpanel" hidden>
-  <h2 class="part" id="fit-big">Finding your fit</h2>
-  <p class="part-lede">The right place depends less on the buildings than on how people decide, share and disagree.</p>
-  <h2 class="part" id="fit-ask">Questions to ask</h2>
-  <div class="scroll"><table><thead><tr><th>About</th><th>Ask</th></tr></thead><tbody>
-    <tr><td>Purpose</td><td>Why does this community exist? Is it written down?</td></tr>
-    <tr><td>Decisions</td><td>Who decides, and how? Consensus, consent, voting, a leader?</td></tr>
-    <tr><td>Money</td><td>What does it cost to join and to live here? What happens to my money if I leave?</td></tr>
-    <tr><td>Land</td><td>Who owns it? Could it be sold from under us?</td></tr>
-    <tr><td>Work</td><td>How many hours of shared work are expected?</td></tr>
-    <tr><td>Joining</td><td>How long is the trial? Who says yes?</td></tr>
-    <tr><td>Conflict</td><td>What happened the last time people disagreed badly?</td></tr>
-    <tr><td>Daily life</td><td>Meals, children, guests, food rules, alcohol, screens, spiritual practice</td></tr>
-    <tr><td>Leaving</td><td>Why did the last few people leave?</td></tr>
-  </tbody></table></div>
-  <h2 class="part" id="fit-self">Know yourself</h2>
-  <div class="cards">
-    <section class="section"><h3>How close?</h3><span class="who">Privacy</span>
-      <p>Your own kitchen, or meals every day together?</p></section>
-    <section class="section"><h3>How shared?</h3><span class="who">Money</span>
-      <p>Own your home, or share all income?</p></section>
-    <section class="section"><h3>How rural?</h3><span class="who">Place</span>
-      <p>Off the grid, or near a town, a school and a hospital?</p></section>
-    <section class="section"><h3>How long?</h3><span class="who">Time</span>
-      <p>A season of learning, or the rest of your life?</p></section>
-  </div>
-  </section>
-
-  <section class="panel" id="visiting" role="tabpanel" hidden>
-  <h2 class="part" id="visiting-big">Visiting</h2>
-  <p class="part-lede">Take years to choose, not days. Most communities expect several visits before membership.</p>
-  <div class="flow"><div class="node"><b>Read and write</b>Website, listing, a polite email with who you are</div><i></i><div class="node"><b>Visit</b>An open day, a guest week, a course</div><i></i><div class="node"><b>Stay</b>A season as a volunteer or guest</div><i></i><div class="node"><b>Trial</b>Months as a provisional member</div><i></i><div class="node"><b>Join</b>With clear agreements, and a way out</div></div>
-  <h2 class="part" id="visiting-guest">Being a good guest</h2>
-  <div class="cards">
-    <section class="section"><h3>Arrive to learn</h3><span class="who">Listen</span>
-      <p>Hold back your ideas for improvement until you understand why things are as they are.</p></section>
-    <section class="section"><h3>Work well</h3><span class="who">Show up</span>
-      <p>On time, whatever the task. The dishes count as much as the garden.</p></section>
-    <section class="section"><h3>Meet everyone</h3><span class="who">Not just the founders</span>
-      <p>The newest members and those on the edges tell you the most.</p></section>
-  </div>
-  </section>
-
-  <section class="panel" id="flags" role="tabpanel" hidden>
-  <h2 class="part" id="flags-big">Red flags</h2>
-  <p class="part-lede">Most communities are ordinary people doing their best. A few are harmful. These signs are worth taking seriously.</p>
-  <div class="scroll"><table><thead><tr><th>Sign</th><th>What it looks like</th></tr></thead><tbody>
-    <tr><td>One unaccountable leader</td><td>Their word overrides any agreement; questioning them is disloyal</td></tr>
-    <tr><td>Pressure to give</td><td>Money, property or all your time, early and urgently</td></tr>
-    <tr><td>Cutting you off</td><td>Discouraging calls and visits to family and old friends</td></tr>
-    <tr><td>Secrets</td><td>Rules, money or history you only learn later</td></tr>
-    <tr><td>No way out</td><td>No clear process, or penalties, for leaving</td></tr>
-    <tr><td>Us and them</td><td>Outsiders are lost, asleep or dangerous</td></tr>
-    <tr><td>Silence about harm</td><td>Past abuse denied or blamed on those who spoke up</td></tr>
-  </tbody></table></div>
-  <div class="together"><h3>Trust your doubts</h3>
-    <p>Keep your own money and an address outside until you are sure. A healthy community is glad you ask hard questions.</p></div>
-  </section>
-
-  <section class="panel" id="starting" role="tabpanel" hidden>
-  <h2 class="part" id="starting-big">Starting one</h2>
-  <p class="part-lede">Join an existing community for a while first. You will learn in a year what takes a new group a decade.</p>
-  <div class="cards">
-    <section class="section"><h3>Design</h3><span class="who">Ground Work</span>
-      <p>Layout, shared spaces and fitting the land. See <a href="../ground-work/village-design.html">Village Design</a>.</p></section>
-    <section class="section"><h3>Making it last</h3><span class="who">People</span>
-      <p>Purpose, decisions, conflict and owning land together. See <a href="../ground-work/village-design.html#lasting">Making It Last</a>.</p></section>
-    <section class="section"><h3>Connecting</h3><span class="who">Networks</span>
-      <p>No community is an island. See <a href="parallel-systems.html">Parallel Systems</a>.</p></section>
-  </div>
+  <section class="fw-extra" id="further-reading" hidden>
+    <h2 class="part">Readings</h2>
+    <ul class="refs">
+      <li><a href="https://openlibrary.org/works/OL6058834W" target="_blank" rel="noopener"><em>Finding Community</em></a>
+        <span>Diana Leafe Christian, 2007. How to find and join an ecovillage or intentional community.</span></li>
+      <li><a href="https://openlibrary.org/works/OL6058833W" target="_blank" rel="noopener"><em>Creating a Life Together</em></a>
+        <span>Diana Leafe Christian, 2003. Starting one, and what makes them last.</span></li>
+    </ul>
   </section>
 </main>
 <footer class="wrap"><a href="../index.html" aria-label="Back to home">&larr; <svg class="sun-mark" viewBox="0 0 20 20" width="1em" height="1em" aria-hidden="true" style="width:2.2em;height:2.2em;vertical-align:-.75em;overflow:visible"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="10" cy="10" r="2.6" fill="currentColor"/></svg></a></footer>
-<script src="../self-work/body/tabs.js"></script>
+<script src="../self-work/body/fw-tabs.js"></script>
 </body>
 </html>

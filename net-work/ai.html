@@ -7,6 +7,7 @@
 <link rel="stylesheet" href="../infra/subpage.css?v=6">
 <script src="../infra/nav.js?v=55" defer></script>
 <link rel="stylesheet" href="../self-work/body/body.css">
+<link rel="stylesheet" href="../self-work/body/fw.css?v=2">
 <link rel="stylesheet" href="tech.css">
 </head>
 <body class="world">
@@ -16,200 +17,223 @@
   <p class="lede">How machines learn from examples, how language models write one word at a time, and what that means for us.</p>
 </header>
 <main class="wrap">
-  <div class="tabs" role="tablist" aria-label="Artificial Intelligence">
-    <button type="button" role="tab" data-view="basics" aria-controls="basics">Basics</button>
-    <button type="button" role="tab" data-view="neurons" aria-controls="neurons">Neurons</button>
-    <button type="button" role="tab" data-view="learning" aria-controls="learning">Learning</button>
-    <button type="button" role="tab" data-view="llm" aria-controls="llm">Language Models</button>
-    <button type="button" role="tab" data-view="next" aria-controls="next">The Next Word</button>
-    <span class="row" role="presentation"></span>
-    <button type="button" role="tab" data-view="honest" aria-controls="honest">An Honest Look</button>
-    <button type="button" role="tab" data-view="using" aria-controls="using">Using It Well</button>
-    <button type="button" role="tab" data-view="vision" aria-controls="vision">Vision</button>
+  <div class="fw-tabs fw-line fw-below" aria-label="Artificial Intelligence">
+    <button type="button" class="fw-side" data-extra="sources" aria-pressed="false">Sources</button>
+    <div class="fw-mid" role="tablist" aria-label="Artificial Intelligence">
+      <button type="button" role="tab" data-fw="basics" aria-controls="basics">Basics</button>
+      <button type="button" role="tab" data-fw="how-it-works" aria-controls="how-it-works">How It Works</button>
+      <button type="button" role="tab" data-fw="living-with-it" aria-controls="living-with-it">Living With It</button>
+      <button type="button" role="tab" data-fw="vision" aria-controls="vision">Vision</button>
+    </div>
+    <button type="button" class="fw-side" data-extra="further-reading" aria-pressed="false">Readings</button>
   </div>
 
-  <section class="panel" id="basics" role="tabpanel">
-  <h2 class="part" id="basics-big">The big picture</h2>
-  <p class="part-lede">Ordinary software follows rules a person wrote. Machine learning is different: show it millions of examples, and it finds the rules itself.</p>
-  <ul class="jump"><li><a href="#basics-kinds">Two ways to program</a></li><li><a href="#basics-history">A short history</a></li></ul>
-  <h2 class="part" id="basics-kinds">Two ways to program</h2>
-  <div class="cards">
-    <section class="section"><h3>Write the rules</h3><span class="who">Classic software</span>
-      <p>&ldquo;If the email contains these words, it is spam.&rdquo; Clear, checkable, and brittle when the world changes.</p></section>
-    <section class="section"><h3>Learn the rules</h3><span class="who">Machine learning</span>
-      <p>Show it a million emails marked spam or not. It tunes itself until its guesses match. Flexible, powerful, and hard to see inside.</p></section>
-  </div>
-  <h2 class="part" id="basics-history">A short history</h2>
-  <div class="flow"><div class="node"><b>1958</b>The perceptron: a single learning &ldquo;neuron&rdquo; in hardware</div><i></i><div class="node"><b>1986</b>Backpropagation shows how to train many layers</div><i></i><div class="node"><b>2012</b>Deep networks on graphics chips leap ahead at recognising images</div><i></i><div class="node"><b>2017</b>The transformer: a design that reads whole passages at once</div><i></i><div class="node"><b>2022 on</b>Chatbots built on large language models reach hundreds of millions of people</div></div>
-  <h3 class="sub">Sources</h3>
-  <ul class="refs">
+  <section class="fw" id="basics" role="tabpanel">
+    <h2 class="part" id="basics-big">The big picture</h2>
+    <p class="part-lede">Ordinary software follows rules a person wrote. Machine learning is different: show it millions of examples, and it finds the rules itself.</p>
+    <ul class="jump"><li><a href="#basics-kinds">Two ways to program</a></li><li><a href="#basics-history">A short history</a></li></ul>
+    <h2 class="part" id="basics-kinds">Two ways to program</h2>
+    <div class="cards">
+      <section class="section"><h3>Write the rules</h3><span class="who">Classic software</span>
+        <p>&ldquo;If the email contains these words, it is spam.&rdquo; Clear, checkable, and brittle when the world changes.</p></section>
+      <section class="section"><h3>Learn the rules</h3><span class="who">Machine learning</span>
+        <p>Show it a million emails marked spam or not. It tunes itself until its guesses match. Flexible, powerful, and hard to see inside.</p></section>
+    </div>
+    <h2 class="part" id="basics-history">A short history</h2>
+    <div class="flow"><div class="node"><b>1958</b>The perceptron: a single learning &ldquo;neuron&rdquo; in hardware</div><i></i><div class="node"><b>1986</b>Backpropagation shows how to train many layers</div><i></i><div class="node"><b>2012</b>Deep networks on graphics chips leap ahead at recognising images</div><i></i><div class="node"><b>2017</b>The transformer: a design that reads whole passages at once</div><i></i><div class="node"><b>2022 on</b>Chatbots built on large language models reach hundreds of millions of people</div></div>
+  </section>
+
+  <section class="fw" id="how-it-works" role="tabpanel" hidden>
+    <div class="tabs" role="tablist" aria-label="How It Works">
+      <button type="button" role="tab" data-view="neurons" aria-controls="neurons">Neurons</button>
+      <button type="button" role="tab" data-view="learning" aria-controls="learning">Learning</button>
+      <button type="button" role="tab" data-view="llm" aria-controls="llm">Language Models</button>
+      <button type="button" role="tab" data-view="next" aria-controls="next">The Next Word</button>
+    </div>
+    <section class="panel" id="neurons" role="tabpanel">
+      <h2 class="part" id="neurons-big">Neurons</h2>
+      <p class="part-lede">A neural network is made of tiny, simple parts, loosely inspired by brain cells. Each one does almost nothing. Billions together do a great deal.</p>
+      <h2 class="part" id="neurons-one">One neuron</h2>
+      <div class="flow"><div class="node"><b>Inputs</b>A few numbers come in</div><i></i><div class="node"><b>Weights</b>Each is multiplied by a weight: how much it matters</div><i></i><div class="node"><b>Add</b>The results are summed</div><i></i><div class="node"><b>Squash</b>A simple rule decides how strongly to fire</div><i></i><div class="node"><b>Output</b>One number goes on to the next layer</div></div>
+      <h2 class="part" id="neurons-net">A network</h2>
+      <figure class="cell">
+        <svg viewBox="0 0 640 300" role="img" aria-label="A small neural network: three inputs, two hidden layers of five, two outputs, every node joined to every node in the next layer">
+          <line x1="80" y1="80" x2="240" y2="60"/><line x1="80" y1="80" x2="240" y2="100"/><line x1="80" y1="80" x2="240" y2="140"/><line x1="80" y1="80" x2="240" y2="180"/><line x1="80" y1="80" x2="240" y2="220"/><line x1="80" y1="140" x2="240" y2="60"/><line x1="80" y1="140" x2="240" y2="100"/><line x1="80" y1="140" x2="240" y2="140"/><line x1="80" y1="140" x2="240" y2="180"/><line x1="80" y1="140" x2="240" y2="220"/><line x1="80" y1="200" x2="240" y2="60"/><line x1="80" y1="200" x2="240" y2="100"/><line x1="80" y1="200" x2="240" y2="140"/><line x1="80" y1="200" x2="240" y2="180"/><line x1="80" y1="200" x2="240" y2="220"/><line x1="240" y1="60" x2="400" y2="60"/><line x1="240" y1="60" x2="400" y2="100"/><line x1="240" y1="60" x2="400" y2="140"/><line x1="240" y1="60" x2="400" y2="180"/><line x1="240" y1="60" x2="400" y2="220"/><line x1="240" y1="100" x2="400" y2="60"/><line x1="240" y1="100" x2="400" y2="100"/><line x1="240" y1="100" x2="400" y2="140"/><line x1="240" y1="100" x2="400" y2="180"/><line x1="240" y1="100" x2="400" y2="220"/><line x1="240" y1="140" x2="400" y2="60"/><line x1="240" y1="140" x2="400" y2="100"/><line x1="240" y1="140" x2="400" y2="140"/><line x1="240" y1="140" x2="400" y2="180"/><line x1="240" y1="140" x2="400" y2="220"/><line x1="240" y1="180" x2="400" y2="60"/><line x1="240" y1="180" x2="400" y2="100"/><line x1="240" y1="180" x2="400" y2="140"/><line x1="240" y1="180" x2="400" y2="180"/><line x1="240" y1="180" x2="400" y2="220"/><line x1="240" y1="220" x2="400" y2="60"/><line x1="240" y1="220" x2="400" y2="100"/><line x1="240" y1="220" x2="400" y2="140"/><line x1="240" y1="220" x2="400" y2="180"/><line x1="240" y1="220" x2="400" y2="220"/><line x1="400" y1="60" x2="560" y2="100"/><line x1="400" y1="60" x2="560" y2="180"/><line x1="400" y1="100" x2="560" y2="100"/><line x1="400" y1="100" x2="560" y2="180"/><line x1="400" y1="140" x2="560" y2="100"/><line x1="400" y1="140" x2="560" y2="180"/><line x1="400" y1="180" x2="560" y2="100"/><line x1="400" y1="180" x2="560" y2="180"/><line x1="400" y1="220" x2="560" y2="100"/><line x1="400" y1="220" x2="560" y2="180"/>
+          <circle class="hub" cx="80" cy="80" r="10"/><circle class="hub" cx="80" cy="140" r="10"/><circle class="hub" cx="80" cy="200" r="10"/><circle class="node" cx="240" cy="60" r="10"/><circle class="node" cx="240" cy="100" r="10"/><circle class="node" cx="240" cy="140" r="10"/><circle class="node" cx="240" cy="180" r="10"/><circle class="node" cx="240" cy="220" r="10"/><circle class="node" cx="400" cy="60" r="10"/><circle class="node" cx="400" cy="100" r="10"/><circle class="node" cx="400" cy="140" r="10"/><circle class="node" cx="400" cy="180" r="10"/><circle class="node" cx="400" cy="220" r="10"/><circle class="hub" cx="560" cy="100" r="10"/><circle class="hub" cx="560" cy="180" r="10"/>
+          <text x="80" y="285" text-anchor="middle" class="dim">Input</text><text x="240" y="285" text-anchor="middle" class="dim">Hidden layer</text><text x="400" y="285" text-anchor="middle" class="dim">Hidden layer</text><text x="560" y="285" text-anchor="middle" class="dim">Output</text>
+        </svg>
+        <figcaption>Every line is a weight. Learning means adjusting them. Large models have billions to trillions of weights.</figcaption>
+      </figure>
+      <div class="together"><h3>Layers find layers of meaning</h3>
+        <p>In a network that looks at pictures, early layers come to detect edges, middle layers shapes, later layers faces or wheels. Nobody tells them to. It emerges from training.</p></div>
+    </section>
+    <section class="panel" id="learning" role="tabpanel" hidden>
+      <h2 class="part" id="learning-big">Learning</h2>
+      <p class="part-lede">A new network starts with random weights and guesses badly. Training nudges every weight, a tiny bit, billions of times, toward better guesses.</p>
+      <ul class="jump"><li><a href="#learning-loop">The loop</a></li><li><a href="#learning-back">Backpropagation</a></li><li><a href="#learning-hill">Walking downhill</a></li></ul>
+      <h2 class="part" id="learning-loop">The loop</h2>
+      <div class="flow"><div class="node"><b>Guess</b>Run an example through the network</div><i></i><div class="node"><b>Compare</b>Measure how wrong it was: the loss</div><i></i><div class="node"><b>Blame</b>Work backwards to find how much each weight caused the error</div><i></i><div class="node"><b>Nudge</b>Move each weight slightly to shrink the error</div><i></i><div class="node"><b>Repeat</b>Over millions of examples</div></div>
+      <h2 class="part" id="learning-back">Backpropagation</h2>
+      <div class="together"><h3>Passing the blame backwards</h3>
+        <p>The output is wrong by some amount. Backpropagation uses the chain rule from calculus to share that error back through the layers: this weight pushed the answer too high by this much, that one too low. Each weight learns which way to move. It is one clean idea that makes training deep networks possible.</p></div>
+      <h2 class="part" id="learning-hill">Walking downhill</h2>
+      <div class="cards">
+        <section class="section"><h3>The landscape</h3><span class="who">Error</span>
+          <p>Picture every possible setting of the weights as a landscape, with height as error.</p></section>
+        <section class="section"><h3>In fog</h3><span class="who">Gradient descent</span>
+          <p>You cannot see the valley, only the slope under your feet. Step downhill, again and again.</p></section>
+        <section class="section"><h3>Step size</h3><span class="who">Learning rate</span>
+          <p>Too big and you leap over the valley. Too small and you never arrive.</p></section>
+      </div>
+    </section>
+    <section class="panel" id="llm" role="tabpanel" hidden>
+      <h2 class="part" id="llm-big">Language models</h2>
+      <p class="part-lede">A large language model is a very big network trained on one task: given some text, predict what comes next.</p>
+      <ul class="jump"><li><a href="#llm-how">How it works</a></li><li><a href="#llm-train">How it is trained</a></li><li><a href="#llm-patterns">Patterns, not lookup</a></li></ul>
+      <h2 class="part" id="llm-how">How it works</h2>
+      <div class="flow"><div class="node"><b>Tokens</b>Text is cut into pieces: words and parts of words</div><i></i><div class="node"><b>Embeddings</b>Each piece becomes a long list of numbers; similar meanings sit close together</div><i></i><div class="node"><b>Attention</b>Layer after layer, each piece looks at all the others to decide what matters to it</div><i></i><div class="node"><b>Probabilities</b>A score for every possible next token</div><i></i><div class="node"><b>Pick one</b>Add it to the text, and go round again</div></div>
+      <div class="together"><h3>Attention</h3>
+        <p>In &ldquo;the farmer fed the goats because they were hungry&rdquo;, the word &ldquo;they&rdquo; must look back to &ldquo;goats&rdquo;, not &ldquo;farmer&rdquo;. Attention lets every word weigh every other word. Stacked dozens of times, it captures grammar, facts, style and reasoning patterns. This was the key idea of the 2017 transformer.</p></div>
+      <h2 class="part" id="llm-train">How it is trained</h2>
+      <div class="scroll"><table><thead><tr><th>Stage</th><th>What happens</th><th>Gives</th></tr></thead><tbody>
+        <tr><td>Pretraining</td><td>Predict the next token across trillions of tokens of books, websites and code</td><td>Knowledge of language and the world, but no manners</td></tr>
+        <tr><td>Fine-tuning</td><td>Learn from examples of good questions and answers</td><td>An assistant that follows instructions</td></tr>
+        <tr><td>Feedback</td><td>People, or other models, rate answers; the model learns to prefer the better ones</td><td>More helpful, more careful</td></tr>
+      </tbody></table></div>
+      <h2 class="part" id="llm-patterns">Patterns, not lookup</h2>
+      <div class="together"><h3>It does not search its memory</h3>
+        <p>There is no database of sentences inside. Everything it learned is spread across its weights as patterns: how words follow words, how arguments run, how code fits together. When it writes, it is generating the most fitting continuation of the patterns it has seen, one token at a time. That is why it can write things no one has written, and why it can state falsehoods fluently.</p></div>
+    </section>
+    <section class="panel" id="next" role="tabpanel" hidden>
+      <h2 class="part" id="next-big">The next word</h2>
+      <p class="part-lede">A toy version of the last step. The model has scored possible next words. Temperature decides how boldly it picks among them.</p>
+      <div class="calc ai-demo" id="tok">
+        <p class="prompt">The farmer planted the <span id="tok-out">&hellip;</span></p>
+        <div class="bars" id="tok-bars"></div>
+        <label>Temperature <b id="tok-tv">1.0</b><input type="range" id="tok-t" min="0.1" max="2" step="0.1" value="1"></label>
+        <button type="button" id="tok-go">Pick a word</button>
+      </div>
+      <div class="cards" style="margin-top:20px">
+        <section class="section"><h3>Low temperature</h3><span class="who">Safe</span>
+          <p>Almost always the likeliest word. Predictable, sometimes dull.</p></section>
+        <section class="section"><h3>High temperature</h3><span class="who">Bold</span>
+          <p>Unlikely words get a real chance. Creative, sometimes nonsense.</p></section>
+        <section class="section"><h3>Over and over</h3><span class="who">A whole answer</span>
+          <p>A long reply is this step repeated thousands of times, each word chosen in the light of all before it.</p></section>
+      </div>
+    </section>
+  </section>
+
+  <section class="fw" id="living-with-it" role="tabpanel" hidden>
+    <div class="tabs" role="tablist" aria-label="Living With It">
+      <button type="button" role="tab" data-view="honest" aria-controls="honest">An Honest Look</button>
+      <button type="button" role="tab" data-view="using" aria-controls="using">Using It Well</button>
+    </div>
+    <section class="panel" id="honest" role="tabpanel">
+      <h2 class="part" id="honest-big">An honest look</h2>
+      <p class="part-lede">Remarkable tools, real costs, and open questions.</p>
+      <h2 class="part" id="honest-mind">Does it understand?</h2>
+      <div class="together"><h3>Still argued</h3>
+        <p>Some researchers call language models &ldquo;stochastic parrots&rdquo;: stitching together patterns with no grasp of meaning. Others point to studies where models build internal maps of what they read, such as the state of a board game they were never shown. Most likely the truth is in between, and the word &ldquo;understand&rdquo; needs new care.</p></div>
+      <h2 class="part" id="honest-costs">The costs</h2>
+      <div class="scroll"><table><thead><tr><th>Cost</th><th>What</th></tr></thead><tbody>
+        <tr><td>Made-up facts</td><td>Fluent, confident and wrong. Check anything that matters</td></tr>
+        <tr><td>Bias</td><td>It learns the slants of its training text</td></tr>
+        <tr><td>Energy and water</td><td>The IEA expects data centre electricity use to roughly double by 2030, with AI the main driver</td></tr>
+        <tr><td>Work</td><td>Some jobs change, some vanish, some new ones appear</td></tr>
+        <tr><td>Consent</td><td>Trained on the work of writers and artists, mostly without asking; many lawsuits are under way</td></tr>
+        <tr><td>Power</td><td>The largest models are held by a few companies and states</td></tr>
+        <tr><td>Thinking</td><td>Easy answers can weaken the skills they replace</td></tr>
+      </tbody></table></div>
+    </section>
+    <section class="panel" id="using" role="tabpanel" hidden>
+      <h2 class="part" id="using-big">Using it well</h2>
+      <p class="part-lede">A brilliant, tireless assistant that sometimes makes things up. Treat it that way.</p>
+      <div class="cards">
+        <section class="section"><h3>Think first</h3><span class="who">Your mind</span>
+          <p>Draft your own idea, then ask. Use it to sharpen thinking, not skip it.</p></section>
+        <section class="section"><h3>Check</h3><span class="who">Facts</span>
+          <p>Ask for sources and open them. Never trust a number you did not verify.</p></section>
+        <section class="section"><h3>Guard secrets</h3><span class="who">Privacy</span>
+          <p>What you paste may be stored and read. See <a href="privacy.html">Privacy</a>.</p></section>
+        <section class="section"><h3>Run it yourself</h3><span class="who">Local</span>
+          <p>Open-weight models such as Llama, Mistral, Qwen and DeepSeek run on your own computer with tools like Ollama or llama.cpp. Nothing leaves the room.</p></section>
+      </div>
+    </section>
+  </section>
+
+  <section class="fw" id="vision" role="tabpanel" hidden>
+    <h2 class="part" id="vision-big">Vision</h2>
+    <p class="part-lede">AI in the oceanic circle: small, open and local, serving people and places rather than gathering them up.</p>
+    <div class="cards">
+      <section class="section"><h3>A village model</h3><span class="who">Local</span>
+        <p>An open model on a solar-powered server, owned by the community, answering in the local language, with no data leaving the valley.</p></section>
+      <section class="section"><h3>Knowledge on tap</h3><span class="who">Learning</span>
+        <p>A patient tutor for every child, a guide for every farmer and builder, a first opinion before the clinic: always pointing back to people and sources.</p></section>
+      <section class="section"><h3>Tools, not masters</h3><span class="who">Judgement</span>
+        <p>Machines draft, humans decide. Skills kept alive, not handed over.</p></section>
+      <section class="section"><h3>Within limits</h3><span class="who">Energy</span>
+        <p>Models sized to the job and the sun, not ever bigger for their own sake.</p></section>
+      <section class="section"><h3>Shared like code</h3><span class="who">Commons</span>
+        <p>Open weights, open data and open research, so no one company holds the keys. See <a href="foss.html">Free Open Source Software</a>.</p></section>
+    </div>
+  </section>
+
+  <!-- opened by Sources and Readings beneath the line -->
+  <section class="fw-extra" id="sources" hidden>
+    <h2 class="part">Sources</h2>
+    <h3 class="sub">Basics</h3>
+    <ul class="refs">
     <li><a href="https://en.wikipedia.org/wiki/History_of_artificial_intelligence" target="_blank" rel="noopener">History of artificial intelligence</a>
       <span>From the 1950s on.</span></li>
     <li><a href="https://www.3blue1brown.com/topics/neural-networks" target="_blank" rel="noopener">Neural networks</a>
       <span>3Blue1Brown&rsquo;s visual series. The best place to go deeper.</span></li>
-  </ul>
-  </section>
-
-  <section class="panel" id="neurons" role="tabpanel" hidden>
-  <h2 class="part" id="neurons-big">Neurons</h2>
-  <p class="part-lede">A neural network is made of tiny, simple parts, loosely inspired by brain cells. Each one does almost nothing. Billions together do a great deal.</p>
-  <h2 class="part" id="neurons-one">One neuron</h2>
-  <div class="flow"><div class="node"><b>Inputs</b>A few numbers come in</div><i></i><div class="node"><b>Weights</b>Each is multiplied by a weight: how much it matters</div><i></i><div class="node"><b>Add</b>The results are summed</div><i></i><div class="node"><b>Squash</b>A simple rule decides how strongly to fire</div><i></i><div class="node"><b>Output</b>One number goes on to the next layer</div></div>
-  <h2 class="part" id="neurons-net">A network</h2>
-  <figure class="cell">
-    <svg viewBox="0 0 640 300" role="img" aria-label="A small neural network: three inputs, two hidden layers of five, two outputs, every node joined to every node in the next layer">
-      <line x1="80" y1="80" x2="240" y2="60"/><line x1="80" y1="80" x2="240" y2="100"/><line x1="80" y1="80" x2="240" y2="140"/><line x1="80" y1="80" x2="240" y2="180"/><line x1="80" y1="80" x2="240" y2="220"/><line x1="80" y1="140" x2="240" y2="60"/><line x1="80" y1="140" x2="240" y2="100"/><line x1="80" y1="140" x2="240" y2="140"/><line x1="80" y1="140" x2="240" y2="180"/><line x1="80" y1="140" x2="240" y2="220"/><line x1="80" y1="200" x2="240" y2="60"/><line x1="80" y1="200" x2="240" y2="100"/><line x1="80" y1="200" x2="240" y2="140"/><line x1="80" y1="200" x2="240" y2="180"/><line x1="80" y1="200" x2="240" y2="220"/><line x1="240" y1="60" x2="400" y2="60"/><line x1="240" y1="60" x2="400" y2="100"/><line x1="240" y1="60" x2="400" y2="140"/><line x1="240" y1="60" x2="400" y2="180"/><line x1="240" y1="60" x2="400" y2="220"/><line x1="240" y1="100" x2="400" y2="60"/><line x1="240" y1="100" x2="400" y2="100"/><line x1="240" y1="100" x2="400" y2="140"/><line x1="240" y1="100" x2="400" y2="180"/><line x1="240" y1="100" x2="400" y2="220"/><line x1="240" y1="140" x2="400" y2="60"/><line x1="240" y1="140" x2="400" y2="100"/><line x1="240" y1="140" x2="400" y2="140"/><line x1="240" y1="140" x2="400" y2="180"/><line x1="240" y1="140" x2="400" y2="220"/><line x1="240" y1="180" x2="400" y2="60"/><line x1="240" y1="180" x2="400" y2="100"/><line x1="240" y1="180" x2="400" y2="140"/><line x1="240" y1="180" x2="400" y2="180"/><line x1="240" y1="180" x2="400" y2="220"/><line x1="240" y1="220" x2="400" y2="60"/><line x1="240" y1="220" x2="400" y2="100"/><line x1="240" y1="220" x2="400" y2="140"/><line x1="240" y1="220" x2="400" y2="180"/><line x1="240" y1="220" x2="400" y2="220"/><line x1="400" y1="60" x2="560" y2="100"/><line x1="400" y1="60" x2="560" y2="180"/><line x1="400" y1="100" x2="560" y2="100"/><line x1="400" y1="100" x2="560" y2="180"/><line x1="400" y1="140" x2="560" y2="100"/><line x1="400" y1="140" x2="560" y2="180"/><line x1="400" y1="180" x2="560" y2="100"/><line x1="400" y1="180" x2="560" y2="180"/><line x1="400" y1="220" x2="560" y2="100"/><line x1="400" y1="220" x2="560" y2="180"/>
-      <circle class="hub" cx="80" cy="80" r="10"/><circle class="hub" cx="80" cy="140" r="10"/><circle class="hub" cx="80" cy="200" r="10"/><circle class="node" cx="240" cy="60" r="10"/><circle class="node" cx="240" cy="100" r="10"/><circle class="node" cx="240" cy="140" r="10"/><circle class="node" cx="240" cy="180" r="10"/><circle class="node" cx="240" cy="220" r="10"/><circle class="node" cx="400" cy="60" r="10"/><circle class="node" cx="400" cy="100" r="10"/><circle class="node" cx="400" cy="140" r="10"/><circle class="node" cx="400" cy="180" r="10"/><circle class="node" cx="400" cy="220" r="10"/><circle class="hub" cx="560" cy="100" r="10"/><circle class="hub" cx="560" cy="180" r="10"/>
-      <text x="80" y="285" text-anchor="middle" class="dim">Input</text><text x="240" y="285" text-anchor="middle" class="dim">Hidden layer</text><text x="400" y="285" text-anchor="middle" class="dim">Hidden layer</text><text x="560" y="285" text-anchor="middle" class="dim">Output</text>
-    </svg>
-    <figcaption>Every line is a weight. Learning means adjusting them. Large models have billions to trillions of weights.</figcaption>
-  </figure>
-  <div class="together"><h3>Layers find layers of meaning</h3>
-    <p>In a network that looks at pictures, early layers come to detect edges, middle layers shapes, later layers faces or wheels. Nobody tells them to. It emerges from training.</p></div>
-  </section>
-
-  <section class="panel" id="learning" role="tabpanel" hidden>
-  <h2 class="part" id="learning-big">Learning</h2>
-  <p class="part-lede">A new network starts with random weights and guesses badly. Training nudges every weight, a tiny bit, billions of times, toward better guesses.</p>
-  <ul class="jump"><li><a href="#learning-loop">The loop</a></li><li><a href="#learning-back">Backpropagation</a></li><li><a href="#learning-hill">Walking downhill</a></li></ul>
-  <h2 class="part" id="learning-loop">The loop</h2>
-  <div class="flow"><div class="node"><b>Guess</b>Run an example through the network</div><i></i><div class="node"><b>Compare</b>Measure how wrong it was: the loss</div><i></i><div class="node"><b>Blame</b>Work backwards to find how much each weight caused the error</div><i></i><div class="node"><b>Nudge</b>Move each weight slightly to shrink the error</div><i></i><div class="node"><b>Repeat</b>Over millions of examples</div></div>
-  <h2 class="part" id="learning-back">Backpropagation</h2>
-  <div class="together"><h3>Passing the blame backwards</h3>
-    <p>The output is wrong by some amount. Backpropagation uses the chain rule from calculus to share that error back through the layers: this weight pushed the answer too high by this much, that one too low. Each weight learns which way to move. It is one clean idea that makes training deep networks possible.</p></div>
-  <h2 class="part" id="learning-hill">Walking downhill</h2>
-  <div class="cards">
-    <section class="section"><h3>The landscape</h3><span class="who">Error</span>
-      <p>Picture every possible setting of the weights as a landscape, with height as error.</p></section>
-    <section class="section"><h3>In fog</h3><span class="who">Gradient descent</span>
-      <p>You cannot see the valley, only the slope under your feet. Step downhill, again and again.</p></section>
-    <section class="section"><h3>Step size</h3><span class="who">Learning rate</span>
-      <p>Too big and you leap over the valley. Too small and you never arrive.</p></section>
-  </div>
-  <h3 class="sub">Sources</h3>
-  <ul class="refs">
+    </ul>
+    <h3 class="sub">Learning</h3>
+    <ul class="refs">
     <li><a href="https://en.wikipedia.org/wiki/Backpropagation" target="_blank" rel="noopener">Backpropagation</a>
       <span>The method and its history.</span></li>
     <li><a href="https://en.wikipedia.org/wiki/Gradient_descent" target="_blank" rel="noopener">Gradient descent</a>
       <span>Walking downhill on error.</span></li>
-  </ul>
-  </section>
-
-  <section class="panel" id="llm" role="tabpanel" hidden>
-  <h2 class="part" id="llm-big">Language models</h2>
-  <p class="part-lede">A large language model is a very big network trained on one task: given some text, predict what comes next.</p>
-  <ul class="jump"><li><a href="#llm-how">How it works</a></li><li><a href="#llm-train">How it is trained</a></li><li><a href="#llm-patterns">Patterns, not lookup</a></li></ul>
-  <h2 class="part" id="llm-how">How it works</h2>
-  <div class="flow"><div class="node"><b>Tokens</b>Text is cut into pieces: words and parts of words</div><i></i><div class="node"><b>Embeddings</b>Each piece becomes a long list of numbers; similar meanings sit close together</div><i></i><div class="node"><b>Attention</b>Layer after layer, each piece looks at all the others to decide what matters to it</div><i></i><div class="node"><b>Probabilities</b>A score for every possible next token</div><i></i><div class="node"><b>Pick one</b>Add it to the text, and go round again</div></div>
-  <div class="together"><h3>Attention</h3>
-    <p>In &ldquo;the farmer fed the goats because they were hungry&rdquo;, the word &ldquo;they&rdquo; must look back to &ldquo;goats&rdquo;, not &ldquo;farmer&rdquo;. Attention lets every word weigh every other word. Stacked dozens of times, it captures grammar, facts, style and reasoning patterns. This was the key idea of the 2017 transformer.</p></div>
-  <h2 class="part" id="llm-train">How it is trained</h2>
-  <div class="scroll"><table><thead><tr><th>Stage</th><th>What happens</th><th>Gives</th></tr></thead><tbody>
-    <tr><td>Pretraining</td><td>Predict the next token across trillions of tokens of books, websites and code</td><td>Knowledge of language and the world, but no manners</td></tr>
-    <tr><td>Fine-tuning</td><td>Learn from examples of good questions and answers</td><td>An assistant that follows instructions</td></tr>
-    <tr><td>Feedback</td><td>People, or other models, rate answers; the model learns to prefer the better ones</td><td>More helpful, more careful</td></tr>
-  </tbody></table></div>
-  <h2 class="part" id="llm-patterns">Patterns, not lookup</h2>
-  <div class="together"><h3>It does not search its memory</h3>
-    <p>There is no database of sentences inside. Everything it learned is spread across its weights as patterns: how words follow words, how arguments run, how code fits together. When it writes, it is generating the most fitting continuation of the patterns it has seen, one token at a time. That is why it can write things no one has written, and why it can state falsehoods fluently.</p></div>
-  <h3 class="sub">Sources</h3>
-  <ul class="refs">
+    </ul>
+    <h3 class="sub">Language Models</h3>
+    <ul class="refs">
     <li><a href="https://arxiv.org/abs/1706.03762" target="_blank" rel="noopener">Attention Is All You Need</a>
       <span>Vaswani and others, 2017. The transformer.</span></li>
     <li><a href="https://en.wikipedia.org/wiki/Large_language_model" target="_blank" rel="noopener">Large language model</a>
       <span>Overview.</span></li>
     <li><a href="https://bbycroft.net/llm" target="_blank" rel="noopener">LLM visualisation</a>
       <span>Brendan Bycroft&rsquo;s 3D walk-through of a small model.</span></li>
-  </ul>
-  </section>
-
-  <section class="panel" id="next" role="tabpanel" hidden>
-  <h2 class="part" id="next-big">The next word</h2>
-  <p class="part-lede">A toy version of the last step. The model has scored possible next words. Temperature decides how boldly it picks among them.</p>
-  <div class="calc ai-demo" id="tok">
-    <p class="prompt">The farmer planted the <span id="tok-out">&hellip;</span></p>
-    <div class="bars" id="tok-bars"></div>
-    <label>Temperature <b id="tok-tv">1.0</b><input type="range" id="tok-t" min="0.1" max="2" step="0.1" value="1"></label>
-    <button type="button" id="tok-go">Pick a word</button>
-  </div>
-  <div class="cards" style="margin-top:20px">
-    <section class="section"><h3>Low temperature</h3><span class="who">Safe</span>
-      <p>Almost always the likeliest word. Predictable, sometimes dull.</p></section>
-    <section class="section"><h3>High temperature</h3><span class="who">Bold</span>
-      <p>Unlikely words get a real chance. Creative, sometimes nonsense.</p></section>
-    <section class="section"><h3>Over and over</h3><span class="who">A whole answer</span>
-      <p>A long reply is this step repeated thousands of times, each word chosen in the light of all before it.</p></section>
-  </div>
-  </section>
-
-  <section class="panel" id="honest" role="tabpanel" hidden>
-  <h2 class="part" id="honest-big">An honest look</h2>
-  <p class="part-lede">Remarkable tools, real costs, and open questions.</p>
-  <h2 class="part" id="honest-mind">Does it understand?</h2>
-  <div class="together"><h3>Still argued</h3>
-    <p>Some researchers call language models &ldquo;stochastic parrots&rdquo;: stitching together patterns with no grasp of meaning. Others point to studies where models build internal maps of what they read, such as the state of a board game they were never shown. Most likely the truth is in between, and the word &ldquo;understand&rdquo; needs new care.</p></div>
-  <h2 class="part" id="honest-costs">The costs</h2>
-  <div class="scroll"><table><thead><tr><th>Cost</th><th>What</th></tr></thead><tbody>
-    <tr><td>Made-up facts</td><td>Fluent, confident and wrong. Check anything that matters</td></tr>
-    <tr><td>Bias</td><td>It learns the slants of its training text</td></tr>
-    <tr><td>Energy and water</td><td>The IEA expects data centre electricity use to roughly double by 2030, with AI the main driver</td></tr>
-    <tr><td>Work</td><td>Some jobs change, some vanish, some new ones appear</td></tr>
-    <tr><td>Consent</td><td>Trained on the work of writers and artists, mostly without asking; many lawsuits are under way</td></tr>
-    <tr><td>Power</td><td>The largest models are held by a few companies and states</td></tr>
-    <tr><td>Thinking</td><td>Easy answers can weaken the skills they replace</td></tr>
-  </tbody></table></div>
-  <h3 class="sub">Sources</h3>
-  <ul class="refs">
+    </ul>
+    <h3 class="sub">An Honest Look</h3>
+    <ul class="refs">
     <li><a href="https://dl.acm.org/doi/10.1145/3442188.3445922" target="_blank" rel="noopener">On the Dangers of Stochastic Parrots</a>
       <span>Bender, Gebru and others, 2021.</span></li>
     <li><a href="https://arxiv.org/abs/2210.13382" target="_blank" rel="noopener">Emergent World Representations</a>
       <span>Li and others: a model that learned the board of Othello.</span></li>
     <li><a href="https://www.iea.org/reports/energy-and-ai" target="_blank" rel="noopener">Energy and AI</a>
       <span>International Energy Agency, 2025.</span></li>
-  </ul>
-  </section>
-
-  <section class="panel" id="using" role="tabpanel" hidden>
-  <h2 class="part" id="using-big">Using it well</h2>
-  <p class="part-lede">A brilliant, tireless assistant that sometimes makes things up. Treat it that way.</p>
-  <div class="cards">
-    <section class="section"><h3>Think first</h3><span class="who">Your mind</span>
-      <p>Draft your own idea, then ask. Use it to sharpen thinking, not skip it.</p></section>
-    <section class="section"><h3>Check</h3><span class="who">Facts</span>
-      <p>Ask for sources and open them. Never trust a number you did not verify.</p></section>
-    <section class="section"><h3>Guard secrets</h3><span class="who">Privacy</span>
-      <p>What you paste may be stored and read. See <a href="privacy.html">Privacy</a>.</p></section>
-    <section class="section"><h3>Run it yourself</h3><span class="who">Local</span>
-      <p>Open-weight models such as Llama, Mistral, Qwen and DeepSeek run on your own computer with tools like Ollama or llama.cpp. Nothing leaves the room.</p></section>
-  </div>
-  <h3 class="sub">Sources</h3>
-  <ul class="refs">
+    </ul>
+    <h3 class="sub">Using It Well</h3>
+    <ul class="refs">
     <li><a href="https://ollama.com/" target="_blank" rel="noopener">Ollama</a>
       <span>Run open models locally.</span></li>
     <li><a href="https://github.com/ggml-org/llama.cpp" target="_blank" rel="noopener">llama.cpp</a>
       <span>Open source engine for local models.</span></li>
-  </ul>
+    </ul>
   </section>
-
-  <section class="panel" id="vision" role="tabpanel" hidden>
-  <h2 class="part" id="vision-big">Vision</h2>
-  <p class="part-lede">AI in the oceanic circle: small, open and local, serving people and places rather than gathering them up.</p>
-  <div class="cards">
-    <section class="section"><h3>A village model</h3><span class="who">Local</span>
-      <p>An open model on a solar-powered server, owned by the community, answering in the local language, with no data leaving the valley.</p></section>
-    <section class="section"><h3>Knowledge on tap</h3><span class="who">Learning</span>
-      <p>A patient tutor for every child, a guide for every farmer and builder, a first opinion before the clinic: always pointing back to people and sources.</p></section>
-    <section class="section"><h3>Tools, not masters</h3><span class="who">Judgement</span>
-      <p>Machines draft, humans decide. Skills kept alive, not handed over.</p></section>
-    <section class="section"><h3>Within limits</h3><span class="who">Energy</span>
-      <p>Models sized to the job and the sun, not ever bigger for their own sake.</p></section>
-    <section class="section"><h3>Shared like code</h3><span class="who">Commons</span>
-      <p>Open weights, open data and open research, so no one company holds the keys. See <a href="foss.html">Free Open Source Software</a>.</p></section>
-  </div>
+  <section class="fw-extra" id="further-reading" hidden>
+    <h2 class="part">Readings</h2>
+    <ul class="refs">
+      <li><a href="https://openlibrary.org/works/OL20666330W" target="_blank" rel="noopener"><em>Artificial Intelligence: A Guide for Thinking Humans</em></a>
+        <span>Melanie Mitchell, 2019. What these systems can and cannot do, from a researcher in the field.</span></li>
+      <li><a href="https://openlibrary.org/works/OL20781447W" target="_blank" rel="noopener"><em>The Alignment Problem</em></a>
+        <span>Brian Christian, 2020. Teaching machines what we value, and how it goes wrong.</span></li>
+    </ul>
   </section>
 </main>
 <footer class="wrap"><a href="../index.html" aria-label="Back to home">&larr; <svg class="sun-mark" viewBox="0 0 20 20" width="1em" height="1em" aria-hidden="true" style="width:2.2em;height:2.2em;vertical-align:-.75em;overflow:visible"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="10" cy="10" r="2.6" fill="currentColor"/></svg></a></footer>
-<script src="../self-work/body/tabs.js"></script>
+<script src="../self-work/body/fw-tabs.js"></script>
 <script>
 /* A toy next-word step: fixed scores, softmax at a chosen temperature, then a weighted pick */
 (() => {

@@ -7,6 +7,7 @@
 <link rel="stylesheet" href="../infra/subpage.css?v=6">
 <script src="../infra/nav.js?v=55" defer></script>
 <link rel="stylesheet" href="../self-work/body/body.css">
+<link rel="stylesheet" href="../self-work/body/fw.css?v=2">
 <link rel="stylesheet" href="tech.css">
 <style>.halo{paint-order:stroke;stroke:#111114;stroke-width:6px;stroke-linejoin:round}</style>
 </head>
@@ -17,164 +18,251 @@
   <p class="lede">In nature there is no waste: what one thing leaves, another eats. An economy can work the same way.</p>
 </header>
 <main class="wrap">
-  <div class="tabs" role="tablist" aria-label="Circular Economy">
-    <button type="button" role="tab" data-view="basics" aria-controls="basics">Basics</button>
-    <button type="button" role="tab" data-view="loops" aria-controls="loops">The Loops</button>
-    <button type="button" role="tab" data-view="food" aria-controls="food">Waste as Food</button>
-    <button type="button" role="tab" data-view="works" aria-controls="works">What Works</button>
-    <button type="button" role="tab" data-view="fails" aria-controls="fails">What Fails</button>
-    <span class="row" role="presentation"></span>
-    <button type="button" role="tab" data-view="try" aria-controls="try">Try a Loop</button>
-    <button type="button" role="tab" data-view="takes" aria-controls="takes">What It Takes</button>
-    <button type="button" role="tab" data-view="home" aria-controls="home">At Home</button>
-    <button type="button" role="tab" data-view="vision" aria-controls="vision">Vision</button>
+  <div class="fw-tabs fw-line fw-below" aria-label="Circular Economy">
+    <button type="button" class="fw-side" data-extra="sources" aria-pressed="false">Sources</button>
+    <div class="fw-mid" role="tablist" aria-label="Circular Economy">
+      <button type="button" role="tab" data-fw="basics" aria-controls="basics">Basics</button>
+      <button type="button" role="tab" data-fw="the-loops" aria-controls="the-loops">The Loops</button>
+      <button type="button" role="tab" data-fw="in-practice" aria-controls="in-practice">In Practice</button>
+      <button type="button" role="tab" data-fw="vision" aria-controls="vision">Vision</button>
+    </div>
+    <button type="button" class="fw-side" data-extra="further-reading" aria-pressed="false">Readings</button>
   </div>
 
-  <section class="panel" id="basics" role="tabpanel">
-  <h2 class="part" id="basics-big">Basics</h2>
-  <p class="part-lede">Most of the economy runs in a straight line: take, make, use, throw away. A circular economy bends the line into loops, so what is left over becomes the input for something else.</p>
-  <figure class="cell">
-    <svg viewBox="0 0 640 340" role="img" aria-label="Top: a straight line from take to make to use to waste. Bottom: a loop from make to use to repair and reuse to recover and back to make.">
-      <defs><marker id="ce-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:#8193d0"/></marker></defs>
-      <text x="320" y="22" text-anchor="middle" class="head">Linear</text>
-      <rect class="faint" x="20" y="40" width="120" height="40"/><text x="80" y="66" text-anchor="middle">Take</text>
-      <rect class="faint" x="180" y="40" width="120" height="40"/><text x="240" y="66" text-anchor="middle">Make</text>
-      <rect class="faint" x="340" y="40" width="120" height="40"/><text x="400" y="66" text-anchor="middle">Use</text>
-      <rect x="500" y="40" width="120" height="40" style="fill:none;stroke:#d9785f;stroke-width:1.5"/><text x="560" y="66" text-anchor="middle" style="fill:#d9785f">Waste</text>
-      <line x1="140" y1="60" x2="176" y2="60" marker-end="url(#ce-a)"/><line x1="300" y1="60" x2="336" y2="60" marker-end="url(#ce-a)"/><line x1="460" y1="60" x2="496" y2="60" marker-end="url(#ce-a)"/>
-      <text x="320" y="135" text-anchor="middle" class="head">Circular</text>
-      <path d="M320 165 A65 65 0 0 1 385 230" class="wire" style="stroke:#8193d0;stroke-opacity:.9" marker-end="url(#ce-a)"/>
-      <path d="M385 230 A65 65 0 0 1 320 295" class="wire" style="stroke:#8193d0;stroke-opacity:.9" marker-end="url(#ce-a)"/>
-      <path d="M320 295 A65 65 0 0 1 255 230" class="wire" style="stroke:#8193d0;stroke-opacity:.9" marker-end="url(#ce-a)"/>
-      <path d="M255 230 A65 65 0 0 1 320 165" class="wire" style="stroke:#8193d0;stroke-opacity:.9" marker-end="url(#ce-a)"/>
-      <text x="320" y="156" text-anchor="middle">Make</text>
-      <text x="397" y="235">Use</text>
-      <text x="320" y="324" text-anchor="middle">Repair, share, reuse</text>
-      <text x="243" y="235" text-anchor="end">Recover</text>
-    </svg>
-    <figcaption>In the loop, the end of one use is the start of the next.</figcaption>
-  </figure>
-  <div class="cards">
-    <section class="section"><h3>How far we are</h3><span class="who">6.9%</span>
-      <p>Of the 106 billion tonnes of materials the world uses each year, only 6.9% come from recycled sources, and the share is falling as use grows (Circularity Gap Report, 2025).</p></section>
-    <section class="section"><h3>Three principles</h3><span class="who">By design</span>
-      <p>Design out waste and pollution. Keep products and materials in use at their highest value. Regenerate nature.</p></section>
-    <section class="section"><h3>Older than the name</h3><span class="who">Mottainai</span>
-      <p>Japanese has a word for regret at waste. Most villages in history were circular because they had to be: mending, handing down, composting.</p></section>
-  </div>
-  <h3 class="sub">Sources</h3>
-  <ul class="refs">
+  <section class="fw" id="basics" role="tabpanel">
+    <h2 class="part" id="basics-big">Basics</h2>
+    <p class="part-lede">Most of the economy runs in a straight line: take, make, use, throw away. A circular economy bends the line into loops, so what is left over becomes the input for something else.</p>
+    <figure class="cell">
+      <svg viewBox="0 0 640 340" role="img" aria-label="Top: a straight line from take to make to use to waste. Bottom: a loop from make to use to repair and reuse to recover and back to make.">
+        <defs><marker id="ce-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:#8193d0"/></marker></defs>
+        <text x="320" y="22" text-anchor="middle" class="head">Linear</text>
+        <rect class="faint" x="20" y="40" width="120" height="40"/><text x="80" y="66" text-anchor="middle">Take</text>
+        <rect class="faint" x="180" y="40" width="120" height="40"/><text x="240" y="66" text-anchor="middle">Make</text>
+        <rect class="faint" x="340" y="40" width="120" height="40"/><text x="400" y="66" text-anchor="middle">Use</text>
+        <rect x="500" y="40" width="120" height="40" style="fill:none;stroke:#d9785f;stroke-width:1.5"/><text x="560" y="66" text-anchor="middle" style="fill:#d9785f">Waste</text>
+        <line x1="140" y1="60" x2="176" y2="60" marker-end="url(#ce-a)"/><line x1="300" y1="60" x2="336" y2="60" marker-end="url(#ce-a)"/><line x1="460" y1="60" x2="496" y2="60" marker-end="url(#ce-a)"/>
+        <text x="320" y="135" text-anchor="middle" class="head">Circular</text>
+        <path d="M320 165 A65 65 0 0 1 385 230" class="wire" style="stroke:#8193d0;stroke-opacity:.9" marker-end="url(#ce-a)"/>
+        <path d="M385 230 A65 65 0 0 1 320 295" class="wire" style="stroke:#8193d0;stroke-opacity:.9" marker-end="url(#ce-a)"/>
+        <path d="M320 295 A65 65 0 0 1 255 230" class="wire" style="stroke:#8193d0;stroke-opacity:.9" marker-end="url(#ce-a)"/>
+        <path d="M255 230 A65 65 0 0 1 320 165" class="wire" style="stroke:#8193d0;stroke-opacity:.9" marker-end="url(#ce-a)"/>
+        <text x="320" y="156" text-anchor="middle">Make</text>
+        <text x="397" y="235">Use</text>
+        <text x="320" y="324" text-anchor="middle">Repair, share, reuse</text>
+        <text x="243" y="235" text-anchor="end">Recover</text>
+      </svg>
+      <figcaption>In the loop, the end of one use is the start of the next.</figcaption>
+    </figure>
+    <div class="cards">
+      <section class="section"><h3>How far we are</h3><span class="who">6.9%</span>
+        <p>Of the 106 billion tonnes of materials the world uses each year, only 6.9% come from recycled sources, and the share is falling as use grows (Circularity Gap Report, 2025).</p></section>
+      <section class="section"><h3>Three principles</h3><span class="who">By design</span>
+        <p>Design out waste and pollution. Keep products and materials in use at their highest value. Regenerate nature.</p></section>
+      <section class="section"><h3>Older than the name</h3><span class="who">Mottainai</span>
+        <p>Japanese has a word for regret at waste. Most villages in history were circular because they had to be: mending, handing down, composting.</p></section>
+    </div>
+  </section>
+
+  <section class="fw" id="the-loops" role="tabpanel" hidden>
+    <div class="tabs" role="tablist" aria-label="The Loops">
+      <button type="button" role="tab" data-view="loops" aria-controls="loops">The Loops</button>
+      <button type="button" role="tab" data-view="food" aria-controls="food">Waste as Food</button>
+      <button type="button" role="tab" data-view="try" aria-controls="try">Try a Loop</button>
+    </div>
+    <section class="panel" id="loops" role="tabpanel">
+      <h2 class="part" id="loops-big">The loops</h2>
+      <p class="part-lede">There are two kinds of stuff. Biological materials, like food, wood and cotton, can go back to the earth. Technical materials, like metals and plastics, cannot, so they should stay in use.</p>
+      <figure class="cell">
+        <svg viewBox="0 0 640 340" role="img" aria-label="A butterfly diagram. In the centre, a column from materials to parts to product to user. On the left, biological loops: cascade into other uses, then compost back into soil. On the right, technical loops of growing size: share, reuse and repair, remake, recycle. The smaller the loop, the more value is kept.">
+          <defs><marker id="bf-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:#8193d0"/></marker>
+          <marker id="bf-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:#d1a24e"/></marker></defs>
+          <text x="20" y="24" class="dim">Biological</text><text x="620" y="24" text-anchor="end" class="dim">Technical</text>
+          <path d="M265 285 C 165 285, 165 185, 265 185" fill="none" stroke="#d1a24e" stroke-width="2" marker-end="url(#bf-g)"/>
+          <path d="M265 295 C 40 295, 40 55, 265 55" fill="none" stroke="#d1a24e" stroke-width="2" marker-end="url(#bf-g)"/>
+          <path d="M375 298 C 435 298, 435 274, 377 274" fill="none" stroke="#8193d0" stroke-width="2" marker-end="url(#bf-a)"/>
+          <path d="M375 286 C 465 286, 465 185, 375 185" fill="none" stroke="#8193d0" stroke-width="2" marker-end="url(#bf-a)"/>
+          <path d="M375 292 C 515 292, 515 120, 375 120" fill="none" stroke="#8193d0" stroke-width="2" marker-end="url(#bf-a)"/>
+          <path d="M375 298 C 600 298, 600 55, 375 55" fill="none" stroke="#8193d0" stroke-width="2" marker-end="url(#bf-a)"/>
+          <rect class="box" x="265" y="38" width="110" height="34"/><text x="320" y="60" text-anchor="middle">Materials</text>
+          <rect class="box" x="265" y="103" width="110" height="34"/><text x="320" y="125" text-anchor="middle">Parts</text>
+          <rect class="box" x="265" y="168" width="110" height="34"/><text x="320" y="190" text-anchor="middle">Product</text>
+          <rect class="box" x="265" y="268" width="110" height="34"/><text x="320" y="290" text-anchor="middle">User</text>
+          <line x1="320" y1="72" x2="320" y2="103"/><line x1="320" y1="137" x2="320" y2="168"/><line x1="320" y1="202" x2="320" y2="268"/>
+          <text x="196" y="240" text-anchor="middle" class="halo">Cascade</text>
+          <text x="96" y="180" text-anchor="middle" class="halo">Compost</text>
+          <text x="440" y="316" class="halo">Share</text>
+          <text x="442" y="200" class="halo">Reuse</text>
+          <text x="480" y="160" class="halo">Remake</text>
+          <text x="548" y="120" class="halo">Recycle</text>
+          <text x="320" y="330" text-anchor="middle" class="dim">The tighter the loop, the more value and energy is kept</text>
+        </svg>
+        <figcaption>After the Ellen MacArthur Foundation&rsquo;s &ldquo;butterfly&rdquo; diagram. Recycling is the outer loop: the last resort, not the first.</figcaption>
+      </figure>
+      <div class="scroll"><table><thead><tr><th>Loop</th><th>What it means</th><th>Example</th></tr></thead><tbody>
+        <tr><td>Share</td><td>More people use one thing</td><td>A tool library: one drill for a whole street</td></tr>
+        <tr><td>Maintain, repair, reuse</td><td>Keep it going as it is</td><td>Repair caf&eacute;s; second-hand clothes</td></tr>
+        <tr><td>Refurbish, remanufacture</td><td>Rebuild it to as-new</td><td>Rebuilt engines and phones</td></tr>
+        <tr><td>Recycle</td><td>Melt or shred it into raw material</td><td>Glass, metal, paper</td></tr>
+        <tr><td>Cascade</td><td>Use biological material again in a lower form</td><td>Timber to board to fuel; food waste to animal feed</td></tr>
+        <tr><td>Compost and digest</td><td>Return nutrients to the soil, and make gas</td><td>See <a href="../ground-work/food.html">Food</a> and <a href="../ground-work/water.html">Water</a></td></tr>
+      </tbody></table></div>
+    </section>
+    <section class="panel" id="food" role="tabpanel" hidden>
+      <h2 class="part" id="food-big">Waste as food</h2>
+      <p class="part-lede">In Kalundborg, Denmark, neighbouring firms have traded leftovers since the 1970s. One plant&rsquo;s waste is another&rsquo;s raw material.</p>
+      <figure class="cell">
+        <svg viewBox="0 0 640 310" role="img" aria-label="Kalundborg: a power station in the middle sends steam to a pharmaceutical plant and an oil refinery, heat to the town, gypsum to a plasterboard factory and ash to cement makers. The refinery sends used water back. The pharmaceutical plant sends yeast to farms as pig feed.">
+          <defs><marker id="ka-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:#b9b4a8"/></marker></defs>
+          <line x1="320" y1="135" x2="320" y2="62" marker-end="url(#ka-a)"/>
+          <line x1="405" y1="145" x2="480" y2="112" marker-end="url(#ka-a)"/>
+          <line x1="405" y1="168" x2="480" y2="202" marker-end="url(#ka-a)"/>
+          <line x1="320" y1="175" x2="320" y2="248" marker-end="url(#ka-a)"/>
+          <line x1="235" y1="168" x2="162" y2="202" marker-end="url(#ka-a)"/>
+          <line x1="250" y1="45" x2="170" y2="80" marker-end="url(#ka-a)"/>
+          <rect x="235" y="135" width="170" height="40" style="fill:rgba(209,162,78,.18);stroke:#d1a24e;stroke-width:1.5"/><text x="320" y="160" text-anchor="middle">Power station</text>
+          <rect class="box" x="250" y="25" width="140" height="36"/><text x="320" y="48" text-anchor="middle">Pharma plant</text>
+          <rect class="box" x="480" y="80" width="140" height="36"/><text x="550" y="103" text-anchor="middle">Refinery</text>
+          <rect class="box" x="480" y="195" width="140" height="36"/><text x="550" y="218" text-anchor="middle">Plasterboard</text>
+          <rect class="box" x="250" y="250" width="140" height="36"/><text x="320" y="273" text-anchor="middle">Cement, roads</text>
+          <rect class="box" x="20" y="195" width="140" height="36"/><text x="90" y="218" text-anchor="middle">Town</text>
+          <rect class="box" x="20" y="80" width="140" height="36"/><text x="90" y="103" text-anchor="middle">Farms</text>
+          <text x="328" y="105" class="dim halo">steam</text>
+          <text x="440" y="118" text-anchor="middle" class="dim halo">steam</text>
+          <text x="440" y="200" text-anchor="middle" class="dim halo">gypsum</text>
+          <text x="328" y="220" class="dim halo">ash</text>
+          <text x="200" y="200" text-anchor="middle" class="dim halo">heat</text>
+          <text x="210" y="56" text-anchor="middle" class="dim halo">yeast feed</text>
+        </svg>
+        <figcaption>Simplified. Today the Symbiosis links around twenty partners and reports savings of hundreds of thousands of tonnes of CO&#8322; a year.</figcaption>
+      </figure>
+      <div class="together"><h3>Grown, not planned</h3>
+        <p>Kalundborg began with neighbours making deals to save money, not with a master plan. Many eco-industrial parks designed from scratch since have struggled. Trust and nearness came first.</p></div>
+    </section>
+    <section class="panel" id="try" role="tabpanel" hidden>
+      <h2 class="part" id="try-big">Try a loop</h2>
+      <p class="part-lede">Each time a material goes round, some is lost. How much comes back decides how many times it can serve.</p>
+      <div class="calc">
+        <div class="picks" id="lp-picks">
+          <button type="button" data-r="9">Plastic, worldwide: 9%</button>
+          <button type="button" data-r="50">Half back: 50%</button>
+          <button type="button" data-r="90">Good recycling: 90%</button>
+          <button type="button" data-r="98">German bottles: 98%</button>
+        </div>
+        <label>Comes back each time: <b id="lp-rv"></b><input type="range" id="lp-r" min="0" max="99" step="1" value="50"></label>
+        <svg id="lp-svg" viewBox="0 0 640 200" role="img" aria-label="Share of the original material still in use after each loop"></svg>
+        <output id="lp-out"></output>
+      </div>
+      <div class="together"><h3>What you just saw</h3>
+        <p>Going from 90% to 98% back does not add a little; it multiplies the uses five times. That is why the last few percent, and the tightest loops, matter most.</p></div>
+    </section>
+  </section>
+
+  <section class="fw" id="in-practice" role="tabpanel" hidden>
+    <div class="tabs" role="tablist" aria-label="In Practice">
+      <button type="button" role="tab" data-view="works" aria-controls="works">What Works</button>
+      <button type="button" role="tab" data-view="fails" aria-controls="fails">What Fails</button>
+      <button type="button" role="tab" data-view="takes" aria-controls="takes">What It Takes</button>
+      <button type="button" role="tab" data-view="home" aria-controls="home">At Home</button>
+    </div>
+    <section class="panel" id="works" role="tabpanel">
+      <h2 class="part" id="works-big">What works</h2>
+      <p class="part-lede">The successes share a pattern: a clear incentive, a simple system, and people close enough to trust each other.</p>
+      <div class="cards">
+        <section class="section"><h3>Bottle deposits</h3><span class="who">Germany</span>
+          <p>A 25 cent deposit on drink containers brings about 98% of them back. Money makes the loop worth closing.</p></section>
+        <section class="section"><h3>Repair caf&eacute;s</h3><span class="who">Since 2009</span>
+          <p>Begun by Martine Postma in Amsterdam: volunteers fix what neighbours bring. About 3,800 now, in more than 40 countries.</p></section>
+        <section class="section"><h3>Kamikatsu</h3><span class="who">Japan</span>
+          <p>A mountain village sorting its waste into 45 categories, recycling about 80%, with a shop where residents leave and take things for free.</p></section>
+        <section class="section"><h3>Remanufacturing</h3><span class="who">Industry</span>
+          <p>Firms like Caterpillar take back worn engine parts and rebuild them to as-new, for a fraction of the material and energy.</p></section>
+        <section class="section"><h3>Light as a service</h3><span class="who">Schiphol</span>
+          <p>Amsterdam&rsquo;s airport pays for light, not lamps. The maker owns the fittings, so it builds them to last and takes them back.</p></section>
+        <section class="section"><h3>Repairable phones</h3><span class="who">Fairphone</span>
+          <p>A phone you can open with a screwdriver, with parts sold for years. Europe&rsquo;s right-to-repair law of 2024 pushes others the same way.</p></section>
+      </div>
+    </section>
+    <section class="panel" id="fails" role="tabpanel" hidden>
+      <h2 class="part" id="fails-big">What fails</h2>
+      <p class="part-lede">&ldquo;Circular&rdquo; is easy to print on a label. These show where the loop breaks.</p>
+      <div class="scroll"><table><thead><tr><th>Promise</th><th>What happened</th></tr></thead><tbody>
+        <tr><td>Plastic recycling</td><td>Only about 9% of plastic waste worldwide is recycled; the rest is burned, buried or leaks out (OECD, 2022)</td></tr>
+        <tr><td>Shipping it away</td><td>Rich countries sent their recycling to China until it refused in 2018. Much then went to poorer countries with fewer rules</td></tr>
+        <tr><td>Clothes take-back</td><td>Less than 1% of the material used for clothes is recycled into new clothes. Ghana&rsquo;s Kantamanto market receives about 15 million used garments a week; around 40% leave as waste</td></tr>
+        <tr><td>&ldquo;Biodegradable&rdquo; plastic</td><td>Most needs an industrial composter and lasts for years in soil or sea</td></tr>
+        <tr><td>Burning for energy</td><td>Incinerators need a steady stream of waste for decades, which can work against cutting it</td></tr>
+        <tr><td>More recycling, more use</td><td>Recycled tonnes are rising, but total use is rising faster, so the world grows less circular</td></tr>
+      </tbody></table></div>
+      <div class="together"><h3>The lesson</h3>
+        <p>Recycling cannot keep up with endless growth in stuff. The loops that work are the small ones: use less, use longer, share, repair. Recycling is the last loop, not the plan.</p></div>
+    </section>
+    <section class="panel" id="takes" role="tabpanel" hidden>
+      <h2 class="part" id="takes-big">What it takes</h2>
+      <div class="flow"><div class="node"><b>Design</b>Made to come apart: screws not glue, one material not ten, parts that are labelled</div><i></i><div class="node"><b>Ownership</b>Sell use, not things, so makers profit from durability</div><i></i><div class="node"><b>Return</b>Deposits and take-back, so it is easy and worth bringing back</div><i></i><div class="node"><b>Skills</b>Repairers, sorters and makers nearby, and the right to fix what you own</div><i></i><div class="node"><b>Rules</b>Makers pay for what they leave behind; true costs in prices</div></div>
+      <div class="cards">
+        <section class="section"><h3>Energy</h3><span class="who">Not free</span>
+          <p>Every loop takes energy. Circular only helps if that energy is clean and the loop is short.</p></section>
+        <section class="section"><h3>Nearness</h3><span class="who">Short loops</span>
+          <p>Loops close best within a town or region, where people know where things go.</p></section>
+        <section class="section"><h3>Less</h3><span class="who">Sufficiency</span>
+          <p>The biggest gain is needing less in the first place. See <a href="../ground-work/modest-living.html">Modest Living</a>.</p></section>
+      </div>
+    </section>
+    <section class="panel" id="home" role="tabpanel" hidden>
+      <h2 class="part" id="home-big">At home and in the village</h2>
+      <div class="scroll"><table><thead><tr><th>Waste</th><th>Becomes</th></tr></thead><tbody>
+        <tr><td>Kitchen scraps</td><td>Compost, worm castings, chicken feed</td></tr>
+        <tr><td>Human waste</td><td>Safe compost and biogas. See <a href="../ground-work/water.html">Water</a></td></tr>
+        <tr><td>Greywater</td><td>Irrigation for trees</td></tr>
+        <tr><td>Clothes</td><td>Mended, handed down, then rags, then compost if natural fibre</td></tr>
+        <tr><td>Broken tools</td><td>Repaired at a shared workshop. See <a href="../ground-work/village-design.html">Village Design</a></td></tr>
+        <tr><td>Building waste</td><td>Reclaimed timber, rubble foundations, earth back to earth. See <a href="../ground-work/materials.html">Materials</a></td></tr>
+        <tr><td>Things you no longer need</td><td>Gifts to neighbours. See <a href="post-money.html#gift">Gift Economies</a></td></tr>
+      </tbody></table></div>
+    </section>
+  </section>
+
+  <section class="fw" id="vision" role="tabpanel" hidden>
+    <h2 class="part" id="vision-big">Vision</h2>
+    <p class="part-lede">A village where the word &ldquo;rubbish&rdquo; falls out of use, because everything has somewhere to go.</p>
+    <div class="cards four">
+      <section class="section"><h3>Every output an input</h3><span class="who">Design</span>
+        <p>Plan homes, farms and workshops together, so one&rsquo;s leftovers feed another, like Kalundborg at village scale.</p></section>
+      <section class="section"><h3>Libraries of things</h3><span class="who">Share</span>
+        <p>Tools, toys, camping gear and kitchen machines borrowed, not bought.</p></section>
+      <section class="section"><h3>Makers who answer</h3><span class="who">Responsibility</span>
+        <p>Whoever makes a thing takes it back. Durability becomes good business.</p></section>
+      <section class="section"><h3>Soil as the end</h3><span class="who">Return</span>
+        <p>Choose natural materials where you can, so the last loop goes back to the land. See <a href="../ground-work/regeneration.html">Regeneration</a>.</p></section>
+    </div>
+  </section>
+
+  <!-- opened by Sources and Readings beneath the line -->
+  <section class="fw-extra" id="sources" hidden>
+    <h2 class="part">Sources</h2>
+    <h3 class="sub">Basics</h3>
+    <ul class="refs">
     <li><a href="https://circularity-gap.world/updates-collection/global-circularity-rate-fell-to-6-9---despite-growing-recycling" target="_blank" rel="noopener">Circularity Gap Report 2025</a>
       <span>Circle Economy and Deloitte.</span></li>
     <li><a href="https://www.ellenmacarthurfoundation.org/topics/circular-economy-introduction/overview" target="_blank" rel="noopener">What is a circular economy?</a>
       <span>Ellen MacArthur Foundation.</span></li>
-  </ul>
-  </section>
-
-  <section class="panel" id="loops" role="tabpanel" hidden>
-  <h2 class="part" id="loops-big">The loops</h2>
-  <p class="part-lede">There are two kinds of stuff. Biological materials, like food, wood and cotton, can go back to the earth. Technical materials, like metals and plastics, cannot, so they should stay in use.</p>
-  <figure class="cell">
-    <svg viewBox="0 0 640 340" role="img" aria-label="A butterfly diagram. In the centre, a column from materials to parts to product to user. On the left, biological loops: cascade into other uses, then compost back into soil. On the right, technical loops of growing size: share, reuse and repair, remake, recycle. The smaller the loop, the more value is kept.">
-      <defs><marker id="bf-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:#8193d0"/></marker>
-      <marker id="bf-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:#d1a24e"/></marker></defs>
-      <text x="20" y="24" class="dim">Biological</text><text x="620" y="24" text-anchor="end" class="dim">Technical</text>
-      <path d="M265 285 C 165 285, 165 185, 265 185" fill="none" stroke="#d1a24e" stroke-width="2" marker-end="url(#bf-g)"/>
-      <path d="M265 295 C 40 295, 40 55, 265 55" fill="none" stroke="#d1a24e" stroke-width="2" marker-end="url(#bf-g)"/>
-      <path d="M375 298 C 435 298, 435 274, 377 274" fill="none" stroke="#8193d0" stroke-width="2" marker-end="url(#bf-a)"/>
-      <path d="M375 286 C 465 286, 465 185, 375 185" fill="none" stroke="#8193d0" stroke-width="2" marker-end="url(#bf-a)"/>
-      <path d="M375 292 C 515 292, 515 120, 375 120" fill="none" stroke="#8193d0" stroke-width="2" marker-end="url(#bf-a)"/>
-      <path d="M375 298 C 600 298, 600 55, 375 55" fill="none" stroke="#8193d0" stroke-width="2" marker-end="url(#bf-a)"/>
-      <rect class="box" x="265" y="38" width="110" height="34"/><text x="320" y="60" text-anchor="middle">Materials</text>
-      <rect class="box" x="265" y="103" width="110" height="34"/><text x="320" y="125" text-anchor="middle">Parts</text>
-      <rect class="box" x="265" y="168" width="110" height="34"/><text x="320" y="190" text-anchor="middle">Product</text>
-      <rect class="box" x="265" y="268" width="110" height="34"/><text x="320" y="290" text-anchor="middle">User</text>
-      <line x1="320" y1="72" x2="320" y2="103"/><line x1="320" y1="137" x2="320" y2="168"/><line x1="320" y1="202" x2="320" y2="268"/>
-      <text x="196" y="240" text-anchor="middle" class="halo">Cascade</text>
-      <text x="96" y="180" text-anchor="middle" class="halo">Compost</text>
-      <text x="440" y="316" class="halo">Share</text>
-      <text x="442" y="200" class="halo">Reuse</text>
-      <text x="480" y="160" class="halo">Remake</text>
-      <text x="548" y="120" class="halo">Recycle</text>
-      <text x="320" y="330" text-anchor="middle" class="dim">The tighter the loop, the more value and energy is kept</text>
-    </svg>
-    <figcaption>After the Ellen MacArthur Foundation&rsquo;s &ldquo;butterfly&rdquo; diagram. Recycling is the outer loop: the last resort, not the first.</figcaption>
-  </figure>
-  <div class="scroll"><table><thead><tr><th>Loop</th><th>What it means</th><th>Example</th></tr></thead><tbody>
-    <tr><td>Share</td><td>More people use one thing</td><td>A tool library: one drill for a whole street</td></tr>
-    <tr><td>Maintain, repair, reuse</td><td>Keep it going as it is</td><td>Repair caf&eacute;s; second-hand clothes</td></tr>
-    <tr><td>Refurbish, remanufacture</td><td>Rebuild it to as-new</td><td>Rebuilt engines and phones</td></tr>
-    <tr><td>Recycle</td><td>Melt or shred it into raw material</td><td>Glass, metal, paper</td></tr>
-    <tr><td>Cascade</td><td>Use biological material again in a lower form</td><td>Timber to board to fuel; food waste to animal feed</td></tr>
-    <tr><td>Compost and digest</td><td>Return nutrients to the soil, and make gas</td><td>See <a href="../ground-work/food.html">Food</a> and <a href="../ground-work/water.html">Water</a></td></tr>
-  </tbody></table></div>
-  <h3 class="sub">Sources</h3>
-  <ul class="refs">
+    </ul>
+    <h3 class="sub">The Loops</h3>
+    <ul class="refs">
     <li><a href="https://www.ellenmacarthurfoundation.org/circular-economy-diagram" target="_blank" rel="noopener">The butterfly diagram</a>
       <span>Ellen MacArthur Foundation.</span></li>
     <li><a href="https://en.wikipedia.org/wiki/Cradle_to_Cradle:_Remaking_the_Way_We_Make_Things" target="_blank" rel="noopener">Cradle to Cradle</a>
       <span>McDonough and Braungart, 2002: &ldquo;waste equals food&rdquo;.</span></li>
-  </ul>
-  </section>
-
-  <section class="panel" id="food" role="tabpanel" hidden>
-  <h2 class="part" id="food-big">Waste as food</h2>
-  <p class="part-lede">In Kalundborg, Denmark, neighbouring firms have traded leftovers since the 1970s. One plant&rsquo;s waste is another&rsquo;s raw material.</p>
-  <figure class="cell">
-    <svg viewBox="0 0 640 310" role="img" aria-label="Kalundborg: a power station in the middle sends steam to a pharmaceutical plant and an oil refinery, heat to the town, gypsum to a plasterboard factory and ash to cement makers. The refinery sends used water back. The pharmaceutical plant sends yeast to farms as pig feed.">
-      <defs><marker id="ka-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:#b9b4a8"/></marker></defs>
-      <line x1="320" y1="135" x2="320" y2="62" marker-end="url(#ka-a)"/>
-      <line x1="405" y1="145" x2="480" y2="112" marker-end="url(#ka-a)"/>
-      <line x1="405" y1="168" x2="480" y2="202" marker-end="url(#ka-a)"/>
-      <line x1="320" y1="175" x2="320" y2="248" marker-end="url(#ka-a)"/>
-      <line x1="235" y1="168" x2="162" y2="202" marker-end="url(#ka-a)"/>
-      <line x1="250" y1="45" x2="170" y2="80" marker-end="url(#ka-a)"/>
-      <rect x="235" y="135" width="170" height="40" style="fill:rgba(209,162,78,.18);stroke:#d1a24e;stroke-width:1.5"/><text x="320" y="160" text-anchor="middle">Power station</text>
-      <rect class="box" x="250" y="25" width="140" height="36"/><text x="320" y="48" text-anchor="middle">Pharma plant</text>
-      <rect class="box" x="480" y="80" width="140" height="36"/><text x="550" y="103" text-anchor="middle">Refinery</text>
-      <rect class="box" x="480" y="195" width="140" height="36"/><text x="550" y="218" text-anchor="middle">Plasterboard</text>
-      <rect class="box" x="250" y="250" width="140" height="36"/><text x="320" y="273" text-anchor="middle">Cement, roads</text>
-      <rect class="box" x="20" y="195" width="140" height="36"/><text x="90" y="218" text-anchor="middle">Town</text>
-      <rect class="box" x="20" y="80" width="140" height="36"/><text x="90" y="103" text-anchor="middle">Farms</text>
-      <text x="328" y="105" class="dim halo">steam</text>
-      <text x="440" y="118" text-anchor="middle" class="dim halo">steam</text>
-      <text x="440" y="200" text-anchor="middle" class="dim halo">gypsum</text>
-      <text x="328" y="220" class="dim halo">ash</text>
-      <text x="200" y="200" text-anchor="middle" class="dim halo">heat</text>
-      <text x="210" y="56" text-anchor="middle" class="dim halo">yeast feed</text>
-    </svg>
-    <figcaption>Simplified. Today the Symbiosis links around twenty partners and reports savings of hundreds of thousands of tonnes of CO&#8322; a year.</figcaption>
-  </figure>
-  <div class="together"><h3>Grown, not planned</h3>
-    <p>Kalundborg began with neighbours making deals to save money, not with a master plan. Many eco-industrial parks designed from scratch since have struggled. Trust and nearness came first.</p></div>
-  <h3 class="sub">Sources</h3>
-  <ul class="refs">
+    </ul>
+    <h3 class="sub">Waste as Food</h3>
+    <ul class="refs">
     <li><a href="https://www.symbiosis.dk/en/" target="_blank" rel="noopener">Kalundborg Symbiosis</a>
       <span>The partnership.</span></li>
     <li><a href="https://en.wikipedia.org/wiki/Kalundborg_Eco-industrial_Park" target="_blank" rel="noopener">Kalundborg Eco-industrial Park</a>
       <span>History.</span></li>
-  </ul>
-  </section>
-
-  <section class="panel" id="works" role="tabpanel" hidden>
-  <h2 class="part" id="works-big">What works</h2>
-  <p class="part-lede">The successes share a pattern: a clear incentive, a simple system, and people close enough to trust each other.</p>
-  <div class="cards">
-    <section class="section"><h3>Bottle deposits</h3><span class="who">Germany</span>
-      <p>A 25 cent deposit on drink containers brings about 98% of them back. Money makes the loop worth closing.</p></section>
-    <section class="section"><h3>Repair caf&eacute;s</h3><span class="who">Since 2009</span>
-      <p>Begun by Martine Postma in Amsterdam: volunteers fix what neighbours bring. About 3,800 now, in more than 40 countries.</p></section>
-    <section class="section"><h3>Kamikatsu</h3><span class="who">Japan</span>
-      <p>A mountain village sorting its waste into 45 categories, recycling about 80%, with a shop where residents leave and take things for free.</p></section>
-    <section class="section"><h3>Remanufacturing</h3><span class="who">Industry</span>
-      <p>Firms like Caterpillar take back worn engine parts and rebuild them to as-new, for a fraction of the material and energy.</p></section>
-    <section class="section"><h3>Light as a service</h3><span class="who">Schiphol</span>
-      <p>Amsterdam&rsquo;s airport pays for light, not lamps. The maker owns the fittings, so it builds them to last and takes them back.</p></section>
-    <section class="section"><h3>Repairable phones</h3><span class="who">Fairphone</span>
-      <p>A phone you can open with a screwdriver, with parts sold for years. Europe&rsquo;s right-to-repair law of 2024 pushes others the same way.</p></section>
-  </div>
-  <h3 class="sub">Sources</h3>
-  <ul class="refs">
+    </ul>
+    <h3 class="sub">What Works</h3>
+    <ul class="refs">
     <li><a href="https://www.tomra.com/en/reverse-vending/media-center/feature-articles/germany-deposit-return-scheme" target="_blank" rel="noopener">Germany&rsquo;s deposit return scheme</a>
       <span>TOMRA, which makes return machines.</span></li>
     <li><a href="https://en.wikipedia.org/wiki/Repair_Caf%C3%A9" target="_blank" rel="noopener">Repair Caf&eacute;</a>
@@ -183,24 +271,9 @@
       <span>The zero-waste village.</span></li>
     <li><a href="https://en.wikipedia.org/wiki/Fairphone" target="_blank" rel="noopener">Fairphone</a>
       <span>Modular phones.</span></li>
-  </ul>
-  </section>
-
-  <section class="panel" id="fails" role="tabpanel" hidden>
-  <h2 class="part" id="fails-big">What fails</h2>
-  <p class="part-lede">&ldquo;Circular&rdquo; is easy to print on a label. These show where the loop breaks.</p>
-  <div class="scroll"><table><thead><tr><th>Promise</th><th>What happened</th></tr></thead><tbody>
-    <tr><td>Plastic recycling</td><td>Only about 9% of plastic waste worldwide is recycled; the rest is burned, buried or leaks out (OECD, 2022)</td></tr>
-    <tr><td>Shipping it away</td><td>Rich countries sent their recycling to China until it refused in 2018. Much then went to poorer countries with fewer rules</td></tr>
-    <tr><td>Clothes take-back</td><td>Less than 1% of the material used for clothes is recycled into new clothes. Ghana&rsquo;s Kantamanto market receives about 15 million used garments a week; around 40% leave as waste</td></tr>
-    <tr><td>&ldquo;Biodegradable&rdquo; plastic</td><td>Most needs an industrial composter and lasts for years in soil or sea</td></tr>
-    <tr><td>Burning for energy</td><td>Incinerators need a steady stream of waste for decades, which can work against cutting it</td></tr>
-    <tr><td>More recycling, more use</td><td>Recycled tonnes are rising, but total use is rising faster, so the world grows less circular</td></tr>
-  </tbody></table></div>
-  <div class="together"><h3>The lesson</h3>
-    <p>Recycling cannot keep up with endless growth in stuff. The loops that work are the small ones: use less, use longer, share, repair. Recycling is the last loop, not the plan.</p></div>
-  <h3 class="sub">Sources</h3>
-  <ul class="refs">
+    </ul>
+    <h3 class="sub">What Fails</h3>
+    <ul class="refs">
     <li><a href="https://www.oecd.org/en/publications/global-plastics-outlook_de747aef-en.html" target="_blank" rel="noopener">Global Plastics Outlook</a>
       <span>OECD, 2022.</span></li>
     <li><a href="https://www.ellenmacarthurfoundation.org/a-new-textiles-economy" target="_blank" rel="noopener">A New Textiles Economy</a>
@@ -209,84 +282,34 @@
       <span>And the Or Foundation&rsquo;s figures.</span></li>
     <li><a href="https://en.wikipedia.org/wiki/Operation_National_Sword" target="_blank" rel="noopener">Operation National Sword</a>
       <span>China&rsquo;s 2018 import ban.</span></li>
-  </ul>
-  </section>
-
-  <section class="panel" id="try" role="tabpanel" hidden>
-  <h2 class="part" id="try-big">Try a loop</h2>
-  <p class="part-lede">Each time a material goes round, some is lost. How much comes back decides how many times it can serve.</p>
-  <div class="calc">
-    <div class="picks" id="lp-picks">
-      <button type="button" data-r="9">Plastic, worldwide: 9%</button>
-      <button type="button" data-r="50">Half back: 50%</button>
-      <button type="button" data-r="90">Good recycling: 90%</button>
-      <button type="button" data-r="98">German bottles: 98%</button>
-    </div>
-    <label>Comes back each time: <b id="lp-rv"></b><input type="range" id="lp-r" min="0" max="99" step="1" value="50"></label>
-    <svg id="lp-svg" viewBox="0 0 640 200" role="img" aria-label="Share of the original material still in use after each loop"></svg>
-    <output id="lp-out"></output>
-  </div>
-  <div class="together"><h3>What you just saw</h3>
-    <p>Going from 90% to 98% back does not add a little; it multiplies the uses five times. That is why the last few percent, and the tightest loops, matter most.</p></div>
-  </section>
-
-  <section class="panel" id="takes" role="tabpanel" hidden>
-  <h2 class="part" id="takes-big">What it takes</h2>
-  <div class="flow"><div class="node"><b>Design</b>Made to come apart: screws not glue, one material not ten, parts that are labelled</div><i></i><div class="node"><b>Ownership</b>Sell use, not things, so makers profit from durability</div><i></i><div class="node"><b>Return</b>Deposits and take-back, so it is easy and worth bringing back</div><i></i><div class="node"><b>Skills</b>Repairers, sorters and makers nearby, and the right to fix what you own</div><i></i><div class="node"><b>Rules</b>Makers pay for what they leave behind; true costs in prices</div></div>
-  <div class="cards">
-    <section class="section"><h3>Energy</h3><span class="who">Not free</span>
-      <p>Every loop takes energy. Circular only helps if that energy is clean and the loop is short.</p></section>
-    <section class="section"><h3>Nearness</h3><span class="who">Short loops</span>
-      <p>Loops close best within a town or region, where people know where things go.</p></section>
-    <section class="section"><h3>Less</h3><span class="who">Sufficiency</span>
-      <p>The biggest gain is needing less in the first place. See <a href="../ground-work/modest-living.html">Modest Living</a>.</p></section>
-  </div>
-  <h3 class="sub">Sources</h3>
-  <ul class="refs">
+    </ul>
+    <h3 class="sub">What It Takes</h3>
+    <ul class="refs">
     <li><a href="https://en.wikipedia.org/wiki/Extended_producer_responsibility" target="_blank" rel="noopener">Extended producer responsibility</a>
       <span>Makers pay for the end of life.</span></li>
     <li><a href="https://en.wikipedia.org/wiki/Product-service_system" target="_blank" rel="noopener">Product-service system</a>
       <span>Selling use, not things.</span></li>
-  </ul>
-  </section>
-
-  <section class="panel" id="home" role="tabpanel" hidden>
-  <h2 class="part" id="home-big">At home and in the village</h2>
-  <div class="scroll"><table><thead><tr><th>Waste</th><th>Becomes</th></tr></thead><tbody>
-    <tr><td>Kitchen scraps</td><td>Compost, worm castings, chicken feed</td></tr>
-    <tr><td>Human waste</td><td>Safe compost and biogas. See <a href="../ground-work/water.html">Water</a></td></tr>
-    <tr><td>Greywater</td><td>Irrigation for trees</td></tr>
-    <tr><td>Clothes</td><td>Mended, handed down, then rags, then compost if natural fibre</td></tr>
-    <tr><td>Broken tools</td><td>Repaired at a shared workshop. See <a href="../ground-work/village-design.html">Village Design</a></td></tr>
-    <tr><td>Building waste</td><td>Reclaimed timber, rubble foundations, earth back to earth. See <a href="../ground-work/materials.html">Materials</a></td></tr>
-    <tr><td>Things you no longer need</td><td>Gifts to neighbours. See <a href="post-money.html#gift">Gift Economies</a></td></tr>
-  </tbody></table></div>
-  </section>
-
-  <section class="panel" id="vision" role="tabpanel" hidden>
-  <h2 class="part" id="vision-big">Vision</h2>
-  <p class="part-lede">A village where the word &ldquo;rubbish&rdquo; falls out of use, because everything has somewhere to go.</p>
-  <div class="cards four">
-    <section class="section"><h3>Every output an input</h3><span class="who">Design</span>
-      <p>Plan homes, farms and workshops together, so one&rsquo;s leftovers feed another, like Kalundborg at village scale.</p></section>
-    <section class="section"><h3>Libraries of things</h3><span class="who">Share</span>
-      <p>Tools, toys, camping gear and kitchen machines borrowed, not bought.</p></section>
-    <section class="section"><h3>Makers who answer</h3><span class="who">Responsibility</span>
-      <p>Whoever makes a thing takes it back. Durability becomes good business.</p></section>
-    <section class="section"><h3>Soil as the end</h3><span class="who">Return</span>
-      <p>Choose natural materials where you can, so the last loop goes back to the land. See <a href="../ground-work/regeneration.html">Regeneration</a>.</p></section>
-  </div>
-  <h3 class="sub">Sources</h3>
-  <ul class="refs">
+    </ul>
+    <h3 class="sub">Vision</h3>
+    <ul class="refs">
     <li><a href="https://en.wikipedia.org/wiki/Library_of_things" target="_blank" rel="noopener">Library of things</a>
       <span>Borrowing instead of owning.</span></li>
     <li><a href="https://en.wikipedia.org/wiki/Industrial_symbiosis" target="_blank" rel="noopener">Industrial symbiosis</a>
       <span>Waste exchange between neighbours.</span></li>
-  </ul>
+    </ul>
+  </section>
+  <section class="fw-extra" id="further-reading" hidden>
+    <h2 class="part">Readings</h2>
+    <ul class="refs">
+      <li><a href="https://openlibrary.org/works/OL8671726W" target="_blank" rel="noopener"><em>Cradle to Cradle</em></a>
+        <span>William McDonough and Michael Braungart, 2002. Making things so that waste becomes food.</span></li>
+      <li><a href="https://openlibrary.org/works/OL19651110W" target="_blank" rel="noopener"><em>Doughnut Economics</em></a>
+        <span>Kate Raworth, 2017. An economy that meets everyone&rsquo;s needs within what the planet can give.</span></li>
+    </ul>
   </section>
 </main>
 <footer class="wrap"><a href="../index.html" aria-label="Back to home">&larr; <svg class="sun-mark" viewBox="0 0 20 20" width="1em" height="1em" aria-hidden="true" style="width:2.2em;height:2.2em;vertical-align:-.75em;overflow:visible"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="10" cy="10" r="2.6" fill="currentColor"/></svg></a></footer>
-<script src="../self-work/body/tabs.js"></script>
+<script src="../self-work/body/fw-tabs.js"></script>
 <script>
 /* How much of a material is still in use after each loop, if a share r comes back each time */
 (() => {

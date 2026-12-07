@@ -7,6 +7,7 @@
 <link rel="stylesheet" href="../infra/subpage.css?v=6">
 <script src="../infra/nav.js?v=55" defer></script>
 <link rel="stylesheet" href="../self-work/body/body.css">
+<link rel="stylesheet" href="../self-work/body/fw.css?v=2">
 <link rel="stylesheet" href="tech.css">
 </head>
 <body class="world">
@@ -16,206 +17,231 @@
   <p class="lede">How the internet works, how little of it is private, who profits, and how far you might go to take some back.</p>
 </header>
 <main class="wrap">
-  <div class="tabs" role="tablist" aria-label="Privacy">
-    <button type="button" role="tab" data-view="basics" aria-controls="basics">How the Internet Works</button>
-    <button type="button" role="tab" data-view="little" aria-controls="little">How Little Is Private</button>
-    <button type="button" role="tab" data-view="business" aria-controls="business">The Business</button>
-    <button type="button" role="tab" data-view="manipulation" aria-controls="manipulation">Manipulation</button>
-    <span class="row" role="presentation"></span>
-    <button type="button" role="tab" data-view="why" aria-controls="why">Why It Matters</button>
-    <button type="button" role="tab" data-view="levels" aria-controls="levels">Levels</button>
-    <button type="button" role="tab" data-view="product" aria-controls="product">Privacy for Sale</button>
-    <button type="button" role="tab" data-view="vision" aria-controls="vision">Vision</button>
+  <div class="fw-tabs fw-line fw-below" aria-label="Privacy">
+    <button type="button" class="fw-side" data-extra="sources" aria-pressed="false">Sources</button>
+    <div class="fw-mid" role="tablist" aria-label="Privacy">
+      <button type="button" role="tab" data-fw="basics" aria-controls="basics">How the Internet Works</button>
+      <button type="button" role="tab" data-fw="surveillance" aria-controls="surveillance">Surveillance</button>
+      <button type="button" role="tab" data-fw="protecting-it" aria-controls="protecting-it">Protecting It</button>
+      <button type="button" role="tab" data-fw="vision" aria-controls="vision">Vision</button>
+    </div>
+    <button type="button" class="fw-side" data-extra="further-reading" aria-pressed="false">Readings</button>
   </div>
 
-  <section class="panel" id="basics" role="tabpanel">
-  <h2 class="part" id="basics-big">How the internet works</h2>
-  <p class="part-lede">The internet is a network of networks. Everything you send is cut into small packets, each labelled with where it came from and where it is going, and passed hand to hand.</p>
-  <ul class="jump"><li><a href="#basics-path">The path</a></li><li><a href="#basics-sees">Who sees what</a></li></ul>
-  <h2 class="part" id="basics-path">The path</h2>
-  <div class="flow"><div class="node"><b>Your device</b>Phone or computer, full of apps that also talk to the internet on their own</div><i></i><div class="node"><b>Router</b>Your Wi-Fi, or the caf&eacute;&rsquo;s</div><i></i><div class="node"><b>Internet provider</b>Gives you an IP address: a number that roughly shows where you are</div><i></i><div class="node"><b>DNS</b>The phone book that turns names like example.org into numbers. Each lookup says where you are going</div><i></i><div class="node"><b>Backbone</b>Big networks and undersea cables carrying nearly all traffic between continents</div><i></i><div class="node"><b>Servers</b>The website, and dozens of other companies it has invited onto the page</div></div>
-  <h2 class="part" id="basics-sees">Who sees what</h2>
-  <div class="scroll"><table><thead><tr><th>Who</th><th>Plain web</th><th>With https (the padlock)</th><th>With a VPN</th><th>With Tor</th></tr></thead><tbody>
-    <tr><td>Wi-Fi owner and provider</td><td>Everything</td><td>Which sites, when, how much</td><td>Only that you use a VPN</td><td>Only that you use Tor</td></tr>
-    <tr><td>VPN company</td><td>&ndash;</td><td>&ndash;</td><td>Which sites, when: you moved your trust to them</td><td>&ndash;</td></tr>
-    <tr><td>The website</td><td>You, your IP, what you do</td><td>The same</td><td>What you do, not your IP</td><td>What you do, not who you are, unless you log in</td></tr>
-    <tr><td>Trackers on the page</td><td>You, across many sites</td><td>The same</td><td>The same, by other means</td><td>Much less</td></tr>
-  </tbody></table></div>
-  <div class="together"><h3>The padlock protects the letter, not the envelope</h3>
-    <p>Encryption hides what you say. It does not hide who you talk to, when, from where, and how often. That &ldquo;metadata&rdquo; tells a great deal. As a former head of the US National Security Agency put it, &ldquo;we kill people based on metadata.&rdquo;</p></div>
-  <h3 class="sub">Sources</h3>
-  <ul class="refs">
+  <section class="fw" id="basics" role="tabpanel">
+    <h2 class="part" id="basics-big">How the internet works</h2>
+    <p class="part-lede">The internet is a network of networks. Everything you send is cut into small packets, each labelled with where it came from and where it is going, and passed hand to hand.</p>
+    <ul class="jump"><li><a href="#basics-path">The path</a></li><li><a href="#basics-sees">Who sees what</a></li></ul>
+    <h2 class="part" id="basics-path">The path</h2>
+    <div class="flow"><div class="node"><b>Your device</b>Phone or computer, full of apps that also talk to the internet on their own</div><i></i><div class="node"><b>Router</b>Your Wi-Fi, or the caf&eacute;&rsquo;s</div><i></i><div class="node"><b>Internet provider</b>Gives you an IP address: a number that roughly shows where you are</div><i></i><div class="node"><b>DNS</b>The phone book that turns names like example.org into numbers. Each lookup says where you are going</div><i></i><div class="node"><b>Backbone</b>Big networks and undersea cables carrying nearly all traffic between continents</div><i></i><div class="node"><b>Servers</b>The website, and dozens of other companies it has invited onto the page</div></div>
+    <h2 class="part" id="basics-sees">Who sees what</h2>
+    <div class="scroll"><table><thead><tr><th>Who</th><th>Plain web</th><th>With https (the padlock)</th><th>With a VPN</th><th>With Tor</th></tr></thead><tbody>
+      <tr><td>Wi-Fi owner and provider</td><td>Everything</td><td>Which sites, when, how much</td><td>Only that you use a VPN</td><td>Only that you use Tor</td></tr>
+      <tr><td>VPN company</td><td>&ndash;</td><td>&ndash;</td><td>Which sites, when: you moved your trust to them</td><td>&ndash;</td></tr>
+      <tr><td>The website</td><td>You, your IP, what you do</td><td>The same</td><td>What you do, not your IP</td><td>What you do, not who you are, unless you log in</td></tr>
+      <tr><td>Trackers on the page</td><td>You, across many sites</td><td>The same</td><td>The same, by other means</td><td>Much less</td></tr>
+    </tbody></table></div>
+    <div class="together"><h3>The padlock protects the letter, not the envelope</h3>
+      <p>Encryption hides what you say. It does not hide who you talk to, when, from where, and how often. That &ldquo;metadata&rdquo; tells a great deal. As a former head of the US National Security Agency put it, &ldquo;we kill people based on metadata.&rdquo;</p></div>
+  </section>
+
+  <section class="fw" id="surveillance" role="tabpanel" hidden>
+    <div class="tabs" role="tablist" aria-label="Surveillance">
+      <button type="button" role="tab" data-view="little" aria-controls="little">How Little Is Private</button>
+      <button type="button" role="tab" data-view="business" aria-controls="business">The Business</button>
+      <button type="button" role="tab" data-view="manipulation" aria-controls="manipulation">Manipulation</button>
+    </div>
+    <section class="panel" id="little" role="tabpanel">
+      <h2 class="part" id="little-big">How little is private</h2>
+      <p class="part-lede">Most of what you do online, and much of where you go offline, is recorded, combined and sold.</p>
+      <div class="cards">
+        <section class="section"><h3>Trackers</h3><span class="who">On the web</span>
+          <p>Cookies, invisible pixels and scripts from ad companies sit on most websites and follow you between them.</p></section>
+        <section class="section"><h3>Fingerprints</h3><span class="who">No cookies needed</span>
+          <p>Your screen size, fonts, settings and device together are often unique, and identify you anyway.</p></section>
+        <section class="section"><h3>Apps</h3><span class="who">On your phone</span>
+          <p>Free apps carry code from ad and data firms that collects your location and habits, often many times an hour.</p></section>
+        <section class="section"><h3>Data brokers</h3><span class="who">The hidden market</span>
+          <p>Companies you have never heard of buy, merge and sell profiles: name, address, health guesses, income, where you sleep and pray.</p></section>
+      </div>
+      <div class="together"><h3>Sold hundreds of times a day</h3>
+        <p>Each time an ad loads, details about you and the page are sent to many bidders in an instant auction. A 2022 report by the Irish Council for Civil Liberties estimated this exposes the average American&rsquo;s data 747 times a day, and the average European&rsquo;s 376 times. The industry disputes the method; no one disputes the system.</p></div>
+    </section>
+    <section class="panel" id="business" role="tabpanel" hidden>
+      <h2 class="part" id="business-big">The business</h2>
+      <p class="part-lede">&ldquo;If you are not paying for the product, you are the product.&rdquo; Close, but sharper: your attention is sold, and predictions about you are the product.</p>
+      <div class="flow"><div class="node"><b>You</b>Search, scroll, walk, buy, message</div><i></i><div class="node"><b>Collected</b>By apps, sites, cards, cars, smart speakers</div><i></i><div class="node"><b>Combined</b>Into profiles by platforms and brokers</div><i></i><div class="node"><b>Predicted</b>What you will want, fear, believe, buy</div><i></i><div class="node"><b>Sold</b>To advertisers, insurers, landlords, campaigns, and sometimes police and governments</div></div>
+      <div class="together"><h3>Surveillance capitalism</h3>
+        <p>Shoshana Zuboff&rsquo;s name for it (2019). Most of Google&rsquo;s income and nearly all of Meta&rsquo;s comes from advertising built on this. The more they know and the longer you stay, the more they earn, so products are designed for both.</p></div>
+    </section>
+    <section class="panel" id="manipulation" role="tabpanel" hidden>
+      <h2 class="part" id="manipulation-big">Manipulation</h2>
+      <p class="part-lede">Knowing someone well enough lets you steer them. These systems are built to do it at scale.</p>
+      <div class="scroll"><table><thead><tr><th>Case</th><th>What happened</th></tr></thead><tbody>
+        <tr><td>Emotional contagion, 2014</td><td>Facebook altered the feeds of about 689,000 users to see if it could change their mood. It could, slightly</td></tr>
+        <tr><td>Cambridge Analytica, 2018</td><td>Data from up to 87 million Facebook profiles was taken through a quiz app and used for political targeting</td></tr>
+        <tr><td>The Facebook Files, 2021</td><td>Leaked internal research showed the company knew Instagram worsened body image for many teenage girls</td></tr>
+        <tr><td>Dark patterns</td><td>Buttons and wording designed to make you agree, buy or stay: &ldquo;Accept all&rdquo; bright, &ldquo;Manage options&rdquo; buried</td></tr>
+        <tr><td>Endless feeds</td><td>Recommendations tuned for engagement learn that anger and fear keep people watching</td></tr>
+      </tbody></table></div>
+    </section>
+  </section>
+
+  <section class="fw" id="protecting-it" role="tabpanel" hidden>
+    <div class="tabs" role="tablist" aria-label="Protecting It">
+      <button type="button" role="tab" data-view="why" aria-controls="why">Why It Matters</button>
+      <button type="button" role="tab" data-view="levels" aria-controls="levels">Levels</button>
+      <button type="button" role="tab" data-view="product" aria-controls="product">Privacy for Sale</button>
+    </div>
+    <section class="panel" id="why" role="tabpanel">
+      <h2 class="part" id="why-big">Why it matters</h2>
+      <p class="part-lede">&ldquo;I have nothing to hide.&rdquo; Everyone closes the bathroom door. Privacy is not about hiding wrongs; it is about who holds power over you.</p>
+      <div class="cards">
+        <section class="section"><h3>Freedom of mind</h3><span class="who">Thinking</span>
+          <p>People watched behave differently. After the 2013 Snowden revelations, visits to Wikipedia articles on sensitive topics fell. A watched mind narrows.</p></section>
+        <section class="section"><h3>Future uses</h3><span class="who">Time</span>
+          <p>Data lasts. Laws, governments and employers change. What is harmless now may not be later.</p></section>
+        <section class="section"><h3>Leaks</h3><span class="who">Security</span>
+          <p>Everything stored is eventually breached. Most people&rsquo;s details are already out there.</p></section>
+        <section class="section"><h3>Fairness</h3><span class="who">Prices and chances</span>
+          <p>Profiles quietly shape the prices, loans, jobs and insurance you are offered.</p></section>
+        <section class="section"><h3>Others</h3><span class="who">Not only you</span>
+          <p>Journalists, activists, people escaping abuse depend on privacy being normal, so they do not stand out.</p></section>
+      </div>
+      <div class="together"><h3>Nothing to say</h3>
+        <p>&ldquo;Arguing that you don&rsquo;t care about the right to privacy because you have nothing to hide is no different than saying you don&rsquo;t care about free speech because you have nothing to say.&rdquo; Edward Snowden.</p></div>
+    </section>
+    <section class="panel" id="levels" role="tabpanel" hidden>
+      <h2 class="part" id="levels-big">Levels</h2>
+      <p class="part-lede">Privacy is a dial, not a switch. Ask first: what am I protecting, from whom, and how much effort is it worth? Then climb only as far as you need.</p>
+      <div class="ladder">
+        <div class="step"><div class="lv"><b>1</b><span>Peace of mind</span></div><div class="what">
+          <p>Turn on automatic updates. Use a password manager and different passwords everywhere. Add two-step login with an app, not text messages. Use Firefox with uBlock Origin. Give apps location only while in use. Check your email at Have I Been Pwned.</p>
+          <p>An afternoon. Stops most everyday harm.</p></div></div>
+        <div class="step"><div class="lv"><b>2</b><span>Careful</span></div><div class="what">
+          <p>Move chats to Signal. Use email aliases for sign-ups, and a private email provider. Block trackers for the whole home with a filtering DNS or a Pi-hole. Switch off your phone&rsquo;s advertising ID. Search with DuckDuckGo or Startpage. Ask data brokers to delete you.</p>
+          <p>A weekend. Far less is collected about you.</p></div></div>
+        <div class="step"><div class="lv"><b>3</b><span>Serious</span></div><div class="what">
+          <p>GrapheneOS on your phone and Linux on your computer. Your own cloud. Encrypt every disk. A hardware security key. Keep separate identities for separate parts of life. Pay cash where you can. Leave most social media.</p>
+          <p>A month, then habits. See <a href="foss.html">Free Open Source Software</a>.</p></div></div>
+        <div class="step"><div class="lv"><b>4</b><span>Full paranoid</span></div><div class="what">
+          <p>Tails or Qubes OS. Tor for everything. No smartphone, or one kept in a signal-blocking bag. Prepaid numbers. A computer that never touches the internet for secrets. Advice from security professionals.</p>
+          <p>A way of life, for journalists, activists, and people facing stalkers or states. It costs convenience and connection. For most people it is more than needed.</p></div></div>
+      </div>
+      <div class="together"><h3>A VPN is not a cloak</h3>
+        <p>A VPN hides your browsing from your Wi-Fi and provider, and moves that view to the VPN company. Useful on public Wi-Fi or to get round blocks. It does not stop trackers, logins or fingerprints. Choose one that takes no personal details, and do not expect magic.</p></div>
+    </section>
+    <section class="panel" id="product" role="tabpanel" hidden>
+      <h2 class="part" id="product-big">Privacy for sale</h2>
+      <p class="part-lede">Having taken our privacy, the industry now sells it back as a feature, a subscription and a slogan.</p>
+      <div class="scroll"><table><thead><tr><th>The pitch</th><th>The catch</th></tr></thead><tbody>
+        <tr><td>&ldquo;What happens on your iPhone, stays on your iPhone&rdquo;: Apple&rsquo;s 2019 billboard</td><td>Apple runs its own ad business, and Google pays it many billions a year to be the default search engine on its devices</td></tr>
+        <tr><td>&ldquo;Pay for no ads&rdquo;: Meta&rsquo;s subscription in Europe</td><td>Pay, or be tracked. In 2025 the EU fined Meta &euro;200 million, finding it was not a free choice</td></tr>
+        <tr><td>VPN adverts</td><td>&ldquo;Military-grade&rdquo; fear selling. Several big brands are owned by one company that began in adware</td></tr>
+        <tr><td>Data removal services</td><td>A monthly fee to ask brokers to undo what they should never have done</td></tr>
+        <tr><td>&ldquo;Privacy-first&rdquo; on the box</td><td>A word on the label, while the app still collects</td></tr>
+      </tbody></table></div>
+      <div class="together"><h3>A right, not a premium</h3>
+        <p>It is a little absurd: pay a fee to stop being watched by those who chose to watch you. Some paid tools are genuinely good, and paying for software can free it from the ad model. But privacy belongs in the design and the law, for everyone, not in a higher price tier.</p></div>
+    </section>
+  </section>
+
+  <section class="fw" id="vision" role="tabpanel" hidden>
+    <h2 class="part" id="vision-big">Vision</h2>
+    <p class="part-lede">A net where you are a person, not a product: private by design, local by default, and as open as you choose.</p>
+    <div class="cards">
+      <section class="section"><h3>Private by design</h3><span class="who">Build</span>
+        <p>Collect only what is needed, keep it only as long as needed, and encrypt it end to end.</p></section>
+      <section class="section"><h3>Local first</h3><span class="who">Your data</span>
+        <p>Software that keeps your data on your own devices and syncs between them, working offline and without a company in the middle.</p></section>
+      <section class="section"><h3>Community networks</h3><span class="who">Owned together</span>
+        <p>A village mesh and server, where the people who run it are neighbours. See <a href="parallel-systems.html#tech">Tech for Networks</a>.</p></section>
+      <section class="section"><h3>Laws with teeth</h3><span class="who">Rights</span>
+        <p>Europe&rsquo;s GDPR is a start. Ban the sale of location and health data, and make tracking opt-in by default.</p></section>
+      <section class="section"><h3>The right to be let alone</h3><span class="who">1890</span>
+        <p>Samuel Warren and Louis Brandeis named it when cameras and newspapers first threatened it. Each new tool needs it named again.</p></section>
+    </div>
+  </section>
+
+  <!-- opened by Sources and Readings beneath the line -->
+  <section class="fw-extra" id="sources" hidden>
+    <h2 class="part">Sources</h2>
+    <h3 class="sub">How the Internet Works</h3>
+    <ul class="refs">
     <li><a href="https://en.wikipedia.org/wiki/Internet" target="_blank" rel="noopener">Internet</a>
       <span>How it is built.</span></li>
     <li><a href="https://ssd.eff.org/" target="_blank" rel="noopener">Surveillance Self-Defense</a>
       <span>Electronic Frontier Foundation.</span></li>
-  </ul>
-  </section>
-
-  <section class="panel" id="little" role="tabpanel" hidden>
-  <h2 class="part" id="little-big">How little is private</h2>
-  <p class="part-lede">Most of what you do online, and much of where you go offline, is recorded, combined and sold.</p>
-  <div class="cards">
-    <section class="section"><h3>Trackers</h3><span class="who">On the web</span>
-      <p>Cookies, invisible pixels and scripts from ad companies sit on most websites and follow you between them.</p></section>
-    <section class="section"><h3>Fingerprints</h3><span class="who">No cookies needed</span>
-      <p>Your screen size, fonts, settings and device together are often unique, and identify you anyway.</p></section>
-    <section class="section"><h3>Apps</h3><span class="who">On your phone</span>
-      <p>Free apps carry code from ad and data firms that collects your location and habits, often many times an hour.</p></section>
-    <section class="section"><h3>Data brokers</h3><span class="who">The hidden market</span>
-      <p>Companies you have never heard of buy, merge and sell profiles: name, address, health guesses, income, where you sleep and pray.</p></section>
-  </div>
-  <div class="together"><h3>Sold hundreds of times a day</h3>
-    <p>Each time an ad loads, details about you and the page are sent to many bidders in an instant auction. A 2022 report by the Irish Council for Civil Liberties estimated this exposes the average American&rsquo;s data 747 times a day, and the average European&rsquo;s 376 times. The industry disputes the method; no one disputes the system.</p></div>
-  <h3 class="sub">Sources</h3>
-  <ul class="refs">
+    </ul>
+    <h3 class="sub">How Little Is Private</h3>
+    <ul class="refs">
     <li><a href="https://www.iccl.ie/news/iccl-report-on-the-scale-of-real-time-bidding-data-broadcasts-in-the-u-s-and-europe/" target="_blank" rel="noopener">The scale of real-time bidding</a>
       <span>Irish Council for Civil Liberties, 2022.</span></li>
     <li><a href="https://coveryourtracks.eff.org/" target="_blank" rel="noopener">Cover Your Tracks</a>
       <span>EFF: see how unique your browser is.</span></li>
     <li><a href="https://en.wikipedia.org/wiki/Data_broker" target="_blank" rel="noopener">Data broker</a>
       <span>The industry.</span></li>
-  </ul>
-  </section>
-
-  <section class="panel" id="business" role="tabpanel" hidden>
-  <h2 class="part" id="business-big">The business</h2>
-  <p class="part-lede">&ldquo;If you are not paying for the product, you are the product.&rdquo; Close, but sharper: your attention is sold, and predictions about you are the product.</p>
-  <div class="flow"><div class="node"><b>You</b>Search, scroll, walk, buy, message</div><i></i><div class="node"><b>Collected</b>By apps, sites, cards, cars, smart speakers</div><i></i><div class="node"><b>Combined</b>Into profiles by platforms and brokers</div><i></i><div class="node"><b>Predicted</b>What you will want, fear, believe, buy</div><i></i><div class="node"><b>Sold</b>To advertisers, insurers, landlords, campaigns, and sometimes police and governments</div></div>
-  <div class="together"><h3>Surveillance capitalism</h3>
-    <p>Shoshana Zuboff&rsquo;s name for it (2019). Most of Google&rsquo;s income and nearly all of Meta&rsquo;s comes from advertising built on this. The more they know and the longer you stay, the more they earn, so products are designed for both.</p></div>
-  <h3 class="sub">Sources</h3>
-  <ul class="refs">
+    </ul>
+    <h3 class="sub">The Business</h3>
+    <ul class="refs">
     <li><a href="https://en.wikipedia.org/wiki/The_Age_of_Surveillance_Capitalism" target="_blank" rel="noopener">The Age of Surveillance Capitalism</a>
       <span>Shoshana Zuboff, 2019.</span></li>
     <li><a href="https://en.wikipedia.org/wiki/Kochava" target="_blank" rel="noopener">Kochava</a>
       <span>Location data near clinics and places of worship, 2022.</span></li>
-  </ul>
-  </section>
-
-  <section class="panel" id="manipulation" role="tabpanel" hidden>
-  <h2 class="part" id="manipulation-big">Manipulation</h2>
-  <p class="part-lede">Knowing someone well enough lets you steer them. These systems are built to do it at scale.</p>
-  <div class="scroll"><table><thead><tr><th>Case</th><th>What happened</th></tr></thead><tbody>
-    <tr><td>Emotional contagion, 2014</td><td>Facebook altered the feeds of about 689,000 users to see if it could change their mood. It could, slightly</td></tr>
-    <tr><td>Cambridge Analytica, 2018</td><td>Data from up to 87 million Facebook profiles was taken through a quiz app and used for political targeting</td></tr>
-    <tr><td>The Facebook Files, 2021</td><td>Leaked internal research showed the company knew Instagram worsened body image for many teenage girls</td></tr>
-    <tr><td>Dark patterns</td><td>Buttons and wording designed to make you agree, buy or stay: &ldquo;Accept all&rdquo; bright, &ldquo;Manage options&rdquo; buried</td></tr>
-    <tr><td>Endless feeds</td><td>Recommendations tuned for engagement learn that anger and fear keep people watching</td></tr>
-  </tbody></table></div>
-  <h3 class="sub">Sources</h3>
-  <ul class="refs">
+    </ul>
+    <h3 class="sub">Manipulation</h3>
+    <ul class="refs">
     <li><a href="https://en.wikipedia.org/wiki/Facebook%E2%80%93Cambridge_Analytica_data_scandal" target="_blank" rel="noopener">Facebook&ndash;Cambridge Analytica scandal</a>
       <span>What was taken, and how.</span></li>
     <li><a href="https://www.pnas.org/doi/10.1073/pnas.1320040111" target="_blank" rel="noopener">Experimental evidence of massive-scale emotional contagion</a>
       <span>Kramer and others, 2014.</span></li>
     <li><a href="https://www.deceptive.design/" target="_blank" rel="noopener">Deceptive Design</a>
       <span>A catalogue of dark patterns.</span></li>
-  </ul>
-  </section>
-
-  <section class="panel" id="why" role="tabpanel" hidden>
-  <h2 class="part" id="why-big">Why it matters</h2>
-  <p class="part-lede">&ldquo;I have nothing to hide.&rdquo; Everyone closes the bathroom door. Privacy is not about hiding wrongs; it is about who holds power over you.</p>
-  <div class="cards">
-    <section class="section"><h3>Freedom of mind</h3><span class="who">Thinking</span>
-      <p>People watched behave differently. After the 2013 Snowden revelations, visits to Wikipedia articles on sensitive topics fell. A watched mind narrows.</p></section>
-    <section class="section"><h3>Future uses</h3><span class="who">Time</span>
-      <p>Data lasts. Laws, governments and employers change. What is harmless now may not be later.</p></section>
-    <section class="section"><h3>Leaks</h3><span class="who">Security</span>
-      <p>Everything stored is eventually breached. Most people&rsquo;s details are already out there.</p></section>
-    <section class="section"><h3>Fairness</h3><span class="who">Prices and chances</span>
-      <p>Profiles quietly shape the prices, loans, jobs and insurance you are offered.</p></section>
-    <section class="section"><h3>Others</h3><span class="who">Not only you</span>
-      <p>Journalists, activists, people escaping abuse depend on privacy being normal, so they do not stand out.</p></section>
-  </div>
-  <div class="together"><h3>Nothing to say</h3>
-    <p>&ldquo;Arguing that you don&rsquo;t care about the right to privacy because you have nothing to hide is no different than saying you don&rsquo;t care about free speech because you have nothing to say.&rdquo; Edward Snowden.</p></div>
-  <h3 class="sub">Sources</h3>
-  <ul class="refs">
+    </ul>
+    <h3 class="sub">Why It Matters</h3>
+    <ul class="refs">
     <li><a href="https://haveibeenpwned.com/" target="_blank" rel="noopener">Have I Been Pwned</a>
       <span>Check if your email is in a known breach.</span></li>
     <li><a href="https://en.wikipedia.org/wiki/Chilling_effect" target="_blank" rel="noopener">Chilling effect</a>
       <span>Including the Wikipedia study.</span></li>
-  </ul>
-  </section>
-
-  <section class="panel" id="levels" role="tabpanel" hidden>
-  <h2 class="part" id="levels-big">Levels</h2>
-  <p class="part-lede">Privacy is a dial, not a switch. Ask first: what am I protecting, from whom, and how much effort is it worth? Then climb only as far as you need.</p>
-  <div class="ladder">
-    <div class="step"><div class="lv"><b>1</b><span>Peace of mind</span></div><div class="what">
-      <p>Turn on automatic updates. Use a password manager and different passwords everywhere. Add two-step login with an app, not text messages. Use Firefox with uBlock Origin. Give apps location only while in use. Check your email at Have I Been Pwned.</p>
-      <p>An afternoon. Stops most everyday harm.</p></div></div>
-    <div class="step"><div class="lv"><b>2</b><span>Careful</span></div><div class="what">
-      <p>Move chats to Signal. Use email aliases for sign-ups, and a private email provider. Block trackers for the whole home with a filtering DNS or a Pi-hole. Switch off your phone&rsquo;s advertising ID. Search with DuckDuckGo or Startpage. Ask data brokers to delete you.</p>
-      <p>A weekend. Far less is collected about you.</p></div></div>
-    <div class="step"><div class="lv"><b>3</b><span>Serious</span></div><div class="what">
-      <p>GrapheneOS on your phone and Linux on your computer. Your own cloud. Encrypt every disk. A hardware security key. Keep separate identities for separate parts of life. Pay cash where you can. Leave most social media.</p>
-      <p>A month, then habits. See <a href="foss.html">Free Open Source Software</a>.</p></div></div>
-    <div class="step"><div class="lv"><b>4</b><span>Full paranoid</span></div><div class="what">
-      <p>Tails or Qubes OS. Tor for everything. No smartphone, or one kept in a signal-blocking bag. Prepaid numbers. A computer that never touches the internet for secrets. Advice from security professionals.</p>
-      <p>A way of life, for journalists, activists, and people facing stalkers or states. It costs convenience and connection. For most people it is more than needed.</p></div></div>
-  </div>
-  <div class="together"><h3>A VPN is not a cloak</h3>
-    <p>A VPN hides your browsing from your Wi-Fi and provider, and moves that view to the VPN company. Useful on public Wi-Fi or to get round blocks. It does not stop trackers, logins or fingerprints. Choose one that takes no personal details, and do not expect magic.</p></div>
-  <h3 class="sub">Sources</h3>
-  <ul class="refs">
+    </ul>
+    <h3 class="sub">Levels</h3>
+    <ul class="refs">
     <li><a href="https://ssd.eff.org/module/your-security-plan" target="_blank" rel="noopener">Your security plan</a>
       <span>EFF: how to think about threats.</span></li>
     <li><a href="https://www.privacyguides.org/" target="_blank" rel="noopener">Privacy Guides</a>
       <span>Independent, detailed recommendations.</span></li>
     <li><a href="https://www.torproject.org/" target="_blank" rel="noopener">The Tor Project</a>
       <span>Anonymous browsing.</span></li>
-  </ul>
-  </section>
-
-  <section class="panel" id="product" role="tabpanel" hidden>
-  <h2 class="part" id="product-big">Privacy for sale</h2>
-  <p class="part-lede">Having taken our privacy, the industry now sells it back as a feature, a subscription and a slogan.</p>
-  <div class="scroll"><table><thead><tr><th>The pitch</th><th>The catch</th></tr></thead><tbody>
-    <tr><td>&ldquo;What happens on your iPhone, stays on your iPhone&rdquo;: Apple&rsquo;s 2019 billboard</td><td>Apple runs its own ad business, and Google pays it many billions a year to be the default search engine on its devices</td></tr>
-    <tr><td>&ldquo;Pay for no ads&rdquo;: Meta&rsquo;s subscription in Europe</td><td>Pay, or be tracked. In 2025 the EU fined Meta &euro;200 million, finding it was not a free choice</td></tr>
-    <tr><td>VPN adverts</td><td>&ldquo;Military-grade&rdquo; fear selling. Several big brands are owned by one company that began in adware</td></tr>
-    <tr><td>Data removal services</td><td>A monthly fee to ask brokers to undo what they should never have done</td></tr>
-    <tr><td>&ldquo;Privacy-first&rdquo; on the box</td><td>A word on the label, while the app still collects</td></tr>
-  </tbody></table></div>
-  <div class="together"><h3>A right, not a premium</h3>
-    <p>It is a little absurd: pay a fee to stop being watched by those who chose to watch you. Some paid tools are genuinely good, and paying for software can free it from the ad model. But privacy belongs in the design and the law, for everyone, not in a higher price tier.</p></div>
-  <h3 class="sub">Sources</h3>
-  <ul class="refs">
+    </ul>
+    <h3 class="sub">Privacy for Sale</h3>
+    <ul class="refs">
     <li><a href="https://www.theregister.com/2025/04/23/meta_apple_dma_ruling/" target="_blank" rel="noopener">Europe fines Meta and Apple under the DMA</a>
       <span>The Register, 2025.</span></li>
     <li><a href="https://en.wikipedia.org/wiki/United_States_v._Google_LLC_(2020)" target="_blank" rel="noopener">United States v. Google</a>
       <span>Including the payments to Apple.</span></li>
-  </ul>
-  </section>
-
-  <section class="panel" id="vision" role="tabpanel" hidden>
-  <h2 class="part" id="vision-big">Vision</h2>
-  <p class="part-lede">A net where you are a person, not a product: private by design, local by default, and as open as you choose.</p>
-  <div class="cards">
-    <section class="section"><h3>Private by design</h3><span class="who">Build</span>
-      <p>Collect only what is needed, keep it only as long as needed, and encrypt it end to end.</p></section>
-    <section class="section"><h3>Local first</h3><span class="who">Your data</span>
-      <p>Software that keeps your data on your own devices and syncs between them, working offline and without a company in the middle.</p></section>
-    <section class="section"><h3>Community networks</h3><span class="who">Owned together</span>
-      <p>A village mesh and server, where the people who run it are neighbours. See <a href="parallel-systems.html#tech">Tech for Networks</a>.</p></section>
-    <section class="section"><h3>Laws with teeth</h3><span class="who">Rights</span>
-      <p>Europe&rsquo;s GDPR is a start. Ban the sale of location and health data, and make tracking opt-in by default.</p></section>
-    <section class="section"><h3>The right to be let alone</h3><span class="who">1890</span>
-      <p>Samuel Warren and Louis Brandeis named it when cameras and newspapers first threatened it. Each new tool needs it named again.</p></section>
-  </div>
-  <h3 class="sub">Sources</h3>
-  <ul class="refs">
+    </ul>
+    <h3 class="sub">Vision</h3>
+    <ul class="refs">
     <li><a href="https://www.inkandswitch.com/essay/local-first/" target="_blank" rel="noopener">Local-first software</a>
       <span>Ink &amp; Switch, 2019.</span></li>
     <li><a href="https://en.wikipedia.org/wiki/The_Right_to_Privacy_(article)" target="_blank" rel="noopener">The Right to Privacy</a>
       <span>Warren and Brandeis, 1890.</span></li>
-  </ul>
+    </ul>
+  </section>
+  <section class="fw-extra" id="further-reading" hidden>
+    <h2 class="part">Readings</h2>
+    <ul class="refs">
+      <li><a href="https://openlibrary.org/works/OL18201749W" target="_blank" rel="noopener"><em>The Age of Surveillance Capitalism</em></a>
+        <span>Shoshana Zuboff, 2019. How our behaviour became the product.</span></li>
+      <li><a href="https://openlibrary.org/works/OL17177390W" target="_blank" rel="noopener"><em>Data and Goliath</em></a>
+        <span>Bruce Schneier, 2015. What is collected about you, and what to do about it.</span></li>
+      <li><a href="https://openlibrary.org/works/OL20080323W" target="_blank" rel="noopener"><em>Permanent Record</em></a>
+        <span>Edward Snowden, 2019. Mass surveillance, from inside.</span></li>
+    </ul>
   </section>
 </main>
 <footer class="wrap"><a href="../index.html" aria-label="Back to home">&larr; <svg class="sun-mark" viewBox="0 0 20 20" width="1em" height="1em" aria-hidden="true" style="width:2.2em;height:2.2em;vertical-align:-.75em;overflow:visible"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="10" cy="10" r="2.6" fill="currentColor"/></svg></a></footer>
-<script src="../self-work/body/tabs.js"></script>
+<script src="../self-work/body/fw-tabs.js"></script>
 </body>
 </html>

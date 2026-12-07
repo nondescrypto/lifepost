@@ -7,6 +7,7 @@
 <link rel="stylesheet" href="../infra/subpage.css?v=6">
 <script src="../infra/nav.js?v=55" defer></script>
 <link rel="stylesheet" href="../self-work/body/body.css">
+<link rel="stylesheet" href="../self-work/body/fw.css?v=2">
 <link rel="stylesheet" href="tech.css">
 </head>
 <body class="world">
@@ -16,64 +17,230 @@
   <p class="lede">From the village square to a global market that never sleeps: ideas, emotion and results, priced in money, for better or for worse.</p>
 </header>
 <main class="wrap">
-  <div class="tabs" role="tablist" aria-label="Markets">
-    <button type="button" role="tab" data-view="basics" aria-controls="basics">Basics</button>
-    <button type="button" role="tab" data-view="history" aria-controls="history">A Short History</button>
-    <button type="button" role="tab" data-view="shares" aria-controls="shares">Shares</button>
-    <button type="button" role="tab" data-view="always" aria-controls="always">Always Open</button>
-    <button type="button" role="tab" data-view="emotion" aria-controls="emotion">Fear and Greed</button>
-    <span class="row" role="presentation"></span>
-    <button type="button" role="tab" data-view="crowd" aria-controls="crowd">Try a Crowd</button>
-    <button type="button" role="tab" data-view="capitalism" aria-controls="capitalism">Capitalism in Action</button>
-    <button type="button" role="tab" data-view="wisely" aria-controls="wisely">Taking Part Wisely</button>
-    <button type="button" role="tab" data-view="vision" aria-controls="vision">Vision</button>
+  <div class="fw-tabs fw-line fw-below" aria-label="Markets">
+    <button type="button" class="fw-side" data-extra="sources" aria-pressed="false">Sources</button>
+    <div class="fw-mid" role="tablist" aria-label="Markets">
+      <button type="button" role="tab" data-fw="basics" aria-controls="basics">Basics</button>
+      <button type="button" role="tab" data-fw="how-they-work" aria-controls="how-they-work">How They Work</button>
+      <button type="button" role="tab" data-fw="in-practice" aria-controls="in-practice">In Practice</button>
+      <button type="button" role="tab" data-fw="vision" aria-controls="vision">Vision</button>
+    </div>
+    <button type="button" class="fw-side" data-extra="further-reading" aria-pressed="false">Readings</button>
   </div>
 
-  <section class="panel" id="basics" role="tabpanel">
-  <h2 class="part" id="basics-big">Basics</h2>
-  <p class="part-lede">A market is any place where people who have something meet people who want it, and agree a price. Money is how they carry the deal, and the price is how they speak.</p>
-  <div class="flow"><div class="node"><b>Ideas</b>What people think something is worth, now and in future</div><i></i><div class="node"><b>Emotion</b>Hope, fear, envy and the wish not to miss out</div><i></i><div class="node"><b>Results</b>Harvests, profits, inventions and failures</div><i></i><div class="node"><b>Price</b>All three blended into one number, changing by the second</div></div>
-  <div class="cards">
-    <section class="section"><h3>Prices carry news</h3><span class="who">Signal</span>
-      <p>When coffee is scarce its price rises, and without any order from above, people grow more and drink less. Economist Friedrich Hayek called prices a vast system for sharing knowledge no one person holds (1945).</p></section>
-    <section class="section"><h3>Money carries confidence</h3><span class="who">Belief</span>
-      <p>Buying a share is a bet on the future. Money flows toward what people trust and away from what they fear, so confidence itself moves prices.</p></section>
-    <section class="section"><h3>Markets are made</h3><span class="who">Rules</span>
-      <p>No market is natural. Each needs rules: weights, contracts, courts, who may sell what. Those rules decide who gains.</p></section>
-  </div>
-  <h3 class="sub">Sources</h3>
-  <ul class="refs">
+  <section class="fw" id="basics" role="tabpanel">
+    <h2 class="part" id="basics-big">Basics</h2>
+    <p class="part-lede">A market is any place where people who have something meet people who want it, and agree a price. Money is how they carry the deal, and the price is how they speak.</p>
+    <div class="flow"><div class="node"><b>Ideas</b>What people think something is worth, now and in future</div><i></i><div class="node"><b>Emotion</b>Hope, fear, envy and the wish not to miss out</div><i></i><div class="node"><b>Results</b>Harvests, profits, inventions and failures</div><i></i><div class="node"><b>Price</b>All three blended into one number, changing by the second</div></div>
+    <div class="cards">
+      <section class="section"><h3>Prices carry news</h3><span class="who">Signal</span>
+        <p>When coffee is scarce its price rises, and without any order from above, people grow more and drink less. Economist Friedrich Hayek called prices a vast system for sharing knowledge no one person holds (1945).</p></section>
+      <section class="section"><h3>Money carries confidence</h3><span class="who">Belief</span>
+        <p>Buying a share is a bet on the future. Money flows toward what people trust and away from what they fear, so confidence itself moves prices.</p></section>
+      <section class="section"><h3>Markets are made</h3><span class="who">Rules</span>
+        <p>No market is natural. Each needs rules: weights, contracts, courts, who may sell what. Those rules decide who gains.</p></section>
+    </div>
+  </section>
+
+  <section class="fw" id="how-they-work" role="tabpanel" hidden>
+    <div class="tabs" role="tablist" aria-label="How They Work">
+      <button type="button" role="tab" data-view="history" aria-controls="history">A Short History</button>
+      <button type="button" role="tab" data-view="shares" aria-controls="shares">Shares</button>
+      <button type="button" role="tab" data-view="always" aria-controls="always">Always Open</button>
+      <button type="button" role="tab" data-view="emotion" aria-controls="emotion">Fear and Greed</button>
+      <button type="button" role="tab" data-view="crowd" aria-controls="crowd">Try a Crowd</button>
+    </div>
+    <section class="panel" id="history" role="tabpanel">
+      <h2 class="part" id="history-big">A short history</h2>
+      <p class="part-lede">For most of history, the essentials of life were shared or gifted within a community, and markets lived at its edges, where strangers met.</p>
+      <figure class="cell">
+        <svg viewBox="0 0 640 540" role="img" aria-label="Timeline of markets from ancient market squares to near round-the-clock trading in the 2020s.">
+          <line x1="150" y1="20" x2="150" y2="520"/>
+          <g><circle class="hub" cx="150" cy="30" r="6"/><text x="135" y="35" text-anchor="end" class="dim">Ancient</text><text x="170" y="30">Commons and market squares</text><text x="170" y="48" class="dim">Shared land at home; trade at the crossroads</text></g>
+          <g><circle class="hub" cx="150" cy="78" r="6"/><text x="135" y="83" text-anchor="end" class="dim">1100s</text><text x="170" y="78">Champagne fairs</text><text x="170" y="96" class="dim">Merchants from across Europe, trading on credit</text></g>
+          <g><circle class="hub" cx="150" cy="126" r="6"/><text x="135" y="131" text-anchor="end" class="dim">1300s</text><text x="170" y="126">Bruges: the &ldquo;bourse&rdquo;</text><text x="170" y="144" class="dim">Traders meet outside the Van der Beurze inn</text></g>
+          <g><circle class="node" cx="150" cy="174" r="6"/><text x="135" y="179" text-anchor="end" class="dim">1602</text><text x="170" y="174">Shares for anyone</text><text x="170" y="192" class="dim">The Dutch East India Company, Amsterdam</text></g>
+          <g><circle class="bad" cx="150" cy="222" r="6"/><text x="135" y="227" text-anchor="end" class="dim">1637</text><text x="170" y="222">Tulip mania</text><text x="170" y="240" class="dim">Bulbs priced like houses, then not</text></g>
+          <g><circle class="bad" cx="150" cy="270" r="6"/><text x="135" y="275" text-anchor="end" class="dim">1720</text><text x="170" y="270">South Sea Bubble</text><text x="170" y="288" class="dim">Even Isaac Newton lost a fortune</text></g>
+          <g><circle class="node" cx="150" cy="318" r="6"/><text x="135" y="323" text-anchor="end" class="dim">1792</text><text x="170" y="318">Under a buttonwood tree</text><text x="170" y="336" class="dim">Brokers sign the deal that began the NYSE</text></g>
+          <g><circle class="bad" cx="150" cy="366" r="6"/><text x="135" y="371" text-anchor="end" class="dim">1929</text><text x="170" y="366">The Crash</text><text x="170" y="384" class="dim">US shares lose almost 90% by 1932</text></g>
+          <g><circle class="node" cx="150" cy="414" r="6"/><text x="135" y="419" text-anchor="end" class="dim">1971</text><text x="170" y="414">Nasdaq</text><text x="170" y="432" class="dim">The first electronic stock market</text></g>
+          <g><circle class="node" cx="150" cy="462" r="6"/><text x="135" y="467" text-anchor="end" class="dim">2009</text><text x="170" y="462">Crypto</text><text x="170" y="480" class="dim">Markets that never close</text></g>
+          <g><circle class="node" cx="150" cy="510" r="6"/><text x="135" y="515" text-anchor="end" class="dim">2020s</text><text x="170" y="510">Phones and night trading</text><text x="170" y="528" class="dim">Anyone, anywhere, at almost any hour</text></g>
+        </svg>
+        <figcaption>Light: markets at the edge of community. Blue: markets at the centre. Red: when emotion ran away with the price.</figcaption>
+      </figure>
+      <div class="together"><h3>From the edge to the centre</h3>
+        <p>Karl Polanyi argued that markets were once &ldquo;embedded&rdquo; in social life, and that the modern change was to turn land, labour and money themselves into things for sale. That is the shift from having markets to being a market society.</p></div>
+    </section>
+    <section class="panel" id="shares" role="tabpanel" hidden>
+      <h2 class="part" id="shares-big">Shares</h2>
+      <p class="part-lede">A share is a slice of a company. Shares let many people pool money for ventures too big or risky for one, and split the gains and losses.</p>
+      <div class="flow"><div class="node"><b>A venture needs money</b>Ships to Asia in 1602; a factory or a software company today</div><i></i><div class="node"><b>It sells slices</b>Investors pay in and own a share of future profits</div><i></i><div class="node"><b>Slices are traded</b>On an exchange, so owners can sell without the company paying them back</div><i></i><div class="node"><b>The price moves</b>With every belief about the company&rsquo;s future</div></div>
+      <div class="scroll"><table><thead><tr><th>Market</th><th>What changes hands</th></tr></thead><tbody>
+        <tr><td>Stocks</td><td>Shares in companies</td></tr>
+        <tr><td>Bonds</td><td>Loans to governments and companies</td></tr>
+        <tr><td>Commodities</td><td>Wheat, oil, copper, coffee: often promises to deliver them later</td></tr>
+        <tr><td>Currencies</td><td>Money for money: about $9.5 trillion a day in 2025, the largest market of all</td></tr>
+        <tr><td>Derivatives</td><td>Bets on the prices of all the above</td></tr>
+      </tbody></table></div>
+      <div class="together"><h3>From building to betting</h3>
+        <p>Only a small part of trading puts new money into companies. Most is buying and selling existing slices, often by computers holding them for seconds. The market both funds the real economy and floats far above it.</p></div>
+    </section>
+    <section class="panel" id="always" role="tabpanel" hidden>
+      <h2 class="part" id="always-big">Always open</h2>
+      <p class="part-lede">The market used to close. Traders went home; news waited for the opening bell. Now it follows the sun around the world, and in places never stops.</p>
+      <figure class="cell">
+        <svg viewBox="0 0 640 210" role="img" aria-label="A 24-hour clock band: Tokyo and Sydney trade first, then London, then New York, overlapping so currencies trade around the clock on weekdays, and crypto trades every hour of every day.">
+          <text x="20" y="22" class="dim">Hours, London time</text>
+          <g class="dim"><text x="40" y="190" text-anchor="middle">0</text><text x="185" y="190" text-anchor="middle">6</text><text x="330" y="190" text-anchor="middle">12</text><text x="475" y="190" text-anchor="middle">18</text><text x="620" y="190" text-anchor="middle">24</text></g>
+          <rect x="40" y="38" width="218" height="22" style="fill:rgba(129,147,208,.3)"/><text x="50" y="54">Tokyo, Sydney</text>
+          <rect x="233" y="68" width="218" height="22" style="fill:rgba(129,147,208,.5)"/><text x="243" y="84">London</text>
+          <rect x="354" y="98" width="218" height="22" style="fill:rgba(129,147,208,.7)"/><text x="364" y="114">New York</text>
+          <rect x="40" y="132" width="580" height="22" class="lamp"/><text x="50" y="148">Crypto: every hour, every day</text>
+        </svg>
+        <figcaption>Currencies pass from city to city all week. Crypto never stops. US stock exchanges are moving to near round-the-clock weekdays.</figcaption>
+      </figure>
+      <div class="cards">
+        <section class="section"><h3>Machines</h3><span class="who">Speed</span>
+          <p>Most share trading is now done by algorithms, some reacting in millionths of a second. On 6 May 2010 they helped knock almost a trillion dollars off US shares in minutes, then put it back.</p></section>
+        <section class="section"><h3>Phones</h3><span class="who">Reach</span>
+          <p>Free trading apps brought millions in. In 2021, people talking online drove the price of GameStop up many times over, squeezing big funds that had bet against it.</p></section>
+        <section class="section"><h3>No rest</h3><span class="who">Cost</span>
+          <p>A market that never closes is a market you can always check. For many, that becomes a worry that never closes either.</p></section>
+      </div>
+    </section>
+    <section class="panel" id="emotion" role="tabpanel" hidden>
+      <h2 class="part" id="emotion-big">Fear and greed</h2>
+      <p class="part-lede">Prices are made by people, and people feel. A well-known chart from the trading floor traces the cycle.</p>
+      <figure class="cell">
+        <svg viewBox="0 0 640 350" role="img" aria-label="The cycle of market emotions: optimism, excitement, euphoria at the peak where risk is highest, then anxiety, denial, fear, panic, despondency at the bottom where opportunity is greatest, then hope and relief.">
+          <path class="wire" d="M30,170.0 L34,164.4 L38,158.9 L42,153.4 L46,147.9 L50,142.5 L54,137.1 L58,131.8 L62,126.6 L66,121.5 L70,116.6 L74,111.7 L78,107.0 L82,102.4 L86,98.0 L90,93.7 L94,89.7 L98,85.8 L102,82.1 L106,78.6 L110,75.4 L114,72.3 L118,69.5 L122,66.9 L126,64.6 L130,62.5 L134,60.6 L138,59.0 L142,57.7 L146,56.6 L150,55.8 L154,55.3 L158,55.0 L162,55.0 L166,55.3 L170,55.8 L174,56.6 L178,57.7 L182,59.0 L186,60.6 L190,62.5 L194,64.6 L198,66.9 L202,69.5 L206,72.3 L210,75.4 L214,78.6 L218,82.1 L222,85.8 L226,89.7 L230,93.7 L234,98.0 L238,102.4 L242,107.0 L246,111.7 L250,116.6 L254,121.5 L258,126.6 L262,131.8 L266,137.1 L270,142.5 L274,147.9 L278,153.4 L282,158.9 L286,164.4 L290,170.0 L294,175.6 L298,181.1 L302,186.6 L306,192.1 L310,197.5 L314,202.9 L318,208.2 L322,213.4 L326,218.5 L330,223.4 L334,228.3 L338,233.0 L342,237.6 L346,242.0 L350,246.3 L354,250.3 L358,254.2 L362,257.9 L366,261.4 L370,264.6 L374,267.7 L378,270.5 L382,273.1 L386,275.4 L390,277.5 L394,279.4 L398,281.0 L402,282.3 L406,283.4 L410,284.2 L414,284.7 L418,285.0 L422,285.0 L426,284.7 L430,284.2 L434,283.4 L438,282.3 L442,281.0 L446,279.4 L450,277.5 L454,275.4 L458,273.1 L462,270.5 L466,267.7 L470,264.6 L474,261.4 L478,257.9 L482,254.2 L486,250.3 L490,246.3 L494,242.0 L498,237.6 L502,233.0 L506,228.3 L510,223.4 L514,218.5 L518,213.4 L522,208.2 L526,202.9 L530,197.5 L534,192.1 L538,186.6 L542,181.1 L546,175.6 L550,170.0 L554,164.4 L558,158.9 L562,153.4 L566,147.9 L570,142.5 L574,137.1 L578,131.8 L582,126.6 L586,121.5 L590,116.6 L594,111.7 L598,107.0 L602,102.4 L606,98.0 L610,93.7" style="stroke-opacity:.8;stroke:#8193d0;stroke-width:2.5"/>
+          <circle class="node" cx="60" cy="129.2" r="4"/>
+          <text x="68" y="151.2">Optimism</text>
+          <circle class="node" cx="110" cy="75.4" r="4"/>
+          <text x="102" y="69.4" text-anchor="end">Excitement</text>
+          <circle class="node" cx="160" cy="55.0" r="4"/>
+          <text x="160" y="41.0" text-anchor="middle">Euphoria</text>
+          <circle class="node" cx="222" cy="85.8" r="4"/>
+          <text x="232" y="79.8">Anxiety</text>
+          <circle class="node" cx="262" cy="131.8" r="4"/>
+          <text x="272" y="125.8">Denial</text>
+          <circle class="node" cx="302" cy="186.6" r="4"/>
+          <text x="312" y="180.6">Fear</text>
+          <circle class="node" cx="350" cy="246.3" r="4"/>
+          <text x="360" y="240.3">Panic</text>
+          <circle class="node" cx="420" cy="285.0" r="4"/>
+          <text x="420" y="313.0" text-anchor="middle">Despondency</text>
+          <circle class="node" cx="495" cy="240.9" r="4"/>
+          <text x="503" y="262.9">Hope</text>
+          <circle class="node" cx="560" cy="156.1" r="4"/>
+          <text x="568" y="178.1">Relief</text>
+          <text x="160" y="83.0" text-anchor="middle" class="dim" style="fill:#d9785f;opacity:1">Most risk</text>
+          <text x="420" y="338" text-anchor="middle" class="dim">Most opportunity</text>
+        </svg>
+        <figcaption>The crowd feels best at the top, when risk is highest, and worst at the bottom, when prices are cheapest.</figcaption>
+      </figure>
+      <div class="cards four">
+        <section class="section"><h3>Losses hurt more</h3><span class="who">Kahneman and Tversky, 1979</span>
+          <p>Losing a sum feels about twice as bad as winning it feels good. So people sell in panic and hold losers too long.</p></section>
+        <section class="section"><h3>Animal spirits</h3><span class="who">Keynes, 1936</span>
+          <p>Much investment rests not on calculation but on &ldquo;a spontaneous urge to action rather than inaction&rdquo;: confidence and mood.</p></section>
+        <section class="section"><h3>Calm breeds storms</h3><span class="who">Minsky</span>
+          <p>Long good times make people borrow and bet more, until the system is fragile. Stability itself breeds instability.</p></section>
+        <section class="section"><h3>Herds</h3><span class="who">Copying</span>
+          <p>Buying because others are buying feels safe. It is how bubbles grow, and why they burst together.</p></section>
+      </div>
+    </section>
+    <section class="panel" id="crowd" role="tabpanel" hidden>
+      <h2 class="part" id="crowd-big">Try a crowd</h2>
+      <p class="part-lede">A toy market. The dashed line is what the thing is really worth. Some traders buy when the price is below it. Others just follow the trend. Turn up the herd and watch.</p>
+      <div class="calc">
+        <svg id="cr-svg" viewBox="0 0 640 240" role="img" aria-label="Simulated price over time against its true value"></svg>
+        <label>How much people follow the crowd: <b id="cr-hv"></b><input type="range" id="cr-h" min="0" max="0.98" step="0.02" value="0.5"></label>
+        <button type="button" id="cr-go">Another year</button>
+        <output id="cr-out"></output>
+      </div>
+      <div class="together"><h3>What you just saw</h3>
+        <p>With little herding, the price wobbles around its worth. With a lot, the same small news turns into booms and crashes far from any real value. Nothing about the thing changed, only the mood.</p></div>
+    </section>
+  </section>
+
+  <section class="fw" id="in-practice" role="tabpanel" hidden>
+    <div class="tabs" role="tablist" aria-label="In Practice">
+      <button type="button" role="tab" data-view="capitalism" aria-controls="capitalism">Capitalism in Action</button>
+      <button type="button" role="tab" data-view="wisely" aria-controls="wisely">Taking Part Wisely</button>
+    </div>
+    <section class="panel" id="capitalism" role="tabpanel">
+      <h2 class="part" id="capitalism-big">Capitalism in action</h2>
+      <p class="part-lede">Private ownership, markets and profit together are a powerful engine. It has made goods abundant, and it has its own blind spots.</p>
+      <div class="scroll"><table><thead><tr><th>For better</th><th>For worse</th></tr></thead><tbody>
+        <tr><td>Rapid invention, competition, falling prices</td><td>Costs pushed onto others: pollution, climate, depleted soil. &ldquo;The greatest market failure the world has seen,&rdquo; Nicholas Stern called climate change</td></tr>
+        <tr><td>Billions lifted from deep poverty as trade grew</td><td>Gains pool at the top; money makes more money</td></tr>
+        <tr><td>Prices coordinate millions without a planner</td><td>Only what can be priced is counted: care, nature and community are not</td></tr>
+        <tr><td>Freedom to start something</td><td>Pressure to grow every quarter, forever</td></tr>
+      </tbody></table></div>
+      <h2 class="part" id="capitalism-owns">Who owns the market</h2>
+      <figure class="cell">
+        <svg viewBox="0 0 640 140" role="img" aria-label="Shares of US household stocks and funds, 2026: richest 1% about 50%, next 9% about 37%, next 40% about 12%, bottom half under 1%.">
+          <rect x="20" y="30" width="301" height="50" style="fill:#8193d0"/>
+          <rect x="321" y="30" width="223" height="50" style="fill:rgba(129,147,208,.55)"/>
+          <rect x="544" y="30" width="72" height="50" style="fill:rgba(129,147,208,.25)"/>
+          <rect x="616" y="30" width="4" height="50" class="bad"/>
+          <text x="170" y="61" text-anchor="middle" style="fill:#0a0a0b">Top 1%: about 50%</text>
+          <text x="432" y="61" text-anchor="middle">Next 9%: 37%</text>
+          <text x="580" y="61" text-anchor="middle" class="dim">12%</text>
+          <text x="620" y="108" text-anchor="end" class="dim">Bottom half: under 1%</text>
+          <text x="20" y="108" class="dim">US stocks and funds, 2026</text>
+        </svg>
+        <figcaption>When markets rise, those who already own most gain most. Most people&rsquo;s stake, if any, is a pension.</figcaption>
+      </figure>
+    </section>
+    <section class="panel" id="wisely" role="tabpanel" hidden>
+      <h2 class="part" id="wisely-big">Taking part wisely</h2>
+      <p class="part-lede">Not advice for you in particular, just the lessons most careful people agree on.</p>
+      <div class="cards">
+        <section class="section"><h3>Time, not timing</h3><span class="who">Patience</span>
+          <p>Few people, professionals included, beat the market by trading in and out. Most who try do worse than those who hold.</p></section>
+        <section class="section"><h3>Spread it</h3><span class="who">Diversify</span>
+          <p>Low-cost funds that hold many companies spread the risk. Never put in money you will need soon.</p></section>
+        <section class="section"><h3>Know what you own</h3><span class="who">Values</span>
+          <p>Your money funds something. Ethical funds, community shares and cooperatives let it fund what you believe in.</p></section>
+        <section class="section"><h3>Watch your mood</h3><span class="who">Self-work</span>
+          <p>If you feel euphoric, be careful. If you feel panic, wait. The market is a mirror for greed and fear.</p></section>
+        <section class="section"><h3>Invest close</h3><span class="who">Real returns</span>
+          <p>Skills, health, tools, land and relationships pay returns no market crash can take.</p></section>
+      </div>
+    </section>
+  </section>
+
+  <section class="fw" id="vision" role="tabpanel" hidden>
+    <h2 class="part" id="vision-big">Vision</h2>
+    <p class="part-lede">Markets as one tool among several, kept in their place, serving life rather than steering it.</p>
+    <div class="cards four">
+      <section class="section"><h3>Honest prices</h3><span class="who">True cost</span>
+        <p>Prices that include the damage done, so the cheapest choice is no longer the most harmful one.</p></section>
+      <section class="section"><h3>Owned by those who work</h3><span class="who">Cooperatives</span>
+        <p>Companies owned by workers or users, like Spain&rsquo;s Mondragon, share gains with those who make them.</p></section>
+      <section class="section"><h3>Local markets</h3><span class="who">Faces</span>
+        <p>Weekly markets where buyer and grower meet. Trust grows; money stays in the village.</p></section>
+      <section class="section"><h3>Not everything for sale</h3><span class="who">Limits</span>
+        <p>Water, land, health and care held as commons, beyond the market&rsquo;s reach. See <a href="parallel-systems.html#commons">The Commons</a>.</p></section>
+    </div>
+  </section>
+
+  <!-- opened by Sources and Readings beneath the line -->
+  <section class="fw-extra" id="sources" hidden>
+    <h2 class="part">Sources</h2>
+    <h3 class="sub">Basics</h3>
+    <ul class="refs">
     <li><a href="https://en.wikipedia.org/wiki/The_Use_of_Knowledge_in_Society" target="_blank" rel="noopener">The Use of Knowledge in Society</a>
       <span>Friedrich Hayek, 1945.</span></li>
     <li><a href="https://en.wikipedia.org/wiki/The_Great_Transformation_(book)" target="_blank" rel="noopener">The Great Transformation</a>
       <span>Karl Polanyi, 1944: markets inside society, not above it.</span></li>
-  </ul>
-  </section>
-
-  <section class="panel" id="history" role="tabpanel" hidden>
-  <h2 class="part" id="history-big">A short history</h2>
-  <p class="part-lede">For most of history, the essentials of life were shared or gifted within a community, and markets lived at its edges, where strangers met.</p>
-  <figure class="cell">
-    <svg viewBox="0 0 640 540" role="img" aria-label="Timeline of markets from ancient market squares to near round-the-clock trading in the 2020s.">
-      <line x1="150" y1="20" x2="150" y2="520"/>
-      <g><circle class="hub" cx="150" cy="30" r="6"/><text x="135" y="35" text-anchor="end" class="dim">Ancient</text><text x="170" y="30">Commons and market squares</text><text x="170" y="48" class="dim">Shared land at home; trade at the crossroads</text></g>
-      <g><circle class="hub" cx="150" cy="78" r="6"/><text x="135" y="83" text-anchor="end" class="dim">1100s</text><text x="170" y="78">Champagne fairs</text><text x="170" y="96" class="dim">Merchants from across Europe, trading on credit</text></g>
-      <g><circle class="hub" cx="150" cy="126" r="6"/><text x="135" y="131" text-anchor="end" class="dim">1300s</text><text x="170" y="126">Bruges: the &ldquo;bourse&rdquo;</text><text x="170" y="144" class="dim">Traders meet outside the Van der Beurze inn</text></g>
-      <g><circle class="node" cx="150" cy="174" r="6"/><text x="135" y="179" text-anchor="end" class="dim">1602</text><text x="170" y="174">Shares for anyone</text><text x="170" y="192" class="dim">The Dutch East India Company, Amsterdam</text></g>
-      <g><circle class="bad" cx="150" cy="222" r="6"/><text x="135" y="227" text-anchor="end" class="dim">1637</text><text x="170" y="222">Tulip mania</text><text x="170" y="240" class="dim">Bulbs priced like houses, then not</text></g>
-      <g><circle class="bad" cx="150" cy="270" r="6"/><text x="135" y="275" text-anchor="end" class="dim">1720</text><text x="170" y="270">South Sea Bubble</text><text x="170" y="288" class="dim">Even Isaac Newton lost a fortune</text></g>
-      <g><circle class="node" cx="150" cy="318" r="6"/><text x="135" y="323" text-anchor="end" class="dim">1792</text><text x="170" y="318">Under a buttonwood tree</text><text x="170" y="336" class="dim">Brokers sign the deal that began the NYSE</text></g>
-      <g><circle class="bad" cx="150" cy="366" r="6"/><text x="135" y="371" text-anchor="end" class="dim">1929</text><text x="170" y="366">The Crash</text><text x="170" y="384" class="dim">US shares lose almost 90% by 1932</text></g>
-      <g><circle class="node" cx="150" cy="414" r="6"/><text x="135" y="419" text-anchor="end" class="dim">1971</text><text x="170" y="414">Nasdaq</text><text x="170" y="432" class="dim">The first electronic stock market</text></g>
-      <g><circle class="node" cx="150" cy="462" r="6"/><text x="135" y="467" text-anchor="end" class="dim">2009</text><text x="170" y="462">Crypto</text><text x="170" y="480" class="dim">Markets that never close</text></g>
-      <g><circle class="node" cx="150" cy="510" r="6"/><text x="135" y="515" text-anchor="end" class="dim">2020s</text><text x="170" y="510">Phones and night trading</text><text x="170" y="528" class="dim">Anyone, anywhere, at almost any hour</text></g>
-    </svg>
-    <figcaption>Light: markets at the edge of community. Blue: markets at the centre. Red: when emotion ran away with the price.</figcaption>
-  </figure>
-  <div class="together"><h3>From the edge to the centre</h3>
-    <p>Karl Polanyi argued that markets were once &ldquo;embedded&rdquo; in social life, and that the modern change was to turn land, labour and money themselves into things for sale. That is the shift from having markets to being a market society.</p></div>
-  <h3 class="sub">Sources</h3>
-  <ul class="refs">
+    </ul>
+    <h3 class="sub">A Short History</h3>
+    <ul class="refs">
     <li><a href="https://en.wikipedia.org/wiki/Champagne_fairs" target="_blank" rel="noopener">Champagne fairs</a>
       <span>Medieval trade.</span></li>
     <li><a href="https://en.wikipedia.org/wiki/Dutch_East_India_Company" target="_blank" rel="noopener">Dutch East India Company</a>
@@ -82,210 +249,66 @@
       <span>1792.</span></li>
     <li><a href="https://en.wikipedia.org/wiki/South_Sea_Company" target="_blank" rel="noopener">South Sea Company</a>
       <span>The bubble of 1720.</span></li>
-  </ul>
-  </section>
-
-  <section class="panel" id="shares" role="tabpanel" hidden>
-  <h2 class="part" id="shares-big">Shares</h2>
-  <p class="part-lede">A share is a slice of a company. Shares let many people pool money for ventures too big or risky for one, and split the gains and losses.</p>
-  <div class="flow"><div class="node"><b>A venture needs money</b>Ships to Asia in 1602; a factory or a software company today</div><i></i><div class="node"><b>It sells slices</b>Investors pay in and own a share of future profits</div><i></i><div class="node"><b>Slices are traded</b>On an exchange, so owners can sell without the company paying them back</div><i></i><div class="node"><b>The price moves</b>With every belief about the company&rsquo;s future</div></div>
-  <div class="scroll"><table><thead><tr><th>Market</th><th>What changes hands</th></tr></thead><tbody>
-    <tr><td>Stocks</td><td>Shares in companies</td></tr>
-    <tr><td>Bonds</td><td>Loans to governments and companies</td></tr>
-    <tr><td>Commodities</td><td>Wheat, oil, copper, coffee: often promises to deliver them later</td></tr>
-    <tr><td>Currencies</td><td>Money for money: about $9.5 trillion a day in 2025, the largest market of all</td></tr>
-    <tr><td>Derivatives</td><td>Bets on the prices of all the above</td></tr>
-  </tbody></table></div>
-  <div class="together"><h3>From building to betting</h3>
-    <p>Only a small part of trading puts new money into companies. Most is buying and selling existing slices, often by computers holding them for seconds. The market both funds the real economy and floats far above it.</p></div>
-  <h3 class="sub">Sources</h3>
-  <ul class="refs">
+    </ul>
+    <h3 class="sub">Shares</h3>
+    <ul class="refs">
     <li><a href="https://www.bis.org/publications/qr-202512/global-fx-markets-when-hedging-takes-centre-stage" target="_blank" rel="noopener">Global FX markets</a>
       <span>Bank for International Settlements, 2025.</span></li>
     <li><a href="https://en.wikipedia.org/wiki/Stock_market" target="_blank" rel="noopener">Stock market</a>
       <span>How it works.</span></li>
-  </ul>
-  </section>
-
-  <section class="panel" id="always" role="tabpanel" hidden>
-  <h2 class="part" id="always-big">Always open</h2>
-  <p class="part-lede">The market used to close. Traders went home; news waited for the opening bell. Now it follows the sun around the world, and in places never stops.</p>
-  <figure class="cell">
-    <svg viewBox="0 0 640 210" role="img" aria-label="A 24-hour clock band: Tokyo and Sydney trade first, then London, then New York, overlapping so currencies trade around the clock on weekdays, and crypto trades every hour of every day.">
-      <text x="20" y="22" class="dim">Hours, London time</text>
-      <g class="dim"><text x="40" y="190" text-anchor="middle">0</text><text x="185" y="190" text-anchor="middle">6</text><text x="330" y="190" text-anchor="middle">12</text><text x="475" y="190" text-anchor="middle">18</text><text x="620" y="190" text-anchor="middle">24</text></g>
-      <rect x="40" y="38" width="218" height="22" style="fill:rgba(129,147,208,.3)"/><text x="50" y="54">Tokyo, Sydney</text>
-      <rect x="233" y="68" width="218" height="22" style="fill:rgba(129,147,208,.5)"/><text x="243" y="84">London</text>
-      <rect x="354" y="98" width="218" height="22" style="fill:rgba(129,147,208,.7)"/><text x="364" y="114">New York</text>
-      <rect x="40" y="132" width="580" height="22" class="lamp"/><text x="50" y="148">Crypto: every hour, every day</text>
-    </svg>
-    <figcaption>Currencies pass from city to city all week. Crypto never stops. US stock exchanges are moving to near round-the-clock weekdays.</figcaption>
-  </figure>
-  <div class="cards">
-    <section class="section"><h3>Machines</h3><span class="who">Speed</span>
-      <p>Most share trading is now done by algorithms, some reacting in millionths of a second. On 6 May 2010 they helped knock almost a trillion dollars off US shares in minutes, then put it back.</p></section>
-    <section class="section"><h3>Phones</h3><span class="who">Reach</span>
-      <p>Free trading apps brought millions in. In 2021, people talking online drove the price of GameStop up many times over, squeezing big funds that had bet against it.</p></section>
-    <section class="section"><h3>No rest</h3><span class="who">Cost</span>
-      <p>A market that never closes is a market you can always check. For many, that becomes a worry that never closes either.</p></section>
-  </div>
-  <h3 class="sub">Sources</h3>
-  <ul class="refs">
+    </ul>
+    <h3 class="sub">Always Open</h3>
+    <ul class="refs">
     <li><a href="https://en.wikipedia.org/wiki/2010_flash_crash" target="_blank" rel="noopener">2010 flash crash</a>
       <span>Machines and minutes.</span></li>
     <li><a href="https://en.wikipedia.org/wiki/GameStop_short_squeeze" target="_blank" rel="noopener">GameStop short squeeze</a>
       <span>2021.</span></li>
     <li><a href="https://finance.yahoo.com/news/nasdaq-plans-24-hour-trading-150518799.html" target="_blank" rel="noopener">Nasdaq plans 24-hour trading</a>
       <span>2025.</span></li>
-  </ul>
-  </section>
-
-  <section class="panel" id="emotion" role="tabpanel" hidden>
-  <h2 class="part" id="emotion-big">Fear and greed</h2>
-  <p class="part-lede">Prices are made by people, and people feel. A well-known chart from the trading floor traces the cycle.</p>
-  <figure class="cell">
-    <svg viewBox="0 0 640 350" role="img" aria-label="The cycle of market emotions: optimism, excitement, euphoria at the peak where risk is highest, then anxiety, denial, fear, panic, despondency at the bottom where opportunity is greatest, then hope and relief.">
-      <path class="wire" d="M30,170.0 L34,164.4 L38,158.9 L42,153.4 L46,147.9 L50,142.5 L54,137.1 L58,131.8 L62,126.6 L66,121.5 L70,116.6 L74,111.7 L78,107.0 L82,102.4 L86,98.0 L90,93.7 L94,89.7 L98,85.8 L102,82.1 L106,78.6 L110,75.4 L114,72.3 L118,69.5 L122,66.9 L126,64.6 L130,62.5 L134,60.6 L138,59.0 L142,57.7 L146,56.6 L150,55.8 L154,55.3 L158,55.0 L162,55.0 L166,55.3 L170,55.8 L174,56.6 L178,57.7 L182,59.0 L186,60.6 L190,62.5 L194,64.6 L198,66.9 L202,69.5 L206,72.3 L210,75.4 L214,78.6 L218,82.1 L222,85.8 L226,89.7 L230,93.7 L234,98.0 L238,102.4 L242,107.0 L246,111.7 L250,116.6 L254,121.5 L258,126.6 L262,131.8 L266,137.1 L270,142.5 L274,147.9 L278,153.4 L282,158.9 L286,164.4 L290,170.0 L294,175.6 L298,181.1 L302,186.6 L306,192.1 L310,197.5 L314,202.9 L318,208.2 L322,213.4 L326,218.5 L330,223.4 L334,228.3 L338,233.0 L342,237.6 L346,242.0 L350,246.3 L354,250.3 L358,254.2 L362,257.9 L366,261.4 L370,264.6 L374,267.7 L378,270.5 L382,273.1 L386,275.4 L390,277.5 L394,279.4 L398,281.0 L402,282.3 L406,283.4 L410,284.2 L414,284.7 L418,285.0 L422,285.0 L426,284.7 L430,284.2 L434,283.4 L438,282.3 L442,281.0 L446,279.4 L450,277.5 L454,275.4 L458,273.1 L462,270.5 L466,267.7 L470,264.6 L474,261.4 L478,257.9 L482,254.2 L486,250.3 L490,246.3 L494,242.0 L498,237.6 L502,233.0 L506,228.3 L510,223.4 L514,218.5 L518,213.4 L522,208.2 L526,202.9 L530,197.5 L534,192.1 L538,186.6 L542,181.1 L546,175.6 L550,170.0 L554,164.4 L558,158.9 L562,153.4 L566,147.9 L570,142.5 L574,137.1 L578,131.8 L582,126.6 L586,121.5 L590,116.6 L594,111.7 L598,107.0 L602,102.4 L606,98.0 L610,93.7" style="stroke-opacity:.8;stroke:#8193d0;stroke-width:2.5"/>
-      <circle class="node" cx="60" cy="129.2" r="4"/>
-      <text x="68" y="151.2">Optimism</text>
-      <circle class="node" cx="110" cy="75.4" r="4"/>
-      <text x="102" y="69.4" text-anchor="end">Excitement</text>
-      <circle class="node" cx="160" cy="55.0" r="4"/>
-      <text x="160" y="41.0" text-anchor="middle">Euphoria</text>
-      <circle class="node" cx="222" cy="85.8" r="4"/>
-      <text x="232" y="79.8">Anxiety</text>
-      <circle class="node" cx="262" cy="131.8" r="4"/>
-      <text x="272" y="125.8">Denial</text>
-      <circle class="node" cx="302" cy="186.6" r="4"/>
-      <text x="312" y="180.6">Fear</text>
-      <circle class="node" cx="350" cy="246.3" r="4"/>
-      <text x="360" y="240.3">Panic</text>
-      <circle class="node" cx="420" cy="285.0" r="4"/>
-      <text x="420" y="313.0" text-anchor="middle">Despondency</text>
-      <circle class="node" cx="495" cy="240.9" r="4"/>
-      <text x="503" y="262.9">Hope</text>
-      <circle class="node" cx="560" cy="156.1" r="4"/>
-      <text x="568" y="178.1">Relief</text>
-      <text x="160" y="83.0" text-anchor="middle" class="dim" style="fill:#d9785f;opacity:1">Most risk</text>
-      <text x="420" y="338" text-anchor="middle" class="dim">Most opportunity</text>
-    </svg>
-    <figcaption>The crowd feels best at the top, when risk is highest, and worst at the bottom, when prices are cheapest.</figcaption>
-  </figure>
-  <div class="cards four">
-    <section class="section"><h3>Losses hurt more</h3><span class="who">Kahneman and Tversky, 1979</span>
-      <p>Losing a sum feels about twice as bad as winning it feels good. So people sell in panic and hold losers too long.</p></section>
-    <section class="section"><h3>Animal spirits</h3><span class="who">Keynes, 1936</span>
-      <p>Much investment rests not on calculation but on &ldquo;a spontaneous urge to action rather than inaction&rdquo;: confidence and mood.</p></section>
-    <section class="section"><h3>Calm breeds storms</h3><span class="who">Minsky</span>
-      <p>Long good times make people borrow and bet more, until the system is fragile. Stability itself breeds instability.</p></section>
-    <section class="section"><h3>Herds</h3><span class="who">Copying</span>
-      <p>Buying because others are buying feels safe. It is how bubbles grow, and why they burst together.</p></section>
-  </div>
-  <h3 class="sub">Sources</h3>
-  <ul class="refs">
+    </ul>
+    <h3 class="sub">Fear and Greed</h3>
+    <ul class="refs">
     <li><a href="https://en.wikipedia.org/wiki/Prospect_theory" target="_blank" rel="noopener">Prospect theory</a>
       <span>Kahneman and Tversky, 1979.</span></li>
     <li><a href="https://en.wikipedia.org/wiki/Animal_spirits_(Keynes)" target="_blank" rel="noopener">Animal spirits</a>
       <span>Keynes, 1936.</span></li>
     <li><a href="https://en.wikipedia.org/wiki/Financial_instability_hypothesis" target="_blank" rel="noopener">Financial instability hypothesis</a>
       <span>Hyman Minsky.</span></li>
-  </ul>
-  </section>
-
-  <section class="panel" id="crowd" role="tabpanel" hidden>
-  <h2 class="part" id="crowd-big">Try a crowd</h2>
-  <p class="part-lede">A toy market. The dashed line is what the thing is really worth. Some traders buy when the price is below it. Others just follow the trend. Turn up the herd and watch.</p>
-  <div class="calc">
-    <svg id="cr-svg" viewBox="0 0 640 240" role="img" aria-label="Simulated price over time against its true value"></svg>
-    <label>How much people follow the crowd: <b id="cr-hv"></b><input type="range" id="cr-h" min="0" max="0.98" step="0.02" value="0.5"></label>
-    <button type="button" id="cr-go">Another year</button>
-    <output id="cr-out"></output>
-  </div>
-  <div class="together"><h3>What you just saw</h3>
-    <p>With little herding, the price wobbles around its worth. With a lot, the same small news turns into booms and crashes far from any real value. Nothing about the thing changed, only the mood.</p></div>
-  </section>
-
-  <section class="panel" id="capitalism" role="tabpanel" hidden>
-  <h2 class="part" id="capitalism-big">Capitalism in action</h2>
-  <p class="part-lede">Private ownership, markets and profit together are a powerful engine. It has made goods abundant, and it has its own blind spots.</p>
-  <div class="scroll"><table><thead><tr><th>For better</th><th>For worse</th></tr></thead><tbody>
-    <tr><td>Rapid invention, competition, falling prices</td><td>Costs pushed onto others: pollution, climate, depleted soil. &ldquo;The greatest market failure the world has seen,&rdquo; Nicholas Stern called climate change</td></tr>
-    <tr><td>Billions lifted from deep poverty as trade grew</td><td>Gains pool at the top; money makes more money</td></tr>
-    <tr><td>Prices coordinate millions without a planner</td><td>Only what can be priced is counted: care, nature and community are not</td></tr>
-    <tr><td>Freedom to start something</td><td>Pressure to grow every quarter, forever</td></tr>
-  </tbody></table></div>
-  <h2 class="part" id="capitalism-owns">Who owns the market</h2>
-  <figure class="cell">
-    <svg viewBox="0 0 640 140" role="img" aria-label="Shares of US household stocks and funds, 2026: richest 1% about 50%, next 9% about 37%, next 40% about 12%, bottom half under 1%.">
-      <rect x="20" y="30" width="301" height="50" style="fill:#8193d0"/>
-      <rect x="321" y="30" width="223" height="50" style="fill:rgba(129,147,208,.55)"/>
-      <rect x="544" y="30" width="72" height="50" style="fill:rgba(129,147,208,.25)"/>
-      <rect x="616" y="30" width="4" height="50" class="bad"/>
-      <text x="170" y="61" text-anchor="middle" style="fill:#0a0a0b">Top 1%: about 50%</text>
-      <text x="432" y="61" text-anchor="middle">Next 9%: 37%</text>
-      <text x="580" y="61" text-anchor="middle" class="dim">12%</text>
-      <text x="620" y="108" text-anchor="end" class="dim">Bottom half: under 1%</text>
-      <text x="20" y="108" class="dim">US stocks and funds, 2026</text>
-    </svg>
-    <figcaption>When markets rise, those who already own most gain most. Most people&rsquo;s stake, if any, is a pension.</figcaption>
-  </figure>
-  <h3 class="sub">Sources</h3>
-  <ul class="refs">
+    </ul>
+    <h3 class="sub">Capitalism in Action</h3>
+    <ul class="refs">
     <li><a href="https://www.federalreserve.gov/releases/z1/dataviz/dfa/" target="_blank" rel="noopener">Distributional Financial Accounts</a>
       <span>US Federal Reserve.</span></li>
     <li><a href="https://en.wikipedia.org/wiki/Stern_Review" target="_blank" rel="noopener">Stern Review</a>
       <span>Climate change as market failure, 2006.</span></li>
-  </ul>
-  </section>
-
-  <section class="panel" id="wisely" role="tabpanel" hidden>
-  <h2 class="part" id="wisely-big">Taking part wisely</h2>
-  <p class="part-lede">Not advice for you in particular, just the lessons most careful people agree on.</p>
-  <div class="cards">
-    <section class="section"><h3>Time, not timing</h3><span class="who">Patience</span>
-      <p>Few people, professionals included, beat the market by trading in and out. Most who try do worse than those who hold.</p></section>
-    <section class="section"><h3>Spread it</h3><span class="who">Diversify</span>
-      <p>Low-cost funds that hold many companies spread the risk. Never put in money you will need soon.</p></section>
-    <section class="section"><h3>Know what you own</h3><span class="who">Values</span>
-      <p>Your money funds something. Ethical funds, community shares and cooperatives let it fund what you believe in.</p></section>
-    <section class="section"><h3>Watch your mood</h3><span class="who">Self-work</span>
-      <p>If you feel euphoric, be careful. If you feel panic, wait. The market is a mirror for greed and fear.</p></section>
-    <section class="section"><h3>Invest close</h3><span class="who">Real returns</span>
-      <p>Skills, health, tools, land and relationships pay returns no market crash can take.</p></section>
-  </div>
-  <h3 class="sub">Sources</h3>
-  <ul class="refs">
+    </ul>
+    <h3 class="sub">Taking Part Wisely</h3>
+    <ul class="refs">
     <li><a href="https://en.wikipedia.org/wiki/Index_fund" target="_blank" rel="noopener">Index fund</a>
       <span>Owning the whole market.</span></li>
     <li><a href="https://en.wikipedia.org/wiki/Cooperative" target="_blank" rel="noopener">Cooperative</a>
       <span>Businesses owned by their members.</span></li>
-  </ul>
-  </section>
-
-  <section class="panel" id="vision" role="tabpanel" hidden>
-  <h2 class="part" id="vision-big">Vision</h2>
-  <p class="part-lede">Markets as one tool among several, kept in their place, serving life rather than steering it.</p>
-  <div class="cards four">
-    <section class="section"><h3>Honest prices</h3><span class="who">True cost</span>
-      <p>Prices that include the damage done, so the cheapest choice is no longer the most harmful one.</p></section>
-    <section class="section"><h3>Owned by those who work</h3><span class="who">Cooperatives</span>
-      <p>Companies owned by workers or users, like Spain&rsquo;s Mondragon, share gains with those who make them.</p></section>
-    <section class="section"><h3>Local markets</h3><span class="who">Faces</span>
-      <p>Weekly markets where buyer and grower meet. Trust grows; money stays in the village.</p></section>
-    <section class="section"><h3>Not everything for sale</h3><span class="who">Limits</span>
-      <p>Water, land, health and care held as commons, beyond the market&rsquo;s reach. See <a href="parallel-systems.html#commons">The Commons</a>.</p></section>
-  </div>
-  <h3 class="sub">Sources</h3>
-  <ul class="refs">
+    </ul>
+    <h3 class="sub">Vision</h3>
+    <ul class="refs">
     <li><a href="https://en.wikipedia.org/wiki/Mondragon_Corporation" target="_blank" rel="noopener">Mondragon Corporation</a>
       <span>Worker cooperatives at scale.</span></li>
     <li><a href="https://en.wikipedia.org/wiki/Doughnut_(economic_model)" target="_blank" rel="noopener">Doughnut economics</a>
       <span>Kate Raworth: an economy within limits.</span></li>
-  </ul>
+    </ul>
+  </section>
+  <section class="fw-extra" id="further-reading" hidden>
+    <h2 class="part">Readings</h2>
+    <ul class="refs">
+      <li><a href="https://openlibrary.org/works/OL2000283W" target="_blank" rel="noopener"><em>A Random Walk Down Wall Street</em></a>
+        <span>Burton G. Malkiel, 1973. Why prices are so hard to beat, and what to do instead.</span></li>
+      <li><a href="https://openlibrary.org/works/OL2987334W" target="_blank" rel="noopener"><em>Extraordinary Popular Delusions and the Madness of Crowds</em></a>
+        <span>Charles Mackay, 1841. Tulips, bubbles and the crowd.</span></li>
+    </ul>
   </section>
 </main>
 <footer class="wrap"><a href="../index.html" aria-label="Back to home">&larr; <svg class="sun-mark" viewBox="0 0 20 20" width="1em" height="1em" aria-hidden="true" style="width:2.2em;height:2.2em;vertical-align:-.75em;overflow:visible"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="10" cy="10" r="2.6" fill="currentColor"/></svg></a></footer>
-<script src="../self-work/body/tabs.js"></script>
+<script src="../self-work/body/fw-tabs.js"></script>
 <script>
 /* A toy market: value traders pull the price toward worth, trend followers push it along its last move */
 (() => {

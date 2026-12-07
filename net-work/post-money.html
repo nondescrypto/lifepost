@@ -7,6 +7,7 @@
 <link rel="stylesheet" href="../infra/subpage.css?v=6">
 <script src="../infra/nav.js?v=55" defer></script>
 <link rel="stylesheet" href="../self-work/body/body.css">
+<link rel="stylesheet" href="../self-work/body/fw.css?v=2">
 <link rel="stylesheet" href="tech.css">
 </head>
 <body class="world">
@@ -16,95 +17,230 @@
   <p class="lede">Could a society run on gratitude and goodwill? Basic income, gifts, shared credit and life in common: what has been tried, and what we have learned.</p>
 </header>
 <main class="wrap">
-  <div class="tabs" role="tablist" aria-label="Post-Money">
-    <button type="button" role="tab" data-view="basics" aria-controls="basics">Why Money?</button>
-    <button type="button" role="tab" data-view="options" aria-controls="options">The Options</button>
-    <button type="button" role="tab" data-view="ubi" aria-controls="ubi">Basic Income</button>
-    <button type="button" role="tab" data-view="cost" aria-controls="cost">Try a Basic Income</button>
-    <span class="row" role="presentation"></span>
-    <button type="button" role="tab" data-view="gift" aria-controls="gift">Gift Economies</button>
-    <button type="button" role="tab" data-view="credit" aria-controls="credit">Credit and Hours</button>
-    <button type="button" role="tab" data-view="common" aria-controls="common">Living in Common</button>
-    <button type="button" role="tab" data-view="hard" aria-controls="hard">The Hard Parts</button>
-    <button type="button" role="tab" data-view="vision" aria-controls="vision">Vision</button>
+  <div class="fw-tabs fw-line fw-below" aria-label="Post-Money">
+    <button type="button" class="fw-side" data-extra="sources" aria-pressed="false">Sources</button>
+    <div class="fw-mid" role="tablist" aria-label="Post-Money">
+      <button type="button" role="tab" data-fw="basics" aria-controls="basics">Why Money?</button>
+      <button type="button" role="tab" data-fw="the-options" aria-controls="the-options">The Options</button>
+      <button type="button" role="tab" data-fw="hard" aria-controls="hard">The Hard Parts</button>
+      <button type="button" role="tab" data-fw="vision" aria-controls="vision">Vision</button>
+    </div>
+    <button type="button" class="fw-side" data-extra="further-reading" aria-pressed="false">Readings</button>
   </div>
 
-  <section class="panel" id="basics" role="tabpanel">
-  <h2 class="part" id="basics-big">Why money?</h2>
-  <p class="part-lede">Money lets strangers cooperate without trusting each other. That is its gift and its cost. Where people do know and trust each other, it is often not needed at all.</p>
-  <div class="cards">
-    <section class="section"><h3>We already live without it</h3><span class="who">Everyday</span>
-      <p>No one bills their child for dinner or their friend for help moving house. Anthropologist David Graeber called this &ldquo;everyday communism&rdquo;: from each as they can, to each as they need, the base of all social life.</p></section>
-    <section class="section"><h3>Most work is unpaid</h3><span class="who">Hidden</span>
-      <p>Care for children, elders, the sick and the home. Oxfam valued women&rsquo;s unpaid care work alone at least $10.8 trillion a year (2020). The money economy rests on a gift economy.</p></section>
-    <section class="section"><h3>What money adds</h3><span class="who">Strangers</span>
-      <p>Trade with people you will never meet again, keep score without memory, and save for later. Beyond a village, that is hard to replace.</p></section>
-  </div>
-  <div class="together"><h3>The question</h3>
-    <p>Not &ldquo;money or no money&rdquo;, but how much of life needs to pass through it. Each option below moves the line.</p></div>
-  <h3 class="sub">Sources</h3>
-  <ul class="refs">
+  <section class="fw" id="basics" role="tabpanel">
+    <h2 class="part" id="basics-big">Why money?</h2>
+    <p class="part-lede">Money lets strangers cooperate without trusting each other. That is its gift and its cost. Where people do know and trust each other, it is often not needed at all.</p>
+    <div class="cards">
+      <section class="section"><h3>We already live without it</h3><span class="who">Everyday</span>
+        <p>No one bills their child for dinner or their friend for help moving house. Anthropologist David Graeber called this &ldquo;everyday communism&rdquo;: from each as they can, to each as they need, the base of all social life.</p></section>
+      <section class="section"><h3>Most work is unpaid</h3><span class="who">Hidden</span>
+        <p>Care for children, elders, the sick and the home. Oxfam valued women&rsquo;s unpaid care work alone at least $10.8 trillion a year (2020). The money economy rests on a gift economy.</p></section>
+      <section class="section"><h3>What money adds</h3><span class="who">Strangers</span>
+        <p>Trade with people you will never meet again, keep score without memory, and save for later. Beyond a village, that is hard to replace.</p></section>
+    </div>
+    <div class="together"><h3>The question</h3>
+      <p>Not &ldquo;money or no money&rdquo;, but how much of life needs to pass through it. Each option below moves the line.</p></div>
+  </section>
+
+  <section class="fw" id="the-options" role="tabpanel" hidden>
+    <div class="tabs" role="tablist" aria-label="The Options">
+      <button type="button" role="tab" data-view="options" aria-controls="options">Overview</button>
+      <button type="button" role="tab" data-view="ubi" aria-controls="ubi">Basic Income</button>
+      <button type="button" role="tab" data-view="cost" aria-controls="cost">Try a Basic Income</button>
+      <button type="button" role="tab" data-view="gift" aria-controls="gift">Gift Economies</button>
+      <button type="button" role="tab" data-view="credit" aria-controls="credit">Credit and Hours</button>
+      <button type="button" role="tab" data-view="common" aria-controls="common">Living in Common</button>
+    </div>
+    <section class="panel" id="options" role="tabpanel">
+      <h2 class="part" id="options-big">The options</h2>
+      <p class="part-lede">Arranged by how big the group is, and how much its members count. Gifts thrive where people know each other; the larger the group, the more it keeps score.</p>
+      <figure class="cell">
+        <svg viewBox="0 0 640 360" role="img" aria-label="Chart. Across: household, village, town, nation, world. Down: gift, shared work, credit and hours, basic income, market money. Families, Buy Nothing groups, Burning Man and Wikipedia sit in gift. Twin Oaks and Auroville in shared work. Time banks, Chiemgauer and WIR in credit. Kenya's village basic income and Alaska's dividend in basic income. Markets at world scale in money.">
+          <g class="dim"><text x="10" y="55">Gift</text><text x="10" y="115">Shared</text><text x="10" y="175">Credit</text><text x="10" y="235">Floor</text><text x="10" y="295">Money</text></g>
+          <line x1="130" y1="30" x2="130" y2="315" class="faint"/>
+          <line x1="130" y1="315" x2="630" y2="315" class="faint"/>
+          <g class="dim"><text x="180" y="340" text-anchor="middle">Home</text><text x="280" y="340" text-anchor="middle">Village</text><text x="380" y="340" text-anchor="middle">Town</text><text x="480" y="340" text-anchor="middle">Nation</text><text x="585" y="340" text-anchor="middle">World</text></g>
+          <path d="M150 40 L 610 300" class="faint" stroke-dasharray="4 6"/>
+          <circle class="hub" cx="180" cy="50" r="7"/><text x="180" y="32" text-anchor="middle">Family</text>
+          <circle class="hub" cx="280" cy="50" r="7"/><text x="280" y="32" text-anchor="middle">Buy Nothing</text>
+          <circle class="hub" cx="380" cy="50" r="7"/><text x="380" y="72" text-anchor="middle">Burning Man</text>
+          <circle class="hub" cx="585" cy="50" r="7"/><text x="585" y="32" text-anchor="middle">Wikipedia</text>
+          <circle class="node" cx="250" cy="110" r="7"/><text x="250" y="132" text-anchor="middle">Twin Oaks</text>
+          <circle class="node" cx="360" cy="110" r="7"/><text x="360" y="100" text-anchor="start" dx="12">Auroville</text>
+          <circle class="node" cx="280" cy="170" r="7"/><text x="280" y="192" text-anchor="middle">Time banks</text>
+          <circle class="node" cx="380" cy="170" r="7"/><text x="380" y="160" dx="12">Chiemgauer</text>
+          <circle class="node" cx="480" cy="170" r="7"/><text x="480" y="192" text-anchor="middle">WIR</text>
+          <circle class="lamp" cx="280" cy="230" r="7"/><text x="280" y="252" text-anchor="middle">Kenya</text>
+          <circle class="lamp" cx="480" cy="230" r="7"/><text x="480" y="252" text-anchor="middle">Alaska</text>
+          <circle class="bad" cx="585" cy="290" r="7"/><text x="585" y="276" text-anchor="middle">Markets</text>
+        </svg>
+        <figcaption>Information is the exception: Wikipedia and open source are gifts at world scale, because copying them costs nothing.</figcaption>
+      </figure>
+      <div class="scroll"><table><thead><tr><th>Option</th><th>The idea</th><th>Money&rsquo;s role</th></tr></thead><tbody>
+        <tr><td><a href="#ubi">Basic income</a></td><td>Everyone gets enough to live, no conditions</td><td>Still money, but survival no longer depends on earning it</td></tr>
+        <tr><td><a href="#credit">Local and mutual credit</a></td><td>Communities create their own means of exchange</td><td>A local, often interest-free money, or none at all</td></tr>
+        <tr><td><a href="#credit">Time banks</a></td><td>An hour for an hour</td><td>Replaced by time</td></tr>
+        <tr><td><a href="#common">Living in common</a></td><td>Shared income, shared work</td><td>Kept at the boundary with the outside world</td></tr>
+        <tr><td><a href="#gift">Gift economy</a></td><td>Give what you can; receive what you need</td><td>None; gratitude and reputation instead</td></tr>
+      </tbody></table></div>
+    </section>
+    <section class="panel" id="ubi" role="tabpanel" hidden>
+      <h2 class="part" id="ubi-big">Basic income</h2>
+      <p class="part-lede">A regular payment to everyone, with no conditions. It does not remove money, but it removes the fear of having none. The idea goes back to Thomas Paine (1797). Here is what the trials found.</p>
+      <div class="scroll"><table><thead><tr><th>Trial</th><th>Who and what</th><th>What happened</th></tr></thead><tbody>
+        <tr><td>Mincome, Canada, 1974&ndash;79</td><td>A guaranteed income for the town of Dauphin</td><td>Hospital visits fell 8.5%. Little drop in work, mostly new mothers and teenagers staying in school</td></tr>
+        <tr><td>Alaska, 1982 to now</td><td>Every resident gets a yearly share of oil wealth, often $1,000&ndash;2,000</td><td>No overall fall in employment; part-time work rose</td></tr>
+        <tr><td>Madhya Pradesh, India, 2011&ndash;13</td><td>Every person in nine villages, run with SEWA</td><td>Better nutrition and school attendance; more small businesses; less debt</td></tr>
+        <tr><td>Finland, 2017&ndash;18</td><td>&euro;560 a month to 2,000 unemployed people</td><td>Slightly more work, much better wellbeing and trust</td></tr>
+        <tr><td>Kenya, GiveDirectly, 2018&ndash;2030</td><td>Every adult in whole villages, some for twelve years</td><td>More businesses and income, more saving together, no rise in idleness</td></tr>
+        <tr><td>Stockton, USA, 2019&ndash;21</td><td>$500 a month to 125 people</td><td>Full-time work rose faster than in the comparison group; less anxiety</td></tr>
+        <tr><td>OpenResearch, USA, 2020&ndash;23</td><td>$1,000 a month to 1,000 people</td><td>About 1.3 fewer hours of work a week; more choice and savings. Mixed</td></tr>
+      </tbody></table></div>
+      <div class="cards">
+        <section class="section"><h3>For</h3><span class="who">Freedom</span>
+          <p>Security without shame or paperwork. Time for care, learning, art and community. Strength to refuse bad work. A floor as machines take jobs.</p></section>
+        <section class="section"><h3>Against</h3><span class="who">Cost</span>
+          <p>A full basic income is expensive, and needs high taxes. Small trials cannot show what happens to prices and work when a whole nation does it.</p></section>
+      </div>
+    </section>
+    <section class="panel" id="cost" role="tabpanel" hidden>
+      <h2 class="part" id="cost-big">Try a basic income</h2>
+      <p class="part-lede">Pick a country and an amount for every adult each month. See the cost before taxes, savings on other benefits, or money flowing back.</p>
+      <div class="calc">
+        <div class="picks" id="ub-picks">
+          <button type="button" data-c="0">India</button><button type="button" data-c="1">Kenya</button><button type="button" data-c="2">Finland</button><button type="button" data-c="3">UK</button><button type="button" data-c="4">USA</button>
+        </div>
+        <label>Each adult, per month: <b id="ub-av"></b><input type="range" id="ub-a" min="5" max="2000" step="5" value="25"></label>
+        <output id="ub-out"></output>
+        <p class="note" id="ub-note"></p>
+      </div>
+      <div class="together"><h3>Reading it</h3>
+        <p>The gross cost looks huge, but much returns: it replaces other benefits, and taxes can claw it back from those who do not need it. A small floor is affordable in many places; a full living wage for everyone is a far larger change.</p></div>
+    </section>
+    <section class="panel" id="gift" role="tabpanel" hidden>
+      <h2 class="part" id="gift-big">Gift economies</h2>
+      <p class="part-lede">In a gift economy, things are given, not sold. No one keeps exact score, but giving builds bonds, status and a duty to give on. Marcel Mauss described it in <i>The Gift</i> (1925).</p>
+      <div class="cards">
+        <section class="section"><h3>The kula ring</h3><span class="who">Trobriand Islands</span>
+          <p>Shell necklaces and armbands travel in opposite directions around a ring of islands, never kept for long. The gifts carry no use but bind the islands in friendship and trade.</p></section>
+        <section class="section"><h3>Potlatch</h3><span class="who">Pacific Northwest</span>
+          <p>Feasts where status came from giving wealth away. Canada banned them from 1885 to 1951, seeing giving as a threat to thrift.</p></section>
+        <section class="section"><h3>Blood</h3><span class="who">Titmuss, 1970</span>
+          <p>Richard Titmuss found Britain&rsquo;s donated blood safer and more plentiful than America&rsquo;s paid blood. Payment can crowd out goodwill.</p></section>
+        <section class="section"><h3>Burning Man</h3><span class="who">Since 1986</span>
+          <p>A desert city of tens of thousands, where almost nothing is sold. Gifting and &ldquo;decommodification&rdquo; are founding principles.</p></section>
+        <section class="section"><h3>Buy Nothing</h3><span class="who">Since 2013</span>
+          <p>Local groups where neighbours give and ask, with no selling or swapping allowed. It says it has over 14 million members.</p></section>
+        <section class="section"><h3>Pay it forward</h3><span class="who">Karma Kitchen</span>
+          <p>Restaurants where your meal was paid by the guest before you, and you may pay for the next. Begun in Berkeley in 2007.</p></section>
+        <section class="section"><h3>Knowledge</h3><span class="who">Wikipedia, open source</span>
+          <p>The largest gift economies ever: millions writing and coding for anyone, free. See <a href="foss.html">Free Open Source Software</a>.</p></section>
+        <section class="section"><h3>Living it</h3><span class="who">Individuals</span>
+          <p>Heidemarie Schwermer lived without money in Germany for twenty years from 1996; Mark Boyle, in Ireland, for years from 2008. Both relied on rich networks of trust.</p></section>
+      </div>
+      <div class="together"><h3>Gratitude as currency</h3>
+        <p>A gift economy runs on what people feel: gratitude, generosity, and the wish to belong. Charles Eisenstein argues in <i>Sacred Economics</i> (2011) that money has turned gifts into transactions, and that we can turn some back.</p></div>
+      <div class="together"><h3>The serviceberry</h3>
+        <p>Botanist Robin Wall Kimmerer, of the Citizen Potawatomi Nation, sees the land itself as a gift economy. In <i>Braiding Sweetgrass</i> (2013) and <i>The Serviceberry</i> (2024) she describes the berry bush that gives freely and fruits all at once: the berries cannot be hoarded, only shared. As one hunter put it, the best place to store surplus meat is &ldquo;in the belly of my brother&rdquo;. Wealth means having enough to give. Gifts carry gratitude and the duty to give back, and that keeps them moving.</p></div>
+      <div class="together"><h3>Small is beautiful</h3>
+        <p>E. F. Schumacher&rsquo;s <i>Small Is Beautiful</i> (1973), subtitled &ldquo;economics as if people mattered&rdquo;, argued for work and tools at human scale. His &ldquo;Buddhist economics&rdquo; aims for the most wellbeing with the least consumption. Gift economies thrive at exactly that scale, where people know each other&rsquo;s faces.</p></div>
+    </section>
+    <section class="panel" id="credit" role="tabpanel" hidden>
+      <h2 class="part" id="credit-big">Credit and hours</h2>
+      <p class="part-lede">Between gift and money: systems where a community creates its own means of exchange, often without interest or banks.</p>
+      <div class="scroll"><table><thead><tr><th>System</th><th>How it works</th><th>Where and when</th></tr></thead><tbody>
+        <tr><td>Money that rusts</td><td>Notes lose a little value each month unless spent, so no one hoards them</td><td>W&ouml;rgl, Austria, 1932: built roads and bridges in the Depression, until the central bank stopped it in 1933. Chiemgauer, Bavaria, since 2003</td></tr>
+        <tr><td>Mutual credit</td><td>Members trade on account; one goes into credit as another goes into debit, and the total is always zero. No money needs to exist first</td><td>WIR, Switzerland, since 1934, among tens of thousands of firms. Sardex, Sardinia, 2009</td></tr>
+        <tr><td>LETS</td><td>Local exchange trading systems: mutual credit among neighbours</td><td>Comox Valley, Canada, 1983; then thousands worldwide</td></tr>
+        <tr><td>Time banks</td><td>Every hour of help is worth the same, whoever gives it</td><td>Edgar Cahn, USA, 1980s; now worldwide</td></tr>
+        <tr><td>Care credits</td><td>Help an elder now, earn care for yourself or a parent far away</td><td>Fureai Kippu, Japan, 1995</td></tr>
+        <tr><td>Community vouchers</td><td>Groups of small businesses issue credit backed by what they sell</td><td>Sarafu, Kenya, by Grassroots Economics</td></tr>
+        <tr><td>Town pounds</td><td>A local note spent only in local shops</td><td>Bristol Pound, 2012&ndash;2021: loved, but closed as people shifted to cards</td></tr>
+      </tbody></table></div>
+      <div class="flow"><div class="node"><b>Asha bakes for Ben</b>Asha +10, Ben &minus;10</div><i></i><div class="node"><b>Ben fixes Chen&rsquo;s roof</b>Ben 0, Chen &minus;10</div><i></i><div class="node"><b>Chen teaches Asha&rsquo;s child</b>Chen 0, Asha 0</div><i></i><div class="node"><b>Everyone is square</b>Three people helped each other, and no money was ever needed</div></div>
+    </section>
+    <section class="panel" id="common" role="tabpanel" hidden>
+      <h2 class="part" id="common-big">Living in common</h2>
+      <p class="part-lede">Communities that share income and work, keeping money mostly at the border with the outside world.</p>
+      <div class="cards">
+        <section class="section"><h3>Monasteries</h3><span class="who">1,500 years</span>
+          <p>The longest-running money-free lives. Monks and nuns hold all in common, and Buddhist monks live on alms.</p></section>
+        <section class="section"><h3>Kibbutzim</h3><span class="who">Israel, since 1910</span>
+          <p>Farms and towns where all income was pooled and meals, care and housing shared. After a crisis in the 1980s, most moved to paying salaries; some still share.</p></section>
+        <section class="section"><h3>Twin Oaks</h3><span class="who">Virginia, since 1967</span>
+          <p>About a hundred people. Every kind of work, from cooking to the hammock business to childcare, earns equal labour credits toward a weekly quota. All needs are met from shared income.</p></section>
+        <section class="section"><h3>Auroville</h3><span class="who">India, since 1968</span>
+          <p>Founded hoping no money would pass between residents. They use accounts, not cash, and a shared distribution centre; a new app trials a &ldquo;rusting&rdquo; local unit. The ideal is unfinished, and honest about it.</p></section>
+        <section class="section"><h3>Aragon, 1936</h3><span class="who">Spain</span>
+          <p>During the civil war, some villages abolished money, sharing the harvest by need or by vouchers. The war ended them within three years.</p></section>
+      </div>
+      <div class="together"><h3>What lasts</h3>
+        <p>The long-lived ones share a few things: a clear purpose, chosen membership, fair ways to divide work, and room to leave. See <a href="intentional-living.html">Intentional Living</a>.</p></div>
+    </section>
+  </section>
+
+  <section class="fw" id="hard" role="tabpanel" hidden>
+    <h2 class="part" id="hard-big">The hard parts</h2>
+    <p class="part-lede">In theory, people could meet every need with goodwill. In practice, these are the walls every attempt has hit.</p>
+    <div class="scroll"><table><thead><tr><th>Problem</th><th>Why</th><th>What helps</th></tr></thead><tbody>
+      <tr><td>Strangers</td><td>Trust stretches to a few hundred people we know</td><td>Federations of small groups; reputation; local credit between them</td></tr>
+      <tr><td>Free riders</td><td>Some take more than they give</td><td>Clear rules made together, and gentle but real consequences, as Elinor Ostrom found in long-lived commons</td></tr>
+      <tr><td>Knowing what is needed</td><td>Prices tell millions what is scarce; without them, someone must find out</td><td>Open shared lists of needs and offers; prices kept for the far-away</td></tr>
+      <tr><td>Hidden power</td><td>Without formal rules, the confident and well-connected decide</td><td>Written agreements, rotating roles. See Jo Freeman, <i>The Tyranny of Structurelessness</i> (1972)</td></tr>
+      <tr><td>Hard, dull work</td><td>Gifts flow easily for fun work, less for sewers and night shifts</td><td>Rotations and credits, as at Twin Oaks</td></tr>
+      <tr><td>The outside world</td><td>Taxes, land and medicine still cost money</td><td>A shared business at the border, earning for all</td></tr>
+    </tbody></table></div>
+    <div class="together"><h3>Possible, at the right size</h3>
+      <p>The lesson of history is not that a moneyless life is impossible: families, monasteries and villages have lived it for millennia. It is that goodwill scales by being nested, small circles held together, rather than by one big system.</p></div>
+  </section>
+
+  <section class="fw" id="vision" role="tabpanel" hidden>
+    <h2 class="part" id="vision-big">Vision</h2>
+    <p class="part-lede">Not one system replacing money, but rings: gift at the heart, money at the edge, and a floor beneath everyone.</p>
+    <figure class="cell">
+      <svg viewBox="0 0 640 360" role="img" aria-label="Concentric rings. At the centre, gift: family, friends, neighbours. Around it, commons: the village shares land, tools and work. Around that, credit: villages trade with each other in local credit and hours. Outermost, money: trade with the wider world. Beneath all, a line: basic income, a floor for everyone.">
+        <circle cx="320" cy="170" r="150" style="fill:rgba(129,147,208,.08);stroke:#8193d0;stroke-opacity:.4"/>
+        <circle cx="320" cy="170" r="110" style="fill:rgba(129,147,208,.12);stroke:#8193d0;stroke-opacity:.5"/>
+        <circle cx="320" cy="170" r="70" style="fill:rgba(129,147,208,.18);stroke:#8193d0;stroke-opacity:.7"/>
+        <circle cx="320" cy="170" r="32" style="fill:rgba(209,162,78,.3);stroke:#d1a24e"/>
+        <text x="320" y="176" text-anchor="middle">Gift</text>
+        <text x="320" y="120" text-anchor="middle">Commons</text>
+        <text x="320" y="80" text-anchor="middle">Credit</text>
+        <text x="320" y="40" text-anchor="middle">Money</text>
+        <line x1="120" y1="340" x2="520" y2="340" style="stroke:#d1a24e;stroke-width:3;stroke-opacity:1"/>
+        <text x="530" y="345" class="dim">Floor</text>
+      </svg>
+      <figcaption>Family and friends; the village&rsquo;s shared land and tools; credit between villages; money with the wide world; a basic income beneath all.</figcaption>
+    </figure>
+    <div class="cards">
+      <section class="section"><h3>Start with gifts</h3><span class="who">Now</span>
+        <p>A free shelf, a shared meal, a tool library, a skill offered. Every gift moves a little life out of the market.</p></section>
+      <section class="section"><h3>Count hours in the village</h3><span class="who">Next</span>
+        <p>A time bank or mutual credit for the work that gifts do not cover, so effort is seen and shared fairly.</p></section>
+      <section class="section"><h3>Link the villages</h3><span class="who">Network</span>
+        <p>Credit between communities so surplus flows to need. See <a href="parallel-systems.html">Parallel Systems</a>.</p></section>
+      <section class="section"><h3>A floor for all</h3><span class="who">Policy</span>
+        <p>Push for basic income, so no one must sell their whole life to survive, and everyone has time to give.</p></section>
+      <section class="section"><h3>Human scale</h3><span class="who">Small is beautiful</span>
+        <p>Grow by adding small circles, not by making one circle huge. Schumacher&rsquo;s rule: keep tools, work and decisions at a size people can see and shape.</p></section>
+      <section class="section"><h3>Gifts of the land</h3><span class="who">Kimmerer</span>
+        <p>Begin from gratitude for what the earth gives, take only what is offered, share the surplus, and give back. The serviceberry as an economic teacher.</p></section>
+    </div>
+  </section>
+
+  <!-- opened by Sources and Readings beneath the line -->
+  <section class="fw-extra" id="sources" hidden>
+    <h2 class="part">Sources</h2>
+    <h3 class="sub">Why Money?</h3>
+    <ul class="refs">
     <li><a href="https://www.oxfam.org/en/research/time-care" target="_blank" rel="noopener">Time to Care</a>
       <span>Oxfam, 2020.</span></li>
     <li><a href="https://en.wikipedia.org/wiki/Debt:_The_First_5000_Years" target="_blank" rel="noopener">Debt: The First 5,000 Years</a>
       <span>David Graeber, on everyday communism.</span></li>
-  </ul>
-  </section>
-
-  <section class="panel" id="options" role="tabpanel" hidden>
-  <h2 class="part" id="options-big">The options</h2>
-  <p class="part-lede">Arranged by how big the group is, and how much its members count. Gifts thrive where people know each other; the larger the group, the more it keeps score.</p>
-  <figure class="cell">
-    <svg viewBox="0 0 640 360" role="img" aria-label="Chart. Across: household, village, town, nation, world. Down: gift, shared work, credit and hours, basic income, market money. Families, Buy Nothing groups, Burning Man and Wikipedia sit in gift. Twin Oaks and Auroville in shared work. Time banks, Chiemgauer and WIR in credit. Kenya's village basic income and Alaska's dividend in basic income. Markets at world scale in money.">
-      <g class="dim"><text x="10" y="55">Gift</text><text x="10" y="115">Shared</text><text x="10" y="175">Credit</text><text x="10" y="235">Floor</text><text x="10" y="295">Money</text></g>
-      <line x1="130" y1="30" x2="130" y2="315" class="faint"/>
-      <line x1="130" y1="315" x2="630" y2="315" class="faint"/>
-      <g class="dim"><text x="180" y="340" text-anchor="middle">Home</text><text x="280" y="340" text-anchor="middle">Village</text><text x="380" y="340" text-anchor="middle">Town</text><text x="480" y="340" text-anchor="middle">Nation</text><text x="585" y="340" text-anchor="middle">World</text></g>
-      <path d="M150 40 L 610 300" class="faint" stroke-dasharray="4 6"/>
-      <circle class="hub" cx="180" cy="50" r="7"/><text x="180" y="32" text-anchor="middle">Family</text>
-      <circle class="hub" cx="280" cy="50" r="7"/><text x="280" y="32" text-anchor="middle">Buy Nothing</text>
-      <circle class="hub" cx="380" cy="50" r="7"/><text x="380" y="72" text-anchor="middle">Burning Man</text>
-      <circle class="hub" cx="585" cy="50" r="7"/><text x="585" y="32" text-anchor="middle">Wikipedia</text>
-      <circle class="node" cx="250" cy="110" r="7"/><text x="250" y="132" text-anchor="middle">Twin Oaks</text>
-      <circle class="node" cx="360" cy="110" r="7"/><text x="360" y="100" text-anchor="start" dx="12">Auroville</text>
-      <circle class="node" cx="280" cy="170" r="7"/><text x="280" y="192" text-anchor="middle">Time banks</text>
-      <circle class="node" cx="380" cy="170" r="7"/><text x="380" y="160" dx="12">Chiemgauer</text>
-      <circle class="node" cx="480" cy="170" r="7"/><text x="480" y="192" text-anchor="middle">WIR</text>
-      <circle class="lamp" cx="280" cy="230" r="7"/><text x="280" y="252" text-anchor="middle">Kenya</text>
-      <circle class="lamp" cx="480" cy="230" r="7"/><text x="480" y="252" text-anchor="middle">Alaska</text>
-      <circle class="bad" cx="585" cy="290" r="7"/><text x="585" y="276" text-anchor="middle">Markets</text>
-    </svg>
-    <figcaption>Information is the exception: Wikipedia and open source are gifts at world scale, because copying them costs nothing.</figcaption>
-  </figure>
-  <div class="scroll"><table><thead><tr><th>Option</th><th>The idea</th><th>Money&rsquo;s role</th></tr></thead><tbody>
-    <tr><td><a href="#ubi">Basic income</a></td><td>Everyone gets enough to live, no conditions</td><td>Still money, but survival no longer depends on earning it</td></tr>
-    <tr><td><a href="#credit">Local and mutual credit</a></td><td>Communities create their own means of exchange</td><td>A local, often interest-free money, or none at all</td></tr>
-    <tr><td><a href="#credit">Time banks</a></td><td>An hour for an hour</td><td>Replaced by time</td></tr>
-    <tr><td><a href="#common">Living in common</a></td><td>Shared income, shared work</td><td>Kept at the boundary with the outside world</td></tr>
-    <tr><td><a href="#gift">Gift economy</a></td><td>Give what you can; receive what you need</td><td>None; gratitude and reputation instead</td></tr>
-  </tbody></table></div>
-  </section>
-
-  <section class="panel" id="ubi" role="tabpanel" hidden>
-  <h2 class="part" id="ubi-big">Basic income</h2>
-  <p class="part-lede">A regular payment to everyone, with no conditions. It does not remove money, but it removes the fear of having none. The idea goes back to Thomas Paine (1797). Here is what the trials found.</p>
-  <div class="scroll"><table><thead><tr><th>Trial</th><th>Who and what</th><th>What happened</th></tr></thead><tbody>
-    <tr><td>Mincome, Canada, 1974&ndash;79</td><td>A guaranteed income for the town of Dauphin</td><td>Hospital visits fell 8.5%. Little drop in work, mostly new mothers and teenagers staying in school</td></tr>
-    <tr><td>Alaska, 1982 to now</td><td>Every resident gets a yearly share of oil wealth, often $1,000&ndash;2,000</td><td>No overall fall in employment; part-time work rose</td></tr>
-    <tr><td>Madhya Pradesh, India, 2011&ndash;13</td><td>Every person in nine villages, run with SEWA</td><td>Better nutrition and school attendance; more small businesses; less debt</td></tr>
-    <tr><td>Finland, 2017&ndash;18</td><td>&euro;560 a month to 2,000 unemployed people</td><td>Slightly more work, much better wellbeing and trust</td></tr>
-    <tr><td>Kenya, GiveDirectly, 2018&ndash;2030</td><td>Every adult in whole villages, some for twelve years</td><td>More businesses and income, more saving together, no rise in idleness</td></tr>
-    <tr><td>Stockton, USA, 2019&ndash;21</td><td>$500 a month to 125 people</td><td>Full-time work rose faster than in the comparison group; less anxiety</td></tr>
-    <tr><td>OpenResearch, USA, 2020&ndash;23</td><td>$1,000 a month to 1,000 people</td><td>About 1.3 fewer hours of work a week; more choice and savings. Mixed</td></tr>
-  </tbody></table></div>
-  <div class="cards">
-    <section class="section"><h3>For</h3><span class="who">Freedom</span>
-      <p>Security without shame or paperwork. Time for care, learning, art and community. Strength to refuse bad work. A floor as machines take jobs.</p></section>
-    <section class="section"><h3>Against</h3><span class="who">Cost</span>
-      <p>A full basic income is expensive, and needs high taxes. Small trials cannot show what happens to prices and work when a whole nation does it.</p></section>
-  </div>
-  <h3 class="sub">Sources</h3>
-  <ul class="refs">
+    </ul>
+    <h3 class="sub">Basic Income</h3>
+    <ul class="refs">
     <li><a href="https://en.wikipedia.org/wiki/Mincome" target="_blank" rel="noopener">Mincome</a>
       <span>Dauphin, Manitoba.</span></li>
     <li><a href="https://www.givedirectly.org/2023-ubi-results/" target="_blank" rel="noopener">Kenya basic income results</a>
@@ -113,53 +249,9 @@
       <span>Vivalt and others, 2024.</span></li>
     <li><a href="https://en.wikipedia.org/wiki/Basic_income_pilots" target="_blank" rel="noopener">Basic income pilots</a>
       <span>Around the world.</span></li>
-  </ul>
-  </section>
-
-  <section class="panel" id="cost" role="tabpanel" hidden>
-  <h2 class="part" id="cost-big">Try a basic income</h2>
-  <p class="part-lede">Pick a country and an amount for every adult each month. See the cost before taxes, savings on other benefits, or money flowing back.</p>
-  <div class="calc">
-    <div class="picks" id="ub-picks">
-      <button type="button" data-c="0">India</button><button type="button" data-c="1">Kenya</button><button type="button" data-c="2">Finland</button><button type="button" data-c="3">UK</button><button type="button" data-c="4">USA</button>
-    </div>
-    <label>Each adult, per month: <b id="ub-av"></b><input type="range" id="ub-a" min="5" max="2000" step="5" value="25"></label>
-    <output id="ub-out"></output>
-    <p class="note" id="ub-note"></p>
-  </div>
-  <div class="together"><h3>Reading it</h3>
-    <p>The gross cost looks huge, but much returns: it replaces other benefits, and taxes can claw it back from those who do not need it. A small floor is affordable in many places; a full living wage for everyone is a far larger change.</p></div>
-  </section>
-
-  <section class="panel" id="gift" role="tabpanel" hidden>
-  <h2 class="part" id="gift-big">Gift economies</h2>
-  <p class="part-lede">In a gift economy, things are given, not sold. No one keeps exact score, but giving builds bonds, status and a duty to give on. Marcel Mauss described it in <i>The Gift</i> (1925).</p>
-  <div class="cards">
-    <section class="section"><h3>The kula ring</h3><span class="who">Trobriand Islands</span>
-      <p>Shell necklaces and armbands travel in opposite directions around a ring of islands, never kept for long. The gifts carry no use but bind the islands in friendship and trade.</p></section>
-    <section class="section"><h3>Potlatch</h3><span class="who">Pacific Northwest</span>
-      <p>Feasts where status came from giving wealth away. Canada banned them from 1885 to 1951, seeing giving as a threat to thrift.</p></section>
-    <section class="section"><h3>Blood</h3><span class="who">Titmuss, 1970</span>
-      <p>Richard Titmuss found Britain&rsquo;s donated blood safer and more plentiful than America&rsquo;s paid blood. Payment can crowd out goodwill.</p></section>
-    <section class="section"><h3>Burning Man</h3><span class="who">Since 1986</span>
-      <p>A desert city of tens of thousands, where almost nothing is sold. Gifting and &ldquo;decommodification&rdquo; are founding principles.</p></section>
-    <section class="section"><h3>Buy Nothing</h3><span class="who">Since 2013</span>
-      <p>Local groups where neighbours give and ask, with no selling or swapping allowed. It says it has over 14 million members.</p></section>
-    <section class="section"><h3>Pay it forward</h3><span class="who">Karma Kitchen</span>
-      <p>Restaurants where your meal was paid by the guest before you, and you may pay for the next. Begun in Berkeley in 2007.</p></section>
-    <section class="section"><h3>Knowledge</h3><span class="who">Wikipedia, open source</span>
-      <p>The largest gift economies ever: millions writing and coding for anyone, free. See <a href="foss.html">Free Open Source Software</a>.</p></section>
-    <section class="section"><h3>Living it</h3><span class="who">Individuals</span>
-      <p>Heidemarie Schwermer lived without money in Germany for twenty years from 1996; Mark Boyle, in Ireland, for years from 2008. Both relied on rich networks of trust.</p></section>
-  </div>
-  <div class="together"><h3>Gratitude as currency</h3>
-    <p>A gift economy runs on what people feel: gratitude, generosity, and the wish to belong. Charles Eisenstein argues in <i>Sacred Economics</i> (2011) that money has turned gifts into transactions, and that we can turn some back.</p></div>
-  <div class="together"><h3>The serviceberry</h3>
-    <p>Botanist Robin Wall Kimmerer, of the Citizen Potawatomi Nation, sees the land itself as a gift economy. In <i>Braiding Sweetgrass</i> (2013) and <i>The Serviceberry</i> (2024) she describes the berry bush that gives freely and fruits all at once: the berries cannot be hoarded, only shared. As one hunter put it, the best place to store surplus meat is &ldquo;in the belly of my brother&rdquo;. Wealth means having enough to give. Gifts carry gratitude and the duty to give back, and that keeps them moving.</p></div>
-  <div class="together"><h3>Small is beautiful</h3>
-    <p>E. F. Schumacher&rsquo;s <i>Small Is Beautiful</i> (1973), subtitled &ldquo;economics as if people mattered&rdquo;, argued for work and tools at human scale. His &ldquo;Buddhist economics&rdquo; aims for the most wellbeing with the least consumption. Gift economies thrive at exactly that scale, where people know each other&rsquo;s faces.</p></div>
-  <h3 class="sub">Sources</h3>
-  <ul class="refs">
+    </ul>
+    <h3 class="sub">Gift Economies</h3>
+    <ul class="refs">
     <li><a href="https://en.wikipedia.org/wiki/The_Gift_(essay)" target="_blank" rel="noopener">The Gift</a>
       <span>Marcel Mauss, 1925.</span></li>
     <li><a href="https://en.wikipedia.org/wiki/Kula_ring" target="_blank" rel="noopener">Kula ring</a>
@@ -176,24 +268,9 @@
       <span>Robin Wall Kimmerer, 2013.</span></li>
     <li><a href="https://en.wikipedia.org/wiki/Small_Is_Beautiful" target="_blank" rel="noopener">Small Is Beautiful</a>
       <span>E. F. Schumacher, 1973.</span></li>
-  </ul>
-  </section>
-
-  <section class="panel" id="credit" role="tabpanel" hidden>
-  <h2 class="part" id="credit-big">Credit and hours</h2>
-  <p class="part-lede">Between gift and money: systems where a community creates its own means of exchange, often without interest or banks.</p>
-  <div class="scroll"><table><thead><tr><th>System</th><th>How it works</th><th>Where and when</th></tr></thead><tbody>
-    <tr><td>Money that rusts</td><td>Notes lose a little value each month unless spent, so no one hoards them</td><td>W&ouml;rgl, Austria, 1932: built roads and bridges in the Depression, until the central bank stopped it in 1933. Chiemgauer, Bavaria, since 2003</td></tr>
-    <tr><td>Mutual credit</td><td>Members trade on account; one goes into credit as another goes into debit, and the total is always zero. No money needs to exist first</td><td>WIR, Switzerland, since 1934, among tens of thousands of firms. Sardex, Sardinia, 2009</td></tr>
-    <tr><td>LETS</td><td>Local exchange trading systems: mutual credit among neighbours</td><td>Comox Valley, Canada, 1983; then thousands worldwide</td></tr>
-    <tr><td>Time banks</td><td>Every hour of help is worth the same, whoever gives it</td><td>Edgar Cahn, USA, 1980s; now worldwide</td></tr>
-    <tr><td>Care credits</td><td>Help an elder now, earn care for yourself or a parent far away</td><td>Fureai Kippu, Japan, 1995</td></tr>
-    <tr><td>Community vouchers</td><td>Groups of small businesses issue credit backed by what they sell</td><td>Sarafu, Kenya, by Grassroots Economics</td></tr>
-    <tr><td>Town pounds</td><td>A local note spent only in local shops</td><td>Bristol Pound, 2012&ndash;2021: loved, but closed as people shifted to cards</td></tr>
-  </tbody></table></div>
-  <div class="flow"><div class="node"><b>Asha bakes for Ben</b>Asha +10, Ben &minus;10</div><i></i><div class="node"><b>Ben fixes Chen&rsquo;s roof</b>Ben 0, Chen &minus;10</div><i></i><div class="node"><b>Chen teaches Asha&rsquo;s child</b>Chen 0, Asha 0</div><i></i><div class="node"><b>Everyone is square</b>Three people helped each other, and no money was ever needed</div></div>
-  <h3 class="sub">Sources</h3>
-  <ul class="refs">
+    </ul>
+    <h3 class="sub">Credit and Hours</h3>
+    <ul class="refs">
     <li><a href="https://en.wikipedia.org/wiki/W%C3%B6rgl" target="_blank" rel="noopener">W&ouml;rgl</a>
       <span>The 1932 experiment.</span></li>
     <li><a href="https://en.wikipedia.org/wiki/WIR_Bank" target="_blank" rel="noopener">WIR Bank</a>
@@ -204,28 +281,9 @@
       <span>Local exchange trading systems.</span></li>
     <li><a href="https://www.grassrootseconomics.org/" target="_blank" rel="noopener">Grassroots Economics</a>
       <span>Community currencies in Kenya.</span></li>
-  </ul>
-  </section>
-
-  <section class="panel" id="common" role="tabpanel" hidden>
-  <h2 class="part" id="common-big">Living in common</h2>
-  <p class="part-lede">Communities that share income and work, keeping money mostly at the border with the outside world.</p>
-  <div class="cards">
-    <section class="section"><h3>Monasteries</h3><span class="who">1,500 years</span>
-      <p>The longest-running money-free lives. Monks and nuns hold all in common, and Buddhist monks live on alms.</p></section>
-    <section class="section"><h3>Kibbutzim</h3><span class="who">Israel, since 1910</span>
-      <p>Farms and towns where all income was pooled and meals, care and housing shared. After a crisis in the 1980s, most moved to paying salaries; some still share.</p></section>
-    <section class="section"><h3>Twin Oaks</h3><span class="who">Virginia, since 1967</span>
-      <p>About a hundred people. Every kind of work, from cooking to the hammock business to childcare, earns equal labour credits toward a weekly quota. All needs are met from shared income.</p></section>
-    <section class="section"><h3>Auroville</h3><span class="who">India, since 1968</span>
-      <p>Founded hoping no money would pass between residents. They use accounts, not cash, and a shared distribution centre; a new app trials a &ldquo;rusting&rdquo; local unit. The ideal is unfinished, and honest about it.</p></section>
-    <section class="section"><h3>Aragon, 1936</h3><span class="who">Spain</span>
-      <p>During the civil war, some villages abolished money, sharing the harvest by need or by vouchers. The war ended them within three years.</p></section>
-  </div>
-  <div class="together"><h3>What lasts</h3>
-    <p>The long-lived ones share a few things: a clear purpose, chosen membership, fair ways to divide work, and room to leave. See <a href="intentional-living.html">Intentional Living</a>.</p></div>
-  <h3 class="sub">Sources</h3>
-  <ul class="refs">
+    </ul>
+    <h3 class="sub">Living in Common</h3>
+    <ul class="refs">
     <li><a href="https://en.wikipedia.org/wiki/Twin_Oaks_Community" target="_blank" rel="noopener">Twin Oaks Community</a>
       <span>Labour credits.</span></li>
     <li><a href="https://en.wikipedia.org/wiki/Kibbutz" target="_blank" rel="noopener">Kibbutz</a>
@@ -234,67 +292,18 @@
       <span>Scroll.</span></li>
     <li><a href="https://en.wikipedia.org/wiki/Revolutionary_Catalonia" target="_blank" rel="noopener">Revolutionary Spain</a>
       <span>The collectives.</span></li>
-  </ul>
-  </section>
-
-  <section class="panel" id="hard" role="tabpanel" hidden>
-  <h2 class="part" id="hard-big">The hard parts</h2>
-  <p class="part-lede">In theory, people could meet every need with goodwill. In practice, these are the walls every attempt has hit.</p>
-  <div class="scroll"><table><thead><tr><th>Problem</th><th>Why</th><th>What helps</th></tr></thead><tbody>
-    <tr><td>Strangers</td><td>Trust stretches to a few hundred people we know</td><td>Federations of small groups; reputation; local credit between them</td></tr>
-    <tr><td>Free riders</td><td>Some take more than they give</td><td>Clear rules made together, and gentle but real consequences, as Elinor Ostrom found in long-lived commons</td></tr>
-    <tr><td>Knowing what is needed</td><td>Prices tell millions what is scarce; without them, someone must find out</td><td>Open shared lists of needs and offers; prices kept for the far-away</td></tr>
-    <tr><td>Hidden power</td><td>Without formal rules, the confident and well-connected decide</td><td>Written agreements, rotating roles. See Jo Freeman, <i>The Tyranny of Structurelessness</i> (1972)</td></tr>
-    <tr><td>Hard, dull work</td><td>Gifts flow easily for fun work, less for sewers and night shifts</td><td>Rotations and credits, as at Twin Oaks</td></tr>
-    <tr><td>The outside world</td><td>Taxes, land and medicine still cost money</td><td>A shared business at the border, earning for all</td></tr>
-  </tbody></table></div>
-  <div class="together"><h3>Possible, at the right size</h3>
-    <p>The lesson of history is not that a moneyless life is impossible: families, monasteries and villages have lived it for millennia. It is that goodwill scales by being nested, small circles held together, rather than by one big system.</p></div>
-  <h3 class="sub">Sources</h3>
-  <ul class="refs">
+    </ul>
+    <h3 class="sub">The Hard Parts</h3>
+    <ul class="refs">
     <li><a href="https://en.wikipedia.org/wiki/Dunbar%27s_number" target="_blank" rel="noopener">Dunbar&rsquo;s number</a>
       <span>How many people we can know.</span></li>
     <li><a href="https://en.wikipedia.org/wiki/The_Tyranny_of_Structurelessness" target="_blank" rel="noopener">The Tyranny of Structurelessness</a>
       <span>Jo Freeman, 1972.</span></li>
     <li><a href="https://en.wikipedia.org/wiki/Economic_calculation_problem" target="_blank" rel="noopener">Economic calculation problem</a>
       <span>The argument for prices.</span></li>
-  </ul>
-  </section>
-
-  <section class="panel" id="vision" role="tabpanel" hidden>
-  <h2 class="part" id="vision-big">Vision</h2>
-  <p class="part-lede">Not one system replacing money, but rings: gift at the heart, money at the edge, and a floor beneath everyone.</p>
-  <figure class="cell">
-    <svg viewBox="0 0 640 360" role="img" aria-label="Concentric rings. At the centre, gift: family, friends, neighbours. Around it, commons: the village shares land, tools and work. Around that, credit: villages trade with each other in local credit and hours. Outermost, money: trade with the wider world. Beneath all, a line: basic income, a floor for everyone.">
-      <circle cx="320" cy="170" r="150" style="fill:rgba(129,147,208,.08);stroke:#8193d0;stroke-opacity:.4"/>
-      <circle cx="320" cy="170" r="110" style="fill:rgba(129,147,208,.12);stroke:#8193d0;stroke-opacity:.5"/>
-      <circle cx="320" cy="170" r="70" style="fill:rgba(129,147,208,.18);stroke:#8193d0;stroke-opacity:.7"/>
-      <circle cx="320" cy="170" r="32" style="fill:rgba(209,162,78,.3);stroke:#d1a24e"/>
-      <text x="320" y="176" text-anchor="middle">Gift</text>
-      <text x="320" y="120" text-anchor="middle">Commons</text>
-      <text x="320" y="80" text-anchor="middle">Credit</text>
-      <text x="320" y="40" text-anchor="middle">Money</text>
-      <line x1="120" y1="340" x2="520" y2="340" style="stroke:#d1a24e;stroke-width:3;stroke-opacity:1"/>
-      <text x="530" y="345" class="dim">Floor</text>
-    </svg>
-    <figcaption>Family and friends; the village&rsquo;s shared land and tools; credit between villages; money with the wide world; a basic income beneath all.</figcaption>
-  </figure>
-  <div class="cards">
-    <section class="section"><h3>Start with gifts</h3><span class="who">Now</span>
-      <p>A free shelf, a shared meal, a tool library, a skill offered. Every gift moves a little life out of the market.</p></section>
-    <section class="section"><h3>Count hours in the village</h3><span class="who">Next</span>
-      <p>A time bank or mutual credit for the work that gifts do not cover, so effort is seen and shared fairly.</p></section>
-    <section class="section"><h3>Link the villages</h3><span class="who">Network</span>
-      <p>Credit between communities so surplus flows to need. See <a href="parallel-systems.html">Parallel Systems</a>.</p></section>
-    <section class="section"><h3>A floor for all</h3><span class="who">Policy</span>
-      <p>Push for basic income, so no one must sell their whole life to survive, and everyone has time to give.</p></section>
-    <section class="section"><h3>Human scale</h3><span class="who">Small is beautiful</span>
-      <p>Grow by adding small circles, not by making one circle huge. Schumacher&rsquo;s rule: keep tools, work and decisions at a size people can see and shape.</p></section>
-    <section class="section"><h3>Gifts of the land</h3><span class="who">Kimmerer</span>
-      <p>Begin from gratitude for what the earth gives, take only what is offered, share the surplus, and give back. The serviceberry as an economic teacher.</p></section>
-  </div>
-  <h3 class="sub">Sources</h3>
-  <ul class="refs">
+    </ul>
+    <h3 class="sub">Vision</h3>
+    <ul class="refs">
     <li><a href="https://en.wikipedia.org/wiki/Sacred_Economics" target="_blank" rel="noopener">Sacred Economics</a>
       <span>Charles Eisenstein, 2011.</span></li>
     <li><a href="https://en.wikipedia.org/wiki/Small_Is_Beautiful" target="_blank" rel="noopener">Small Is Beautiful</a>
@@ -303,11 +312,22 @@
       <span><i>Braiding Sweetgrass</i> and <i>The Serviceberry</i>.</span></li>
     <li><a href="https://en.wikipedia.org/wiki/Gift_economy" target="_blank" rel="noopener">Gift economy</a>
       <span>An overview.</span></li>
-  </ul>
+    </ul>
+  </section>
+  <section class="fw-extra" id="further-reading" hidden>
+    <h2 class="part">Readings</h2>
+    <ul class="refs">
+      <li><a href="https://openlibrary.org/works/OL2670076W" target="_blank" rel="noopener"><em>The Gift</em></a>
+        <span>Lewis Hyde, 1983. What gifts do that sales cannot.</span></li>
+      <li><a href="https://openlibrary.org/works/OL16134318W" target="_blank" rel="noopener"><em>Sacred Economics</em></a>
+        <span>Charles Eisenstein, 2011. Money, gift and society in an age of transition.</span></li>
+      <li><a href="https://openlibrary.org/works/OL27689776W" target="_blank" rel="noopener"><em>Utopia for Realists</em></a>
+        <span>Rutger Bregman, 2016. The case for a basic income and a shorter week.</span></li>
+    </ul>
   </section>
 </main>
 <footer class="wrap"><a href="../index.html" aria-label="Back to home">&larr; <svg class="sun-mark" viewBox="0 0 20 20" width="1em" height="1em" aria-hidden="true" style="width:2.2em;height:2.2em;vertical-align:-.75em;overflow:visible"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="10" cy="10" r="2.6" fill="currentColor"/></svg></a></footer>
-<script src="../self-work/body/tabs.js"></script>
+<script src="../self-work/body/fw-tabs.js"></script>
 <script>
 /* Rough gross cost of a basic income: adults x amount x 12, against GDP. Figures approximate, 2024, US dollars */
 (() => {

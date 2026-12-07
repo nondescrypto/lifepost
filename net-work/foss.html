@@ -7,6 +7,7 @@
 <link rel="stylesheet" href="../infra/subpage.css?v=6">
 <script src="../infra/nav.js?v=55" defer></script>
 <link rel="stylesheet" href="../self-work/body/body.css">
+<link rel="stylesheet" href="../self-work/body/fw.css?v=2">
 <style>
   .jump{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;margin:0;padding:0}
   .jump a{text-decoration:none;border-bottom:1px solid var(--hair)}.jump a:hover{border-color:var(--accent)}
@@ -41,54 +42,246 @@
   <p class="lede">Software built in the open, shared freely, and cared for by the people who use it: more secure, transparent and collaborative by design.</p>
 </header>
 <main class="wrap">
-  <div class="tabs" role="tablist" aria-label="Free Open Source Software">
-    <button type="button" role="tab" data-view="basics" aria-controls="basics">Basics</button>
-    <button type="button" role="tab" data-view="why" aria-controls="why">Why Open</button>
-    <button type="button" role="tab" data-view="honest" aria-controls="honest">An Honest Look</button>
-    <button type="button" role="tab" data-view="stack" aria-controls="stack">Your Stack</button>
-    <span class="row" role="presentation"></span>
-    <button type="button" role="tab" data-view="linux" aria-controls="linux">Linux</button>
-    <button type="button" role="tab" data-view="phones" aria-controls="phones">Phones</button>
-    <button type="button" role="tab" data-view="apps" aria-controls="apps">Everyday Apps</button>
-    <button type="button" role="tab" data-view="self" aria-controls="self">Self-Hosting</button>
-    <button type="button" role="tab" data-view="hardware" aria-controls="hardware">Open Hardware</button>
+  <div class="fw-tabs fw-line fw-below" aria-label="Free Open Source Software">
+    <button type="button" class="fw-side" data-extra="sources" aria-pressed="false">Sources</button>
+    <div class="fw-mid" role="tablist" aria-label="Free Open Source Software">
+      <button type="button" role="tab" data-fw="basics" aria-controls="basics">Basics</button>
+      <button type="button" role="tab" data-fw="the-case" aria-controls="the-case">The Case</button>
+      <button type="button" role="tab" data-fw="your-stack" aria-controls="your-stack">Your Stack</button>
+    </div>
+    <button type="button" class="fw-side" data-extra="further-reading" aria-pressed="false">Readings</button>
   </div>
 
-  <section class="panel" id="basics" role="tabpanel">
-  <h2 class="part" id="basics-big">The big picture</h2>
-  <p class="part-lede">Software is a recipe. Proprietary software gives you the cake and keeps the recipe secret. Free and open source software gives you the recipe too, and lets you change it and share it.</p>
-  <ul class="jump"><li><a href="#basics-freedoms">The four freedoms</a></li><li><a href="#basics-history">A short history</a></li><li><a href="#basics-licences">Licences</a></li><li><a href="#basics-everywhere">Already everywhere</a></li></ul>
-  <h2 class="part" id="basics-freedoms">The four freedoms</h2>
-  <p class="part-lede">&ldquo;Free&rdquo; as in freedom, not price. As Richard Stallman put it: free speech, not free beer.</p>
-  <div class="cards">
-    <section class="section"><h3>Run</h3><span class="who">Freedom 0</span>
-      <p>Use it for any purpose.</p></section>
-    <section class="section"><h3>Study</h3><span class="who">Freedom 1</span>
-      <p>See how it works, and change it.</p></section>
-    <section class="section"><h3>Share</h3><span class="who">Freedom 2</span>
-      <p>Give copies to others.</p></section>
-    <section class="section"><h3>Improve</h3><span class="who">Freedom 3</span>
-      <p>Share your changed versions, so everyone gains.</p></section>
-  </div>
-  <h2 class="part" id="basics-history">A short history</h2>
-  <div class="flow"><div class="node"><b>1983</b>Richard Stallman starts GNU, a free operating system</div><i></i><div class="node"><b>1991</b>Linus Torvalds releases the Linux kernel</div><i></i><div class="node"><b>1998</b>&ldquo;Open source&rdquo; is coined; Netscape opens its browser&rsquo;s code, later Firefox</div><i></i><div class="node"><b>2008</b>Android, built on Linux, launches</div><i></i><div class="node"><b>Today</b>Open source runs most of the internet</div></div>
-  <h2 class="part" id="basics-licences">Licences</h2>
-  <div class="scroll"><table><thead><tr><th>Kind</th><th>Rule</th><th>Examples</th></tr></thead><tbody>
-    <tr><td>Copyleft</td><td>Share alike: changed versions must stay free</td><td>GPL (Linux, WordPress), AGPL (for web services)</td></tr>
-    <tr><td>Permissive</td><td>Do almost anything, keep the credit</td><td>MIT, BSD, Apache</td></tr>
-    <tr><td>For content</td><td>The same idea for words, images, music</td><td>Creative Commons, used by Wikipedia</td></tr>
-  </tbody></table></div>
-  <h2 class="part" id="basics-everywhere">Already everywhere</h2>
-  <div class="cards">
-    <section class="section"><h3>All 500</h3><span class="who">Supercomputers</span>
-      <p>Every one of the world&rsquo;s 500 fastest computers has run Linux since 2017.</p></section>
-    <section class="section"><h3>96%</h3><span class="who">Of codebases</span>
-      <p>Of commercial programs audited in 2024 contained open source code.</p></section>
-    <section class="section"><h3>$8.8 trillion</h3><span class="who">Its value</span>
-      <p>What firms would have to spend to rewrite the open source they use, by a 2024 Harvard estimate.</p></section>
-  </div>
-  <h3 class="sub">Sources</h3>
-  <ul class="refs">
+  <section class="fw" id="basics" role="tabpanel">
+    <h2 class="part" id="basics-big">The big picture</h2>
+    <p class="part-lede">Software is a recipe. Proprietary software gives you the cake and keeps the recipe secret. Free and open source software gives you the recipe too, and lets you change it and share it.</p>
+    <ul class="jump"><li><a href="#basics-freedoms">The four freedoms</a></li><li><a href="#basics-history">A short history</a></li><li><a href="#basics-licences">Licences</a></li><li><a href="#basics-everywhere">Already everywhere</a></li></ul>
+    <h2 class="part" id="basics-freedoms">The four freedoms</h2>
+    <p class="part-lede">&ldquo;Free&rdquo; as in freedom, not price. As Richard Stallman put it: free speech, not free beer.</p>
+    <div class="cards">
+      <section class="section"><h3>Run</h3><span class="who">Freedom 0</span>
+        <p>Use it for any purpose.</p></section>
+      <section class="section"><h3>Study</h3><span class="who">Freedom 1</span>
+        <p>See how it works, and change it.</p></section>
+      <section class="section"><h3>Share</h3><span class="who">Freedom 2</span>
+        <p>Give copies to others.</p></section>
+      <section class="section"><h3>Improve</h3><span class="who">Freedom 3</span>
+        <p>Share your changed versions, so everyone gains.</p></section>
+    </div>
+    <h2 class="part" id="basics-history">A short history</h2>
+    <div class="flow"><div class="node"><b>1983</b>Richard Stallman starts GNU, a free operating system</div><i></i><div class="node"><b>1991</b>Linus Torvalds releases the Linux kernel</div><i></i><div class="node"><b>1998</b>&ldquo;Open source&rdquo; is coined; Netscape opens its browser&rsquo;s code, later Firefox</div><i></i><div class="node"><b>2008</b>Android, built on Linux, launches</div><i></i><div class="node"><b>Today</b>Open source runs most of the internet</div></div>
+    <h2 class="part" id="basics-licences">Licences</h2>
+    <div class="scroll"><table><thead><tr><th>Kind</th><th>Rule</th><th>Examples</th></tr></thead><tbody>
+      <tr><td>Copyleft</td><td>Share alike: changed versions must stay free</td><td>GPL (Linux, WordPress), AGPL (for web services)</td></tr>
+      <tr><td>Permissive</td><td>Do almost anything, keep the credit</td><td>MIT, BSD, Apache</td></tr>
+      <tr><td>For content</td><td>The same idea for words, images, music</td><td>Creative Commons, used by Wikipedia</td></tr>
+    </tbody></table></div>
+    <h2 class="part" id="basics-everywhere">Already everywhere</h2>
+    <div class="cards">
+      <section class="section"><h3>All 500</h3><span class="who">Supercomputers</span>
+        <p>Every one of the world&rsquo;s 500 fastest computers has run Linux since 2017.</p></section>
+      <section class="section"><h3>96%</h3><span class="who">Of codebases</span>
+        <p>Of commercial programs audited in 2024 contained open source code.</p></section>
+      <section class="section"><h3>$8.8 trillion</h3><span class="who">Its value</span>
+        <p>What firms would have to spend to rewrite the open source they use, by a 2024 Harvard estimate.</p></section>
+    </div>
+  </section>
+
+  <section class="fw" id="the-case" role="tabpanel" hidden>
+    <div class="tabs" role="tablist" aria-label="The Case">
+      <button type="button" role="tab" data-view="why" aria-controls="why">Why Open</button>
+      <button type="button" role="tab" data-view="honest" aria-controls="honest">An Honest Look</button>
+    </div>
+    <section class="panel" id="why" role="tabpanel">
+      <h2 class="part" id="why-big">Why open</h2>
+      <p class="part-lede">Open code is secure, transparent and collaborative by design, because anyone can check it, and no one can hide in it.</p>
+      <ul class="jump"><li><a href="#why-flaw">How flaws are found</a></li><li><a href="#why-four">Four reasons</a></li></ul>
+      <h2 class="part" id="why-flaw">How flaws are found</h2>
+      <figure class="cell">
+        <svg viewBox="0 0 640 400" role="img" aria-label="Closed code: hidden, checked only by the company, flaws found by the company or attackers, fixed when the company chooses, so you must trust. Open code: public, anyone can check, flaws found by many, anyone can fix, so you can verify.">
+          <defs><marker id="fo-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:#b9b4a8"/></marker></defs>
+          <text x="160" y="22" text-anchor="middle" class="head">Closed</text>
+          <text x="480" y="22" text-anchor="middle" class="head">Open</text>
+          <g>
+            <rect class="cb" x="30" y="40" width="260" height="52"/><text x="50" y="62">The code</text><text x="50" y="80" class="dim">Hidden: you get only the program</text>
+            <rect class="lock" x="262" y="56" width="14" height="11"/><path class="lock" d="M265 56v-4a4 4 0 0 1 8 0v4"/>
+            <line class="ar" x1="160" y1="92" x2="160" y2="110" marker-end="url(#fo-a)"/>
+            <rect class="cb" x="30" y="114" width="260" height="52"/><text x="50" y="136">Who can check it</text><text x="50" y="154" class="dim">The company&rsquo;s own staff</text>
+            <circle class="eye" cx="270" cy="140" r="4"/>
+            <line class="ar" x1="160" y1="166" x2="160" y2="184" marker-end="url(#fo-a)"/>
+            <rect class="cb" x="30" y="188" width="260" height="52"/><text x="50" y="210">Who finds the flaws</text><text x="50" y="228" class="dim">The company, or an attacker</text>
+            <line class="ar" x1="160" y1="240" x2="160" y2="258" marker-end="url(#fo-a)"/>
+            <rect class="cb" x="30" y="262" width="260" height="52"/><text x="50" y="284">Who fixes them</text><text x="50" y="302" class="dim">The company, when it chooses</text>
+            <line class="ar" x1="160" y1="314" x2="160" y2="332" marker-end="url(#fo-a)"/>
+            <rect class="cb" x="30" y="336" width="260" height="52"/><text x="50" y="358">You</text><text x="50" y="376" class="dim">Must trust</text>
+          </g>
+          <g>
+            <rect class="ob" x="350" y="40" width="260" height="52"/><text x="370" y="62">The code</text><text x="370" y="80" class="dim">Public: anyone can read it</text>
+            <line class="ar" x1="480" y1="92" x2="480" y2="110" marker-end="url(#fo-a)"/>
+            <rect class="ob" x="350" y="114" width="260" height="52"/><text x="370" y="136">Who can check it</text><text x="370" y="154" class="dim">Users, researchers, rivals</text>
+            <circle class="eye" cx="566" cy="128" r="4"/><circle class="eye" cx="578" cy="128" r="4"/><circle class="eye" cx="590" cy="128" r="4"/>
+            <circle class="eye" cx="566" cy="140" r="4"/><circle class="eye" cx="578" cy="140" r="4"/><circle class="eye" cx="590" cy="140" r="4"/>
+            <circle class="eye" cx="572" cy="152" r="4"/><circle class="eye" cx="584" cy="152" r="4"/>
+            <line class="ar" x1="480" y1="166" x2="480" y2="184" marker-end="url(#fo-a)"/>
+            <rect class="ob" x="350" y="188" width="260" height="52"/><text x="370" y="210">Who finds the flaws</text><text x="370" y="228" class="dim">Many people, in the open</text>
+            <line class="ar" x1="480" y1="240" x2="480" y2="258" marker-end="url(#fo-a)"/>
+            <rect class="ob" x="350" y="262" width="260" height="52"/><text x="370" y="284">Who fixes them</text><text x="370" y="302" class="dim">Anyone can, and you can fork it</text>
+            <line class="ar" x1="480" y1="314" x2="480" y2="332" marker-end="url(#fo-a)"/>
+            <rect class="ob" x="350" y="336" width="260" height="52"/><text x="370" y="358">You</text><text x="370" y="376" class="dim">Can verify</text>
+          </g>
+        </svg>
+        <figcaption>&ldquo;Given enough eyeballs, all bugs are shallow.&rdquo; Eric Raymond, after Linus Torvalds</figcaption>
+      </figure>
+      <h2 class="part" id="why-four">Four reasons</h2>
+      <div class="cards">
+        <section class="section"><h3>Secure</h3><span class="who">No hiding</span>
+          <p>Good security never depends on secrecy of the design, a rule cryptographers have held since 1883. Open code can be audited, and backdoors are hard to hide.</p></section>
+        <section class="section"><h3>Transparent</h3><span class="who">You can see</span>
+          <p>What data it collects, where it sends it, what it really does. No hidden tracking you cannot check.</p></section>
+        <section class="section"><h3>Collaborative</h3><span class="who">Built together</span>
+          <p>Thousands of people and companies improve the same code, and everyone gets the improvements.</p></section>
+        <section class="section"><h3>Lasting</h3><span class="who">No lock-in</span>
+          <p>If a company drops it or turns hostile, the community can fork it and carry on. Your files stay readable.</p></section>
+      </div>
+    </section>
+    <section class="panel" id="honest" role="tabpanel" hidden>
+      <h2 class="part" id="honest-big">An honest look</h2>
+      <p class="part-lede">Open does not mean safe by itself. It means checkable. Someone still has to check, and someone has to pay them.</p>
+      <div class="scroll"><table><thead><tr><th>Event</th><th>What happened</th><th>The lesson</th></tr></thead><tbody>
+        <tr><td>Heartbleed, 2014</td><td>A flaw sat for two years in OpenSSL, which secured much of the web and was kept up by a handful of volunteers on tiny donations</td><td>Many eyes can look, but few did. Funding for key projects followed</td></tr>
+        <tr><td>Log4Shell, 2021</td><td>A flaw in a small logging library ran inside countless programs</td><td>Everyone uses open source, few give back</td></tr>
+        <tr><td>xz backdoor, 2024</td><td>An attacker spent about two years winning a tired maintainer&rsquo;s trust, then hid a backdoor. An engineer, Andres Freund, caught it because a login ran half a second slow, and he could read the code</td><td>Both the risk and the strength. In closed code, he could not have looked</td></tr>
+      </tbody></table></div>
+      <div class="cards" style="margin-top:20px">
+        <section class="section"><h3>Burnout</h3><span class="who">People</span>
+          <p>Much of the world rests on unpaid volunteers. Donate to, or pay for, the projects you depend on.</p></section>
+        <section class="section"><h3>Polish</h3><span class="who">Ease</span>
+          <p>Some open tools are rougher to use, and some hardware lacks open drivers.</p></section>
+        <section class="section"><h3>Open is not private</h3><span class="who">Services</span>
+          <p>An open app can still send your data to someone else&rsquo;s server. Check where it lives.</p></section>
+      </div>
+    </section>
+  </section>
+
+  <section class="fw" id="your-stack" role="tabpanel" hidden>
+    <div class="tabs" role="tablist" aria-label="Your Stack">
+      <button type="button" role="tab" data-view="stack" aria-controls="stack">Overview</button>
+      <button type="button" role="tab" data-view="linux" aria-controls="linux">Linux</button>
+      <button type="button" role="tab" data-view="phones" aria-controls="phones">Phones</button>
+      <button type="button" role="tab" data-view="apps" aria-controls="apps">Everyday Apps</button>
+      <button type="button" role="tab" data-view="self" aria-controls="self">Self-Hosting</button>
+      <button type="button" role="tab" data-view="hardware" aria-controls="hardware">Open Hardware</button>
+    </div>
+    <section class="panel" id="stack" role="tabpanel">
+      <h2 class="part" id="stack-big">Your stack</h2>
+      <p class="part-lede">Every device is layers, each resting on the one below. You can open them one at a time, starting from the top.</p>
+      <div class="stack" role="table" aria-label="Closed and open choices at each layer">
+        <div class="lay top" role="row"><div class="closed" role="columnheader">Common, closed</div><div class="name" role="columnheader">Layer</div><div role="columnheader">Open</div></div>
+        <div class="lay" role="row"><div class="closed" role="cell">Google Drive, iCloud, Slack, WhatsApp</div><div class="name" role="cell">Services</div><div role="cell">Nextcloud, Syncthing, Matrix, Signal</div></div>
+        <div class="lay" role="row"><div class="closed" role="cell">Microsoft Office, Chrome, Photoshop</div><div class="name" role="cell">Apps</div><div role="cell">LibreOffice, Firefox, Krita, Blender</div></div>
+        <div class="lay" role="row"><div class="closed" role="cell">Windows, macOS, iOS</div><div class="name" role="cell">Operating system</div><div role="cell">Linux, GrapheneOS, LineageOS</div></div>
+        <div class="lay" role="row"><div class="closed" role="cell">Vendor BIOS, router firmware</div><div class="name" role="cell">Firmware</div><div role="cell">coreboot, OpenWrt</div></div>
+        <div class="lay" role="row"><div class="closed" role="cell">Sealed devices, closed chip designs</div><div class="name" role="cell">Hardware</div><div role="cell">Repairable laptops and phones, RISC-V</div></div>
+      </div>
+      <div class="together"><h3>Start at the top</h3>
+        <p>Apps and services are the easiest to change and hold most of your data. The operating system is the big step. Firmware and hardware are the hardest, and the least open today.</p></div>
+    </section>
+    <section class="panel" id="linux" role="tabpanel" hidden>
+      <h2 class="part" id="linux-big">Linux</h2>
+      <p class="part-lede">A free operating system for computers, made by thousands of people and companies. It comes in many versions, called distributions.</p>
+      <ul class="jump"><li><a href="#linux-choose">Choosing</a></li><li><a href="#linux-start">Starting</a></li></ul>
+      <h2 class="part" id="linux-choose">Choosing</h2>
+      <div class="scroll"><table><thead><tr><th>Distribution</th><th>For</th><th>Note</th></tr></thead><tbody>
+        <tr><td>Linux Mint</td><td>Coming from Windows</td><td>Familiar, calm, stable</td></tr>
+        <tr><td>Fedora</td><td>A modern, clean desktop</td><td>New features, well tested</td></tr>
+        <tr><td>Ubuntu</td><td>Wide support</td><td>The best known</td></tr>
+        <tr><td>Debian</td><td>Stability, servers, old machines</td><td>Community-run since 1993</td></tr>
+        <tr><td>Pop!_OS, Bazzite</td><td>Games and graphics</td><td>Valve&rsquo;s Steam Deck runs Linux too</td></tr>
+      </tbody></table></div>
+      <h2 class="part" id="linux-start">Starting</h2>
+      <div class="flow"><div class="node"><b>Try</b>Run it from a USB stick, changing nothing</div><i></i><div class="node"><b>Switch apps first</b>Firefox, LibreOffice, Thunderbird on your current system</div><i></i><div class="node"><b>Back up</b>Then install, alongside or instead</div><i></i><div class="node"><b>Ask</b>Forums are full of people glad to help</div></div>
+      <div class="together"><h3>Old machines, new life</h3>
+        <p>Linux runs well on computers too old for the latest Windows or macOS. A light distribution keeps a ten-year-old laptop useful, and out of the landfill.</p></div>
+    </section>
+    <section class="panel" id="phones" role="tabpanel" hidden>
+      <h2 class="part" id="phones-big">Phones</h2>
+      <p class="part-lede">The most personal computer you own, and the least open. Android&rsquo;s core is open source; most phones then add closed apps and services on top.</p>
+      <ul class="jump"><li><a href="#phones-graphene">GrapheneOS</a></li><li><a href="#phones-other">Other options</a></li><li><a href="#phones-honest">An honest look</a></li></ul>
+      <h2 class="part" id="phones-graphene">GrapheneOS</h2>
+      <p class="part-lede">A non-profit, open source version of Android built for privacy and security.</p>
+      <div class="cards">
+        <section class="section"><h3>No Google by default</h3><span class="who">Your choice</span>
+          <p>Google Play can be added as an ordinary app, locked in the same sandbox as any other, with no special access.</p></section>
+        <section class="section"><h3>Permissions you control</h3><span class="who">Fine-grained</span>
+          <p>Switch off network or sensors for any app. Give an app only the files or contacts you pick.</p></section>
+        <section class="section"><h3>Hardened</h3><span class="who">Below the surface</span>
+          <p>Stronger memory protection, exploit defences, and automatic reboots that lock data back up.</p></section>
+      </div>
+      <h2 class="part" id="phones-other">Other options</h2>
+      <div class="scroll"><table><thead><tr><th>Option</th><th>What</th><th>Note</th></tr></thead><tbody>
+        <tr><td>LineageOS</td><td>Community Android</td><td>Runs on many more phones, less hardened</td></tr>
+        <tr><td>/e/OS</td><td>Android without Google</td><td>Sold ready on phones</td></tr>
+        <tr><td>Fairphone</td><td>A repairable phone</td><td>Parts you can swap yourself</td></tr>
+        <tr><td>F-Droid</td><td>An app store of only open source apps</td><td>Works on any Android</td></tr>
+      </tbody></table></div>
+      <h2 class="part" id="phones-honest">An honest look</h2>
+      <div class="together"><h3>Trade-offs</h3>
+        <p>GrapheneOS supports only phones that meet its security needs, which today means recent Google Pixels. Some banking and payment apps refuse to run on anything but stock Android. Installing is simple with its web installer, but it is a change of habits. On iPhone there is no open option.</p></div>
+    </section>
+    <section class="panel" id="apps" role="tabpanel" hidden>
+      <h2 class="part" id="apps-big">Everyday apps</h2>
+      <p class="part-lede">Change one at a time. Most work on Windows and Mac too.</p>
+      <div class="scroll"><table><thead><tr><th>Instead of</th><th>Try</th></tr></thead><tbody>
+        <tr><td>Chrome</td><td>Firefox</td></tr>
+        <tr><td>Microsoft Office</td><td>LibreOffice</td></tr>
+        <tr><td>WhatsApp</td><td>Signal</td></tr>
+        <tr><td>Slack, Discord</td><td>Element (Matrix)</td></tr>
+        <tr><td>Outlook</td><td>Thunderbird</td></tr>
+        <tr><td>LastPass, 1Password</td><td>Bitwarden, KeePassXC</td></tr>
+        <tr><td>Google Maps</td><td>OsmAnd and other OpenStreetMap apps</td></tr>
+        <tr><td>Photoshop, Illustrator</td><td>Krita, GIMP, Inkscape</td></tr>
+        <tr><td>Premiere, After Effects</td><td>Kdenlive, Blender</td></tr>
+        <tr><td>Notion, Evernote</td><td>Joplin, Logseq</td></tr>
+        <tr><td>X, Instagram</td><td>Mastodon, Pixelfed</td></tr>
+      </tbody></table></div>
+    </section>
+    <section class="panel" id="self" role="tabpanel" hidden>
+      <h2 class="part" id="self-big">Self-hosting</h2>
+      <p class="part-lede">Run your own cloud on a small computer at home, or one shared by a village. Your data stays with you.</p>
+      <div class="scroll"><table><thead><tr><th>Tool</th><th>Replaces</th></tr></thead><tbody>
+        <tr><td>Nextcloud</td><td>Google Drive, Calendar, Contacts</td></tr>
+        <tr><td>Syncthing</td><td>Dropbox, with no server at all</td></tr>
+        <tr><td>Immich</td><td>Google Photos</td></tr>
+        <tr><td>Jellyfin</td><td>Streaming services, for your own films and music</td></tr>
+        <tr><td>Home Assistant</td><td>Smart home clouds</td></tr>
+        <tr><td>YunoHost</td><td>An easy way to install all of the above</td></tr>
+      </tbody></table></div>
+      <div class="together"><h3>The catch</h3>
+        <p>You become the administrator: updates, backups, and fixing it when it breaks. Keep two backups, one away from home. This is a natural job to share in a community.</p></div>
+    </section>
+    <section class="panel" id="hardware" role="tabpanel" hidden>
+      <h2 class="part" id="hardware-big">Open hardware</h2>
+      <p class="part-lede">The same ideas, in things you can hold: designs you can see, repair and build on.</p>
+      <div class="cards">
+        <section class="section"><h3>Repairable</h3><span class="who">Framework, Fairphone</span>
+          <p>Laptops and phones built to be opened, with parts and guides sold openly.</p></section>
+        <section class="section"><h3>Open chips</h3><span class="who">RISC-V</span>
+          <p>An open instruction set anyone can build processors on, without licence fees.</p></section>
+        <section class="section"><h3>Makers</h3><span class="who">Arduino, 3D printers</span>
+          <p>Open boards and printers that started the maker movement.</p></section>
+        <section class="section"><h3>Machines</h3><span class="who">Open Source Ecology</span>
+          <p>Open designs for farm and building machines. See <a href="parallel-systems.html#tech">Tech for Networks</a>.</p></section>
+      </div>
+      <div class="together"><h3>Right to repair</h3>
+        <p>New laws in the EU and several US states now require makers to sell parts and share repair information. Fixing what you own is the hardware side of free software.</p></div>
+    </section>
+  </section>
+
+  <!-- opened by Sources and Readings beneath the line -->
+  <section class="fw-extra" id="sources" hidden>
+    <h2 class="part">Sources</h2>
+    <h3 class="sub">Basics</h3>
+    <ul class="refs">
     <li><a href="https://www.gnu.org/philosophy/free-sw.html" target="_blank" rel="noopener">What is free software?</a>
       <span>The Free Software Foundation.</span></li>
     <li><a href="https://opensource.org/osd" target="_blank" rel="noopener">The Open Source Definition</a>
@@ -97,240 +290,69 @@
       <span>Operating systems of the fastest computers.</span></li>
     <li><a href="https://www.hbs.edu/faculty/Pages/item.aspx?num=65230" target="_blank" rel="noopener">The Value of Open Source Software</a>
       <span>Hoffmann, Nagle and Zhou, Harvard Business School, 2024.</span></li>
-  </ul>
-  </section>
-
-  <section class="panel" id="why" role="tabpanel" hidden>
-  <h2 class="part" id="why-big">Why open</h2>
-  <p class="part-lede">Open code is secure, transparent and collaborative by design, because anyone can check it, and no one can hide in it.</p>
-  <ul class="jump"><li><a href="#why-flaw">How flaws are found</a></li><li><a href="#why-four">Four reasons</a></li></ul>
-  <h2 class="part" id="why-flaw">How flaws are found</h2>
-  <figure class="cell">
-    <svg viewBox="0 0 640 400" role="img" aria-label="Closed code: hidden, checked only by the company, flaws found by the company or attackers, fixed when the company chooses, so you must trust. Open code: public, anyone can check, flaws found by many, anyone can fix, so you can verify.">
-      <defs><marker id="fo-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:#b9b4a8"/></marker></defs>
-      <text x="160" y="22" text-anchor="middle" class="head">Closed</text>
-      <text x="480" y="22" text-anchor="middle" class="head">Open</text>
-      <g>
-        <rect class="cb" x="30" y="40" width="260" height="52"/><text x="50" y="62">The code</text><text x="50" y="80" class="dim">Hidden: you get only the program</text>
-        <rect class="lock" x="262" y="56" width="14" height="11"/><path class="lock" d="M265 56v-4a4 4 0 0 1 8 0v4"/>
-        <line class="ar" x1="160" y1="92" x2="160" y2="110" marker-end="url(#fo-a)"/>
-        <rect class="cb" x="30" y="114" width="260" height="52"/><text x="50" y="136">Who can check it</text><text x="50" y="154" class="dim">The company&rsquo;s own staff</text>
-        <circle class="eye" cx="270" cy="140" r="4"/>
-        <line class="ar" x1="160" y1="166" x2="160" y2="184" marker-end="url(#fo-a)"/>
-        <rect class="cb" x="30" y="188" width="260" height="52"/><text x="50" y="210">Who finds the flaws</text><text x="50" y="228" class="dim">The company, or an attacker</text>
-        <line class="ar" x1="160" y1="240" x2="160" y2="258" marker-end="url(#fo-a)"/>
-        <rect class="cb" x="30" y="262" width="260" height="52"/><text x="50" y="284">Who fixes them</text><text x="50" y="302" class="dim">The company, when it chooses</text>
-        <line class="ar" x1="160" y1="314" x2="160" y2="332" marker-end="url(#fo-a)"/>
-        <rect class="cb" x="30" y="336" width="260" height="52"/><text x="50" y="358">You</text><text x="50" y="376" class="dim">Must trust</text>
-      </g>
-      <g>
-        <rect class="ob" x="350" y="40" width="260" height="52"/><text x="370" y="62">The code</text><text x="370" y="80" class="dim">Public: anyone can read it</text>
-        <line class="ar" x1="480" y1="92" x2="480" y2="110" marker-end="url(#fo-a)"/>
-        <rect class="ob" x="350" y="114" width="260" height="52"/><text x="370" y="136">Who can check it</text><text x="370" y="154" class="dim">Users, researchers, rivals</text>
-        <circle class="eye" cx="566" cy="128" r="4"/><circle class="eye" cx="578" cy="128" r="4"/><circle class="eye" cx="590" cy="128" r="4"/>
-        <circle class="eye" cx="566" cy="140" r="4"/><circle class="eye" cx="578" cy="140" r="4"/><circle class="eye" cx="590" cy="140" r="4"/>
-        <circle class="eye" cx="572" cy="152" r="4"/><circle class="eye" cx="584" cy="152" r="4"/>
-        <line class="ar" x1="480" y1="166" x2="480" y2="184" marker-end="url(#fo-a)"/>
-        <rect class="ob" x="350" y="188" width="260" height="52"/><text x="370" y="210">Who finds the flaws</text><text x="370" y="228" class="dim">Many people, in the open</text>
-        <line class="ar" x1="480" y1="240" x2="480" y2="258" marker-end="url(#fo-a)"/>
-        <rect class="ob" x="350" y="262" width="260" height="52"/><text x="370" y="284">Who fixes them</text><text x="370" y="302" class="dim">Anyone can, and you can fork it</text>
-        <line class="ar" x1="480" y1="314" x2="480" y2="332" marker-end="url(#fo-a)"/>
-        <rect class="ob" x="350" y="336" width="260" height="52"/><text x="370" y="358">You</text><text x="370" y="376" class="dim">Can verify</text>
-      </g>
-    </svg>
-    <figcaption>&ldquo;Given enough eyeballs, all bugs are shallow.&rdquo; Eric Raymond, after Linus Torvalds</figcaption>
-  </figure>
-  <h2 class="part" id="why-four">Four reasons</h2>
-  <div class="cards">
-    <section class="section"><h3>Secure</h3><span class="who">No hiding</span>
-      <p>Good security never depends on secrecy of the design, a rule cryptographers have held since 1883. Open code can be audited, and backdoors are hard to hide.</p></section>
-    <section class="section"><h3>Transparent</h3><span class="who">You can see</span>
-      <p>What data it collects, where it sends it, what it really does. No hidden tracking you cannot check.</p></section>
-    <section class="section"><h3>Collaborative</h3><span class="who">Built together</span>
-      <p>Thousands of people and companies improve the same code, and everyone gets the improvements.</p></section>
-    <section class="section"><h3>Lasting</h3><span class="who">No lock-in</span>
-      <p>If a company drops it or turns hostile, the community can fork it and carry on. Your files stay readable.</p></section>
-  </div>
-  <h3 class="sub">Sources</h3>
-  <ul class="refs">
+    </ul>
+    <h3 class="sub">Why Open</h3>
+    <ul class="refs">
     <li><a href="https://en.wikipedia.org/wiki/Linus%27s_law" target="_blank" rel="noopener">Linus&rsquo;s law</a>
       <span>Many eyes, and its limits.</span></li>
     <li><a href="https://en.wikipedia.org/wiki/Kerckhoffs%27s_principle" target="_blank" rel="noopener">Kerckhoffs&rsquo;s principle</a>
       <span>Security without secrecy.</span></li>
     <li><a href="https://en.wikipedia.org/wiki/The_Cathedral_and_the_Bazaar" target="_blank" rel="noopener">The Cathedral and the Bazaar</a>
       <span>Eric Raymond, 1997.</span></li>
-  </ul>
-  </section>
-
-  <section class="panel" id="honest" role="tabpanel" hidden>
-  <h2 class="part" id="honest-big">An honest look</h2>
-  <p class="part-lede">Open does not mean safe by itself. It means checkable. Someone still has to check, and someone has to pay them.</p>
-  <div class="scroll"><table><thead><tr><th>Event</th><th>What happened</th><th>The lesson</th></tr></thead><tbody>
-    <tr><td>Heartbleed, 2014</td><td>A flaw sat for two years in OpenSSL, which secured much of the web and was kept up by a handful of volunteers on tiny donations</td><td>Many eyes can look, but few did. Funding for key projects followed</td></tr>
-    <tr><td>Log4Shell, 2021</td><td>A flaw in a small logging library ran inside countless programs</td><td>Everyone uses open source, few give back</td></tr>
-    <tr><td>xz backdoor, 2024</td><td>An attacker spent about two years winning a tired maintainer&rsquo;s trust, then hid a backdoor. An engineer, Andres Freund, caught it because a login ran half a second slow, and he could read the code</td><td>Both the risk and the strength. In closed code, he could not have looked</td></tr>
-  </tbody></table></div>
-  <div class="cards" style="margin-top:20px">
-    <section class="section"><h3>Burnout</h3><span class="who">People</span>
-      <p>Much of the world rests on unpaid volunteers. Donate to, or pay for, the projects you depend on.</p></section>
-    <section class="section"><h3>Polish</h3><span class="who">Ease</span>
-      <p>Some open tools are rougher to use, and some hardware lacks open drivers.</p></section>
-    <section class="section"><h3>Open is not private</h3><span class="who">Services</span>
-      <p>An open app can still send your data to someone else&rsquo;s server. Check where it lives.</p></section>
-  </div>
-  <h3 class="sub">Sources</h3>
-  <ul class="refs">
+    </ul>
+    <h3 class="sub">An Honest Look</h3>
+    <ul class="refs">
     <li><a href="https://en.wikipedia.org/wiki/Heartbleed" target="_blank" rel="noopener">Heartbleed</a>
       <span>The OpenSSL flaw.</span></li>
     <li><a href="https://en.wikipedia.org/wiki/XZ_Utils_backdoor" target="_blank" rel="noopener">XZ Utils backdoor</a>
       <span>How it was planted and found.</span></li>
     <li><a href="https://en.wikipedia.org/wiki/Log4Shell" target="_blank" rel="noopener">Log4Shell</a>
       <span>The logging library flaw.</span></li>
-  </ul>
-  </section>
-
-  <section class="panel" id="stack" role="tabpanel" hidden>
-  <h2 class="part" id="stack-big">Your stack</h2>
-  <p class="part-lede">Every device is layers, each resting on the one below. You can open them one at a time, starting from the top.</p>
-  <div class="stack" role="table" aria-label="Closed and open choices at each layer">
-    <div class="lay top" role="row"><div class="closed" role="columnheader">Common, closed</div><div class="name" role="columnheader">Layer</div><div role="columnheader">Open</div></div>
-    <div class="lay" role="row"><div class="closed" role="cell">Google Drive, iCloud, Slack, WhatsApp</div><div class="name" role="cell">Services</div><div role="cell">Nextcloud, Syncthing, Matrix, Signal</div></div>
-    <div class="lay" role="row"><div class="closed" role="cell">Microsoft Office, Chrome, Photoshop</div><div class="name" role="cell">Apps</div><div role="cell">LibreOffice, Firefox, Krita, Blender</div></div>
-    <div class="lay" role="row"><div class="closed" role="cell">Windows, macOS, iOS</div><div class="name" role="cell">Operating system</div><div role="cell">Linux, GrapheneOS, LineageOS</div></div>
-    <div class="lay" role="row"><div class="closed" role="cell">Vendor BIOS, router firmware</div><div class="name" role="cell">Firmware</div><div role="cell">coreboot, OpenWrt</div></div>
-    <div class="lay" role="row"><div class="closed" role="cell">Sealed devices, closed chip designs</div><div class="name" role="cell">Hardware</div><div role="cell">Repairable laptops and phones, RISC-V</div></div>
-  </div>
-  <div class="together"><h3>Start at the top</h3>
-    <p>Apps and services are the easiest to change and hold most of your data. The operating system is the big step. Firmware and hardware are the hardest, and the least open today.</p></div>
-  </section>
-
-  <section class="panel" id="linux" role="tabpanel" hidden>
-  <h2 class="part" id="linux-big">Linux</h2>
-  <p class="part-lede">A free operating system for computers, made by thousands of people and companies. It comes in many versions, called distributions.</p>
-  <ul class="jump"><li><a href="#linux-choose">Choosing</a></li><li><a href="#linux-start">Starting</a></li></ul>
-  <h2 class="part" id="linux-choose">Choosing</h2>
-  <div class="scroll"><table><thead><tr><th>Distribution</th><th>For</th><th>Note</th></tr></thead><tbody>
-    <tr><td>Linux Mint</td><td>Coming from Windows</td><td>Familiar, calm, stable</td></tr>
-    <tr><td>Fedora</td><td>A modern, clean desktop</td><td>New features, well tested</td></tr>
-    <tr><td>Ubuntu</td><td>Wide support</td><td>The best known</td></tr>
-    <tr><td>Debian</td><td>Stability, servers, old machines</td><td>Community-run since 1993</td></tr>
-    <tr><td>Pop!_OS, Bazzite</td><td>Games and graphics</td><td>Valve&rsquo;s Steam Deck runs Linux too</td></tr>
-  </tbody></table></div>
-  <h2 class="part" id="linux-start">Starting</h2>
-  <div class="flow"><div class="node"><b>Try</b>Run it from a USB stick, changing nothing</div><i></i><div class="node"><b>Switch apps first</b>Firefox, LibreOffice, Thunderbird on your current system</div><i></i><div class="node"><b>Back up</b>Then install, alongside or instead</div><i></i><div class="node"><b>Ask</b>Forums are full of people glad to help</div></div>
-  <div class="together"><h3>Old machines, new life</h3>
-    <p>Linux runs well on computers too old for the latest Windows or macOS. A light distribution keeps a ten-year-old laptop useful, and out of the landfill.</p></div>
-  <h3 class="sub">Sources</h3>
-  <ul class="refs">
+    </ul>
+    <h3 class="sub">Linux</h3>
+    <ul class="refs">
     <li><a href="https://linuxmint.com/" target="_blank" rel="noopener">Linux Mint</a>
       <span>A good first distribution.</span></li>
     <li><a href="https://distrowatch.com/" target="_blank" rel="noopener">DistroWatch</a>
       <span>Every distribution, compared.</span></li>
-  </ul>
-  </section>
-
-  <section class="panel" id="phones" role="tabpanel" hidden>
-  <h2 class="part" id="phones-big">Phones</h2>
-  <p class="part-lede">The most personal computer you own, and the least open. Android&rsquo;s core is open source; most phones then add closed apps and services on top.</p>
-  <ul class="jump"><li><a href="#phones-graphene">GrapheneOS</a></li><li><a href="#phones-other">Other options</a></li><li><a href="#phones-honest">An honest look</a></li></ul>
-  <h2 class="part" id="phones-graphene">GrapheneOS</h2>
-  <p class="part-lede">A non-profit, open source version of Android built for privacy and security.</p>
-  <div class="cards">
-    <section class="section"><h3>No Google by default</h3><span class="who">Your choice</span>
-      <p>Google Play can be added as an ordinary app, locked in the same sandbox as any other, with no special access.</p></section>
-    <section class="section"><h3>Permissions you control</h3><span class="who">Fine-grained</span>
-      <p>Switch off network or sensors for any app. Give an app only the files or contacts you pick.</p></section>
-    <section class="section"><h3>Hardened</h3><span class="who">Below the surface</span>
-      <p>Stronger memory protection, exploit defences, and automatic reboots that lock data back up.</p></section>
-  </div>
-  <h2 class="part" id="phones-other">Other options</h2>
-  <div class="scroll"><table><thead><tr><th>Option</th><th>What</th><th>Note</th></tr></thead><tbody>
-    <tr><td>LineageOS</td><td>Community Android</td><td>Runs on many more phones, less hardened</td></tr>
-    <tr><td>/e/OS</td><td>Android without Google</td><td>Sold ready on phones</td></tr>
-    <tr><td>Fairphone</td><td>A repairable phone</td><td>Parts you can swap yourself</td></tr>
-    <tr><td>F-Droid</td><td>An app store of only open source apps</td><td>Works on any Android</td></tr>
-  </tbody></table></div>
-  <h2 class="part" id="phones-honest">An honest look</h2>
-  <div class="together"><h3>Trade-offs</h3>
-    <p>GrapheneOS supports only phones that meet its security needs, which today means recent Google Pixels. Some banking and payment apps refuse to run on anything but stock Android. Installing is simple with its web installer, but it is a change of habits. On iPhone there is no open option.</p></div>
-  <h3 class="sub">Sources</h3>
-  <ul class="refs">
+    </ul>
+    <h3 class="sub">Phones</h3>
+    <ul class="refs">
     <li><a href="https://grapheneos.org/features" target="_blank" rel="noopener">GrapheneOS features</a>
       <span>The full list.</span></li>
     <li><a href="https://lineageos.org/" target="_blank" rel="noopener">LineageOS</a>
       <span>Community Android.</span></li>
     <li><a href="https://f-droid.org/" target="_blank" rel="noopener">F-Droid</a>
       <span>Open source apps.</span></li>
-  </ul>
-  </section>
-
-  <section class="panel" id="apps" role="tabpanel" hidden>
-  <h2 class="part" id="apps-big">Everyday apps</h2>
-  <p class="part-lede">Change one at a time. Most work on Windows and Mac too.</p>
-  <div class="scroll"><table><thead><tr><th>Instead of</th><th>Try</th></tr></thead><tbody>
-    <tr><td>Chrome</td><td>Firefox</td></tr>
-    <tr><td>Microsoft Office</td><td>LibreOffice</td></tr>
-    <tr><td>WhatsApp</td><td>Signal</td></tr>
-    <tr><td>Slack, Discord</td><td>Element (Matrix)</td></tr>
-    <tr><td>Outlook</td><td>Thunderbird</td></tr>
-    <tr><td>LastPass, 1Password</td><td>Bitwarden, KeePassXC</td></tr>
-    <tr><td>Google Maps</td><td>OsmAnd and other OpenStreetMap apps</td></tr>
-    <tr><td>Photoshop, Illustrator</td><td>Krita, GIMP, Inkscape</td></tr>
-    <tr><td>Premiere, After Effects</td><td>Kdenlive, Blender</td></tr>
-    <tr><td>Notion, Evernote</td><td>Joplin, Logseq</td></tr>
-    <tr><td>X, Instagram</td><td>Mastodon, Pixelfed</td></tr>
-  </tbody></table></div>
-  </section>
-
-  <section class="panel" id="self" role="tabpanel" hidden>
-  <h2 class="part" id="self-big">Self-hosting</h2>
-  <p class="part-lede">Run your own cloud on a small computer at home, or one shared by a village. Your data stays with you.</p>
-  <div class="scroll"><table><thead><tr><th>Tool</th><th>Replaces</th></tr></thead><tbody>
-    <tr><td>Nextcloud</td><td>Google Drive, Calendar, Contacts</td></tr>
-    <tr><td>Syncthing</td><td>Dropbox, with no server at all</td></tr>
-    <tr><td>Immich</td><td>Google Photos</td></tr>
-    <tr><td>Jellyfin</td><td>Streaming services, for your own films and music</td></tr>
-    <tr><td>Home Assistant</td><td>Smart home clouds</td></tr>
-    <tr><td>YunoHost</td><td>An easy way to install all of the above</td></tr>
-  </tbody></table></div>
-  <div class="together"><h3>The catch</h3>
-    <p>You become the administrator: updates, backups, and fixing it when it breaks. Keep two backups, one away from home. This is a natural job to share in a community.</p></div>
-  <h3 class="sub">Sources</h3>
-  <ul class="refs">
+    </ul>
+    <h3 class="sub">Self-Hosting</h3>
+    <ul class="refs">
     <li><a href="https://nextcloud.com/" target="_blank" rel="noopener">Nextcloud</a>
       <span>Self-hosted cloud.</span></li>
     <li><a href="https://yunohost.org/" target="_blank" rel="noopener">YunoHost</a>
       <span>Self-hosting made simpler.</span></li>
-  </ul>
-  </section>
-
-  <section class="panel" id="hardware" role="tabpanel" hidden>
-  <h2 class="part" id="hardware-big">Open hardware</h2>
-  <p class="part-lede">The same ideas, in things you can hold: designs you can see, repair and build on.</p>
-  <div class="cards">
-    <section class="section"><h3>Repairable</h3><span class="who">Framework, Fairphone</span>
-      <p>Laptops and phones built to be opened, with parts and guides sold openly.</p></section>
-    <section class="section"><h3>Open chips</h3><span class="who">RISC-V</span>
-      <p>An open instruction set anyone can build processors on, without licence fees.</p></section>
-    <section class="section"><h3>Makers</h3><span class="who">Arduino, 3D printers</span>
-      <p>Open boards and printers that started the maker movement.</p></section>
-    <section class="section"><h3>Machines</h3><span class="who">Open Source Ecology</span>
-      <p>Open designs for farm and building machines. See <a href="parallel-systems.html#tech">Tech for Networks</a>.</p></section>
-  </div>
-  <div class="together"><h3>Right to repair</h3>
-    <p>New laws in the EU and several US states now require makers to sell parts and share repair information. Fixing what you own is the hardware side of free software.</p></div>
-  <h3 class="sub">Sources</h3>
-  <ul class="refs">
+    </ul>
+    <h3 class="sub">Open Hardware</h3>
+    <ul class="refs">
     <li><a href="https://riscv.org/" target="_blank" rel="noopener">RISC-V International</a>
       <span>The open instruction set.</span></li>
     <li><a href="https://www.ifixit.com/" target="_blank" rel="noopener">iFixit</a>
       <span>Repair guides, and right to repair news.</span></li>
     <li><a href="https://en.wikipedia.org/wiki/Right_to_repair" target="_blank" rel="noopener">Right to repair</a>
       <span>Laws and movement.</span></li>
-  </ul>
+    </ul>
+  </section>
+  <section class="fw-extra" id="further-reading" hidden>
+    <h2 class="part">Readings</h2>
+    <ul class="refs">
+      <li><a href="https://openlibrary.org/works/OL6036025W" target="_blank" rel="noopener"><em>The Cathedral and the Bazaar</em></a>
+        <span>Eric S. Raymond, 1999. Why open development works.</span></li>
+      <li><a href="https://openlibrary.org/works/OL8118598W" target="_blank" rel="noopener"><em>Free as in Freedom</em></a>
+        <span>Sam Williams, 2002. Richard Stallman and the free software movement.</span></li>
+    </ul>
   </section>
 </main>
 <footer class="wrap"><a href="../index.html" aria-label="Back to home">&larr; <svg class="sun-mark" viewBox="0 0 20 20" width="1em" height="1em" aria-hidden="true" style="width:2.2em;height:2.2em;vertical-align:-.75em;overflow:visible"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="10" cy="10" r="2.6" fill="currentColor"/></svg></a></footer>
-<script src="../self-work/body/tabs.js"></script>
+<script src="../self-work/body/fw-tabs.js"></script>
 </body>
 </html>
