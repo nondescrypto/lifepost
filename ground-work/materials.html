@@ -7,12 +7,12 @@
 <link rel="stylesheet" href="../infra/subpage.css?v=6">
 <script src="../infra/nav.js?v=55" defer></script>
 <link rel="stylesheet" href="../self-work/body/body.css">
+<link rel="stylesheet" href="../self-work/body/fw.css">
 <style>
   .jump{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;margin:0;padding:0}
   .jump a{text-decoration:none;border-bottom:1px solid var(--hair)}.jump a:hover{border-color:var(--accent)}
   @media (max-width:700px){.tabs{position:static}.tabs button{padding:9px 12px;letter-spacing:.12em}}   /* too many rows to keep on screen */
   .tabs .row{flex-basis:100%;height:0}   /* the old ways, then the new */
-  .tabs .group{flex-basis:100%;text-align:center;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;opacity:.6;margin-top:6px}
   .cards + .cards,.cards + .flow,.together + .cards,.scroll + .flow,.together + .together{margin-top:20px}
 </style>
 </head>
@@ -23,151 +23,317 @@
   <p class="lede">What we build with: the oldest ways, the modern ones, the newest, and how to bring them together.</p>
 </header>
 <main class="wrap">
-  <div class="tabs" role="tablist" aria-label="Materials">
-    <button type="button" role="tab" data-view="basics" aria-controls="basics">Basics</button>
-    <button type="button" role="tab" data-view="merging" aria-controls="merging">Ancient Meets Modernity</button>
-    <span class="group" role="presentation">Materials</span>
-    <button type="button" role="tab" data-view="earth" aria-controls="earth">Earth</button>
-    <button type="button" role="tab" data-view="timber" aria-controls="timber">Timber</button>
-    <button type="button" role="tab" data-view="stone" aria-controls="stone">Stone and Lime</button>
-    <button type="button" role="tab" data-view="straw" aria-controls="straw">Straw and Bamboo</button>
-    <span class="row" role="presentation"></span>
-    <button type="button" role="tab" data-view="modern" aria-controls="modern">Modern</button>
-    <button type="button" role="tab" data-view="lava" aria-controls="lava">Lavacrete</button>
-    <button type="button" role="tab" data-view="aircrete" aria-controls="aircrete">Aircrete</button>
-    <button type="button" role="tab" data-view="hemp" aria-controls="hemp">Hempcrete</button>
-    <button type="button" role="tab" data-view="new" aria-controls="new">More</button>
+  <div class="fw-tabs fw-line" aria-label="Materials">
+    <button type="button" class="fw-side" data-extra="sources" aria-pressed="false">Sources</button>
+    <div class="fw-mid" role="tablist" aria-label="Materials">
+      <button type="button" role="tab" data-fw="basics" aria-controls="basics">Basics</button>
+      <button type="button" role="tab" data-fw="merging" aria-controls="merging">Ancient Meets Modernity</button>
+      <button type="button" role="tab" data-fw="materials" aria-controls="materials">Materials</button>
+    </div>
+    <button type="button" class="fw-side" data-extra="further-reading" aria-pressed="false">Readings</button>
   </div>
 
-  <section class="panel" id="basics" role="tabpanel">
-  <h2 class="part" id="basics-big">The big picture</h2>
-  <p class="part-lede">For most of history, people built with what lay within a day&rsquo;s walk. The best of those ways still work, and many outlast what replaced them.</p>
-  <ul class="jump"><li><a href="#basics-jobs">The jobs</a></li><li><a href="#basics-carbon">The cost to the air</a></li><li><a href="#basics-rules">The old rules</a></li></ul>
-  <h2 class="part" id="basics-jobs">The jobs</h2>
-  <p class="part-lede">A wall does several things. Few materials do all of them well.</p>
-  <div class="cards">
-    <section class="section"><h3>Hold up</h3><span class="who">Structure</span>
-      <p>Stone, timber, earth, concrete, steel.</p></section>
-    <section class="section"><h3>Keep heat in</h3><span class="who">Insulation</span>
-      <p>Trapped air: straw, wool, hemp, cork, foam.</p></section>
-    <section class="section"><h3>Even out the day</h3><span class="who">Thermal mass</span>
-      <p>Heavy things: earth, stone, brick. Soak up heat and give it back slowly.</p></section>
-    <section class="section"><h3>Shed water, pass vapour</h3><span class="who">Skin</span>
-      <p>Keep rain out, but let damp from inside escape. Lime and clay plasters do both.</p></section>
-  </div>
-  <h2 class="part" id="basics-carbon">The cost to the air</h2>
-  <div class="together"><h3>Embodied carbon</h3>
-    <p>Making cement alone gives off about 8% of the world&rsquo;s carbon dioxide, by a 2018 Chatham House estimate. Steel, glass, fired brick and foam are energy-hungry too. Earth, straw, timber and hemp take little energy to make, and plants store carbon as they grow.</p>
-    <p>Over a home&rsquo;s life, heating and cooling still matter most. So a good building needs both: low-carbon materials and very little energy to run.</p></div>
-  <h2 class="part" id="basics-rules">The old rules</h2>
-  <div class="cards">
-    <section class="section"><h3>Good boots</h3><span class="who">Foundation</span>
-      <p>Raise walls off the wet ground on stone or concrete.</p></section>
-    <section class="section"><h3>A good hat</h3><span class="who">Roof</span>
-      <p>Wide overhangs keep rain off the walls.</p></section>
-    <section class="section"><h3>Let it breathe</h3><span class="who">Walls</span>
-      <p>Natural walls must dry out. Never seal them in cement or plastic paint.</p></section>
-    <section class="section"><h3>Build for the place</h3><span class="who">Climate</span>
-      <p>Heavy walls where days are hot and nights cool; light, insulated walls where it is cold for months.</p></section>
-  </div>
-  <h3 class="sub">Sources</h3>
-  <ul class="refs">
+  <section class="fw" id="basics" role="tabpanel">
+    <h2 class="part" id="basics-big">The big picture</h2>
+    <p class="part-lede">For most of history, people built with what lay within a day&rsquo;s walk. The best of those ways still work, and many outlast what replaced them.</p>
+    <ul class="jump"><li><a href="#basics-jobs">The jobs</a></li><li><a href="#basics-carbon">The cost to the air</a></li><li><a href="#basics-rules">The old rules</a></li></ul>
+    <h2 class="part" id="basics-jobs">The jobs</h2>
+    <p class="part-lede">A wall does several things. Few materials do all of them well.</p>
+    <div class="cards">
+      <section class="section"><h3>Hold up</h3><span class="who">Structure</span>
+        <p>Stone, timber, earth, concrete, steel.</p></section>
+      <section class="section"><h3>Keep heat in</h3><span class="who">Insulation</span>
+        <p>Trapped air: straw, wool, hemp, cork, foam.</p></section>
+      <section class="section"><h3>Even out the day</h3><span class="who">Thermal mass</span>
+        <p>Heavy things: earth, stone, brick. Soak up heat and give it back slowly.</p></section>
+      <section class="section"><h3>Shed water, pass vapour</h3><span class="who">Skin</span>
+        <p>Keep rain out, but let damp from inside escape. Lime and clay plasters do both.</p></section>
+    </div>
+    <h2 class="part" id="basics-carbon">The cost to the air</h2>
+    <div class="together"><h3>Embodied carbon</h3>
+      <p>Making cement alone gives off about 8% of the world&rsquo;s carbon dioxide, by a 2018 Chatham House estimate. Steel, glass, fired brick and foam are energy-hungry too. Earth, straw, timber and hemp take little energy to make, and plants store carbon as they grow.</p>
+      <p>Over a home&rsquo;s life, heating and cooling still matter most. So a good building needs both: low-carbon materials and very little energy to run.</p></div>
+    <h2 class="part" id="basics-rules">The old rules</h2>
+    <div class="cards">
+      <section class="section"><h3>Good boots</h3><span class="who">Foundation</span>
+        <p>Raise walls off the wet ground on stone or concrete.</p></section>
+      <section class="section"><h3>A good hat</h3><span class="who">Roof</span>
+        <p>Wide overhangs keep rain off the walls.</p></section>
+      <section class="section"><h3>Let it breathe</h3><span class="who">Walls</span>
+        <p>Natural walls must dry out. Never seal them in cement or plastic paint.</p></section>
+      <section class="section"><h3>Build for the place</h3><span class="who">Climate</span>
+        <p>Heavy walls where days are hot and nights cool; light, insulated walls where it is cold for months.</p></section>
+    </div>
+  </section>
+
+  <section class="fw" id="merging" role="tabpanel" hidden>
+    <h2 class="part" id="merging-big">Ancient meets modernity</h2>
+    <p class="part-lede">Each material where it is best. Natural walls with modern foundations, insulation and glass; old wisdom about water, sun and breath inside modern standards.</p>
+    <ul class="jump"><li><a href="#merging-pairs">Good pairings</a></li><li><a href="#merging-mistakes">Mistakes to avoid</a></li><li><a href="#merging-quakes">Earthquakes</a></li><li><a href="#choosing">Choosing</a></li></ul>
+    <h2 class="part" id="merging-pairs">Good pairings</h2>
+    <div class="cards">
+      <section class="section"><h3>Timber frame and straw</h3><span class="who">Frame holds, straw insulates</span>
+        <p>A timber frame carries the roof; straw bales or hempcrete wrap it; lime or clay plaster finishes it.</p></section>
+      <section class="section"><h3>Insulated rammed earth</h3><span class="who">Mass with a jacket</span>
+        <p>Two layers of rammed earth with rigid insulation between. Mass inside, warmth kept in.</p></section>
+      <section class="section"><h3>Mass inside, insulation outside</h3><span class="who">For cold places</span>
+        <p>Earth floors, cob benches and brick walls inside a well-insulated shell store the sun&rsquo;s heat.</p></section>
+      <section class="section"><h3>Clay plaster on anything</h3><span class="who">Breath</span>
+        <p>On modern walls, a coat of clay evens out humidity and smells, and is easily repaired.</p></section>
+      <section class="section"><h3>Modern glass, old orientation</h3><span class="who">Sun</span>
+        <p>Double or triple glazing facing the winter sun, with eaves sized to shade it in summer.</p></section>
+      <section class="section"><h3>Earth blocks, modern press</h3><span class="who">Auroville</span>
+        <p>Pressed earth blocks with a little cement: earth made strong and even. See <a href="#new">More</a>.</p></section>
+    </div>
+    <h2 class="part" id="merging-mistakes">Mistakes to avoid</h2>
+    <div class="together"><h3>Trapped water</h3>
+      <p>The most common harm to old buildings is modern repair: cement render and mortar on earth or soft stone, or plastic paint on lime. They trap damp, which then rots timber, crumbles earth and flakes stone. Use lime and clay with natural walls.</p></div>
+    <h2 class="part" id="merging-quakes">Earthquakes</h2>
+    <div class="together"><h3>Heavy walls need ties</h3>
+      <p>Unreinforced earth and stone kill in earthquakes: most of the roughly 26,000 deaths at Bam, Iran, in 2003 came from collapsing mud brick. Traditional builders in quake zones had answers, such as the timber-laced walls of Kashmir and Turkey. Modern ones add ring beams, mesh, bamboo or steel. Light timber and bamboo homes do best of all.</p></div>
+    <h2 class="part" id="choosing">Choosing</h2>
+    <p class="part-lede">A rough guide. Lifespans assume good design and care; any of these fails fast if water gets in.</p>
+    <div class="scroll"><table><thead><tr><th>Material</th><th>Holds up</th><th>Insulates</th><th>Mass</th><th>Lifespan</th><th>Upkeep</th><th>By hand</th><th>Carbon</th></tr></thead><tbody>
+      <tr><td>Cob, adobe</td><td>Yes, low</td><td>Poorly</td><td>High</td><td>Centuries</td><td>Replaster every few years</td><td>Easy</td><td>Very low</td></tr>
+      <tr><td>Rammed earth</td><td>Yes</td><td>Poorly</td><td>High</td><td>Centuries</td><td>Low</td><td>Hard work</td><td>Low</td></tr>
+      <tr><td>Timber frame, log</td><td>Yes</td><td>Fair (log)</td><td>Low</td><td>Centuries if dry</td><td>Watch for rot and insects</td><td>Skilled</td><td>Stores carbon</td></tr>
+      <tr><td>Stone with lime</td><td>Yes</td><td>Poorly</td><td>Very high</td><td>Centuries to millennia</td><td>Repoint every 50+ years</td><td>Skilled</td><td>Low if local</td></tr>
+      <tr><td>Straw bale</td><td>Small homes</td><td>Very well</td><td>Low</td><td>Over a century</td><td>Keep the plaster sound</td><td>Easy</td><td>Stores carbon</td></tr>
+      <tr><td>Bamboo</td><td>Yes, light</td><td>No</td><td>Low</td><td>Years untreated, decades treated</td><td>Keep dry and treated</td><td>Skilled joints</td><td>Stores carbon</td></tr>
+      <tr><td>Reinforced concrete</td><td>Yes, strong</td><td>No</td><td>High</td><td>50&ndash;100 years designed</td><td>Low, until steel rusts</td><td>No</td><td>High</td></tr>
+      <tr><td>Light timber frame</td><td>Yes</td><td>With infill</td><td>Low</td><td>50&ndash;100+ years</td><td>Low</td><td>Yes</td><td>Low</td></tr>
+      <tr><td>Hempcrete</td><td>No, infill</td><td>Well</td><td>Some</td><td>Long, still being learned</td><td>Low</td><td>Yes</td><td>Stores carbon</td></tr>
+      <tr><td>Aircrete</td><td>Light loads</td><td>Fairly</td><td>Some</td><td>Decades</td><td>Seal it, watch cracks</td><td>Yes (foamed)</td><td>Medium</td></tr>
+      <tr><td>Pumice and lava concrete</td><td>Yes</td><td>Fairly</td><td>Medium</td><td>Like concrete</td><td>Low</td><td>Yes</td><td>Lower than plain concrete</td></tr>
+    </tbody></table></div>
+  </section>
+
+  <section class="fw" id="materials" role="tabpanel" hidden>
+    <div class="tabs" role="tablist" aria-label="Materials">
+      <button type="button" role="tab" data-view="earth" aria-controls="earth">Earth</button>
+      <button type="button" role="tab" data-view="timber" aria-controls="timber">Timber</button>
+      <button type="button" role="tab" data-view="stone" aria-controls="stone">Stone and Lime</button>
+      <button type="button" role="tab" data-view="straw" aria-controls="straw">Straw and Bamboo</button>
+      <span class="row" role="presentation"></span>
+      <button type="button" role="tab" data-view="modern" aria-controls="modern">Modern</button>
+      <button type="button" role="tab" data-view="lava" aria-controls="lava">Lavacrete</button>
+      <button type="button" role="tab" data-view="aircrete" aria-controls="aircrete">Aircrete</button>
+      <button type="button" role="tab" data-view="hemp" aria-controls="hemp">Hempcrete</button>
+      <button type="button" role="tab" data-view="new" aria-controls="new">More</button>
+    </div>
+    <section class="panel" id="earth" role="tabpanel">
+      <h2 class="part" id="earth-big">Earth</h2>
+      <p class="part-lede">Clay, sand and sometimes straw, dug from the site. Hundreds of millions of people still live in earth homes.</p>
+      <ul class="jump"><li><a href="#earth-kinds">The kinds</a></li><li><a href="#earth-life">Lifespan and upkeep</a></li><li><a href="#earth-yard">At home</a></li></ul>
+      <h2 class="part" id="earth-kinds">The kinds</h2>
+      <div class="scroll"><table><thead><tr><th>Way</th><th>How</th><th>Where</th></tr></thead><tbody>
+        <tr><td>Cob</td><td>Clay, sand and straw mixed by foot, built up in wet lumps</td><td>Devon, Wales, Yemen, Africa</td></tr>
+        <tr><td>Adobe</td><td>Sun-dried bricks, laid with mud mortar</td><td>The Americas, the Middle East</td></tr>
+        <tr><td>Rammed earth</td><td>Damp soil pounded in layers between boards</td><td>China, Morocco, Spain, Australia</td></tr>
+        <tr><td>Wattle and daub</td><td>Woven sticks plastered with mud, in a timber frame</td><td>Almost everywhere</td></tr>
+        <tr><td>Earthbag</td><td>Bags of earth, stacked and tamped, often in domes</td><td>Nader Khalili&rsquo;s superadobe, disaster relief</td></tr>
+      </tbody></table></div>
+      <h2 class="part" id="earth-life">Lifespan and upkeep</h2>
+      <div class="cards">
+        <section class="section"><h3>Shibam</h3><span class="who">Yemen</span>
+          <p>Mud-brick towers up to eight storeys, most rebuilt over the last five centuries.</p></section>
+        <section class="section"><h3>Taos Pueblo</h3><span class="who">New Mexico</span>
+          <p>Adobe homes lived in for around a thousand years.</p></section>
+        <section class="section"><h3>Devon cob</h3><span class="who">England</span>
+          <p>Thousands of cob houses, many over 400 years old.</p></section>
+        <section class="section"><h3>Djenn&eacute;</h3><span class="who">Mali</span>
+          <p>The Great Mosque is replastered by the whole town each year, in a festival.</p></section>
+      </div>
+      <div class="together"><h3>Upkeep</h3>
+        <p>Earth lasts as long as it stays dry. Renew lime or clay plaster every few years where rain hits, keep gutters working and the ground sloping away. Cracks and holes mend with the same mud.</p></div>
+      <h2 class="part" id="earth-yard">At home</h2>
+      <div class="cards">
+        <section class="section"><h3>Jar test</h3><span class="who">Today</span>
+          <p>Soil and water in a jar, shaken, left a day. The layers show sand, silt and clay.</p></section>
+        <section class="section"><h3>A cob oven or bench</h3><span class="who">A weekend</span>
+          <p>The classic first build, with friends.</p></section>
+        <section class="section"><h3>A garden wall or shed</h3><span class="who">A season</span>
+          <p>Learn the mix and the weather before a home.</p></section>
+      </div>
+    </section>
+    <section class="panel" id="timber" role="tabpanel" hidden>
+      <h2 class="part" id="timber-big">Timber</h2>
+      <p class="part-lede">Strong, light, warm to touch, and grown by the sun. Kept dry, it lasts longer than almost anything.</p>
+      <ul class="jump"><li><a href="#timber-kinds">The kinds</a></li><li><a href="#timber-life">Lifespan and upkeep</a></li></ul>
+      <h2 class="part" id="timber-kinds">The kinds</h2>
+      <div class="cards">
+        <section class="section"><h3>Timber frame</h3><span class="who">Big posts and beams</span>
+          <p>Joined with wooden pegs, no nails. Infill of earth, brick, straw or panels.</p></section>
+        <section class="section"><h3>Log</h3><span class="who">Whole trees</span>
+          <p>Notched at the corners. Thick logs insulate fairly and store some heat.</p></section>
+        <section class="section"><h3>Japanese joinery</h3><span class="who">Interlocking</span>
+          <p>Joints that flex in earthquakes and can be taken apart and rebuilt.</p></section>
+        <section class="section"><h3>Charred cladding</h3><span class="who">Yakisugi</span>
+          <p>Burnt boards that shed water and insects for decades without paint.</p></section>
+      </div>
+      <h2 class="part" id="timber-life">Lifespan and upkeep</h2>
+      <div class="together"><h3>Dry wood lasts</h3>
+        <p>Parts of H&omacr;ry&umacr;-ji temple in Japan are around 1,300 years old, among the oldest wooden buildings standing. Norway&rsquo;s stave churches have stood since the 1100s. Wet wood rots in a few years. Keep it off the ground, under a wide roof, with air moving around it, and check yearly for leaks and insects.</p></div>
+    </section>
+    <section class="panel" id="stone" role="tabpanel" hidden>
+      <h2 class="part" id="stone-big">Stone and lime</h2>
+      <p class="part-lede">The longest-lasting buildings on Earth. Lime has bound stone and brick for thousands of years.</p>
+      <ul class="jump"><li><a href="#stone-kinds">The kinds</a></li><li><a href="#stone-lime">Lime</a></li><li><a href="#stone-roman">Roman concrete</a></li></ul>
+      <h2 class="part" id="stone-kinds">The kinds</h2>
+      <div class="cards">
+        <section class="section"><h3>Dry stone</h3><span class="who">No mortar</span>
+          <p>Walls, terraces and huts that stand by weight and skill alone.</p></section>
+        <section class="section"><h3>Stone and lime</h3><span class="who">Mortared</span>
+          <p>Most old houses, churches and towns of Europe and Asia.</p></section>
+        <section class="section"><h3>Rubble trench</h3><span class="who">Foundations</span>
+          <p>A trench of stones under a wall: drains water and needs no concrete.</p></section>
+      </div>
+      <h2 class="part" id="stone-lime">Lime</h2>
+      <div class="flow"><div class="node"><b>Burn</b>Limestone heated, giving off carbon dioxide</div><i></i><div class="node"><b>Slake</b>Quicklime mixed with water into putty</div><i></i><div class="node"><b>Build</b>Mortar, plaster, limewash</div><i></i><div class="node"><b>Cure</b>Slowly takes carbon dioxide back from the air and turns to stone again</div></div>
+      <div class="together"><h3>Why lime</h3>
+        <p>Lime is softer than the stone, so movement cracks the mortar, not the stones, and mortar is easy to repoint. It lets damp out, and resists mould. It also takes back much of the carbon dioxide released in its making as it cures.</p></div>
+      <h2 class="part" id="stone-roman">Roman concrete</h2>
+      <div class="together"><h3>Two thousand years</h3>
+        <p>The Romans mixed lime with volcanic ash. The Pantheon&rsquo;s dome, about 1,900 years old, is still the largest unreinforced concrete dome. A 2023 MIT study found small lumps of lime in the mix that heal cracks when water seeps in. It is the root of the volcanic concretes in <a href="#lava">Lavacrete</a>.</p></div>
+      <div class="together"><h3>Safety</h3>
+        <p>Quicklime and wet lime burn skin and eyes. Wear goggles and gloves, and keep water to rinse.</p></div>
+    </section>
+    <section class="panel" id="straw" role="tabpanel" hidden>
+      <h2 class="part" id="straw-big">Straw and bamboo</h2>
+      <p class="part-lede">Fast-growing plants: a field&rsquo;s waste, or a grass that grows like a tree.</p>
+      <ul class="jump"><li><a href="#straw-bale">Straw bale</a></li><li><a href="#straw-thatch">Thatch</a></li><li><a href="#straw-bamboo">Bamboo</a></li></ul>
+      <h2 class="part" id="straw-bale">Straw bale</h2>
+      <div class="cards">
+        <section class="section"><h3>Load-bearing</h3><span class="who">Nebraska style</span>
+          <p>Bales carry the roof. Settlers in Nebraska built this way around 1900, and some of those homes still stand.</p></section>
+        <section class="section"><h3>Infill</h3><span class="who">With a frame</span>
+          <p>A timber frame carries the roof; bales wrap it. Easier to permit.</p></section>
+        <section class="section"><h3>Plaster</h3><span class="who">The skin</span>
+          <p>Clay or lime, a few centimetres thick. Tightly packed and plastered, bales resist fire well.</p></section>
+      </div>
+      <div class="together"><h3>Upkeep</h3>
+        <p>Very warm walls for little money. Wet straw rots, so: good boots, a good hat, and patch the plaster when it cracks.</p></div>
+      <h2 class="part" id="straw-thatch">Thatch</h2>
+      <p class="part-lede">Water reed or straw, laid thick and steep. Water reed can last 40 years or more, straw less; the ridge is redone every 10&ndash;15 years. Warm, quiet, and needs a skilled thatcher.</p>
+      <h2 class="part" id="straw-bamboo">Bamboo</h2>
+      <div class="together"><h3>Steel that grows</h3>
+        <p>Some kinds reach full height in a season and harvest in three to five years. Very strong for its weight, and flexible in earthquakes. Untreated, insects and rot take it in a few years. Soaked in borax, kept off the ground and under a roof, it lasts decades. The Green School in Bali shows what it can do.</p></div>
+    </section>
+    <section class="panel" id="modern" role="tabpanel" hidden>
+      <h2 class="part" id="modern-big">Modern</h2>
+      <p class="part-lede">How most homes are built today: fast, standard, and easy to get a permit and a loan for.</p>
+      <ul class="jump"><li><a href="#modern-kinds">The kinds</a></li><li><a href="#modern-honest">An honest look</a></li></ul>
+      <h2 class="part" id="modern-kinds">The kinds</h2>
+      <div class="scroll"><table><thead><tr><th>Way</th><th>What</th><th>Good</th><th>Less good</th></tr></thead><tbody>
+        <tr><td>Reinforced concrete</td><td>Concrete with steel bars</td><td>Strong, fireproof, any shape</td><td>High carbon. Rusting steel cracks it in decades</td></tr>
+        <tr><td>Fired brick and block</td><td>Clay bricks or cement blocks</td><td>Durable, fireproof</td><td>Needs insulation, energy to fire</td></tr>
+        <tr><td>Light timber frame</td><td>Small studs, sheathing, insulation between</td><td>Fast, cheap, warm</td><td>Hides problems; rots if damp gets in</td></tr>
+        <tr><td>Steel frame</td><td>Light steel studs or a heavy frame</td><td>Straight, strong, termite-proof</td><td>High carbon, conducts cold</td></tr>
+        <tr><td>Structural insulated panels</td><td>Foam between two boards</td><td>Very warm, quick</td><td>Foam, glue, hard to change later</td></tr>
+        <tr><td>Mass timber (CLT)</td><td>Thick panels of glued crossed boards</td><td>Stores carbon, builds tall, fast</td><td>Needs forests managed well</td></tr>
+        <tr><td>Shipping containers</td><td>Steel boxes</td><td>Strong, cheap to start</td><td>Hot, cold, condensation, old paints. Often costlier than expected</td></tr>
+      </tbody></table></div>
+      <h2 class="part" id="modern-honest">An honest look</h2>
+      <div class="together"><h3>Fast to build, fast to age</h3>
+        <p>Modern methods give us warm, safe, affordable homes, and codes that saved countless lives. But many are built for 50 to 60 years, with sealed layers of foam, glue and plastic that cannot be repaired or composted. Mjøstårnet in Norway, finished in 2019 at 85 m, shows how far mass timber can go.</p></div>
+    </section>
+    <section class="panel" id="lava" role="tabpanel" hidden>
+      <h2 class="part" id="lava-big">Lavacrete</h2>
+      <p class="part-lede">Concrete made with volcanic rock: pumice, scoria, basalt and ash. Not one standard product, but a family with deep roots and a bold new edge.</p>
+      <ul class="jump"><li><a href="#lava-kinds">The kinds</a></li><li><a href="#lava-forming">Lavaforming</a></li><li><a href="#lava-honest">An honest look</a></li></ul>
+      <h2 class="part" id="lava-kinds">The kinds</h2>
+      <div class="cards">
+        <section class="section"><h3>Volcanic ash binder</h3><span class="who">Pozzolan</span>
+          <p>Ash replaces part of the cement, as in Roman concrete. Less carbon, often more durable.</p></section>
+        <section class="section"><h3>Pumice concrete</h3><span class="who">Pumice-crete</span>
+          <p>Light, airy pumice in place of gravel. Walls that hold up and insulate; built in New Mexico and other volcanic places.</p></section>
+        <section class="section"><h3>Lava rock blocks</h3><span class="who">Scoria, basalt</span>
+          <p>Crushed lava rock and cement cast into blocks. Lighter than ordinary block.</p></section>
+        <section class="section"><h3>Basalt fibre</h3><span class="who">Rebar that does not rust</span>
+          <p>Melted basalt spun into fibre and bars, used instead of steel in some concrete.</p></section>
+      </div>
+      <h2 class="part" id="lava-forming">Lavaforming</h2>
+      <div class="together"><h3>Building with flowing lava</h3>
+        <p>Icelandic architects s.ap arkitektar have proposed guiding and cooling erupting lava into walls and foundations, building towns from the eruption itself. It was shown in Iceland&rsquo;s pavilion at the 2025 Venice Architecture Biennale. It is a speculative idea, not yet a building method.</p></div>
+      <h2 class="part" id="lava-honest">An honest look</h2>
+      <div class="together"><h3>Local, not universal</h3>
+        <p>Volcanic aggregate makes sense near volcanoes, where it is the local stone. Shipped across the world, it loses most of its advantage. Most volcanic concretes still use cement, so the carbon saving comes from using less of it and from lighter, warmer walls.</p></div>
+    </section>
+    <section class="panel" id="aircrete" role="tabpanel" hidden>
+      <h2 class="part" id="aircrete-big">Aircrete</h2>
+      <p class="part-lede">Concrete full of tiny bubbles. Light enough to carry, cut with a saw, and it insulates.</p>
+      <ul class="jump"><li><a href="#aircrete-kinds">The kinds</a></li><li><a href="#aircrete-honest">An honest look</a></li></ul>
+      <h2 class="part" id="aircrete-kinds">The kinds</h2>
+      <div class="cards">
+        <section class="section"><h3>Autoclaved (AAC)</h3><span class="who">Factory blocks</span>
+          <p>Invented in Sweden in the 1920s. Cement, lime, sand and aluminium powder rise like bread, then cure under steam. Precise, light blocks widely used in Europe.</p></section>
+        <section class="section"><h3>Foamed concrete</h3><span class="who">DIY</span>
+          <p>Cement slurry mixed with soap foam on site. Cast into blocks, then built into domes and small homes.</p></section>
+      </div>
+      <h2 class="part" id="aircrete-honest">An honest look</h2>
+      <div class="together"><h3>Light, and weaker</h3>
+        <p>The bubbles that make it warm and light also make it weak and absorbent. It needs sealing against water, and holds only light loads.</p>
+        <p>In 2023, the UK closed parts of over a hundred schools found to have roof panels of reinforced autoclaved aerated concrete (RAAC). They had a design life of about 30 years, and many were far older; some had sagged or collapsed with little warning. The lesson: know the design life, and do not let this material carry a roof beyond it.</p>
+        <p>Most DIY dome information comes from groups who sell courses and equipment. Builders report fine cracking and much trial and error. It is promising, and still experimental.</p></div>
+    </section>
+    <section class="panel" id="hemp" role="tabpanel" hidden>
+      <h2 class="part" id="hemp-big">Hempcrete</h2>
+      <p class="part-lede">The woody core of the hemp stalk, mixed with lime. Walls that insulate, breathe and store carbon.</p>
+      <ul class="jump"><li><a href="#hemp-how">How it works</a></li><li><a href="#hemp-honest">An honest look</a></li></ul>
+      <h2 class="part" id="hemp-how">How it works</h2>
+      <div class="flow"><div class="node"><b>Mix</b>Hemp shiv, lime binder and water</div><i></i><div class="node"><b>Pack</b>Lightly into shuttering round a timber frame, or as blocks</div><i></i><div class="node"><b>Dry</b>Weeks to months, as the lime hardens</div><i></i><div class="node"><b>Plaster</b>Lime or clay, inside and out</div></div>
+      <h2 class="part" id="hemp-honest">An honest look</h2>
+      <div class="together"><h3>Good, but not a wall on its own</h3>
+        <p>Hempcrete does not carry loads; it needs a frame. It insulates less per centimetre than straw or wool, so walls are thick. It takes a long time to dry in damp weather. In return it resists mould, fire and pests, and stores more carbon than it took to make. Hemp is legal to grow in many countries now, but supply can be patchy.</p></div>
+    </section>
+    <section class="panel" id="new" role="tabpanel" hidden>
+      <h2 class="part" id="new-big">More</h2>
+      <p class="part-lede">Many of the newest ideas are old materials made better.</p>
+      <ul class="jump"><li><a href="#new-kinds">The kinds</a></li><li><a href="#new-earthships">Earthships</a></li></ul>
+      <h2 class="part" id="new-kinds">The kinds</h2>
+      <div class="cards">
+        <section class="section"><h3>Pressed earth blocks</h3><span class="who">CSEB, Auroville</span>
+          <p>Earth with a little cement, pressed by hand or machine into crisp blocks. The Auroville Earth Institute has built and taught this for decades.</p></section>
+        <section class="section"><h3>3D-printed earth</h3><span class="who">TECLA, Italy, 2021</span>
+          <p>Printers lay local clay in curved walls. Fast and beautiful; still early.</p></section>
+        <section class="section"><h3>Low-carbon cement</h3><span class="who">LC3, geopolymers</span>
+          <p>Clay and limestone, or industrial waste, replace much of the cement. Up to around 40% less carbon.</p></section>
+        <section class="section"><h3>Mycelium</h3><span class="who">Grown</span>
+          <p>Mushroom roots bind farm waste into light blocks and insulation. Mostly in trials.</p></section>
+        <section class="section"><h3>Papercrete</h3><span class="who">Recycled</span>
+          <p>Paper pulp and cement. Light and insulating, but soaks up water.</p></section>
+        <section class="section"><h3>Recycled and salvaged</h3><span class="who">Already made</span>
+          <p>Old bricks, timber, windows and doors. The lowest carbon material is one that exists.</p></section>
+      </div>
+      <h2 class="part" id="new-earthships">Earthships</h2>
+      <div class="together"><h3>Tyres, sun and rain</h3>
+        <p>Michael Reynolds&rsquo; homes in New Mexico use earth-rammed tyres for mass, glass facing the sun, and catch and reuse all their water. They inspired a generation. In cool, cloudy climates many have overheated, struggled with damp or failed to stay warm, and some worry about tyres in walls. The ideas carry; the exact design suits dry, sunny places best.</p></div>
+    </section>
+  </section>
+
+  <!-- opened by Sources and Readings at either end of the line -->
+  <section class="fw-extra" id="sources" hidden>
+    <h2 class="part">Sources</h2>
+    <h3 class="sub">Basics</h3>
+    <ul class="refs">
     <li><a href="https://www.chathamhouse.org/2018/06/making-concrete-change-innovation-low-carbon-cement-and-concrete" target="_blank" rel="noopener">Making Concrete Change</a>
       <span>Chatham House, 2018.</span></li>
     <li><a href="https://en.wikipedia.org/wiki/Embodied_carbon" target="_blank" rel="noopener">Embodied carbon</a>
       <span>What it is and how it is counted.</span></li>
     <li><a href="https://en.wikipedia.org/wiki/Vernacular_architecture" target="_blank" rel="noopener">Vernacular architecture</a>
       <span>Building with what is at hand.</span></li>
-  </ul>
-  </section>
-
-  <section class="panel" id="merging" role="tabpanel" hidden>
-  <h2 class="part" id="merging-big">Ancient meets modernity</h2>
-  <p class="part-lede">Each material where it is best. Natural walls with modern foundations, insulation and glass; old wisdom about water, sun and breath inside modern standards.</p>
-  <ul class="jump"><li><a href="#merging-pairs">Good pairings</a></li><li><a href="#merging-mistakes">Mistakes to avoid</a></li><li><a href="#merging-quakes">Earthquakes</a></li><li><a href="#choosing">Choosing</a></li></ul>
-  <h2 class="part" id="merging-pairs">Good pairings</h2>
-  <div class="cards">
-    <section class="section"><h3>Timber frame and straw</h3><span class="who">Frame holds, straw insulates</span>
-      <p>A timber frame carries the roof; straw bales or hempcrete wrap it; lime or clay plaster finishes it.</p></section>
-    <section class="section"><h3>Insulated rammed earth</h3><span class="who">Mass with a jacket</span>
-      <p>Two layers of rammed earth with rigid insulation between. Mass inside, warmth kept in.</p></section>
-    <section class="section"><h3>Mass inside, insulation outside</h3><span class="who">For cold places</span>
-      <p>Earth floors, cob benches and brick walls inside a well-insulated shell store the sun&rsquo;s heat.</p></section>
-    <section class="section"><h3>Clay plaster on anything</h3><span class="who">Breath</span>
-      <p>On modern walls, a coat of clay evens out humidity and smells, and is easily repaired.</p></section>
-    <section class="section"><h3>Modern glass, old orientation</h3><span class="who">Sun</span>
-      <p>Double or triple glazing facing the winter sun, with eaves sized to shade it in summer.</p></section>
-    <section class="section"><h3>Earth blocks, modern press</h3><span class="who">Auroville</span>
-      <p>Pressed earth blocks with a little cement: earth made strong and even. See <a href="#new">More</a>.</p></section>
-  </div>
-  <h2 class="part" id="merging-mistakes">Mistakes to avoid</h2>
-  <div class="together"><h3>Trapped water</h3>
-    <p>The most common harm to old buildings is modern repair: cement render and mortar on earth or soft stone, or plastic paint on lime. They trap damp, which then rots timber, crumbles earth and flakes stone. Use lime and clay with natural walls.</p></div>
-  <h2 class="part" id="merging-quakes">Earthquakes</h2>
-  <div class="together"><h3>Heavy walls need ties</h3>
-    <p>Unreinforced earth and stone kill in earthquakes: most of the roughly 26,000 deaths at Bam, Iran, in 2003 came from collapsing mud brick. Traditional builders in quake zones had answers, such as the timber-laced walls of Kashmir and Turkey. Modern ones add ring beams, mesh, bamboo or steel. Light timber and bamboo homes do best of all.</p></div>
-  <h2 class="part" id="choosing">Choosing</h2>
-  <p class="part-lede">A rough guide. Lifespans assume good design and care; any of these fails fast if water gets in.</p>
-  <div class="scroll"><table><thead><tr><th>Material</th><th>Holds up</th><th>Insulates</th><th>Mass</th><th>Lifespan</th><th>Upkeep</th><th>By hand</th><th>Carbon</th></tr></thead><tbody>
-    <tr><td>Cob, adobe</td><td>Yes, low</td><td>Poorly</td><td>High</td><td>Centuries</td><td>Replaster every few years</td><td>Easy</td><td>Very low</td></tr>
-    <tr><td>Rammed earth</td><td>Yes</td><td>Poorly</td><td>High</td><td>Centuries</td><td>Low</td><td>Hard work</td><td>Low</td></tr>
-    <tr><td>Timber frame, log</td><td>Yes</td><td>Fair (log)</td><td>Low</td><td>Centuries if dry</td><td>Watch for rot and insects</td><td>Skilled</td><td>Stores carbon</td></tr>
-    <tr><td>Stone with lime</td><td>Yes</td><td>Poorly</td><td>Very high</td><td>Centuries to millennia</td><td>Repoint every 50+ years</td><td>Skilled</td><td>Low if local</td></tr>
-    <tr><td>Straw bale</td><td>Small homes</td><td>Very well</td><td>Low</td><td>Over a century</td><td>Keep the plaster sound</td><td>Easy</td><td>Stores carbon</td></tr>
-    <tr><td>Bamboo</td><td>Yes, light</td><td>No</td><td>Low</td><td>Years untreated, decades treated</td><td>Keep dry and treated</td><td>Skilled joints</td><td>Stores carbon</td></tr>
-    <tr><td>Reinforced concrete</td><td>Yes, strong</td><td>No</td><td>High</td><td>50&ndash;100 years designed</td><td>Low, until steel rusts</td><td>No</td><td>High</td></tr>
-    <tr><td>Light timber frame</td><td>Yes</td><td>With infill</td><td>Low</td><td>50&ndash;100+ years</td><td>Low</td><td>Yes</td><td>Low</td></tr>
-    <tr><td>Hempcrete</td><td>No, infill</td><td>Well</td><td>Some</td><td>Long, still being learned</td><td>Low</td><td>Yes</td><td>Stores carbon</td></tr>
-    <tr><td>Aircrete</td><td>Light loads</td><td>Fairly</td><td>Some</td><td>Decades</td><td>Seal it, watch cracks</td><td>Yes (foamed)</td><td>Medium</td></tr>
-    <tr><td>Pumice and lava concrete</td><td>Yes</td><td>Fairly</td><td>Medium</td><td>Like concrete</td><td>Low</td><td>Yes</td><td>Lower than plain concrete</td></tr>
-  </tbody></table></div>
-  <h3 class="sub">Sources</h3>
-  <ul class="refs">
+    </ul>
+    <h3 class="sub">Ancient Meets Modernity</h3>
+    <ul class="refs">
     <li><a href="https://www.spab.org.uk/advice/technical-advice-notes" target="_blank" rel="noopener">Technical advice</a>
       <span>Society for the Protection of Ancient Buildings, on lime and breathing walls.</span></li>
     <li><a href="https://en.wikipedia.org/wiki/2003_Bam_earthquake" target="_blank" rel="noopener">2003 Bam earthquake</a>
       <span>The lesson of unreinforced mud brick.</span></li>
     <li><a href="https://en.wikipedia.org/wiki/Seismic_retrofit" target="_blank" rel="noopener">Seismic retrofit</a>
       <span>Strengthening buildings against earthquakes.</span></li>
-  </ul>
-  </section>
-
-  <section class="panel" id="earth" role="tabpanel" hidden>
-  <h2 class="part" id="earth-big">Earth</h2>
-  <p class="part-lede">Clay, sand and sometimes straw, dug from the site. Hundreds of millions of people still live in earth homes.</p>
-  <ul class="jump"><li><a href="#earth-kinds">The kinds</a></li><li><a href="#earth-life">Lifespan and upkeep</a></li><li><a href="#earth-yard">At home</a></li></ul>
-  <h2 class="part" id="earth-kinds">The kinds</h2>
-  <div class="scroll"><table><thead><tr><th>Way</th><th>How</th><th>Where</th></tr></thead><tbody>
-    <tr><td>Cob</td><td>Clay, sand and straw mixed by foot, built up in wet lumps</td><td>Devon, Wales, Yemen, Africa</td></tr>
-    <tr><td>Adobe</td><td>Sun-dried bricks, laid with mud mortar</td><td>The Americas, the Middle East</td></tr>
-    <tr><td>Rammed earth</td><td>Damp soil pounded in layers between boards</td><td>China, Morocco, Spain, Australia</td></tr>
-    <tr><td>Wattle and daub</td><td>Woven sticks plastered with mud, in a timber frame</td><td>Almost everywhere</td></tr>
-    <tr><td>Earthbag</td><td>Bags of earth, stacked and tamped, often in domes</td><td>Nader Khalili&rsquo;s superadobe, disaster relief</td></tr>
-  </tbody></table></div>
-  <h2 class="part" id="earth-life">Lifespan and upkeep</h2>
-  <div class="cards">
-    <section class="section"><h3>Shibam</h3><span class="who">Yemen</span>
-      <p>Mud-brick towers up to eight storeys, most rebuilt over the last five centuries.</p></section>
-    <section class="section"><h3>Taos Pueblo</h3><span class="who">New Mexico</span>
-      <p>Adobe homes lived in for around a thousand years.</p></section>
-    <section class="section"><h3>Devon cob</h3><span class="who">England</span>
-      <p>Thousands of cob houses, many over 400 years old.</p></section>
-    <section class="section"><h3>Djenn&eacute;</h3><span class="who">Mali</span>
-      <p>The Great Mosque is replastered by the whole town each year, in a festival.</p></section>
-  </div>
-  <div class="together"><h3>Upkeep</h3>
-    <p>Earth lasts as long as it stays dry. Renew lime or clay plaster every few years where rain hits, keep gutters working and the ground sloping away. Cracks and holes mend with the same mud.</p></div>
-  <h2 class="part" id="earth-yard">At home</h2>
-  <div class="cards">
-    <section class="section"><h3>Jar test</h3><span class="who">Today</span>
-      <p>Soil and water in a jar, shaken, left a day. The layers show sand, silt and clay.</p></section>
-    <section class="section"><h3>A cob oven or bench</h3><span class="who">A weekend</span>
-      <p>The classic first build, with friends.</p></section>
-    <section class="section"><h3>A garden wall or shed</h3><span class="who">A season</span>
-      <p>Learn the mix and the weather before a home.</p></section>
-  </div>
-  <h3 class="sub">Sources</h3>
-  <ul class="refs">
+    </ul>
+    <h3 class="sub">Earth</h3>
+    <ul class="refs">
     <li><a href="https://en.wikipedia.org/wiki/Cob_(material)" target="_blank" rel="noopener">Cob</a>
       <span>History and method.</span></li>
     <li><a href="https://en.wikipedia.org/wiki/Rammed_earth" target="_blank" rel="noopener">Rammed earth</a>
@@ -176,153 +342,45 @@
       <span>UNESCO.</span></li>
     <li><a href="https://www.calearth.org/" target="_blank" rel="noopener">Cal-Earth</a>
       <span>Superadobe, Nader Khalili.</span></li>
-  </ul>
-  </section>
-
-  <section class="panel" id="timber" role="tabpanel" hidden>
-  <h2 class="part" id="timber-big">Timber</h2>
-  <p class="part-lede">Strong, light, warm to touch, and grown by the sun. Kept dry, it lasts longer than almost anything.</p>
-  <ul class="jump"><li><a href="#timber-kinds">The kinds</a></li><li><a href="#timber-life">Lifespan and upkeep</a></li></ul>
-  <h2 class="part" id="timber-kinds">The kinds</h2>
-  <div class="cards">
-    <section class="section"><h3>Timber frame</h3><span class="who">Big posts and beams</span>
-      <p>Joined with wooden pegs, no nails. Infill of earth, brick, straw or panels.</p></section>
-    <section class="section"><h3>Log</h3><span class="who">Whole trees</span>
-      <p>Notched at the corners. Thick logs insulate fairly and store some heat.</p></section>
-    <section class="section"><h3>Japanese joinery</h3><span class="who">Interlocking</span>
-      <p>Joints that flex in earthquakes and can be taken apart and rebuilt.</p></section>
-    <section class="section"><h3>Charred cladding</h3><span class="who">Yakisugi</span>
-      <p>Burnt boards that shed water and insects for decades without paint.</p></section>
-  </div>
-  <h2 class="part" id="timber-life">Lifespan and upkeep</h2>
-  <div class="together"><h3>Dry wood lasts</h3>
-    <p>Parts of H&omacr;ry&umacr;-ji temple in Japan are around 1,300 years old, among the oldest wooden buildings standing. Norway&rsquo;s stave churches have stood since the 1100s. Wet wood rots in a few years. Keep it off the ground, under a wide roof, with air moving around it, and check yearly for leaks and insects.</p></div>
-  <h3 class="sub">Sources</h3>
-  <ul class="refs">
+    </ul>
+    <h3 class="sub">Timber</h3>
+    <ul class="refs">
     <li><a href="https://en.wikipedia.org/wiki/Timber_framing" target="_blank" rel="noopener">Timber framing</a>
       <span>Methods around the world.</span></li>
     <li><a href="https://en.wikipedia.org/wiki/H%C5%8Dry%C5%AB-ji" target="_blank" rel="noopener">H&omacr;ry&umacr;-ji</a>
       <span>Among the oldest wooden buildings.</span></li>
     <li><a href="https://en.wikipedia.org/wiki/Yakisugi" target="_blank" rel="noopener">Yakisugi</a>
       <span>Charred timber.</span></li>
-  </ul>
-  </section>
-
-  <section class="panel" id="stone" role="tabpanel" hidden>
-  <h2 class="part" id="stone-big">Stone and lime</h2>
-  <p class="part-lede">The longest-lasting buildings on Earth. Lime has bound stone and brick for thousands of years.</p>
-  <ul class="jump"><li><a href="#stone-kinds">The kinds</a></li><li><a href="#stone-lime">Lime</a></li><li><a href="#stone-roman">Roman concrete</a></li></ul>
-  <h2 class="part" id="stone-kinds">The kinds</h2>
-  <div class="cards">
-    <section class="section"><h3>Dry stone</h3><span class="who">No mortar</span>
-      <p>Walls, terraces and huts that stand by weight and skill alone.</p></section>
-    <section class="section"><h3>Stone and lime</h3><span class="who">Mortared</span>
-      <p>Most old houses, churches and towns of Europe and Asia.</p></section>
-    <section class="section"><h3>Rubble trench</h3><span class="who">Foundations</span>
-      <p>A trench of stones under a wall: drains water and needs no concrete.</p></section>
-  </div>
-  <h2 class="part" id="stone-lime">Lime</h2>
-  <div class="flow"><div class="node"><b>Burn</b>Limestone heated, giving off carbon dioxide</div><i></i><div class="node"><b>Slake</b>Quicklime mixed with water into putty</div><i></i><div class="node"><b>Build</b>Mortar, plaster, limewash</div><i></i><div class="node"><b>Cure</b>Slowly takes carbon dioxide back from the air and turns to stone again</div></div>
-  <div class="together"><h3>Why lime</h3>
-    <p>Lime is softer than the stone, so movement cracks the mortar, not the stones, and mortar is easy to repoint. It lets damp out, and resists mould. It also takes back much of the carbon dioxide released in its making as it cures.</p></div>
-  <h2 class="part" id="stone-roman">Roman concrete</h2>
-  <div class="together"><h3>Two thousand years</h3>
-    <p>The Romans mixed lime with volcanic ash. The Pantheon&rsquo;s dome, about 1,900 years old, is still the largest unreinforced concrete dome. A 2023 MIT study found small lumps of lime in the mix that heal cracks when water seeps in. It is the root of the volcanic concretes in <a href="#lava">Lavacrete</a>.</p></div>
-  <div class="together"><h3>Safety</h3>
-    <p>Quicklime and wet lime burn skin and eyes. Wear goggles and gloves, and keep water to rinse.</p></div>
-  <h3 class="sub">Sources</h3>
-  <ul class="refs">
+    </ul>
+    <h3 class="sub">Stone and Lime</h3>
+    <ul class="refs">
     <li><a href="https://en.wikipedia.org/wiki/Lime_mortar" target="_blank" rel="noopener">Lime mortar</a>
       <span>Making and using it.</span></li>
     <li><a href="https://en.wikipedia.org/wiki/Roman_concrete" target="_blank" rel="noopener">Roman concrete</a>
       <span>Ingredients and durability.</span></li>
     <li><a href="https://news.mit.edu/2023/roman-concrete-durability-lime-casts-0106" target="_blank" rel="noopener">Riddle solved: Why was Roman concrete so durable?</a>
       <span>MIT, 2023.</span></li>
-  </ul>
-  </section>
-
-  <section class="panel" id="straw" role="tabpanel" hidden>
-  <h2 class="part" id="straw-big">Straw and bamboo</h2>
-  <p class="part-lede">Fast-growing plants: a field&rsquo;s waste, or a grass that grows like a tree.</p>
-  <ul class="jump"><li><a href="#straw-bale">Straw bale</a></li><li><a href="#straw-thatch">Thatch</a></li><li><a href="#straw-bamboo">Bamboo</a></li></ul>
-  <h2 class="part" id="straw-bale">Straw bale</h2>
-  <div class="cards">
-    <section class="section"><h3>Load-bearing</h3><span class="who">Nebraska style</span>
-      <p>Bales carry the roof. Settlers in Nebraska built this way around 1900, and some of those homes still stand.</p></section>
-    <section class="section"><h3>Infill</h3><span class="who">With a frame</span>
-      <p>A timber frame carries the roof; bales wrap it. Easier to permit.</p></section>
-    <section class="section"><h3>Plaster</h3><span class="who">The skin</span>
-      <p>Clay or lime, a few centimetres thick. Tightly packed and plastered, bales resist fire well.</p></section>
-  </div>
-  <div class="together"><h3>Upkeep</h3>
-    <p>Very warm walls for little money. Wet straw rots, so: good boots, a good hat, and patch the plaster when it cracks.</p></div>
-  <h2 class="part" id="straw-thatch">Thatch</h2>
-  <p class="part-lede">Water reed or straw, laid thick and steep. Water reed can last 40 years or more, straw less; the ridge is redone every 10&ndash;15 years. Warm, quiet, and needs a skilled thatcher.</p>
-  <h2 class="part" id="straw-bamboo">Bamboo</h2>
-  <div class="together"><h3>Steel that grows</h3>
-    <p>Some kinds reach full height in a season and harvest in three to five years. Very strong for its weight, and flexible in earthquakes. Untreated, insects and rot take it in a few years. Soaked in borax, kept off the ground and under a roof, it lasts decades. The Green School in Bali shows what it can do.</p></div>
-  <h3 class="sub">Sources</h3>
-  <ul class="refs">
+    </ul>
+    <h3 class="sub">Straw and Bamboo</h3>
+    <ul class="refs">
     <li><a href="https://en.wikipedia.org/wiki/Straw-bale_construction" target="_blank" rel="noopener">Straw-bale construction</a>
       <span>History and methods.</span></li>
     <li><a href="https://en.wikipedia.org/wiki/Thatching" target="_blank" rel="noopener">Thatching</a>
       <span>Materials and lifespans.</span></li>
     <li><a href="https://en.wikipedia.org/wiki/Bamboo_construction" target="_blank" rel="noopener">Bamboo construction</a>
       <span>Treatment and joints.</span></li>
-  </ul>
-  </section>
-
-  <section class="panel" id="modern" role="tabpanel" hidden>
-  <h2 class="part" id="modern-big">Modern</h2>
-  <p class="part-lede">How most homes are built today: fast, standard, and easy to get a permit and a loan for.</p>
-  <ul class="jump"><li><a href="#modern-kinds">The kinds</a></li><li><a href="#modern-honest">An honest look</a></li></ul>
-  <h2 class="part" id="modern-kinds">The kinds</h2>
-  <div class="scroll"><table><thead><tr><th>Way</th><th>What</th><th>Good</th><th>Less good</th></tr></thead><tbody>
-    <tr><td>Reinforced concrete</td><td>Concrete with steel bars</td><td>Strong, fireproof, any shape</td><td>High carbon. Rusting steel cracks it in decades</td></tr>
-    <tr><td>Fired brick and block</td><td>Clay bricks or cement blocks</td><td>Durable, fireproof</td><td>Needs insulation, energy to fire</td></tr>
-    <tr><td>Light timber frame</td><td>Small studs, sheathing, insulation between</td><td>Fast, cheap, warm</td><td>Hides problems; rots if damp gets in</td></tr>
-    <tr><td>Steel frame</td><td>Light steel studs or a heavy frame</td><td>Straight, strong, termite-proof</td><td>High carbon, conducts cold</td></tr>
-    <tr><td>Structural insulated panels</td><td>Foam between two boards</td><td>Very warm, quick</td><td>Foam, glue, hard to change later</td></tr>
-    <tr><td>Mass timber (CLT)</td><td>Thick panels of glued crossed boards</td><td>Stores carbon, builds tall, fast</td><td>Needs forests managed well</td></tr>
-    <tr><td>Shipping containers</td><td>Steel boxes</td><td>Strong, cheap to start</td><td>Hot, cold, condensation, old paints. Often costlier than expected</td></tr>
-  </tbody></table></div>
-  <h2 class="part" id="modern-honest">An honest look</h2>
-  <div class="together"><h3>Fast to build, fast to age</h3>
-    <p>Modern methods give us warm, safe, affordable homes, and codes that saved countless lives. But many are built for 50 to 60 years, with sealed layers of foam, glue and plastic that cannot be repaired or composted. Mjøstårnet in Norway, finished in 2019 at 85 m, shows how far mass timber can go.</p></div>
-  <h3 class="sub">Sources</h3>
-  <ul class="refs">
+    </ul>
+    <h3 class="sub">Modern</h3>
+    <ul class="refs">
     <li><a href="https://en.wikipedia.org/wiki/Cross-laminated_timber" target="_blank" rel="noopener">Cross-laminated timber</a>
       <span>Mass timber.</span></li>
     <li><a href="https://en.wikipedia.org/wiki/Structural_insulated_panel" target="_blank" rel="noopener">Structural insulated panel</a>
       <span>SIPs.</span></li>
     <li><a href="https://en.wikipedia.org/wiki/Shipping_container_architecture" target="_blank" rel="noopener">Shipping container architecture</a>
       <span>Uses and problems.</span></li>
-  </ul>
-  </section>
-
-  <section class="panel" id="lava" role="tabpanel" hidden>
-  <h2 class="part" id="lava-big">Lavacrete</h2>
-  <p class="part-lede">Concrete made with volcanic rock: pumice, scoria, basalt and ash. Not one standard product, but a family with deep roots and a bold new edge.</p>
-  <ul class="jump"><li><a href="#lava-kinds">The kinds</a></li><li><a href="#lava-forming">Lavaforming</a></li><li><a href="#lava-honest">An honest look</a></li></ul>
-  <h2 class="part" id="lava-kinds">The kinds</h2>
-  <div class="cards">
-    <section class="section"><h3>Volcanic ash binder</h3><span class="who">Pozzolan</span>
-      <p>Ash replaces part of the cement, as in Roman concrete. Less carbon, often more durable.</p></section>
-    <section class="section"><h3>Pumice concrete</h3><span class="who">Pumice-crete</span>
-      <p>Light, airy pumice in place of gravel. Walls that hold up and insulate; built in New Mexico and other volcanic places.</p></section>
-    <section class="section"><h3>Lava rock blocks</h3><span class="who">Scoria, basalt</span>
-      <p>Crushed lava rock and cement cast into blocks. Lighter than ordinary block.</p></section>
-    <section class="section"><h3>Basalt fibre</h3><span class="who">Rebar that does not rust</span>
-      <p>Melted basalt spun into fibre and bars, used instead of steel in some concrete.</p></section>
-  </div>
-  <h2 class="part" id="lava-forming">Lavaforming</h2>
-  <div class="together"><h3>Building with flowing lava</h3>
-    <p>Icelandic architects s.ap arkitektar have proposed guiding and cooling erupting lava into walls and foundations, building towns from the eruption itself. It was shown in Iceland&rsquo;s pavilion at the 2025 Venice Architecture Biennale. It is a speculative idea, not yet a building method.</p></div>
-  <h2 class="part" id="lava-honest">An honest look</h2>
-  <div class="together"><h3>Local, not universal</h3>
-    <p>Volcanic aggregate makes sense near volcanoes, where it is the local stone. Shipped across the world, it loses most of its advantage. Most volcanic concretes still use cement, so the carbon saving comes from using less of it and from lighter, warmer walls.</p></div>
-  <h3 class="sub">Sources</h3>
-  <ul class="refs">
+    </ul>
+    <h3 class="sub">Lavacrete</h3>
+    <ul class="refs">
     <li><a href="https://lamont.columbia.edu/news/playing-fire-harnessing-lava-build-sustainable-cities" target="_blank" rel="noopener">Playing with fire: harnessing lava to build sustainable cities</a>
       <span>Columbia Lamont-Doherty Earth Observatory.</span></li>
     <li><a href="https://en.wikipedia.org/wiki/Pozzolan" target="_blank" rel="noopener">Pozzolan</a>
@@ -331,76 +389,23 @@
       <span>Including its use in building.</span></li>
     <li><a href="https://en.wikipedia.org/wiki/Basalt_fiber" target="_blank" rel="noopener">Basalt fibre</a>
       <span>Rust-free reinforcement.</span></li>
-  </ul>
-  </section>
-
-  <section class="panel" id="aircrete" role="tabpanel" hidden>
-  <h2 class="part" id="aircrete-big">Aircrete</h2>
-  <p class="part-lede">Concrete full of tiny bubbles. Light enough to carry, cut with a saw, and it insulates.</p>
-  <ul class="jump"><li><a href="#aircrete-kinds">The kinds</a></li><li><a href="#aircrete-honest">An honest look</a></li></ul>
-  <h2 class="part" id="aircrete-kinds">The kinds</h2>
-  <div class="cards">
-    <section class="section"><h3>Autoclaved (AAC)</h3><span class="who">Factory blocks</span>
-      <p>Invented in Sweden in the 1920s. Cement, lime, sand and aluminium powder rise like bread, then cure under steam. Precise, light blocks widely used in Europe.</p></section>
-    <section class="section"><h3>Foamed concrete</h3><span class="who">DIY</span>
-      <p>Cement slurry mixed with soap foam on site. Cast into blocks, then built into domes and small homes.</p></section>
-  </div>
-  <h2 class="part" id="aircrete-honest">An honest look</h2>
-  <div class="together"><h3>Light, and weaker</h3>
-    <p>The bubbles that make it warm and light also make it weak and absorbent. It needs sealing against water, and holds only light loads.</p>
-    <p>In 2023, the UK closed parts of over a hundred schools found to have roof panels of reinforced autoclaved aerated concrete (RAAC). They had a design life of about 30 years, and many were far older; some had sagged or collapsed with little warning. The lesson: know the design life, and do not let this material carry a roof beyond it.</p>
-    <p>Most DIY dome information comes from groups who sell courses and equipment. Builders report fine cracking and much trial and error. It is promising, and still experimental.</p></div>
-  <h3 class="sub">Sources</h3>
-  <ul class="refs">
+    </ul>
+    <h3 class="sub">Aircrete</h3>
+    <ul class="refs">
     <li><a href="https://en.wikipedia.org/wiki/Autoclaved_aerated_concrete" target="_blank" rel="noopener">Autoclaved aerated concrete</a>
       <span>History and properties.</span></li>
     <li><a href="https://en.wikipedia.org/wiki/Foam_concrete" target="_blank" rel="noopener">Foam concrete</a>
       <span>Mixed on site.</span></li>
     <li><a href="https://www.thorntontomasetti.com/news/update-raac-uk" target="_blank" rel="noopener">RAAC in the UK</a>
       <span>Thornton Tomasetti.</span></li>
-  </ul>
-  </section>
-
-  <section class="panel" id="hemp" role="tabpanel" hidden>
-  <h2 class="part" id="hemp-big">Hempcrete</h2>
-  <p class="part-lede">The woody core of the hemp stalk, mixed with lime. Walls that insulate, breathe and store carbon.</p>
-  <ul class="jump"><li><a href="#hemp-how">How it works</a></li><li><a href="#hemp-honest">An honest look</a></li></ul>
-  <h2 class="part" id="hemp-how">How it works</h2>
-  <div class="flow"><div class="node"><b>Mix</b>Hemp shiv, lime binder and water</div><i></i><div class="node"><b>Pack</b>Lightly into shuttering round a timber frame, or as blocks</div><i></i><div class="node"><b>Dry</b>Weeks to months, as the lime hardens</div><i></i><div class="node"><b>Plaster</b>Lime or clay, inside and out</div></div>
-  <h2 class="part" id="hemp-honest">An honest look</h2>
-  <div class="together"><h3>Good, but not a wall on its own</h3>
-    <p>Hempcrete does not carry loads; it needs a frame. It insulates less per centimetre than straw or wool, so walls are thick. It takes a long time to dry in damp weather. In return it resists mould, fire and pests, and stores more carbon than it took to make. Hemp is legal to grow in many countries now, but supply can be patchy.</p></div>
-  <h3 class="sub">Sources</h3>
-  <ul class="refs">
+    </ul>
+    <h3 class="sub">Hempcrete</h3>
+    <ul class="refs">
     <li><a href="https://en.wikipedia.org/wiki/Hempcrete" target="_blank" rel="noopener">Hempcrete</a>
       <span>Properties and use.</span></li>
-  </ul>
-  </section>
-
-  <section class="panel" id="new" role="tabpanel" hidden>
-  <h2 class="part" id="new-big">More</h2>
-  <p class="part-lede">Many of the newest ideas are old materials made better.</p>
-  <ul class="jump"><li><a href="#new-kinds">The kinds</a></li><li><a href="#new-earthships">Earthships</a></li></ul>
-  <h2 class="part" id="new-kinds">The kinds</h2>
-  <div class="cards">
-    <section class="section"><h3>Pressed earth blocks</h3><span class="who">CSEB, Auroville</span>
-      <p>Earth with a little cement, pressed by hand or machine into crisp blocks. The Auroville Earth Institute has built and taught this for decades.</p></section>
-    <section class="section"><h3>3D-printed earth</h3><span class="who">TECLA, Italy, 2021</span>
-      <p>Printers lay local clay in curved walls. Fast and beautiful; still early.</p></section>
-    <section class="section"><h3>Low-carbon cement</h3><span class="who">LC3, geopolymers</span>
-      <p>Clay and limestone, or industrial waste, replace much of the cement. Up to around 40% less carbon.</p></section>
-    <section class="section"><h3>Mycelium</h3><span class="who">Grown</span>
-      <p>Mushroom roots bind farm waste into light blocks and insulation. Mostly in trials.</p></section>
-    <section class="section"><h3>Papercrete</h3><span class="who">Recycled</span>
-      <p>Paper pulp and cement. Light and insulating, but soaks up water.</p></section>
-    <section class="section"><h3>Recycled and salvaged</h3><span class="who">Already made</span>
-      <p>Old bricks, timber, windows and doors. The lowest carbon material is one that exists.</p></section>
-  </div>
-  <h2 class="part" id="new-earthships">Earthships</h2>
-  <div class="together"><h3>Tyres, sun and rain</h3>
-    <p>Michael Reynolds&rsquo; homes in New Mexico use earth-rammed tyres for mass, glass facing the sun, and catch and reuse all their water. They inspired a generation. In cool, cloudy climates many have overheated, struggled with damp or failed to stay warm, and some worry about tyres in walls. The ideas carry; the exact design suits dry, sunny places best.</p></div>
-  <h3 class="sub">Sources</h3>
-  <ul class="refs">
+    </ul>
+    <h3 class="sub">More</h3>
+    <ul class="refs">
     <li><a href="https://www.earth-auroville.com/" target="_blank" rel="noopener">Auroville Earth Institute</a>
       <span>Pressed earth blocks and earth architecture.</span></li>
     <li><a href="https://www.3dwasp.com/en/3d-printed-house-tecla/" target="_blank" rel="noopener">TECLA</a>
@@ -409,10 +414,21 @@
       <span>Limestone calcined clay cement.</span></li>
     <li><a href="https://en.wikipedia.org/wiki/Earthship" target="_blank" rel="noopener">Earthship</a>
       <span>Design and criticism.</span></li>
-  </ul>
+    </ul>
+  </section>
+  <section class="fw-extra" id="further-reading" hidden>
+    <h2 class="part">Readings</h2>
+    <ul class="refs">
+      <li><a href="https://openlibrary.org/works/OL18435974W" target="_blank" rel="noopener"><em>The Hand-Sculpted House</em></a>
+        <span>Ianto Evans, Michael G. Smith and Linda Smiley, 2002. Building with cob.</span></li>
+      <li><a href="https://openlibrary.org/works/OL9093821W" target="_blank" rel="noopener"><em>Building with Earth</em></a>
+        <span>Gernot Minke, 2006. Earth building in all its forms, with the engineering.</span></li>
+      <li><a href="https://openlibrary.org/works/OL18271955W" target="_blank" rel="noopener"><em>The Straw Bale House</em></a>
+        <span>Athena Swentzell Steen, Bill Steen, David Bainbridge and David Eisenberg, 1994. The book that brought straw bale back.</span></li>
+    </ul>
   </section>
 </main>
 <footer class="wrap"><a href="../index.html" aria-label="Back to home">&larr; <svg class="sun-mark" viewBox="0 0 20 20" width="1em" height="1em" aria-hidden="true" style="width:2.2em;height:2.2em;vertical-align:-.75em;overflow:visible"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="10" cy="10" r="2.6" fill="currentColor"/></svg></a></footer>
-<script src="../self-work/body/tabs.js"></script>
+<script src="../self-work/body/fw-tabs.js"></script>
 </body>
 </html>

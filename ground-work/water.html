@@ -7,11 +7,11 @@
 <link rel="stylesheet" href="../infra/subpage.css?v=6">
 <script src="../infra/nav.js?v=55" defer></script>
 <link rel="stylesheet" href="../self-work/body/body.css">
+<link rel="stylesheet" href="../self-work/body/fw.css">
 <style>
   .jump{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;margin:0;padding:0}
   .jump a{text-decoration:none;border-bottom:1px solid var(--hair)}.jump a:hover{border-color:var(--accent)}
   @media (max-width:700px){.tabs{position:static}.tabs button{padding:9px 12px;letter-spacing:.12em}}   /* too many rows to keep on screen */
-  .tabs .group{flex-basis:100%;text-align:center;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;opacity:.6;margin-top:6px}   /* the basics sit above sourcing and cycling */
   .cards + .cards,.cards + .flow,.together + .cards,.scroll + .flow{margin-top:20px}
   .calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px;border:1px solid var(--accent);padding:22px;align-items:end}
   .calc label{font-size:.8rem;opacity:.9}
@@ -27,138 +27,412 @@
   <p class="lede">Using less, finding your own, making it safe, and giving it back clean.</p>
 </header>
 <main class="wrap">
-  <div class="tabs" role="tablist" aria-label="Water">
-    <button type="button" role="tab" data-view="basics" aria-controls="basics">Basics</button>
-    <button type="button" role="tab" data-view="conservation" aria-controls="conservation">Conservation</button>
-    <span class="group" role="presentation">Sourcing</span>
-    <button type="button" role="tab" data-view="rain" aria-controls="rain">Rain</button>
-    <button type="button" role="tab" data-view="finding" aria-controls="finding">Finding Water</button>
-    <button type="button" role="tab" data-view="wells" aria-controls="wells">Wells and Springs</button>
-    <span class="group" role="presentation">Cycling</span>
-    <button type="button" role="tab" data-view="purifying" aria-controls="purifying">Purifying</button>
-    <button type="button" role="tab" data-view="greywater" aria-controls="greywater">Greywater</button>
-    <button type="button" role="tab" data-view="sewage" aria-controls="sewage">Sewage</button>
-    <button type="button" role="tab" data-view="toilets" aria-controls="toilets">Compost Toilets</button>
+  <div class="fw-tabs fw-line" aria-label="Water">
+    <button type="button" class="fw-side" data-extra="sources" aria-pressed="false">Sources</button>
+    <div class="fw-mid" role="tablist" aria-label="Water">
+      <button type="button" role="tab" data-fw="basics" aria-controls="basics">Basics</button>
+      <button type="button" role="tab" data-fw="conservation" aria-controls="conservation">Conservation</button>
+      <button type="button" role="tab" data-fw="sourcing" aria-controls="sourcing">Sourcing</button>
+      <button type="button" role="tab" data-fw="cycling" aria-controls="cycling">Cycling</button>
+    </div>
+    <button type="button" class="fw-side" data-extra="further-reading" aria-pressed="false">Readings</button>
   </div>
 
-  <section class="panel" id="basics" role="tabpanel">
-  <h2 class="part" id="basics-big">The big picture</h2>
-  <p class="part-lede">Water is the first need of any home and any piece of land. Begin with what you use, then where it comes from, then where it goes.</p>
-  <ul class="jump"><li><a href="#basics-cycle">The cycle</a></li><li><a href="#basics-need">How much</a></li><li><a href="#basics-order">In what order</a></li></ul>
-  <h2 class="part" id="basics-cycle">The cycle</h2>
-  <p class="part-lede">Every drop on your land arrives as rain or snow, and leaves in one of four ways.</p>
-  <div class="flow"><div class="node"><b>Rain</b>Falls on roof, field and forest</div><i></i><div class="pair"><div class="node"><b>Runs off</b>Fast, taking soil with it</div><div class="node"><b>Soaks in</b>Into soil, roots and the ground below</div></div><i></i><div class="pair"><div class="node"><b>Rises</b>Through plants and back to the sky</div><div class="node"><b>Sinks</b>To the groundwater that feeds wells and springs</div></div></div>
-  <div class="together"><h3>The one idea</h3>
-    <p>Damaged land sheds water. Healthy land holds it. Almost everything on this page is a way of moving water from the first box to the others: slower, cleaner and closer to home.</p></div>
-  <h2 class="part" id="basics-need">How much</h2>
-  <p class="part-lede">The gap between what a person needs and what a modern home uses is very large.</p>
-  <div class="scroll"><table><thead><tr><th>Use</th><th>Litres a person a day</th><th>Note</th></tr></thead><tbody>
-    <tr><td>Drinking</td><td>2&ndash;4</td><td>More in heat or hard work</td></tr>
-    <tr><td>Survival, with cooking and washing</td><td>about 15</td><td>The humanitarian minimum (Sphere)</td></tr>
-    <tr><td>A careful home</td><td>50&ndash;80</td><td>Short showers, a dry toilet, no lawn</td></tr>
-    <tr><td>An average US home</td><td>about 300</td><td>Before the garden</td></tr>
-  </tbody></table></div>
-  <h2 class="part" id="basics-order">In what order</h2>
-  <p class="part-lede">The same rule as heat: the cheapest water is the water you do not need.</p>
-  <div class="cards">
-    <section class="section"><h3>Use less</h3><span class="who">First</span>
-      <p>Leaks, fittings, habits and the garden. See <a href="#conservation">Conservation</a>.</p></section>
-    <section class="section"><h3>Catch and keep</h3><span class="who">Next</span>
-      <p>Rain from the roof, water sunk into the land, then a well or spring.</p></section>
-    <section class="section"><h3>Clean and return</h3><span class="who">Always</span>
-      <p>Make it safe to drink, and send it back to the land better than a sewer would.</p></section>
-  </div>
-  <h3 class="sub">Sources</h3>
-  <ul class="refs">
+  <section class="fw" id="basics" role="tabpanel">
+    <h2 class="part" id="basics-big">The big picture</h2>
+    <p class="part-lede">Water is the first need of any home and any piece of land. Begin with what you use, then where it comes from, then where it goes.</p>
+    <ul class="jump"><li><a href="#basics-cycle">The cycle</a></li><li><a href="#basics-need">How much</a></li><li><a href="#basics-order">In what order</a></li></ul>
+    <h2 class="part" id="basics-cycle">The cycle</h2>
+    <p class="part-lede">Every drop on your land arrives as rain or snow, and leaves in one of four ways.</p>
+    <div class="flow"><div class="node"><b>Rain</b>Falls on roof, field and forest</div><i></i><div class="pair"><div class="node"><b>Runs off</b>Fast, taking soil with it</div><div class="node"><b>Soaks in</b>Into soil, roots and the ground below</div></div><i></i><div class="pair"><div class="node"><b>Rises</b>Through plants and back to the sky</div><div class="node"><b>Sinks</b>To the groundwater that feeds wells and springs</div></div></div>
+    <div class="together"><h3>The one idea</h3>
+      <p>Damaged land sheds water. Healthy land holds it. Almost everything on this page is a way of moving water from the first box to the others: slower, cleaner and closer to home.</p></div>
+    <h2 class="part" id="basics-need">How much</h2>
+    <p class="part-lede">The gap between what a person needs and what a modern home uses is very large.</p>
+    <div class="scroll"><table><thead><tr><th>Use</th><th>Litres a person a day</th><th>Note</th></tr></thead><tbody>
+      <tr><td>Drinking</td><td>2&ndash;4</td><td>More in heat or hard work</td></tr>
+      <tr><td>Survival, with cooking and washing</td><td>about 15</td><td>The humanitarian minimum (Sphere)</td></tr>
+      <tr><td>A careful home</td><td>50&ndash;80</td><td>Short showers, a dry toilet, no lawn</td></tr>
+      <tr><td>An average US home</td><td>about 300</td><td>Before the garden</td></tr>
+    </tbody></table></div>
+    <h2 class="part" id="basics-order">In what order</h2>
+    <p class="part-lede">The same rule as heat: the cheapest water is the water you do not need.</p>
+    <div class="cards">
+      <section class="section"><h3>Use less</h3><span class="who">First</span>
+        <p>Leaks, fittings, habits and the garden. See <a href="#conservation">Conservation</a>.</p></section>
+      <section class="section"><h3>Catch and keep</h3><span class="who">Next</span>
+        <p>Rain from the roof, water sunk into the land, then a well or spring.</p></section>
+      <section class="section"><h3>Clean and return</h3><span class="who">Always</span>
+        <p>Make it safe to drink, and send it back to the land better than a sewer would.</p></section>
+    </div>
+  </section>
+
+  <section class="fw" id="conservation" role="tabpanel" hidden>
+    <h2 class="part" id="conservation-big">Conservation</h2>
+    <p class="part-lede">Do this before you dig, buy a tank or drill. Use less of what you have, and keep the rain that falls. Every litre saved is a litre you never have to catch, pump or clean.</p>
+    <ul class="jump"><li><a href="#conserve-where">Where it goes</a></li><li><a href="#conserve-house">In the house</a></li><li><a href="#conserve-garden">In the garden</a></li><li><a href="#landscape">Slow, spread, sink</a></li></ul>
+    <h2 class="part" id="conserve-where">Where it goes</h2>
+    <p class="part-lede">Inside a typical US home, by the EPA&rsquo;s count.</p>
+    <div class="scroll"><table><thead><tr><th>Use</th><th>Share</th><th>The fix</th></tr></thead><tbody>
+      <tr><td>Toilet</td><td>about 24%</td><td>A low-flush model, or a compost toilet and none at all</td></tr>
+      <tr><td>Shower</td><td>about 20%</td><td>A low-flow head and shorter showers</td></tr>
+      <tr><td>Taps</td><td>about 19%</td><td>Aerators. Turn off while brushing and scrubbing</td></tr>
+      <tr><td>Washing machine</td><td>about 17%</td><td>Full loads. A front loader uses less</td></tr>
+      <tr><td>Leaks</td><td>about 12%</td><td>Find and fix them. Often the easiest win</td></tr>
+    </tbody></table></div>
+    <p class="part-lede">Outdoors adds about a third again, and more than half in dry places.</p>
+    <h2 class="part" id="conserve-house">In the house</h2>
+    <p class="part-lede">Small, cheap and lasting.</p>
+    <div class="cards">
+      <section class="section"><h3>Find the leaks</h3><span class="who">An afternoon</span>
+        <p>Read the meter, use no water for two hours, read it again. A drop of food colouring in the cistern shows a leaking toilet.</p></section>
+      <section class="section"><h3>Catch the warm-up</h3><span class="who">Every day</span>
+        <p>A bucket in the shower while it heats. It waters plants or flushes a toilet.</p></section>
+      <section class="section"><h3>Use it twice</h3><span class="who">A weekend</span>
+        <p>Send washing water to the garden. See <a href="#greywater">Greywater</a>.</p></section>
+    </div>
+    <h2 class="part" id="conserve-garden">In the garden</h2>
+    <p class="part-lede">Water the soil, not the air, and keep the soil covered.</p>
+    <div class="cards">
+      <section class="section"><h3>Mulch</h3><span class="who">Straw, wood chips, leaves</span>
+        <p>Shades the soil and cuts evaporation sharply. Feeds the soil as it rots.</p></section>
+      <section class="section"><h3>Drip, not spray</h3><span class="who">Drip lines, clay pots</span>
+        <p>Drip puts water at the roots. Buried unglazed pots (ollas) seep it slowly.</p></section>
+      <section class="section"><h3>Deep, not often</h3><span class="who">Early morning</span>
+        <p>Long, rare watering grows deep roots that find their own water.</p></section>
+      <section class="section"><h3>Plant for the place</h3><span class="who">Natives, perennials</span>
+        <p>Plants that belong to your rainfall need little help once rooted. Lawn needs the most.</p></section>
+    </div>
+    <h2 class="part" id="landscape">Slow, spread, sink</h2>
+    <p class="part-lede">The biggest tank you will ever own is the soil and the ground beneath it. Shape the land so rain stays where it falls.</p>
+    <ul class="jump"><li><a href="#landscape-how">How it works</a></li><li><a href="#landscape-tools">The tools</a></li><li><a href="#landscape-proof">Who has done it</a></li><li><a href="#landscape-yard">At home</a></li></ul>
+    <h2 class="part" id="landscape-how">How it works</h2>
+    <p class="part-lede">Water runs downhill along the steepest path. Work across the slope, on the contour, and it stops and soaks in.</p>
+    <div class="flow"><div class="node"><b>Slow</b>Break its speed with plants, mulch and small barriers</div><i></i><div class="node"><b>Spread</b>Let it fan out along the contour</div><i></i><div class="node"><b>Sink</b>Give it time to soak into soil and groundwater</div></div>
+    <div class="together"><h3>Finding the contour</h3>
+      <p>An A-frame level costs three sticks, string and a stone. Where the string hangs at the centre mark, both legs stand at the same height. Walk it across the slope and mark each step with a stake. A clear tube full of water does the same over longer distances.</p></div>
+    <h2 class="part" id="landscape-tools">The tools</h2>
+    <p class="part-lede">From a spade&rsquo;s work to a digger&rsquo;s.</p>
+    <div class="scroll"><table><thead><tr><th>Earthwork</th><th>What it is</th><th>Best for</th></tr></thead><tbody>
+      <tr><td>Mulch and ground cover</td><td>Keeping soil covered</td><td>Everywhere, first</td></tr>
+      <tr><td>Half-moons and zai pits</td><td>Small crescents or pits that hold water and compost round a plant</td><td>Dry, crusted ground</td></tr>
+      <tr><td>Stone lines</td><td>Low rows of stones on the contour</td><td>Gentle slopes, sheet erosion</td></tr>
+      <tr><td>Swales</td><td>A level ditch with a mound below it, planted with trees</td><td>Gentle slopes, moderate rain</td></tr>
+      <tr><td>Check dams</td><td>Low walls of stone or brush across a gully</td><td>Gullies, cutting streams</td></tr>
+      <tr><td>Rain gardens</td><td>A planted dip that catches roof and road water</td><td>Towns and yards</td></tr>
+      <tr><td>Ponds and johads</td><td>Earth dams that hold water and recharge the ground</td><td>Valleys and seasonal streams</td></tr>
+      <tr><td>Keyline</td><td>Ploughing just off contour, so water drifts from valleys to ridges</td><td>Farms and pasture</td></tr>
+    </tbody></table></div>
+    <h2 class="part" id="landscape-proof">Who has done it</h2>
+    <p class="part-lede">Whole valleys have come back this way.</p>
+    <div class="cards">
+      <section class="section"><h3>Rajendra Singh</h3><span class="who">Rajasthan, India</span>
+        <p>From the 1980s, villages with his group, Tarun Bharat Sangh, rebuilt thousands of traditional earth dams called johads. Several dry rivers, the Arvari among them, began to flow again.</p></section>
+      <section class="section"><h3>Zephaniah Phiri</h3><span class="who">Zimbabwe</span>
+        <p>A farmer on dry, sandy land who dug pits, ponds and contour ditches by hand, and grew food through droughts that emptied his neighbours&rsquo; fields.</p></section>
+      <section class="section"><h3>P. A. Yeomans</h3><span class="who">Australia</span>
+        <p>Developed keyline design in the 1950s to spread water across dry farmland and build soil fast.</p></section>
+    </div>
+    <h2 class="part" id="landscape-yard">At home</h2>
+    <p class="part-lede">Watch it rain first. Go out in a storm and see where the water runs.</p>
+    <div class="cards">
+      <section class="section"><h3>Downpipe to a dip</h3><span class="who">A weekend</span>
+        <p>Lead the roof water to a planted hollow, at least 3 m from the house.</p></section>
+      <section class="section"><h3>A small swale</h3><span class="who">A season</span>
+        <p>Dig on the contour, mound below, plant fruit trees on the mound.</p></section>
+      <section class="section"><h3>A pond</h3><span class="who">Later</span>
+        <p>Water for wildlife, ducks and a cooler, damper corner.</p></section>
+    </div>
+    <div class="together"><h3>Safety</h3>
+      <p>Never sink water above a steep slope, a septic field or near a foundation: wet ground can slide, and wet walls rot. Spillways matter more than the dam itself, because an overtopped dam fails. Ponds need a gentle edge and a fence where small children live. Large dams and changes to streams usually need a permit, and may affect neighbours downstream.</p></div>
+  </section>
+
+  <section class="fw" id="sourcing" role="tabpanel" hidden>
+    <div class="tabs" role="tablist" aria-label="Sourcing">
+      <button type="button" role="tab" data-view="rain" aria-controls="rain">Rain</button>
+      <button type="button" role="tab" data-view="finding" aria-controls="finding">Finding Water</button>
+      <button type="button" role="tab" data-view="wells" aria-controls="wells">Wells and Springs</button>
+    </div>
+    <section class="panel" id="rain" role="tabpanel">
+      <h2 class="part" id="rain-big">Rain</h2>
+      <p class="part-lede">The cleanest water most people will ever get, falling on a roof they already own.</p>
+      <ul class="jump"><li><a href="#rain-how">How it works</a></li><li><a href="#rain-much">How much</a></li><li><a href="#rain-build">What it takes</a></li><li><a href="#rain-life">Lifespan</a></li><li><a href="#rain-yard">At home</a></li></ul>
+      <h2 class="part" id="rain-how">How it works</h2>
+      <p class="part-lede">Catch, clean, keep, use.</p>
+      <div class="flow"><div class="node"><b>Roof</b>Metal, tile or slate are best</div><i></i><div class="node"><b>Gutter and screen</b>Leaves stay out</div><i></i><div class="node"><b>First flush</b>The first dirty water from each storm is set aside</div><i></i><div class="node"><b>Tank</b>Dark, sealed, cool</div><i></i><div class="node"><b>Use</b>Garden and toilet as it is; drinking after treatment</div></div>
+      <h2 class="part" id="rain-much">How much</h2>
+      <p class="part-lede">1 mm of rain on 1 m&sup2; of roof is 1 litre. Try your own roof.</p>
+      <form class="calc" id="rain-calc" onsubmit="return false">
+        <label>Roof area seen from above (m&sup2;)<input type="number" id="ra-a" value="100" min="1" max="10000" step="1"></label>
+        <label>Rain in a year (mm)<input type="number" id="ra-r" value="800" min="10" max="10000" step="10"></label>
+        <label>People<input type="number" id="ra-p" value="2" min="1" max="100" step="1"></label>
+        <label>Litres a person a day<input type="number" id="ra-u" value="60" min="1" max="1000" step="1"></label>
+        <output for="ra-a ra-r ra-p ra-u" id="ra-out" aria-live="polite"></output>
+      </form>
+      <p class="part-lede" style="margin-top:20px">About 80% of what falls is caught, after splash, overflow and the first flush. If rain comes in one season, size the tank for the dry months, not the year.</p>
+      <h2 class="part" id="rain-build">What it takes</h2>
+      <p class="part-lede">Most of it you can do yourself.</p>
+      <div class="scroll"><table><thead><tr><th>Part</th><th>Material</th><th>Note</th></tr></thead><tbody>
+        <tr><td>Roof</td><td>Metal, tile, slate</td><td>Avoid lead flashing, tarred or treated roofs for drinking water</td></tr>
+        <tr><td>Gutters</td><td>Steel, aluminium, PVC</td><td>Leaf screens on top</td></tr>
+        <tr><td>First flush</td><td>A pipe that fills and seals with a ball</td><td>Roughly half a litre for each m&sup2; of roof</td></tr>
+        <tr><td>Tank</td><td>Polyethylene, ferrocement, steel, concrete</td><td>Food-grade, opaque, screened vents and overflow</td></tr>
+        <tr><td>Calmed inlet</td><td>An upturned bend at the bottom</td><td>Leaves the settled sludge undisturbed</td></tr>
+        <tr><td>Floating take-off</td><td>A hose on a float</td><td>Draws the cleanest water, just below the surface</td></tr>
+      </tbody></table></div>
+      <h2 class="part" id="rain-life">Lifespan</h2>
+      <p class="part-lede">A good plastic tank lasts 20 years or more out of the sun; ferrocement and concrete, much longer. Clean gutters each season and sludge out the tank every few years.</p>
+      <h2 class="part" id="rain-yard">At home</h2>
+      <p class="part-lede">Start small and grow.</p>
+      <div class="cards">
+        <section class="section"><h3>A barrel</h3><span class="who">Today</span>
+          <p>One downpipe, 200 litres, a tap at the bottom. For the garden.</p></section>
+        <section class="section"><h3>A tank to the toilet</h3><span class="who">A month</span>
+          <p>A few thousand litres, a small pump, no treatment needed.</p></section>
+        <section class="section"><h3>A drinking system</h3><span class="who">A season</span>
+          <p>Clean roof, first flush, sealed tank, a filter and disinfection. See <a href="#purifying">Purifying</a>.</p></section>
+      </div>
+      <div class="together"><h3>Safety</h3>
+        <p>Bird and animal droppings on the roof are the main risk to rainwater, so treat it before drinking. Screen every opening against mosquitoes and keep sunlight out to stop algae. Children can drown in open tanks: lock the lids. Some places limit how much rain you may keep, so check local rules.</p></div>
+    </section>
+    <section class="panel" id="finding" role="tabpanel" hidden>
+      <h2 class="part" id="finding-big">Finding water</h2>
+      <p class="part-lede">There is water under almost all land. The questions are how deep, how much, and how clean.</p>
+      <ul class="jump"><li><a href="#finding-how">How it works</a></li><li><a href="#finding-read">Reading the land</a></li><li><a href="#finding-ask">Asking</a></li><li><a href="#finding-dowsing">Dowsing</a></li></ul>
+      <h2 class="part" id="finding-how">How it works</h2>
+      <p class="part-lede">Groundwater is not an underground lake. It fills the gaps in sand, gravel and cracked rock, like water in a sponge.</p>
+      <div class="cards">
+        <section class="section"><h3>Water table</h3><span class="who">The top of the wet ground</span>
+          <p>It follows the land&rsquo;s shape loosely, nearer the surface in valleys, and rises and falls with the seasons.</p></section>
+        <section class="section"><h3>Aquifer</h3><span class="who">Ground that gives water</span>
+          <p>Sand and gravel give freely. Clay holds water but will not let it go.</p></section>
+        <section class="section"><h3>Recharge</h3><span class="who">Where it comes from</span>
+          <p>Rain that soaks in, often far uphill. Protect it and your well stays full.</p></section>
+      </div>
+      <h2 class="part" id="finding-read">Reading the land</h2>
+      <p class="part-lede">Walk it in the driest month of the year.</p>
+      <div class="cards">
+        <section class="section"><h3>Green in the dry season</h3><span class="who">Plants</span>
+          <p>Willow, poplar, alder, reeds, rushes and sedges root down to water. Fig and banyan in the tropics.</p></section>
+        <section class="section"><h3>Low places</h3><span class="who">Shape</span>
+          <p>Valley floors, the foot of slopes, and old river beds with sand and gravel.</p></section>
+        <section class="section"><h3>Seeps and springs</h3><span class="who">Signs</span>
+          <p>Damp patches, morning mist that lingers, animal trails converging.</p></section>
+      </div>
+      <h2 class="part" id="finding-ask">Asking</h2>
+      <p class="part-lede">This is the best evidence you will get, and it is usually free.</p>
+      <div class="cards">
+        <section class="section"><h3>Neighbours</h3><span class="who">First</span>
+          <p>How deep are their wells, do they run dry, and how does the water taste?</p></section>
+        <section class="section"><h3>Well records</h3><span class="who">Next</span>
+          <p>Many governments keep drillers&rsquo; logs and geology maps. They show depth, yield and the layers found.</p></section>
+        <section class="section"><h3>A survey</h3><span class="who">For a big decision</span>
+          <p>A hydrogeologist can map the ground with electrical resistivity before you pay for a deep borehole.</p></section>
+      </div>
+      <h2 class="part" id="finding-dowsing">Dowsing</h2>
+      <div class="together"><h3>An honest note</h3>
+        <p>Dowsing with rods or a forked stick is old and widely trusted. In controlled tests, including a large German trial in 1987&ndash;88, dowsers did no better than chance. Where they succeed in the field, it is likely because water lies under most places, and because experienced people read the land without knowing it.</p>
+        <p>Enjoy it if you like, but spend your money where the records and the land point.</p></div>
+    </section>
+    <section class="panel" id="wells" role="tabpanel" hidden>
+      <h2 class="part" id="wells-big">Wells and springs</h2>
+      <p class="part-lede">Your own water, from below. Many are dug by hand.</p>
+      <ul class="jump"><li><a href="#wells-kinds">The kinds</a></li><li><a href="#wells-hand">By hand</a></li><li><a href="#wells-build">What it takes</a></li><li><a href="#wells-spring">Springs</a></li><li><a href="#wells-life">Lifespan</a></li></ul>
+      <h2 class="part" id="wells-kinds">The kinds</h2>
+      <p class="part-lede">Deeper is slower and dearer, but safer and more reliable.</p>
+      <div class="scroll"><table><thead><tr><th>Well</th><th>Depth</th><th>How</th><th>Note</th></tr></thead><tbody>
+        <tr><td>Dug</td><td>Up to about 10&ndash;15 m</td><td>Spade, bucket, concrete rings</td><td>Holds a lot, but shallow water is easily polluted, and may dry in drought</td></tr>
+        <tr><td>Driven</td><td>Up to about 15 m</td><td>A pointed screen hammered in</td><td>Only in sand and gravel. An afternoon&rsquo;s work</td></tr>
+        <tr><td>Hand-drilled</td><td>Up to about 30&ndash;40 m</td><td>Auger, jetting, sludging or percussion</td><td>Cheap, used across Africa and Asia. Soft ground only</td></tr>
+        <tr><td>Machine-drilled</td><td>Tens to hundreds of metres</td><td>A drilling rig</td><td>Through rock. The most protected water</td></tr>
+      </tbody></table></div>
+      <h2 class="part" id="wells-hand">By hand</h2>
+      <p class="part-lede">Sludging, also called the Baptist method, needs a pipe, a lever and a pit of water.</p>
+      <div class="flow"><div class="node"><b>Lift and drop</b>A pipe with a one-way valve is raised and dropped</div><i></i><div class="node"><b>Pump up</b>Each stroke pumps mud and water up the pipe</div><i></i><div class="node"><b>Circulate</b>It settles in a pit and flows back down the hole</div><i></i><div class="node"><b>Case</b>Slotted pipe, gravel pack, then a seal</div></div>
+      <p class="part-lede">A team of three or four can reach 20&ndash;30 m in soft ground in a few days. Groups like PRACTICA and EMAS teach these methods.</p>
+      <h2 class="part" id="wells-build">What it takes</h2>
+      <p class="part-lede">The top of the well matters as much as the bottom.</p>
+      <div class="scroll"><table><thead><tr><th>Part</th><th>Material</th><th>Note</th></tr></thead><tbody>
+        <tr><td>Casing</td><td>PVC, steel, concrete rings</td><td>Keeps the hole open</td></tr>
+        <tr><td>Screen</td><td>Slotted pipe with gravel round it</td><td>Lets water in, keeps sand out</td></tr>
+        <tr><td>Sanitary seal</td><td>Cement or bentonite clay</td><td>Fills the top few metres round the casing, so surface water cannot run down</td></tr>
+        <tr><td>Apron and cap</td><td>Concrete slab, sealed lid</td><td>Sloping away, raised above floods</td></tr>
+        <tr><td>Pump</td><td>Hand, solar, wind or rope pump</td><td>A rope pump is cheap and easy to mend</td></tr>
+      </tbody></table></div>
+      <h2 class="part" id="wells-spring">Springs</h2>
+      <p class="part-lede">Where groundwater meets the surface. Protect it, do not dig it out.</p>
+      <div class="cards">
+        <section class="section"><h3>Spring box</h3><span class="who">Collect</span>
+          <p>Gravel round the eye of the spring, a concrete box with a sealed lid, a pipe out.</p></section>
+        <section class="section"><h3>Divert</h3><span class="who">Protect</span>
+          <p>A ditch uphill turns surface water away from the spring.</p></section>
+        <section class="section"><h3>Fence</h3><span class="who">Keep</span>
+          <p>Keep animals, latrines and farming well uphill and away.</p></section>
+      </div>
+      <h2 class="part" id="wells-life">Lifespan</h2>
+      <p class="part-lede">A well-built drilled well can last 30 years or more. Screens clog and pumps wear; both can be renewed. Test the water when you first use it and every year after.</p>
+      <div class="together"><h3>Safety</h3>
+        <p>Never enter a dug well without a harness, a partner at the top, and air tested or blown in: gases gather at the bottom and kill quickly. Shore the sides in loose ground. Keep wells uphill and away from septic tanks, latrines and animal pens: commonly 15 m from a septic tank and 30 m from a drain field or pit latrine, more in sand or cracked rock. Have the water tested before drinking it. In the 1970s, millions of tube wells were drilled in Bangladesh to escape dirty surface water, and many turned out to hold natural arsenic. Clear, cold water can still be unsafe.</p></div>
+    </section>
+  </section>
+
+  <section class="fw" id="cycling" role="tabpanel" hidden>
+    <div class="tabs" role="tablist" aria-label="Cycling">
+      <button type="button" role="tab" data-view="purifying" aria-controls="purifying">Purifying</button>
+      <button type="button" role="tab" data-view="greywater" aria-controls="greywater">Greywater</button>
+      <button type="button" role="tab" data-view="sewage" aria-controls="sewage">Sewage</button>
+      <button type="button" role="tab" data-view="toilets" aria-controls="toilets">Compost Toilets</button>
+    </div>
+    <section class="panel" id="purifying" role="tabpanel">
+      <h2 class="part" id="purifying-big">Purifying</h2>
+      <p class="part-lede">Most illness from water comes from germs, and germs are easy to kill. Chemicals are harder, so test first.</p>
+      <ul class="jump"><li><a href="#purifying-how">How it works</a></li><li><a href="#purifying-ways">The ways</a></li><li><a href="#purifying-test">Testing</a></li><li><a href="#purifying-yard">At home</a></li></ul>
+      <h2 class="part" id="purifying-how">How it works</h2>
+      <p class="part-lede">Several simple steps beat one clever one.</p>
+      <div class="flow"><div class="node"><b>Settle</b>Let mud sink, or strain through cloth</div><i></i><div class="node"><b>Filter</b>Sand, ceramic or membrane</div><i></i><div class="node"><b>Disinfect</b>Boil, chlorine, sun or UV light</div><i></i><div class="node"><b>Store safely</b>A clean, covered vessel with a tap</div></div>
+      <h2 class="part" id="purifying-ways">The ways</h2>
+      <p class="part-lede">What each one removes.</p>
+      <div class="scroll"><table><thead><tr><th>Way</th><th>Bacteria</th><th>Viruses</th><th>Parasites</th><th>Chemicals</th><th>Note</th></tr></thead><tbody>
+        <tr><td>Boiling</td><td>Yes</td><td>Yes</td><td>Yes</td><td>No</td><td>A rolling boil for 1 minute, 3 above 2,000 m</td></tr>
+        <tr><td>Chlorine</td><td>Yes</td><td>Yes</td><td>Partly</td><td>No</td><td>Plain bleach: 2 drops of 6% to a litre, wait 30 minutes</td></tr>
+        <tr><td>Sun (SODIS)</td><td>Yes</td><td>Mostly</td><td>Mostly</td><td>No</td><td>Clear plastic bottles, 6 hours in full sun, 2 days if cloudy</td></tr>
+        <tr><td>Biosand filter</td><td>Mostly</td><td>Partly</td><td>Yes</td><td>Some iron</td><td>Concrete box of sand with a living top layer. Built locally</td></tr>
+        <tr><td>Ceramic pot filter</td><td>Mostly</td><td>Partly</td><td>Yes</td><td>No</td><td>Clay and sawdust, fired, often with silver</td></tr>
+        <tr><td>Membrane filter</td><td>Yes</td><td>Only the finest</td><td>Yes</td><td>No</td><td>Hollow fibre, 0.1&ndash;0.2 micron. Light and fast</td></tr>
+        <tr><td>Activated carbon</td><td>No</td><td>No</td><td>No</td><td>Some</td><td>Taste, smell, some pesticides and solvents</td></tr>
+        <tr><td>Distilling, reverse osmosis</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Most</td><td>Slow or wasteful, but removes salts and metals</td></tr>
+      </tbody></table></div>
+      <div class="together"><h3>Two together</h3>
+        <p>A filter to take out the dirt and parasites, then chlorine or boiling to finish the viruses, is the usual pairing for rain and well water. Cloudy water shields germs from sunlight and chlorine, so clear it first.</p></div>
+      <h2 class="part" id="purifying-test">Testing</h2>
+      <p class="part-lede">Test a new source before you trust it, then once a year, and after floods.</p>
+      <div class="cards">
+        <section class="section"><h3>Germs</h3><span class="who">E. coli and coliforms</span>
+          <p>Cheap kits and lab tests show if waste is getting in.</p></section>
+        <section class="section"><h3>Nitrate</h3><span class="who">From farming and septic</span>
+          <p>Dangerous for babies. Boiling concentrates it.</p></section>
+        <section class="section"><h3>Metals and minerals</h3><span class="who">Arsenic, lead, fluoride, uranium</span>
+          <p>Come from the rock or old pipes. Only a lab can tell you.</p></section>
+      </div>
+      <h2 class="part" id="purifying-yard">At home</h2>
+      <div class="cards">
+        <section class="section"><h3>A pot to boil</h3><span class="who">Today</span>
+          <p>Always works for germs, if you have the fuel.</p></section>
+        <section class="section"><h3>A biosand filter</h3><span class="who">A weekend</span>
+          <p>Built from a mould or a barrel. Lasts years with little care.</p></section>
+        <section class="section"><h3>A whole-house system</h3><span class="who">Later</span>
+          <p>Sediment filter, carbon, then UV light, chosen to suit your test results.</p></section>
+      </div>
+      <div class="together"><h3>Safety</h3>
+        <p>Use only plain, unscented bleach, and fresh: it weakens in storage. A faint chlorine smell after 30 minutes means it has worked. Filters that are not cleaned or replaced can grow germs of their own. No home method makes water from a mine, a factory drain or a flooded farmyard safe; find another source.</p></div>
+    </section>
+    <section class="panel" id="greywater" role="tabpanel" hidden>
+      <h2 class="part" id="greywater-big">Greywater</h2>
+      <p class="part-lede">Water from showers, sinks and the washing machine. Too good to throw away, not good enough to drink.</p>
+      <ul class="jump"><li><a href="#greywater-how">How it works</a></li><li><a href="#greywater-build">What it takes</a></li><li><a href="#greywater-yard">At home</a></li></ul>
+      <h2 class="part" id="greywater-how">How it works</h2>
+      <p class="part-lede">Send it straight to the roots, under mulch, and let the soil life clean it.</p>
+      <div class="flow"><div class="node"><b>Shower, sink, laundry</b>Not the toilet</div><i></i><div class="node"><b>Divert</b>A valve to choose garden or sewer</div><i></i><div class="node"><b>Mulch basin</b>A pit of wood chips around a tree</div><i></i><div class="node"><b>Soil and roots</b>Microbes eat the soap and dirt</div></div>
+      <div class="cards">
+        <section class="section"><h3>Laundry to landscape</h3><span class="who">Simplest</span>
+          <p>The washing machine&rsquo;s own pump pushes water through a pipe to the garden. No cutting into drains.</p></section>
+        <section class="section"><h3>Branched drain</h3><span class="who">By gravity</span>
+          <p>Pipes split the flow evenly to several mulch basins, with no pump or filter.</p></section>
+        <section class="section"><h3>Reed bed</h3><span class="who">More water</span>
+          <p>A planted gravel bed cleans it for reuse or soaking away.</p></section>
+      </div>
+      <h2 class="part" id="greywater-build">What it takes</h2>
+      <div class="scroll"><table><thead><tr><th>Part</th><th>Material</th><th>Note</th></tr></thead><tbody>
+        <tr><td>Valve</td><td>Three-way diverter</td><td>So you can send it to the sewer in winter or after bleach</td></tr>
+        <tr><td>Pipe</td><td>Wide, smooth, sloping</td><td>Narrow pipes and filters clog</td></tr>
+        <tr><td>Basins</td><td>Wood chip mulch</td><td>Sized so water soaks in within a day</td></tr>
+        <tr><td>Soaps</td><td>Low salt, no boron, no bleach</td><td>Liquid soaps are kinder to soil than powders</td></tr>
+      </tbody></table></div>
+      <h2 class="part" id="greywater-yard">At home</h2>
+      <p class="part-lede">Fruit trees, bushes and big perennials love it.</p>
+      <div class="together"><h3>Safety</h3>
+        <p>Never store greywater for more than a day; it turns foul. Keep it below the surface, never sprayed, and away from root and leaf crops eaten raw. Kitchen water carries grease and food that need a bigger basin, and many rules exclude it. Water from washing nappies counts as sewage. Rules vary widely: some places allow laundry systems without a permit, others forbid greywater altogether.</p></div>
+    </section>
+    <section class="panel" id="sewage" role="tabpanel" hidden>
+      <h2 class="part" id="sewage-big">Sewage</h2>
+      <p class="part-lede">Where water goes after the toilet. Off the grid, it becomes your job.</p>
+      <ul class="jump"><li><a href="#sewage-how">How it works</a></li><li><a href="#sewage-kinds">The kinds</a></li><li><a href="#sewage-nutrients">Waste or wealth</a></li><li><a href="#sewage-life">Lifespan</a></li></ul>
+      <h2 class="part" id="sewage-how">How it works</h2>
+      <p class="part-lede">Every treatment, from a city plant to a septic tank, does the same three things.</p>
+      <div class="flow"><div class="node"><b>Settle</b>Solids sink, grease floats</div><i></i><div class="node"><b>Digest</b>Microbes eat what is dissolved</div><i></i><div class="node"><b>Return</b>Cleaned water goes back to soil or river</div></div>
+      <h2 class="part" id="sewage-kinds">The kinds</h2>
+      <div class="scroll"><table><thead><tr><th>System</th><th>How</th><th>Note</th></tr></thead><tbody>
+        <tr><td>Septic tank and drain field</td><td>A sealed tank settles; pipes in gravel let liquid soak into soil</td><td>Needs good soil and space. Pump the sludge every 3&ndash;5 years</td></tr>
+        <tr><td>Constructed wetland</td><td>Water passes through gravel planted with reeds</td><td>No power. Beautiful when done well</td></tr>
+        <tr><td>Mound system</td><td>A built-up drain field</td><td>For high water tables or thin soil</td></tr>
+        <tr><td>Biogas digester</td><td>Sealed tank makes cooking gas</td><td>See <a href="heat.html#biogas">Biogas</a></td></tr>
+        <tr><td>No sewage</td><td>A dry toilet</td><td>See <a href="#toilets">Compost Toilets</a></td></tr>
+      </tbody></table></div>
+      <h2 class="part" id="sewage-nutrients">Waste or wealth</h2>
+      <div class="together"><h3>The flush</h3>
+        <p>A flush toilet uses clean drinking water to carry a few hundred grams of fertiliser away, then spends energy cleaning it out again. Urine holds most of the nitrogen and about half the phosphorus we excrete, and it is nearly free of germs when it leaves a healthy body.</p>
+        <p>Kept apart, it is a fertiliser. Dilute it with five to ten parts water. The WHO suggests storing it for a month on larger systems, and stopping a month before harvesting food crops.</p></div>
+      <h2 class="part" id="sewage-life">Lifespan</h2>
+      <p class="part-lede">A cared-for septic system lasts 20 to 40 years. Fats, wipes, harsh cleaners and too much water at once shorten it.</p>
+      <div class="together"><h3>Safety</h3>
+        <p>Never enter a septic tank or digester: the gas kills in moments, and rescuers often die too. Keep children away from lids. Sewage systems almost everywhere need a permit and an inspection, and for good reason: a failing one poisons wells and streams.</p></div>
+    </section>
+    <section class="panel" id="toilets" role="tabpanel" hidden>
+      <h2 class="part" id="toilets-big">Compost toilets</h2>
+      <p class="part-lede">No water, no sewer, and in a year or two, soil.</p>
+      <ul class="jump"><li><a href="#toilets-how">How it works</a></li><li><a href="#toilets-kinds">The kinds</a></li><li><a href="#toilets-build">What it takes</a></li><li><a href="#toilets-yard">At home</a></li></ul>
+      <h2 class="part" id="toilets-how">How it works</h2>
+      <p class="part-lede">Cover every deposit with carbon, keep it from getting soggy, then give it heat or time.</p>
+      <div class="flow"><div class="node"><b>Deposit</b>Into a bucket or chamber</div><i></i><div class="node"><b>Cover</b>Sawdust, leaves, rice husk or straw. No smell</div><i></i><div class="node"><b>Compost</b>A hot heap, or a sealed chamber left to rest</div><i></i><div class="node"><b>Age</b>A year or more</div><i></i><div class="node"><b>Soil</b>For trees and ornamentals</div></div>
+      <div class="together"><h3>Heat or time</h3>
+        <p>A heap that holds over 50&deg;C for a week kills most germs. Without that heat, time does the work: the WHO guidelines suggest 1.5 to 2 years of storage in warm climates, longer in cool ones. Worm eggs are the hardest to kill, so be patient.</p></div>
+      <h2 class="part" id="toilets-kinds">The kinds</h2>
+      <div class="cards">
+        <section class="section"><h3>Bucket and heap</h3><span class="who">The humanure method</span>
+          <p>A bucket under a seat, emptied into a covered outdoor heap. Build one heap for a year, let it rest another.</p></section>
+        <section class="section"><h3>Two chambers</h3><span class="who">Batch</span>
+          <p>Use one side until full, then switch. Empty the first after a year or more.</p></section>
+        <section class="section"><h3>Urine diverting</h3><span class="who">UDDT</span>
+          <p>A split bowl keeps urine apart. The solids dry fast, smell less and are lighter.</p></section>
+        <section class="section"><h3>Arborloo</h3><span class="who">Plant a tree</span>
+          <p>A shallow pit with a movable shelter. When full, move the shelter, top up with soil, and plant a fruit tree.</p></section>
+      </div>
+      <h2 class="part" id="toilets-build">What it takes</h2>
+      <div class="scroll"><table><thead><tr><th>Part</th><th>Material</th><th>Note</th></tr></thead><tbody>
+        <tr><td>Box and seat</td><td>Wood</td><td>Fits a 20-litre bucket</td></tr>
+        <tr><td>Cover</td><td>Sawdust, leaf mould, coir</td><td>A full scoop every time</td></tr>
+        <tr><td>Bins</td><td>Pallets or wire, with a lid</td><td>Two or three, on soil, away from water</td></tr>
+        <tr><td>Thermometer</td><td>A long compost probe</td><td>To know the heap got hot</td></tr>
+        <tr><td>Vent</td><td>Pipe up past the roof</td><td>For built-in chambers</td></tr>
+      </tbody></table></div>
+      <h2 class="part" id="toilets-yard">At home</h2>
+      <div class="cards">
+        <section class="section"><h3>A bucket loo</h3><span class="who">A weekend</span>
+          <p>For a cabin, a camp, or when the water is off.</p></section>
+        <section class="section"><h3>A urine bottle</h3><span class="who">Today</span>
+          <p>Diluted, it feeds the compost or the lemon tree.</p></section>
+        <section class="section"><h3>A built-in toilet</h3><span class="who">A season</span>
+          <p>Two chambers under the bathroom floor, emptied from outside.</p></section>
+      </div>
+      <div class="together"><h3>Safety</h3>
+        <p>Wash hands every time. Keep heaps at least 30 m from wells and streams, and above the water table. Use finished compost on trees, not on vegetables eaten raw, unless you are sure it got hot. People on long courses of medicine may pass it on; leave that compost longer. Rules vary: some places welcome compost toilets, others need approval or still require a sewer connection.</p></div>
+    </section>
+  </section>
+
+  <!-- opened by Sources and Readings at either end of the line -->
+  <section class="fw-extra" id="sources" hidden>
+    <h2 class="part">Sources</h2>
+    <h3 class="sub">Basics</h3>
+    <ul class="refs">
     <li><a href="https://en.wikipedia.org/wiki/Water_cycle" target="_blank" rel="noopener">Water cycle</a>
       <span>How water moves between sky, land and sea.</span></li>
     <li><a href="https://spherestandards.org/handbook/" target="_blank" rel="noopener">The Sphere Handbook</a>
       <span>Minimum water in emergencies.</span></li>
     <li><a href="https://www.epa.gov/watersense/how-we-use-water" target="_blank" rel="noopener">How we use water</a>
       <span>US EPA WaterSense.</span></li>
-  </ul>
-  </section>
-
-  <section class="panel" id="conservation" role="tabpanel" hidden>
-  <h2 class="part" id="conservation-big">Conservation</h2>
-  <p class="part-lede">Do this before you dig, buy a tank or drill. Use less of what you have, and keep the rain that falls. Every litre saved is a litre you never have to catch, pump or clean.</p>
-  <ul class="jump"><li><a href="#conserve-where">Where it goes</a></li><li><a href="#conserve-house">In the house</a></li><li><a href="#conserve-garden">In the garden</a></li><li><a href="#landscape">Slow, spread, sink</a></li></ul>
-  <h2 class="part" id="conserve-where">Where it goes</h2>
-  <p class="part-lede">Inside a typical US home, by the EPA&rsquo;s count.</p>
-  <div class="scroll"><table><thead><tr><th>Use</th><th>Share</th><th>The fix</th></tr></thead><tbody>
-    <tr><td>Toilet</td><td>about 24%</td><td>A low-flush model, or a compost toilet and none at all</td></tr>
-    <tr><td>Shower</td><td>about 20%</td><td>A low-flow head and shorter showers</td></tr>
-    <tr><td>Taps</td><td>about 19%</td><td>Aerators. Turn off while brushing and scrubbing</td></tr>
-    <tr><td>Washing machine</td><td>about 17%</td><td>Full loads. A front loader uses less</td></tr>
-    <tr><td>Leaks</td><td>about 12%</td><td>Find and fix them. Often the easiest win</td></tr>
-  </tbody></table></div>
-  <p class="part-lede">Outdoors adds about a third again, and more than half in dry places.</p>
-  <h2 class="part" id="conserve-house">In the house</h2>
-  <p class="part-lede">Small, cheap and lasting.</p>
-  <div class="cards">
-    <section class="section"><h3>Find the leaks</h3><span class="who">An afternoon</span>
-      <p>Read the meter, use no water for two hours, read it again. A drop of food colouring in the cistern shows a leaking toilet.</p></section>
-    <section class="section"><h3>Catch the warm-up</h3><span class="who">Every day</span>
-      <p>A bucket in the shower while it heats. It waters plants or flushes a toilet.</p></section>
-    <section class="section"><h3>Use it twice</h3><span class="who">A weekend</span>
-      <p>Send washing water to the garden. See <a href="#greywater">Greywater</a>.</p></section>
-  </div>
-  <h2 class="part" id="conserve-garden">In the garden</h2>
-  <p class="part-lede">Water the soil, not the air, and keep the soil covered.</p>
-  <div class="cards">
-    <section class="section"><h3>Mulch</h3><span class="who">Straw, wood chips, leaves</span>
-      <p>Shades the soil and cuts evaporation sharply. Feeds the soil as it rots.</p></section>
-    <section class="section"><h3>Drip, not spray</h3><span class="who">Drip lines, clay pots</span>
-      <p>Drip puts water at the roots. Buried unglazed pots (ollas) seep it slowly.</p></section>
-    <section class="section"><h3>Deep, not often</h3><span class="who">Early morning</span>
-      <p>Long, rare watering grows deep roots that find their own water.</p></section>
-    <section class="section"><h3>Plant for the place</h3><span class="who">Natives, perennials</span>
-      <p>Plants that belong to your rainfall need little help once rooted. Lawn needs the most.</p></section>
-  </div>
-  <h2 class="part" id="landscape">Slow, spread, sink</h2>
-  <p class="part-lede">The biggest tank you will ever own is the soil and the ground beneath it. Shape the land so rain stays where it falls.</p>
-  <ul class="jump"><li><a href="#landscape-how">How it works</a></li><li><a href="#landscape-tools">The tools</a></li><li><a href="#landscape-proof">Who has done it</a></li><li><a href="#landscape-yard">At home</a></li></ul>
-  <h2 class="part" id="landscape-how">How it works</h2>
-  <p class="part-lede">Water runs downhill along the steepest path. Work across the slope, on the contour, and it stops and soaks in.</p>
-  <div class="flow"><div class="node"><b>Slow</b>Break its speed with plants, mulch and small barriers</div><i></i><div class="node"><b>Spread</b>Let it fan out along the contour</div><i></i><div class="node"><b>Sink</b>Give it time to soak into soil and groundwater</div></div>
-  <div class="together"><h3>Finding the contour</h3>
-    <p>An A-frame level costs three sticks, string and a stone. Where the string hangs at the centre mark, both legs stand at the same height. Walk it across the slope and mark each step with a stake. A clear tube full of water does the same over longer distances.</p></div>
-  <h2 class="part" id="landscape-tools">The tools</h2>
-  <p class="part-lede">From a spade&rsquo;s work to a digger&rsquo;s.</p>
-  <div class="scroll"><table><thead><tr><th>Earthwork</th><th>What it is</th><th>Best for</th></tr></thead><tbody>
-    <tr><td>Mulch and ground cover</td><td>Keeping soil covered</td><td>Everywhere, first</td></tr>
-    <tr><td>Half-moons and zai pits</td><td>Small crescents or pits that hold water and compost round a plant</td><td>Dry, crusted ground</td></tr>
-    <tr><td>Stone lines</td><td>Low rows of stones on the contour</td><td>Gentle slopes, sheet erosion</td></tr>
-    <tr><td>Swales</td><td>A level ditch with a mound below it, planted with trees</td><td>Gentle slopes, moderate rain</td></tr>
-    <tr><td>Check dams</td><td>Low walls of stone or brush across a gully</td><td>Gullies, cutting streams</td></tr>
-    <tr><td>Rain gardens</td><td>A planted dip that catches roof and road water</td><td>Towns and yards</td></tr>
-    <tr><td>Ponds and johads</td><td>Earth dams that hold water and recharge the ground</td><td>Valleys and seasonal streams</td></tr>
-    <tr><td>Keyline</td><td>Ploughing just off contour, so water drifts from valleys to ridges</td><td>Farms and pasture</td></tr>
-  </tbody></table></div>
-  <h2 class="part" id="landscape-proof">Who has done it</h2>
-  <p class="part-lede">Whole valleys have come back this way.</p>
-  <div class="cards">
-    <section class="section"><h3>Rajendra Singh</h3><span class="who">Rajasthan, India</span>
-      <p>From the 1980s, villages with his group, Tarun Bharat Sangh, rebuilt thousands of traditional earth dams called johads. Several dry rivers, the Arvari among them, began to flow again.</p></section>
-    <section class="section"><h3>Zephaniah Phiri</h3><span class="who">Zimbabwe</span>
-      <p>A farmer on dry, sandy land who dug pits, ponds and contour ditches by hand, and grew food through droughts that emptied his neighbours&rsquo; fields.</p></section>
-    <section class="section"><h3>P. A. Yeomans</h3><span class="who">Australia</span>
-      <p>Developed keyline design in the 1950s to spread water across dry farmland and build soil fast.</p></section>
-  </div>
-  <h2 class="part" id="landscape-yard">At home</h2>
-  <p class="part-lede">Watch it rain first. Go out in a storm and see where the water runs.</p>
-  <div class="cards">
-    <section class="section"><h3>Downpipe to a dip</h3><span class="who">A weekend</span>
-      <p>Lead the roof water to a planted hollow, at least 3 m from the house.</p></section>
-    <section class="section"><h3>A small swale</h3><span class="who">A season</span>
-      <p>Dig on the contour, mound below, plant fruit trees on the mound.</p></section>
-    <section class="section"><h3>A pond</h3><span class="who">Later</span>
-      <p>Water for wildlife, ducks and a cooler, damper corner.</p></section>
-  </div>
-  <div class="together"><h3>Safety</h3>
-    <p>Never sink water above a steep slope, a septic field or near a foundation: wet ground can slide, and wet walls rot. Spillways matter more than the dam itself, because an overtopped dam fails. Ponds need a gentle edge and a fence where small children live. Large dams and changes to streams usually need a permit, and may affect neighbours downstream.</p></div>
-  <h3 class="sub">Sources</h3>
-  <ul class="refs">
+    </ul>
+    <h3 class="sub">Conservation</h3>
+    <ul class="refs">
     <li><a href="https://www.epa.gov/watersense/how-we-use-water" target="_blank" rel="noopener">How we use water</a>
       <span>US EPA WaterSense.</span></li>
     <li><a href="https://en.wikipedia.org/wiki/Drip_irrigation" target="_blank" rel="noopener">Drip irrigation</a>
@@ -173,151 +447,27 @@
       <span>The &ldquo;water man of India&rdquo; and the johads.</span></li>
     <li><a href="https://www.harvestingrainwater.com/" target="_blank" rel="noopener">Rainwater Harvesting for Drylands</a>
       <span>Brad Lancaster&rsquo;s books and site.</span></li>
-  </ul>
-  </section>
-
-  <section class="panel" id="rain" role="tabpanel" hidden>
-  <h2 class="part" id="rain-big">Rain</h2>
-  <p class="part-lede">The cleanest water most people will ever get, falling on a roof they already own.</p>
-  <ul class="jump"><li><a href="#rain-how">How it works</a></li><li><a href="#rain-much">How much</a></li><li><a href="#rain-build">What it takes</a></li><li><a href="#rain-life">Lifespan</a></li><li><a href="#rain-yard">At home</a></li></ul>
-  <h2 class="part" id="rain-how">How it works</h2>
-  <p class="part-lede">Catch, clean, keep, use.</p>
-  <div class="flow"><div class="node"><b>Roof</b>Metal, tile or slate are best</div><i></i><div class="node"><b>Gutter and screen</b>Leaves stay out</div><i></i><div class="node"><b>First flush</b>The first dirty water from each storm is set aside</div><i></i><div class="node"><b>Tank</b>Dark, sealed, cool</div><i></i><div class="node"><b>Use</b>Garden and toilet as it is; drinking after treatment</div></div>
-  <h2 class="part" id="rain-much">How much</h2>
-  <p class="part-lede">1 mm of rain on 1 m&sup2; of roof is 1 litre. Try your own roof.</p>
-  <form class="calc" id="rain-calc" onsubmit="return false">
-    <label>Roof area seen from above (m&sup2;)<input type="number" id="ra-a" value="100" min="1" max="10000" step="1"></label>
-    <label>Rain in a year (mm)<input type="number" id="ra-r" value="800" min="10" max="10000" step="10"></label>
-    <label>People<input type="number" id="ra-p" value="2" min="1" max="100" step="1"></label>
-    <label>Litres a person a day<input type="number" id="ra-u" value="60" min="1" max="1000" step="1"></label>
-    <output for="ra-a ra-r ra-p ra-u" id="ra-out" aria-live="polite"></output>
-  </form>
-  <p class="part-lede" style="margin-top:20px">About 80% of what falls is caught, after splash, overflow and the first flush. If rain comes in one season, size the tank for the dry months, not the year.</p>
-  <h2 class="part" id="rain-build">What it takes</h2>
-  <p class="part-lede">Most of it you can do yourself.</p>
-  <div class="scroll"><table><thead><tr><th>Part</th><th>Material</th><th>Note</th></tr></thead><tbody>
-    <tr><td>Roof</td><td>Metal, tile, slate</td><td>Avoid lead flashing, tarred or treated roofs for drinking water</td></tr>
-    <tr><td>Gutters</td><td>Steel, aluminium, PVC</td><td>Leaf screens on top</td></tr>
-    <tr><td>First flush</td><td>A pipe that fills and seals with a ball</td><td>Roughly half a litre for each m&sup2; of roof</td></tr>
-    <tr><td>Tank</td><td>Polyethylene, ferrocement, steel, concrete</td><td>Food-grade, opaque, screened vents and overflow</td></tr>
-    <tr><td>Calmed inlet</td><td>An upturned bend at the bottom</td><td>Leaves the settled sludge undisturbed</td></tr>
-    <tr><td>Floating take-off</td><td>A hose on a float</td><td>Draws the cleanest water, just below the surface</td></tr>
-  </tbody></table></div>
-  <h2 class="part" id="rain-life">Lifespan</h2>
-  <p class="part-lede">A good plastic tank lasts 20 years or more out of the sun; ferrocement and concrete, much longer. Clean gutters each season and sludge out the tank every few years.</p>
-  <h2 class="part" id="rain-yard">At home</h2>
-  <p class="part-lede">Start small and grow.</p>
-  <div class="cards">
-    <section class="section"><h3>A barrel</h3><span class="who">Today</span>
-      <p>One downpipe, 200 litres, a tap at the bottom. For the garden.</p></section>
-    <section class="section"><h3>A tank to the toilet</h3><span class="who">A month</span>
-      <p>A few thousand litres, a small pump, no treatment needed.</p></section>
-    <section class="section"><h3>A drinking system</h3><span class="who">A season</span>
-      <p>Clean roof, first flush, sealed tank, a filter and disinfection. See <a href="#purifying">Purifying</a>.</p></section>
-  </div>
-  <div class="together"><h3>Safety</h3>
-    <p>Bird and animal droppings on the roof are the main risk to rainwater, so treat it before drinking. Screen every opening against mosquitoes and keep sunlight out to stop algae. Children can drown in open tanks: lock the lids. Some places limit how much rain you may keep, so check local rules.</p></div>
-  <h3 class="sub">Sources</h3>
-  <ul class="refs">
+    </ul>
+    <h3 class="sub">Rain</h3>
+    <ul class="refs">
     <li><a href="https://en.wikipedia.org/wiki/Rainwater_harvesting" target="_blank" rel="noopener">Rainwater harvesting</a>
       <span>Systems around the world.</span></li>
     <li><a href="https://www.twdb.texas.gov/publications/brochures/conservation/doc/RainwaterHarvestingManual_3rdedition.pdf" target="_blank" rel="noopener">Texas Manual on Rainwater Harvesting</a>
       <span>Texas Water Development Board. Sizing, first flush and treatment.</span></li>
     <li><a href="https://www.harvestingrainwater.com/" target="_blank" rel="noopener">Rainwater Harvesting for Drylands</a>
       <span>Brad Lancaster.</span></li>
-  </ul>
-  </section>
-
-  <section class="panel" id="finding" role="tabpanel" hidden>
-  <h2 class="part" id="finding-big">Finding water</h2>
-  <p class="part-lede">There is water under almost all land. The questions are how deep, how much, and how clean.</p>
-  <ul class="jump"><li><a href="#finding-how">How it works</a></li><li><a href="#finding-read">Reading the land</a></li><li><a href="#finding-ask">Asking</a></li><li><a href="#finding-dowsing">Dowsing</a></li></ul>
-  <h2 class="part" id="finding-how">How it works</h2>
-  <p class="part-lede">Groundwater is not an underground lake. It fills the gaps in sand, gravel and cracked rock, like water in a sponge.</p>
-  <div class="cards">
-    <section class="section"><h3>Water table</h3><span class="who">The top of the wet ground</span>
-      <p>It follows the land&rsquo;s shape loosely, nearer the surface in valleys, and rises and falls with the seasons.</p></section>
-    <section class="section"><h3>Aquifer</h3><span class="who">Ground that gives water</span>
-      <p>Sand and gravel give freely. Clay holds water but will not let it go.</p></section>
-    <section class="section"><h3>Recharge</h3><span class="who">Where it comes from</span>
-      <p>Rain that soaks in, often far uphill. Protect it and your well stays full.</p></section>
-  </div>
-  <h2 class="part" id="finding-read">Reading the land</h2>
-  <p class="part-lede">Walk it in the driest month of the year.</p>
-  <div class="cards">
-    <section class="section"><h3>Green in the dry season</h3><span class="who">Plants</span>
-      <p>Willow, poplar, alder, reeds, rushes and sedges root down to water. Fig and banyan in the tropics.</p></section>
-    <section class="section"><h3>Low places</h3><span class="who">Shape</span>
-      <p>Valley floors, the foot of slopes, and old river beds with sand and gravel.</p></section>
-    <section class="section"><h3>Seeps and springs</h3><span class="who">Signs</span>
-      <p>Damp patches, morning mist that lingers, animal trails converging.</p></section>
-  </div>
-  <h2 class="part" id="finding-ask">Asking</h2>
-  <p class="part-lede">This is the best evidence you will get, and it is usually free.</p>
-  <div class="cards">
-    <section class="section"><h3>Neighbours</h3><span class="who">First</span>
-      <p>How deep are their wells, do they run dry, and how does the water taste?</p></section>
-    <section class="section"><h3>Well records</h3><span class="who">Next</span>
-      <p>Many governments keep drillers&rsquo; logs and geology maps. They show depth, yield and the layers found.</p></section>
-    <section class="section"><h3>A survey</h3><span class="who">For a big decision</span>
-      <p>A hydrogeologist can map the ground with electrical resistivity before you pay for a deep borehole.</p></section>
-  </div>
-  <h2 class="part" id="finding-dowsing">Dowsing</h2>
-  <div class="together"><h3>An honest note</h3>
-    <p>Dowsing with rods or a forked stick is old and widely trusted. In controlled tests, including a large German trial in 1987&ndash;88, dowsers did no better than chance. Where they succeed in the field, it is likely because water lies under most places, and because experienced people read the land without knowing it.</p>
-    <p>Enjoy it if you like, but spend your money where the records and the land point.</p></div>
-  <h3 class="sub">Sources</h3>
-  <ul class="refs">
+    </ul>
+    <h3 class="sub">Finding Water</h3>
+    <ul class="refs">
     <li><a href="https://www.usgs.gov/special-topics/water-science-school/science/groundwater-what-groundwater" target="_blank" rel="noopener">What is groundwater?</a>
       <span>US Geological Survey.</span></li>
     <li><a href="https://en.wikipedia.org/wiki/Phreatophyte" target="_blank" rel="noopener">Phreatophyte</a>
       <span>Plants that root down to groundwater.</span></li>
     <li><a href="https://en.wikipedia.org/wiki/Dowsing" target="_blank" rel="noopener">Dowsing</a>
       <span>History and the controlled tests.</span></li>
-  </ul>
-  </section>
-
-  <section class="panel" id="wells" role="tabpanel" hidden>
-  <h2 class="part" id="wells-big">Wells and springs</h2>
-  <p class="part-lede">Your own water, from below. Many are dug by hand.</p>
-  <ul class="jump"><li><a href="#wells-kinds">The kinds</a></li><li><a href="#wells-hand">By hand</a></li><li><a href="#wells-build">What it takes</a></li><li><a href="#wells-spring">Springs</a></li><li><a href="#wells-life">Lifespan</a></li></ul>
-  <h2 class="part" id="wells-kinds">The kinds</h2>
-  <p class="part-lede">Deeper is slower and dearer, but safer and more reliable.</p>
-  <div class="scroll"><table><thead><tr><th>Well</th><th>Depth</th><th>How</th><th>Note</th></tr></thead><tbody>
-    <tr><td>Dug</td><td>Up to about 10&ndash;15 m</td><td>Spade, bucket, concrete rings</td><td>Holds a lot, but shallow water is easily polluted, and may dry in drought</td></tr>
-    <tr><td>Driven</td><td>Up to about 15 m</td><td>A pointed screen hammered in</td><td>Only in sand and gravel. An afternoon&rsquo;s work</td></tr>
-    <tr><td>Hand-drilled</td><td>Up to about 30&ndash;40 m</td><td>Auger, jetting, sludging or percussion</td><td>Cheap, used across Africa and Asia. Soft ground only</td></tr>
-    <tr><td>Machine-drilled</td><td>Tens to hundreds of metres</td><td>A drilling rig</td><td>Through rock. The most protected water</td></tr>
-  </tbody></table></div>
-  <h2 class="part" id="wells-hand">By hand</h2>
-  <p class="part-lede">Sludging, also called the Baptist method, needs a pipe, a lever and a pit of water.</p>
-  <div class="flow"><div class="node"><b>Lift and drop</b>A pipe with a one-way valve is raised and dropped</div><i></i><div class="node"><b>Pump up</b>Each stroke pumps mud and water up the pipe</div><i></i><div class="node"><b>Circulate</b>It settles in a pit and flows back down the hole</div><i></i><div class="node"><b>Case</b>Slotted pipe, gravel pack, then a seal</div></div>
-  <p class="part-lede">A team of three or four can reach 20&ndash;30 m in soft ground in a few days. Groups like PRACTICA and EMAS teach these methods.</p>
-  <h2 class="part" id="wells-build">What it takes</h2>
-  <p class="part-lede">The top of the well matters as much as the bottom.</p>
-  <div class="scroll"><table><thead><tr><th>Part</th><th>Material</th><th>Note</th></tr></thead><tbody>
-    <tr><td>Casing</td><td>PVC, steel, concrete rings</td><td>Keeps the hole open</td></tr>
-    <tr><td>Screen</td><td>Slotted pipe with gravel round it</td><td>Lets water in, keeps sand out</td></tr>
-    <tr><td>Sanitary seal</td><td>Cement or bentonite clay</td><td>Fills the top few metres round the casing, so surface water cannot run down</td></tr>
-    <tr><td>Apron and cap</td><td>Concrete slab, sealed lid</td><td>Sloping away, raised above floods</td></tr>
-    <tr><td>Pump</td><td>Hand, solar, wind or rope pump</td><td>A rope pump is cheap and easy to mend</td></tr>
-  </tbody></table></div>
-  <h2 class="part" id="wells-spring">Springs</h2>
-  <p class="part-lede">Where groundwater meets the surface. Protect it, do not dig it out.</p>
-  <div class="cards">
-    <section class="section"><h3>Spring box</h3><span class="who">Collect</span>
-      <p>Gravel round the eye of the spring, a concrete box with a sealed lid, a pipe out.</p></section>
-    <section class="section"><h3>Divert</h3><span class="who">Protect</span>
-      <p>A ditch uphill turns surface water away from the spring.</p></section>
-    <section class="section"><h3>Fence</h3><span class="who">Keep</span>
-      <p>Keep animals, latrines and farming well uphill and away.</p></section>
-  </div>
-  <h2 class="part" id="wells-life">Lifespan</h2>
-  <p class="part-lede">A well-built drilled well can last 30 years or more. Screens clog and pumps wear; both can be renewed. Test the water when you first use it and every year after.</p>
-  <div class="together"><h3>Safety</h3>
-    <p>Never enter a dug well without a harness, a partner at the top, and air tested or blown in: gases gather at the bottom and kill quickly. Shore the sides in loose ground. Keep wells uphill and away from septic tanks, latrines and animal pens: commonly 15 m from a septic tank and 30 m from a drain field or pit latrine, more in sand or cracked rock. Have the water tested before drinking it. In the 1970s, millions of tube wells were drilled in Bangladesh to escape dirty surface water, and many turned out to hold natural arsenic. Clear, cold water can still be unsafe.</p></div>
-  <h3 class="sub">Sources</h3>
-  <ul class="refs">
+    </ul>
+    <h3 class="sub">Wells and Springs</h3>
+    <ul class="refs">
     <li><a href="https://en.wikipedia.org/wiki/Water_well" target="_blank" rel="noopener">Water well</a>
       <span>Kinds, construction and history.</span></li>
     <li><a href="https://www.practica.org/" target="_blank" rel="noopener">PRACTICA Foundation</a>
@@ -326,53 +476,9 @@
       <span>Bangladesh and elsewhere.</span></li>
     <li><a href="https://en.wikipedia.org/wiki/Spring_(hydrology)" target="_blank" rel="noopener">Spring</a>
       <span>How springs form.</span></li>
-  </ul>
-  </section>
-
-  <section class="panel" id="purifying" role="tabpanel" hidden>
-  <h2 class="part" id="purifying-big">Purifying</h2>
-  <p class="part-lede">Most illness from water comes from germs, and germs are easy to kill. Chemicals are harder, so test first.</p>
-  <ul class="jump"><li><a href="#purifying-how">How it works</a></li><li><a href="#purifying-ways">The ways</a></li><li><a href="#purifying-test">Testing</a></li><li><a href="#purifying-yard">At home</a></li></ul>
-  <h2 class="part" id="purifying-how">How it works</h2>
-  <p class="part-lede">Several simple steps beat one clever one.</p>
-  <div class="flow"><div class="node"><b>Settle</b>Let mud sink, or strain through cloth</div><i></i><div class="node"><b>Filter</b>Sand, ceramic or membrane</div><i></i><div class="node"><b>Disinfect</b>Boil, chlorine, sun or UV light</div><i></i><div class="node"><b>Store safely</b>A clean, covered vessel with a tap</div></div>
-  <h2 class="part" id="purifying-ways">The ways</h2>
-  <p class="part-lede">What each one removes.</p>
-  <div class="scroll"><table><thead><tr><th>Way</th><th>Bacteria</th><th>Viruses</th><th>Parasites</th><th>Chemicals</th><th>Note</th></tr></thead><tbody>
-    <tr><td>Boiling</td><td>Yes</td><td>Yes</td><td>Yes</td><td>No</td><td>A rolling boil for 1 minute, 3 above 2,000 m</td></tr>
-    <tr><td>Chlorine</td><td>Yes</td><td>Yes</td><td>Partly</td><td>No</td><td>Plain bleach: 2 drops of 6% to a litre, wait 30 minutes</td></tr>
-    <tr><td>Sun (SODIS)</td><td>Yes</td><td>Mostly</td><td>Mostly</td><td>No</td><td>Clear plastic bottles, 6 hours in full sun, 2 days if cloudy</td></tr>
-    <tr><td>Biosand filter</td><td>Mostly</td><td>Partly</td><td>Yes</td><td>Some iron</td><td>Concrete box of sand with a living top layer. Built locally</td></tr>
-    <tr><td>Ceramic pot filter</td><td>Mostly</td><td>Partly</td><td>Yes</td><td>No</td><td>Clay and sawdust, fired, often with silver</td></tr>
-    <tr><td>Membrane filter</td><td>Yes</td><td>Only the finest</td><td>Yes</td><td>No</td><td>Hollow fibre, 0.1&ndash;0.2 micron. Light and fast</td></tr>
-    <tr><td>Activated carbon</td><td>No</td><td>No</td><td>No</td><td>Some</td><td>Taste, smell, some pesticides and solvents</td></tr>
-    <tr><td>Distilling, reverse osmosis</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Most</td><td>Slow or wasteful, but removes salts and metals</td></tr>
-  </tbody></table></div>
-  <div class="together"><h3>Two together</h3>
-    <p>A filter to take out the dirt and parasites, then chlorine or boiling to finish the viruses, is the usual pairing for rain and well water. Cloudy water shields germs from sunlight and chlorine, so clear it first.</p></div>
-  <h2 class="part" id="purifying-test">Testing</h2>
-  <p class="part-lede">Test a new source before you trust it, then once a year, and after floods.</p>
-  <div class="cards">
-    <section class="section"><h3>Germs</h3><span class="who">E. coli and coliforms</span>
-      <p>Cheap kits and lab tests show if waste is getting in.</p></section>
-    <section class="section"><h3>Nitrate</h3><span class="who">From farming and septic</span>
-      <p>Dangerous for babies. Boiling concentrates it.</p></section>
-    <section class="section"><h3>Metals and minerals</h3><span class="who">Arsenic, lead, fluoride, uranium</span>
-      <p>Come from the rock or old pipes. Only a lab can tell you.</p></section>
-  </div>
-  <h2 class="part" id="purifying-yard">At home</h2>
-  <div class="cards">
-    <section class="section"><h3>A pot to boil</h3><span class="who">Today</span>
-      <p>Always works for germs, if you have the fuel.</p></section>
-    <section class="section"><h3>A biosand filter</h3><span class="who">A weekend</span>
-      <p>Built from a mould or a barrel. Lasts years with little care.</p></section>
-    <section class="section"><h3>A whole-house system</h3><span class="who">Later</span>
-      <p>Sediment filter, carbon, then UV light, chosen to suit your test results.</p></section>
-  </div>
-  <div class="together"><h3>Safety</h3>
-    <p>Use only plain, unscented bleach, and fresh: it weakens in storage. A faint chlorine smell after 30 minutes means it has worked. Filters that are not cleaned or replaced can grow germs of their own. No home method makes water from a mine, a factory drain or a flooded farmyard safe; find another source.</p></div>
-  <h3 class="sub">Sources</h3>
-  <ul class="refs">
+    </ul>
+    <h3 class="sub">Purifying</h3>
+    <ul class="refs">
     <li><a href="https://en.wikipedia.org/wiki/Portable_water_purification" target="_blank" rel="noopener">Portable water purification</a>
       <span>Methods and what they remove.</span></li>
     <li><a href="https://www.cawst.org/" target="_blank" rel="noopener">CAWST</a>
@@ -381,121 +487,27 @@
       <span>Solar water disinfection.</span></li>
     <li><a href="https://en.wikipedia.org/wiki/Ceramic_water_filter" target="_blank" rel="noopener">Ceramic water filter</a>
       <span>Pot filters and candles.</span></li>
-  </ul>
-  </section>
-
-  <section class="panel" id="greywater" role="tabpanel" hidden>
-  <h2 class="part" id="greywater-big">Greywater</h2>
-  <p class="part-lede">Water from showers, sinks and the washing machine. Too good to throw away, not good enough to drink.</p>
-  <ul class="jump"><li><a href="#greywater-how">How it works</a></li><li><a href="#greywater-build">What it takes</a></li><li><a href="#greywater-yard">At home</a></li></ul>
-  <h2 class="part" id="greywater-how">How it works</h2>
-  <p class="part-lede">Send it straight to the roots, under mulch, and let the soil life clean it.</p>
-  <div class="flow"><div class="node"><b>Shower, sink, laundry</b>Not the toilet</div><i></i><div class="node"><b>Divert</b>A valve to choose garden or sewer</div><i></i><div class="node"><b>Mulch basin</b>A pit of wood chips around a tree</div><i></i><div class="node"><b>Soil and roots</b>Microbes eat the soap and dirt</div></div>
-  <div class="cards">
-    <section class="section"><h3>Laundry to landscape</h3><span class="who">Simplest</span>
-      <p>The washing machine&rsquo;s own pump pushes water through a pipe to the garden. No cutting into drains.</p></section>
-    <section class="section"><h3>Branched drain</h3><span class="who">By gravity</span>
-      <p>Pipes split the flow evenly to several mulch basins, with no pump or filter.</p></section>
-    <section class="section"><h3>Reed bed</h3><span class="who">More water</span>
-      <p>A planted gravel bed cleans it for reuse or soaking away.</p></section>
-  </div>
-  <h2 class="part" id="greywater-build">What it takes</h2>
-  <div class="scroll"><table><thead><tr><th>Part</th><th>Material</th><th>Note</th></tr></thead><tbody>
-    <tr><td>Valve</td><td>Three-way diverter</td><td>So you can send it to the sewer in winter or after bleach</td></tr>
-    <tr><td>Pipe</td><td>Wide, smooth, sloping</td><td>Narrow pipes and filters clog</td></tr>
-    <tr><td>Basins</td><td>Wood chip mulch</td><td>Sized so water soaks in within a day</td></tr>
-    <tr><td>Soaps</td><td>Low salt, no boron, no bleach</td><td>Liquid soaps are kinder to soil than powders</td></tr>
-  </tbody></table></div>
-  <h2 class="part" id="greywater-yard">At home</h2>
-  <p class="part-lede">Fruit trees, bushes and big perennials love it.</p>
-  <div class="together"><h3>Safety</h3>
-    <p>Never store greywater for more than a day; it turns foul. Keep it below the surface, never sprayed, and away from root and leaf crops eaten raw. Kitchen water carries grease and food that need a bigger basin, and many rules exclude it. Water from washing nappies counts as sewage. Rules vary widely: some places allow laundry systems without a permit, others forbid greywater altogether.</p></div>
-  <h3 class="sub">Sources</h3>
-  <ul class="refs">
+    </ul>
+    <h3 class="sub">Greywater</h3>
+    <ul class="refs">
     <li><a href="https://oasisdesign.net/greywater/" target="_blank" rel="noopener">Oasis Design</a>
       <span>Art Ludwig, the standard practical guide.</span></li>
     <li><a href="https://greywateraction.org/" target="_blank" rel="noopener">Greywater Action</a>
       <span>Laundry to landscape and branched drains.</span></li>
     <li><a href="https://en.wikipedia.org/wiki/Greywater" target="_blank" rel="noopener">Greywater</a>
       <span>Overview and rules.</span></li>
-  </ul>
-  </section>
-
-  <section class="panel" id="sewage" role="tabpanel" hidden>
-  <h2 class="part" id="sewage-big">Sewage</h2>
-  <p class="part-lede">Where water goes after the toilet. Off the grid, it becomes your job.</p>
-  <ul class="jump"><li><a href="#sewage-how">How it works</a></li><li><a href="#sewage-kinds">The kinds</a></li><li><a href="#sewage-nutrients">Waste or wealth</a></li><li><a href="#sewage-life">Lifespan</a></li></ul>
-  <h2 class="part" id="sewage-how">How it works</h2>
-  <p class="part-lede">Every treatment, from a city plant to a septic tank, does the same three things.</p>
-  <div class="flow"><div class="node"><b>Settle</b>Solids sink, grease floats</div><i></i><div class="node"><b>Digest</b>Microbes eat what is dissolved</div><i></i><div class="node"><b>Return</b>Cleaned water goes back to soil or river</div></div>
-  <h2 class="part" id="sewage-kinds">The kinds</h2>
-  <div class="scroll"><table><thead><tr><th>System</th><th>How</th><th>Note</th></tr></thead><tbody>
-    <tr><td>Septic tank and drain field</td><td>A sealed tank settles; pipes in gravel let liquid soak into soil</td><td>Needs good soil and space. Pump the sludge every 3&ndash;5 years</td></tr>
-    <tr><td>Constructed wetland</td><td>Water passes through gravel planted with reeds</td><td>No power. Beautiful when done well</td></tr>
-    <tr><td>Mound system</td><td>A built-up drain field</td><td>For high water tables or thin soil</td></tr>
-    <tr><td>Biogas digester</td><td>Sealed tank makes cooking gas</td><td>See <a href="heat.html#biogas">Biogas</a></td></tr>
-    <tr><td>No sewage</td><td>A dry toilet</td><td>See <a href="#toilets">Compost Toilets</a></td></tr>
-  </tbody></table></div>
-  <h2 class="part" id="sewage-nutrients">Waste or wealth</h2>
-  <div class="together"><h3>The flush</h3>
-    <p>A flush toilet uses clean drinking water to carry a few hundred grams of fertiliser away, then spends energy cleaning it out again. Urine holds most of the nitrogen and about half the phosphorus we excrete, and it is nearly free of germs when it leaves a healthy body.</p>
-    <p>Kept apart, it is a fertiliser. Dilute it with five to ten parts water. The WHO suggests storing it for a month on larger systems, and stopping a month before harvesting food crops.</p></div>
-  <h2 class="part" id="sewage-life">Lifespan</h2>
-  <p class="part-lede">A cared-for septic system lasts 20 to 40 years. Fats, wipes, harsh cleaners and too much water at once shorten it.</p>
-  <div class="together"><h3>Safety</h3>
-    <p>Never enter a septic tank or digester: the gas kills in moments, and rescuers often die too. Keep children away from lids. Sewage systems almost everywhere need a permit and an inspection, and for good reason: a failing one poisons wells and streams.</p></div>
-  <h3 class="sub">Sources</h3>
-  <ul class="refs">
+    </ul>
+    <h3 class="sub">Sewage</h3>
+    <ul class="refs">
     <li><a href="https://www.epa.gov/septic/how-your-septic-system-works" target="_blank" rel="noopener">How your septic system works</a>
       <span>US EPA.</span></li>
     <li><a href="https://en.wikipedia.org/wiki/Constructed_wetland" target="_blank" rel="noopener">Constructed wetland</a>
       <span>Reed beds and how they clean.</span></li>
     <li><a href="https://en.wikipedia.org/wiki/Reuse_of_human_excreta" target="_blank" rel="noopener">Reuse of human excreta</a>
       <span>Urine, faeces and the WHO guidelines.</span></li>
-  </ul>
-  </section>
-
-  <section class="panel" id="toilets" role="tabpanel" hidden>
-  <h2 class="part" id="toilets-big">Compost toilets</h2>
-  <p class="part-lede">No water, no sewer, and in a year or two, soil.</p>
-  <ul class="jump"><li><a href="#toilets-how">How it works</a></li><li><a href="#toilets-kinds">The kinds</a></li><li><a href="#toilets-build">What it takes</a></li><li><a href="#toilets-yard">At home</a></li></ul>
-  <h2 class="part" id="toilets-how">How it works</h2>
-  <p class="part-lede">Cover every deposit with carbon, keep it from getting soggy, then give it heat or time.</p>
-  <div class="flow"><div class="node"><b>Deposit</b>Into a bucket or chamber</div><i></i><div class="node"><b>Cover</b>Sawdust, leaves, rice husk or straw. No smell</div><i></i><div class="node"><b>Compost</b>A hot heap, or a sealed chamber left to rest</div><i></i><div class="node"><b>Age</b>A year or more</div><i></i><div class="node"><b>Soil</b>For trees and ornamentals</div></div>
-  <div class="together"><h3>Heat or time</h3>
-    <p>A heap that holds over 50&deg;C for a week kills most germs. Without that heat, time does the work: the WHO guidelines suggest 1.5 to 2 years of storage in warm climates, longer in cool ones. Worm eggs are the hardest to kill, so be patient.</p></div>
-  <h2 class="part" id="toilets-kinds">The kinds</h2>
-  <div class="cards">
-    <section class="section"><h3>Bucket and heap</h3><span class="who">The humanure method</span>
-      <p>A bucket under a seat, emptied into a covered outdoor heap. Build one heap for a year, let it rest another.</p></section>
-    <section class="section"><h3>Two chambers</h3><span class="who">Batch</span>
-      <p>Use one side until full, then switch. Empty the first after a year or more.</p></section>
-    <section class="section"><h3>Urine diverting</h3><span class="who">UDDT</span>
-      <p>A split bowl keeps urine apart. The solids dry fast, smell less and are lighter.</p></section>
-    <section class="section"><h3>Arborloo</h3><span class="who">Plant a tree</span>
-      <p>A shallow pit with a movable shelter. When full, move the shelter, top up with soil, and plant a fruit tree.</p></section>
-  </div>
-  <h2 class="part" id="toilets-build">What it takes</h2>
-  <div class="scroll"><table><thead><tr><th>Part</th><th>Material</th><th>Note</th></tr></thead><tbody>
-    <tr><td>Box and seat</td><td>Wood</td><td>Fits a 20-litre bucket</td></tr>
-    <tr><td>Cover</td><td>Sawdust, leaf mould, coir</td><td>A full scoop every time</td></tr>
-    <tr><td>Bins</td><td>Pallets or wire, with a lid</td><td>Two or three, on soil, away from water</td></tr>
-    <tr><td>Thermometer</td><td>A long compost probe</td><td>To know the heap got hot</td></tr>
-    <tr><td>Vent</td><td>Pipe up past the roof</td><td>For built-in chambers</td></tr>
-  </tbody></table></div>
-  <h2 class="part" id="toilets-yard">At home</h2>
-  <div class="cards">
-    <section class="section"><h3>A bucket loo</h3><span class="who">A weekend</span>
-      <p>For a cabin, a camp, or when the water is off.</p></section>
-    <section class="section"><h3>A urine bottle</h3><span class="who">Today</span>
-      <p>Diluted, it feeds the compost or the lemon tree.</p></section>
-    <section class="section"><h3>A built-in toilet</h3><span class="who">A season</span>
-      <p>Two chambers under the bathroom floor, emptied from outside.</p></section>
-  </div>
-  <div class="together"><h3>Safety</h3>
-    <p>Wash hands every time. Keep heaps at least 30 m from wells and streams, and above the water table. Use finished compost on trees, not on vegetables eaten raw, unless you are sure it got hot. People on long courses of medicine may pass it on; leave that compost longer. Rules vary: some places welcome compost toilets, others need approval or still require a sewer connection.</p></div>
-  <h3 class="sub">Sources</h3>
-  <ul class="refs">
+    </ul>
+    <h3 class="sub">Compost Toilets</h3>
+    <ul class="refs">
     <li><a href="https://humanurehandbook.com/" target="_blank" rel="noopener">The Humanure Handbook</a>
       <span>Joseph Jenkins.</span></li>
     <li><a href="https://en.wikipedia.org/wiki/Composting_toilet" target="_blank" rel="noopener">Composting toilet</a>
@@ -504,11 +516,22 @@
       <span>Design and use.</span></li>
     <li><a href="https://en.wikipedia.org/wiki/Arborloo" target="_blank" rel="noopener">Arborloo</a>
       <span>The toilet that becomes a tree.</span></li>
-  </ul>
+    </ul>
+  </section>
+  <section class="fw-extra" id="further-reading" hidden>
+    <h2 class="part">Readings</h2>
+    <ul class="refs">
+      <li><a href="https://openlibrary.org/works/OL17447828W" target="_blank" rel="noopener"><em>Rainwater Harvesting for Drylands and Beyond</em></a>
+        <span>Brad Lancaster. Catching rain in the land itself, and in tanks.</span></li>
+      <li><a href="https://openlibrary.org/works/OL8801864W" target="_blank" rel="noopener"><em>The New Create an Oasis with Greywater</em></a>
+        <span>Art Ludwig. Reusing household water in the garden, safely.</span></li>
+      <li><a href="https://openlibrary.org/works/OL12078342W" target="_blank" rel="noopener"><em>The Humanure Handbook</em></a>
+        <span>Joseph Jenkins, 1994. Composting toilets, and the science behind them.</span></li>
+    </ul>
   </section>
 </main>
 <footer class="wrap"><a href="../index.html" aria-label="Back to home">&larr; <svg class="sun-mark" viewBox="0 0 20 20" width="1em" height="1em" aria-hidden="true" style="width:2.2em;height:2.2em;vertical-align:-.75em;overflow:visible"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="10" cy="10" r="2.6" fill="currentColor"/></svg></a></footer>
-<script src="../self-work/body/tabs.js"></script>
+<script src="../self-work/body/fw-tabs.js"></script>
 <script>
 /* Rain from a roof: 1 mm on 1 m² is 1 litre, about 80% of it caught */
 (() => {

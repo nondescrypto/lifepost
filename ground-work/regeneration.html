@@ -7,11 +7,11 @@
 <link rel="stylesheet" href="../infra/subpage.css?v=6">
 <script src="../infra/nav.js?v=55" defer></script>
 <link rel="stylesheet" href="../self-work/body/body.css">
+<link rel="stylesheet" href="../self-work/body/fw.css">
 <style>
   .jump{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;margin:0;padding:0}
   .jump a{text-decoration:none;border-bottom:1px solid var(--hair)}.jump a:hover{border-color:var(--accent)}
   @media (max-width:700px){.tabs{position:static}.tabs button{padding:9px 12px;letter-spacing:.12em}}   /* too many rows to keep on screen */
-  .tabs .group{flex-basis:100%;text-align:center;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;opacity:.6;margin-top:6px}   /* the basics sit above the process */
   .cards + .cards,.cards + .flow,.together + .cards,.scroll + .flow,.together + .together{margin-top:20px}
 </style>
 </head>
@@ -22,162 +22,290 @@
   <p class="lede">Healing land that people have damaged, and helping it back toward what it was meant to be.</p>
 </header>
 <main class="wrap">
-  <div class="tabs" role="tablist" aria-label="Regeneration">
-    <button type="button" role="tab" data-view="basics" aria-controls="basics">Basics</button>
-    <button type="button" role="tab" data-view="principles" aria-controls="principles">Principles</button>
-    <span class="group" role="presentation">Process</span>
-    <button type="button" role="tab" data-view="water" aria-controls="water">Water First</button>
-    <button type="button" role="tab" data-view="forest" aria-controls="forest">Reforestation</button>
-    <button type="button" role="tab" data-view="soil" aria-controls="soil">Soil</button>
-    <button type="button" role="tab" data-view="grazing" aria-controls="grazing">Grazing</button>
-    <button type="button" role="tab" data-view="rivers" aria-controls="rivers">Rivers and Wetlands</button>
-    <button type="button" role="tab" data-view="rewilding" aria-controls="rewilding">Rewilding</button>
-    <button type="button" role="tab" data-view="projects" aria-controls="projects">Projects</button>
+  <div class="fw-tabs fw-line" aria-label="Regeneration">
+    <button type="button" class="fw-side" data-extra="sources" aria-pressed="false">Sources</button>
+    <div class="fw-mid" role="tablist" aria-label="Regeneration">
+      <button type="button" role="tab" data-fw="basics" aria-controls="basics">Basics</button>
+      <button type="button" role="tab" data-fw="principles" aria-controls="principles">Principles</button>
+      <button type="button" role="tab" data-fw="process" aria-controls="process">Process</button>
+    </div>
+    <button type="button" class="fw-side" data-extra="further-reading" aria-pressed="false">Readings</button>
   </div>
 
-  <section class="panel" id="basics" role="tabpanel">
-  <h2 class="part" id="basics-big">The big picture</h2>
-  <p class="part-lede">The UN&rsquo;s land agency estimates that up to 40% of the world&rsquo;s land is degraded. Most of it can come back, and often faster than people expect.</p>
-  <ul class="jump"><li><a href="#basics-how">How land is lost</a></li><li><a href="#basics-spiral">The spiral</a></li><li><a href="#basics-hope">The hope</a></li></ul>
-  <h2 class="part" id="basics-how">How land is lost</h2>
-  <div class="cards">
-    <section class="section"><h3>Clearing</h3><span class="who">Forest cut</span>
-      <p>Roots that held soil and drew rain into the ground are gone.</p></section>
-    <section class="section"><h3>Overgrazing</h3><span class="who">Too many, too long</span>
-      <p>Animals left in one place eat plants to the ground and pack the soil hard.</p></section>
-    <section class="section"><h3>Ploughing and chemicals</h3><span class="who">Bare fields</span>
-      <p>Soil left bare blows and washes away; its life starves.</p></section>
-    <section class="section"><h3>Mining, building, draining</h3><span class="who">Torn and sealed</span>
-      <p>Topsoil stripped, wetlands drained, rivers straightened, poisons left behind.</p></section>
-  </div>
-  <h2 class="part" id="basics-spiral">The spiral</h2>
-  <p class="part-lede">Damage feeds itself. Regeneration is turning the same spiral the other way.</p>
-  <div class="flow"><div class="node"><b>Bare ground</b>Heats in sun, crusts in rain</div><i></i><div class="node"><b>Runoff</b>Rain runs off instead of soaking in, taking soil</div><i></i><div class="node"><b>Drought</b>Springs and wells dry, plants struggle</div><i></i><div class="node"><b>Less life</b>Fewer plants, more bare ground</div></div>
-  <h2 class="part" id="basics-hope">The hope</h2>
-  <div class="together"><h3>Land wants to heal</h3>
-    <p>Seeds lie in the soil, roots live under stumps, birds carry seed from the nearest wood. Much of restoration is removing what keeps nature down, then helping it where it is stuck. The UN has named 2021&ndash;2030 the Decade on Ecosystem Restoration.</p></div>
-  <h3 class="sub">Sources</h3>
-  <ul class="refs">
+  <section class="fw" id="basics" role="tabpanel">
+    <h2 class="part" id="basics-big">The big picture</h2>
+    <p class="part-lede">The UN&rsquo;s land agency estimates that up to 40% of the world&rsquo;s land is degraded. Most of it can come back, and often faster than people expect.</p>
+    <ul class="jump"><li><a href="#basics-how">How land is lost</a></li><li><a href="#basics-spiral">The spiral</a></li><li><a href="#basics-hope">The hope</a></li></ul>
+    <h2 class="part" id="basics-how">How land is lost</h2>
+    <div class="cards">
+      <section class="section"><h3>Clearing</h3><span class="who">Forest cut</span>
+        <p>Roots that held soil and drew rain into the ground are gone.</p></section>
+      <section class="section"><h3>Overgrazing</h3><span class="who">Too many, too long</span>
+        <p>Animals left in one place eat plants to the ground and pack the soil hard.</p></section>
+      <section class="section"><h3>Ploughing and chemicals</h3><span class="who">Bare fields</span>
+        <p>Soil left bare blows and washes away; its life starves.</p></section>
+      <section class="section"><h3>Mining, building, draining</h3><span class="who">Torn and sealed</span>
+        <p>Topsoil stripped, wetlands drained, rivers straightened, poisons left behind.</p></section>
+    </div>
+    <h2 class="part" id="basics-spiral">The spiral</h2>
+    <p class="part-lede">Damage feeds itself. Regeneration is turning the same spiral the other way.</p>
+    <div class="flow"><div class="node"><b>Bare ground</b>Heats in sun, crusts in rain</div><i></i><div class="node"><b>Runoff</b>Rain runs off instead of soaking in, taking soil</div><i></i><div class="node"><b>Drought</b>Springs and wells dry, plants struggle</div><i></i><div class="node"><b>Less life</b>Fewer plants, more bare ground</div></div>
+    <h2 class="part" id="basics-hope">The hope</h2>
+    <div class="together"><h3>Land wants to heal</h3>
+      <p>Seeds lie in the soil, roots live under stumps, birds carry seed from the nearest wood. Much of restoration is removing what keeps nature down, then helping it where it is stuck. The UN has named 2021&ndash;2030 the Decade on Ecosystem Restoration.</p></div>
+  </section>
+
+  <section class="fw" id="principles" role="tabpanel" hidden>
+    <h2 class="part" id="principles-big">Principles</h2>
+    <p class="part-lede">Restore toward what the place was, not toward what we would like it to be.</p>
+    <ul class="jump"><li><a href="#principles-succession">Succession</a></li><li><a href="#principles-rules">The rules</a></li><li><a href="#choosing">Choosing</a></li></ul>
+    <h2 class="part" id="principles-succession">Succession</h2>
+    <p class="part-lede">Bare ground heals in stages. Each one builds the soil and shade the next one needs.</p>
+    <div class="flow"><div class="node"><b>Pioneers</b>Weeds, grasses, nitrogen fixers</div><i></i><div class="node"><b>Shrubs</b>Thorny, fast, they shelter seedlings from sun and grazers</div><i></i><div class="node"><b>Young forest</b>Fast trees that live short lives</div><i></i><div class="node"><b>Mature forest</b>Slow, long-lived trees and a deep web of life</div></div>
+    <p class="part-lede">&ldquo;Weeds&rdquo; on damaged land are often the first stage of healing. Pulling them can set it back.</p>
+    <h2 class="part" id="principles-rules">The rules</h2>
+    <div class="cards">
+      <section class="section"><h3>Stop the harm</h3><span class="who">First</span>
+        <p>Fence out goats, stop fires, end the ploughing or spraying. Often that is most of the work.</p></section>
+      <section class="section"><h3>Water first</h3><span class="who">Then soil</span>
+        <p>Catch the rain where it falls, and the rest becomes possible.</p></section>
+      <section class="section"><h3>Know the reference</h3><span class="who">What belongs</span>
+        <p>Find what grew here: old maps, remnant patches, sacred groves, elders&rsquo; memories.</p></section>
+      <section class="section"><h3>Native and local</h3><span class="who">Seed</span>
+        <p>Plants that belong here feed the insects and birds that belong here.</p></section>
+      <section class="section"><h3>Help, then step back</h3><span class="who">Least effort</span>
+        <p>Do what nature cannot, and let it do what it can.</p></section>
+      <section class="section"><h3>With the people</h3><span class="who">Always</span>
+        <p>Land heals for good only when those who live on it gain from it and want it.</p></section>
+    </div>
+    <h2 class="part" id="choosing">Choosing</h2>
+    <p class="part-lede">Start with what is wrong, and what is still left.</p>
+    <div class="scroll"><table><thead><tr><th>The land</th><th>First</th><th>Then</th></tr></thead><tbody>
+      <tr><td>Bare, crusted, dry</td><td>Half-moons, zai pits, stone lines</td><td>Hardy pioneers, then trees</td></tr>
+      <tr><td>Gullies cutting in</td><td>Check dams, brush, swales above</td><td>Plant the banks</td></tr>
+      <tr><td>Cleared, with stumps and roots left</td><td>Protect and prune the regrowth (FMNR)</td><td>Fill gaps with native seed</td></tr>
+      <tr><td>Overgrazed pasture</td><td>Rest it, then graze in short bursts</td><td>Hedges, trees, ponds</td></tr>
+      <tr><td>Tired farmland</td><td>Cover crops, compost, no-till</td><td>Agroforestry or a return to forest</td></tr>
+      <tr><td>Drained wetland, straight stream</td><td>Block drains, add wood, welcome beavers</td><td>Plant banks, let it wander</td></tr>
+      <tr><td>Mined or poisoned</td><td>Test, contain, cap</td><td>Tolerant pioneers, slow remediation</td></tr>
+      <tr><td>Still wild</td><td>Protect it</td><td>Connect it to other wild land</td></tr>
+    </tbody></table></div>
+    <div class="together"><h3>Protect what is whole</h3>
+      <p>Restoring a forest takes decades to centuries. Keeping one standing costs almost nothing in comparison. Old forests, peat bogs and wetlands hold carbon and life that no planting can quickly replace.</p></div>
+  </section>
+
+  <section class="fw" id="process" role="tabpanel" hidden>
+    <div class="tabs" role="tablist" aria-label="Process">
+      <button type="button" role="tab" data-view="water" aria-controls="water">Water First</button>
+      <button type="button" role="tab" data-view="forest" aria-controls="forest">Reforestation</button>
+      <button type="button" role="tab" data-view="soil" aria-controls="soil">Soil</button>
+      <button type="button" role="tab" data-view="grazing" aria-controls="grazing">Grazing</button>
+      <button type="button" role="tab" data-view="rivers" aria-controls="rivers">Rivers and Wetlands</button>
+      <button type="button" role="tab" data-view="rewilding" aria-controls="rewilding">Rewilding</button>
+      <button type="button" role="tab" data-view="projects" aria-controls="projects">Projects</button>
+    </div>
+    <section class="panel" id="water" role="tabpanel">
+      <h2 class="part" id="water-big">Water first</h2>
+      <p class="part-lede">On dry, damaged land, nothing grows until the rain stays. These are the earthworks of restoration.</p>
+      <ul class="jump"><li><a href="#water-tools">The tools</a></li><li><a href="#water-proof">Who has done it</a></li></ul>
+      <h2 class="part" id="water-tools">The tools</h2>
+      <div class="cards">
+        <section class="section"><h3>Zai pits</h3><span class="who">Burkina Faso</span>
+          <p>Hand-dug holes, a hand&rsquo;s depth, with a scoop of manure. Termites tunnel in, rain soaks down, seeds sprout.</p></section>
+        <section class="section"><h3>Half-moons</h3><span class="who">The Sahel</span>
+          <p>Crescent banks open uphill, each catching water for a tree or a patch of grass.</p></section>
+        <section class="section"><h3>Trenches and bunds</h3><span class="who">Contour lines</span>
+          <p>Ditches and mounds across the slope. The heart of Sadhana Forest&rsquo;s work.</p></section>
+        <section class="section"><h3>Check dams</h3><span class="who">Gullies</span>
+          <p>Low stone or brush walls. Silt builds behind them, and the gully fills with soil.</p></section>
+      </div>
+      <p class="part-lede">More on each of these in <a href="water.html#landscape">Slow, Spread, Sink</a>.</p>
+      <h2 class="part" id="water-proof">Who has done it</h2>
+      <div class="cards">
+        <section class="section"><h3>Yacouba Sawadogo</h3><span class="who">Burkina Faso</span>
+          <p>Through the droughts of the 1980s, he improved the old zai pits and grew a forest on bare ground. Farmers came from across the region to learn.</p></section>
+        <section class="section"><h3>The Loess Plateau</h3><span class="who">China</span>
+          <p>From the mid 1990s, terraces, check dams and an end to free grazing across a vast eroded region. Incomes rose, and far less soil washed into the Yellow River.</p></section>
+      </div>
+    </section>
+    <section class="panel" id="forest" role="tabpanel" hidden>
+      <h2 class="part" id="forest-big">Reforestation</h2>
+      <p class="part-lede">Bringing back forest. Planting is only one way, and often not the best.</p>
+      <ul class="jump"><li><a href="#forest-ways">The ways</a></li><li><a href="#forest-honest">An honest look</a></li><li><a href="#forest-yard">At home</a></li></ul>
+      <h2 class="part" id="forest-ways">The ways</h2>
+      <div class="scroll"><table><thead><tr><th>Way</th><th>How</th><th>Cost</th><th>Best where</th></tr></thead><tbody>
+        <tr><td>Natural regeneration</td><td>Stop the harm, let forest return alone</td><td>Lowest</td><td>Seed sources nearby</td></tr>
+        <tr><td>Farmer-managed (FMNR)</td><td>Protect living stumps and roots, prune the best shoots into trees</td><td>Very low</td><td>Cleared land with roots still alive</td></tr>
+        <tr><td>Direct seeding</td><td>Sow tree seed, often in seed balls of clay and compost</td><td>Low</td><td>Large areas, good seed, rains to follow</td></tr>
+        <tr><td>Nucleation</td><td>Plant small islands of trees; birds and wind fill between</td><td>Medium</td><td>Big, bare areas</td></tr>
+        <tr><td>Nursery planting</td><td>Raise native seedlings, plant, water, protect</td><td>Higher</td><td>Where nothing is left, as at Sadhana Forest</td></tr>
+        <tr><td>Miyawaki</td><td>Very dense planting of many native species on rich soil</td><td>Highest</td><td>Small urban plots</td></tr>
+      </tbody></table></div>
+      <div class="together"><h3>Farmer-managed natural regeneration</h3>
+        <p>In Niger in the 1980s, Tony Rinaudo noticed that the &ldquo;bushes&rdquo; in cleared fields were living tree stumps. Farmers began protecting and pruning them instead of cutting them back. It spread farmer to farmer, and is estimated to have brought back trees on around 5 million hectares in Niger alone, with better harvests and firewood.</p></div>
+      <h2 class="part" id="forest-honest">An honest look</h2>
+      <div class="together"><h3>Trees are not the same as forest</h3>
+        <p>Mass planting campaigns often count trees put in the ground, not trees alive ten years later, and many die. Rows of one fast species can dry the land and help little wildlife. Grasslands and savannas are not failed forests and should not be planted over.</p>
+        <p>The Great Green Wall across Africa aimed at 100 million hectares by 2030. A 2020 UN report found about 4% done in its core zones. Much of the real success has come from local farmers doing FMNR and zai, more than from planting drives.</p>
+        <p>Miyawaki forests are popular in cities, and grow thick fast. Claims that they grow ten times faster and are thirty times denser than natural forest are not well supported, and they are costly.</p></div>
+      <h2 class="part" id="forest-yard">At home</h2>
+      <div class="cards">
+        <section class="section"><h3>Collect seed</h3><span class="who">Autumn</span>
+          <p>From local native trees. Learn when each ripens.</p></section>
+        <section class="section"><h3>A tree nursery</h3><span class="who">A season</span>
+          <p>Pots, shade cloth and water. Give the seedlings away.</p></section>
+        <section class="section"><h3>Leave a corner</h3><span class="who">Years</span>
+          <p>Stop mowing one patch, and watch what comes.</p></section>
+      </div>
+    </section>
+    <section class="panel" id="soil" role="tabpanel" hidden>
+      <h2 class="part" id="soil-big">Soil</h2>
+      <p class="part-lede">A centimetre of topsoil can take centuries to form by itself. With help, it builds in years.</p>
+      <ul class="jump"><li><a href="#soil-build">Building it back</a></li><li><a href="#soil-poison">Poisoned ground</a></li></ul>
+      <h2 class="part" id="soil-build">Building it back</h2>
+      <div class="cards">
+        <section class="section"><h3>Cover</h3><span class="who">Mulch, cover crops</span>
+          <p>Anything to shade and shield the ground, even cut brush.</p></section>
+        <section class="section"><h3>Roots</h3><span class="who">Deep and many</span>
+          <p>Deep-rooted grasses and legumes push carbon down and break hardpan.</p></section>
+        <section class="section"><h3>Life</h3><span class="who">Fungi, worms</span>
+          <p>Compost and forest leaf litter bring back the soil&rsquo;s workers.</p></section>
+        <section class="section"><h3>Biochar</h3><span class="who">Charcoal for soil</span>
+          <p>Charged with compost first, it holds water and nutrients for a very long time. Results vary with soil.</p></section>
+      </div>
+      <h2 class="part" id="soil-poison">Poisoned ground</h2>
+      <p class="part-lede">Mines, factories, old orchards, roadsides and dumps can leave lead, arsenic, oil and worse.</p>
+      <div class="scroll"><table><thead><tr><th>Way</th><th>How</th><th>Honest note</th></tr></thead><tbody>
+        <tr><td>Test</td><td>Send samples to a lab</td><td>Always first</td></tr>
+        <tr><td>Contain</td><td>Cap with clean soil, raised beds, plant cover</td><td>The most reliable way to stay safe</td></tr>
+        <tr><td>Plants (phytoremediation)</td><td>Some plants take up or break down poisons</td><td>Slow, and the plants must be removed safely</td></tr>
+        <tr><td>Fungi (mycoremediation)</td><td>Mushrooms break down oil and some chemicals</td><td>Promising, still mostly trials</td></tr>
+        <tr><td>Bind</td><td>Compost, lime and phosphate lock metals in place</td><td>Lowers what plants and people take in</td></tr>
+      </tbody></table></div>
+      <div class="together"><h3>Safety</h3>
+        <p>Do not grow food on land you have not tested if it was once industrial, mined or beside a busy road. Wear gloves and a mask when digging such soil, and keep children from playing in it. Seriously poisoned sites need professionals.</p></div>
+    </section>
+    <section class="panel" id="grazing" role="tabpanel" hidden>
+      <h2 class="part" id="grazing-big">Grazing</h2>
+      <p class="part-lede">Grasslands grew up with great herds that moved. Animals can heal land as well as harm it; it depends how they move.</p>
+      <ul class="jump"><li><a href="#grazing-how">How it works</a></li><li><a href="#grazing-honest">An honest look</a></li></ul>
+      <h2 class="part" id="grazing-how">How it works</h2>
+      <div class="flow"><div class="node"><b>Bunch</b>Many animals on a small area</div><i></i><div class="node"><b>Graze briefly</b>A day or a few</div><i></i><div class="node"><b>Move on</b>Trampled grass and dung feed the soil</div><i></i><div class="node"><b>Rest</b>Weeks or months for roots to regrow</div></div>
+      <h2 class="part" id="grazing-honest">An honest look</h2>
+      <div class="together"><h3>Contested</h3>
+        <p>Allan Savory&rsquo;s holistic planned grazing claims to reverse desertification and store vast carbon. Reviews of controlled trials have not found it reliably better than other well-run grazing, and the largest carbon claims are not supported.</p>
+        <p>What is well supported: rest heals overgrazed land, and fewer animals, moved more often, usually do better than many left in place. Some damaged land is best with no grazing at all for a while.</p></div>
+    </section>
+    <section class="panel" id="rivers" role="tabpanel" hidden>
+      <h2 class="part" id="rivers-big">Rivers and wetlands</h2>
+      <p class="part-lede">We straightened rivers and drained marshes to move water away fast. Healing them is slowing it down again.</p>
+      <ul class="jump"><li><a href="#rivers-ways">The ways</a></li><li><a href="#rivers-beaver">Beavers</a></li><li><a href="#rivers-yard">At home</a></li></ul>
+      <h2 class="part" id="rivers-ways">The ways</h2>
+      <div class="cards">
+        <section class="section"><h3>Bank buffers</h3><span class="who">Trees and long grass</span>
+          <p>A strip along the water filters farm runoff, shades and cools the stream, holds the banks.</p></section>
+        <section class="section"><h3>Wood in the water</h3><span class="who">Fallen trees</span>
+          <p>Logs make pools, slow floods and shelter fish.</p></section>
+        <section class="section"><h3>Re-meander</h3><span class="who">Let it bend</span>
+          <p>A stream given room wanders back into curves and floods its meadows gently.</p></section>
+        <section class="section"><h3>Re-wet</h3><span class="who">Block the drains</span>
+          <p>Filling ditches lets bogs and marshes return, and stores carbon.</p></section>
+      </div>
+      <h2 class="part" id="rivers-beaver">Beavers</h2>
+      <div class="together"><h3>Nature&rsquo;s engineers</h3>
+        <p>Beaver dams spread water across valleys, raise the water table, trap silt and build wetlands that resist drought and fire. Where beavers cannot yet live, people build beaver dam analogues: rows of posts woven with willow. At Bridge Creek in Oregon, these brought a cut-down stream back toward its floodplain, and beavers moved in.</p></div>
+      <h2 class="part" id="rivers-yard">At home</h2>
+      <p class="part-lede">Leave a wide, unmown edge along any ditch or stream, plant native willow and alder, and let fallen wood lie.</p>
+      <div class="together"><h3>Safety</h3>
+        <p>Work in streams usually needs a permit. Changes can flood neighbours upstream or starve those downstream. Get advice first.</p></div>
+    </section>
+    <section class="panel" id="rewilding" role="tabpanel" hidden>
+      <h2 class="part" id="rewilding-big">Rewilding</h2>
+      <p class="part-lede">Stepping back on a large scale, and bringing back the animals that shape the land.</p>
+      <ul class="jump"><li><a href="#rewilding-how">How it works</a></li><li><a href="#rewilding-proof">Who has done it</a></li></ul>
+      <h2 class="part" id="rewilding-how">How it works</h2>
+      <div class="cards">
+        <section class="section"><h3>Space</h3><span class="who">Core areas</span>
+          <p>Large enough for natural processes to run.</p></section>
+        <section class="section"><h3>Corridors</h3><span class="who">Connection</span>
+          <p>Hedges, rivers and wild strips link one place to the next.</p></section>
+        <section class="section"><h3>Key species</h3><span class="who">Grazers, beavers, predators</span>
+          <p>Animals whose habits shape everything else, brought back where they once lived.</p></section>
+      </div>
+      <h2 class="part" id="rewilding-proof">Who has done it</h2>
+      <div class="cards">
+        <section class="section"><h3>Knepp</h3><span class="who">Sussex, England</span>
+          <p>A struggling 3,500-acre farm turned over to free-roaming ponies, cattle, pigs and deer from 2001. Rare nightingales, turtle doves and butterflies returned, and wild white storks have bred there.</p></section>
+        <section class="section"><h3>Yellowstone</h3><span class="who">USA</span>
+          <p>Wolves returned in 1995. Their effects on elk, willows and rivers are real but smaller and more mixed than the popular story says.</p></section>
+      </div>
+    </section>
+    <section class="panel" id="projects" role="tabpanel" hidden>
+      <h2 class="part" id="projects-big">Projects</h2>
+      <p class="part-lede">Places where people brought land back to life. Visit, volunteer, learn.</p>
+      <ul class="jump"><li><a href="#projects-sadhana">Sadhana Forest</a></li><li><a href="#projects-more">More</a></li><li><a href="#projects-join">Taking part</a></li></ul>
+      <h2 class="part" id="projects-sadhana">Sadhana Forest</h2>
+      <div class="together"><h3>Auroville, Tamil Nadu</h3>
+        <p>In December 2003, Aviram and Yorit Rozin settled with their daughter on 70 acres of severely eroded land on the edge of Auroville. The native forest of this coast, tropical dry evergreen forest, had almost vanished.</p>
+        <p>They began with water. Volunteers dug trenches and small earth dams to stop the monsoon rain running off and let it sink in. Then they planted native trees from the forest that once grew there. The project reports that the water table rose by about six metres, from around 8 m deep to under 2 m, while it was falling in the area around.</p>
+        <p>It runs on volunteers, who live in huts, eat vegan food, and use compost toilets and solar power. Sister projects in Haiti and Kenya plant food-bearing trees with local families.</p></div>
+      <h2 class="part" id="projects-more">More</h2>
+      <div class="cards">
+        <section class="section"><h3>Auroville</h3><span class="who">Tamil Nadu, India</span>
+          <p>Founded in 1968 on a bare, eroded plateau. Its early settlers planted millions of trees, and places like Pitchandikulam Forest regrew the native forest.</p></section>
+        <section class="section"><h3>Instituto Terra</h3><span class="who">Minas Gerais, Brazil</span>
+          <p>Founded in 1998 by L&eacute;lia and Sebasti&atilde;o Salgado on a bare cattle ranch. Now Atlantic forest again, with springs and wildlife returned.</p></section>
+        <section class="section"><h3>Fazenda Olhos d&rsquo;&Aacute;gua</h3><span class="who">Bahia, Brazil</span>
+          <p>Ernst G&ouml;tsch&rsquo;s farm, reforested through syntropic farming. See <a href="food.html#agroforestry">Agroforestry</a>.</p></section>
+        <section class="section"><h3>Tarun Bharat Sangh</h3><span class="who">Rajasthan, India</span>
+          <p>Village earth dams that brought rivers back. See <a href="water.html#landscape-proof">Water</a>.</p></section>
+        <section class="section"><h3>Niger</h3><span class="who">Sahel</span>
+          <p>Farmer-managed natural regeneration on millions of hectares. See <a href="#forest">Reforestation</a>.</p></section>
+        <section class="section"><h3>Tamera</h3><span class="who">Alentejo, Portugal</span>
+          <p>A community that built a water retention landscape of lakes and terraces on dry, worn land.</p></section>
+      </div>
+      <h2 class="part" id="projects-join">Taking part</h2>
+      <div class="cards">
+        <section class="section"><h3>Volunteer</h3><span class="who">Weeks to months</span>
+          <p>Sadhana Forest and many others take volunteers. You learn more in a season of digging than a year of reading.</p></section>
+        <section class="section"><h3>Join locally</h3><span class="who">Weekends</span>
+          <p>Most regions have tree planting, river and wetland groups.</p></section>
+        <section class="section"><h3>Start one</h3><span class="who">Your own land</span>
+          <p>A neglected corner, a schoolyard, a stream bank. Begin with the principles here.</p></section>
+      </div>
+    </section>
+  </section>
+
+  <!-- opened by Sources and Readings at either end of the line -->
+  <section class="fw-extra" id="sources" hidden>
+    <h2 class="part">Sources</h2>
+    <h3 class="sub">Basics</h3>
+    <ul class="refs">
     <li><a href="https://www.unccd.int/resources/global-land-outlook" target="_blank" rel="noopener">Global Land Outlook</a>
       <span>UN Convention to Combat Desertification.</span></li>
     <li><a href="https://www.decadeonrestoration.org/" target="_blank" rel="noopener">UN Decade on Ecosystem Restoration</a>
       <span>2021&ndash;2030.</span></li>
     <li><a href="https://en.wikipedia.org/wiki/Land_degradation" target="_blank" rel="noopener">Land degradation</a>
       <span>Causes and extent.</span></li>
-  </ul>
-  </section>
-
-  <section class="panel" id="principles" role="tabpanel" hidden>
-  <h2 class="part" id="principles-big">Principles</h2>
-  <p class="part-lede">Restore toward what the place was, not toward what we would like it to be.</p>
-  <ul class="jump"><li><a href="#principles-succession">Succession</a></li><li><a href="#principles-rules">The rules</a></li><li><a href="#choosing">Choosing</a></li></ul>
-  <h2 class="part" id="principles-succession">Succession</h2>
-  <p class="part-lede">Bare ground heals in stages. Each one builds the soil and shade the next one needs.</p>
-  <div class="flow"><div class="node"><b>Pioneers</b>Weeds, grasses, nitrogen fixers</div><i></i><div class="node"><b>Shrubs</b>Thorny, fast, they shelter seedlings from sun and grazers</div><i></i><div class="node"><b>Young forest</b>Fast trees that live short lives</div><i></i><div class="node"><b>Mature forest</b>Slow, long-lived trees and a deep web of life</div></div>
-  <p class="part-lede">&ldquo;Weeds&rdquo; on damaged land are often the first stage of healing. Pulling them can set it back.</p>
-  <h2 class="part" id="principles-rules">The rules</h2>
-  <div class="cards">
-    <section class="section"><h3>Stop the harm</h3><span class="who">First</span>
-      <p>Fence out goats, stop fires, end the ploughing or spraying. Often that is most of the work.</p></section>
-    <section class="section"><h3>Water first</h3><span class="who">Then soil</span>
-      <p>Catch the rain where it falls, and the rest becomes possible.</p></section>
-    <section class="section"><h3>Know the reference</h3><span class="who">What belongs</span>
-      <p>Find what grew here: old maps, remnant patches, sacred groves, elders&rsquo; memories.</p></section>
-    <section class="section"><h3>Native and local</h3><span class="who">Seed</span>
-      <p>Plants that belong here feed the insects and birds that belong here.</p></section>
-    <section class="section"><h3>Help, then step back</h3><span class="who">Least effort</span>
-      <p>Do what nature cannot, and let it do what it can.</p></section>
-    <section class="section"><h3>With the people</h3><span class="who">Always</span>
-      <p>Land heals for good only when those who live on it gain from it and want it.</p></section>
-  </div>
-  <h2 class="part" id="choosing">Choosing</h2>
-  <p class="part-lede">Start with what is wrong, and what is still left.</p>
-  <div class="scroll"><table><thead><tr><th>The land</th><th>First</th><th>Then</th></tr></thead><tbody>
-    <tr><td>Bare, crusted, dry</td><td>Half-moons, zai pits, stone lines</td><td>Hardy pioneers, then trees</td></tr>
-    <tr><td>Gullies cutting in</td><td>Check dams, brush, swales above</td><td>Plant the banks</td></tr>
-    <tr><td>Cleared, with stumps and roots left</td><td>Protect and prune the regrowth (FMNR)</td><td>Fill gaps with native seed</td></tr>
-    <tr><td>Overgrazed pasture</td><td>Rest it, then graze in short bursts</td><td>Hedges, trees, ponds</td></tr>
-    <tr><td>Tired farmland</td><td>Cover crops, compost, no-till</td><td>Agroforestry or a return to forest</td></tr>
-    <tr><td>Drained wetland, straight stream</td><td>Block drains, add wood, welcome beavers</td><td>Plant banks, let it wander</td></tr>
-    <tr><td>Mined or poisoned</td><td>Test, contain, cap</td><td>Tolerant pioneers, slow remediation</td></tr>
-    <tr><td>Still wild</td><td>Protect it</td><td>Connect it to other wild land</td></tr>
-  </tbody></table></div>
-  <div class="together"><h3>Protect what is whole</h3>
-    <p>Restoring a forest takes decades to centuries. Keeping one standing costs almost nothing in comparison. Old forests, peat bogs and wetlands hold carbon and life that no planting can quickly replace.</p></div>
-  <h3 class="sub">Sources</h3>
-  <ul class="refs">
+    </ul>
+    <h3 class="sub">Principles</h3>
+    <ul class="refs">
     <li><a href="https://www.ser.org/page/SERStandards" target="_blank" rel="noopener">International Principles and Standards</a>
       <span>Society for Ecological Restoration.</span></li>
     <li><a href="https://en.wikipedia.org/wiki/Ecological_succession" target="_blank" rel="noopener">Ecological succession</a>
       <span>How life returns in stages.</span></li>
-  </ul>
-  </section>
-
-  <section class="panel" id="water" role="tabpanel" hidden>
-  <h2 class="part" id="water-big">Water first</h2>
-  <p class="part-lede">On dry, damaged land, nothing grows until the rain stays. These are the earthworks of restoration.</p>
-  <ul class="jump"><li><a href="#water-tools">The tools</a></li><li><a href="#water-proof">Who has done it</a></li></ul>
-  <h2 class="part" id="water-tools">The tools</h2>
-  <div class="cards">
-    <section class="section"><h3>Zai pits</h3><span class="who">Burkina Faso</span>
-      <p>Hand-dug holes, a hand&rsquo;s depth, with a scoop of manure. Termites tunnel in, rain soaks down, seeds sprout.</p></section>
-    <section class="section"><h3>Half-moons</h3><span class="who">The Sahel</span>
-      <p>Crescent banks open uphill, each catching water for a tree or a patch of grass.</p></section>
-    <section class="section"><h3>Trenches and bunds</h3><span class="who">Contour lines</span>
-      <p>Ditches and mounds across the slope. The heart of Sadhana Forest&rsquo;s work.</p></section>
-    <section class="section"><h3>Check dams</h3><span class="who">Gullies</span>
-      <p>Low stone or brush walls. Silt builds behind them, and the gully fills with soil.</p></section>
-  </div>
-  <p class="part-lede">More on each of these in <a href="water.html#landscape">Slow, Spread, Sink</a>.</p>
-  <h2 class="part" id="water-proof">Who has done it</h2>
-  <div class="cards">
-    <section class="section"><h3>Yacouba Sawadogo</h3><span class="who">Burkina Faso</span>
-      <p>Through the droughts of the 1980s, he improved the old zai pits and grew a forest on bare ground. Farmers came from across the region to learn.</p></section>
-    <section class="section"><h3>The Loess Plateau</h3><span class="who">China</span>
-      <p>From the mid 1990s, terraces, check dams and an end to free grazing across a vast eroded region. Incomes rose, and far less soil washed into the Yellow River.</p></section>
-  </div>
-  <h3 class="sub">Sources</h3>
-  <ul class="refs">
+    </ul>
+    <h3 class="sub">Water First</h3>
+    <ul class="refs">
     <li><a href="https://en.wikipedia.org/wiki/Za%C3%AF" target="_blank" rel="noopener">Za&iuml;</a>
       <span>The planting pits.</span></li>
     <li><a href="https://en.wikipedia.org/wiki/Yacouba_Sawadogo" target="_blank" rel="noopener">Yacouba Sawadogo</a>
       <span>&ldquo;The man who stopped the desert.&rdquo;</span></li>
     <li><a href="https://en.wikipedia.org/wiki/Loess_Plateau" target="_blank" rel="noopener">Loess Plateau</a>
       <span>Erosion and the restoration project.</span></li>
-  </ul>
-  </section>
-
-  <section class="panel" id="forest" role="tabpanel" hidden>
-  <h2 class="part" id="forest-big">Reforestation</h2>
-  <p class="part-lede">Bringing back forest. Planting is only one way, and often not the best.</p>
-  <ul class="jump"><li><a href="#forest-ways">The ways</a></li><li><a href="#forest-honest">An honest look</a></li><li><a href="#forest-yard">At home</a></li></ul>
-  <h2 class="part" id="forest-ways">The ways</h2>
-  <div class="scroll"><table><thead><tr><th>Way</th><th>How</th><th>Cost</th><th>Best where</th></tr></thead><tbody>
-    <tr><td>Natural regeneration</td><td>Stop the harm, let forest return alone</td><td>Lowest</td><td>Seed sources nearby</td></tr>
-    <tr><td>Farmer-managed (FMNR)</td><td>Protect living stumps and roots, prune the best shoots into trees</td><td>Very low</td><td>Cleared land with roots still alive</td></tr>
-    <tr><td>Direct seeding</td><td>Sow tree seed, often in seed balls of clay and compost</td><td>Low</td><td>Large areas, good seed, rains to follow</td></tr>
-    <tr><td>Nucleation</td><td>Plant small islands of trees; birds and wind fill between</td><td>Medium</td><td>Big, bare areas</td></tr>
-    <tr><td>Nursery planting</td><td>Raise native seedlings, plant, water, protect</td><td>Higher</td><td>Where nothing is left, as at Sadhana Forest</td></tr>
-    <tr><td>Miyawaki</td><td>Very dense planting of many native species on rich soil</td><td>Highest</td><td>Small urban plots</td></tr>
-  </tbody></table></div>
-  <div class="together"><h3>Farmer-managed natural regeneration</h3>
-    <p>In Niger in the 1980s, Tony Rinaudo noticed that the &ldquo;bushes&rdquo; in cleared fields were living tree stumps. Farmers began protecting and pruning them instead of cutting them back. It spread farmer to farmer, and is estimated to have brought back trees on around 5 million hectares in Niger alone, with better harvests and firewood.</p></div>
-  <h2 class="part" id="forest-honest">An honest look</h2>
-  <div class="together"><h3>Trees are not the same as forest</h3>
-    <p>Mass planting campaigns often count trees put in the ground, not trees alive ten years later, and many die. Rows of one fast species can dry the land and help little wildlife. Grasslands and savannas are not failed forests and should not be planted over.</p>
-    <p>The Great Green Wall across Africa aimed at 100 million hectares by 2030. A 2020 UN report found about 4% done in its core zones. Much of the real success has come from local farmers doing FMNR and zai, more than from planting drives.</p>
-    <p>Miyawaki forests are popular in cities, and grow thick fast. Claims that they grow ten times faster and are thirty times denser than natural forest are not well supported, and they are costly.</p></div>
-  <h2 class="part" id="forest-yard">At home</h2>
-  <div class="cards">
-    <section class="section"><h3>Collect seed</h3><span class="who">Autumn</span>
-      <p>From local native trees. Learn when each ripens.</p></section>
-    <section class="section"><h3>A tree nursery</h3><span class="who">A season</span>
-      <p>Pots, shade cloth and water. Give the seedlings away.</p></section>
-    <section class="section"><h3>Leave a corner</h3><span class="who">Years</span>
-      <p>Stop mowing one patch, and watch what comes.</p></section>
-  </div>
-  <h3 class="sub">Sources</h3>
-  <ul class="refs">
+    </ul>
+    <h3 class="sub">Reforestation</h3>
+    <ul class="refs">
     <li><a href="https://en.wikipedia.org/wiki/Farmer-managed_natural_regeneration" target="_blank" rel="noopener">Farmer-managed natural regeneration</a>
       <span>Tony Rinaudo and the Niger story.</span></li>
     <li><a href="https://www.unccd.int/resources/unccd-library/africas-great-green-wall-officially-4-and-unofficially-18-complete" target="_blank" rel="noopener">Great Green Wall status</a>
@@ -186,162 +314,41 @@
       <span>The method and its origins.</span></li>
     <li><a href="https://en.wikipedia.org/wiki/Reforestation" target="_blank" rel="noopener">Reforestation</a>
       <span>Methods and debates.</span></li>
-  </ul>
-  </section>
-
-  <section class="panel" id="soil" role="tabpanel" hidden>
-  <h2 class="part" id="soil-big">Soil</h2>
-  <p class="part-lede">A centimetre of topsoil can take centuries to form by itself. With help, it builds in years.</p>
-  <ul class="jump"><li><a href="#soil-build">Building it back</a></li><li><a href="#soil-poison">Poisoned ground</a></li></ul>
-  <h2 class="part" id="soil-build">Building it back</h2>
-  <div class="cards">
-    <section class="section"><h3>Cover</h3><span class="who">Mulch, cover crops</span>
-      <p>Anything to shade and shield the ground, even cut brush.</p></section>
-    <section class="section"><h3>Roots</h3><span class="who">Deep and many</span>
-      <p>Deep-rooted grasses and legumes push carbon down and break hardpan.</p></section>
-    <section class="section"><h3>Life</h3><span class="who">Fungi, worms</span>
-      <p>Compost and forest leaf litter bring back the soil&rsquo;s workers.</p></section>
-    <section class="section"><h3>Biochar</h3><span class="who">Charcoal for soil</span>
-      <p>Charged with compost first, it holds water and nutrients for a very long time. Results vary with soil.</p></section>
-  </div>
-  <h2 class="part" id="soil-poison">Poisoned ground</h2>
-  <p class="part-lede">Mines, factories, old orchards, roadsides and dumps can leave lead, arsenic, oil and worse.</p>
-  <div class="scroll"><table><thead><tr><th>Way</th><th>How</th><th>Honest note</th></tr></thead><tbody>
-    <tr><td>Test</td><td>Send samples to a lab</td><td>Always first</td></tr>
-    <tr><td>Contain</td><td>Cap with clean soil, raised beds, plant cover</td><td>The most reliable way to stay safe</td></tr>
-    <tr><td>Plants (phytoremediation)</td><td>Some plants take up or break down poisons</td><td>Slow, and the plants must be removed safely</td></tr>
-    <tr><td>Fungi (mycoremediation)</td><td>Mushrooms break down oil and some chemicals</td><td>Promising, still mostly trials</td></tr>
-    <tr><td>Bind</td><td>Compost, lime and phosphate lock metals in place</td><td>Lowers what plants and people take in</td></tr>
-  </tbody></table></div>
-  <div class="together"><h3>Safety</h3>
-    <p>Do not grow food on land you have not tested if it was once industrial, mined or beside a busy road. Wear gloves and a mask when digging such soil, and keep children from playing in it. Seriously poisoned sites need professionals.</p></div>
-  <h3 class="sub">Sources</h3>
-  <ul class="refs">
+    </ul>
+    <h3 class="sub">Soil</h3>
+    <ul class="refs">
     <li><a href="https://en.wikipedia.org/wiki/Phytoremediation" target="_blank" rel="noopener">Phytoremediation</a>
       <span>Cleaning soil with plants.</span></li>
     <li><a href="https://en.wikipedia.org/wiki/Mycoremediation" target="_blank" rel="noopener">Mycoremediation</a>
       <span>Cleaning soil with fungi.</span></li>
     <li><a href="https://en.wikipedia.org/wiki/Biochar" target="_blank" rel="noopener">Biochar</a>
       <span>What it is and what it does.</span></li>
-  </ul>
-  </section>
-
-  <section class="panel" id="grazing" role="tabpanel" hidden>
-  <h2 class="part" id="grazing-big">Grazing</h2>
-  <p class="part-lede">Grasslands grew up with great herds that moved. Animals can heal land as well as harm it; it depends how they move.</p>
-  <ul class="jump"><li><a href="#grazing-how">How it works</a></li><li><a href="#grazing-honest">An honest look</a></li></ul>
-  <h2 class="part" id="grazing-how">How it works</h2>
-  <div class="flow"><div class="node"><b>Bunch</b>Many animals on a small area</div><i></i><div class="node"><b>Graze briefly</b>A day or a few</div><i></i><div class="node"><b>Move on</b>Trampled grass and dung feed the soil</div><i></i><div class="node"><b>Rest</b>Weeks or months for roots to regrow</div></div>
-  <h2 class="part" id="grazing-honest">An honest look</h2>
-  <div class="together"><h3>Contested</h3>
-    <p>Allan Savory&rsquo;s holistic planned grazing claims to reverse desertification and store vast carbon. Reviews of controlled trials have not found it reliably better than other well-run grazing, and the largest carbon claims are not supported.</p>
-    <p>What is well supported: rest heals overgrazed land, and fewer animals, moved more often, usually do better than many left in place. Some damaged land is best with no grazing at all for a while.</p></div>
-  <h3 class="sub">Sources</h3>
-  <ul class="refs">
+    </ul>
+    <h3 class="sub">Grazing</h3>
+    <ul class="refs">
     <li><a href="https://en.wikipedia.org/wiki/Holistic_management_(agriculture)" target="_blank" rel="noopener">Holistic management</a>
       <span>The method and its critics.</span></li>
     <li><a href="https://en.wikipedia.org/wiki/Rotational_grazing" target="_blank" rel="noopener">Rotational grazing</a>
       <span>Methods and evidence.</span></li>
-  </ul>
-  </section>
-
-  <section class="panel" id="rivers" role="tabpanel" hidden>
-  <h2 class="part" id="rivers-big">Rivers and wetlands</h2>
-  <p class="part-lede">We straightened rivers and drained marshes to move water away fast. Healing them is slowing it down again.</p>
-  <ul class="jump"><li><a href="#rivers-ways">The ways</a></li><li><a href="#rivers-beaver">Beavers</a></li><li><a href="#rivers-yard">At home</a></li></ul>
-  <h2 class="part" id="rivers-ways">The ways</h2>
-  <div class="cards">
-    <section class="section"><h3>Bank buffers</h3><span class="who">Trees and long grass</span>
-      <p>A strip along the water filters farm runoff, shades and cools the stream, holds the banks.</p></section>
-    <section class="section"><h3>Wood in the water</h3><span class="who">Fallen trees</span>
-      <p>Logs make pools, slow floods and shelter fish.</p></section>
-    <section class="section"><h3>Re-meander</h3><span class="who">Let it bend</span>
-      <p>A stream given room wanders back into curves and floods its meadows gently.</p></section>
-    <section class="section"><h3>Re-wet</h3><span class="who">Block the drains</span>
-      <p>Filling ditches lets bogs and marshes return, and stores carbon.</p></section>
-  </div>
-  <h2 class="part" id="rivers-beaver">Beavers</h2>
-  <div class="together"><h3>Nature&rsquo;s engineers</h3>
-    <p>Beaver dams spread water across valleys, raise the water table, trap silt and build wetlands that resist drought and fire. Where beavers cannot yet live, people build beaver dam analogues: rows of posts woven with willow. At Bridge Creek in Oregon, these brought a cut-down stream back toward its floodplain, and beavers moved in.</p></div>
-  <h2 class="part" id="rivers-yard">At home</h2>
-  <p class="part-lede">Leave a wide, unmown edge along any ditch or stream, plant native willow and alder, and let fallen wood lie.</p>
-  <div class="together"><h3>Safety</h3>
-    <p>Work in streams usually needs a permit. Changes can flood neighbours upstream or starve those downstream. Get advice first.</p></div>
-  <h3 class="sub">Sources</h3>
-  <ul class="refs">
+    </ul>
+    <h3 class="sub">Rivers and Wetlands</h3>
+    <ul class="refs">
     <li><a href="https://en.wikipedia.org/wiki/Beaver_dam_analog" target="_blank" rel="noopener">Beaver dam analog</a>
       <span>How they are built and used.</span></li>
     <li><a href="https://en.wikipedia.org/wiki/Riparian_buffer" target="_blank" rel="noopener">Riparian buffer</a>
       <span>Planted strips along water.</span></li>
     <li><a href="https://en.wikipedia.org/wiki/Wetland_conservation" target="_blank" rel="noopener">Wetland conservation</a>
       <span>Why wetlands matter.</span></li>
-  </ul>
-  </section>
-
-  <section class="panel" id="rewilding" role="tabpanel" hidden>
-  <h2 class="part" id="rewilding-big">Rewilding</h2>
-  <p class="part-lede">Stepping back on a large scale, and bringing back the animals that shape the land.</p>
-  <ul class="jump"><li><a href="#rewilding-how">How it works</a></li><li><a href="#rewilding-proof">Who has done it</a></li></ul>
-  <h2 class="part" id="rewilding-how">How it works</h2>
-  <div class="cards">
-    <section class="section"><h3>Space</h3><span class="who">Core areas</span>
-      <p>Large enough for natural processes to run.</p></section>
-    <section class="section"><h3>Corridors</h3><span class="who">Connection</span>
-      <p>Hedges, rivers and wild strips link one place to the next.</p></section>
-    <section class="section"><h3>Key species</h3><span class="who">Grazers, beavers, predators</span>
-      <p>Animals whose habits shape everything else, brought back where they once lived.</p></section>
-  </div>
-  <h2 class="part" id="rewilding-proof">Who has done it</h2>
-  <div class="cards">
-    <section class="section"><h3>Knepp</h3><span class="who">Sussex, England</span>
-      <p>A struggling 3,500-acre farm turned over to free-roaming ponies, cattle, pigs and deer from 2001. Rare nightingales, turtle doves and butterflies returned, and wild white storks have bred there.</p></section>
-    <section class="section"><h3>Yellowstone</h3><span class="who">USA</span>
-      <p>Wolves returned in 1995. Their effects on elk, willows and rivers are real but smaller and more mixed than the popular story says.</p></section>
-  </div>
-  <h3 class="sub">Sources</h3>
-  <ul class="refs">
+    </ul>
+    <h3 class="sub">Rewilding</h3>
+    <ul class="refs">
     <li><a href="https://knepp.co.uk/" target="_blank" rel="noopener">Knepp</a>
       <span>The Knepp Estate.</span></li>
     <li><a href="https://en.wikipedia.org/wiki/Rewilding_(conservation_biology)" target="_blank" rel="noopener">Rewilding</a>
       <span>Ideas and examples.</span></li>
-  </ul>
-  </section>
-
-  <section class="panel" id="projects" role="tabpanel" hidden>
-  <h2 class="part" id="projects-big">Projects</h2>
-  <p class="part-lede">Places where people brought land back to life. Visit, volunteer, learn.</p>
-  <ul class="jump"><li><a href="#projects-sadhana">Sadhana Forest</a></li><li><a href="#projects-more">More</a></li><li><a href="#projects-join">Taking part</a></li></ul>
-  <h2 class="part" id="projects-sadhana">Sadhana Forest</h2>
-  <div class="together"><h3>Auroville, Tamil Nadu</h3>
-    <p>In December 2003, Aviram and Yorit Rozin settled with their daughter on 70 acres of severely eroded land on the edge of Auroville. The native forest of this coast, tropical dry evergreen forest, had almost vanished.</p>
-    <p>They began with water. Volunteers dug trenches and small earth dams to stop the monsoon rain running off and let it sink in. Then they planted native trees from the forest that once grew there. The project reports that the water table rose by about six metres, from around 8 m deep to under 2 m, while it was falling in the area around.</p>
-    <p>It runs on volunteers, who live in huts, eat vegan food, and use compost toilets and solar power. Sister projects in Haiti and Kenya plant food-bearing trees with local families.</p></div>
-  <h2 class="part" id="projects-more">More</h2>
-  <div class="cards">
-    <section class="section"><h3>Auroville</h3><span class="who">Tamil Nadu, India</span>
-      <p>Founded in 1968 on a bare, eroded plateau. Its early settlers planted millions of trees, and places like Pitchandikulam Forest regrew the native forest.</p></section>
-    <section class="section"><h3>Instituto Terra</h3><span class="who">Minas Gerais, Brazil</span>
-      <p>Founded in 1998 by L&eacute;lia and Sebasti&atilde;o Salgado on a bare cattle ranch. Now Atlantic forest again, with springs and wildlife returned.</p></section>
-    <section class="section"><h3>Fazenda Olhos d&rsquo;&Aacute;gua</h3><span class="who">Bahia, Brazil</span>
-      <p>Ernst G&ouml;tsch&rsquo;s farm, reforested through syntropic farming. See <a href="food.html#agroforestry">Agroforestry</a>.</p></section>
-    <section class="section"><h3>Tarun Bharat Sangh</h3><span class="who">Rajasthan, India</span>
-      <p>Village earth dams that brought rivers back. See <a href="water.html#landscape-proof">Water</a>.</p></section>
-    <section class="section"><h3>Niger</h3><span class="who">Sahel</span>
-      <p>Farmer-managed natural regeneration on millions of hectares. See <a href="#forest">Reforestation</a>.</p></section>
-    <section class="section"><h3>Tamera</h3><span class="who">Alentejo, Portugal</span>
-      <p>A community that built a water retention landscape of lakes and terraces on dry, worn land.</p></section>
-  </div>
-  <h2 class="part" id="projects-join">Taking part</h2>
-  <div class="cards">
-    <section class="section"><h3>Volunteer</h3><span class="who">Weeks to months</span>
-      <p>Sadhana Forest and many others take volunteers. You learn more in a season of digging than a year of reading.</p></section>
-    <section class="section"><h3>Join locally</h3><span class="who">Weekends</span>
-      <p>Most regions have tree planting, river and wetland groups.</p></section>
-    <section class="section"><h3>Start one</h3><span class="who">Your own land</span>
-      <p>A neglected corner, a schoolyard, a stream bank. Begin with the principles here.</p></section>
-  </div>
-  <h3 class="sub">Sources</h3>
-  <ul class="refs">
+    </ul>
+    <h3 class="sub">Projects</h3>
+    <ul class="refs">
     <li><a href="https://sadhanaforest.org/" target="_blank" rel="noopener">Sadhana Forest</a>
       <span>India, Haiti and Kenya.</span></li>
     <li><a href="https://sadhanaforest.org/auroville/" target="_blank" rel="noopener">Sadhana Forest Auroville</a>
@@ -352,10 +359,23 @@
       <span>Brazil.</span></li>
     <li><a href="https://www.tamera.org/" target="_blank" rel="noopener">Tamera</a>
       <span>Portugal.</span></li>
-  </ul>
+    </ul>
+  </section>
+  <section class="fw-extra" id="further-reading" hidden>
+    <h2 class="part">Readings</h2>
+    <ul class="refs">
+      <li><a href="https://openlibrary.org/works/OL22684164W" target="_blank" rel="noopener"><em>Water for Every Farm</em></a>
+        <span>P. A. Yeomans. The Keyline plan: shaping land to keep its water.</span></li>
+      <li><a href="https://openlibrary.org/works/OL20171211W" target="_blank" rel="noopener"><em>Dirt to Soil</em></a>
+        <span>Gabe Brown, 2018. One family&rsquo;s farm brought back to life.</span></li>
+      <li><a href="https://openlibrary.org/works/OL1971019W" target="_blank" rel="noopener"><em>Holistic Management</em></a>
+        <span>Allan Savory, 1988. Planned grazing, and deciding for the whole.</span></li>
+      <li><a href="https://openlibrary.org/works/OL18022184W" target="_blank" rel="noopener"><em>Feral</em></a>
+        <span>George Monbiot, 2013. The case for rewilding.</span></li>
+    </ul>
   </section>
 </main>
 <footer class="wrap"><a href="../index.html" aria-label="Back to home">&larr; <svg class="sun-mark" viewBox="0 0 20 20" width="1em" height="1em" aria-hidden="true" style="width:2.2em;height:2.2em;vertical-align:-.75em;overflow:visible"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="10" cy="10" r="2.6" fill="currentColor"/></svg></a></footer>
-<script src="../self-work/body/tabs.js"></script>
+<script src="../self-work/body/fw-tabs.js"></script>
 </body>
 </html>

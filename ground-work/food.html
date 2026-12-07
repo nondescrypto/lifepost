@@ -7,11 +7,11 @@
 <link rel="stylesheet" href="../infra/subpage.css?v=6">
 <script src="../infra/nav.js?v=55" defer></script>
 <link rel="stylesheet" href="../self-work/body/body.css">
+<link rel="stylesheet" href="../self-work/body/fw.css">
 <style>
   .jump{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;margin:0;padding:0}
   .jump a{text-decoration:none;border-bottom:1px solid var(--hair)}.jump a:hover{border-color:var(--accent)}
   @media (max-width:700px){.tabs{position:static}.tabs button{padding:9px 12px;letter-spacing:.12em}}   /* too many rows to keep on screen */
-  .tabs .group{flex-basis:100%;text-align:center;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;opacity:.6;margin-top:6px}   /* the basics sit above the concepts */
   .cards + .cards,.cards + .flow,.together + .cards,.scroll + .flow{margin-top:20px}
   .calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px;border:1px solid var(--accent);padding:22px;align-items:end}
   .calc label{font-size:.8rem;opacity:.9}
@@ -27,39 +27,353 @@
   <p class="lede">Permaculture, and many ways to grow a great deal of food without growing one thing.</p>
 </header>
 <main class="wrap">
-  <div class="tabs" role="tablist" aria-label="Food">
-    <button type="button" role="tab" data-view="basics" aria-controls="basics">Basics</button>
-    <button type="button" role="tab" data-view="design" aria-controls="design">Design Principles</button>
-    <span class="group" role="presentation">Concepts</span>
-    <button type="button" role="tab" data-view="forest" aria-controls="forest">Food Forests</button>
-    <button type="button" role="tab" data-view="permaculture" aria-controls="permaculture">Permaculture</button>
-    <button type="button" role="tab" data-view="market" aria-controls="market">Market Garden</button>
-    <button type="button" role="tab" data-view="agroforestry" aria-controls="agroforestry">Agroforestry</button>
-    <button type="button" role="tab" data-view="animals" aria-controls="animals">Natural Helpers</button>
-    <button type="button" role="tab" data-view="seeds" aria-controls="seeds">Seeds</button>
+  <div class="fw-tabs fw-line" aria-label="Food">
+    <button type="button" class="fw-side" data-extra="sources" aria-pressed="false">Sources</button>
+    <div class="fw-mid" role="tablist" aria-label="Food">
+      <button type="button" role="tab" data-fw="basics" aria-controls="basics">Basics</button>
+      <button type="button" role="tab" data-fw="design" aria-controls="design">Design Principles</button>
+      <button type="button" role="tab" data-fw="concepts" aria-controls="concepts">Concepts</button>
+    </div>
+    <button type="button" class="fw-side" data-extra="further-reading" aria-pressed="false">Readings</button>
   </div>
 
-  <section class="panel" id="basics" role="tabpanel">
-  <h2 class="part" id="basics-big">The big picture</h2>
-  <p class="part-lede">A field of one crop is simple to plant, spray and harvest by machine. It is also fragile, hungry for inputs, and empty of life. Nature never grows that way.</p>
-  <ul class="jump"><li><a href="#basics-mono">Why not one crop</a></li><li><a href="#basics-perma">Permaculture</a></li><li><a href="#basics-honest">An honest look</a></li></ul>
-  <h2 class="part" id="basics-mono">Why not one crop</h2>
-  <div class="cards">
-    <section class="section"><h3>Pests</h3><span class="who">A feast laid out</span>
-      <p>A pest that likes the crop finds endless food and nothing hunting it.</p></section>
-    <section class="section"><h3>Soil</h3><span class="who">Bare and tired</span>
-      <p>The same roots take the same things each year, and bare ground washes and blows away.</p></section>
-    <section class="section"><h3>Risk</h3><span class="who">One bad year</span>
-      <p>One disease or one drought, and everything fails at once.</p></section>
-  </div>
-  <h2 class="part" id="basics-perma">Permaculture</h2>
-  <p class="part-lede">Most of this page grows from permaculture: a way of designing, not a list of techniques. Its ethics, its principles and a guide to starting are on the <a href="#permaculture">Permaculture</a> tab.</p>
-  <h2 class="part" id="basics-honest">An honest look</h2>
-  <div class="together"><h3>Does it feed people?</h3>
-    <p>On average, organic farms yield about a fifth less than conventional ones, according to a 2015 analysis of over a hundred studies. But the gap fell to under a tenth on farms that grew several crops together and rotated them. A 2020 review of over five thousand studies found that diverse farms kept their yields while gaining wildlife, pollinators, pest control, soil health and clean water.</p>
-    <p>Permaculture itself has been studied far less than its ideas suggest. Many claims are stories from good farms. The parts that are well tested, such as cover crops, mixed planting, trees on farms and building soil, are on this page.</p></div>
-  <h3 class="sub">Sources</h3>
-  <ul class="refs">
+  <section class="fw" id="basics" role="tabpanel">
+    <h2 class="part" id="basics-big">The big picture</h2>
+    <p class="part-lede">A field of one crop is simple to plant, spray and harvest by machine. It is also fragile, hungry for inputs, and empty of life. Nature never grows that way.</p>
+    <ul class="jump"><li><a href="#basics-mono">Why not one crop</a></li><li><a href="#basics-perma">Permaculture</a></li><li><a href="#basics-honest">An honest look</a></li></ul>
+    <h2 class="part" id="basics-mono">Why not one crop</h2>
+    <div class="cards">
+      <section class="section"><h3>Pests</h3><span class="who">A feast laid out</span>
+        <p>A pest that likes the crop finds endless food and nothing hunting it.</p></section>
+      <section class="section"><h3>Soil</h3><span class="who">Bare and tired</span>
+        <p>The same roots take the same things each year, and bare ground washes and blows away.</p></section>
+      <section class="section"><h3>Risk</h3><span class="who">One bad year</span>
+        <p>One disease or one drought, and everything fails at once.</p></section>
+    </div>
+    <h2 class="part" id="basics-perma">Permaculture</h2>
+    <p class="part-lede">Most of this page grows from permaculture: a way of designing, not a list of techniques. Its ethics, its principles and a guide to starting are on the <a href="#permaculture">Permaculture</a> tab.</p>
+    <h2 class="part" id="basics-honest">An honest look</h2>
+    <div class="together"><h3>Does it feed people?</h3>
+      <p>On average, organic farms yield about a fifth less than conventional ones, according to a 2015 analysis of over a hundred studies. But the gap fell to under a tenth on farms that grew several crops together and rotated them. A 2020 review of over five thousand studies found that diverse farms kept their yields while gaining wildlife, pollinators, pest control, soil health and clean water.</p>
+      <p>Permaculture itself has been studied far less than its ideas suggest. Many claims are stories from good farms. The parts that are well tested, such as cover crops, mixed planting, trees on farms and building soil, are on this page.</p></div>
+  </section>
+
+  <section class="fw" id="design" role="tabpanel" hidden>
+    <h2 class="part" id="design-big">Design principles</h2>
+    <p class="part-lede">Put each thing where it does the most good, closest to where you need it, and build the soil it all grows in.</p>
+    <ul class="jump"><li><a href="#design-zones">Zones</a></li><li><a href="#design-sectors">Sectors</a></li><li><a href="#design-steps">The steps</a></li><li><a href="#soil">Soil</a></li></ul>
+    <h2 class="part" id="design-zones">Zones</h2>
+    <p class="part-lede">Rings out from the house, by how often you visit.</p>
+    <div class="scroll"><table><thead><tr><th>Zone</th><th>What</th><th>Visited</th></tr></thead><tbody>
+      <tr><td>0</td><td>The house</td><td>Always</td></tr>
+      <tr><td>1</td><td>Herbs, salads, seedlings, compost</td><td>Many times a day</td></tr>
+      <tr><td>2</td><td>Vegetable beds, small fruit, chickens</td><td>Daily</td></tr>
+      <tr><td>3</td><td>Orchard, main crops, larger animals</td><td>Weekly</td></tr>
+      <tr><td>4</td><td>Woodland, pasture, foraging</td><td>Seasonally</td></tr>
+      <tr><td>5</td><td>Wild, left alone</td><td>To learn</td></tr>
+    </tbody></table></div>
+    <h2 class="part" id="design-sectors">Sectors</h2>
+    <p class="part-lede">What comes onto the land from outside, and from which way.</p>
+    <div class="cards four">
+      <section class="section"><h3>Sun</h3><span class="who">Summer and winter arcs</span>
+        <p>Tall plants to the shady side, so they do not shade the short ones.</p></section>
+      <section class="section"><h3>Wind</h3><span class="who">Cold, hot, salty</span>
+        <p>A hedge or tree belt where the worst wind comes from.</p></section>
+      <section class="section"><h3>Water</h3><span class="who">Rain, runoff, flood</span>
+        <p>See <a href="water.html#landscape">Slow, Spread, Sink</a>.</p></section>
+      <section class="section"><h3>Fire, noise, views</h3><span class="who">And neighbours</span>
+        <p>A green, watered zone toward fire, screens toward noise.</p></section>
+    </div>
+    <h2 class="part" id="design-steps">The steps</h2>
+    <div class="flow"><div class="node"><b>Observe</b>A full year if you can</div><i></i><div class="node"><b>Map</b>Slope, water, sun, soil, what grows wild</div><i></i><div class="node"><b>Water first</b>Then access, then structures, then plants</div><i></i><div class="node"><b>Start small</b>Near the door, and do it well</div><i></i><div class="node"><b>Adjust</b>The land tells you what worked</div></div>
+    <h2 class="part" id="soil">Soil</h2>
+    <p class="part-lede">Feed the soil, and the soil feeds the plants. A spoonful of good soil holds more living things than there are people on Earth.</p>
+    <ul class="jump"><li><a href="#soil-how">How soil works</a></li><li><a href="#soil-rules">The rules</a></li><li><a href="#soil-yard">At home</a></li></ul>
+    <h2 class="part" id="soil-how">How soil works</h2>
+    <p class="part-lede">Plants trade sugar for nutrients. Roots feed fungi and bacteria; they bring back minerals and water.</p>
+    <div class="flow"><div class="node"><b>Sun</b>Leaves make sugar</div><i></i><div class="node"><b>Roots</b>Leak up to a third of it into the soil</div><i></i><div class="node"><b>Fungi and bacteria</b>Feed on it, and fetch minerals and water</div><i></i><div class="node"><b>Crumb</b>Their glues build soil that holds air and water</div></div>
+    <h2 class="part" id="soil-rules">The rules</h2>
+    <div class="cards four">
+      <section class="section"><h3>Keep it covered</h3><span class="who">Mulch, plants</span>
+        <p>Bare soil bakes, crusts and washes away.</p></section>
+      <section class="section"><h3>Keep roots in it</h3><span class="who">Cover crops</span>
+        <p>Something growing all year: rye, clover, vetch, beans, radish.</p></section>
+      <section class="section"><h3>Disturb it less</h3><span class="who">No-dig</span>
+        <p>Digging breaks the fungi and burns the carbon. Add compost on top instead.</p></section>
+      <section class="section"><h3>Feed it</h3><span class="who">Compost, manure</span>
+        <p>Return everything that left: scraps, leaves, manure, ash.</p></section>
+    </div>
+    <h2 class="part" id="soil-yard">At home</h2>
+    <div class="cards">
+      <section class="section"><h3>A compost heap</h3><span class="who">Today</span>
+        <p>Two parts brown (leaves, straw, card) to one part green (scraps, grass). Damp as a wrung sponge.</p></section>
+      <section class="section"><h3>A no-dig bed</h3><span class="who">An afternoon</span>
+        <p>Cardboard on the grass, 10&ndash;15 cm of compost on top, plant straight in.</p></section>
+      <section class="section"><h3>Worms</h3><span class="who">A weekend</span>
+        <p>A worm bin turns kitchen scraps into the richest compost of all.</p></section>
+    </div>
+    <div class="together"><h3>Safety</h3>
+      <p>Test old town and roadside soil for lead before growing food. Wear gloves with manure and compost, and a mask when it is dusty. Ask whether bought manure, straw or hay was treated with persistent weedkillers, which survive composting and kill beans and tomatoes.</p></div>
+  </section>
+
+  <section class="fw" id="concepts" role="tabpanel" hidden>
+    <div class="tabs" role="tablist" aria-label="Concepts">
+      <button type="button" role="tab" data-view="forest" aria-controls="forest">Food Forests</button>
+      <button type="button" role="tab" data-view="permaculture" aria-controls="permaculture">Permaculture</button>
+      <button type="button" role="tab" data-view="market" aria-controls="market">Market Garden</button>
+      <button type="button" role="tab" data-view="agroforestry" aria-controls="agroforestry">Agroforestry</button>
+      <button type="button" role="tab" data-view="animals" aria-controls="animals">Natural Helpers</button>
+      <button type="button" role="tab" data-view="seeds" aria-controls="seeds">Seeds</button>
+    </div>
+    <section class="panel" id="forest" role="tabpanel">
+      <h2 class="part" id="forest-big">Food forests</h2>
+      <p class="part-lede">A garden built like a young woodland edge, where almost everything is edible or useful, and most of it comes back every year.</p>
+      <ul class="jump"><li><a href="#forest-layers">The layers</a></li><li><a href="#forest-build">What it takes</a></li><li><a href="#forest-proof">Who has done it</a></li><li><a href="#forest-yard">At home</a></li></ul>
+      <h2 class="part" id="forest-layers">The layers</h2>
+      <p class="part-lede">Seven, as Robert Hart described them in England in the 1980s. Tropical home gardens in Kerala and Java have grown this way for centuries.</p>
+      <div class="scroll"><table><thead><tr><th>Layer</th><th>Temperate</th><th>Tropical</th></tr></thead><tbody>
+        <tr><td>Canopy</td><td>Walnut, chestnut, tall apple</td><td>Coconut, jackfruit, mango</td></tr>
+        <tr><td>Low tree</td><td>Dwarf fruit, hazel</td><td>Citrus, guava, moringa</td></tr>
+        <tr><td>Shrub</td><td>Currants, blueberry</td><td>Coffee, banana, papaya</td></tr>
+        <tr><td>Herb</td><td>Comfrey, rhubarb, mint</td><td>Lemongrass, ginger, turmeric</td></tr>
+        <tr><td>Ground cover</td><td>Strawberry, clover</td><td>Sweet potato</td></tr>
+        <tr><td>Root</td><td>Garlic, Jerusalem artichoke</td><td>Cassava, taro, yam</td></tr>
+        <tr><td>Climber</td><td>Grape, kiwi, hops</td><td>Passion fruit, pepper, vanilla</td></tr>
+      </tbody></table></div>
+      <h2 class="part" id="forest-build">What it takes</h2>
+      <div class="flow"><div class="node"><b>Year 0</b>Water and earthworks, sheet mulch</div><i></i><div class="node"><b>Year 1</b>Trees, with fast nitrogen fixers and support plants between</div><i></i><div class="node"><b>Years 2&ndash;5</b>Fill the shrub and ground layers. Chop and drop the fast plants as mulch</div><i></i><div class="node"><b>Years 5&ndash;10</b>Fruit comes in, work falls to harvest and pruning</div></div>
+      <h2 class="part" id="forest-proof">Who has done it</h2>
+      <div class="cards">
+        <section class="section"><h3>Martin Crawford</h3><span class="who">Devon, England</span>
+          <p>A forest garden of about 2 acres planted from 1994, with hundreds of species, studied and open to visitors.</p></section>
+        <section class="section"><h3>Beacon Food Forest</h3><span class="who">Seattle, USA</span>
+          <p>A public food forest on city land, where anyone may pick.</p></section>
+        <section class="section"><h3>Home gardens</h3><span class="who">Kerala, Sri Lanka, Java</span>
+          <p>Small family plots holding dozens of species, feeding families for generations.</p></section>
+      </div>
+      <h2 class="part" id="forest-yard">At home</h2>
+      <div class="cards">
+        <section class="section"><h3>A guild</h3><span class="who">A weekend</span>
+          <p>One fruit tree, with comfrey, a nitrogen fixer, bulbs and flowers round it. See <a href="#poly">Polycultures</a>.</p></section>
+        <section class="section"><h3>A hedge you eat</h3><span class="who">A season</span>
+          <p>Hazel, elder, rose, currant and plum along a fence.</p></section>
+        <section class="section"><h3>The whole yard</h3><span class="who">Years</span>
+          <p>Grows into itself. Plan the canopy trees first, they shape everything else.</p></section>
+      </div>
+    </section>
+    <section class="panel" id="permaculture" role="tabpanel" hidden>
+      <h2 class="part" id="permaculture-big">Permaculture</h2>
+      <p class="part-lede">Coined by Bill Mollison and David Holmgren in Tasmania in the 1970s: permanent agriculture, then permanent culture. A way of designing whole places so that each part feeds the others. Polycultures, guilds and food forests are its working tools.</p>
+      <ul class="jump"><li><a href="#perma-ethics">The ethics</a></li><li><a href="#perma-principles">The principles</a></li><li><a href="#perma-guide">A guide</a></li><li><a href="#poly">Polycultures</a></li><li><a href="#poly-much">How much more</a></li><li><a href="#poly-yard">At home</a></li></ul>
+      <h2 class="part" id="perma-ethics">The ethics</h2>
+      <p class="part-lede">Three, and every design is checked against them.</p>
+      <div class="cards">
+        <section class="section"><h3>Earth care</h3><span class="who">Ethic one</span>
+          <p>Look after soil, water, forest and the life in them.</p></section>
+        <section class="section"><h3>People care</h3><span class="who">Ethic two</span>
+          <p>Meet the needs of yourself, your family and neighbours.</p></section>
+        <section class="section"><h3>Fair share</h3><span class="who">Ethic three</span>
+          <p>Take what you need, and return the surplus to the first two.</p></section>
+      </div>
+      <h2 class="part" id="perma-principles">The principles</h2>
+      <p class="part-lede">David Holmgren&rsquo;s twelve, from <i>Permaculture: Principles and Pathways Beyond Sustainability</i> (2002).</p>
+      <div class="scroll"><table><thead><tr><th>Principle</th><th>In a garden</th></tr></thead><tbody>
+        <tr><td>1. Observe and interact</td><td>Watch a place through a year before changing it</td></tr>
+        <tr><td>2. Catch and store energy</td><td>Rain in tanks and soil, sun in thick walls, seed saved for next year</td></tr>
+        <tr><td>3. Obtain a yield</td><td>Grow something to eat early, so the work keeps going</td></tr>
+        <tr><td>4. Apply self-regulation and accept feedback</td><td>Notice what fails, and change it</td></tr>
+        <tr><td>5. Use and value renewable resources and services</td><td>Hens to clear a bed, not a rotavator</td></tr>
+        <tr><td>6. Produce no waste</td><td>Scraps to compost, greywater to trees</td></tr>
+        <tr><td>7. Design from patterns to details</td><td>Zones and sectors first, plant lists last</td></tr>
+        <tr><td>8. Integrate rather than segregate</td><td>The right things side by side help each other</td></tr>
+        <tr><td>9. Use small and slow solutions</td><td>Start at your door and grow outward</td></tr>
+        <tr><td>10. Use and value diversity</td><td>Many kinds and many varieties, so no one failure is total</td></tr>
+        <tr><td>11. Use edges and value the marginal</td><td>The border between forest and field, or pond and bank, is the richest place</td></tr>
+        <tr><td>12. Creatively use and respond to change</td><td>A fallen tree becomes a bed, a wet corner becomes a pond</td></tr>
+      </tbody></table></div>
+      <div class="together"><h3>Two rules of thumb</h3>
+        <p><b>Every element does several jobs, and every job is done by several elements.</b> A hedge breaks the wind, feeds birds, gives fruit and makes mulch. Water comes from the roof, the pond and the soil, so one dry month is not a disaster.</p>
+        <p><b>The problem is the solution.</b> Mollison liked to say you do not have a slug problem, you have a duck deficiency.</p></div>
+      <h2 class="part" id="perma-guide">A guide</h2>
+      <p class="part-lede">A first year, for a garden of any size.</p>
+      <div class="flow"><div class="node"><b>Observe</b>Keep a notebook through four seasons: where sun falls, where water runs and pools, where wind comes from, what grows wild</div><i></i><div class="node"><b>Decide</b>What you want from the place, and how many hours a week you really have</div><i></i><div class="node"><b>Map</b>Draw the zones and sectors. See <a href="#design">Design principles</a></div><i></i><div class="node"><b>Water and soil</b>Shape the ground to hold rain, and start a compost heap. See <a href="#soil">Soil</a></div><i></i><div class="node"><b>Start at the door</b>A small bed of herbs and salad you pass every day</div><i></i><div class="node"><b>Stack</b>Then a guild, a hedge, a tree, each doing several jobs</div><i></i><div class="node"><b>Learn and share</b>Visit gardens near you. The 72-hour Permaculture Design Course is the usual next step</div></div>
+      <div class="together"><h3>Where to learn</h3>
+        <p><b>Gaia&rsquo;s Garden</b>, Toby Hemenway (2001). The friendliest start for a home garden.</p>
+        <p><b>Earth User&rsquo;s Guide to Permaculture</b>, Rosemary Morrow (1993). Clear and practical, written from years of teaching in poor and war-torn places.</p>
+        <p><b>Permaculture: A Designers&rsquo; Manual</b>, Bill Mollison (1988). The full reference, large and thorough.</p>
+        <p><b>Permaculture: Principles and Pathways Beyond Sustainability</b>, David Holmgren (2002). The thinking behind it.</p>
+        <p><b>Groups.</b> Local permaculture groups, open days and garden tours are the quickest way to see what works where you live. The Permaculture Association in Britain and the Permaculture Research Institute list courses and projects.</p></div>
+      <h2 class="part" id="poly">Polycultures</h2>
+      <p class="part-lede">Plants that help each other, grown side by side.</p>
+      <div class="cards four">
+        <section class="section"><h3>Different heights</h3><span class="who">Light</span>
+          <p>Tall and short plants share the sun.</p></section>
+        <section class="section"><h3>Different depths</h3><span class="who">Roots</span>
+          <p>Deep and shallow roots share the soil.</p></section>
+        <section class="section"><h3>Feed each other</h3><span class="who">Nitrogen</span>
+          <p>Beans and clover fix nitrogen from the air with bacteria on their roots.</p></section>
+        <section class="section"><h3>Confuse the pests</h3><span class="who">Scent, shelter</span>
+          <p>Smells mask the crop, and flowers feed the insects that hunt pests.</p></section>
+      </div>
+      <h2 class="part" id="poly-kinds">The kinds</h2>
+      <div class="cards four">
+        <section class="section"><h3>Three Sisters</h3><span class="who">Haudenosaunee and others</span>
+          <p>Corn for a pole, beans for nitrogen, squash to shade the ground.</p></section>
+        <section class="section"><h3>Guilds</h3><span class="who">Around a tree</span>
+          <p>A fruit tree with a nitrogen fixer, a deep-rooted mineral miner like comfrey, bulbs to block grass, and flowers.</p></section>
+        <section class="section"><h3>Strips and relays</h3><span class="who">Bigger fields</span>
+          <p>Alternating strips of crops, or sowing the next crop into the last one before harvest.</p></section>
+        <section class="section"><h3>Seed mixes</h3><span class="who">Let it sort itself</span>
+          <p>Scatter many kinds together and keep what thrives, as Masanobu Fukuoka did in Japan.</p></section>
+      </div>
+      <h2 class="part" id="poly-much">How much more</h2>
+      <p class="part-lede">Farmers measure mixes with the land equivalent ratio: how much land you would need to grow the same harvest as separate crops. Over 1 means the mix wins. Reviews of many trials put the average around 1.2 to 1.3.</p>
+      <form class="calc" id="ler-calc" onsubmit="return false">
+        <label>Crop A grown alone (kg)<input type="number" id="le-a1" value="100" min="0" max="100000" step="1"></label>
+        <label>Crop A in the mix (kg)<input type="number" id="le-a2" value="70" min="0" max="100000" step="1"></label>
+        <label>Crop B grown alone (kg)<input type="number" id="le-b1" value="100" min="0" max="100000" step="1"></label>
+        <label>Crop B in the mix (kg)<input type="number" id="le-b2" value="55" min="0" max="100000" step="1"></label>
+        <output for="le-a1 le-a2 le-b1 le-b2" id="le-out" aria-live="polite"></output>
+      </form>
+      <p class="part-lede" style="margin-top:20px">Use the same area for each. Mixes give less of each crop, but more food in all.</p>
+      <h2 class="part" id="poly-yard">At home</h2>
+      <div class="cards">
+        <section class="section"><h3>Flowers in the beds</h3><span class="who">Today</span>
+          <p>Calendula, borage, marigold, dill and coriander left to flower.</p></section>
+        <section class="section"><h3>A Three Sisters patch</h3><span class="who">Next spring</span>
+          <p>Corn first, beans when it is a hand high, squash round the edge.</p></section>
+        <section class="section"><h3>Mixed rows</h3><span class="who">Each season</span>
+          <p>Never two beds of the same family side by side.</p></section>
+      </div>
+    </section>
+    <section class="panel" id="market" role="tabpanel" hidden>
+      <h2 class="part" id="market-big">Market garden</h2>
+      <p class="part-lede">A small plot, worked by hand, that pays a living. Proof that small and diverse can also be productive.</p>
+      <ul class="jump"><li><a href="#market-how">How it works</a></li><li><a href="#market-build">What it takes</a></li><li><a href="#market-yard">At home</a></li></ul>
+      <h2 class="part" id="market-how">How it works</h2>
+      <div class="cards four">
+        <section class="section"><h3>Permanent beds</h3><span class="who">Never walked on</span>
+          <p>The same narrow beds every year, fed with compost on top.</p></section>
+        <section class="section"><h3>Close planting</h3><span class="who">No bare soil</span>
+          <p>Plants touch when grown, shading out weeds.</p></section>
+        <section class="section"><h3>Quick turns</h3><span class="who">Three or four crops a year</span>
+          <p>A seedling waits to go in as each crop comes out.</p></section>
+        <section class="section"><h3>Many crops</h3><span class="who">Dozens</span>
+          <p>Rotated, so no family returns to a bed for years.</p></section>
+      </div>
+      <div class="together"><h3>Who has done it</h3>
+        <p>Jean-Martin Fortier and Ma&uuml;d-H&eacute;l&egrave;ne Desroches grew a living from about 1.5 acres in Quebec, and wrote The Market Gardener. John Jeavons and Ecology Action in California have spent decades on biointensive growing. Their claim that a full diet can come from a few hundred square metres a person rests on very skilled growing and is best read as a lower bound.</p></div>
+      <h2 class="part" id="market-build">What it takes</h2>
+      <div class="scroll"><table><thead><tr><th>Part</th><th>Note</th></tr></thead><tbody>
+        <tr><td>Land</td><td>A quarter acre to two acres, with water</td></tr>
+        <tr><td>Compost</td><td>Lots. Bought, made, or both</td></tr>
+        <tr><td>Hand tools</td><td>Broadfork, wheel hoe, seeder</td></tr>
+        <tr><td>Season extension</td><td>Fleece, low tunnels, a polytunnel</td></tr>
+        <tr><td>Buyers</td><td>Weekly boxes, a market stall, restaurants</td></tr>
+      </tbody></table></div>
+      <h2 class="part" id="market-yard">At home</h2>
+      <p class="part-lede">The same methods, at the scale of a family: four beds and some fleece can keep salad on the table most of the year.</p>
+    </section>
+    <section class="panel" id="agroforestry" role="tabpanel" hidden>
+      <h2 class="part" id="agroforestry-big">Agroforestry</h2>
+      <p class="part-lede">Trees in the fields. The bridge between a garden and a forest, and between farming and restoring land.</p>
+      <ul class="jump"><li><a href="#agroforestry-kinds">The kinds</a></li><li><a href="#agroforestry-proof">Who has done it</a></li><li><a href="#agroforestry-yard">At home</a></li></ul>
+      <h2 class="part" id="agroforestry-kinds">The kinds</h2>
+      <div class="scroll"><table><thead><tr><th>System</th><th>What</th><th>Gives</th></tr></thead><tbody>
+        <tr><td>Alley cropping</td><td>Rows of trees with crops between</td><td>Fruit, nuts or timber, and a field crop</td></tr>
+        <tr><td>Silvopasture</td><td>Trees in pasture</td><td>Shade and fodder for animals, wood later</td></tr>
+        <tr><td>Windbreaks</td><td>Tree belts on field edges</td><td>Less wind and drying, more wildlife</td></tr>
+        <tr><td>Syntropic farming</td><td>Dense rows of many species in succession, heavily pruned for mulch</td><td>Fast soil building and many harvests</td></tr>
+        <tr><td>Shade crops</td><td>Coffee, cacao or tea under trees</td><td>Better quality, birds, less disease</td></tr>
+      </tbody></table></div>
+      <h2 class="part" id="agroforestry-proof">Who has done it</h2>
+      <div class="cards">
+        <section class="section"><h3>Ernst G&ouml;tsch</h3><span class="who">Bahia, Brazil</span>
+          <p>From the 1980s, turned worn-out farmland into productive forest with syntropic farming. Springs that had dried returned.</p></section>
+        <section class="section"><h3>Mark Shepard</h3><span class="who">Wisconsin, USA</span>
+          <p>New Forest Farm: chestnuts, hazels, apples and grazing on over 100 acres of former corn land.</p></section>
+        <section class="section"><h3>Auroville</h3><span class="who">Tamil Nadu, India</span>
+          <p>Farms like Solitude grow mixed tree crops and vegetables on land that was bare red earth in the 1960s.</p></section>
+      </div>
+      <h2 class="part" id="agroforestry-yard">At home</h2>
+      <p class="part-lede">A row of fruit trees along the vegetable beds, on the shady side, is alley cropping in miniature.</p>
+    </section>
+    <section class="panel" id="animals" role="tabpanel" hidden>
+      <h2 class="part" id="animals-big">Natural helpers</h2>
+      <p class="part-lede">Animals, insects and fish as partners in the system. They weed, eat pests, pollinate, dig, and turn scraps and grass into manure.</p>
+      <ul class="jump"><li><a href="#animals-kinds">The kinds</a></li><li><a href="#animals-moving">Keep them moving</a></li><li><a href="#aqua">Water and fish</a></li><li><a href="#animals-yard">At home</a></li></ul>
+      <h2 class="part" id="animals-kinds">The kinds</h2>
+      <div class="scroll"><table><thead><tr><th>Animal</th><th>Gives</th><th>Jobs</th></tr></thead><tbody>
+        <tr><td>Chickens</td><td>Eggs, manure</td><td>Scratch beds clear, eat bugs and scraps</td></tr>
+        <tr><td>Ducks</td><td>Eggs, manure</td><td>Eat slugs, weed rice paddies</td></tr>
+        <tr><td>Bees</td><td>Honey, wax, pollination</td><td>Pollinate fruit and seed crops</td></tr>
+        <tr><td>Goats</td><td>Milk, manure</td><td>Clear scrub and brambles</td></tr>
+        <tr><td>Pigs</td><td>Manure, turned ground</td><td>Dig new ground, eat windfalls</td></tr>
+        <tr><td>Cattle, sheep</td><td>Milk, wool, manure</td><td>Graze grass and build pasture soil</td></tr>
+        <tr><td>Worms</td><td>Castings</td><td>Turn kitchen scraps into the richest compost</td></tr>
+      </tbody></table></div>
+      <h2 class="part" id="animals-moving">Keep them moving</h2>
+      <div class="together"><h3>Rest is the secret</h3>
+        <p>Animals left in one place too long strip it bare. Moved often, with long rest between, the same land can grow more grass and deeper roots. At Polyface Farm in Virginia, cattle move daily and chickens follow a few days behind, scratching through the dung for fly larvae. How much carbon such grazing stores is still argued over. That it heals overgrazed ground is better supported. See <a href="regeneration.html#grazing">Grazing</a>.</p></div>
+      <h2 class="part" id="aqua">Water and fish</h2>
+      <p class="part-lede">Some of the most productive farms ever made combine water, plants and fish.</p>
+      <div class="cards four">
+        <section class="section"><h3>Chinampas</h3><span class="who">Mexico</span>
+          <p>Long, narrow islands of mud and plants built in shallow lakes by the Aztecs. Canals water, cool and feed them. Still farmed at Xochimilco.</p></section>
+        <section class="section"><h3>Rice and fish</h3><span class="who">China, for over a thousand years</span>
+          <p>Carp in the paddies eat pests and weeds and fertilise the rice. Qingtian county is a UN-recognised heritage system.</p></section>
+        <section class="section"><h3>Rice and ducks</h3><span class="who">Japan, Asia</span>
+          <p>Ducklings weed and feed the paddies and eat the pests. Takao Furuno brought it back in Japan.</p></section>
+        <section class="section"><h3>Aquaponics</h3><span class="who">Modern</span>
+          <p>Fish waste feeds plants in gravel or floating rafts. The plants clean the water for the fish.</p></section>
+      </div>
+      <h2 class="part" id="animals-yard">At home</h2>
+      <div class="cards">
+        <section class="section"><h3>Three hens</h3><span class="who">A weekend</span>
+          <p>A coop, a run, kitchen scraps. Eggs nearly every day in summer.</p></section>
+        <section class="section"><h3>A chicken tractor</h3><span class="who">A month</span>
+          <p>A light pen moved onto each bed after harvest to clear and feed it.</p></section>
+        <section class="section"><h3>A hive</h3><span class="who">A season</span>
+          <p>Take a course first, and join a local beekeepers&rsquo; group.</p></section>
+        <section class="section"><h3>A wildlife pond</h3><span class="who">A weekend</span>
+          <p>Frogs and dragonflies to eat the slugs and mosquitoes.</p></section>
+        <section class="section"><h3>Edible water plants</h3><span class="who">A season</span>
+          <p>Watercress, water chestnut, lotus, depending on climate.</p></section>
+        <section class="section"><h3>Aquaponics</h3><span class="who">A project</span>
+          <p>A tank, a grow bed and a pump. Needs power, daily checks and patience.</p></section>
+      </div>
+      <div class="together"><h3>Safety</h3>
+        <p>Animals need care every single day, and a vet you can call. Wash hands after handling birds and eggs. Store feed away from rats. Check local rules on keeping livestock, especially roosters and bees. Never release pond or aquarium fish into the wild.</p></div>
+    </section>
+    <section class="panel" id="seeds" role="tabpanel" hidden>
+      <h2 class="part" id="seeds-big">Seeds</h2>
+      <p class="part-lede">Save seed from your best plants, and in a few years you have plants made for your own land.</p>
+      <ul class="jump"><li><a href="#seeds-how">How it works</a></li><li><a href="#seeds-easy">Easy and hard</a></li><li><a href="#seeds-yard">At home</a></li></ul>
+      <h2 class="part" id="seeds-how">How it works</h2>
+      <div class="cards">
+        <section class="section"><h3>Open-pollinated</h3><span class="who">Comes true</span>
+          <p>Heirlooms and local kinds. Seed grows into plants like the parent.</p></section>
+        <section class="section"><h3>Hybrid (F1)</h3><span class="who">Does not</span>
+          <p>A cross of two lines. Its seed comes up mixed.</p></section>
+        <section class="section"><h3>Landrace</h3><span class="who">Made for the place</span>
+          <p>A varied mix, re-saved each year, slowly fitting itself to your soil and weather.</p></section>
+      </div>
+      <h2 class="part" id="seeds-easy">Easy and hard</h2>
+      <div class="scroll"><table><thead><tr><th>Ease</th><th>Crops</th><th>Why</th></tr></thead><tbody>
+        <tr><td>Easy</td><td>Beans, peas, tomatoes, lettuce</td><td>Pollinate themselves</td></tr>
+        <tr><td>Medium</td><td>Peppers, aubergine, squash</td><td>Cross with neighbours of the same kind</td></tr>
+        <tr><td>Hard</td><td>Corn, cabbages, carrots, beets, onions</td><td>Need many plants, or wait two years</td></tr>
+      </tbody></table></div>
+      <h2 class="part" id="seeds-yard">At home</h2>
+      <p class="part-lede">Dry seed well, keep it cool, dark and dry, and label it. Swap with neighbours at a seed library or seed swap.</p>
+    </section>
+  </section>
+
+  <!-- opened by Sources and Readings at either end of the line -->
+  <section class="fw-extra" id="sources" hidden>
+    <h2 class="part">Sources</h2>
+    <h3 class="sub">Basics</h3>
+    <ul class="refs">
     <li><a href="https://en.wikipedia.org/wiki/Permaculture" target="_blank" rel="noopener">Permaculture</a>
       <span>History, ethics and principles.</span></li>
     <li><a href="https://permacultureprinciples.com/" target="_blank" rel="noopener">Permaculture Principles</a>
@@ -68,67 +382,9 @@
       <span>Ponisio and others, 2015.</span></li>
     <li><a href="https://www.science.org/doi/10.1126/sciadv.aba1715" target="_blank" rel="noopener">Agricultural diversification promotes multiple ecosystem services without compromising yield</a>
       <span>Tamburini and others, 2020.</span></li>
-  </ul>
-  </section>
-
-  <section class="panel" id="design" role="tabpanel" hidden>
-  <h2 class="part" id="design-big">Design principles</h2>
-  <p class="part-lede">Put each thing where it does the most good, closest to where you need it, and build the soil it all grows in.</p>
-  <ul class="jump"><li><a href="#design-zones">Zones</a></li><li><a href="#design-sectors">Sectors</a></li><li><a href="#design-steps">The steps</a></li><li><a href="#soil">Soil</a></li></ul>
-  <h2 class="part" id="design-zones">Zones</h2>
-  <p class="part-lede">Rings out from the house, by how often you visit.</p>
-  <div class="scroll"><table><thead><tr><th>Zone</th><th>What</th><th>Visited</th></tr></thead><tbody>
-    <tr><td>0</td><td>The house</td><td>Always</td></tr>
-    <tr><td>1</td><td>Herbs, salads, seedlings, compost</td><td>Many times a day</td></tr>
-    <tr><td>2</td><td>Vegetable beds, small fruit, chickens</td><td>Daily</td></tr>
-    <tr><td>3</td><td>Orchard, main crops, larger animals</td><td>Weekly</td></tr>
-    <tr><td>4</td><td>Woodland, pasture, foraging</td><td>Seasonally</td></tr>
-    <tr><td>5</td><td>Wild, left alone</td><td>To learn</td></tr>
-  </tbody></table></div>
-  <h2 class="part" id="design-sectors">Sectors</h2>
-  <p class="part-lede">What comes onto the land from outside, and from which way.</p>
-  <div class="cards four">
-    <section class="section"><h3>Sun</h3><span class="who">Summer and winter arcs</span>
-      <p>Tall plants to the shady side, so they do not shade the short ones.</p></section>
-    <section class="section"><h3>Wind</h3><span class="who">Cold, hot, salty</span>
-      <p>A hedge or tree belt where the worst wind comes from.</p></section>
-    <section class="section"><h3>Water</h3><span class="who">Rain, runoff, flood</span>
-      <p>See <a href="water.html#landscape">Slow, Spread, Sink</a>.</p></section>
-    <section class="section"><h3>Fire, noise, views</h3><span class="who">And neighbours</span>
-      <p>A green, watered zone toward fire, screens toward noise.</p></section>
-  </div>
-  <h2 class="part" id="design-steps">The steps</h2>
-  <div class="flow"><div class="node"><b>Observe</b>A full year if you can</div><i></i><div class="node"><b>Map</b>Slope, water, sun, soil, what grows wild</div><i></i><div class="node"><b>Water first</b>Then access, then structures, then plants</div><i></i><div class="node"><b>Start small</b>Near the door, and do it well</div><i></i><div class="node"><b>Adjust</b>The land tells you what worked</div></div>
-  <h2 class="part" id="soil">Soil</h2>
-  <p class="part-lede">Feed the soil, and the soil feeds the plants. A spoonful of good soil holds more living things than there are people on Earth.</p>
-  <ul class="jump"><li><a href="#soil-how">How soil works</a></li><li><a href="#soil-rules">The rules</a></li><li><a href="#soil-yard">At home</a></li></ul>
-  <h2 class="part" id="soil-how">How soil works</h2>
-  <p class="part-lede">Plants trade sugar for nutrients. Roots feed fungi and bacteria; they bring back minerals and water.</p>
-  <div class="flow"><div class="node"><b>Sun</b>Leaves make sugar</div><i></i><div class="node"><b>Roots</b>Leak up to a third of it into the soil</div><i></i><div class="node"><b>Fungi and bacteria</b>Feed on it, and fetch minerals and water</div><i></i><div class="node"><b>Crumb</b>Their glues build soil that holds air and water</div></div>
-  <h2 class="part" id="soil-rules">The rules</h2>
-  <div class="cards four">
-    <section class="section"><h3>Keep it covered</h3><span class="who">Mulch, plants</span>
-      <p>Bare soil bakes, crusts and washes away.</p></section>
-    <section class="section"><h3>Keep roots in it</h3><span class="who">Cover crops</span>
-      <p>Something growing all year: rye, clover, vetch, beans, radish.</p></section>
-    <section class="section"><h3>Disturb it less</h3><span class="who">No-dig</span>
-      <p>Digging breaks the fungi and burns the carbon. Add compost on top instead.</p></section>
-    <section class="section"><h3>Feed it</h3><span class="who">Compost, manure</span>
-      <p>Return everything that left: scraps, leaves, manure, ash.</p></section>
-  </div>
-  <h2 class="part" id="soil-yard">At home</h2>
-  <div class="cards">
-    <section class="section"><h3>A compost heap</h3><span class="who">Today</span>
-      <p>Two parts brown (leaves, straw, card) to one part green (scraps, grass). Damp as a wrung sponge.</p></section>
-    <section class="section"><h3>A no-dig bed</h3><span class="who">An afternoon</span>
-      <p>Cardboard on the grass, 10&ndash;15 cm of compost on top, plant straight in.</p></section>
-    <section class="section"><h3>Worms</h3><span class="who">A weekend</span>
-      <p>A worm bin turns kitchen scraps into the richest compost of all.</p></section>
-  </div>
-  <div class="together"><h3>Safety</h3>
-    <p>Test old town and roadside soil for lead before growing food. Wear gloves with manure and compost, and a mask when it is dusty. Ask whether bought manure, straw or hay was treated with persistent weedkillers, which survive composting and kill beans and tomatoes.</p></div>
-  <h3 class="sub">Sources</h3>
-  <ul class="refs">
+    </ul>
+    <h3 class="sub">Design Principles</h3>
+    <ul class="refs">
     <li><a href="https://en.wikipedia.org/wiki/Permaculture#Zones" target="_blank" rel="noopener">Zones and sectors</a>
       <span>The design tools.</span></li>
     <li><a href="https://en.wikipedia.org/wiki/Toby_Hemenway" target="_blank" rel="noopener">Toby Hemenway</a>
@@ -139,141 +395,18 @@
       <span>No-dig gardening, with decades of side-by-side trials.</span></li>
     <li><a href="https://en.wikipedia.org/wiki/Cover_crop" target="_blank" rel="noopener">Cover crop</a>
       <span>Kinds and benefits.</span></li>
-  </ul>
-  </section>
-
-  <section class="panel" id="forest" role="tabpanel" hidden>
-  <h2 class="part" id="forest-big">Food forests</h2>
-  <p class="part-lede">A garden built like a young woodland edge, where almost everything is edible or useful, and most of it comes back every year.</p>
-  <ul class="jump"><li><a href="#forest-layers">The layers</a></li><li><a href="#forest-build">What it takes</a></li><li><a href="#forest-proof">Who has done it</a></li><li><a href="#forest-yard">At home</a></li></ul>
-  <h2 class="part" id="forest-layers">The layers</h2>
-  <p class="part-lede">Seven, as Robert Hart described them in England in the 1980s. Tropical home gardens in Kerala and Java have grown this way for centuries.</p>
-  <div class="scroll"><table><thead><tr><th>Layer</th><th>Temperate</th><th>Tropical</th></tr></thead><tbody>
-    <tr><td>Canopy</td><td>Walnut, chestnut, tall apple</td><td>Coconut, jackfruit, mango</td></tr>
-    <tr><td>Low tree</td><td>Dwarf fruit, hazel</td><td>Citrus, guava, moringa</td></tr>
-    <tr><td>Shrub</td><td>Currants, blueberry</td><td>Coffee, banana, papaya</td></tr>
-    <tr><td>Herb</td><td>Comfrey, rhubarb, mint</td><td>Lemongrass, ginger, turmeric</td></tr>
-    <tr><td>Ground cover</td><td>Strawberry, clover</td><td>Sweet potato</td></tr>
-    <tr><td>Root</td><td>Garlic, Jerusalem artichoke</td><td>Cassava, taro, yam</td></tr>
-    <tr><td>Climber</td><td>Grape, kiwi, hops</td><td>Passion fruit, pepper, vanilla</td></tr>
-  </tbody></table></div>
-  <h2 class="part" id="forest-build">What it takes</h2>
-  <div class="flow"><div class="node"><b>Year 0</b>Water and earthworks, sheet mulch</div><i></i><div class="node"><b>Year 1</b>Trees, with fast nitrogen fixers and support plants between</div><i></i><div class="node"><b>Years 2&ndash;5</b>Fill the shrub and ground layers. Chop and drop the fast plants as mulch</div><i></i><div class="node"><b>Years 5&ndash;10</b>Fruit comes in, work falls to harvest and pruning</div></div>
-  <h2 class="part" id="forest-proof">Who has done it</h2>
-  <div class="cards">
-    <section class="section"><h3>Martin Crawford</h3><span class="who">Devon, England</span>
-      <p>A forest garden of about 2 acres planted from 1994, with hundreds of species, studied and open to visitors.</p></section>
-    <section class="section"><h3>Beacon Food Forest</h3><span class="who">Seattle, USA</span>
-      <p>A public food forest on city land, where anyone may pick.</p></section>
-    <section class="section"><h3>Home gardens</h3><span class="who">Kerala, Sri Lanka, Java</span>
-      <p>Small family plots holding dozens of species, feeding families for generations.</p></section>
-  </div>
-  <h2 class="part" id="forest-yard">At home</h2>
-  <div class="cards">
-    <section class="section"><h3>A guild</h3><span class="who">A weekend</span>
-      <p>One fruit tree, with comfrey, a nitrogen fixer, bulbs and flowers round it. See <a href="#poly">Polycultures</a>.</p></section>
-    <section class="section"><h3>A hedge you eat</h3><span class="who">A season</span>
-      <p>Hazel, elder, rose, currant and plum along a fence.</p></section>
-    <section class="section"><h3>The whole yard</h3><span class="who">Years</span>
-      <p>Grows into itself. Plan the canopy trees first, they shape everything else.</p></section>
-  </div>
-  <h3 class="sub">Sources</h3>
-  <ul class="refs">
+    </ul>
+    <h3 class="sub">Food Forests</h3>
+    <ul class="refs">
     <li><a href="https://en.wikipedia.org/wiki/Forest_gardening" target="_blank" rel="noopener">Forest gardening</a>
       <span>History and layers.</span></li>
     <li><a href="https://www.agroforestry.co.uk/" target="_blank" rel="noopener">Agroforestry Research Trust</a>
       <span>Martin Crawford&rsquo;s forest garden.</span></li>
     <li><a href="https://beaconfoodforest.org/" target="_blank" rel="noopener">Beacon Food Forest</a>
       <span>A public food forest in Seattle.</span></li>
-  </ul>
-  </section>
-
-  <section class="panel" id="permaculture" role="tabpanel" hidden>
-  <h2 class="part" id="permaculture-big">Permaculture</h2>
-  <p class="part-lede">Coined by Bill Mollison and David Holmgren in Tasmania in the 1970s: permanent agriculture, then permanent culture. A way of designing whole places so that each part feeds the others. Polycultures, guilds and food forests are its working tools.</p>
-  <ul class="jump"><li><a href="#perma-ethics">The ethics</a></li><li><a href="#perma-principles">The principles</a></li><li><a href="#perma-guide">A guide</a></li><li><a href="#poly">Polycultures</a></li><li><a href="#poly-much">How much more</a></li><li><a href="#poly-yard">At home</a></li></ul>
-  <h2 class="part" id="perma-ethics">The ethics</h2>
-  <p class="part-lede">Three, and every design is checked against them.</p>
-  <div class="cards">
-    <section class="section"><h3>Earth care</h3><span class="who">Ethic one</span>
-      <p>Look after soil, water, forest and the life in them.</p></section>
-    <section class="section"><h3>People care</h3><span class="who">Ethic two</span>
-      <p>Meet the needs of yourself, your family and neighbours.</p></section>
-    <section class="section"><h3>Fair share</h3><span class="who">Ethic three</span>
-      <p>Take what you need, and return the surplus to the first two.</p></section>
-  </div>
-  <h2 class="part" id="perma-principles">The principles</h2>
-  <p class="part-lede">David Holmgren&rsquo;s twelve, from <i>Permaculture: Principles and Pathways Beyond Sustainability</i> (2002).</p>
-  <div class="scroll"><table><thead><tr><th>Principle</th><th>In a garden</th></tr></thead><tbody>
-    <tr><td>1. Observe and interact</td><td>Watch a place through a year before changing it</td></tr>
-    <tr><td>2. Catch and store energy</td><td>Rain in tanks and soil, sun in thick walls, seed saved for next year</td></tr>
-    <tr><td>3. Obtain a yield</td><td>Grow something to eat early, so the work keeps going</td></tr>
-    <tr><td>4. Apply self-regulation and accept feedback</td><td>Notice what fails, and change it</td></tr>
-    <tr><td>5. Use and value renewable resources and services</td><td>Hens to clear a bed, not a rotavator</td></tr>
-    <tr><td>6. Produce no waste</td><td>Scraps to compost, greywater to trees</td></tr>
-    <tr><td>7. Design from patterns to details</td><td>Zones and sectors first, plant lists last</td></tr>
-    <tr><td>8. Integrate rather than segregate</td><td>The right things side by side help each other</td></tr>
-    <tr><td>9. Use small and slow solutions</td><td>Start at your door and grow outward</td></tr>
-    <tr><td>10. Use and value diversity</td><td>Many kinds and many varieties, so no one failure is total</td></tr>
-    <tr><td>11. Use edges and value the marginal</td><td>The border between forest and field, or pond and bank, is the richest place</td></tr>
-    <tr><td>12. Creatively use and respond to change</td><td>A fallen tree becomes a bed, a wet corner becomes a pond</td></tr>
-  </tbody></table></div>
-  <div class="together"><h3>Two rules of thumb</h3>
-    <p><b>Every element does several jobs, and every job is done by several elements.</b> A hedge breaks the wind, feeds birds, gives fruit and makes mulch. Water comes from the roof, the pond and the soil, so one dry month is not a disaster.</p>
-    <p><b>The problem is the solution.</b> Mollison liked to say you do not have a slug problem, you have a duck deficiency.</p></div>
-  <h2 class="part" id="perma-guide">A guide</h2>
-  <p class="part-lede">A first year, for a garden of any size.</p>
-  <div class="flow"><div class="node"><b>Observe</b>Keep a notebook through four seasons: where sun falls, where water runs and pools, where wind comes from, what grows wild</div><i></i><div class="node"><b>Decide</b>What you want from the place, and how many hours a week you really have</div><i></i><div class="node"><b>Map</b>Draw the zones and sectors. See <a href="#design">Design principles</a></div><i></i><div class="node"><b>Water and soil</b>Shape the ground to hold rain, and start a compost heap. See <a href="#soil">Soil</a></div><i></i><div class="node"><b>Start at the door</b>A small bed of herbs and salad you pass every day</div><i></i><div class="node"><b>Stack</b>Then a guild, a hedge, a tree, each doing several jobs</div><i></i><div class="node"><b>Learn and share</b>Visit gardens near you. The 72-hour Permaculture Design Course is the usual next step</div></div>
-  <div class="together"><h3>Where to learn</h3>
-    <p><b>Gaia&rsquo;s Garden</b>, Toby Hemenway (2001). The friendliest start for a home garden.</p>
-    <p><b>Earth User&rsquo;s Guide to Permaculture</b>, Rosemary Morrow (1993). Clear and practical, written from years of teaching in poor and war-torn places.</p>
-    <p><b>Permaculture: A Designers&rsquo; Manual</b>, Bill Mollison (1988). The full reference, large and thorough.</p>
-    <p><b>Permaculture: Principles and Pathways Beyond Sustainability</b>, David Holmgren (2002). The thinking behind it.</p>
-    <p><b>Groups.</b> Local permaculture groups, open days and garden tours are the quickest way to see what works where you live. The Permaculture Association in Britain and the Permaculture Research Institute list courses and projects.</p></div>
-  <h2 class="part" id="poly">Polycultures</h2>
-  <p class="part-lede">Plants that help each other, grown side by side.</p>
-  <div class="cards four">
-    <section class="section"><h3>Different heights</h3><span class="who">Light</span>
-      <p>Tall and short plants share the sun.</p></section>
-    <section class="section"><h3>Different depths</h3><span class="who">Roots</span>
-      <p>Deep and shallow roots share the soil.</p></section>
-    <section class="section"><h3>Feed each other</h3><span class="who">Nitrogen</span>
-      <p>Beans and clover fix nitrogen from the air with bacteria on their roots.</p></section>
-    <section class="section"><h3>Confuse the pests</h3><span class="who">Scent, shelter</span>
-      <p>Smells mask the crop, and flowers feed the insects that hunt pests.</p></section>
-  </div>
-  <h2 class="part" id="poly-kinds">The kinds</h2>
-  <div class="cards four">
-    <section class="section"><h3>Three Sisters</h3><span class="who">Haudenosaunee and others</span>
-      <p>Corn for a pole, beans for nitrogen, squash to shade the ground.</p></section>
-    <section class="section"><h3>Guilds</h3><span class="who">Around a tree</span>
-      <p>A fruit tree with a nitrogen fixer, a deep-rooted mineral miner like comfrey, bulbs to block grass, and flowers.</p></section>
-    <section class="section"><h3>Strips and relays</h3><span class="who">Bigger fields</span>
-      <p>Alternating strips of crops, or sowing the next crop into the last one before harvest.</p></section>
-    <section class="section"><h3>Seed mixes</h3><span class="who">Let it sort itself</span>
-      <p>Scatter many kinds together and keep what thrives, as Masanobu Fukuoka did in Japan.</p></section>
-  </div>
-  <h2 class="part" id="poly-much">How much more</h2>
-  <p class="part-lede">Farmers measure mixes with the land equivalent ratio: how much land you would need to grow the same harvest as separate crops. Over 1 means the mix wins. Reviews of many trials put the average around 1.2 to 1.3.</p>
-  <form class="calc" id="ler-calc" onsubmit="return false">
-    <label>Crop A grown alone (kg)<input type="number" id="le-a1" value="100" min="0" max="100000" step="1"></label>
-    <label>Crop A in the mix (kg)<input type="number" id="le-a2" value="70" min="0" max="100000" step="1"></label>
-    <label>Crop B grown alone (kg)<input type="number" id="le-b1" value="100" min="0" max="100000" step="1"></label>
-    <label>Crop B in the mix (kg)<input type="number" id="le-b2" value="55" min="0" max="100000" step="1"></label>
-    <output for="le-a1 le-a2 le-b1 le-b2" id="le-out" aria-live="polite"></output>
-  </form>
-  <p class="part-lede" style="margin-top:20px">Use the same area for each. Mixes give less of each crop, but more food in all.</p>
-  <h2 class="part" id="poly-yard">At home</h2>
-  <div class="cards">
-    <section class="section"><h3>Flowers in the beds</h3><span class="who">Today</span>
-      <p>Calendula, borage, marigold, dill and coriander left to flower.</p></section>
-    <section class="section"><h3>A Three Sisters patch</h3><span class="who">Next spring</span>
-      <p>Corn first, beans when it is a hand high, squash round the edge.</p></section>
-    <section class="section"><h3>Mixed rows</h3><span class="who">Each season</span>
-      <p>Never two beds of the same family side by side.</p></section>
-  </div>
-  <h3 class="sub">Sources</h3>
-  <ul class="refs">
+    </ul>
+    <h3 class="sub">Permaculture</h3>
+    <ul class="refs">
     <li><a href="https://en.wikipedia.org/wiki/Permaculture" target="_blank" rel="noopener">Permaculture</a>
       <span>History, ethics and principles.</span></li>
     <li><a href="https://permacultureprinciples.com/" target="_blank" rel="noopener">Permaculture Principles</a>
@@ -298,127 +431,25 @@
       <span>Corn, beans and squash.</span></li>
     <li><a href="https://en.wikipedia.org/wiki/Masanobu_Fukuoka" target="_blank" rel="noopener">Masanobu Fukuoka</a>
       <span>Natural farming and The One-Straw Revolution.</span></li>
-  </ul>
-  </section>
-
-  <section class="panel" id="market" role="tabpanel" hidden>
-  <h2 class="part" id="market-big">Market garden</h2>
-  <p class="part-lede">A small plot, worked by hand, that pays a living. Proof that small and diverse can also be productive.</p>
-  <ul class="jump"><li><a href="#market-how">How it works</a></li><li><a href="#market-build">What it takes</a></li><li><a href="#market-yard">At home</a></li></ul>
-  <h2 class="part" id="market-how">How it works</h2>
-  <div class="cards four">
-    <section class="section"><h3>Permanent beds</h3><span class="who">Never walked on</span>
-      <p>The same narrow beds every year, fed with compost on top.</p></section>
-    <section class="section"><h3>Close planting</h3><span class="who">No bare soil</span>
-      <p>Plants touch when grown, shading out weeds.</p></section>
-    <section class="section"><h3>Quick turns</h3><span class="who">Three or four crops a year</span>
-      <p>A seedling waits to go in as each crop comes out.</p></section>
-    <section class="section"><h3>Many crops</h3><span class="who">Dozens</span>
-      <p>Rotated, so no family returns to a bed for years.</p></section>
-  </div>
-  <div class="together"><h3>Who has done it</h3>
-    <p>Jean-Martin Fortier and Ma&uuml;d-H&eacute;l&egrave;ne Desroches grew a living from about 1.5 acres in Quebec, and wrote The Market Gardener. John Jeavons and Ecology Action in California have spent decades on biointensive growing. Their claim that a full diet can come from a few hundred square metres a person rests on very skilled growing and is best read as a lower bound.</p></div>
-  <h2 class="part" id="market-build">What it takes</h2>
-  <div class="scroll"><table><thead><tr><th>Part</th><th>Note</th></tr></thead><tbody>
-    <tr><td>Land</td><td>A quarter acre to two acres, with water</td></tr>
-    <tr><td>Compost</td><td>Lots. Bought, made, or both</td></tr>
-    <tr><td>Hand tools</td><td>Broadfork, wheel hoe, seeder</td></tr>
-    <tr><td>Season extension</td><td>Fleece, low tunnels, a polytunnel</td></tr>
-    <tr><td>Buyers</td><td>Weekly boxes, a market stall, restaurants</td></tr>
-  </tbody></table></div>
-  <h2 class="part" id="market-yard">At home</h2>
-  <p class="part-lede">The same methods, at the scale of a family: four beds and some fleece can keep salad on the table most of the year.</p>
-  <h3 class="sub">Sources</h3>
-  <ul class="refs">
+    </ul>
+    <h3 class="sub">Market Garden</h3>
+    <ul class="refs">
     <li><a href="https://www.themarketgardener.com/" target="_blank" rel="noopener">The Market Gardener</a>
       <span>Jean-Martin Fortier.</span></li>
     <li><a href="https://www.growbiointensive.org/" target="_blank" rel="noopener">Grow Biointensive</a>
       <span>Ecology Action, John Jeavons.</span></li>
-  </ul>
-  </section>
-
-  <section class="panel" id="agroforestry" role="tabpanel" hidden>
-  <h2 class="part" id="agroforestry-big">Agroforestry</h2>
-  <p class="part-lede">Trees in the fields. The bridge between a garden and a forest, and between farming and restoring land.</p>
-  <ul class="jump"><li><a href="#agroforestry-kinds">The kinds</a></li><li><a href="#agroforestry-proof">Who has done it</a></li><li><a href="#agroforestry-yard">At home</a></li></ul>
-  <h2 class="part" id="agroforestry-kinds">The kinds</h2>
-  <div class="scroll"><table><thead><tr><th>System</th><th>What</th><th>Gives</th></tr></thead><tbody>
-    <tr><td>Alley cropping</td><td>Rows of trees with crops between</td><td>Fruit, nuts or timber, and a field crop</td></tr>
-    <tr><td>Silvopasture</td><td>Trees in pasture</td><td>Shade and fodder for animals, wood later</td></tr>
-    <tr><td>Windbreaks</td><td>Tree belts on field edges</td><td>Less wind and drying, more wildlife</td></tr>
-    <tr><td>Syntropic farming</td><td>Dense rows of many species in succession, heavily pruned for mulch</td><td>Fast soil building and many harvests</td></tr>
-    <tr><td>Shade crops</td><td>Coffee, cacao or tea under trees</td><td>Better quality, birds, less disease</td></tr>
-  </tbody></table></div>
-  <h2 class="part" id="agroforestry-proof">Who has done it</h2>
-  <div class="cards">
-    <section class="section"><h3>Ernst G&ouml;tsch</h3><span class="who">Bahia, Brazil</span>
-      <p>From the 1980s, turned worn-out farmland into productive forest with syntropic farming. Springs that had dried returned.</p></section>
-    <section class="section"><h3>Mark Shepard</h3><span class="who">Wisconsin, USA</span>
-      <p>New Forest Farm: chestnuts, hazels, apples and grazing on over 100 acres of former corn land.</p></section>
-    <section class="section"><h3>Auroville</h3><span class="who">Tamil Nadu, India</span>
-      <p>Farms like Solitude grow mixed tree crops and vegetables on land that was bare red earth in the 1960s.</p></section>
-  </div>
-  <h2 class="part" id="agroforestry-yard">At home</h2>
-  <p class="part-lede">A row of fruit trees along the vegetable beds, on the shady side, is alley cropping in miniature.</p>
-  <h3 class="sub">Sources</h3>
-  <ul class="refs">
+    </ul>
+    <h3 class="sub">Agroforestry</h3>
+    <ul class="refs">
     <li><a href="https://en.wikipedia.org/wiki/Agroforestry" target="_blank" rel="noopener">Agroforestry</a>
       <span>Systems and benefits.</span></li>
     <li><a href="https://agendagotsch.com/en/" target="_blank" rel="noopener">Agenda G&ouml;tsch</a>
       <span>Syntropic farming.</span></li>
     <li><a href="https://www.fao.org/agroforestry/en/" target="_blank" rel="noopener">Agroforestry</a>
       <span>UN Food and Agriculture Organization.</span></li>
-  </ul>
-  </section>
-
-  <section class="panel" id="animals" role="tabpanel" hidden>
-  <h2 class="part" id="animals-big">Natural helpers</h2>
-  <p class="part-lede">Animals, insects and fish as partners in the system. They weed, eat pests, pollinate, dig, and turn scraps and grass into manure.</p>
-  <ul class="jump"><li><a href="#animals-kinds">The kinds</a></li><li><a href="#animals-moving">Keep them moving</a></li><li><a href="#aqua">Water and fish</a></li><li><a href="#animals-yard">At home</a></li></ul>
-  <h2 class="part" id="animals-kinds">The kinds</h2>
-  <div class="scroll"><table><thead><tr><th>Animal</th><th>Gives</th><th>Jobs</th></tr></thead><tbody>
-    <tr><td>Chickens</td><td>Eggs, manure</td><td>Scratch beds clear, eat bugs and scraps</td></tr>
-    <tr><td>Ducks</td><td>Eggs, manure</td><td>Eat slugs, weed rice paddies</td></tr>
-    <tr><td>Bees</td><td>Honey, wax, pollination</td><td>Pollinate fruit and seed crops</td></tr>
-    <tr><td>Goats</td><td>Milk, manure</td><td>Clear scrub and brambles</td></tr>
-    <tr><td>Pigs</td><td>Manure, turned ground</td><td>Dig new ground, eat windfalls</td></tr>
-    <tr><td>Cattle, sheep</td><td>Milk, wool, manure</td><td>Graze grass and build pasture soil</td></tr>
-    <tr><td>Worms</td><td>Castings</td><td>Turn kitchen scraps into the richest compost</td></tr>
-  </tbody></table></div>
-  <h2 class="part" id="animals-moving">Keep them moving</h2>
-  <div class="together"><h3>Rest is the secret</h3>
-    <p>Animals left in one place too long strip it bare. Moved often, with long rest between, the same land can grow more grass and deeper roots. At Polyface Farm in Virginia, cattle move daily and chickens follow a few days behind, scratching through the dung for fly larvae. How much carbon such grazing stores is still argued over. That it heals overgrazed ground is better supported. See <a href="regeneration.html#grazing">Grazing</a>.</p></div>
-  <h2 class="part" id="aqua">Water and fish</h2>
-  <p class="part-lede">Some of the most productive farms ever made combine water, plants and fish.</p>
-  <div class="cards four">
-    <section class="section"><h3>Chinampas</h3><span class="who">Mexico</span>
-      <p>Long, narrow islands of mud and plants built in shallow lakes by the Aztecs. Canals water, cool and feed them. Still farmed at Xochimilco.</p></section>
-    <section class="section"><h3>Rice and fish</h3><span class="who">China, for over a thousand years</span>
-      <p>Carp in the paddies eat pests and weeds and fertilise the rice. Qingtian county is a UN-recognised heritage system.</p></section>
-    <section class="section"><h3>Rice and ducks</h3><span class="who">Japan, Asia</span>
-      <p>Ducklings weed and feed the paddies and eat the pests. Takao Furuno brought it back in Japan.</p></section>
-    <section class="section"><h3>Aquaponics</h3><span class="who">Modern</span>
-      <p>Fish waste feeds plants in gravel or floating rafts. The plants clean the water for the fish.</p></section>
-  </div>
-  <h2 class="part" id="animals-yard">At home</h2>
-  <div class="cards">
-    <section class="section"><h3>Three hens</h3><span class="who">A weekend</span>
-      <p>A coop, a run, kitchen scraps. Eggs nearly every day in summer.</p></section>
-    <section class="section"><h3>A chicken tractor</h3><span class="who">A month</span>
-      <p>A light pen moved onto each bed after harvest to clear and feed it.</p></section>
-    <section class="section"><h3>A hive</h3><span class="who">A season</span>
-      <p>Take a course first, and join a local beekeepers&rsquo; group.</p></section>
-    <section class="section"><h3>A wildlife pond</h3><span class="who">A weekend</span>
-      <p>Frogs and dragonflies to eat the slugs and mosquitoes.</p></section>
-    <section class="section"><h3>Edible water plants</h3><span class="who">A season</span>
-      <p>Watercress, water chestnut, lotus, depending on climate.</p></section>
-    <section class="section"><h3>Aquaponics</h3><span class="who">A project</span>
-      <p>A tank, a grow bed and a pump. Needs power, daily checks and patience.</p></section>
-  </div>
-  <div class="together"><h3>Safety</h3>
-    <p>Animals need care every single day, and a vet you can call. Wash hands after handling birds and eggs. Store feed away from rats. Check local rules on keeping livestock, especially roosters and bees. Never release pond or aquarium fish into the wild.</p></div>
-  <h3 class="sub">Sources</h3>
-  <ul class="refs">
+    </ul>
+    <h3 class="sub">Natural Helpers</h3>
+    <ul class="refs">
     <li><a href="https://www.polyfacefarms.com/" target="_blank" rel="noopener">Polyface Farm</a>
       <span>Joel Salatin, rotational grazing with cattle and chickens.</span></li>
     <li><a href="https://en.wikipedia.org/wiki/Rotational_grazing" target="_blank" rel="noopener">Rotational grazing</a>
@@ -429,43 +460,33 @@
       <span>UN Food and Agriculture Organization.</span></li>
     <li><a href="https://en.wikipedia.org/wiki/Aquaponics" target="_blank" rel="noopener">Aquaponics</a>
       <span>How it works.</span></li>
-  </ul>
-  </section>
-
-  <section class="panel" id="seeds" role="tabpanel" hidden>
-  <h2 class="part" id="seeds-big">Seeds</h2>
-  <p class="part-lede">Save seed from your best plants, and in a few years you have plants made for your own land.</p>
-  <ul class="jump"><li><a href="#seeds-how">How it works</a></li><li><a href="#seeds-easy">Easy and hard</a></li><li><a href="#seeds-yard">At home</a></li></ul>
-  <h2 class="part" id="seeds-how">How it works</h2>
-  <div class="cards">
-    <section class="section"><h3>Open-pollinated</h3><span class="who">Comes true</span>
-      <p>Heirlooms and local kinds. Seed grows into plants like the parent.</p></section>
-    <section class="section"><h3>Hybrid (F1)</h3><span class="who">Does not</span>
-      <p>A cross of two lines. Its seed comes up mixed.</p></section>
-    <section class="section"><h3>Landrace</h3><span class="who">Made for the place</span>
-      <p>A varied mix, re-saved each year, slowly fitting itself to your soil and weather.</p></section>
-  </div>
-  <h2 class="part" id="seeds-easy">Easy and hard</h2>
-  <div class="scroll"><table><thead><tr><th>Ease</th><th>Crops</th><th>Why</th></tr></thead><tbody>
-    <tr><td>Easy</td><td>Beans, peas, tomatoes, lettuce</td><td>Pollinate themselves</td></tr>
-    <tr><td>Medium</td><td>Peppers, aubergine, squash</td><td>Cross with neighbours of the same kind</td></tr>
-    <tr><td>Hard</td><td>Corn, cabbages, carrots, beets, onions</td><td>Need many plants, or wait two years</td></tr>
-  </tbody></table></div>
-  <h2 class="part" id="seeds-yard">At home</h2>
-  <p class="part-lede">Dry seed well, keep it cool, dark and dry, and label it. Swap with neighbours at a seed library or seed swap.</p>
-  <h3 class="sub">Sources</h3>
-  <ul class="refs">
+    </ul>
+    <h3 class="sub">Seeds</h3>
+    <ul class="refs">
     <li><a href="https://www.seedsavers.org/" target="_blank" rel="noopener">Seed Savers Exchange</a>
       <span>How to save seed, by crop.</span></li>
     <li><a href="https://en.wikipedia.org/wiki/Landrace" target="_blank" rel="noopener">Landrace</a>
       <span>Locally adapted varieties.</span></li>
     <li><a href="https://www.navdanya.org/" target="_blank" rel="noopener">Navdanya</a>
       <span>Community seed banks in India.</span></li>
-  </ul>
+    </ul>
+  </section>
+  <section class="fw-extra" id="further-reading" hidden>
+    <h2 class="part">Readings</h2>
+    <ul class="refs">
+      <li><a href="https://openlibrary.org/works/OL16975983W" target="_blank" rel="noopener"><em>Permaculture: A Designers&rsquo; Manual</em></a>
+        <span>Bill Mollison, 1988. The founding book of permaculture.</span></li>
+      <li><a href="https://openlibrary.org/works/OL8908355W" target="_blank" rel="noopener"><em>Gaia&rsquo;s Garden</em></a>
+        <span>Toby Hemenway, 2000. Permaculture for a home garden.</span></li>
+      <li><a href="https://openlibrary.org/works/OL15249145W" target="_blank" rel="noopener"><em>Creating a Forest Garden</em></a>
+        <span>Martin Crawford, 2010. Planning and planting a food forest, from one of Britain&rsquo;s oldest.</span></li>
+      <li><a href="https://openlibrary.org/works/OL20031442W" target="_blank" rel="noopener"><em>The Market Gardener</em></a>
+        <span>Jean-Martin Fortier, 2014. A living from a hectare and a half.</span></li>
+    </ul>
   </section>
 </main>
 <footer class="wrap"><a href="../index.html" aria-label="Back to home">&larr; <svg class="sun-mark" viewBox="0 0 20 20" width="1em" height="1em" aria-hidden="true" style="width:2.2em;height:2.2em;vertical-align:-.75em;overflow:visible"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="10" cy="10" r="2.6" fill="currentColor"/></svg></a></footer>
-<script src="../self-work/body/tabs.js"></script>
+<script src="../self-work/body/fw-tabs.js"></script>
 <script>
 /* Land equivalent ratio: each crop's share of its own monoculture yield, added up */
 (() => {
