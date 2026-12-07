@@ -269,7 +269,8 @@
       <button type="button" role="tab" data-view="tropical" aria-controls="view-tropical">Tropical</button>
       <button type="button" role="tab" data-view="vedic" aria-controls="view-vedic">Vedic</button>
       <button type="button" role="tab" data-view="bazi" aria-controls="view-bazi">Bazi</button>
-      <button type="button" role="tab" data-view="zoroastrian" aria-controls="view-zoroastrian">Zoroastrian</button>
+      <button type="button" role="tab" data-view="egyptian" aria-controls="view-egyptian">Egyptian</button>
+      <button type="button" role="tab" data-view="persian" aria-controls="view-persian">Persian</button>
     </div>
     <div class="tabs" data-group="syntheses" role="tablist" aria-label="Syntheses" hidden>
       <button type="button" role="tab" data-view="goldendawn" aria-controls="view-goldendawn">Golden Dawn</button>
@@ -357,9 +358,15 @@
     <div class="view" id="view-tarot" role="tabpanel" hidden></div>
     <div class="view" id="view-humandesign" role="tabpanel" hidden></div>
     <div class="view" id="view-enneagram" role="tabpanel" hidden></div>
-    <div class="view" id="view-zoroastrian" role="tabpanel" hidden>
-      <div class="pending"><h3>Zoroastrian: coming soon</h3>
-        <p class="dim">A reading of your chart in the Zoroastrian tradition. It is not built yet.</p></div>
+    <div class="view" id="view-egyptian" role="tabpanel" hidden>
+      <div class="pending"><h3>Egyptian: pending</h3>
+        <p class="dim">The decans of your Sun, Moon and Ascendant with their Egyptian names, the Egyptian bounds your planets fall in,
+          and the techniques born in Hellenistic Alexandria: the Lot of Fortune, sect and whole-sign houses. It is not built yet.</p></div>
+    </div>
+    <div class="view" id="view-persian" role="tabpanel" hidden>
+      <div class="pending"><h3>Persian: pending</h3>
+        <p class="dim">The techniques of Sasanian and Abbasid Persia: your firdaria (the planets ruling each period of life), the profection
+          of your year, and the four royal stars. It is not built yet.</p></div>
     </div>
     <div class="view" id="view-goldendawn" role="tabpanel" hidden>
       <div class="pending"><h3>Golden Dawn: coming soon</h3>
@@ -461,10 +468,10 @@
 
   /* ---------- system selector ---------- */
   const state = {view: 'tropical', sex: '', trueSolar: true, ziAt23: true, when: null, over: true, other: null, orbs: {birth: 6, transits: 2, synastry: 4}};   // Bazi uses true solar time unless switched off
-  const VIEWS = ['tropical', 'transits', 'synastry', 'vedic', 'bazi', 'zoroastrian', 'tarot', 'enneagram', 'goldendawn', 'humandesign', 'genekeys'];
+  const VIEWS = ['tropical', 'transits', 'synastry', 'vedic', 'bazi', 'egyptian', 'persian', 'tarot', 'enneagram', 'goldendawn', 'humandesign', 'genekeys'];
   const WESTERN = ['tropical', 'transits', 'synastry'];
   // each view's place in the line, and the view each part of the line opens on (then the last one you chose there)
-  const GROUP = {tropical: 'astrology', transits: 'astrology', synastry: 'astrology', vedic: 'astrology', bazi: 'astrology', zoroastrian: 'astrology',
+  const GROUP = {tropical: 'astrology', transits: 'astrology', synastry: 'astrology', vedic: 'astrology', bazi: 'astrology', egyptian: 'astrology', persian: 'astrology',
     tarot: 'tarot', enneagram: 'enneagram', goldendawn: 'syntheses', humandesign: 'syntheses', genekeys: 'syntheses'};
   const lastIn = {astrology: 'tropical', tarot: 'tarot', enneagram: 'enneagram', syntheses: 'humandesign'};
   function showView(v){
@@ -481,7 +488,7 @@
     // the wording stays the same; the link opens the fundamentals on the tab for the system you're viewing
     const LEARN = {tropical: ['tropical', 'tropical astrology'], transits: ['tropical', 'tropical astrology'], synastry: ['tropical', 'tropical astrology'], vedic: ['vedic', 'Vedic astrology'], bazi: ['bazi', 'Chinese astrology'],
       tarot: ['tropical', 'tropical astrology'], humandesign: ['tropical', 'tropical astrology'], enneagram: ['tropical', 'tropical astrology'],
-      zoroastrian: ['tropical', 'tropical astrology'], goldendawn: ['tropical', 'tropical astrology'], genekeys: ['tropical', 'tropical astrology']}[state.view];
+      egyptian: ['tropical', 'tropical astrology'], persian: ['tropical', 'tropical astrology'], goldendawn: ['tropical', 'tropical astrology'], genekeys: ['tropical', 'tropical astrology']}[state.view];
     $('learnLink').href = 'astrology-basics.html#' + LEARN[0];
   }
   document.querySelectorAll('.tabs [role="tab"]').forEach(b => b.addEventListener('click', () => { showView(b.dataset.view); saveUrl(); }));
