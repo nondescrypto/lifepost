@@ -215,6 +215,10 @@ body.has-nav:not(.nav-home){padding-top:56px}\
       'Full Moon': 180, 'Waning Gibbous': 240, 'Last Quarter': 270, 'Waning Crescent': 300}[name];
     var rx = (8 * Math.abs(Math.cos(a * R))).toFixed(2), wax = a < 180, bulge = (a % 180) < 90 ? 0 : 1;
     var path = 'M10,2 A8,8 0 0 ' + (wax ? 1 : 0) + ' 10,18 A' + rx + ',8 0 0 ' + bulge + ' 10,2 Z';
+    // the crescents take the astrological glyph's shape instead: a dark disc (r 7.6,
+    // 4 to the side) bites into the Moon, leaving two pointed horns
+    if (name === 'Waxing Crescent') path = 'M7.22,2.5 A8,8 0 1 1 7.22,17.5 A7.6,7.6 0 0 0 7.22,2.5 Z';
+    if (name === 'Waning Crescent') path = 'M12.78,2.5 A8,8 0 1 0 12.78,17.5 A7.6,7.6 0 0 1 12.78,2.5 Z';
     var date = now.toLocaleDateString('en-GB', {day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC'});
     var el = document.createElement('p');
     el.className = 'sn-moon';
