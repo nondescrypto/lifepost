@@ -1532,7 +1532,8 @@
     /* The roots run on a clock too, set off at q .58. RT goes 0-1:
          0-.24 they grow straight down; .2-.4 they bend in to the ball;
          .3-.66 they wind round it, spinning together into a sphere; .66-.76
-         the straight parts break off and fade, and it drops free; .68-.8 it
+         each breaks just short of the ball, its loose end swinging back to
+         straight and fading (to .9), and the ball drops free; .68-.8 it
          gathers dirt; .74-.92 it becomes the globe.
          7s by default, quicker if you scroll quicker (the old scroll span was
          q .58-.94), never under 1.8s. Once it is done the journey settles. */
@@ -1628,25 +1629,30 @@
       // the banyan first (trunk, limbs, crown, then its aerial roots dropping), then the flowers
       plants.classList.toggle('g5',qp>=.38); plants.classList.toggle('g2',qp>=.43); plants.classList.toggle('g3',qp>=.46); plants.classList.toggle('g4',qp>=.49);
       // roots grow straight down, bend in to the ball and wind round it, all
-      // spinning together into a sphere; then the straight parts break off and
-      // fade, the ball drops free, gathers dirt, becomes a globe, and turns
-      var brk=seg(RT,.66,.76), drop=22*ease(brk), cv=1-ease(seg(RT,.76,.9)), gc=G.gcy;
+      // spinning together into a sphere; then each breaks just short of the
+      // ball, and the loose end left hanging from its plant swings back to
+      // straight and fades; the ball drops free, gathers dirt, becomes a globe,
+      // and turns
+      var brk=seg(RT,.66,.76), drop=22*ease(brk), cv=1-ease(seg(RT,.76,.9)), gc=G.gcy, cut=RT>=.66;
       roots.forEach(function(rt){
-        var gr=ease(seg(RT,rt.d,.24+rt.d)), w=ease(seg(RT,.2+rt.d,.4+rt.d)), tw=ease(seg(RT,.3+rt.d,.66));
+        var gr=ease(seg(RT,rt.d,.24+rt.d)), tw=ease(seg(RT,.3+rt.d,.66)), w;
+        if(cut){ var sw=seg(RT,.66+rt.d*.5,.9);                     // a damped swing: past straight, back, and settling
+          w=Math.exp(-4*sw)*Math.cos(3*Math.PI*sw); }
+        else w=ease(seg(RT,.2+rt.d,.4+rt.d));
         var a=(1-tw)*rt.spin, ca=Math.cos(a), sa=Math.sin(a);
         var cp=rt.coil.map(function(p){ var dx=p[0]-G.cx, dy=p[1]-gc; return [G.cx+dx*ca-dy*sa, gc+dx*sa+dy*ca]; });
         var c0=cp[0], qx=lerp(rt.x0,G.cx,.25), qy=(rt.y0+c0[1])/2, NS_=rt.hang.length;
         var sp=rt.hang.map(function(h,j){ var t=j/(NS_-1), u=1-t;
           var bx=u*u*rt.x0+2*u*t*qx+t*t*c0[0], by=u*u*rt.y0+2*u*t*qy+t*t*c0[1];   // bent in to where its coil begins
-          return [lerp(h[0],bx,w), lerp(h[1],by,w)+brk*10*t]; });                  // once broken, its loose end sags a little
+          return [lerp(h[0],bx,w), lerp(h[1],by,w)]; });
         rt.s.setAttribute('d','M'+sp.map(function(p){return f1(p[0])+','+f1(p[1])}).join(' L'));
         rt.c.setAttribute('d','M'+cp.map(function(p){return f1(p[0])+','+f1(p[1]+drop)}).join(' L'));
-        var so=gr>0?(1-brk):0;                                      // the straight part breaks off and fades
-        rt.s.style.strokeDashoffset=1-gr; rt.s.setAttribute('opacity',so.toFixed(2));
+        var vis=cut?.86:gr, so=gr>0?1-ease(seg(RT,.7,.9)):0;        // broken: the last stretch, by the ball, is gone; the rest fades
+        rt.s.style.strokeDashoffset=1-vis; rt.s.setAttribute('opacity',so.toFixed(2));
         rt.c.style.strokeDashoffset=1-tw; rt.c.setAttribute('opacity',tw>0?cv.toFixed(2):0);   // the finished world hides them
         rt.lets.forEach(function(l){
           var j=l.at;
-          if(!(gr*(NS_-1)>j+1)||!so){l.el.setAttribute('opacity',0);return}
+          if(!(vis*(NS_-1)>j+1)||!so){l.el.setAttribute('opacity',0);return}
           var p=sp[j], n=sp[j+1], tx=n[0]-p[0], ty=n[1]-p[1], tl=Math.hypot(tx,ty)||1; tx/=tl; ty/=tl;
           var ca=Math.cos(l.ang*l.side), sa=Math.sin(l.ang*l.side), dx=tx*ca-ty*sa, dy=tx*sa+ty*ca;
           var ex=p[0]+dx*l.len, ey=p[1]+dy*l.len, mx=p[0]+dx*l.len*.5-dy*l.len*l.bend*.3, my=p[1]+dy*l.len*.5+dx*l.len*l.bend*.3;
