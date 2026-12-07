@@ -3,10 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Consult</title>
+<title>Connect</title>
 <link rel="stylesheet" href="infra/subpage.css?v=6">
 <script src="infra/nav.js?v=57" defer></script>
 <style>
+  .connect{text-align:center;padding-bottom:64px}
+  .areas{list-style:none;margin:8px 0 40px;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:12px 40px}
+  .areas a{font-family:var(--serif);font-size:clamp(1.3rem,3.4vw,1.7rem);text-decoration:none;color:inherit;border-bottom:1px solid transparent;transition:border-color .2s,color .2s}
+  .areas a:hover{color:var(--accent);border-bottom-color:var(--accent)}
   .reach{margin:8px 0 0}
   .reach a{display:inline-flex;align-items:center;gap:.6em;padding:.7em 1.3em;border:1px solid currentColor;border-radius:999px;text-decoration:none;opacity:.85;transition:opacity .2s}
   .reach a:hover{opacity:1}
@@ -14,30 +18,19 @@
 </style>
 </head>
 <body>
-<nav class="wrap crumbs" aria-label="Breadcrumb"><a href="index.html" class="crumb-home" aria-label="Home"><svg class="sun-mark" viewBox="0 0 20 20" width="1em" height="1em" aria-hidden="true" style="width:2.2em;height:2.2em;vertical-align:-.75em;overflow:visible"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="10" cy="10" r="2.6" fill="currentColor"/></svg></a> <span>/</span> <span style="margin:0;opacity:.9">Consult</span></nav>
+<nav class="wrap crumbs" aria-label="Breadcrumb"><a href="index.html" class="crumb-home" aria-label="Home"><svg class="sun-mark" viewBox="0 0 20 20" width="1em" height="1em" aria-hidden="true" style="width:2.2em;height:2.2em;vertical-align:-.75em;overflow:visible"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="10" cy="10" r="2.6" fill="currentColor"/></svg></a> <span>/</span> <span style="margin:0;opacity:.9">Connect</span></nav>
 <header class="wrap page-head">
-  <h1>Consult</h1>
-  <p class="lede">A conversation about where you are and where you want to go: inside, on your land, and out into the wider world.</p>
+  <h1>Connect</h1>
+  <p class="lede">Reach out about any of these topics.</p>
 </header>
-<main class="wrap sections cols">
-  <section class="section">
-    <h2><a href="self-work/index.html">Self Work</a></h2>
-    <p>Health and the rhythms of the body: daily practice, Ayurveda, herbs, movement, and your birth chart.</p>
-  </section>
-  <section class="section">
-    <h2><a href="ground-work/index.html">Ground Work</a></h2>
-    <p>Land, water, food and shelter: finding land, permaculture and regeneration, building with natural materials, living modestly.</p>
-  </section>
-  <section class="section">
-    <h2><a href="net-work/index.html">Net Work</a></h2>
-    <p>Community and exchange: intentional living, parallel systems, open source tools, privacy, money and markets.</p>
-  </section>
+<main class="wrap connect">
+  <ul class="areas">
+    <li><a href="self-work/index.html">Self Work</a></li>
+    <li><a href="ground-work/index.html">Ground Work</a></li>
+    <li><a href="net-work/index.html">Net Work</a></li>
+  </ul>
+  <p class="reach"><a href="mailto:michael@lifepost.xyz"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="4.5" width="16" height="11" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M2.6,5.3 L10,11 L17.4,5.3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Get in touch</a></p>
 </main>
-<section class="wrap">
-  <h2>How it works</h2>
-  <p>Write to me with a little about yourself and what you&rsquo;re working on. We&rsquo;ll start with a first conversation, and go from there.</p>
-  <p class="reach"><a href="mailto:michael@lifepost.xyz?subject=Consultation"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="4.5" width="16" height="11" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M2.6,5.3 L10,11 L17.4,5.3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Get in touch</a></p>
-</section>
 <footer class="wrap"><a href="index.html" aria-label="Back to home">&larr; <svg class="sun-mark" viewBox="0 0 20 20" width="1em" height="1em" aria-hidden="true" style="width:2.2em;height:2.2em;vertical-align:-.75em;overflow:visible"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="10" cy="10" r="2.6" fill="currentColor"/></svg></a></footer>
 </body>
 </html>
