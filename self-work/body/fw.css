@@ -21,3 +21,20 @@
   .fw .tabs{position:static}                          /* phones: only the top row stays put */
   .fw .tabs button{padding:9px 12px}
 }
+/* the circles either side of a title: each opens one of the page's extra views
+   (sources, further reading); its words run round the outside of the ring */
+.fw-extra[hidden]{display:none}
+.orb-row{display:flex;align-items:center;justify-content:center;gap:clamp(12px,4vw,44px)}
+.orb-row h1{margin:0}
+.orb{flex:none;width:clamp(70px,11vw,104px);aspect-ratio:1;padding:0;background:none;border:0;color:var(--accent);cursor:pointer;opacity:.7;transition:opacity .2s}
+.orb svg{display:block;width:100%;height:100%;overflow:visible}
+.orb circle{fill:transparent;stroke:currentColor;stroke-width:1.2;transition:fill .2s}
+.orb text{fill:currentColor;font-family:var(--sans);font-size:9.5px;letter-spacing:.24em;text-transform:uppercase}
+.orb:hover{opacity:1}
+.orb:hover circle{fill:rgba(209,162,78,.06)}
+.orb[aria-pressed="true"]{opacity:1}
+.orb[aria-pressed="true"] circle{fill:rgba(209,162,78,.14);stroke-width:1.6}
+.orb-head .lede{margin-top:18px}
+@media (max-width:600px){.orb{width:62px}.orb text{font-size:11px}}
+/* phones: the title gives way so the two circles fit beside it */
+@media (max-width:600px){.orb-row{gap:8px}.orb-row h1{font-size:clamp(1.7rem,8.5vw,2.6rem)}}

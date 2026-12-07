@@ -3,7 +3,10 @@
    beneath, shown once it is chosen. #prana opens a system; #prana-ayurveda one of
    its tabs; a link to anything inside a tab opens both and goes there. Each system
    remembers its tab. Every change fires 'fw:show' on the document, with the
-   system and tab in its detail. */
+   system and tab in its detail.
+   A page may also have extra views (.fw-extra, such as its sources), opened by
+   buttons with data-extra: one shows in place of the systems, and pressing it
+   again, or any system's tab, goes back. #sources opens one directly. */
 (() => {
   const $ = id => document.getElementById(id);
   const top = document.querySelector('.fw-tabs'), fwBtns = [...top.querySelectorAll('[role="tab"]')];
@@ -11,6 +14,17 @@
   const inner = {};                                   // framework -> its tab buttons
   fws.forEach(f => { inner[f] = [...$(f).querySelectorAll('.tabs [role="tab"]')]; });
   const sel = {}; fws.forEach(f => { sel[f] = inner[f][0].dataset.view; });
+  const extras = [...document.querySelectorAll('.fw-extra')].map(e => e.id), xBtns = [...document.querySelectorAll('[data-extra]')];
+  let cur = fws[0];
+  function extra(id, on){
+    extras.forEach(x => { $(x).hidden = !(on && x === id); });
+    xBtns.forEach(b => b.setAttribute('aria-pressed', on && b.dataset.extra === id));
+  }
+  function showExtra(id){
+    fws.forEach(n => { $(n).hidden = true; });
+    fwBtns.forEach(b => b.setAttribute('aria-selected', false));
+    extra(id, true);
+  }
 
   // the two rows of tabs stay at the top; set how far down the inner row sits, and how far anchors stop short
   function measure(){
@@ -21,6 +35,7 @@
     return 56 + top.offsetHeight + (sticky ? row.offsetHeight : 0) + 12;
   }
   function show(f, view, target){
+    cur = f; extra(null, false);
     fws.forEach(n => { $(n).hidden = n !== f; });
     fwBtns.forEach(b => b.setAttribute('aria-selected', b.dataset.fw === f));
     if (view) sel[f] = view;
@@ -39,6 +54,7 @@
   function fromHash(){
     const id = decodeURIComponent(location.hash.slice(1)), el = id && $(id);
     if (fws.includes(id)) return show(id, null, null);
+    if (extras.includes(id)) return showExtra(id);
     const fw = el && el.closest('.fw'), panel = el && el.closest('.panel');
     if (fw) return show(fw.id, panel ? panel.id : null, panel ? el : null);
     show(fws[0]);
@@ -49,6 +65,10 @@
   fws.forEach(f => inner[f].forEach(b => b.addEventListener('click', () => {
     history.replaceState(null, '', '#' + b.dataset.view); show(f, b.dataset.view); toTop();
   })));
+  xBtns.forEach(b => b.addEventListener('click', () => {
+    if (b.getAttribute('aria-pressed') === 'true') { history.replaceState(null, '', '#' + sel[cur]); show(cur); return; }
+    history.replaceState(null, '', '#' + b.dataset.extra); showExtra(b.dataset.extra); toTop();
+  }));
   addEventListener('hashchange', fromHash);
   addEventListener('resize', measure);
   measure(); fromHash();
