@@ -386,7 +386,7 @@
 
 <script src="../infra/lib/astronomy-engine-2.1.19.min.js"></script>
 <script src="astrology/chiron.js"></script>
-<script src="astrology/chart.js?v=3"></script>
+<script src="astrology/chart.js?v=4"></script>
 <script src="astrology/transits.js?v=4"></script>
 <script src="astrology/signs.js"></script>
 <script src="astrology/cities.js"></script>
@@ -686,7 +686,7 @@
         const pos = C.fmtPos(p.lon);
         return `<tr><td><span class="g">${p.angle ? '' : p.glyph + VS}</span> ${p.name}</td><td>${signLink(pos.sign)}</td>
           <td class="num">${pos.text}${p.retro ? '<span class="rx" title="Retrograde">℞</span>' : ''}</td>
-          ${chart.houses ? `<td class="num">${p.angle ? '' : p.house}</td>` : ''}</tr>`;
+          ${chart.houses ? `<td class="num">${p.house || ''}</td>` : ''}</tr>`;
       }).join('') + '</tbody>';
 
     // houses table
@@ -767,6 +767,11 @@
         const [tx, ty] = pt(R.out + reach + 12, lon);
         s += `<text x="${f(tx)}" y="${f(ty)}" font-size="13" font-weight="600" fill="var(--accent)" text-anchor="middle" dominant-baseline="central">${lbl}</text>`;
       });
+      if (a.vx != null && !over) {                        // the Vertex: a short tick and its label, lighter than the four angles
+        s += line(R.out, R.out + 8, a.vx, 'stroke="var(--accent)" stroke-width="1" stroke-opacity=".7"');
+        const [tx, ty] = pt(R.out + 20, a.vx);
+        s += `<text x="${f(tx)}" y="${f(ty)}" font-size="11" fill="var(--accent)" fill-opacity=".8" text-anchor="middle" dominant-baseline="central">Vx</text>`;
+      }
     }
 
     // aspects

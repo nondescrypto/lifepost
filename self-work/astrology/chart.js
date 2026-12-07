@@ -73,6 +73,11 @@
   function ascendant(ramc, lat, eps) {
     return norm(atan2(cos(ramc), -(sin(ramc) * cos(eps) + tan(lat) * sin(eps))));
   }
+  // The Vertex: where the prime vertical meets the ecliptic in the west, found as the "ascendant"
+  // of the opposite meridian at the co-latitude (as in the Swiss Ephemeris). In the tropics it can fall in the east.
+  function vertex(ramc, lat, eps) {
+    return ascendant(ramc + 180, lat >= 0 ? 90 - lat : -90 - lat, eps);
+  }
   function midheaven(ramc, eps) { return norm(atan2(sin(ramc), cos(ramc) * cos(eps))); }
   const raToLon = (ra, eps) => norm(atan2(sin(ra), cos(ra) * cos(eps)));
   const decOf = (lon, eps) => asin(sin(eps) * sin(lon));
@@ -169,11 +174,13 @@
       const eps = A.e_tilt(time).tobl;
       const ramc = norm(A.SiderealTime(time) * 15 + lon);
       const asc = ascendant(ramc, lat, eps), mc = midheaven(ramc, eps);
-      chart.angles = {asc, mc, dsc: norm(asc + 180), ic: norm(mc + 180), ramc, eps};
+      const vx = vertex(ramc, lat, eps);
+      chart.angles = {asc, mc, dsc: norm(asc + 180), ic: norm(mc + 180), vx, ramc, eps};
       chart.houses = houses(houseSystem, ramc, lat, eps, asc, mc);
       points.forEach(p => { p.house = houseOf(p.lon, chart.houses.cusps); });
       points.push({key: 'asc', name: 'Ascendant', glyph: 'AC', lon: asc, sign: signOf(asc), angle: true},
-                  {key: 'mc',  name: 'Midheaven', glyph: 'MC', lon: mc,  sign: signOf(mc),  angle: true});
+                  {key: 'mc',  name: 'Midheaven', glyph: 'MC', lon: mc,  sign: signOf(mc),  angle: true},
+                  {key: 'vertex', name: 'Vertex', glyph: 'Vx', lon: vx, sign: signOf(vx), angle: true, house: houseOf(vx, chart.houses.cusps)});
     }
     chart.aspects = aspects(points, orb);
     return chart;
@@ -210,5 +217,5 @@
   }
 
   global.AstroChart = {compute, aspects, localToUtc, zoneOffset, signOf, fmtDeg, fmtPos, norm, SIGNS, ELEMENTS, MODES, BODIES, ASPECTS,
-    _internal: {ascendant, midheaven, placidus, koch, porphyry, houses, longitudeOf}};
+    _internal: {ascendant, vertex, midheaven, placidus, koch, porphyry, houses, longitudeOf}};
 })(typeof window !== 'undefined' ? window : globalThis);
