@@ -188,7 +188,7 @@ body.has-nav:not(.nav-home){padding-top:56px}\
   }
 
   /* The Moon's phase now: its mark alone at the right end of the bar, and in
-     every page's footer with its name and today's date in UTC.
+     every page's footer with its name and how much of it is lit.
      Low-precision Sun and Moon longitudes (the main terms of Meeus' series)
      give the elongation to within about half a degree, an hour or so of the
      Moon's motion: plenty to name the phase. It sits on the right, mirroring
