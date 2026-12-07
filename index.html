@@ -1306,7 +1306,7 @@
     // the seedlings and the oak (drawn in units of k px, flat shapes like the hero's art)
     var PETALS=[['#9b6bd6','#f2d27a'],['#d9534f','#f2d27a'],['#4f8fe0','#f2d27a'],['#f2c94c','#8a5a2b']];
     var LEAF='M0,0 Q5.4,-4.8 12,0 Q5.4,4.8 0,0 Z';
-    var GONE={0:1, 1:1, 2:1, 4:1};
+    var GONE={0:1, 1:1, 2:1, 4:1, 7:1, 9:1};                       // (0 stood in front of the hut; 7 and 9 were the last two flowers on the right)
     var HUT_X=-44, HUT_SC=1.95;                                      // the hut's centre (in the plants' units, from the banyan) and size                                 // (0 stood in front of the hut)
     function buildPlants(tg, r){
       plants.textContent=''; var k=G.k;
@@ -1324,7 +1324,7 @@
       });
       // tg runs out from the centre, alternating left and right (0 -38, 1 +38, 2 -67, 3 +67 ...).
       // 8 (far left) is a clump of nettles; 6 (2nd from the left) a zucchini vine; 5 and 3 (3rd and 4th from the right) are
-      // berry bushes; 0, 1, 2 and 4 grow nothing (GONE, which the roots below skip too)
+      // berry bushes; 0, 1, 2, 4, 7 and 9 grow nothing (GONE, which the roots below skip too)
       var glory=null, bushes=[];
       tg.slice(0,-1).forEach(function(p,i){
         var h=17+r()*9, lean=(r()-.5)*3, pc=PETALS[i%4], dl=(r()*.35).toFixed(2)+'s';
