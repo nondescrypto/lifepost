@@ -186,4 +186,45 @@ body.has-nav:not(.nav-home){padding-top:56px}\
     var tone = function () { bar.classList.toggle('clear', scrollY < (hero ? hero.offsetHeight * .6 : 40) && !sheet.classList.contains('open')); };
     addEventListener('scroll', tone, {passive: true}); btn.addEventListener('click', tone); tone();
   }
+
+  /* The Moon's phase now, in every page's footer, with today's date in UTC.
+     Low-precision Sun and Moon longitudes (the main terms of Meeus' series)
+     give the elongation to within about half a degree, an hour or so of the
+     Moon's motion: plenty to name the phase. It sits on the right, mirroring
+     the Sun's symbol on the left: the same size and line, the words on its
+     inner side. The drawing is as seen from the northern hemisphere. */
+  (function moon() {
+    var foot = document.querySelector('footer');
+    if (!foot) return;
+    var R = Math.PI / 180, now = new Date(), d = now / 864e5 - 10957.5;  // days since J2000.0 (2000-01-01 12:00 UTC)
+    var g = (357.528 + .9856003 * d) * R;                                   // the Sun's mean anomaly
+    var sun = 280.460 + .9856474 * d + 1.915 * Math.sin(g) + .020 * Math.sin(2 * g);
+    var Mm = (134.963 + 13.064993 * d) * R, D = (297.850 + 12.190749 * d) * R, F = (93.272 + 13.229350 * d) * R;
+    var lune = 218.316 + 13.176396 * d + 6.289 * Math.sin(Mm) + 1.274 * Math.sin(2 * D - Mm) + .658 * Math.sin(2 * D)
+      + .214 * Math.sin(2 * Mm) - .186 * Math.sin(g) - .114 * Math.sin(2 * F);
+    var e = ((lune - sun) % 360 + 360) % 360, lit = (1 - Math.cos(e * R)) / 2;
+    // the four main phases get their name within about half a day either side; between them, the in-between names
+    var near = function (a) { return Math.abs(((e - a + 540) % 360) - 180) < 6; };
+    var name = near(0) ? 'New Moon' : near(90) ? 'First Quarter' : near(180) ? 'Full Moon' : near(270) ? 'Last Quarter'
+      : e < 90 ? 'Waxing Crescent' : e < 180 ? 'Waxing Gibbous' : e < 270 ? 'Waning Gibbous' : 'Waning Crescent';
+    // the lit part: a half disc on the lit side, closed by the terminator (a half ellipse)
+    var r = 8, rx = (r * Math.abs(Math.cos(e * R))).toFixed(2), wax = e < 180;
+    var bulge = wax ? (e < 90 ? 0 : 1) : (e < 270 ? 0 : 1);
+    var path = 'M10,2 A8,8 0 0 ' + (wax ? 1 : 0) + ' 10,18 A' + rx + ',8 0 0 ' + bulge + ' 10,2 Z';
+    var date = now.toLocaleDateString('en-GB', {day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC'});
+    var el = document.createElement('p');
+    el.className = 'sn-moon';
+    el.title = 'About ' + Math.round(e / 360 * 29.53) + ' days since the new moon';
+    el.innerHTML = '<span>' + name + ' &middot; ' + Math.round(lit * 100) + '% lit &middot; ' + date + ' UTC</span>' +
+      '<svg viewBox="0 0 20 20" width="2.2em" height="2.2em" aria-hidden="true" style="overflow:visible">' +
+      '<path d="' + path + '" fill="currentColor"/><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>';
+    var css = document.createElement('style');
+    css.textContent = '.sn-moon{display:inline-flex;align-items:center;gap:.6em;margin:0 0 0 auto;font-size:.82rem;letter-spacing:.04em;line-height:1;text-align:right}' +
+      '.sn-moon svg{flex:none}' +
+      'footer.sn-has-moon{display:flex;align-items:center;flex-wrap:wrap;gap:16px}' +
+      '.site-foot .sn-moon{display:flex;justify-content:flex-end;margin-top:18px;opacity:.7}';
+    document.head.appendChild(css);
+    if (!foot.classList.contains('site-foot')) foot.classList.add('sn-has-moon');
+    foot.appendChild(el);
+  })();
 })();
