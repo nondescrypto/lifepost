@@ -187,7 +187,8 @@ body.has-nav:not(.nav-home){padding-top:56px}\
     addEventListener('scroll', tone, {passive: true}); btn.addEventListener('click', tone); tone();
   }
 
-  /* The Moon's phase now, in every page's footer, with today's date in UTC.
+  /* The Moon's phase now: its mark alone at the right end of the bar, and in
+     every page's footer with its name and today's date in UTC.
      Low-precision Sun and Moon longitudes (the main terms of Meeus' series)
      give the elongation to within about half a degree, an hour or so of the
      Moon's motion: plenty to name the phase. It sits on the right, mirroring
@@ -197,7 +198,6 @@ body.has-nav:not(.nav-home){padding-top:56px}\
      northern hemisphere. */
   (function moon() {
     var foot = document.querySelector('footer');
-    if (!foot) return;
     var R = Math.PI / 180, now = new Date(), d = now / 864e5 - 10957.5;  // days since J2000.0 (2000-01-01 12:00 UTC)
     var g = (357.528 + .9856003 * d) * R;                                   // the Sun's mean anomaly
     var sun = 280.460 + .9856474 * d + 1.915 * Math.sin(g) + .020 * Math.sin(2 * g);
@@ -219,19 +219,31 @@ body.has-nav:not(.nav-home){padding-top:56px}\
     // 4 to the side) bites into the Moon, leaving two pointed horns
     if (name === 'Waxing Crescent') path = 'M7.22,2.5 A8,8 0 1 1 7.22,17.5 A7.6,7.6 0 0 0 7.22,2.5 Z';
     if (name === 'Waning Crescent') path = 'M12.78,2.5 A8,8 0 1 0 12.78,17.5 A7.6,7.6 0 0 1 12.78,2.5 Z';
+    var svg = function (size) {
+      return '<svg viewBox="0 0 20 20" width="' + size + '" height="' + size + '" aria-hidden="true" style="overflow:visible">' +
+        '<path d="' + path + '" fill="currentColor"/><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>';
+    };
     var date = now.toLocaleDateString('en-GB', {day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC'});
-    var el = document.createElement('p');
-    el.className = 'sn-moon';
-    el.title = 'About ' + Math.round(e / 360 * 29.53) + ' days since the new moon';
-    el.innerHTML = '<span>' + name + ' &middot; ' + Math.round(lit * 100) + '% lit &middot; ' + date + ' UTC</span>' +
-      '<svg viewBox="0 0 20 20" width="2.2em" height="2.2em" aria-hidden="true" style="overflow:visible">' +
-      '<path d="' + path + '" fill="currentColor"/><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>';
+    var age = 'About ' + Math.round(e / 360 * 29.53) + ' days since the new moon';
+    // the bar: the mark alone; its name is there for a hover and for screen readers
+    var top = document.createElement('span');
+    top.className = 'sn-moon-top'; top.setAttribute('role', 'img');
+    top.setAttribute('aria-label', 'The Moon: ' + name); top.title = name + '. ' + age;
+    top.innerHTML = svg('22');
+    bar.appendChild(top);
     var css = document.createElement('style');
     css.textContent = '.sn-moon{display:inline-flex;align-items:center;gap:.6em;margin:0 0 0 auto;font-size:.82rem;letter-spacing:.04em;line-height:1;text-align:right}' +
       '.sn-moon svg{flex:none}' +
       'footer.sn-has-moon{display:flex;align-items:center;flex-wrap:wrap;gap:16px}' +
-      '.site-foot .sn-moon{display:flex;justify-content:flex-end;margin-top:18px;opacity:.7}';
+      '.site-foot .sn-moon{display:flex;justify-content:flex-end;margin-top:18px;opacity:.7}' +
+      // the bar: the links (or the Menu button on small screens) are pushed right, and the Moon closes the row
+      '.sn-list,.sn-menu{margin-left:auto}.sn-moon-top{display:block;flex:none;margin-left:clamp(14px,2.4vw,30px);opacity:.85;line-height:0}' +
+      '.sn-moon-top svg{display:block}';
     document.head.appendChild(css);
+    if (!foot) return;
+    var el = document.createElement('p');
+    el.className = 'sn-moon'; el.title = age;
+    el.innerHTML = '<span>' + name + ' &middot; ' + Math.round(lit * 100) + '% lit &middot; ' + date + ' UTC</span>' + svg('2.2em');
     if (!foot.classList.contains('site-foot')) foot.classList.add('sn-has-moon');
     foot.appendChild(el);
   })();
