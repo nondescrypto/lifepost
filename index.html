@@ -476,6 +476,14 @@
   .pl-aerial-bark{fill:none;stroke:#57391f;stroke-width:.35;stroke-linecap:round;opacity:.85}
   ellipse.pl-aerial-bark{fill:#57391f;stroke:none;opacity:.6}
   #plants.g5 .pl-aerial{transform:none}
+  /* the hut in the distance: fades in with the flowers; the people in its window move a little, the light flickers */
+  .pl-hut{opacity:0;transition:opacity 1.8s ease}
+  #plants.g2 .pl-hut{opacity:.88}
+  .hut-person{transform-box:fill-box;animation:hut-sway 6s ease-in-out infinite alternate}
+  .hut-person.hp1{animation-duration:7.5s;animation-delay:-2s}
+  @keyframes hut-sway{from{transform:translateX(-1px)} to{transform:translateX(1.6px)}}
+  .hut-glow{animation:hut-flicker 3.2s ease-in-out infinite alternate}
+  @keyframes hut-flicker{from{opacity:.8} to{opacity:1}}
   /* the owl in its hollow: rises into view once its trunk has come down, and blinks now and then */
   .pl-owl{transform:translateY(60%);transform-box:fill-box;transition:transform 1.1s cubic-bezier(.3,.8,.3,1.1) 4.4s}
   #plants.g5 .pl-owl{transform:none}
@@ -527,7 +535,8 @@
     .c-body{opacity:1}
     .float,.facets{animation:none}
     .pl-leaf,.pl-stem,.pl-bloom,.pl-trunk,.pl-bark,.pl-branch,.pl-lobe,.pl-aerial,.pl-vine,.pl-vleaf,.pl-vbloom,.pl-bush,.pl-berry,.pl-owl{transition:none}
-    .pl-owl-eyes{animation:none}
+    .pl-owl-eyes,.hut-person,.hut-glow{animation:none}
+    .pl-hut{transition:none}
     .wave{opacity:0}
     .ray{opacity:.35}
     .ray-home path{stroke-dasharray:none}
@@ -1300,6 +1309,7 @@
     var GONE={1:1, 2:1, 4:1};
     function buildPlants(tg, r){
       plants.textContent=''; var k=G.k;
+      hut(tg[tg.length-1]);                                          // first, so everything else stands in front of it
       // tg runs out from the centre, alternating left and right (0 -38, 1 +38, 2 -67, 3 +67 ...).
       // 6 (2nd from the left) is a morning glory; 5 and 3 (3rd and 4th from the right) are
       // berry bushes; 1, 2 and 4 grow nothing (GONE, which the roots below skip too)
@@ -1359,10 +1369,10 @@
         // the trunks the aerial roots have thickened into, by slot (0 is the far left, 15 the far right;
         // 7 and 8 fall in the main trunk). From the left: the 4th is by far the thickest, then the
         // 2nd, then the 3rd; the 5th has gone. From the right: the 4th, then the 1st, 2nd and 6th alike.
-        var PW={1:9, 2:4, 3:21.6, 5:3.6, 10:5.6, 12:8.4, 14:5.6, 15:5.6};
+        var PW={1:9, 2:4, 3:21.6, 10:5.6, 12:8.4, 14:5.6, 15:5.6};
         var ax=(-.9+1.8*(i+.5)/16+(r()-.5)*.06)*Wc, top=cyc+Hc*.06, sway=(r()-.5)*5, pillar=i in PW;
-        if(Math.abs(ax)<16||i===4) continue;                         // not through the main trunk; and the 5th from the left is gone
-        if(i===3) ax=-.45*Wc;                                        // the giant stands midway between its neighbours (slots 2 and 5)
+        if(Math.abs(ax)<16||i===4||i===5||i===6) continue;           // not through the main trunk; and slots 4-6 are gone, leaving room for the hut
+        if(i===3) ax=-.45*Wc;                                        // the giant: moved in toward the centre (midway between slots 2 and 5)
         var rw=[3,5,10,12].indexOf(i)>=0?0:r();                       // (keeps the drawing's random sequence as it was)
         var pw=pillar?PW[i]:(.8+rw*.8), pe=null;
         if(pillar) G.pillars.push(pe={i:i, x:base[0]+(ax+sway*.3)*k, y:onLine(base[0]+(ax+sway*.3)*k)[1], w:pw});
@@ -1428,6 +1438,45 @@
         }
       });
       bushes.forEach(bush);
+    }
+
+    // A rammed-earth hut in the distance, under the left of the banyan's crown:
+    // banded earthen walls, a low timber roof, a dark doorway, and a window lit
+    // warm from inside with two people moving in it, its light spilling out
+    // onto the ground. Smaller and paler than the plants, so it sits back.
+    function hut(base){
+      var k=G.k, x=base[0]-46*k, y=onLine(x)[1]-1.5*k, sc=k*.82;
+      var defs=mk('defs',{},plants);
+      var gl=mk('radialGradient',{id:'hut-glow'},defs);
+      mk('stop',{offset:0,'stop-color':'#ffd98a','stop-opacity':.75},gl); mk('stop',{offset:1,'stop-color':'#ffb347','stop-opacity':0},gl);
+      var wg=mk('linearGradient',{id:'hut-win',x1:0,y1:0,x2:0,y2:1},defs);
+      mk('stop',{offset:0,'stop-color':'#ffe3a1'},wg); mk('stop',{offset:1,'stop-color':'#f0a64a'},wg);
+      var cp=mk('clipPath',{id:'hut-window'},defs);
+      mk('rect',{x:-9,y:-10.5,width:8,height:6.5,rx:1.2},cp);
+      var h=mk('g',{class:'pl-hut'},mk('g',{transform:'translate('+f1(x)+' '+f1(y)+') scale('+sc.toFixed(3)+')'},plants));
+      // the light it throws on the ground, under everything else
+      mk('path',{d:'M-9,-4 L-1,-4 L5,2 L-17,2 Z',fill:'#ffcf7a',opacity:.16},h);
+      // the walls: layers of rammed earth
+      var bands=['#c39669','#b2845a','#bd9063','#a87a50','#c09367','#b08257','#bb8d60'], by=0;
+      for(var j=0;by>-14;j++){var bh=Math.min(1.6+(j%3)*.5,14+by);
+        mk('rect',{x:-13,y:f1(by-bh),width:26,height:f1(bh),fill:bands[j%bands.length]},h); by-=bh;}
+      mk('path',{d:'M-13,-14 L13,-14 L13,0 L-13,0 Z',fill:'none',stroke:'#8e6844','stroke-width':.35},h);
+      // the roof: timber, with eaves
+      mk('path',{d:'M-17,-13.6 L17,-13.6 L12.5,-19.5 L-12.5,-19.5 Z',fill:'#6b4f33'},h);
+      mk('path',{d:'M-17,-13.6 L17,-13.6',stroke:'#4c3622','stroke-width':.7},h);
+      // the doorway
+      mk('path',{d:'M5,0 L5,-7 Q7.5,-10 10,-7 L10,0 Z',fill:'#2e1e12'},h);
+      // the window, lit, with two people in it
+      mk('circle',{class:'hut-glow',cx:-5,cy:-7.2,r:9,fill:'url(#hut-glow)'},h);
+      mk('rect',{x:-9,y:-10.5,width:8,height:6.5,rx:1.2,fill:'url(#hut-win)'},h);
+      var ppl=mk('g',{'clip-path':'url(#hut-window)'},h);
+      [[-6.6,-7.4,1.05,0],[-3.3,-7,1.15,1]].forEach(function(f){
+        var g=mk('g',{class:'hut-person hp'+f[3]},ppl);
+        mk('circle',{cx:f[0],cy:f[1],r:f[2],fill:'#3a2213',opacity:.82},g);
+        mk('path',{d:'M'+f1(f[0]-2.2)+',-3.6 Q'+f1(f[0]-2)+','+f1(f[1]+1.6)+' '+f1(f[0])+','+f1(f[1]+1.4)+' Q'+f1(f[0]+2)+','+f1(f[1]+1.6)+' '+f1(f[0]+2.2)+',-3.6 Z',fill:'#3a2213',opacity:.82},g);
+      });
+      mk('rect',{x:-9,y:-10.5,width:8,height:6.5,rx:1.2,fill:'none',stroke:'#6b4f33','stroke-width':.6},h);
+      mk('path',{d:'M-5,-10.5 L-5,-4',stroke:'#6b4f33','stroke-width':.45},h);
     }
 
     // A hollow in a trunk, about 40% of the way up, with an owl's head peering
