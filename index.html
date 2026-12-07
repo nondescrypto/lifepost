@@ -497,7 +497,10 @@
   .foot-links a{display:inline-block;letter-spacing:.04em;text-decoration:none;
     border-bottom:1px solid var(--clay);padding-bottom:2px;margin:0 18px 10px 0}
   .foot-links a:hover{color:var(--clay)}
-  .foot-small{margin:28px 0 0;font-size:.82rem;opacity:.55;letter-spacing:.02em}
+  .foot-row{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:28px 0 0;font-size:.82rem}
+  .foot-top{display:inline-flex;align-items:center;gap:.45em;line-height:1;text-decoration:none;opacity:.6;transition:opacity .2s}
+  .foot-top:hover{opacity:1}
+  .site-foot .foot-row .sn-moon{margin:0 0 0 auto}
 
   /* ---- Responsive ---------------------------------------------- */
   @media(prefers-reduced-motion:reduce){
@@ -515,7 +518,7 @@
   }
   :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 </style>
-<script src="infra/nav.js?v=47" defer></script>
+<script src="infra/nav.js?v=48" defer></script>
 </head>
 <body>
 <a id="top"></a>
@@ -1099,7 +1102,8 @@
     <a href="mailto:michael@lifepost.xyz">Email</a>
     <a href="https://github.com/nondescrypto">GitHub</a>
   </nav>
-  <p class="foot-small">© 2026 Lifepost — <a href="#top">back to top</a></p>
+  <!-- the Sun (back to the top) on the left; the script puts the Moon on the right -->
+  <div class="foot-row"><a class="foot-top" href="#top" aria-label="Back to top">&uarr; <svg class="sun-mark" viewBox="0 0 20 20" width="1em" height="1em" aria-hidden="true" style="width:2.2em;height:2.2em;overflow:visible"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="10" cy="10" r="2.6" fill="currentColor"/></svg></a></div>
 </footer>
 
 <script>

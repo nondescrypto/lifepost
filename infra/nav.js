@@ -245,6 +245,6 @@ body.has-nav:not(.nav-home){padding-top:56px}\
     el.className = 'sn-moon'; el.title = age;
     el.innerHTML = '<span>' + name + ' &middot; ' + Math.round(lit * 100) + '% lit &middot; ' + date + ' UTC</span>' + svg('2.2em');
     if (!foot.classList.contains('site-foot')) foot.classList.add('sn-has-moon');
-    foot.appendChild(el);
+    (foot.querySelector('.foot-row') || foot).appendChild(el);     // the home page keeps a row for it, beside the Sun
   })();
 })();
