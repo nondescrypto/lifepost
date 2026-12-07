@@ -62,6 +62,10 @@
   .tr-controls input[type="checkbox"]{accent-color:var(--accent)}
   .tr-controls .btn{padding:9px 16px}
   #view-synastry .form{margin-bottom:36px}
+  /* once a chart is made its form folds away into a single button, which brings it back */
+  .form[hidden]{display:none}
+  .chart-bar{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:8px 0 32px}
+  .chart-bar[hidden]{display:none}
   .tr-dir{display:block;font-size:.75rem;line-height:1.2;opacity:.6}
 
   .orb{display:flex;justify-content:center;align-items:center;gap:12px;margin:4px 0 10px;font-size:.85rem}
@@ -198,7 +202,11 @@
 <main class="wrap">
 
   <h2 class="part" id="chart">Birth chart</h2>
-  <p class="part-lede">Enter your date, time and place of birth. The chart is calculated in your browser.
+  <div class="chart-bar" id="chartBar" hidden>
+    <button class="btn" type="button" id="remake">Make a chart</button>
+    <button class="btn ghost" type="button" id="copyLink">Copy link to chart</button>
+  </div>
+  <p class="part-lede" id="chartIntro">Enter your date, time and place of birth. The chart is calculated in your browser.
     Planet positions come from an astronomical ephemeris, and houses default to the Placidus system.</p>
 
   <form class="form" id="form" autocomplete="off" novalidate>
@@ -240,7 +248,6 @@
     <div class="actions">
       <button class="btn" type="submit">Calculate chart</button>
       <button class="btn ghost" type="button" id="skyNow">The sky now</button>
-      <button class="btn ghost" type="button" id="copyLink" hidden>Copy link to chart</button>
       <span class="error" id="error" role="alert"></span>
     </div>
   </form>
@@ -294,7 +301,8 @@
       </div>
     </div>
     <div class="view" id="view-synastry" role="tabpanel" hidden>
-      <p class="view-note">Two birth charts, one laid over the other. Enter the second person&rsquo;s details; yours stay as they are above.</p>
+      <div class="chart-bar" id="s-bar" hidden><button class="btn" type="button" id="s-change">Change Synastry</button></div>
+      <p class="view-note" id="s-intro">Two birth charts, one laid over the other. Enter the second person&rsquo;s details; yours stay as they are above.</p>
       <form class="form" id="s-form" autocomplete="off" novalidate aria-label="Second person">
         <label class="field"><span>Name (optional)</span><input id="s-name" type="text" maxlength="60"></label>
         <label class="field"><span>Date of birth</span><input id="s-date" type="date" min="1800-01-01" max="2199-12-31" required></label>
@@ -383,8 +391,13 @@
   form.addEventListener('submit', e => {
     e.preventDefault();
     if (!state.chart) state.view = state.view === 'transits' ? 'tropical' : state.view;   // coming from the sky alone, show the birth chart
-    calculate(true);
+    if (calculate(true)) fold(true);
   });
+  // the birth form folds into "Make a chart" once a chart is made; the button opens it again, details kept
+  function fold(on){
+    form.hidden = on; $('chartIntro').hidden = on; $('chartBar').hidden = !on;
+  }
+  $('remake').addEventListener('click', () => { fold(false); $('chart').scrollIntoView({block: 'start'}); $('date').focus({preventScroll: true}); });
   $('hs').addEventListener('change', () => { if (state.chart) calculate(true); });
 
   function readInputs(x = ''){           // x = 's-' reads the second person in the Synastry tab
@@ -420,7 +433,6 @@
     renderEnneagram();
     showView(state.view);
     if (updateUrl) saveUrl();
-    $('copyLink').hidden = false;
     return true;
   }
 
@@ -509,7 +521,7 @@
     const one = state.chart, two = C.compute({utc, lat: inp.lat, lon: inp.lon, houseSystem: inp.hs, timeKnown: inp.timeKnown});
     const n1 = state.inp.name || 'You', n2 = inp.name || 'Them', asp = window.Transits.synastry(one, two, state.orbs.synastry);
     state.other = inp;
-    $('s-results').hidden = false; $('s-clear').hidden = false;
+    $('s-results').hidden = false; $('s-clear').hidden = false; sFold(true);
     $('s-note').textContent = `${n1} inside, ${n2} outside in gold.` + (one.timeKnown && two.timeKnown ? '' : ' Where a birth time is unknown there are no houses or angles, and that Moon may be up to about 6° off.');
     drawWheel(one, $('s-wheel'), {sky: two, aspects: asp, label: n2});
     showOrb('synastry', asp.length);
@@ -524,9 +536,12 @@
     return true;
   }
   $('s-form').addEventListener('submit', e => { e.preventDefault(); if (compare()) saveUrl(); });
+  // the second person's form folds into "Change Synastry" once the charts are compared
+  function sFold(on){ $('s-form').hidden = on; $('s-intro').hidden = on; $('s-bar').hidden = !on; }
+  $('s-change').addEventListener('click', () => { sFold(false); $('s-date').focus(); });
   $('s-clear').addEventListener('click', () => {
     state.other = null; $('s-form').reset(); $('s-time').disabled = false; $('s-placeInfo').textContent = '';
-    $('s-results').hidden = true; $('s-clear').hidden = true; saveUrl();
+    $('s-results').hidden = true; $('s-clear').hidden = true; sFold(false); saveUrl();
   });
   // the Enneagram type is chosen, not calculated, so it can change without recalculating
   const EV = window.EnneagramView;
@@ -795,7 +810,7 @@
       if (isFinite(la) && isFinite(lo) && q.get('tz2')) setOtherPlace({label: q.get('p2') || `${fmtLat(la)}, ${fmtLon(lo)}`, lat: la, lon: lo, tz: q.get('tz2')});
       state.other = true;                      // calculate() draws the comparison
     }
-    calculate(false);
+    if (calculate(false)) fold(true);
     if (state.other === true) state.other = null;         // the second person's details couldn't be read
   } else if (state.view === 'transits') openSky();
 })();
