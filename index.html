@@ -1472,7 +1472,7 @@
     // warm from inside with two people moving in it, its light spilling out
     // onto the ground. Paler than the plants and behind them, so it sits back.
     function hut(base){
-      var k=G.k, x=base[0]-44*k, y=onLine(x)[1]-1.5*k, sc=k*1.6;
+      var k=G.k, x=base[0]-44*k, y=onLine(x)[1]-1.5*k, sc=k*1.95;
       var defs=mk('defs',{},plants);
       var gl=mk('radialGradient',{id:'hut-glow'},defs);
       mk('stop',{offset:0,'stop-color':'#ffd98a','stop-opacity':.75},gl); mk('stop',{offset:1,'stop-color':'#ffb347','stop-opacity':0},gl);
