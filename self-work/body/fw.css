@@ -39,3 +39,9 @@
   .fw-tabs .fw-side:first-child{grid-area:l;padding-top:4px}
   .fw-tabs .fw-side:last-child{grid-area:r;padding-top:4px}
 }
+/* .fw-below: Sources and Readings sit beneath the line, at its two ends, on every screen */
+.fw-line.fw-below{grid-template-columns:1fr 1fr;grid-template-areas:"mid mid" "l r";border-bottom:0}
+.fw-line.fw-below .fw-mid{grid-area:mid;border-bottom:1px solid var(--hair)}
+.fw-below .fw-side:first-child{grid-area:l}
+.fw-below .fw-side:last-child{grid-area:r}
+.fw-tabs.fw-below .fw-side{margin-bottom:0;padding:8px 2px 6px}
