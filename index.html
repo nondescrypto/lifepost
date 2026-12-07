@@ -403,9 +403,9 @@
   .chapter.on{opacity:1;visibility:visible;pointer-events:auto;transform:none}
   /* once the journey has settled the script moves the words with the scene */
   .settled .chapter{transition:none}
-  .instant #plants *,.instant #g-line{transition:none !important}
+  .instant #plants *,.instant #g-line,.instant .g-earth{transition:none !important}
   /* ...and lifts the ground (the line and what grows on it) to halfway between the other two panels */
-  #g-line,#plants{transition:transform 1.2s ease}
+  #g-line,#plants,#g-earth-wrap{transition:transform 1.2s ease}
   .ch-title{font-family:var(--serif);font-weight:500;font-size:clamp(3rem,9vw,7rem);
     line-height:.98;margin:0;letter-spacing:-.01em}
   .ch-body p{font-family:var(--serif);font-size:clamp(1.05rem,1.9vw,1.3rem);line-height:1.5;
@@ -450,7 +450,11 @@
      a small flower opens on top). Flat shapes in the same palette as the
      hero's art. */
   .g-line{fill:none;stroke-linecap:round;stroke:var(--line);stroke-width:1.5;opacity:.75;
-    stroke-dasharray:1 1;stroke-dashoffset:1}
+    stroke-dasharray:1 1;stroke-dashoffset:1;transition:stroke 1.2s ease,opacity 1.2s ease}
+  /* the earth: a band under the line, its top edge on the line, growing down from it */
+  .g-earth{fill:#6e4a2c;transform-box:fill-box;transform-origin:50% 0;transform:scaleY(0);transition:transform 1.4s cubic-bezier(.3,.7,.3,1)}
+  .earthen .g-earth{transform:none}
+  .earthen .g-line{stroke:#6e4a2c;opacity:1}
   .pl-leaf{fill:var(--sage);opacity:0;transform-box:fill-box;transform-origin:0 50%;
     transform:scale(0) rotate(-30deg);transition:transform 1s cubic-bezier(.2,.8,.3,1.3),opacity .3s}
   .pl-stem{fill:none;stroke:#8fb07a;stroke-width:.9;stroke-linecap:round;stroke-dasharray:1 1;stroke-dashoffset:1;
@@ -1058,6 +1062,8 @@
           <g id="globe"></g>
           <g id="coils"></g>
           <!-- the ground: a line, the seedlings along it, and the oak at its centre -->
+          <!-- once the seeds have landed the line turns to earth, thickening downward -->
+          <g id="g-earth-wrap"><path class="g-earth" id="g-earth"/></g>
           <path class="g-line" id="g-line" pathLength="1"/>
           <g id="plants"></g>
           <g id="seeds"></g>
@@ -1255,6 +1261,7 @@
     if(!journey) return;
     var stage=journey.querySelector('.stage'), scene=document.getElementById('scene');
     var pan=document.getElementById('pan'), plants=document.getElementById('plants'), line=document.getElementById('g-line');
+    var earth=document.getElementById('g-earth'), earthWrap=document.getElementById('g-earth-wrap');
     var rootsG=document.getElementById('roots'), coilsG=document.getElementById('coils'), globeG=document.getElementById('globe'), seedsG=document.getElementById('seeds');
     var clipC=document.getElementById('globe-clip-c');
     var trav=document.getElementById('traveller'), solo=document.getElementById('t-solo'), dustG=document.getElementById('t-dust');
@@ -1281,6 +1288,10 @@
       var lineY=H*(mobile?.5:.55);
       var Lw=Math.min(W*.88,900), k=Lw/340;                       // k: px per unit of the plants' drawing
       line.setAttribute('d','M'+f1(cx-170*k)+','+f1(lineY)+' Q'+f1(cx)+','+f1(lineY-8*k)+' '+f1(cx+170*k)+','+f1(lineY));
+      // the earth band: the line's own curve on top, the same curve a little lower beneath, tapering at the ends
+      var ET=Math.max(4,2.2*k);
+      earth.setAttribute('d','M'+f1(cx-170*k)+','+f1(lineY)+' Q'+f1(cx)+','+f1(lineY-8*k)+' '+f1(cx+170*k)+','+f1(lineY)+
+        ' L'+f1(cx+170*k-ET*2)+','+f1(lineY+ET)+' Q'+f1(cx)+','+f1(lineY-8*k+ET)+' '+f1(cx-170*k+ET*2)+','+f1(lineY+ET)+' Z');
       var R=mobile?Math.min(W*.28,H*.14):Math.min(W*.17,H*.2);
       var P=lineY-H*(mobile?.07:.1);                              // how far the view pans down
       var gy=H*(mobile?.4:.57), gcy=gy+P, tipY=gcy-R;                // globe centre on screen, and in scene coords
@@ -1845,7 +1856,8 @@
       } else if(rOn) V=G.P*ease(seg(RT,.08,.5));
       else if(st1) V=-S*(1-ease(seg(Math.min(1,qLive/qB)*.4,.15,.4)));
       stage.classList.toggle('settled',settled);
-      line.style.transform=plants.style.transform=X?'translateY('+f1(-X)+'px)':'';
+      line.style.transform=plants.style.transform=earthWrap.style.transform=X?'translateY('+f1(-X)+'px)':'';
+      stage.classList.toggle('earthen',B>=B1);                       // the seeds have landed: the line becomes earth
 
       // the crystal: from the hero to the middle of the screen. Once it has
       // shattered it is gone from the journey, and the hero keeps its own;
