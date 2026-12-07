@@ -13,12 +13,13 @@
   .thread-link a:hover{background:none;color:var(--accent)}
   /* people: a portrait each, with a button beneath into their page */
   .people{display:flex;flex-wrap:wrap;justify-content:center;gap:40px 56px;max-width:760px;margin:24px auto 8px;padding:0 24px}
-  .person{margin:0;flex:0 1 280px;display:flex;flex-direction:column;align-items:center;text-align:center}
-  .person img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:50% 25%;filter:grayscale(1);
+  /* every portrait the same size, whatever the photo or the button beneath it */
+  .person{margin:0;flex:none;width:min(280px,100%);display:flex;flex-direction:column;align-items:center;text-align:center}
+  .person img{width:min(280px,100%);height:auto;aspect-ratio:3/4;object-fit:cover;object-position:50% 25%;filter:grayscale(1);
     border:1px solid var(--hair);display:block}
   .person figcaption{font-family:var(--serif);font-size:1.15rem;margin:14px 0 16px}
   .person a{display:inline-block;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;
-    color:var(--accent);border:1px solid var(--accent);padding:12px 20px;transition:background .2s,color .2s}
+    color:var(--accent);border:1px solid var(--accent);padding:12px 20px;max-width:100%;line-height:1.6;transition:background .2s,color .2s}
   .person a:hover{background:var(--accent);color:var(--black)}
   .quotes{max-width:680px;margin:0 auto;padding:8px 0 72px}
   .quotes figure{margin:0;padding:40px 0;text-align:center}
