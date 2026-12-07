@@ -402,6 +402,8 @@
   .chapter.on{opacity:1;visibility:visible;pointer-events:auto;transform:none}
   /* once the journey has settled the script moves the words with the scene */
   .settled .chapter{transition:none}
+  /* ...and lifts the ground (the line and what grows on it) to halfway between the other two panels */
+  #g-line,#plants{transition:transform 1.2s ease}
   .ch-title{font-family:var(--serif);font-weight:500;font-size:clamp(3rem,9vw,7rem);
     line-height:.98;margin:0;letter-spacing:-.01em}
   .ch-body p{font-family:var(--serif);font-size:clamp(1.05rem,1.9vw,1.3rem);line-height:1.5;
@@ -1513,9 +1515,12 @@
       qMax=Math.max(qMax,qLive); var q=qMax;
 
       // settled: the view pans through the three panels (V is how far down it looks)
-      var settled=q>=.94, S=H, V=G.P*ease(seg(qLive,.6,.82));
-      if(settled) V-=S*(1-ease(seg(qLive,.15,.4)));
+      // The Self panel is a screen above the line but the globe only P below it, so once
+      // settled the ground lifts by X, leaving the same gap above Ground Work as below.
+      var settled=q>=.94, S=H, X=settled?Math.max(0,(S-G.P)/2):0, V=G.P*ease(seg(qLive,.6,.82));
+      if(settled) V+=-S+(S-X)*ease(seg(qLive,.15,.4))+X*ease(seg(qLive,.6,.82));
       stage.classList.toggle('settled',settled);
+      line.style.transform=plants.style.transform=X?'translateY('+f1(-X)+'px)':'';
 
       // the crystal: from the hero to the middle of the screen. Once it has
       // shattered it is gone from the journey, and the hero keeps its own;
@@ -1591,7 +1596,7 @@
       // the words
       if(settled){
         // each panel's words move with it, and fade as the next panel comes in
-        [[ch.self,-S],[ch.ground,0],[ch.world,G.P]].forEach(function(c){
+        [[ch.self,-S],[ch.ground,-X],[ch.world,G.P]].forEach(function(c){
           var off=c[1]-V, o=clamp(1-(Math.abs(off)-.15*H)/(.2*H),0,1);
           c[0].classList.add('on');
           c[0].style.transform='translateY('+f1(off)+'px)'; c[0].style.opacity=o.toFixed(2);
