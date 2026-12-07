@@ -1365,7 +1365,7 @@
         var Lp=[], Rp=[], C=[];
         for(var j=0;j<=16;j++){                                     // a tapering trunk, thickest where it meets the ground
           var t=j/16, u=1-t, x=u*u*u*ax+3*u*u*t*(ax+sway)+3*u*t*t*(ax-sway)+t*t*t*(ax+sway*.3), yy=lerp(top,foot,t);
-          var w=pw*(.55+.45*t)*(1+1.4*Math.pow(Math.max(0,(t-.8)/.2),2));
+          var w=pw*(.55+.45*t)*(1+Math.pow(Math.max(0,(t-.93)/.07),2));   // it flares only right at the ground
           C.push([x,yy]); Lp.push([x-w/2,yy]); Rp.push([x+w/2,yy]);
         }
         if(pe) pe.C=C.map(function(p){return [base[0]+p[0]*k, base[1]+p[1]*k]});   // its line, in px, for the morning glory to climb
@@ -1377,10 +1377,10 @@
           });
           var kj=6+Math.floor(r()*6); mk('ellipse',{class:'pl-aerial-bark',cx:f1(C[kj][0]+(r()-.5)*pw*.3),cy:f1(C[kj][1]),rx:f1(pw*.16),ry:f1(pw*.28)},ag);
         }
-        // its feet: short roots splaying into the ground along the line
-        var fx=C[16][0], fw=pw*1.2;
+        // its feet: short roots splaying straight out along the line, from just above the ground
+        var fx=C[16][0], fw=pw*1.2, rise=Math.min(pw*.3,3);
         [-1,1].forEach(function(sd){
-          mk('path',{class:'pl-aerial-body',d:'M'+f1(fx+sd*fw*.35)+','+f1(foot-pw*.9)+' Q'+f1(fx+sd*fw*.9)+','+f1(foot-pw*.2)+' '+f1(fx+sd*fw*1.6)+','+f1(foot+.15)+' L'+f1(fx+sd*fw*.3)+','+f1(foot+.15)+' Z'},ag);
+          mk('path',{class:'pl-aerial-body',d:'M'+f1(fx+sd*fw*.4)+','+f1(foot-rise)+' Q'+f1(fx+sd*fw*.85)+','+f1(foot-rise*.4)+' '+f1(fx+sd*fw*1.3)+','+f1(foot+.15)+' L'+f1(fx+sd*fw*.3)+','+f1(foot+.15)+' Z'},ag);
         });
       }
       // the crown: a half-sphere of ruffled clumps, a flat-ish underside and
@@ -1438,7 +1438,7 @@
       for(var m=0;m<=N;m++){
         var u=m/N, idx=16-u*(16-TOP), j=Math.floor(idx), f=idx-j, a=C[j], b=C[Math.min(16,j+1)];
         var cx=lerp(a[0],b[0],f), cy=lerp(a[1],b[1],f), tt=idx/16;
-        var half=P.w*(.55+.45*tt)*(1+1.4*Math.pow(Math.max(0,(tt-.8)/.2),2))/2*k, A=half+1.1*k, ph=ph0+u*turns*Math.PI*2;
+        var half=P.w*(.55+.45*tt)*(1+Math.pow(Math.max(0,(tt-.93)/.07),2))/2*k, A=half+1.1*k, ph=ph0+u*turns*Math.PI*2;
         climb.push({x:cx+Math.sin(ph)*A, y:cy+Math.cos(ph)*.9*k, u:u, side:Math.cos(ph)>0?1:-1});
       }
       climb.forEach(function(c){pts.push([c.x,c.y])});
