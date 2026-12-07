@@ -8,6 +8,35 @@
 <link rel="stylesheet" href="body/body.css?v=2">
 <link rel="stylesheet" href="body/fw.css?v=2">
 <script src="../infra/nav.js?v=58" defer></script>
+<style>
+  /* the Samkhya diagram: drawn in the page's gold, one line weight throughout */
+  .samkhya{max-width:640px;margin:12px auto 48px}
+  .samkhya svg{display:block;width:100%;font-family:var(--serif)}
+  .samkhya .node,.samkhya .satva{fill:var(--panel);stroke:var(--accent);stroke-width:1.4}
+  .samkhya .satva.in{fill:none;stroke-opacity:.45}
+  .samkhya .tamas{fill:#0a0a0b;stroke:var(--accent);stroke-width:1.4}
+  .samkhya .loop{fill:none;stroke:var(--accent);stroke-width:1;stroke-dasharray:2 5;stroke-linecap:round;opacity:.8}
+  .samkhya .flowl,.samkhya .rajas path{fill:none;stroke:var(--accent);stroke-width:1.2;opacity:.8}
+  .samkhya .dash{stroke-dasharray:4 4}
+  .samkhya .rays line{stroke:var(--accent);stroke-width:1.2;opacity:.6}
+  .samkhya .seed{fill:var(--accent)}
+  .samkhya marker path{fill:var(--accent)}
+  .samkhya text{text-anchor:middle;fill:var(--paper)}
+  .samkhya .name{font-size:17px;fill:var(--accent)}
+  .samkhya .sub{font-family:var(--sans);font-size:12px;opacity:.7}
+  .samkhya .side{text-anchor:start;font-size:14px}
+  .samkhya .end{text-anchor:end}
+  .samkhya .dim{font-family:var(--sans);font-size:12px;opacity:.65}
+  .samkhya .unfold{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}
+  .samkhya .unfold > div{border:1px solid var(--hair);background:var(--panel);padding:16px 18px}
+  .samkhya h4{margin:0;font-family:var(--serif);font-weight:500;font-size:1.2rem;color:var(--accent)}
+  .samkhya .unfold .dim{margin:2px 0 10px;font-size:.8rem;opacity:.65}
+  .samkhya ul{list-style:none;margin:0;padding:0;font-size:.88rem;line-height:1.5}
+  .samkhya li{margin:0 0 6px}
+  .samkhya li b{display:block;font-weight:500}
+  .samkhya figcaption{text-align:center;font-size:.85rem;opacity:.7;margin-top:14px}
+  @media (max-width:560px){.samkhya .unfold{grid-template-columns:1fr}.samkhya .name{font-size:19px}.samkhya .sub,.samkhya .dim{font-size:14px}.samkhya .side{font-size:15px}}
+</style>
 </head>
 <body class="self">
 <nav class="wrap crumbs" aria-label="Breadcrumb"><a href="../index.html" class="crumb-home" aria-label="Home"><svg class="sun-mark" viewBox="0 0 20 20" width="1em" height="1em" aria-hidden="true" style="width:2.2em;height:2.2em;vertical-align:-.75em;overflow:visible"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="10" cy="10" r="2.6" fill="currentColor"/></svg></a> <span>/</span> <a href="index.html">Self Work</a> <span>/</span> <a href="body.html">Body</a> <span>/</span> <span style="margin:0;opacity:.9">Ancient Frameworks</span></nav>
@@ -59,13 +88,46 @@
         <p>Form, colour and attributes. Awareness that chooses: the Divine Will that wishes to become many, and the Mother from whom the universe is born.</p></section>
     </div>
     <p class="part-lede">From the two, the universe unfolds.</p>
-    <div class="flow" role="img" aria-label="Prakruti, witnessed by Purusha, gives rise to Mahad, then Ahamkar, which divides into the organic universe through satva and the inorganic universe through tamas">
-      <div class="pair"><div class="node"><b>Purusha</b>The witness</div><div class="node"><b>Prakruti</b>The creator</div></div>
-      <i></i><div class="node"><b>Mahad</b>Cosmic Intellect, or Buddhi</div>
-      <i></i><div class="node"><b>Ahamkar</b>Ego, the sense of &ldquo;I am&rdquo;</div>
-      <i></i><div class="pair"><div class="node"><b>Through satva</b>The five senses, five motor organs and mind: the organic universe</div>
-        <div class="node"><b>Through tamas</b>The five elements (<em>bhutas</em>): the inorganic universe</div></div>
-    </div>
+    <figure class="samkhya">
+      <svg viewBox="0 -14 600 470" role="img" aria-labelledby="sk-t">
+        <title id="sk-t">Samkhya's unfolding of creation: Purusha and Prakruti, joined, give rise to Mahad, then Ahamkar, which works through the three gunas. Through satva come the organic universe; through tamas the inorganic; rajas moves both.</title>
+        <defs><marker id="sk-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z"/></marker></defs>
+        <!-- Purusha and Prakruti, held in one figure of eight: the witness and the one who creates -->
+        <path class="loop" d="M300,66 C370,-22 520,-22 520,66 C520,154 370,154 300,66 C230,-22 80,-22 80,66 C80,154 230,154 300,66" />
+        <circle class="node" cx="180" cy="66" r="46"/><circle class="node" cx="420" cy="66" r="46"/>
+        <text class="name" x="180" y="62">Purusha</text><text class="sub" x="180" y="82">the witness</text>
+        <text class="name" x="420" y="62">Prakruti</text><text class="sub" x="420" y="82">the creator</text>
+        <!-- Mahad: cosmic intellect, drawn as light -->
+        <line class="flowl" x1="300" y1="72" x2="300" y2="124" marker-end="url(#sk-a)"/>
+        <g class="rays"><line x1="338.0" y1="178.0" x2="348.0" y2="178.0"/><line x1="332.9" y1="197.0" x2="341.6" y2="202.0"/><line x1="319.0" y1="210.9" x2="324.0" y2="219.6"/><line x1="300.0" y1="216.0" x2="300.0" y2="226.0"/><line x1="281.0" y1="210.9" x2="276.0" y2="219.6"/><line x1="267.1" y1="197.0" x2="258.4" y2="202.0"/><line x1="262.0" y1="178.0" x2="252.0" y2="178.0"/><line x1="267.1" y1="159.0" x2="258.4" y2="154.0"/><line x1="281.0" y1="145.1" x2="276.0" y2="136.4"/><line x1="300.0" y1="140.0" x2="300.0" y2="130.0"/><line x1="319.0" y1="145.1" x2="324.0" y2="136.4"/><line x1="332.9" y1="159.0" x2="341.6" y2="154.0"/></g>
+        <circle class="node" cx="300" cy="178" r="34"/><text class="name" x="300" y="184">Mahad</text>
+        <text class="side" x="356" y="174">Cosmic Intellect</text><text class="side dim" x="356" y="192">Buddhi</text>
+        <!-- Ahamkar: the point of "I am" -->
+        <line class="flowl" x1="300" y1="226" x2="300" y2="256" marker-end="url(#sk-a)"/>
+        <circle class="node" cx="300" cy="284" r="24"/><circle class="seed" cx="300" cy="284" r="4"/>
+        <text class="name end" x="262" y="290">Ahamkar</text>
+        <text class="side" x="338" y="280">Ego</text><text class="side dim" x="338" y="298">the sense of &ldquo;I am&rdquo;</text>
+        <!-- the three gunas -->
+        <path class="flowl dash" d="M292,308 Q220,336 150,354" marker-end="url(#sk-a)"/>
+        <path class="flowl dash" d="M308,308 Q380,336 450,354" marker-end="url(#sk-a)"/>
+        <circle class="satva" cx="120" cy="392" r="34"/><circle class="satva in" cx="120" cy="392" r="29"/>
+        <text class="name" x="120" y="398">Satva</text>
+        <g class="rajas"><path d="M306.9,352.6 A40,40 0 0 1 340.0,392.0" marker-end="url(#sk-a)"/><path d="M330.6,417.7 A40,40 0 0 1 280.0,426.6" marker-end="url(#sk-a)"/><path d="M262.4,405.7 A40,40 0 0 1 280.0,357.4" marker-end="url(#sk-a)"/></g><text class="name" x="300" y="398">Rajas</text>
+        <path class="flowl" d="M256,392 L162,392" marker-end="url(#sk-a)"/><path class="flowl" d="M344,392 L438,392" marker-end="url(#sk-a)"/>
+        <circle class="tamas" cx="480" cy="392" r="34"/><text class="name" x="480" y="398">Tamas</text>
+        <text class="sub" x="120" y="448">light &middot; stability</text><text class="sub" x="300" y="448">movement</text><text class="sub" x="480" y="448">inertia &middot; matter</text>
+      </svg>
+      <div class="unfold">
+        <div><h4>Through satva</h4><p class="dim">The organic universe</p>
+          <ul><li><b>Five senses</b> ears, skin, eyes, tongue, nose</li>
+            <li><b>Five organs of action</b> mouth, hands, feet, reproductive and excretory organs</li>
+            <li><b>Mind</b> belonging to both sensing and acting</li></ul></div>
+        <div><h4>Through tamas</h4><p class="dim">The inorganic universe</p>
+          <ul><li><b>Sound</b> gives ether</li><li><b>Touch</b> gives air</li><li><b>Sight</b> gives fire</li>
+            <li><b>Taste</b> gives water</li><li><b>Smell</b> gives earth</li></ul></div>
+      </div>
+      <figcaption>Rajas sets satva and tamas moving: without it neither would unfold.</figcaption>
+    </figure>
     <h2 class="part" id="prana-gunas">The three gunas</h2>
     <p class="part-lede">Prakruti holds three attributes in balance. When the balance is disturbed they begin to interact, and the universe evolves.</p>
     <div class="cards">
