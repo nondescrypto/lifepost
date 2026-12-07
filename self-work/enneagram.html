@@ -118,9 +118,13 @@
   <h1>The Enneagram</h1>
 </header>
 <main class="wrap">
-  <div class="fw-tabs" role="tablist" aria-label="The Enneagram">
-    <button type="button" role="tab" data-fw="symbol" aria-controls="symbol">Symbol</button>
-    <button type="button" role="tab" data-fw="personality" aria-controls="personality">Personality</button>
+  <div class="fw-tabs fw-line" aria-label="The Enneagram">
+    <button type="button" class="fw-side" data-extra="sources" aria-pressed="false">Sources</button>
+    <div class="fw-mid" role="tablist" aria-label="The Enneagram">
+      <button type="button" role="tab" data-fw="symbol" aria-controls="symbol">Symbol</button>
+      <button type="button" role="tab" data-fw="personality" aria-controls="personality">Personality</button>
+    </div>
+    <button type="button" class="fw-side" data-extra="further-reading" aria-pressed="false">Readings</button>
   </div>
 
   <section class="fw" id="symbol" role="tabpanel">
@@ -130,7 +134,6 @@
     <button type="button" role="tab" data-view="symbol-laws" aria-controls="symbol-laws">Three laws</button>
     <button type="button" role="tab" data-view="symbol-octave" aria-controls="symbol-octave">Octave</button>
     <button type="button" role="tab" data-view="symbol-practice" aria-controls="symbol-practice">In practice</button>
-    <button type="button" role="tab" data-view="symbol-sources" aria-controls="symbol-sources">Sources</button>
   </div>
   <section class="panel" id="symbol-overview" role="tabpanel">
   <h2 class="part">The Enneagram Symbol</h2>
@@ -193,26 +196,6 @@
     some of his sacred Movements are performed on it, drawn on the floor.</p>
 </section>
 
-  <section class="panel" id="symbol-sources" role="tabpanel" hidden>
-    <h2 class="part">Sources</h2>
-    <ul class="refs">
-      <li><a href="https://en.wikipedia.org/wiki/George_Gurdjieff" target="_blank" rel="noopener">G. I. Gurdjieff</a>
-          <span>Taught it as a universal symbol of process and cosmic law, not of personality. His three books form the series <em>All and Everything</em>.</span>
-          <span class="book"><a href="https://en.wikipedia.org/wiki/Beelzebub%27s_Tales_to_His_Grandson" target="_blank" rel="noopener">Beelzebub&rsquo;s Tales to His Grandson</a>, 1950</span>
-          <span class="book"><a href="https://en.wikipedia.org/wiki/Meetings_with_Remarkable_Men" target="_blank" rel="noopener">Meetings with Remarkable Men</a>, 1963</span>
-          <span class="book"><a href="https://www.goodreads.com/book/show/455880.Life_is_Real_Only_Then_When_I_Am_" target="_blank" rel="noopener">Life Is Real Only Then, When &ldquo;I Am&rdquo;</a>, privately printed 1974</span></li>
-      <li><a href="https://en.wikipedia.org/wiki/P._D._Ouspensky" target="_blank" rel="noopener">P. D. Ouspensky</a>
-          <span>Recorded Gurdjieff&rsquo;s explanation of the symbol, the laws and the octave, which made it public.</span>
-          <span class="book"><a href="https://en.wikipedia.org/wiki/In_Search_of_the_Miraculous" target="_blank" rel="noopener">In Search of the Miraculous: Fragments of an Unknown Teaching</a>, 1949</span></li>
-      <li><a href="https://en.wikipedia.org/wiki/Maurice_Nicoll" target="_blank" rel="noopener">Maurice Nicoll</a>
-          <span>Psychiatrist and pupil of Jung, Gurdjieff and Ouspensky, who used the Enneagram to explore inner work.</span>
-          <span class="book"><a href="https://www.goodreads.com/book/show/258064.Psychological_Commentaries_on_the_Teachings_of_Gurdjieff_and_Ouspensky" target="_blank" rel="noopener">Psychological Commentaries on the Teaching of Gurdjieff and Ouspensky</a>, five volumes of talks, 1941&ndash;1953</span>
-          <span class="book"><a href="https://www.goodreads.com/book/show/1229385.Living_Time_and_the_Integration_of_the_Life" target="_blank" rel="noopener">Living Time and the Integration of the Life</a>, 1952</span></li>
-      <li><a href="https://en.wikipedia.org/wiki/John_G._Bennett" target="_blank" rel="noopener">J. G. Bennett</a>
-          <span>Applied it to real processes, from cooking to organising work.</span>
-          <span class="book"><a href="https://bennettbooks.org/product/enneagram-studies/" target="_blank" rel="noopener">Enneagram Studies</a>, Samuel Weiser, 1983</span></li>
-    </ul>
-  </section>
   </section>
 
   <section class="fw" id="personality" role="tabpanel" hidden>
@@ -221,7 +204,6 @@
     <button type="button" role="tab" data-view="personality-about" aria-controls="personality-about">Reading the types</button>
     <button type="button" role="tab" data-view="personality-types" aria-controls="personality-types">Nine types</button>
     <button type="button" role="tab" data-view="personality-finding" aria-controls="personality-finding">Finding your type</button>
-    <button type="button" role="tab" data-view="personality-sources" aria-controls="personality-sources">Sources</button>
   </div>
   <section class="panel" id="personality-overview" role="tabpanel">
   <h2 class="part">The Enneagram of Personality</h2>
@@ -343,27 +325,62 @@
   </ul>
 </section>
 
-  <section class="panel" id="personality-sources" role="tabpanel" hidden>
+  </section>
+
+  <!-- opened by Sources and Readings at either end of the line -->
+  <section class="fw-extra" id="sources" hidden>
     <h2 class="part">Sources</h2>
+    <h3 class="sub">Symbol</h3>
     <ul class="refs">
-      <li><a href="https://en.wikipedia.org/wiki/Oscar_Ichazo" target="_blank" rel="noopener">Oscar Ichazo</a>
-          <span>Founder of the Arica School, who set nine ego fixations around the symbol.</span>
-          <span class="book"><a href="https://arica.org/books/enneagram-fixations" target="_blank" rel="noopener">The Enneagrams of the Fixations: The Original Teachings</a>, Oscar Ichazo Foundation, 2023</span></li>
-      <li><a href="https://en.wikipedia.org/wiki/Claudio_Naranjo" target="_blank" rel="noopener">Claudio Naranjo</a>
-          <span>Psychiatrist who developed Ichazo&rsquo;s work into personality types.</span>
-          <span class="book"><a href="https://openlibrary.org/works/OL1962687W" target="_blank" rel="noopener">Character and Neurosis: An Integrative View</a>, Gateways/IDHHB, 1994</span></li>
-      <li><a href="https://en.wikipedia.org/wiki/Don_Richard_Riso" target="_blank" rel="noopener">Don Richard Riso</a>
-          <span>Teacher and author; the type names used here are his and Russ Hudson&rsquo;s.</span>
-          <span class="book"><a href="https://openlibrary.org/works/OL19698245W" target="_blank" rel="noopener">The Wisdom of the Enneagram</a>, Bantam Books, 1999</span></li>
-      <li><a href="https://russhudson.com/" target="_blank" rel="noopener">Russ Hudson</a>
-          <span>Co-author with Riso of <em>The Wisdom of the Enneagram</em>.</span>
-          <span class="book"><a href="https://openlibrary.org/works/OL19698245W" target="_blank" rel="noopener">The Wisdom of the Enneagram</a>, Bantam Books, 1999</span></li>
-      <li><a href="https://www.beatricechestnut.com/" target="_blank" rel="noopener">Beatrice Chestnut</a>
-          <span>Author of <em>The Complete Enneagram</em>, on the 27 subtypes.</span>
-          <span class="book"><a href="https://openlibrary.org/works/OL19974252W" target="_blank" rel="noopener">The Complete Enneagram</a>, She Writes Press, 2013</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/George_Gurdjieff" target="_blank" rel="noopener">G. I. Gurdjieff</a>
+      <span>Taught it as a universal symbol of process and cosmic law, not of personality. His three books form the series <em>All and Everything</em>.</span>
+      <span class="book"><a href="https://en.wikipedia.org/wiki/Beelzebub%27s_Tales_to_His_Grandson" target="_blank" rel="noopener">Beelzebub&rsquo;s Tales to His Grandson</a>, 1950</span>
+      <span class="book"><a href="https://en.wikipedia.org/wiki/Meetings_with_Remarkable_Men" target="_blank" rel="noopener">Meetings with Remarkable Men</a>, 1963</span>
+      <span class="book"><a href="https://www.goodreads.com/book/show/455880.Life_is_Real_Only_Then_When_I_Am_" target="_blank" rel="noopener">Life Is Real Only Then, When &ldquo;I Am&rdquo;</a>, privately printed 1974</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/P._D._Ouspensky" target="_blank" rel="noopener">P. D. Ouspensky</a>
+      <span>Recorded Gurdjieff&rsquo;s explanation of the symbol, the laws and the octave, which made it public.</span>
+      <span class="book"><a href="https://en.wikipedia.org/wiki/In_Search_of_the_Miraculous" target="_blank" rel="noopener">In Search of the Miraculous: Fragments of an Unknown Teaching</a>, 1949</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Maurice_Nicoll" target="_blank" rel="noopener">Maurice Nicoll</a>
+      <span>Psychiatrist and pupil of Jung, Gurdjieff and Ouspensky, who used the Enneagram to explore inner work.</span>
+      <span class="book"><a href="https://www.goodreads.com/book/show/258064.Psychological_Commentaries_on_the_Teachings_of_Gurdjieff_and_Ouspensky" target="_blank" rel="noopener">Psychological Commentaries on the Teaching of Gurdjieff and Ouspensky</a>, five volumes of talks, 1941&ndash;1953</span>
+      <span class="book"><a href="https://www.goodreads.com/book/show/1229385.Living_Time_and_the_Integration_of_the_Life" target="_blank" rel="noopener">Living Time and the Integration of the Life</a>, 1952</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/John_G._Bennett" target="_blank" rel="noopener">J. G. Bennett</a>
+      <span>Applied it to real processes, from cooking to organising work.</span>
+      <span class="book"><a href="https://bennettbooks.org/product/enneagram-studies/" target="_blank" rel="noopener">Enneagram Studies</a>, Samuel Weiser, 1983</span></li>
+    </ul>
+    <h3 class="sub">Personality</h3>
+    <ul class="refs">
+    <li><a href="https://en.wikipedia.org/wiki/Oscar_Ichazo" target="_blank" rel="noopener">Oscar Ichazo</a>
+      <span>Founder of the Arica School, who set nine ego fixations around the symbol.</span>
+      <span class="book"><a href="https://arica.org/books/enneagram-fixations" target="_blank" rel="noopener">The Enneagrams of the Fixations: The Original Teachings</a>, Oscar Ichazo Foundation, 2023</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Claudio_Naranjo" target="_blank" rel="noopener">Claudio Naranjo</a>
+      <span>Psychiatrist who developed Ichazo&rsquo;s work into personality types.</span>
+      <span class="book"><a href="https://openlibrary.org/works/OL1962687W" target="_blank" rel="noopener">Character and Neurosis: An Integrative View</a>, Gateways/IDHHB, 1994</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Don_Richard_Riso" target="_blank" rel="noopener">Don Richard Riso</a>
+      <span>Teacher and author; the type names used here are his and Russ Hudson&rsquo;s.</span>
+      <span class="book"><a href="https://openlibrary.org/works/OL19698245W" target="_blank" rel="noopener">The Wisdom of the Enneagram</a>, Bantam Books, 1999</span></li>
+    <li><a href="https://russhudson.com/" target="_blank" rel="noopener">Russ Hudson</a>
+      <span>Co-author with Riso of <em>The Wisdom of the Enneagram</em>.</span>
+      <span class="book"><a href="https://openlibrary.org/works/OL19698245W" target="_blank" rel="noopener">The Wisdom of the Enneagram</a>, Bantam Books, 1999</span></li>
+    <li><a href="https://www.beatricechestnut.com/" target="_blank" rel="noopener">Beatrice Chestnut</a>
+      <span>Author of <em>The Complete Enneagram</em>, on the 27 subtypes.</span>
+      <span class="book"><a href="https://openlibrary.org/works/OL19974252W" target="_blank" rel="noopener">The Complete Enneagram</a>, She Writes Press, 2013</span></li>
     </ul>
   </section>
+  <section class="fw-extra" id="further-reading" hidden>
+    <h2 class="part">Readings</h2>
+    <h3 class="sub">Symbol</h3>
+    <ul class="refs">
+      <li><a href="https://openlibrary.org/works/OL7967275W" target="_blank" rel="noopener"><em>In Search of the Miraculous</em></a>
+        <span>P. D. Ouspensky, 1949. Gurdjieff&rsquo;s teaching as Ouspensky heard it, with the symbol and its laws.</span></li>
+    </ul>
+    <h3 class="sub">Personality</h3>
+    <ul class="refs">
+      <li><a href="https://openlibrary.org/works/OL15842632W" target="_blank" rel="noopener"><em>The Enneagram</em></a>
+        <span>Helen Palmer, 1988. The nine types through the oral tradition: people describing their own type.</span></li>
+    </ul>
   </section>
+
 </main>
 <footer class="wrap"><a href="../index.html" aria-label="Back to home">&larr; <svg class="sun-mark" viewBox="0 0 20 20" width="1em" height="1em" aria-hidden="true" style="width:2.2em;height:2.2em;vertical-align:-.75em;overflow:visible"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="10" cy="10" r="2.6" fill="currentColor"/></svg></a></footer>
 

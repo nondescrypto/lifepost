@@ -85,10 +85,14 @@
   <p class="lede">The building blocks of three astrological traditions: Western tropical astrology, Vedic astrology and Chinese Bazi.</p>
 </header>
 <main class="wrap">
-  <div class="fw-tabs" role="tablist" aria-label="Astrological systems">
-    <button type="button" role="tab" data-fw="tropical" aria-controls="tropical">Tropical</button>
-    <button type="button" role="tab" data-fw="vedic" aria-controls="vedic">Vedic</button>
-    <button type="button" role="tab" data-fw="bazi" aria-controls="bazi">Bazi</button>
+  <div class="fw-tabs fw-line" aria-label="Astrological systems">
+    <button type="button" class="fw-side" data-extra="sources" aria-pressed="false">Sources</button>
+    <div class="fw-mid" role="tablist" aria-label="Astrological systems">
+      <button type="button" role="tab" data-fw="tropical" aria-controls="tropical">Tropical</button>
+      <button type="button" role="tab" data-fw="vedic" aria-controls="vedic">Vedic</button>
+      <button type="button" role="tab" data-fw="bazi" aria-controls="bazi">Bazi</button>
+    </div>
+    <button type="button" class="fw-side" data-extra="further-reading" aria-pressed="false">Readings</button>
   </div>
 
   <section class="fw" id="tropical" role="tabpanel">
@@ -100,7 +104,6 @@
     <button type="button" role="tab" data-view="tropical-aspects" aria-controls="tropical-aspects">Aspects</button>
     <button type="button" role="tab" data-view="tropical-signs" aria-controls="tropical-signs">Signs</button>
     <button type="button" role="tab" data-view="tropical-degrees" aria-controls="tropical-degrees">Degrees</button>
-    <button type="button" role="tab" data-view="tropical-sources" aria-controls="tropical-sources">Sources</button>
   </div>
   <section class="panel" id="tropical-overview" role="tabpanel">
     <h2 class="part">Tropical astrology</h2>
@@ -242,34 +245,6 @@
   
   </section>
 
-  <section class="panel" id="tropical-sources" role="tabpanel" hidden>
-    <h2 class="part">Sources</h2>
-    <ul class="refs">
-      <li><a href="https://github.com/cosinekitty/astronomy" target="_blank" rel="noopener">Astronomy Engine</a>
-          <span>Don Cross. The open-source library behind the positions of the Sun, Moon and planets.</span></li>
-      <li><a href="https://ssd.jpl.nasa.gov/horizons/" target="_blank" rel="noopener">JPL Horizons</a>
-          <span>NASA&rsquo;s Jet Propulsion Laboratory. The source of Chiron&rsquo;s positions.</span></li>
-      <li><a href="https://en.wikipedia.org/wiki/Jean_Meeus" target="_blank" rel="noopener">Jean Meeus</a>
-          <span>Author of <em>Astronomical Algorithms</em>, the source of the lunar node formulas.</span></li>
-      <li><a href="https://www.astrology.com/article/degree-theory-astrology/" target="_blank" rel="noopener">What Is Degree Theory?</a>
-          <span>Astrology.com. Stojanović&rsquo;s system.</span></li>
-      <li><a href="https://www.augurine.com/degree-theory" target="_blank" rel="noopener">Degree Theory in Astrology</a>
-          <span>Augurine. The sign of each degree, and the dates of publication.</span></li>
-      <li><a href="https://www.augurine.com/degree-theory/28-degrees" target="_blank" rel="noopener">28 Degrees in Astrology</a>
-          <span>Augurine. The Cancer degree, and its link with fame.</span></li>
-      <li><a href="https://cafeastrology.com/criticaldegrees.html" target="_blank" rel="noopener">Critical Degrees and the 29th Degree</a>
-          <span>Cafe Astrology.</span></li>
-      <li><a href="https://open-meteo.com/en/docs/geocoding-api" target="_blank" rel="noopener">Open-Meteo</a>
-          <span>Finds the birth place. What you type in that field is sent to its search service.</span></li>
-    </ul>
-    <h3 class="sub">Further reading</h3>
-    <ul class="refs">
-      <li><a href="https://en.wikipedia.org/wiki/Tetrabiblos" target="_blank" rel="noopener"><em>Tetrabiblos</em></a>
-          <span>Ptolemy. A founding text of Western astrology.</span></li>
-      <li><a href="https://openroadmedia.com/ebook/horoscope-symbols/9781507300428" target="_blank" rel="noopener"><em>Horoscope Symbols</em></a>
-          <span>Robert Hand, 1981. Modern meanings of the planets, signs, houses and aspects.</span></li>
-    </ul>
-  </section>
   </section>
 
   <section class="fw" id="vedic" role="tabpanel" hidden>
@@ -281,7 +256,6 @@
     <button type="button" role="tab" data-view="vedic-bhavas" aria-controls="vedic-bhavas">Bhavas</button>
     <button type="button" role="tab" data-view="vedic-nakshatras" aria-controls="vedic-nakshatras">Nakshatras</button>
     <button type="button" role="tab" data-view="vedic-dashas" aria-controls="vedic-dashas">Dashas</button>
-    <button type="button" role="tab" data-view="vedic-sources" aria-controls="vedic-sources">Sources</button>
   </div>
   <section class="panel" id="vedic-overview" role="tabpanel">
     <h2 class="part">Vedic astrology</h2>
@@ -381,26 +355,6 @@
   
   </section>
 
-  <section class="panel" id="vedic-sources" role="tabpanel" hidden>
-    <h2 class="part">Sources</h2>
-    <ul class="refs">
-      <li><a href="https://github.com/cosinekitty/astronomy" target="_blank" rel="noopener">Astronomy Engine</a>
-          <span>Don Cross. The open-source library behind the positions of the Sun, Moon and planets.</span></li>
-      <li><a href="https://en.wikipedia.org/wiki/Jean_Meeus" target="_blank" rel="noopener">Jean Meeus</a>
-          <span>Author of <em>Astronomical Algorithms</em>, the source of the lunar node formulas.</span></li>
-      <li><a href="https://en.wikipedia.org/wiki/Ayan%C4%81%E1%B9%83%C5%9Ba" target="_blank" rel="noopener">Lahiri ayanamsa</a>
-          <span>The offset between the tropical and sidereal zodiacs used for the Vedic charts.</span></li>
-      <li><a href="https://open-meteo.com/en/docs/geocoding-api" target="_blank" rel="noopener">Open-Meteo</a>
-          <span>Finds the birth place. What you type in that field is sent to its search service.</span></li>
-    </ul>
-    <h3 class="sub">Further reading</h3>
-    <ul class="refs">
-      <li><a href="https://en.wikipedia.org/wiki/Brihat_Parashara_Hora_Shastra" target="_blank" rel="noopener"><em>Brihat Parashara Hora Shastra</em></a>
-          <span>Attributed to Parashara. A foundational text of Vedic astrology.</span></li>
-      <li><a href="https://www.penguin.co.in/book/light-on-life/" target="_blank" rel="noopener"><em>Light on Life: An Introduction to the Astrology of India</em></a>
-          <span>Hart de Fouw and Robert Svoboda.</span></li>
-    </ul>
-  </section>
   </section>
 
   <section class="fw" id="bazi" role="tabpanel" hidden>
@@ -411,7 +365,6 @@
     <button type="button" role="tab" data-view="bazi-branches" aria-controls="bazi-branches">Branches</button>
     <button type="button" role="tab" data-view="bazi-tengods" aria-controls="bazi-tengods">Ten gods</button>
     <button type="button" role="tab" data-view="bazi-balance" aria-controls="bazi-balance">Balance &amp; luck</button>
-    <button type="button" role="tab" data-view="bazi-sources" aria-controls="bazi-sources">Sources</button>
   </div>
   <section class="panel" id="bazi-overview" role="tabpanel">
     <h2 class="part">Chinese astrology: Bazi</h2>
@@ -491,20 +444,70 @@
   
   </section>
 
-  <section class="panel" id="bazi-sources" role="tabpanel" hidden>
+  </section>
+
+  <!-- opened by Sources and Readings at either end of the line -->
+  <section class="fw-extra" id="sources" hidden>
     <h2 class="part">Sources</h2>
+    <h3 class="sub">Tropical</h3>
     <ul class="refs">
-      <li><a href="https://github.com/cosinekitty/astronomy" target="_blank" rel="noopener">Astronomy Engine</a>
-          <span>Don Cross. The open-source library behind the positions of the Sun, Moon and planets.</span></li>
-      <li><a href="https://open-meteo.com/en/docs/geocoding-api" target="_blank" rel="noopener">Open-Meteo</a>
-          <span>Finds the birth place. What you type in that field is sent to its search service.</span></li>
+    <li><a href="https://github.com/cosinekitty/astronomy" target="_blank" rel="noopener">Astronomy Engine</a>
+      <span>Don Cross. The open-source library behind the positions of the Sun, Moon and planets.</span></li>
+    <li><a href="https://ssd.jpl.nasa.gov/horizons/" target="_blank" rel="noopener">JPL Horizons</a>
+      <span>NASA&rsquo;s Jet Propulsion Laboratory. The source of Chiron&rsquo;s positions.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Jean_Meeus" target="_blank" rel="noopener">Jean Meeus</a>
+      <span>Author of <em>Astronomical Algorithms</em>, the source of the lunar node formulas.</span></li>
+    <li><a href="https://www.astrology.com/article/degree-theory-astrology/" target="_blank" rel="noopener">What Is Degree Theory?</a>
+      <span>Astrology.com. Stojanović&rsquo;s system.</span></li>
+    <li><a href="https://www.augurine.com/degree-theory" target="_blank" rel="noopener">Degree Theory in Astrology</a>
+      <span>Augurine. The sign of each degree, and the dates of publication.</span></li>
+    <li><a href="https://www.augurine.com/degree-theory/28-degrees" target="_blank" rel="noopener">28 Degrees in Astrology</a>
+      <span>Augurine. The Cancer degree, and its link with fame.</span></li>
+    <li><a href="https://cafeastrology.com/criticaldegrees.html" target="_blank" rel="noopener">Critical Degrees and the 29th Degree</a>
+      <span>Cafe Astrology.</span></li>
+    <li><a href="https://open-meteo.com/en/docs/geocoding-api" target="_blank" rel="noopener">Open-Meteo</a>
+      <span>Finds the birth place. What you type in that field is sent to its search service.</span></li>
     </ul>
-    <h3 class="sub">Further reading</h3>
+    <h3 class="sub">Vedic</h3>
     <ul class="refs">
-      <li><a href="https://en.wikipedia.org/wiki/Yuanhai_Ziping" target="_blank" rel="noopener"><em>Yuanhai Ziping</em></a>
-          <span>The first systematic book on the Four Pillars.</span></li>
+    <li><a href="https://github.com/cosinekitty/astronomy" target="_blank" rel="noopener">Astronomy Engine</a>
+      <span>Don Cross. The open-source library behind the positions of the Sun, Moon and planets.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Jean_Meeus" target="_blank" rel="noopener">Jean Meeus</a>
+      <span>Author of <em>Astronomical Algorithms</em>, the source of the lunar node formulas.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Ayan%C4%81%E1%B9%83%C5%9Ba" target="_blank" rel="noopener">Lahiri ayanamsa</a>
+      <span>The offset between the tropical and sidereal zodiacs used for the Vedic charts.</span></li>
+    <li><a href="https://open-meteo.com/en/docs/geocoding-api" target="_blank" rel="noopener">Open-Meteo</a>
+      <span>Finds the birth place. What you type in that field is sent to its search service.</span></li>
+    </ul>
+    <h3 class="sub">Bazi</h3>
+    <ul class="refs">
+    <li><a href="https://github.com/cosinekitty/astronomy" target="_blank" rel="noopener">Astronomy Engine</a>
+      <span>Don Cross. The open-source library behind the positions of the Sun, Moon and planets.</span></li>
+    <li><a href="https://open-meteo.com/en/docs/geocoding-api" target="_blank" rel="noopener">Open-Meteo</a>
+      <span>Finds the birth place. What you type in that field is sent to its search service.</span></li>
     </ul>
   </section>
+  <section class="fw-extra" id="further-reading" hidden>
+    <h2 class="part">Readings</h2>
+    <h3 class="sub">Tropical</h3>
+    <ul class="refs">
+    <li><a href="https://en.wikipedia.org/wiki/Tetrabiblos" target="_blank" rel="noopener"><em>Tetrabiblos</em></a>
+      <span>Ptolemy. A founding text of Western astrology.</span></li>
+    <li><a href="https://openroadmedia.com/ebook/horoscope-symbols/9781507300428" target="_blank" rel="noopener"><em>Horoscope Symbols</em></a>
+      <span>Robert Hand, 1981. Modern meanings of the planets, signs, houses and aspects.</span></li>
+    </ul>
+    <h3 class="sub">Vedic</h3>
+    <ul class="refs">
+    <li><a href="https://en.wikipedia.org/wiki/Brihat_Parashara_Hora_Shastra" target="_blank" rel="noopener"><em>Brihat Parashara Hora Shastra</em></a>
+      <span>Attributed to Parashara. A foundational text of Vedic astrology.</span></li>
+    <li><a href="https://www.penguin.co.in/book/light-on-life/" target="_blank" rel="noopener"><em>Light on Life: An Introduction to the Astrology of India</em></a>
+      <span>Hart de Fouw and Robert Svoboda.</span></li>
+    </ul>
+    <h3 class="sub">Bazi</h3>
+    <ul class="refs">
+    <li><a href="https://en.wikipedia.org/wiki/Yuanhai_Ziping" target="_blank" rel="noopener"><em>Yuanhai Ziping</em></a>
+      <span>The first systematic book on the Four Pillars.</span></li>
+    </ul>
   </section>
 
   <p class="back"><a href="astrology.html#chart">← Charting The Path</a></p>

@@ -51,10 +51,14 @@
   <p class="lede">Systems that weave several older ones into a single map.</p>
 </header>
 <main class="wrap">
-  <div class="fw-tabs" role="tablist" aria-label="Syntheses">
-    <button type="button" role="tab" data-fw="golden-dawn" aria-controls="golden-dawn">Golden Dawn</button>
-    <button type="button" role="tab" data-fw="human-design" aria-controls="human-design">Human Design</button>
-    <button type="button" role="tab" data-fw="gene-keys" aria-controls="gene-keys">Gene Keys</button>
+  <div class="fw-tabs fw-line" aria-label="Syntheses">
+    <button type="button" class="fw-side" data-extra="sources" aria-pressed="false">Sources</button>
+    <div class="fw-mid" role="tablist" aria-label="Syntheses">
+      <button type="button" role="tab" data-fw="golden-dawn" aria-controls="golden-dawn">Golden Dawn</button>
+      <button type="button" role="tab" data-fw="human-design" aria-controls="human-design">Human Design</button>
+      <button type="button" role="tab" data-fw="gene-keys" aria-controls="gene-keys">Gene Keys</button>
+    </div>
+    <button type="button" class="fw-side" data-extra="further-reading" aria-pressed="false">Readings</button>
   </div>
 
   <section class="fw" id="golden-dawn" role="tabpanel">
@@ -63,7 +67,6 @@
     <button type="button" role="tab" data-view="golden-dawn-overview" aria-controls="golden-dawn-overview">Overview</button>
     <button type="button" role="tab" data-view="golden-dawn-grades" aria-controls="golden-dawn-grades">The grades</button>
     <button type="button" role="tab" data-view="golden-dawn-tarot" aria-controls="golden-dawn-tarot">Tarot &amp; correspondences</button>
-    <button type="button" role="tab" data-view="golden-dawn-sources" aria-controls="golden-dawn-sources">Sources</button>
   </div>
   <section class="panel" id="golden-dawn-overview" role="tabpanel">
     <h2 class="part">The Hermetic Order of the Golden Dawn</h2>
@@ -116,17 +119,6 @@
     </div>
 </section>
 
-  <section class="panel" id="golden-dawn-sources" role="tabpanel" hidden>
-    <h2 class="part">Sources</h2>
-    <ul class="refs">
-      <li><a href="https://en.wikipedia.org/wiki/Hermetic_Order_of_the_Golden_Dawn" target="_blank" rel="noopener">Hermetic Order of the Golden Dawn</a>
-            <span>Wikipedia. The order&rsquo;s history, members and grades.</span></li>
-      <li><a href="https://en.wikipedia.org/wiki/Cipher_Manuscripts" target="_blank" rel="noopener">The Cipher Manuscripts</a>
-            <span>Wikipedia. The coded papers the order was said to grow from.</span></li>
-      <li><a href="https://en.wikipedia.org/wiki/The_Golden_Dawn_(book)" target="_blank" rel="noopener"><em>The Golden Dawn</em></a>
-            <span>Israel Regardie, 1937&ndash;40. The order&rsquo;s rituals and teachings, made public.</span></li>
-    </ul>
-  </section>
   </section>
 
   <section class="fw" id="human-design" role="tabpanel" hidden>
@@ -140,7 +132,6 @@
     <button type="button" role="tab" data-view="human-design-types" aria-controls="human-design-types">Types</button>
     <button type="button" role="tab" data-view="human-design-authority" aria-controls="human-design-authority">Authority</button>
     <button type="button" role="tab" data-view="human-design-profiles" aria-controls="human-design-profiles">Profile &amp; cross</button>
-    <button type="button" role="tab" data-view="human-design-sources" aria-controls="human-design-sources">Sources</button>
   </div>
   <section class="panel" id="human-design-how" role="tabpanel">
   <h2 class="part" id="how">How a design is made</h2>
@@ -250,28 +241,6 @@
   </div>
   </section>
 
-  <section class="panel" id="human-design-sources" role="tabpanel" hidden>
-    <h2 class="part">Sources</h2>
-    <ul class="refs">
-      <li><a href="https://www.jovianarchive.com/" target="_blank" rel="noopener">Jovian Archive</a>
-          <span>Ra Uru Hu&rsquo;s own publisher, and the keeper of his recordings and the system&rsquo;s original texts.</span></li>
-      <li><a href="https://en.wikipedia.org/wiki/Human_Design" target="_blank" rel="noopener">Human Design</a>
-          <span>Wikipedia. Its history and the systems it combines; it notes there is no scientific evidence for it.</span></li>
-      <li><a href="https://github.com/cosinekitty/astronomy" target="_blank" rel="noopener">Astronomy Engine</a>
-          <span>Don Cross. The open-source library behind the planetary positions used to calculate a design.</span></li>
-    </ul>
-    <h3 class="sub">Further reading</h3>
-    <ul class="refs">
-      <li><a href="https://openlibrary.org/works/OL37478798W" target="_blank" rel="noopener"><em>The Definitive Book of Human Design: The Science of Differentiation</em></a>
-          <span>Lynda Bunnell and Ra Uru Hu, 2011.</span></li>
-      <li><a href="https://en.wikipedia.org/wiki/I_Ching" target="_blank" rel="noopener">The I Ching</a>
-          <span>Wikipedia. The 64 hexagrams behind the 64 gates.</span></li>
-      <li><a href="https://en.wikipedia.org/wiki/Tree_of_life_(Kabbalah)" target="_blank" rel="noopener">The Tree of Life</a>
-          <span>Wikipedia. The Kabbalah&rsquo;s map of spheres and paths, behind the bodygraph&rsquo;s channels.</span></li>
-      <li><a href="https://en.wikipedia.org/wiki/Chakra" target="_blank" rel="noopener">Chakra</a>
-          <span>Wikipedia. The seven centres of the Indian traditions, which Human Design counts as nine.</span></li>
-    </ul>
-  </section>
   <p class="next"><a href="astrology.html?view=humandesign#chart">Calculate your design &rarr;</a></p>
   </section>
 
@@ -281,7 +250,6 @@
     <button type="button" role="tab" data-view="gene-keys-overview" aria-controls="gene-keys-overview">Overview</button>
     <button type="button" role="tab" data-view="gene-keys-spectrum" aria-controls="gene-keys-spectrum">Shadow, Gift, Siddhi</button>
     <button type="button" role="tab" data-view="gene-keys-sequences" aria-controls="gene-keys-sequences">The Golden Path</button>
-    <button type="button" role="tab" data-view="gene-keys-sources" aria-controls="gene-keys-sources">Sources</button>
   </div>
   <section class="panel" id="gene-keys-overview" role="tabpanel">
     <h2 class="part">The Gene Keys</h2>
@@ -324,16 +292,52 @@
     </div>
 </section>
 
-  <section class="panel" id="gene-keys-sources" role="tabpanel" hidden>
+  </section>
+
+  <!-- opened by Sources and Readings at either end of the line -->
+  <section class="fw-extra" id="sources" hidden>
     <h2 class="part">Sources</h2>
+    <h3 class="sub">Golden Dawn</h3>
     <ul class="refs">
-      <li><a href="https://genekeys.com/" target="_blank" rel="noopener">Gene Keys</a>
-            <span>Richard Rudd&rsquo;s own site, with each Key&rsquo;s Shadow, Gift and Siddhi.</span></li>
-      <li><a href="https://openlibrary.org/search?q=The+Gene+Keys+Richard+Rudd" target="_blank" rel="noopener"><em>The Gene Keys: Embracing Your Higher Purpose</em></a>
-            <span>Richard Rudd, 2009.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Hermetic_Order_of_the_Golden_Dawn" target="_blank" rel="noopener">Hermetic Order of the Golden Dawn</a>
+      <span>Wikipedia. The order&rsquo;s history, members and grades.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Cipher_Manuscripts" target="_blank" rel="noopener">The Cipher Manuscripts</a>
+      <span>Wikipedia. The coded papers the order was said to grow from.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/The_Golden_Dawn_(book)" target="_blank" rel="noopener"><em>The Golden Dawn</em></a>
+      <span>Israel Regardie, 1937&ndash;40. The order&rsquo;s rituals and teachings, made public.</span></li>
+    </ul>
+    <h3 class="sub">Human Design</h3>
+    <ul class="refs">
+    <li><a href="https://www.jovianarchive.com/" target="_blank" rel="noopener">Jovian Archive</a>
+      <span>Ra Uru Hu&rsquo;s own publisher, and the keeper of his recordings and the system&rsquo;s original texts.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Human_Design" target="_blank" rel="noopener">Human Design</a>
+      <span>Wikipedia. Its history and the systems it combines; it notes there is no scientific evidence for it.</span></li>
+    <li><a href="https://github.com/cosinekitty/astronomy" target="_blank" rel="noopener">Astronomy Engine</a>
+      <span>Don Cross. The open-source library behind the planetary positions used to calculate a design.</span></li>
+    </ul>
+    <h3 class="sub">Gene Keys</h3>
+    <ul class="refs">
+    <li><a href="https://genekeys.com/" target="_blank" rel="noopener">Gene Keys</a>
+      <span>Richard Rudd&rsquo;s own site, with each Key&rsquo;s Shadow, Gift and Siddhi.</span></li>
+    <li><a href="https://openlibrary.org/search?q=The+Gene+Keys+Richard+Rudd" target="_blank" rel="noopener"><em>The Gene Keys: Embracing Your Higher Purpose</em></a>
+      <span>Richard Rudd, 2009.</span></li>
     </ul>
   </section>
+  <section class="fw-extra" id="further-reading" hidden>
+    <h2 class="part">Readings</h2>
+    <h3 class="sub">Human Design</h3>
+    <ul class="refs">
+    <li><a href="https://openlibrary.org/works/OL37478798W" target="_blank" rel="noopener"><em>The Definitive Book of Human Design: The Science of Differentiation</em></a>
+      <span>Lynda Bunnell and Ra Uru Hu, 2011.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/I_Ching" target="_blank" rel="noopener">The I Ching</a>
+      <span>Wikipedia. The 64 hexagrams behind the 64 gates.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Tree_of_life_(Kabbalah)" target="_blank" rel="noopener">The Tree of Life</a>
+      <span>Wikipedia. The Kabbalah&rsquo;s map of spheres and paths, behind the bodygraph&rsquo;s channels.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Chakra" target="_blank" rel="noopener">Chakra</a>
+      <span>Wikipedia. The seven centres of the Indian traditions, which Human Design counts as nine.</span></li>
+    </ul>
   </section>
+
 </main>
 <footer class="wrap"><a href="../index.html" aria-label="Back to home">&larr; <svg class="sun-mark" viewBox="0 0 20 20" width="1em" height="1em" aria-hidden="true" style="width:2.2em;height:2.2em;vertical-align:-.75em;overflow:visible"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="10" cy="10" r="2.6" fill="currentColor"/></svg></a></footer>
 
