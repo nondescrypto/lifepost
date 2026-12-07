@@ -476,6 +476,11 @@
   .pl-aerial-bark{fill:none;stroke:#57391f;stroke-width:.35;stroke-linecap:round;opacity:.85}
   ellipse.pl-aerial-bark{fill:#57391f;stroke:none;opacity:.6}
   #plants.g5 .pl-aerial{transform:none}
+  /* the owl in its hollow: rises into view once its trunk has come down, and blinks now and then */
+  .pl-owl{transform:translateY(60%);transform-box:fill-box;transition:transform 1.1s cubic-bezier(.3,.8,.3,1.1) 4.4s}
+  #plants.g5 .pl-owl{transform:none}
+  .pl-owl-eyes{transform-box:fill-box;transform-origin:center;animation:owl-blink 7s infinite 6s}
+  @keyframes owl-blink{0%,94%,100%{transform:scaleY(1)} 96%{transform:scaleY(.08)}}
   /* the morning glory twining up its trunk, and the berry bushes */
   .pl-vine{fill:none;stroke:#6f9a5a;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1 1;stroke-dashoffset:1;
     transition:stroke-dashoffset 2.6s cubic-bezier(.4,0,.3,1)}
@@ -521,7 +526,8 @@
     .droplet,.glint{display:none}
     .c-body{opacity:1}
     .float,.facets{animation:none}
-    .pl-leaf,.pl-stem,.pl-bloom,.pl-trunk,.pl-bark,.pl-branch,.pl-lobe,.pl-aerial,.pl-vine,.pl-vleaf,.pl-vbloom,.pl-bush,.pl-berry{transition:none}
+    .pl-leaf,.pl-stem,.pl-bloom,.pl-trunk,.pl-bark,.pl-branch,.pl-lobe,.pl-aerial,.pl-vine,.pl-vleaf,.pl-vbloom,.pl-bush,.pl-berry,.pl-owl{transition:none}
+    .pl-owl-eyes{animation:none}
     .wave{opacity:0}
     .ray{opacity:.35}
     .ray-home path{stroke-dasharray:none}
@@ -1377,6 +1383,7 @@
           });
           var kj=6+Math.floor(r()*6); mk('ellipse',{class:'pl-aerial-bark',cx:f1(C[kj][0]+(r()-.5)*pw*.3),cy:f1(C[kj][1]),rx:f1(pw*.16),ry:f1(pw*.28)},ag);
         }
+        if(i===3) owlHole(ag,C,pw);                                  // the giant trunk has a hollow, and an owl in it
         // its feet: short roots splaying straight out along the line, from just above the ground
         var fx=C[16][0], fw=pw*1.2, rise=Math.min(pw*.3,3);
         [-1,1].forEach(function(sd){
@@ -1420,6 +1427,31 @@
         }
       });
       bushes.forEach(bush);
+    }
+
+    // A hollow in a trunk, about 40% of the way up, with an owl's head peering
+    // out of it. The head rises into view once the trunk has reached the ground,
+    // and now and then it blinks. Drawn in the trunk's own units.
+    function owlHole(ag,C,pw){
+      var c=C[9], u=pw*.22, ry=pw*.3, hx=c[0], hy=c[1];
+      mk('ellipse',{cx:f1(hx),cy:f1(hy),rx:f1(u),ry:f1(ry),fill:'#24170e'},ag);
+      var clip=mk('clipPath',{id:'owl-hole'},ag);
+      mk('ellipse',{cx:f1(hx),cy:f1(hy),rx:f1(u),ry:f1(ry)},clip);
+      var owl=mk('g',{class:'pl-owl'},mk('g',{'clip-path':'url(#owl-hole)'},ag));
+      var X=function(v){return f1(hx+v*u)}, Y=function(v){return f1(hy+v*u)};
+      // ear tufts, the head, the pale facial disc, eyes, beak
+      mk('path',{d:'M'+X(-.72)+','+Y(-.05)+' L'+X(-.62)+','+Y(-.85)+' L'+X(-.25)+','+Y(-.38)+' Z M'+X(.72)+','+Y(-.05)+' L'+X(.62)+','+Y(-.85)+' L'+X(.25)+','+Y(-.38)+' Z',fill:'#7a5a3c'},owl);
+      mk('ellipse',{cx:X(0),cy:Y(.35),rx:f1(u*.8),ry:f1(u*.82),fill:'#8a6a4a'},owl);
+      [-1,1].forEach(function(sd){ mk('circle',{cx:X(sd*.32),cy:Y(.18),r:f1(u*.34),fill:'#cdb08a'},owl); });
+      var eyes=mk('g',{class:'pl-owl-eyes'},owl);
+      [-1,1].forEach(function(sd){
+        mk('circle',{cx:X(sd*.32),cy:Y(.18),r:f1(u*.21),fill:'#f2b632'},eyes);
+        mk('circle',{cx:X(sd*.32),cy:Y(.18),r:f1(u*.11),fill:'#1a1208'},eyes);
+        mk('circle',{cx:X(sd*.32-.05),cy:Y(.13),r:f1(u*.04),fill:'#fff'},eyes);
+      });
+      mk('path',{d:'M'+X(-.09)+','+Y(.38)+' L'+X(.09)+','+Y(.38)+' L'+X(0)+','+Y(.56)+' Z',fill:'#d9a441'},owl);
+      // the hollow's rim, in front of the owl
+      mk('ellipse',{cx:f1(hx),cy:f1(hy),rx:f1(u),ry:f1(ry),fill:'none',stroke:'#4a2f1a','stroke-width':f1(u*.22)},ag);
     }
 
     // Climbers twine up the banyan's trunks. The morning glory runs along the
