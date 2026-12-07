@@ -13,7 +13,7 @@
   const fws = fwBtns.map(b => b.dataset.fw);
   const inner = {};                                   // framework -> its tab buttons
   fws.forEach(f => { inner[f] = [...$(f).querySelectorAll('.tabs [role="tab"]')]; });
-  const sel = {}; fws.forEach(f => { sel[f] = inner[f][0].dataset.view; });
+  const sel = {}; fws.forEach(f => { sel[f] = inner[f][0] ? inner[f][0].dataset.view : null; });   // a system may have no tabs of its own
   const extras = [...document.querySelectorAll('.fw-extra')].map(e => e.id), xBtns = [...document.querySelectorAll('[data-extra]')];
   let cur = fws[0];
   function extra(id, on){
@@ -31,7 +31,7 @@
     document.documentElement.style.setProperty('--fwh', top.offsetHeight + 'px');
   }
   function clearance(f){
-    const row = $(f).querySelector('.tabs'), sticky = getComputedStyle(row).position === 'sticky';
+    const row = $(f).querySelector('.tabs'), sticky = row && getComputedStyle(row).position === 'sticky';
     return 56 + top.offsetHeight + (sticky ? row.offsetHeight : 0) + 12;
   }
   function show(f, view, target){
@@ -66,7 +66,7 @@
     history.replaceState(null, '', '#' + b.dataset.view); show(f, b.dataset.view); toTop();
   })));
   xBtns.forEach(b => b.addEventListener('click', () => {
-    if (b.getAttribute('aria-pressed') === 'true') { history.replaceState(null, '', '#' + sel[cur]); show(cur); return; }
+    if (b.getAttribute('aria-pressed') === 'true') { history.replaceState(null, '', '#' + (sel[cur] || cur)); show(cur); return; }
     history.replaceState(null, '', '#' + b.dataset.extra); showExtra(b.dataset.extra); toTop();
   }));
   addEventListener('hashchange', fromHash);

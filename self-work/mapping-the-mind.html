@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mapping the Mind</title>
 <link rel="stylesheet" href="../infra/subpage.css?v=6">
+<link rel="stylesheet" href="body/fw.css">
 <script src="../infra/nav.js?v=55" defer></script>
 <style>
   .sit{max-width:520px;margin:0 auto 72px;text-align:center}
@@ -32,6 +33,8 @@
   .sit .vol{display:flex;align-items:center;justify-content:center;gap:12px;font-size:.8rem;opacity:.85}
   .sit .vol input{width:160px;accent-color:var(--accent)}
   .sit .vol button{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;padding:7px 12px}
+  .sit .lengths.work button{min-width:96px}
+  .sit .rounds{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;opacity:.6;margin:-12px 0 26px;min-height:1em}
   .sit .note{font-size:.82rem;opacity:.6;margin:26px 0 0;line-height:1.6}
 </style>
 </head>
@@ -39,29 +42,61 @@
 <nav class="wrap crumbs" aria-label="Breadcrumb"><a href="../index.html" class="crumb-home" aria-label="Home"><svg class="sun-mark" viewBox="0 0 20 20" width="1em" height="1em" aria-hidden="true" style="width:2.2em;height:2.2em;vertical-align:-.75em;overflow:visible"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="10" cy="10" r="2.6" fill="currentColor"/></svg></a> <span>/</span> <a href="index.html">Self Work</a> <span>/</span> <a href="mind.html">Mind</a> <span>/</span> <span style="margin:0;opacity:.9">Mapping the Mind</span></nav>
 <header class="wrap page-head">
   <h1>Mapping the Mind</h1>
-  <p class="lede">A Vipassana sitting timer. Three bells to begin, three bells to end.</p>
+  <p class="lede">Timers for the mind: a sitting, and work in measure.</p>
 </header>
 <main class="wrap">
-  <div class="sit">
-    <div class="lengths" id="vt-len" role="group" aria-label="Length of the sitting">
-      <button type="button" data-m="15">15<small>min</small></button>
-      <button type="button" data-m="30">30<small>min</small></button>
-      <button type="button" data-m="45">45<small>min</small></button>
-      <button type="button" data-m="60" aria-pressed="true">60<small>min</small></button>
-    </div>
-    <div class="dial">
-      <svg viewBox="0 0 240 240" aria-hidden="true"><circle class="track" cx="120" cy="120" r="110"/><circle class="left" id="vt-ring" cx="120" cy="120" r="110"/></svg>
-      <div class="read"><div class="time" id="vt-time" role="timer" aria-live="off">60:00</div><div class="state" id="vt-state" aria-live="polite"></div></div>
-    </div>
-    <div class="go">
-      <button type="button" class="main" id="vt-go">Begin</button>
-      <button type="button" id="vt-end" hidden>End</button>
-    </div>
-    <div class="vol"><label for="vt-vol">Bell</label><input type="range" id="vt-vol" min="0" max="1" step="0.05" value="0.8"><button type="button" id="vt-test">Hear it</button></div>
-    <p class="note">Keep this page open. On a phone, the screen stays awake while you sit; if your phone has a silent switch, turn it off to hear the bells.</p>
+  <div class="fw-tabs" role="tablist" aria-label="Timers">
+    <button type="button" role="tab" data-fw="sitting" aria-controls="sitting">Meditation</button>
+    <button type="button" role="tab" data-fw="work" aria-controls="work">Work</button>
   </div>
+
+  <section class="fw" id="sitting" role="tabpanel">
+    <p class="fw-lede">A Vipassana sitting. Three bells to begin, three bells to end.</p>
+    <div class="sit">
+      <div class="lengths" id="vt-len" role="group" aria-label="Length of the sitting">
+        <button type="button" data-m="15">15<small>min</small></button>
+        <button type="button" data-m="30">30<small>min</small></button>
+        <button type="button" data-m="45">45<small>min</small></button>
+        <button type="button" data-m="60" aria-pressed="true">60<small>min</small></button>
+      </div>
+      <div class="dial">
+        <svg viewBox="0 0 240 240" aria-hidden="true"><circle class="track" cx="120" cy="120" r="110"/><circle class="left" id="vt-ring" cx="120" cy="120" r="110"/></svg>
+        <div class="read"><div class="time" id="vt-time" role="timer" aria-live="off">60:00</div><div class="state" id="vt-state" aria-live="polite"></div></div>
+      </div>
+      <div class="go">
+        <button type="button" class="main" id="vt-go">Begin</button>
+        <button type="button" id="vt-end" hidden>End</button>
+      </div>
+      <div class="vol"><label for="vt-vol">Bell</label><input type="range" id="vt-vol" min="0" max="1" step="0.05" value="0.8"><button type="button" id="vt-test">Hear it</button></div>
+      <p class="note">Keep this page open. On a phone, the screen stays awake while you sit; if your phone has a silent switch, turn it off to hear the bells.</p>
+    </div>
+  </section>
+
+  <section class="fw" id="work" role="tabpanel" hidden>
+    <p class="fw-lede">Work in measure: focused stretches, with rests between.</p>
+    <div class="sit">
+      <div class="lengths work" id="wt-len" role="group" aria-label="Work and rest">
+        <button type="button" data-w="25" data-r="5" data-l="15" aria-pressed="true">25<small>/ 5 min</small></button>
+        <button type="button" data-w="50" data-r="10" data-l="20">50<small>/ 10 min</small></button>
+        <button type="button" data-w="90" data-r="20" data-l="30">90<small>/ 20 min</small></button>
+      </div>
+      <div class="dial">
+        <svg viewBox="0 0 240 240" aria-hidden="true"><circle class="track" cx="120" cy="120" r="110"/><circle class="left" id="wt-ring" cx="120" cy="120" r="110"/></svg>
+        <div class="read"><div class="time" id="wt-time" role="timer" aria-live="off">25:00</div><div class="state" id="wt-state" aria-live="polite"></div></div>
+      </div>
+      <p class="rounds" id="wt-rounds" aria-live="polite"></p>
+      <div class="go">
+        <button type="button" class="main" id="wt-go">Begin</button>
+        <button type="button" id="wt-skip" hidden>Skip</button>
+        <button type="button" id="wt-end" hidden>End</button>
+      </div>
+      <div class="vol"><label for="wt-vol">Bell</label><input type="range" id="wt-vol" min="0" max="1" step="0.05" value="0.8"><button type="button" id="wt-test">Hear it</button></div>
+      <p class="note">Work, then rest, round after round, with a longer rest after every fourth. One bell to begin work, two for a rest, three for a long rest. It keeps going until you end it.</p>
+    </div>
+  </section>
 </main>
 <footer class="wrap"><a href="../index.html" aria-label="Back to home">&larr; <svg class="sun-mark" viewBox="0 0 20 20" width="1em" height="1em" aria-hidden="true" style="width:2.2em;height:2.2em;vertical-align:-.75em;overflow:visible"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="10" cy="10" r="2.6" fill="currentColor"/></svg></a></footer>
-<script src="mapping-the-mind.js"></script>
+<script src="mapping-the-mind.js?v=2"></script>
+<script src="body/fw-tabs.js"></script>
 </body>
 </html>
