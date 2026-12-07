@@ -13,6 +13,7 @@
 .fw .tabs button:hover{border-color:var(--accent)}
 .fw .tabs button[aria-selected="true"]{border-color:var(--accent);color:var(--accent)}
 .fw .panel > h2.part:first-child{margin-top:32px}
+.fw .panel h3.sub{font-family:var(--serif);font-weight:500;color:var(--accent);text-align:center;font-size:1.6rem;margin:56px 0 24px}
 .fw-lede{font-family:var(--serif);text-align:center;max-width:56ch;margin:22px auto 4px;opacity:.85}
 @media (max-width:600px){
   .fw-tabs button{padding:10px 8px 12px}
