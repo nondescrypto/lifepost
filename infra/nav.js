@@ -226,9 +226,11 @@ body.has-nav:not(.nav-home){padding-top:56px}\
     var date = now.toLocaleDateString('en-GB', {day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC'});
     var age = 'About ' + Math.round(e / 360 * 29.53) + ' days since the new moon';
     // the bar: the mark alone; its name is there for a hover and for screen readers
-    var top = document.createElement('span');
-    top.className = 'sn-moon-top'; top.setAttribute('role', 'img');
-    top.setAttribute('aria-label', 'The Moon: ' + name); top.title = name + '. ' + age;
+    // both Moons lead to Charting The Path
+    var path = url('self-work/astrology.html'), onPath = isHere('self-work/astrology.html');
+    var top = document.createElement('a');
+    top.className = 'sn-moon-top'; top.href = path; if (onPath) top.setAttribute('aria-current', 'page');
+    top.setAttribute('aria-label', 'The Moon: ' + name + '. Charting The Path'); top.title = name + '. ' + age + '. Charting The Path';
     top.innerHTML = svg('30', 1.2);                         // about the size of the bar mark's sun and first ring (27px across), with a lighter line so it doesn't read heavier
     bar.appendChild(top);
     var css = document.createElement('style');
@@ -238,11 +240,14 @@ body.has-nav:not(.nav-home){padding-top:56px}\
       '.site-foot .sn-moon{display:flex;justify-content:flex-end;margin-top:18px;opacity:.7}' +
       // the bar: the links (or the Menu button on small screens) are pushed right, and the Moon closes the row
       '.sn-list,.sn-menu{margin-left:auto}.sn-moon-top{display:block;flex:none;margin-left:clamp(14px,2.4vw,30px);opacity:.85;line-height:0}' +
-      '.sn-moon-top svg{display:block}';
+      '.sn-moon-top svg{display:block}' +
+      'a.sn-moon,a.sn-moon-top{color:inherit;text-decoration:none;transition:opacity .2s,color .2s}' +
+      'a.sn-moon-top:hover,a.sn-moon-top[aria-current]{opacity:1;color:#d1a24e}' +
+      '.site-foot a.sn-moon:hover,footer a.sn-moon:hover{opacity:1;color:#d1a24e}';
     document.head.appendChild(css);
     if (!foot) return;
-    var el = document.createElement('p');
-    el.className = 'sn-moon'; el.title = age;
+    var el = document.createElement('a');
+    el.className = 'sn-moon'; el.href = path; el.title = age + '. Charting The Path';
     el.innerHTML = '<span>' + name + ' &middot; ' + Math.round(lit * 100) + '% lit &middot; ' + date + ' UTC</span>' + svg('2.2em');
     if (!foot.classList.contains('site-foot')) foot.classList.add('sn-has-moon');
     (foot.querySelector('.foot-row') || foot).appendChild(el);     // the home page keeps a row for it, beside the Sun
