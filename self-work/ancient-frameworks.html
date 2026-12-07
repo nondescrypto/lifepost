@@ -42,7 +42,7 @@
   .dh .ic .dot{fill:var(--accent)}.dh .ic-f circle{fill:var(--accent);opacity:.8}
   .dh .ag-bg{fill:var(--black)}.dh .ag{fill:var(--black);stroke:var(--accent);stroke-width:1.1}
   .dh .link{fill:none;stroke:var(--accent);stroke-width:1.4;stroke-dasharray:1.5 4.5;stroke-linecap:round}
-  .dh .ojas{fill:none;stroke:var(--accent);stroke-width:1.7;stroke-dasharray:2 6;stroke-linecap:round}
+  .dh .ojas{fill:none;stroke:var(--accent);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}   /* a solid bolt, set in the drawing script too */
   .dh .start{text-anchor:start}.dh .middle{text-anchor:middle}
   .dh .pi{fill:var(--paper);font-style:italic;font-size:13px;opacity:.85}
   .dh figcaption{font-size:.9rem;opacity:.75;margin-top:10px}
@@ -512,7 +512,7 @@
     <figure class="dh">
       <svg viewBox="0 0 900 790" role="img" aria-labelledby="dh-t">
         <title id="dh-t">The circulation of nutrients and the transformation of the dhatus. At the centre, a person with prana entering at the crown, the emblems of kapha in the chest, pitta at the stomach and vata in the gut, each with a dotted line to the heart; food is digested in the stomach. Round the person, the seven tissues in a ring, each with its own fire, each feeding the next: Rasa, plasma; Rakta, blood; Mamsa, muscle; Meda, fat; Asthi, bone; Majja, marrow and nerve; Shukra and Artava, reproductive tissue. From Shukra, ojas returns to the heart.</title>
-        <defs><linearGradient id="dh-fade" gradientUnits="userSpaceOnUse" x1="0" y1="236" x2="0" y2="296"><stop class="fade-a" offset="0"/><stop class="fade-b" offset="1"/></linearGradient><marker id="dh-a" viewBox="0 0 12 10" refX="11" refY="5" markerWidth="11" markerHeight="9.2" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L12,5 L0,10 L3,5 Z"/></marker></defs>
+        <defs><linearGradient id="dh-fade" gradientUnits="userSpaceOnUse" x1="0" y1="236" x2="0" y2="296"><stop class="fade-a" offset="0"/><stop class="fade-b" offset="1"/></linearGradient><marker id="dh-a" viewBox="0 0 12 10" refX="11" refY="5" markerWidth="11" markerHeight="9.2" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L12,5 L0,10 L3,5 Z"/></marker><marker id="dh-ab" viewBox="0 0 12 10" refX="10" refY="5" markerWidth="17" markerHeight="14.2" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L12,5 L0,10 L3,5 Z"/></marker></defs>
         <!-- prana, from above into the crown -->
         <path class="prana" d="M444,6 L444,94" marker-end="url(#dh-a)"/><text class="pl" x="456" y="22">Prana</text>
         <!-- the person -->
@@ -566,7 +566,7 @@
         <circle class="ag-bg" cx="590.2" cy="145.1" r="11"/><path class="ag" d="M585.7,153.1 C584.2,145.6 591.7,142.6 590.2,135.1 C594.7,142.6 596.2,147.1 594.7,153.1 Z"/>
         <text class="dn start" x="583.6" y="104.5">Shukra &amp; Artava</text><text class="ds start" x="583.6" y="121.5">Reproductive tissue</text>
         <!-- ojas, from Shukra back to the heart -->
-        <path class="ojas" d="M526.8,210.4 L496.5,256.8 L518.5,260.8 L478.5,308.8 L498.5,310.8 L468.0,332.0" marker-end="url(#dh-a)"/>
+        <path class="ojas" d="M526.8,210.4 L496.5,256.8 L518.5,260.8 L478.5,308.8 L498.5,310.8 L468.0,332.0" marker-end="url(#dh-ab)"/>
         <text class="pi" x="532.5" y="290.8">ojas</text>
       </svg>
       <figcaption>The small flame on each tissue is its own fire. From the last of them, ojas, the essence of all seven, returns to the heart.</figcaption>
