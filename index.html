@@ -403,6 +403,7 @@
   .chapter.on{opacity:1;visibility:visible;pointer-events:auto;transform:none}
   /* once the journey has settled the script moves the words with the scene */
   .settled .chapter{transition:none}
+  .instant #plants *,.instant #g-line{transition:none !important}
   /* ...and lifts the ground (the line and what grows on it) to halfway between the other two panels */
   #g-line,#plants{transition:transform 1.2s ease}
   .ch-title{font-family:var(--serif);font-weight:500;font-size:clamp(3rem,9vw,7rem);
@@ -442,10 +443,11 @@
   }
 
   /* The ground: seeds that landed on the line grow, in stages set by the
-     script, into seedlings (.g2 two leaves unfurl, .g3 a stem rises between
-     them, .g4 a small flower opens on top); then (.g5) an oak sprouts at the
-     centre, its trunk rising, branches spreading and canopy filling in
-     overhead. Flat shapes in the same palette as the hero's art. */
+     script. First (.g5) the banyan at the centre: its trunk rises, limbs
+     spread, the crown fills in, and its aerial roots drop to the ground. Then
+     the seedlings (.g2 two leaves unfurl, .g3 a stem rises between them, .g4
+     a small flower opens on top). Flat shapes in the same palette as the
+     hero's art. */
   .g-line{fill:none;stroke-linecap:round;stroke:var(--line);stroke-width:1.5;opacity:.75;
     stroke-dasharray:1 1;stroke-dashoffset:1}
   .pl-leaf{fill:var(--sage);opacity:0;transform-box:fill-box;transform-origin:0 50%;
@@ -1386,10 +1388,9 @@
         for(var i=0;i<4;i++) motes.push({ox:(r()-.5)*20, oy:(r()-.5)*34, tx:p[0]+(r()-.5)*8, ty:p[1]+(r()-.5)*3,
           arc:20+r()*60, d:r()*.035, el:mk('circle',{class:'t-mote',r:f1(.8+r()*1.6),opacity:0},dustG)});
       });
-      // Roots. Each has a stalk with two shapes it moves between (hanging straight
-      // down from its plant, and leaning in to meet the others at M, the top of
-      // the ball to be) and a coil that winds from M round the ball. The
-      // banyan's roots are the biggest.
+      // Roots. Each has a stalk that hangs straight down from its plant and then
+      // bends in to the ball, and a coil that winds from there round the ball,
+      // spinning into place as it is drawn. The banyan's roots are the biggest.
       rootsG.textContent=''; coilsG.textContent=''; roots=[];
       var cy=G.gcy, NS_=22, NC=44;
       function coilShape(rx,ry,rot,turns){                        // a loop round the ball, starting at its top
@@ -1400,15 +1401,10 @@
           pts.push([cx+ex*ca-ey*sa, cy+ex*sa+ey*ca])}
         return pts;
       }
-      var M=[cx,cy-R];                                             // where the roots' ends meet
       function addRoot(x0,y0,reach,width,turns,big){
-        var len=(M[1]-y0)*reach, hang=[], meet=[], qy=lerp(y0,M[1],.55);
-        for(var j=0;j<NS_;j++){var t=j/(NS_-1), u=1-t;
-          hang.push([x0, y0+len*t]);                               // straight down
-          meet.push([u*u*x0+2*u*t*x0+t*t*M[0], u*u*y0+2*u*t*qy+t*t*M[1]]);   // down, then leaning in to M
-        }
-        var coil=[M].concat(coilShape(R*(.9+r()*.1), R*(.2+r()*.8), r()*Math.PI, turns));
-        var rt={hang:hang, meet:meet, coil:coil, spin:(r()<.5?-1:1)*(.5+r()*.6)*Math.PI, d:r()*.04, big:big, lets:[],
+        var coil=coilShape(R*(.9+r()*.1), R*(.2+r()*.8), r()*Math.PI, turns), len=(coil[0][1]-y0)*reach, hang=[];
+        for(var j=0;j<NS_;j++) hang.push([x0, y0+len*j/(NS_-1)]);  // straight down
+        var rt={x0:x0, y0:y0, hang:hang, coil:coil, spin:(r()<.5?-1:1)*(.5+r()*.6)*Math.PI, d:r()*.04, big:big, lets:[],
           s:mk('path',{class:'root',pathLength:1,'stroke-width':f1(width),opacity:0},rootsG),
           c:mk('path',{class:'root',pathLength:1,'stroke-width':f1(width),opacity:0},coilsG)};
         // small rootlets branching off it, more on the big ones
@@ -1534,18 +1530,26 @@
       if(B<B1) requestAnimationFrame(breakStep);
     }
     /* The roots run on a clock too, set off at q .58. RT goes 0-1:
-         0-.22 they grow straight down; .2-.38 they lean in and their ends meet;
-         .36-.66 they twist round into a sphere; .66-.74 the strands above snap
-         and it drops free; .68-.8 it gathers dirt; .74-.92 it becomes the globe.
+         0-.24 they grow straight down; .2-.4 they bend in to the ball;
+         .3-.66 they wind round it, spinning together into a sphere; .66-.76
+         the straight parts break off and fade, and it drops free; .68-.8 it
+         gathers dirt; .74-.92 it becomes the globe.
          7s by default, quicker if you scroll quicker (the old scroll span was
          q .58-.94), never under 1.8s. Once it is done the journey settles. */
-    var RT=0, rOn=false, lastR=0, qS=null, R_SLOW=1/7000, R_FAST=1/1800;
+    var RT=0, rOn=false, lastR=0, qS=null, qB=null, R_SLOW=1/7000, R_FAST=1/1800;
     function rootStep(t){
       var dt=lastR?Math.min(64,t-lastR):16; lastR=t;
       RT=Math.min(1,RT+clamp(vel/.36,R_SLOW,R_FAST)*dt);
       update();
       if(RT<1) requestAnimationFrame(rootStep);
     }
+    /* Fresh: until you first scroll, tap or press a key. Landing part way down
+       (a reload, a link to #connect) finds everything before that point already
+       made, with nothing animating. */
+    var fresh=true;
+    ['wheel','touchstart','keydown','pointerdown'].forEach(function(ev){
+      addEventListener(ev,function(){ if(fresh){ fresh=false; stage.classList.remove('instant'); } },{passive:true});
+    });
     function update(){
       var y=sy, H=G.H||innerHeight, jTop=journey.offsetTop, jH=journey.offsetHeight;
       var pre=clamp(y/Math.max(1,jTop),0,1), qLive=clamp((y-jTop)/Math.max(1,jH-H),0,1);
@@ -1553,6 +1557,11 @@
       // how fast you are scrolling forward (q per ms), sampled about once a frame
       var now=performance.now();
       if(now-prevT>=12){ if(prevQ!==null) vel=vel*.7+Math.max(0,(qLive-prevQ)/(now-prevT))*.3; prevQ=qLive; prevT=now; }
+      if(fresh){
+        if(q>=B0){ B=B1; bOn=true; }
+        if(q>=.58){ RT=1; rOn=true; }
+        stage.classList.toggle('instant',q>=B0);                    // the plants appear grown, without their growing transitions
+      }
       if(!bOn){
         if(q>=B1){ B=B1; bOn=true; }                               // arrived already past it (a reload, a jump)
         else if(q>=B0){ B=B0; bOn=true; lastB=0; requestAnimationFrame(breakStep); }
@@ -1563,17 +1572,20 @@
         else if(q>=.58){ rOn=true; lastR=0; requestAnimationFrame(rootStep); }
       }
 
-      // settled: the view pans through the three panels (V is how far down it looks)
-      // The Self panel is a screen above the line but the globe only P below it, so once
-      // settled the ground lifts by X, leaving the same gap above Ground Work as below.
-      // Once settled, the scroll from the top of the journey to where you were when
-      // the globe formed (qS) is spread over the three panels.
-      var settled=RT>=1, S=H, X=settled?Math.max(0,(S-G.P)/2):0, V;
-      if(settled&&qS===null) qS=Math.max(qLive,.45);
-      if(settled){
+      // The journey settles in two stages. Once the break is done (st1) the crystal
+      // sits whole again in a Self panel a screen above the line. Once the globe is
+      // made (st2) there are three panels: Self, Ground (lifted by X so the two gaps
+      // match) and Net. Each time, the scroll from the top of the journey down to
+      // where you were (qB, then qS) is spread over the panels made so far; on the
+      // way down the first time, the view follows the roots on their clock.
+      var st1=B>=B1, st2=RT>=1, settled=st1, S=H, X=st2?Math.max(0,(S-G.P)/2):0, V=0;
+      if(st1&&qB===null) qB=Math.max(qLive,.25);
+      if(st2&&qS===null) qS=Math.max(qLive,.45);
+      if(st2){
         var qE=Math.min(1,qLive/qS)*.94;
         V=G.P*ease(seg(qE,.6,.82))-S+(S-X)*ease(seg(qE,.15,.4))+X*ease(seg(qE,.6,.82));
-      } else V=G.P*ease(seg(RT,.08,.5));                          // the first time down: the view follows the roots
+      } else if(rOn) V=G.P*ease(seg(RT,.08,.5));
+      else if(st1) V=-S*(1-ease(seg(Math.min(1,qLive/qB)*.4,.15,.4)));
       stage.classList.toggle('settled',settled);
       line.style.transform=plants.style.transform=X?'translateY('+f1(-X)+'px)':'';
 
@@ -1613,32 +1625,33 @@
       var so=(seg(B,.34,.38)*(1-seg(q,.41,.45))).toFixed(2);
       seeds.forEach(function(s){s.setAttribute('opacity',so)});
       var qp=B<B1?Math.min(q,B):q;                                  // nothing sprouts before its seed has landed
-      plants.classList.toggle('g2',qp>=.38); plants.classList.toggle('g3',qp>=.41); plants.classList.toggle('g4',qp>=.44); plants.classList.toggle('g5',qp>=.48);
-      // roots grow straight down, lean in till their ends meet, and twist round
-      // into a sphere; the strands above it snap and it drops free; it gathers
-      // dirt, becomes a globe, and turns
-      var brk=seg(RT,.66,.74), snap=brk*brk, drop=22*ease(brk), cv=1-ease(seg(RT,.76,.9)), gc=G.gcy;
+      // the banyan first (trunk, limbs, crown, then its aerial roots dropping), then the flowers
+      plants.classList.toggle('g5',qp>=.38); plants.classList.toggle('g2',qp>=.43); plants.classList.toggle('g3',qp>=.46); plants.classList.toggle('g4',qp>=.49);
+      // roots grow straight down, bend in to the ball and wind round it, all
+      // spinning together into a sphere; then the straight parts break off and
+      // fade, the ball drops free, gathers dirt, becomes a globe, and turns
+      var brk=seg(RT,.66,.76), drop=22*ease(brk), cv=1-ease(seg(RT,.76,.9)), gc=G.gcy;
       roots.forEach(function(rt){
-        var gr=ease(seg(RT,rt.d,.22+rt.d)), w=ease(seg(RT,.2+rt.d,.38+rt.d)), tw=ease(seg(RT,.36+rt.d,.66));
-        var sp=rt.hang.map(function(h,j){var m=rt.meet[j]; return [lerp(h[0],m[0],w), lerp(h[1],m[1],w)]});
-        // the coil winds in from M, turning into place as it is drawn
+        var gr=ease(seg(RT,rt.d,.24+rt.d)), w=ease(seg(RT,.2+rt.d,.4+rt.d)), tw=ease(seg(RT,.3+rt.d,.66));
         var a=(1-tw)*rt.spin, ca=Math.cos(a), sa=Math.sin(a);
-        var cp=rt.coil.map(function(p,j){ if(!j) return [p[0],p[1]+drop];
-          var dx=p[0]-G.cx, dy=p[1]-gc; return [G.cx+dx*ca-dy*sa, gc+dx*sa+dy*ca+drop]});
+        var cp=rt.coil.map(function(p){ var dx=p[0]-G.cx, dy=p[1]-gc; return [G.cx+dx*ca-dy*sa, gc+dx*sa+dy*ca]; });
+        var c0=cp[0], qx=lerp(rt.x0,G.cx,.25), qy=(rt.y0+c0[1])/2, NS_=rt.hang.length;
+        var sp=rt.hang.map(function(h,j){ var t=j/(NS_-1), u=1-t;
+          var bx=u*u*rt.x0+2*u*t*qx+t*t*c0[0], by=u*u*rt.y0+2*u*t*qy+t*t*c0[1];   // bent in to where its coil begins
+          return [lerp(h[0],bx,w), lerp(h[1],by,w)+brk*10*t]; });                  // once broken, its loose end sags a little
         rt.s.setAttribute('d','M'+sp.map(function(p){return f1(p[0])+','+f1(p[1])}).join(' L'));
-        rt.c.setAttribute('d','M'+cp.map(function(p){return f1(p[0])+','+f1(p[1])}).join(' L'));
-        var vs=gr*(1-snap);                                         // at the break the strands pull back up toward the plants
-        rt.s.style.strokeDashoffset=1-vs; rt.s.setAttribute('opacity',vs>0?1:0);
+        rt.c.setAttribute('d','M'+cp.map(function(p){return f1(p[0])+','+f1(p[1]+drop)}).join(' L'));
+        var so=gr>0?(1-brk):0;                                      // the straight part breaks off and fades
+        rt.s.style.strokeDashoffset=1-gr; rt.s.setAttribute('opacity',so.toFixed(2));
         rt.c.style.strokeDashoffset=1-tw; rt.c.setAttribute('opacity',tw>0?cv.toFixed(2):0);   // the finished world hides them
-        var NS_=sp.length;
         rt.lets.forEach(function(l){
           var j=l.at;
-          if(!(vs*(NS_-1)>j+1)){l.el.setAttribute('opacity',0);return}
+          if(!(gr*(NS_-1)>j+1)||!so){l.el.setAttribute('opacity',0);return}
           var p=sp[j], n=sp[j+1], tx=n[0]-p[0], ty=n[1]-p[1], tl=Math.hypot(tx,ty)||1; tx/=tl; ty/=tl;
           var ca=Math.cos(l.ang*l.side), sa=Math.sin(l.ang*l.side), dx=tx*ca-ty*sa, dy=tx*sa+ty*ca;
           var ex=p[0]+dx*l.len, ey=p[1]+dy*l.len, mx=p[0]+dx*l.len*.5-dy*l.len*l.bend*.3, my=p[1]+dy*l.len*.5+dx*l.len*l.bend*.3;
           l.el.setAttribute('d','M'+f1(p[0])+','+f1(p[1])+' Q'+f1(mx)+','+f1(my)+' '+f1(ex)+','+f1(ey));
-          l.el.setAttribute('opacity',1);
+          l.el.setAttribute('opacity',so.toFixed(2));
         });
       });
       pan.setAttribute('transform','translate(0 '+f1(-V)+')');   // the view: follows you both ways
@@ -1651,7 +1664,8 @@
       // the words
       if(settled){
         // each panel's words move with it, and fade as the next panel comes in
-        [[ch.self,-S],[ch.ground,-X],[ch.world,G.P]].forEach(function(c){
+        if(!st2) ch.world.classList.remove('on');                   // Net Work's words come with the globe
+        [[ch.self,-S],[ch.ground,-X]].concat(st2?[[ch.world,G.P]]:[]).forEach(function(c){
           var off=c[1]-V, o=clamp(1-(Math.abs(off)-.15*H)/(.2*H),0,1);
           c[0].classList.add('on');
           c[0].style.transform='translateY('+f1(off)+'px)'; c[0].style.opacity=o.toFixed(2);
@@ -1717,7 +1731,7 @@
     var still=matchMedia('(prefers-reduced-motion: reduce)'), gliding=false, lastT=0;
     function glide(t){
       var dt=lastT?Math.min(64,t-lastT):16, d=scrollY-sy; lastT=t;
-      sy=(still.matches||Math.abs(d)<.4)?scrollY:sy+d*(1-Math.exp(-dt/120));
+      sy=(still.matches||fresh||Math.abs(d)<.4)?scrollY:sy+d*(1-Math.exp(-dt/120));
       update();
       if(sy!==scrollY) requestAnimationFrame(glide); else gliding=false;
     }
