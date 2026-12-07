@@ -1,6 +1,6 @@
 /* Draws a Human Design chart (from hd.js) into an element: the key facts, the
    bodygraph between its Design and Personality columns, and the centres and
-   channels. Used by the Charting Pathways calculator. */
+   channels. Used by the Charting The Path calculator. */
 (function (global) {
   'use strict';
   const H = global.HumanDesign;

@@ -436,7 +436,7 @@
   function sortInstinct(){
     const [a, b, low] = ['i1', 'i2', 'i3'].map(q => (document.querySelector(`input[name="${q}"]:checked`) || {}).value);
     if (!a || !b || !low) return;
-    const carry = '<p class="dim">Follow the link to take it to Charting Pathways.</p>';
+    const carry = '<p class="dim">Follow the link to take it to Charting The Path.</p>';
     if (a === b && low === a){
       iOut.innerHTML = `<p class="t">Not clear yet</p><p>You lead with the ${INST[a].toLowerCase()} instinct in two answers and neglect it in the third.
         It may be on your mind because it is hard for you, or the third answer may need another look.</p>`;
