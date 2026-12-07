@@ -17,8 +17,8 @@
     {name: 'Self Work', href: 'self-work/index.html', accent: '#d1a24e', wide: ['Insights and Origin Stories', 'self-work/insights.html'], groups: [
       {name: 'Mind', href: 'self-work/mind.html', button: ['Mapping the Mind', 'self-work/mapping-the-mind.html'], items: [['Meditation', 'self-work/meditation.html'], ['Journaling', 'self-work/journaling.html'], ['Learning', 'self-work/learning.html']]},
       {name: 'Body', href: 'self-work/body.html', button: ['Feeling the Body', 'self-work/feeling-the-body.html'], items: [['Ancient frameworks', 'self-work/ancient-frameworks.html'], ['Modern Science', 'self-work/modern-science.html']]},
-      {name: 'Path', href: 'self-work/path.html', button: ['Charting The Path', 'self-work/astrology.html'], items: [['Astrology', 'self-work/astrology-basics.html'], ['Human Design', 'self-work/human-design-basics.html'],
-        ['Enneagram', 'self-work/enneagram.html'], ['Tarot', 'self-work/tarot.html']]}
+      {name: 'Path', href: 'self-work/path.html', button: ['Charting The Path', 'self-work/astrology.html'], items: [['Astrology', 'self-work/astrology-basics.html'], ['Tarot', 'self-work/tarot.html'],
+        ['Enneagram', 'self-work/enneagram.html'], ['Syntheses', 'self-work/path.html#syntheses']]}
     ]},
     {name: 'Ground Work', href: 'ground-work/index.html', accent: '#7c9a6a', wide: ['System Design', 'ground-work/system-design.html'], groups: [
       {name: 'Energy', href: 'ground-work/energy.html', items: [['Power generation', 'ground-work/power-generation.html'], ['Energy storage', 'ground-work/energy-storage.html'], ['Heat', 'ground-work/heat.html']]},
