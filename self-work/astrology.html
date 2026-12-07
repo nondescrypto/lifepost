@@ -6,6 +6,7 @@
 <title>Charting The Path</title>
 <link rel="stylesheet" href="../infra/subpage.css?v=6">
 <link rel="stylesheet" href="astrology/birth-form.css">
+<link rel="stylesheet" href="body/fw.css">
 <link rel="stylesheet" href="human-design/hd-view.css">
 <style>
   :root{--fire:#c0673f;--earth:#7c9a6a;--air:#d1a24e;--water:#6f80c0;
@@ -54,7 +55,10 @@
   .legend{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:center;font-size:.82rem;opacity:.8;margin-top:12px}
 
   /* transits: the sky alone needs no birth details, so the rest of the results stay out of the way */
-  .sky-only .summary,.sky-only .tabs{display:none}
+  .sky-only .summary,.sky-only .tabs,.sky-only .chart-line{display:none}
+  /* the line of readings sits in the page, not pinned to the top */
+  .results .chart-line{position:static;margin:8px 0 18px}
+  .tabs[hidden]{display:none}
   .results.sky-only{margin-top:40px}
   .tr-controls{display:flex;flex-wrap:wrap;gap:12px 20px;justify-content:center;align-items:center;margin-bottom:12px;font-size:.9rem}
   .tr-controls label{display:flex;align-items:center;gap:8px;cursor:pointer}
@@ -254,14 +258,23 @@
 
   <section class="results" id="results" hidden aria-live="polite">
     <div class="summary" id="summary"></div>
-    <div class="tabs" role="tablist" aria-label="Astrological system">
+    <!-- the line: four kinds of reading; Astrology and Syntheses each have their own row of tabs beneath -->
+    <div class="fw-tabs chart-line" role="tablist" aria-label="Readings">
+      <button type="button" role="tab" data-group="astrology">Astrology</button>
+      <button type="button" role="tab" data-group="tarot">Tarot</button>
+      <button type="button" role="tab" data-group="enneagram">Enneagram</button>
+      <button type="button" role="tab" data-group="syntheses">Syntheses</button>
+    </div>
+    <div class="tabs" data-group="astrology" role="tablist" aria-label="Astrological system">
       <button type="button" role="tab" data-view="tropical" aria-controls="view-tropical">Tropical</button>
       <button type="button" role="tab" data-view="vedic" aria-controls="view-vedic">Vedic</button>
       <button type="button" role="tab" data-view="bazi" aria-controls="view-bazi">Bazi</button>
-      <button type="button" role="tab" data-view="tarot" aria-controls="view-tarot">Tarot</button>
+      <button type="button" role="tab" data-view="zoroastrian" aria-controls="view-zoroastrian">Zoroastrian</button>
+    </div>
+    <div class="tabs" data-group="syntheses" role="tablist" aria-label="Syntheses" hidden>
+      <button type="button" role="tab" data-view="goldendawn" aria-controls="view-goldendawn">Golden Dawn</button>
       <button type="button" role="tab" data-view="humandesign" aria-controls="view-humandesign">Human Design</button>
-      <button type="button" role="tab" data-view="enneagram" aria-controls="view-enneagram">Enneagram</button>
-      <button type="button" role="tab" data-view="synthesis" aria-controls="view-synthesis">Synthesis</button>
+      <button type="button" role="tab" data-view="genekeys" aria-controls="view-genekeys">Gene Keys</button>
     </div>
     <div class="tabs subtabs" id="western" role="tablist" aria-label="Western astrology">
       <button type="button" role="tab" data-view="tropical" aria-controls="view-tropical">Birth chart</button>
@@ -344,9 +357,19 @@
     <div class="view" id="view-tarot" role="tabpanel" hidden></div>
     <div class="view" id="view-humandesign" role="tabpanel" hidden></div>
     <div class="view" id="view-enneagram" role="tabpanel" hidden></div>
-    <div class="view" id="view-synthesis" role="tabpanel" hidden>
-      <div class="pending"><h3>Synthesis: pending</h3>
-        <p class="dim">This view will bring the Tropical, Vedic and Bazi readings together. It is not built yet.</p></div>
+    <div class="view" id="view-zoroastrian" role="tabpanel" hidden>
+      <div class="pending"><h3>Zoroastrian: coming soon</h3>
+        <p class="dim">A reading of your chart in the Zoroastrian tradition. It is not built yet.</p></div>
+    </div>
+    <div class="view" id="view-goldendawn" role="tabpanel" hidden>
+      <div class="pending"><h3>Golden Dawn: coming soon</h3>
+        <p class="dim">Your chart through the order&rsquo;s correspondences: its signs and planets as cards, letters and paths. It is not built yet.
+          <a href="syntheses.html#golden-dawn">Read about the Golden Dawn &rarr;</a></p></div>
+    </div>
+    <div class="view" id="view-genekeys" role="tabpanel" hidden>
+      <div class="pending"><h3>Gene Keys: coming soon</h3>
+        <p class="dim">Your Hologenetic Profile, read from the same birth data as Human Design. It is not built yet.
+          <a href="syntheses.html#gene-keys">Read about the Gene Keys &rarr;</a></p></div>
     </div>
   </section>
 
@@ -438,22 +461,31 @@
 
   /* ---------- system selector ---------- */
   const state = {view: 'tropical', sex: '', trueSolar: true, ziAt23: true, when: null, over: true, other: null, orbs: {birth: 6, transits: 2, synastry: 4}};   // Bazi uses true solar time unless switched off
-  const VIEWS = ['tropical', 'transits', 'synastry', 'vedic', 'bazi', 'tarot', 'humandesign', 'enneagram', 'synthesis'];
+  const VIEWS = ['tropical', 'transits', 'synastry', 'vedic', 'bazi', 'zoroastrian', 'tarot', 'enneagram', 'goldendawn', 'humandesign', 'genekeys'];
   const WESTERN = ['tropical', 'transits', 'synastry'];
+  // each view's place in the line, and the view each part of the line opens on (then the last one you chose there)
+  const GROUP = {tropical: 'astrology', transits: 'astrology', synastry: 'astrology', vedic: 'astrology', bazi: 'astrology', zoroastrian: 'astrology',
+    tarot: 'tarot', enneagram: 'enneagram', goldendawn: 'syntheses', humandesign: 'syntheses', genekeys: 'syntheses'};
+  const lastIn = {astrology: 'tropical', tarot: 'tarot', enneagram: 'enneagram', syntheses: 'humandesign'};
   function showView(v){
+    if (v === 'synthesis') v = 'humandesign';            // the old Synthesis placeholder, in links made before
     state.view = VIEWS.includes(v) ? v : 'tropical';
-    const western = WESTERN.includes(state.view);       // these three share Tropical's place in the main line
+    const group = GROUP[state.view]; lastIn[group] = state.view;
+    const western = WESTERN.includes(state.view);       // these three share Tropical's place in the Astrology row
     $('western').hidden = !western;
+    document.querySelectorAll('.chart-line [data-group]').forEach(b => b.setAttribute('aria-selected', b.dataset.group === group));
+    document.querySelectorAll('.results .tabs[data-group]').forEach(t => { t.hidden = t.dataset.group !== group; });
     document.querySelectorAll('.tabs [role="tab"]').forEach(b => b.setAttribute('aria-selected',
       b.dataset.view === (western && !b.closest('.subtabs') ? 'tropical' : state.view)));
     VIEWS.forEach(k => { $('view-' + k).hidden = k !== state.view; });
     // the wording stays the same; the link opens the fundamentals on the tab for the system you're viewing
     const LEARN = {tropical: ['tropical', 'tropical astrology'], transits: ['tropical', 'tropical astrology'], synastry: ['tropical', 'tropical astrology'], vedic: ['vedic', 'Vedic astrology'], bazi: ['bazi', 'Chinese astrology'],
       tarot: ['tropical', 'tropical astrology'], humandesign: ['tropical', 'tropical astrology'], enneagram: ['tropical', 'tropical astrology'],
-      synthesis: ['tropical', 'tropical, Vedic and Chinese astrology']}[state.view];
+      zoroastrian: ['tropical', 'tropical astrology'], goldendawn: ['tropical', 'tropical astrology'], genekeys: ['tropical', 'tropical astrology']}[state.view];
     $('learnLink').href = 'astrology-basics.html#' + LEARN[0];
   }
   document.querySelectorAll('.tabs [role="tab"]').forEach(b => b.addEventListener('click', () => { showView(b.dataset.view); saveUrl(); }));
+  document.querySelectorAll('.chart-line [data-group]').forEach(b => b.addEventListener('click', () => { showView(lastIn[b.dataset.group]); saveUrl(); }));
   /* ---------- orb dials: each sets the orb for a conjunction, and the other aspects follow in proportion ---------- */
   const ORB_DEFAULT = {...state.orbs};
   const showOrb = (k, count) => { $('orb-' + k).textContent = `${state.orbs[k]}° · ${count} aspect${count === 1 ? '' : 's'}`; document.querySelector(`[data-orb="${k}"]`).value = state.orbs[k]; };
