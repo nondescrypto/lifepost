@@ -1518,10 +1518,31 @@
     })(0);
 
     var qMax=0, sy=scrollY;                                      // the furthest q reached; the smoothed scroll position
+    /* The break (crack, shatter, dust falling onto the line as seeds: q .22-.40)
+       is not tied to the scroll. Reaching q .22 sets it off, and from then it
+       plays on a clock: at a standard pace, or as fast as you are scrolling if
+       that is faster, so a quick flick gets a quick break. B is how far it has
+       got, in the same units as q. */
+    var B=0, bOn=false, vel=0, prevQ=null, prevT=0, lastB=0;
+    var B0=.22, B1=.40, B_SLOW=(B1-B0)/2400, B_FAST=(B1-B0)/600;  // q per ms: 2.4s by default, never quicker than 0.6s
+    function breakStep(t){
+      var dt=lastB?Math.min(64,t-lastB):16; lastB=t;
+      B=Math.min(B1,B+clamp(vel,B_SLOW,B_FAST)*dt);
+      update();
+      if(B<B1) requestAnimationFrame(breakStep);
+    }
     function update(){
       var y=sy, H=G.H||innerHeight, jTop=journey.offsetTop, jH=journey.offsetHeight;
       var pre=clamp(y/Math.max(1,jTop),0,1), qLive=clamp((y-jTop)/Math.max(1,jH-H),0,1);
       qMax=Math.max(qMax,qLive); var q=qMax;
+      // how fast you are scrolling forward (q per ms), sampled about once a frame
+      var now=performance.now();
+      if(now-prevT>=12){ if(prevQ!==null) vel=vel*.7+Math.max(0,(qLive-prevQ)/(now-prevT))*.3; prevQ=qLive; prevT=now; }
+      if(!bOn){
+        if(q>=B1){ B=B1; bOn=true; }                               // arrived already past it (a reload, a jump)
+        else if(q>=B0){ B=B0; bOn=true; lastB=0; requestAnimationFrame(breakStep); }
+        else B=q;
+      }
 
       // settled: the view pans through the three panels (V is how far down it looks)
       // The Self panel is a screen above the line but the globe only P below it, so once
@@ -1534,9 +1555,9 @@
       // the crystal: from the hero to the middle of the screen. Once it has
       // shattered it is gone from the journey, and the hero keeps its own;
       // when the journey has settled it sits whole in its panel above the line.
-      var whole=q<.335, away=y>2&&whole;
+      var whole=B<.335, away=y>2&&whole;
       art&&art.classList.toggle('crystal-away',away);
-      travOn(settled||(away&&q<.41));
+      travOn(settled||(y>2&&B<B1));                                // the dust is still falling after the crystal has gone
       if(settled){
         var sTop=scrollY<jTop?jTop-scrollY:Math.min(0,jTop+jH-H-scrollY);   // the stage's top on screen, once unpinned
         G.cy=G.crystalY-S-V+sTop; G.cr={x:G.cx,y:G.cy,s:G.cs,e:1,live:false};
@@ -1549,14 +1570,14 @@
         place();
       }
       // ...cracks, and shatters into dust that falls onto the line
-      tcrack.style.strokeDashoffset=1-seg(q,.22,.29);
-      var sh=settled?0:seg(q,.29,.335), dirs=[[1,-5,-14],[-7,4,-26],[7,5,24]];
+      tcrack.style.strokeDashoffset=1-seg(B,.22,.29);
+      var sh=settled?0:seg(B,.29,.335), dirs=[[1,-5,-14],[-7,4,-26],[7,5,24]];
       [].forEach.call(shards,function(s,i){var d=dirs[i];
         s.setAttribute('transform','translate('+f1(d[0]*sh*2)+' '+f1(d[1]*sh*2+sh*sh*14)+') rotate('+f1(d[2]*sh)+')');
         s.style.opacity=1-sh});
       tfacets.style.opacity=.55*(1-sh); tcrack.style.opacity=settled?0:1-sh;
       motes.forEach(function(m){
-        var p=seg(q,.29+m.d,.365+m.d);
+        var p=seg(B,.29+m.d,.365+m.d);
         if(p<=0||p>=1){m.el.setAttribute('opacity',0);return}
         var sx=G.cx+m.ox*G.cs*.6, sy=(G.cy||G.crystalHigh)+m.oy*G.cs*.6, mx=(sx+m.tx)/2, my=Math.min(sy,m.ty)-m.arc, u=1-p;
         m.el.setAttribute('cx',f1(u*u*sx+2*u*p*mx+p*p*m.tx)); m.el.setAttribute('cy',f1(u*u*sy+2*u*p*my+p*p*m.ty));
@@ -1564,9 +1585,10 @@
       });
       // the line, the seeds, and what grows from them
       var lp=ease(seg(q,.18,.27)); line.style.strokeDashoffset=1-lp; line.style.opacity=lp>0?'':0;
-      var so=(seg(q,.34,.38)*(1-seg(q,.41,.45))).toFixed(2);
+      var so=(seg(B,.34,.38)*(1-seg(q,.41,.45))).toFixed(2);
       seeds.forEach(function(s){s.setAttribute('opacity',so)});
-      plants.classList.toggle('g2',q>=.38); plants.classList.toggle('g3',q>=.41); plants.classList.toggle('g4',q>=.44); plants.classList.toggle('g5',q>=.48);
+      var qp=B<B1?Math.min(q,B):q;                                  // nothing sprouts before its seed has landed
+      plants.classList.toggle('g2',qp>=.38); plants.classList.toggle('g3',qp>=.41); plants.classList.toggle('g4',qp>=.44); plants.classList.toggle('g5',qp>=.48);
       // roots hang down from the plants; then they bend and coil round into a
       // ball; the strands holding it snap away and it drops free; it gathers
       // dirt, becomes a globe, and turns
