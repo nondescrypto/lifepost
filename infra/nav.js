@@ -229,7 +229,7 @@ body.has-nav:not(.nav-home){padding-top:56px}\
     var top = document.createElement('span');
     top.className = 'sn-moon-top'; top.setAttribute('role', 'img');
     top.setAttribute('aria-label', 'The Moon: ' + name); top.title = name + '. ' + age;
-    top.innerHTML = svg('22');
+    top.innerHTML = svg('33.75');                           // its circle (r 8 of 20) is 27px across: the bar mark's first ring (r 13.5)
     bar.appendChild(top);
     var css = document.createElement('style');
     css.textContent = '.sn-moon{display:inline-flex;align-items:center;gap:.6em;margin:0 0 0 auto;font-size:.82rem;letter-spacing:.04em;line-height:1;text-align:right}' +
