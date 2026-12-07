@@ -20,6 +20,8 @@
   .samkhya .dash{stroke-dasharray:4 4}
   .samkhya .rays line{stroke:var(--accent);stroke-width:1.2;opacity:.6}
   .samkhya .seed,.samkhya .start,.samkhya .arr{fill:var(--accent)}
+  .samkhya .petal{fill:var(--panel);stroke:var(--accent);stroke-width:1.3;stroke-linejoin:round}
+  .samkhya .petal.back{fill:#111113;stroke-opacity:.7}
   .samkhya marker path{fill:var(--accent)}
   .samkhya text{text-anchor:middle;fill:var(--paper)}
   .samkhya .name{font-size:17px;fill:var(--accent)}
@@ -100,17 +102,17 @@
         <text class="name" x="180" y="62">Purusha</text><text class="sub" x="180" y="82">the witness</text>
         <text class="name" x="420" y="62">Prakruti</text><text class="sub" x="420" y="82">the creator</text>
         <!-- Mahad: cosmic intellect, drawn as light -->
-        <g class="rays"><line x1="338.0" y1="178.0" x2="348.0" y2="178.0"/><line x1="332.9" y1="197.0" x2="341.6" y2="202.0"/><line x1="319.0" y1="210.9" x2="324.0" y2="219.6"/><line x1="300.0" y1="216.0" x2="300.0" y2="226.0"/><line x1="281.0" y1="210.9" x2="276.0" y2="219.6"/><line x1="267.1" y1="197.0" x2="258.4" y2="202.0"/><line x1="262.0" y1="178.0" x2="252.0" y2="178.0"/><line x1="267.1" y1="159.0" x2="258.4" y2="154.0"/><line x1="281.0" y1="145.1" x2="276.0" y2="136.4"/><line x1="300.0" y1="140.0" x2="300.0" y2="130.0"/><line x1="319.0" y1="145.1" x2="324.0" y2="136.4"/><line x1="332.9" y1="159.0" x2="341.6" y2="154.0"/></g>
-        <circle class="node" cx="300" cy="178" r="34"/><text class="name" x="300" y="184">Mahad</text>
-        <text class="side" x="356" y="174">Cosmic Intellect</text><text class="side dim" x="356" y="192">Buddhi</text>
+        <g class="lotus"><path class="petal back" d="M300.0,214.0 C284.4,201.5 264.6,210.8 256.7,221.6 C267.8,229.1 289.6,231.1 300.0,214.0 Z"/><path class="petal back" d="M300.0,214.0 C310.4,231.1 332.2,229.1 343.3,221.6 C335.4,210.8 315.6,201.5 300.0,214.0 Z"/><path class="petal back" d="M300.0,214.0 C291.0,191.4 263.0,186.0 247.0,190.4 C254.4,205.2 277.2,222.5 300.0,214.0 Z"/><path class="petal back" d="M300.0,214.0 C322.8,222.5 345.6,205.2 353.0,190.4 C337.0,186.0 309.0,191.4 300.0,214.0 Z"/><path class="petal" d="M300.0,214.0 C303.2,186.5 278.7,162.5 260.9,156.0 C260.2,175.0 273.3,206.7 300.0,214.0 Z"/><path class="petal" d="M300.0,214.0 C326.7,206.7 339.8,175.0 339.1,156.0 C321.3,162.5 296.8,186.5 300.0,214.0 Z"/><path class="petal" d="M300.0,214.0 C319.0,190.0 311.8,151.6 300.0,134.0 C288.2,151.6 281.0,190.0 300.0,214.0 Z"/><path class="flowl" d="M262,216 Q300,226 338,216"/></g>
+        <text class="name end" x="236" y="186">Mahad</text>
+        <text class="side" x="366" y="174">Cosmic Intellect</text><text class="side dim" x="366" y="192">Buddhi</text>
         <!-- Ahamkar: the point of "I am" -->
-        <line class="flowl" x1="300" y1="226" x2="300" y2="256" marker-end="url(#sk-a)"/>
-        <circle class="node" cx="300" cy="284" r="24"/><circle class="seed" cx="300" cy="284" r="4"/>
+        <line class="flowl" x1="300" y1="226" x2="300" y2="252" marker-end="url(#sk-a)"/>
+        <g class="lotus"><path class="petal back" d="M300.0,306.0 C307.1,290.9 297.5,272.6 288.4,265.6 C284.4,276.4 286.0,296.9 300.0,306.0 Z"/><path class="petal back" d="M300.0,306.0 C314.0,296.9 315.6,276.4 311.6,265.6 C302.5,272.6 292.9,290.9 300.0,306.0 Z"/><path class="petal" d="M300.0,306.0 C313.0,291.6 308.1,268.6 300.0,258.0 C291.9,268.6 287.0,291.6 300.0,306.0 Z"/><path class="flowl" d="M300,306 L300,316"/><path class="flowl" d="M300,316 Q288,312 282,306 M300,316 Q312,312 318,306"/></g>
         <text class="name end" x="262" y="290">Ahamkar</text>
         <text class="side" x="338" y="280">Ego</text><text class="side dim" x="338" y="298">the sense of &ldquo;I am&rdquo;</text>
         <!-- the three gunas -->
-        <path class="flowl dash" d="M292,308 Q220,336 150,354" marker-end="url(#sk-a)"/>
-        <path class="flowl dash" d="M308,308 Q380,336 450,354" marker-end="url(#sk-a)"/>
+        <path class="flowl dash" d="M294,320 Q220,340 150,356" marker-end="url(#sk-a)"/>
+        <path class="flowl dash" d="M306,320 Q380,340 450,356" marker-end="url(#sk-a)"/>
         <circle class="satva" cx="120" cy="392" r="34"/><circle class="satva in" cx="120" cy="392" r="29"/>
         <text class="name" x="120" y="398">Satva</text>
         <g class="rajas"><path d="M306.9,352.6 A40,40 0 0 1 340.0,392.0" marker-end="url(#sk-a)"/><path d="M330.6,417.7 A40,40 0 0 1 280.0,426.6" marker-end="url(#sk-a)"/><path d="M262.4,405.7 A40,40 0 0 1 280.0,357.4" marker-end="url(#sk-a)"/></g><text class="name" x="300" y="398">Rajas</text>
