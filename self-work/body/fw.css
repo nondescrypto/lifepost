@@ -26,7 +26,7 @@
 .fw-extra[hidden]{display:none}
 .orb-row{display:flex;align-items:center;justify-content:center;gap:clamp(12px,4vw,44px)}
 .orb-row h1{margin:0}
-.orb{flex:none;width:clamp(70px,11vw,104px);aspect-ratio:1;padding:0;background:none;border:0;color:var(--accent);cursor:pointer;opacity:.7;transition:opacity .2s}
+.orb{flex:none;width:clamp(70px,11vw,104px);aspect-ratio:1;padding:0;background:none;border:0;color:var(--accent);cursor:pointer}
 .orb svg{display:block;width:100%;height:100%;overflow:visible}
 .orb circle{fill:var(--accent);stroke:var(--accent);stroke-width:1.2;transition:fill .3s,filter .3s}
 .orb text{fill:currentColor;font-family:var(--sans);font-size:9.5px;letter-spacing:.24em;text-transform:uppercase}
