@@ -1306,21 +1306,25 @@
     // the seedlings and the oak (drawn in units of k px, flat shapes like the hero's art)
     var PETALS=[['#9b6bd6','#f2d27a'],['#d9534f','#f2d27a'],['#4f8fe0','#f2d27a'],['#f2c94c','#8a5a2b']];
     var LEAF='M0,0 Q5.4,-4.8 12,0 Q5.4,4.8 0,0 Z';
-    var GONE={0:1, 1:1, 2:1, 4:1};                                 // (0 stood in front of the hut)
+    var GONE={0:1, 1:1, 2:1, 4:1};
+    var HUT_X=-44, HUT_SC=1.95;                                      // the hut's centre (in the plants' units, from the banyan) and size                                 // (0 stood in front of the hut)
     function buildPlants(tg, r){
       plants.textContent=''; var k=G.k;
       hut(tg[tg.length-1]);                                          // first, so everything else stands in front of it
+      // the 3rd aerial trunk from the left goes on this layer, under the nettles; the rest stand in front of them
+      var tb0=tg[tg.length-1], trBack=mk('g',{transform:'translate('+f1(tb0[0])+' '+f1(tb0[1])+') scale('+k.toFixed(3)+')'},plants);
+      var r2=rng(11);
+      nettlePatch();
       // tg runs out from the centre, alternating left and right (0 -38, 1 +38, 2 -67, 3 +67 ...).
       // 8 (far left) is a clump of nettles; 6 (2nd from the left) a zucchini vine; 5 and 3 (3rd and 4th from the right) are
       // berry bushes; 0, 1, 2 and 4 grow nothing (GONE, which the roots below skip too)
-      var r2=rng(11), glory=null, bushes=[];
+      var glory=null, bushes=[];
       tg.slice(0,-1).forEach(function(p,i){
         var h=17+r()*9, lean=(r()-.5)*3, pc=PETALS[i%4], dl=(r()*.35).toFixed(2)+'s';
-        if(GONE[i]) return;
+        if(GONE[i]||i===8) return;                                   // (8's place is in the nettle patch)
         if(i===6){ glory=p; return; }
         if(i===3||i===5){ bushes.push(p); return; }
         var g=mk('g',{transform:'translate('+f1(p[0])+' '+f1(p[1])+') scale('+k.toFixed(3)+')'},plants);
-        if(i===8){ nettles(g); return; }
         mk('path',{class:'pl-stem',pathLength:1,d:'M0,0 C'+f1(lean*.3)+','+f1(-h*.35)+' '+f1(lean)+','+f1(-h*.7)+' '+f1(lean)+','+f1(-h),
           style:'transition-delay:'+dl},g);
         [[-148,'left'],[-32,'right']].forEach(function(a){
@@ -1332,31 +1336,39 @@
         for(var j=0;j<5;j++) mk('ellipse',{class:'petal',cx:0,cy:-3.4,rx:2.5,ry:3.6,transform:'rotate('+(j*72)+')'},bl);
         mk('circle',{class:'heart',r:1.8},bl);
       });
-      // stinging nettles: a clump of upright stems with paired, toothed, pointed
-      // leaves, and drooping green flower tassels at some of the joints
-      function nettles(g){
-        var n=mk('g',{class:'pl-bush'},g);
+      // Stinging nettles: a patch across the whole left of the ground, from the
+      // end of the line to the hut's wall. Upright stems of uneven height with
+      // paired, toothed, pointed leaves and drooping green flower tassels. They
+      // stand behind every trunk except the 3rd from the left (drawn on trBack,
+      // under them), and grow up in a wave from the left.
+      function nettlePatch(){
+        var base=tg[tg.length-1], xL=base[0]-166*k, xR=base[0]-(HUT_X*-1+13*HUT_SC)*k;
         function leaf(L,W){                                         // pointing along +x, its edge toothed
           var up=[], lo=[];
           for(var i=1;i<10;i++){var t=i/10, wt=W*Math.sin(Math.PI*Math.pow(t,.75))*(1-t*.2), th=i>1&&i<9?(i%2?1.15:.9):1;
             up.push(f1(t*L)+','+f1(-wt*th)); lo.unshift(f1(t*L)+','+f1(wt*th));}
           return 'M0,0 L'+up.join(' L')+' L'+f1(L)+',0 L'+lo.join(' L')+' Z';
         }
-        [[-6,17],[-3,23],[0,20],[3.2,25],[6.2,16]].forEach(function(st,si){
-          var x=st[0]+(r2()-.5), h=st[1]+r2()*3, lean=(r2()-.5)*2.4;
-          mk('path',{d:'M'+f1(x)+',0 Q'+f1(x+lean*.3)+','+f1(-h*.5)+' '+f1(x+lean)+','+f1(-h),fill:'none',stroke:'#4f7040','stroke-width':.6,'stroke-linecap':'round'},n);
+        var N=Math.max(8,Math.round((xR-xL)/(3.2*k)));
+        for(var si=0;si<N;si++){
+          var u=si/(N-1), px=lerp(xL,xR,u)+(r2()-.5)*1.6*k, py=onLine(px)[1];
+          var edge=Math.min(1,u/.12,(1-u)/.08);                     // shorter at the two ends of the patch
+          var h=(11+r2()*11+6*Math.sin(u*9.4+1.3))*(.6+.4*edge), lean=(r2()-.5)*2.4;
+          var n=mk('g',{class:'pl-bush',style:'transition-delay:'+(u*1.4).toFixed(2)+'s'},
+            mk('g',{transform:'translate('+f1(px)+' '+f1(py)+') scale('+k.toFixed(3)+')'},plants));
+          mk('path',{d:'M0,0 Q'+f1(lean*.3)+','+f1(-h*.5)+' '+f1(lean)+','+f1(-h),fill:'none',stroke:'#4f7040','stroke-width':.6,'stroke-linecap':'round'},n);
           for(var y=3+si%2*1.5, j=0; y<h-1.5; y+=3.4, j++){
-            var t=y/h, nx=x+lean*t*t, L=5.2-t*2.8, W=L*.42, a=(j%2?62:48);
+            var t=y/h, nx=lean*t*t, L=5.2-t*2.8, W=L*.42, a=(j%2?62:48);
             [-1,1].forEach(function(sd){
-              mk('path',{d:leaf(L,W),fill:j%2?'#557a45':'#4b6e3d',transform:'translate('+f1(nx)+' '+f1(-y)+') rotate('+(sd<0?180+a:-a)+')'},n);
+              mk('path',{d:leaf(L,W),fill:(j+si)%2?'#557a45':'#4b6e3d',transform:'translate('+f1(nx)+' '+f1(-y)+') rotate('+(sd<0?180+a:-a)+')'},n);
             });
-            if(j%2&&t<.7) [-1,1].forEach(function(sd){                 // the tassels
+            if(j%2&&t<.7&&si%3) [-1,1].forEach(function(sd){            // the tassels, on some
               mk('path',{d:'M'+f1(nx)+','+f1(-y)+' q'+f1(sd*1.6)+',.4 '+f1(sd*2.2)+','+f1(3+r2()),
                 fill:'none',stroke:'#9fb57e','stroke-width':.45,'stroke-dasharray':'.45 .3','stroke-linecap':'round'},n);
             });
           }
-          mk('path',{d:leaf(2.6,1.1),fill:'#5f8a4e',transform:'translate('+f1(x+lean)+' '+f1(-h)+') rotate(-90)'},n);   // the tip
-        });
+          mk('path',{d:leaf(2.6,1.1),fill:'#5f8a4e',transform:'translate('+f1(lean)+' '+f1(-h)+') rotate(-90)'},n);   // the tip
+        }
       }
       // a low bush, dense and rounded, hung with red berries; drawn last, in front
       // of the banyan's aerial roots
@@ -1405,7 +1417,7 @@
         if(pillar) G.pillars.push(pe={i:i, x:base[0]+(ax+sway*.3)*k, y:onLine(base[0]+(ax+sway*.3)*k)[1], w:pw});
         // where the ground is under this one: the line arches, so each trunk has its own foot
         var foot=(onLine(base[0]+(ax+sway*.3)*k)[1]-base[1])/k;
-        var ag=mk('g',{class:'pl-aerial',style:'transition-delay:'+(2+r()*.8).toFixed(2)+'s'},tr);
+        var ag=mk('g',{class:'pl-aerial',style:'transition-delay:'+(2+r()*.8).toFixed(2)+'s'},i===2?trBack:tr);
         var Lp=[], Rp=[], C=[];
         for(var j=0;j<=16;j++){                                     // a tapering trunk, thickest where it meets the ground
           var t=j/16, u=1-t, x=u*u*u*ax+3*u*u*t*(ax+sway)+3*u*t*t*(ax-sway)+t*t*t*(ax+sway*.3), yy=lerp(top,foot,t);
@@ -1472,7 +1484,7 @@
     // warm from inside with two people moving in it, its light spilling out
     // onto the ground. Paler than the plants and behind them, so it sits back.
     function hut(base){
-      var k=G.k, x=base[0]-44*k, y=onLine(x)[1]-1.5*k, sc=k*1.95;
+      var k=G.k, x=base[0]+HUT_X*k, y=onLine(x)[1]-1.5*k, sc=k*HUT_SC;
       var defs=mk('defs',{},plants);
       var gl=mk('radialGradient',{id:'hut-glow'},defs);
       mk('stop',{offset:0,'stop-color':'#ffd98a','stop-opacity':.75},gl); mk('stop',{offset:1,'stop-color':'#ffb347','stop-opacity':0},gl);
