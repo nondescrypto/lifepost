@@ -31,7 +31,7 @@
       {name: 'Exchange', href: 'net-work/exchange.html', items: [['Money', 'net-work/money.html'], ['Markets', 'net-work/markets.html'], ['Circular economy', 'net-work/circular-economy.html'], ['Post-money', 'net-work/post-money.html']]}
     ]}
   ];
-  var EXTRA = [['Writing', 'index.html#writing'], ['Consult', 'consult.html']];
+  var EXTRA = [['Writing', 'index.html#writing'], ['Connect', 'consult.html']];
 
   var esc = function (s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;'); };
   var here = location.pathname.replace(/\/index\.html$/, '/');
