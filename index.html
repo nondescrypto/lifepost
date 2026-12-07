@@ -1011,7 +1011,7 @@
        (Self Work), shatters into seeds that flower on a line (Ground Work),
        whose roots braid down into a ball that becomes a globe (Net Work).
        The scene is pinned while you scroll through it; scrolling back up
-       plays it in reverse. -->
+       only moves the view: what has grown stays grown. -->
   <section class="journey" id="the-work" aria-label="The work">
     <div class="stage">
       <svg class="scene" id="scene" aria-hidden="true">
@@ -1203,7 +1203,10 @@
        q .80-.84   the strands holding it snap and pull back up; it drops free
        q .80-.87   it gathers dirt
        q .84-.94   and becomes a globe, which keeps slowly turning   Net Work
-     q runs 0-1 through the pinned part of the section. */
+     q runs 0-1 through the pinned part of the section. Nothing plays
+     backwards: what has been made is drawn from the furthest q reached
+     (qMax), and scrolling back up only pans the view and changes the words.
+     The scene follows a smoothed scroll position, so wheel steps glide. */
   (function(){
     var journey=document.getElementById('the-work');
     if(!journey) return;
@@ -1497,18 +1500,21 @@
       last=spinning?t:0; requestAnimationFrame(spin);
     })(0);
 
+    var qMax=0, sy=scrollY;                                      // the furthest q reached; the smoothed scroll position
     function update(){
-      var y=scrollY, H=innerHeight, jTop=journey.offsetTop, jH=journey.offsetHeight;
-      var pre=clamp(y/Math.max(1,jTop),0,1), q=clamp((y-jTop)/Math.max(1,jH-H),0,1);
+      var y=sy, H=innerHeight, jTop=journey.offsetTop, jH=journey.offsetHeight;
+      var pre=clamp(y/Math.max(1,jTop),0,1), qLive=clamp((y-jTop)/Math.max(1,jH-H),0,1);
+      qMax=Math.max(qMax,qLive); var q=qMax;
 
-      // the crystal: from the hero to the middle of the screen
-      var away=y>2;
+      // the crystal: from the hero to the middle of the screen. Once it has
+      // shattered it is gone from the journey, and the hero keeps its own.
+      var whole=q<.335, away=y>2&&whole;
       art&&art.classList.toggle('crystal-away',away);
       trav.classList.toggle('on',away&&q<.41);
       if(heroPrism){
-        var b=heroPrism.getBoundingClientRect(), e=ease(seg(pre,0,.9));
+        var b=heroPrism.getBoundingClientRect(), off=scrollY-y, e=ease(seg(pre,0,.9));   // off: where the page is vs the smoothed view
         var restY=lerp(G.crystalY,G.crystalHigh,ease(seg(q,.15,.25)));     // it rises as the line is drawn beneath it
-        var x=lerp(b.left+b.width/2,G.cx,e), cy=lerp(b.top+b.height/2,restY,e), sc=lerp(b.height/44,G.cs,e);
+        var x=lerp(b.left+b.width/2,G.cx,e), cy=lerp(b.top+off+b.height/2,restY,e), sc=lerp(b.height/44,G.cs,e);
         G.cy=cy; G.cr={x:x,y:cy,s:sc,e:e,live:q<.22};
         place();
       }
@@ -1559,7 +1565,7 @@
           l.el.setAttribute('opacity',(inStalk?1:cv).toFixed(2));
         });
       });
-      pan.setAttribute('transform','translate(0 '+f1(-G.P*ease(seg(q,.6,.82)))+')');
+      pan.setAttribute('transform','translate(0 '+f1(-G.P*ease(seg(qLive,.6,.82)))+')');   // the view: follows you both ways
       globeG.setAttribute('transform','translate(0 '+f1(drop)+')');
       var g=ease(seg(q,.84,.94));
       spinning=q>.79;
@@ -1567,9 +1573,9 @@
       dirt.forEach(function(d){d.el.setAttribute('opacity',(seg(q,.8+d.d,.85+d.d)*(1-g)).toFixed(2))});
       ocean.setAttribute('opacity',(.32*g).toFixed(2)); grat.setAttribute('opacity',(.6*g).toFixed(2)); lands.setAttribute('opacity',(.85*g).toFixed(2));
       // the words
-      ch.self.classList.toggle('on',pre>.75&&q<.17);
-      ch.ground.classList.toggle('on',q>.4&&q<.6);
-      ch.world.classList.toggle('on',q>.88);
+      ch.self.classList.toggle('on',pre>.75&&qLive<.17);
+      ch.ground.classList.toggle('on',qLive>.4&&qLive<.6);
+      ch.world.classList.toggle('on',qLive>.88);
     }
 
     /* The crystal on the move keeps the hero's rhythm: it bobs on the same
@@ -1619,11 +1625,18 @@
       requestAnimationFrame(tick);
     })();
 
-    var queued=false;
-    function onScroll(){ if(!queued){queued=true;requestAnimationFrame(function(){queued=false;update()})} }
+    // the scene glides after the scroll position rather than jumping with each wheel step
+    var still=matchMedia('(prefers-reduced-motion: reduce)'), gliding=false, lastT=0;
+    function glide(t){
+      var dt=lastT?Math.min(64,t-lastT):16, d=scrollY-sy; lastT=t;
+      sy=(still.matches||Math.abs(d)<.4)?scrollY:sy+d*(1-Math.exp(-dt/120));
+      update();
+      if(sy!==scrollY) requestAnimationFrame(glide); else gliding=false;
+    }
+    function onScroll(){ if(!gliding){gliding=true;lastT=0;requestAnimationFrame(glide)} }
     var rt;
     addEventListener('scroll',onScroll,{passive:true});
-    addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){layout();update()},120)});
+    addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){sy=scrollY;layout();update()},120)});
     layout(); update();
   })();
 </script>
