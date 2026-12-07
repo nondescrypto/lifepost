@@ -1291,16 +1291,19 @@
     // the seedlings and the oak (drawn in units of k px, flat shapes like the hero's art)
     var PETALS=[['#9b6bd6','#f2d27a'],['#d9534f','#f2d27a'],['#4f8fe0','#f2d27a'],['#f2c94c','#8a5a2b']];
     var LEAF='M0,0 Q5.4,-4.8 12,0 Q5.4,4.8 0,0 Z';
+    var GONE={1:1, 2:1, 4:1};
     function buildPlants(tg, r){
       plants.textContent=''; var k=G.k;
-      // tg runs out from the centre, alternating left and right (0 -38, 1 +38, 2 -67, 3 +67 ...):
-      // 6 is the 2nd flower from the left, 5 and 3 the 3rd and 4th from the right
-      var r2=rng(11), glory=null;
+      // tg runs out from the centre, alternating left and right (0 -38, 1 +38, 2 -67, 3 +67 ...).
+      // 6 (2nd from the left) is a morning glory; 5 and 3 (3rd and 4th from the right) are
+      // berry bushes; 1, 2 and 4 grow nothing (GONE, which the roots below skip too)
+      var r2=rng(11), glory=null, bushes=[];
       tg.slice(0,-1).forEach(function(p,i){
         var h=17+r()*9, lean=(r()-.5)*3, pc=PETALS[i%4], dl=(r()*.35).toFixed(2)+'s';
+        if(GONE[i]) return;
         if(i===6){ glory=p; return; }
+        if(i===3||i===5){ bushes.push(p); return; }
         var g=mk('g',{transform:'translate('+f1(p[0])+' '+f1(p[1])+') scale('+k.toFixed(3)+')'},plants);
-        if(i===3||i===5){ bush(g); return; }
         mk('path',{class:'pl-stem',pathLength:1,d:'M0,0 C'+f1(lean*.3)+','+f1(-h*.35)+' '+f1(lean)+','+f1(-h*.7)+' '+f1(lean)+','+f1(-h),
           style:'transition-delay:'+dl},g);
         [[-148,'left'],[-32,'right']].forEach(function(a){
@@ -1312,17 +1315,21 @@
         for(var j=0;j<5;j++) mk('ellipse',{class:'petal',cx:0,cy:-3.4,rx:2.5,ry:3.6,transform:'rotate('+(j*72)+')'},bl);
         mk('circle',{class:'heart',r:1.8},bl);
       });
-      // a low bush, dense and rounded, hung with red berries
-      function bush(g){
+      // a low bush, dense and rounded, hung with red berries; drawn last, in front
+      // of the banyan's aerial roots
+      function bush(p){
+        var g=mk('g',{transform:'translate('+f1(p[0])+' '+f1(p[1])+') scale('+(k*1.5).toFixed(3)+')'},plants);
         var b=mk('g',{class:'pl-bush'},g), greens=['#4f6b44','#5d7a4f','#6a8a5a','#78995f'];
-        [[-9,-2,3.2,0],[9,-2,3.2,0],[-6.5,-4.5,4.4,1],[6.5,-4.5,4.4,1],[0,-4.5,5.2,1],[-3.5,-9,4.6,2],[3.5,-9.5,4.6,2],[0,-13,4,3]].forEach(function(l){
+        var CL=[[-9,-2,3.2,0],[9,-2,3.2,0],[-6.5,-4.5,4.4,1],[6.5,-4.5,4.4,1],[0,-4.5,5.2,1],[-3.5,-9,4.6,2],[3.5,-9.5,4.6,2],[0,-13,4,3]];
+        CL.forEach(function(l){
           mk('circle',{cx:l[0],cy:l[1],r:l[2],fill:greens[l[3]]},b);
           for(var j=0;j<3;j++){var la=r2()*6.28, ld=Math.sqrt(r2())*l[2]*.7;
             mk('path',{d:LEAF,fill:greens[Math.min(3,l[3]+1)],opacity:.8,
               transform:'translate('+f1(l[0]+Math.cos(la)*ld)+' '+f1(l[1]+Math.sin(la)*ld)+') rotate('+f1(r2()*360)+') scale(.3)'},b);}
         });
-        for(var j=0;j<11;j++){                                       // the berries, on the outer face of the bush
-          var ba=Math.PI*(1.05+r2()*.9), bd=5+r2()*7, bx=Math.cos(ba)*bd*1.25, by=-6+Math.sin(ba)*bd*.75+r2()*3;
+        for(var j=0;j<11;j++){                                       // the berries: each well inside one of the clumps
+          var cl=CL[2+Math.floor(r2()*(CL.length-2))], ba=r2()*6.28, bd=Math.sqrt(r2())*(cl[2]-1.6);
+          var bx=cl[0]+Math.cos(ba)*bd, by=cl[1]+Math.sin(ba)*bd;
           var bg=mk('g',{class:'pl-berry',style:'transition-delay:'+(j*.09).toFixed(2)+'s'},mk('g',{transform:'translate('+f1(bx)+' '+f1(by)+')'},g));
           mk('circle',{r:1,fill:'#b3263a'},bg); mk('circle',{cx:-.32,cy:-.32,r:.32,fill:'#f2b5bd'},bg);
         }
@@ -1397,7 +1404,11 @@
           p.push(f1(Math.cos(t)*rr)+','+f1(Math.sin(t)*rr))}
         return 'M'+p.join(' L')+' Z';
       }
-      if(glory) morningGlory(glory);
+      // the climbers: the morning glory from its seed up the nearest trunk on the
+      // left, and clematis up the two outermost trunks on the right
+      if(glory) climber(glory, nearest(glory[0]), 'glory');
+      var right=(G.pillars||[]).slice(-2);
+      right.forEach(function(P,n){ climber(null, P, 'clematis', n); });
       lobes.forEach(function(l,i){
         var h=Math.max(0,Math.min(1,(cyc-l[0])/dome)), shade=Math.min(4,Math.floor(h*4.2+r()*.8));
         // position on the outer group: the growing animation's CSS transform would override it on the inner one
@@ -1409,38 +1420,51 @@
             transform:'translate('+f1(Math.cos(la)*ld)+' '+f1(Math.sin(la)*ld)+') rotate('+f1(r()*360)+') scale('+(.32+r()*.18).toFixed(2)+')'},g);
         }
       });
+      bushes.forEach(bush);
     }
 
-    // the morning glory: from where its seed fell it runs along the ground to the
-    // nearest of the banyan's trunks and twines up it, with heart-shaped leaves
-    // and blue trumpet flowers
-    function morningGlory(F){
-      var k=G.k, P=(G.pillars||[]).reduce(function(a,b){return !a||Math.abs(b.x-F[0])<Math.abs(a.x-F[0])?b:a},null);
-      if(!P||!P.C) return;
-      var C=P.C, foot=C[16], pts=[], n, N=64, TOP=7;               // it climbs from the foot (C[16]) to C[TOP], about halfway up, below the crown
-      for(n=0;n<=6;n++){var t=n/6; pts.push([lerp(F[0],foot[0],t), lerp(F[1],foot[1],t)-Math.sin(Math.PI*t)*1.5*k]);}
+    // Climbers twine up the banyan's trunks. The morning glory runs along the
+    // ground from where its seed fell to the nearest trunk and twines up it, with
+    // heart-shaped leaves and blue trumpets. The clematis rises from a trunk's
+    // own foot with paired narrow leaves and pink-violet six-petalled stars.
+    function nearest(x){
+      return (G.pillars||[]).reduce(function(a,b){return !a||Math.abs(b.x-x)<Math.abs(a.x-x)?b:a},null);
+    }
+    function climber(F, P, kind, n){
+      var k=G.k; if(!P||!P.C) return;
+      var glory=kind==='glory', C=P.C, foot=C[16], pts=[], N=64, TOP=glory?7:6+(n||0);   // it climbs from the foot (C[16]) to C[TOP], below the crown
+      var turns=glory?4.5:3.5, ph0=glory?0:Math.PI*(.5+(n||0));
+      if(F) for(var m=0;m<=6;m++){var t=m/6; pts.push([lerp(F[0],foot[0],t), lerp(F[1],foot[1],t)-Math.sin(Math.PI*t)*1.5*k]);}
       var climb=[];
-      for(n=0;n<=N;n++){
-        var u=n/N, idx=16-u*(16-TOP), j=Math.floor(idx), f=idx-j, a=C[j], b=C[Math.min(16,j+1)];
+      for(var m=0;m<=N;m++){
+        var u=m/N, idx=16-u*(16-TOP), j=Math.floor(idx), f=idx-j, a=C[j], b=C[Math.min(16,j+1)];
         var cx=lerp(a[0],b[0],f), cy=lerp(a[1],b[1],f), tt=idx/16;
-        var half=P.w*(.55+.45*tt)*(1+1.4*Math.pow(Math.max(0,(tt-.8)/.2),2))/2*k, A=half+1.1*k, ph=u*4.5*Math.PI*2;
+        var half=P.w*(.55+.45*tt)*(1+1.4*Math.pow(Math.max(0,(tt-.8)/.2),2))/2*k, A=half+1.1*k, ph=ph0+u*turns*Math.PI*2;
         climb.push({x:cx+Math.sin(ph)*A, y:cy+Math.cos(ph)*.9*k, u:u, side:Math.cos(ph)>0?1:-1});
       }
       climb.forEach(function(c){pts.push([c.x,c.y])});
-      mk('path',{class:'pl-vine',pathLength:1,'stroke-width':f1(.75*k),d:'M'+pts.map(function(p){return f1(p[0])+','+f1(p[1])}).join(' L')},plants);
+      mk('path',{class:'pl-vine',pathLength:1,'stroke-width':f1((glory?.75:.6)*k),stroke:glory?'#6f9a5a':'#5f8a55',
+        d:'M'+pts.map(function(p){return f1(p[0])+','+f1(p[1])}).join(' L')},plants);
       var HEART='M0,1.7 C-2.7,-.3 -1.7,-2.7 0,-1.2 C1.7,-2.7 2.7,-.3 0,1.7 Z';
-      climb.forEach(function(c,n){
-        if(n%6===3){                                                 // a leaf
+      var BLOOMS=glory?[14,27,40,52,62]:[10,22,33,45,56,63];
+      climb.forEach(function(c,m){
+        if(m%(glory?6:5)===3){                                      // leaves
           var lg=mk('g',{class:'pl-vleaf',style:'transition-delay:'+(.3+c.u*2.4).toFixed(2)+'s'},
             mk('g',{transform:'translate('+f1(c.x+c.side*1.4*k)+' '+f1(c.y)+') rotate('+(c.side*70+180)+') scale('+(k*.95).toFixed(2)+')'},plants));
-          mk('path',{d:HEART,fill:'#6f9a5a'},lg);
+          if(glory) mk('path',{d:HEART,fill:'#6f9a5a'},lg);
+          else [-35,35].forEach(function(a){ mk('path',{d:LEAF,fill:'#5f8a55',transform:'rotate('+(a-90)+') scale(.33)'},lg); });
         }
-        if([14,27,40,52,62].indexOf(n)>=0){                         // a trumpet flower, opening once the vine has passed
+        if(BLOOMS.indexOf(m)>=0){                                    // flowers, opening once the vine has passed
           var bg=mk('g',{class:'pl-vbloom',style:'transition-delay:'+Math.max(0,c.u*2.4-1.1).toFixed(2)+'s'},
             mk('g',{transform:'translate('+f1(c.x-c.side*1.8*k)+' '+f1(c.y)+') scale('+k.toFixed(2)+')'},plants));
-          mk('circle',{r:2.5,fill:'#5d6fd6'},bg);
-          mk('path',{d:'M0,0 L0,-2.2 M0,0 L2.1,-.7 M0,0 L1.3,1.8 M0,0 L-1.3,1.8 M0,0 L-2.1,-.7',stroke:'#c9d2ff','stroke-width':.25,'stroke-linecap':'round'},bg);
-          mk('circle',{r:.85,fill:'#f4f1ea'},bg);
+          if(glory){
+            mk('circle',{r:2.5,fill:'#5d6fd6'},bg);
+            mk('path',{d:'M0,0 L0,-2.2 M0,0 L2.1,-.7 M0,0 L1.3,1.8 M0,0 L-1.3,1.8 M0,0 L-2.1,-.7',stroke:'#c9d2ff','stroke-width':.25,'stroke-linecap':'round'},bg);
+            mk('circle',{r:.85,fill:'#f4f1ea'},bg);
+          } else {
+            for(var q=0;q<6;q++) mk('ellipse',{cx:0,cy:-1.7,rx:.95,ry:1.9,fill:q%2?'#b46fc4':'#c785cf',transform:'rotate('+(q*60+15)+')'},bg);
+            mk('circle',{r:.7,fill:'#f2d27a'},bg);
+          }
         }
       });
     }
@@ -1487,7 +1511,7 @@
         }
         roots.push(rt);
       }
-      tg.slice(0,-1).forEach(function(p){ addRoot(p[0],p[1]+1,.35+r()*.25,1+r()*.9,1.1+r()*.5,false) });
+      tg.slice(0,-1).forEach(function(p,i){ if(!GONE[i]) addRoot(p[0],p[1]+1,.35+r()*.25,1+r()*.9,1.1+r()*.5,false) });
       var tb=tg[tg.length-1];
       // roots in proportion to what they hold up: the main trunk's are the
       // biggest and longest, the pillar trunks' next (more for the thick ones),
