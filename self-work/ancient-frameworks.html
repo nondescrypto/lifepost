@@ -9,6 +9,26 @@
 <link rel="stylesheet" href="body/fw.css?v=2">
 <script src="../infra/nav.js?v=58" defer></script>
 <style>
+  /* the head in profile, with each element at its sense */
+  .head{max-width:560px;margin:8px auto 28px}
+  .head svg{display:block;width:100%;font-family:var(--serif)}
+  .head .hd{fill:none;stroke:var(--accent);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+  .head .hd.thin{stroke-width:1.2}
+  .head .lead line{stroke:var(--paper);stroke-width:1;opacity:.55}
+  .head .lead circle{fill:var(--accent)}
+  .head .hl{fill:var(--accent);font-size:17px}
+  .head .hs{fill:var(--paper);font-family:var(--sans);font-size:12px;opacity:.7}
+  .head .end{text-anchor:end}
+  @media (max-width:560px){.head .hl{font-size:20px}.head .hs{font-size:15px}}
+  /* the five elements round a pentagon; on phones, a plain list */
+  .pentagon{position:relative;display:grid;grid-template-columns:repeat(6,1fr);gap:18px 14px;margin:8px 0 40px}
+  .pentagon .section{position:relative;z-index:1;margin:0}
+  .pentagon .el-top{grid-column:3/5;grid-row:1}
+  .pentagon .el-left{grid-column:1/3;grid-row:2}.pentagon .el-right{grid-column:5/7;grid-row:2}
+  .pentagon .el-low-left{grid-column:2/4;grid-row:3}.pentagon .el-low-right{grid-column:4/6;grid-row:3}
+  .pent-line{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+  .pent-line polygon{fill:none;stroke:var(--accent);stroke-width:1.2;stroke-dasharray:2 6;stroke-linecap:round;opacity:.7;vector-effect:non-scaling-stroke}
+  @media (max-width:700px){.pentagon{display:flex;flex-direction:column}.pent-line{display:none}}
   /* the Samkhya diagram: drawn in the page's gold, one line weight throughout */
   .samkhya{max-width:640px;margin:12px auto 48px}
   .samkhya svg{display:block;width:100%;font-family:var(--serif)}
@@ -169,18 +189,53 @@
     </div>
     <h2 class="part" id="prana-elements">The five elements</h2>
     <p class="part-lede">The <em>bhutas</em> unfold from <em>aum</em>, the first soundless sound, each from the one before.</p>
-    <div class="cards">
-      <section class="section"><h3>Ether</h3><span class="who">Akash</span>
-        <p>Space, the first to appear, and what carries sound. In the body: every hollow, from the mouth and gut to the capillaries and cells.</p></section>
-      <section class="section"><h3>Air</h3><span class="who">Vayu</span>
-        <p>Ether in movement. In the body: muscles, heartbeat, breath and the impulses of the nerves.</p></section>
-      <section class="section"><h3>Fire</h3><span class="who">Tejas</span>
-        <p>Heat and light, from the friction of movement. In the body: digestion, temperature, sight and intelligence.</p></section>
-      <section class="section"><h3>Water</h3><span class="who">Jala</span>
-        <p>Ether dissolved and made liquid by heat. In the body: saliva, digestive juices, mucus, plasma and cytoplasm.</p></section>
-      <section class="section"><h3>Earth</h3><span class="who">Prthvi</span>
-        <p>Water made solid. In the body: bones, cartilage, muscles, tendons, skin, nails and hair.</p></section>
+    <!-- the five round a pentagon, each unfolding from the one before: ether at the top, then clockwise -->
+    <div class="pentagon">
+      <svg class="pent-line" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polygon points="50,15 83,50 67,85 33,85 17,50"/></svg>
+        <section class="section el-top"><h3>Ether</h3><span class="who">Akash</span>
+          <p>Space, the first to appear, and what carries sound. In the body: every hollow, from the mouth and gut to the capillaries and cells.</p></section>
+        <section class="section el-right"><h3>Air</h3><span class="who">Vayu</span>
+          <p>Ether in movement. In the body: muscles, heartbeat, breath and the impulses of the nerves.</p></section>
+        <section class="section el-low-right"><h3>Fire</h3><span class="who">Tejas</span>
+          <p>Heat and light, from the friction of movement. In the body: digestion, temperature, sight and intelligence.</p></section>
+        <section class="section el-low-left"><h3>Water</h3><span class="who">Jala</span>
+          <p>Ether dissolved and made liquid by heat. In the body: saliva, digestive juices, mucus, plasma and cytoplasm.</p></section>
+        <section class="section el-left"><h3>Earth</h3><span class="who">Prthvi</span>
+          <p>Water made solid. In the body: bones, cartilage, muscles, tendons, skin, nails and hair.</p></section>
     </div>
+    <h2 class="part" id="prana-senses">The senses and their actions</h2>
+    <p class="part-lede">Each element has a sense, the organ that perceives through it, and an action with the organ that carries it out.</p>
+    <figure class="head">
+      <svg viewBox="0 0 480 360" role="img" aria-labelledby="hd-t">
+        <title id="hd-t">A head in profile, facing right. The ear is marked ether, the skin of the neck air, the eye fire, the tongue and mouth water, and the nose earth.</title>
+        <!-- the profile: nape, crown, brow, nose, lips, chin, neck; and the ear, eye and mouth -->
+        <path class="hd" d="M132,352 C130,320 124,300 114,282 C86,240 82,170 106,118 C134,62 198,44 242,64 C266,76 278,100 278,124 C278,136 282,142 288,150 L306,184 C308,190 302,193 294,193 C292,198 296,202 294,206 C290,209 288,210 293,214 C296,218 293,224 288,226 C292,236 290,250 280,256 C264,266 248,268 240,276 L238,352"/>
+        <path class="hd" d="M184,160 C204,156 210,184 198,196 C193,202 190,209 182,209"/>
+        <path class="hd" d="M250,140 Q260,133 270,140 Q260,145 250,140 Z"/>
+        <path class="hd thin" d="M284,212 L292,212"/>
+        <g class="lead">
+          <line x1="262" y1="140" x2="364" y2="140"/><circle cx="262" cy="140" r="2.5"/>
+          <line x1="304" y1="186" x2="364" y2="198"/><circle cx="304" cy="186" r="2.5"/>
+          <line x1="288" y1="212" x2="364" y2="252"/><circle cx="288" cy="212" r="2.5"/>
+          <line x1="194" y1="182" x2="364" y2="312"/><circle cx="194" cy="182" r="2.5"/>
+          <line x1="214" y1="306" x2="104" y2="306"/><circle cx="214" cy="306" r="2.5"/>
+        </g>
+        <text class="hl" x="370" y="145">Fire</text><text class="hs" x="370" y="161">sight &middot; eyes</text>
+        <text class="hl" x="370" y="203">Earth</text><text class="hs" x="370" y="219">smell &middot; nose</text>
+        <text class="hl" x="370" y="257">Water</text><text class="hs" x="370" y="273">taste &middot; tongue</text>
+        <text class="hl" x="370" y="317">Ether</text><text class="hs" x="370" y="333">hearing &middot; ears</text>
+        <text class="hl end" x="98" y="304">Air</text><text class="hs end" x="98" y="320">touch &middot; skin</text>
+      </svg>
+    </figure>
+    <div class="scroll"><table>
+      <thead><tr><th>Element</th><th>Sense</th><th>Sense organ</th><th>Action</th><th>Organ of action</th></tr></thead>
+      <tbody>
+        <tr><td>Ether</td><td>Hearing</td><td>Ears</td><td>Speech</td><td>Organs of speech <span class="dim">(tongue, vocal cords, mouth)</span></td></tr>
+        <tr><td>Air</td><td>Touch</td><td>Skin</td><td>Holding</td><td>Hands</td></tr>
+        <tr><td>Fire</td><td>Sight</td><td>Eyes</td><td>Walking</td><td>Feet</td></tr>
+        <tr><td>Water</td><td>Taste</td><td>Tongue</td><td>Procreation</td><td>Genitals</td></tr>
+        <tr><td>Earth</td><td>Smell</td><td>Nose</td><td>Excretion</td><td>Anus</td></tr>
+      </tbody></table></div>
     <h2 class="part" id="prana-twenty-four">The twenty-four</h2>
     <p class="part-lede">Prakruti, Mahad, Ahamkar and mind make four. Five elements, each with a sense, its organ and an organ of action, make twenty more. Mind belongs to both sensing and acting. Purusha stands outside the count.</p>
     <div class="scroll"><table>
