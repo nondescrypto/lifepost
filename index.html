@@ -1852,7 +1852,16 @@
       // match) and Net. Each time, the scroll from the top of the journey down to
       // where you were (qB, then qS) is spread over the panels made so far; on the
       // way down the first time, the view follows the roots on their clock.
-      var st1=B>=B1, st2=RT>=1, settled=st1, S=H, X=st2?Math.max(0,(S-G.P)/2):0, V=0;
+      var st1=B>=B1, st2=RT>=1, settled=st1, S=H, V=0;
+      if(st2){
+        // keep the Self words clear of the banyan's crown: on phones they sit low in
+        // their panel, so the Self panel moves up until there's a gap above the tree.
+        // With Ground lifted halfway, (S+P)/2 must reach D, so S >= 2D-P.
+        if(G.selfBot==null){ var sb=ch.self.querySelector('.ch-body'); G.selfBot=sb?sb.offsetTop+sb.offsetHeight:H*.7; }
+        var D=G.selfBot+.07*H-(G.lineY-G.treeH*1.08);
+        S=Math.max(H,2*D-G.P);
+      }
+      var X=st2?Math.max(0,(S-G.P)/2):0;
       if(st1&&qB===null) qB=Math.max(qLive,.25);
       if(st2&&qS===null) qS=Math.max(qLive,.45);
       if(st2){
