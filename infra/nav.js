@@ -187,6 +187,20 @@ body.has-nav:not(.nav-home){padding-top:56px}\
     addEventListener('scroll', tone, {passive: true}); btn.addEventListener('click', tone); tone();
   }
 
+  /* The footer, as on the home page: the Sun on the left (home, or back to the top there), email and
+     GitHub in the middle, and the Moon on the right (added below). Pages keep their own Sun link. */
+  (function footRow() {
+    var f = document.querySelector('footer');
+    if (!f || f.querySelector('.foot-row')) return;
+    var row = document.createElement('div'); row.className = 'foot-row';
+    var home = f.querySelector('a[aria-label="Back to home"]');
+    if (home) { home.classList.add('foot-top'); row.appendChild(home); } else row.appendChild(document.createElement('span'));
+    var icons = document.createElement('nav'); icons.className = 'foot-icons'; icons.setAttribute('aria-label', 'Connect');
+    icons.innerHTML = '<a href="mailto:michael@lifepost.xyz" aria-label="Email" title="Email"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="4.5" width="16" height="11" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M2.6,5.3 L10,11 L17.4,5.3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></a>      <a href="https://github.com/nondescrypto" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>';
+    row.appendChild(icons);
+    f.classList.add('sn-foot'); f.appendChild(row);
+  })();
+
   /* The Moon's phase now: its mark alone at the right end of the bar, and in
      every page's footer with its name and how much of it is lit.
      Low-precision Sun and Moon longitudes (the main terms of Meeus' series)
@@ -242,7 +256,19 @@ body.has-nav:not(.nav-home){padding-top:56px}\
       '.sn-moon-top svg{display:block}' +
       'a.sn-moon,a.sn-moon-top{color:inherit;text-decoration:none;transition:opacity .2s,color .2s}' +
       'a.sn-moon-top:hover,a.sn-moon-top[aria-current]{opacity:1;color:#d1a24e}' +
-      '.site-foot a.sn-moon:hover,footer a.sn-moon:hover{opacity:1;color:#d1a24e}';
+      '.site-foot a.sn-moon:hover,footer a.sn-moon:hover{opacity:1;color:#d1a24e}' +
+      // the footer row, shared by every page: Sun, the two icons, Moon
+      'footer.sn-foot{opacity:1;display:block}' +
+      '.foot-row{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;font-size:.82rem}' +
+      '.foot-row .foot-top{justify-self:start;display:inline-flex;align-items:center;gap:.45em;line-height:1;text-decoration:none;opacity:.6;transition:opacity .2s}' +
+      '.foot-row .foot-top:hover{opacity:1}' +
+      '.foot-icons{display:flex;align-items:center;gap:1.4em}' +
+      '.foot-icons a{display:block;line-height:0;opacity:.6;color:inherit;transition:opacity .2s}' +
+      '.foot-icons a:hover{opacity:1}' +
+      '.foot-icons svg{width:2.2em;height:2.2em;overflow:visible}' +
+      '.foot-icons a+a svg{width:1.95em;height:1.95em}' +
+      '.foot-row .sn-moon{margin:0;justify-self:end;opacity:.6}' +
+      '@media (max-width:520px){footer:not(.site-foot) .foot-row .sn-moon span{display:none}}';   // phones: the Moon's words give way on the smaller footers
     document.head.appendChild(css);
     if (!foot) return;
     var el = document.createElement('a');
