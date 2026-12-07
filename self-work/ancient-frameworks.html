@@ -76,10 +76,14 @@
   .head .hs{fill:var(--paper);font-family:var(--sans);font-size:12px;opacity:.7}
   .head .end{text-anchor:end}
   @media (max-width:560px){.head .hl{font-size:20px}.head .hs{font-size:15px}}
-  /* the five elements, top down, joined by a dotted line */
-  .unfolding{max-width:560px;margin:8px auto 40px;display:flex;flex-direction:column;gap:30px}
-  .unfolding .section{position:relative;margin:0}
-  .unfolding .section + .section::before{content:"";position:absolute;left:50%;top:-30px;height:30px;border-left:2px dotted var(--accent);opacity:.7}
+  /* the five elements, left to right, joined by a dotted line; on phones, top down */
+  .unfolding{margin:8px 0 40px;display:flex;gap:24px}
+  .unfolding .section{position:relative;margin:0;flex:1 1 0;min-width:0}
+  .unfolding .section + .section::before{content:"";position:absolute;top:50%;left:-24px;width:24px;border-top:2px dotted var(--accent);opacity:.7}
+  @media (max-width:760px){
+    .unfolding{flex-direction:column;gap:30px;max-width:560px;margin-left:auto;margin-right:auto}
+    .unfolding .section + .section::before{top:-30px;left:50%;width:0;height:30px;border-top:0;border-left:2px dotted var(--accent)}
+  }
   /* the Samkhya diagram: drawn in the page's gold, one line weight throughout */
   .samkhya{max-width:640px;margin:12px auto 48px}
   .samkhya svg{display:block;width:100%;font-family:var(--serif)}
@@ -240,7 +244,7 @@
     </div>
     <h2 class="part" id="prana-elements">The five elements</h2>
     <p class="part-lede">The <em>bhutas</em> unfold from <em>aum</em>, the first soundless sound, each from the one before.</p>
-    <!-- the five, top down, each unfolding from the one above it -->
+    <!-- the five, left to right, each unfolding from the one before -->
     <div class="unfolding">
         <section class="section"><h3>Ether</h3><span class="who">Akash</span>
           <p>Space, the first to appear, and what carries sound. In the body: every hollow, from the mouth and gut to the capillaries and cells.</p></section>
