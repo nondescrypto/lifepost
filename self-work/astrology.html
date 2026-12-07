@@ -488,7 +488,7 @@
     // the wording stays the same; the link opens the fundamentals on the tab for the system you're viewing
     const LEARN = {tropical: ['tropical', 'tropical astrology'], transits: ['tropical', 'tropical astrology'], synastry: ['tropical', 'tropical astrology'], vedic: ['vedic', 'Vedic astrology'], bazi: ['bazi', 'Chinese astrology'],
       tarot: ['tropical', 'tropical astrology'], humandesign: ['tropical', 'tropical astrology'], enneagram: ['tropical', 'tropical astrology'],
-      egyptian: ['tropical', 'tropical astrology'], persian: ['tropical', 'tropical astrology'], goldendawn: ['tropical', 'tropical astrology'], genekeys: ['tropical', 'tropical astrology']}[state.view];
+      egyptian: ['egyptian', 'Egyptian astrology'], persian: ['persian', 'Persian astrology'], goldendawn: ['tropical', 'tropical astrology'], genekeys: ['tropical', 'tropical astrology']}[state.view];
     $('learnLink').href = 'astrology-basics.html#' + LEARN[0];
   }
   document.querySelectorAll('.tabs [role="tab"]').forEach(b => b.addEventListener('click', () => { showView(b.dataset.view); saveUrl(); }));
