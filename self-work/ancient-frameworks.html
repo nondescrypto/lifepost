@@ -9,6 +9,22 @@
 <link rel="stylesheet" href="body/fw.css?v=2">
 <script src="../infra/nav.js?v=58" defer></script>
 <style>
+  /* the human constitution: a choice in each line, counted beneath */
+  .prakruti th{vertical-align:bottom}
+  .prakruti .pk-em{display:block;width:44px;height:44px;margin:0 auto 6px}
+  .prakruti .pk-em .em{fill:var(--panel);stroke:var(--accent);stroke-width:1.3}
+  .prakruti .pk-em .em-in path,.prakruti .pk-em .em-in line{fill:none;stroke:var(--accent);stroke-width:1.1}
+  .prakruti thead th:not(:first-child){text-align:center}
+  .prakruti td:first-child{font-family:var(--serif);color:var(--accent);white-space:nowrap}
+  .prakruti td{padding:4px}
+  .prakruti button{font:inherit;color:inherit;background:none;border:1px solid transparent;width:100%;min-height:100%;padding:8px 10px;text-align:center;cursor:pointer;line-height:1.45;transition:border-color .2s,color .2s}
+  .prakruti button:hover{border-color:var(--hair)}
+  .prakruti button[aria-pressed="true"]{border-color:var(--accent);color:var(--accent)}
+  .pk-tally{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:12px 28px;margin:22px 0 8px;font-family:var(--serif);font-size:1.15rem}
+  .pk-tally b{color:var(--accent);font-weight:500;margin-left:6px}
+  .pk-tally button{font:inherit;font-family:var(--sans);font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--paper);background:none;border:1px solid var(--hair);padding:7px 12px;cursor:pointer}
+  .pk-tally button:hover{border-color:var(--accent)}
+  .pk-note{text-align:center;font-size:.85rem;opacity:.65;max-width:60ch;margin:0 auto 40px}
   /* the functions of the tridoshas, and the triangle of what each pair shares */
   table .dim{opacity:.65}
   .functions th .dim{display:block;font-size:.8em;font-weight:400}
@@ -362,8 +378,54 @@
       </svg>
       <figcaption>Each pair of doshas shares a quality: Pitta and Kapha are both <em>oily</em>, Pitta and Vata both <em>light</em>, Vata and Kapha both <em>cold</em>.</figcaption>
     </figure>
-    <p class="table-soon">Dosha attributes <span class="soon">Coming soon</span></p>
-    <p class="table-soon">Constitution test <span class="soon">Coming soon</span></p>
+    <h3 class="sub" id="prana-constitution">The human constitution</h3>
+    <p class="part-lede">Each of us is born with our own balance of the three: our <em>prakruti</em>. For each line, choose what has fitted you best over your whole life, not only lately.</p>
+    <div class="scroll"><table class="prakruti" id="pk">
+      <thead><tr><th>Aspect</th><th><svg class="pk-em" viewBox="-24 -24 48 48" aria-hidden="true"><clipPath id="pk-vata"><circle cx="0" cy="0" r="21"/></clipPath><circle class="em" cx="0" cy="0" r="22"/><g class="em-in" clip-path="url(#pk-vata)"><path d="M1.0,0.0 L1.4,0.2 L1.7,0.5 L2.0,1.0 L2.2,1.5 L2.2,2.1 L2.1,2.7 L1.9,3.3 L1.5,4.0 L1.0,4.5 L0.4,5.0 L-0.4,5.4 L-1.3,5.7 L-2.3,5.8 L-3.4,5.8 L-4.4,5.5 L-5.5,5.1 L-6.5,4.4 L-7.5,3.5 L-8.3,2.5 L-9.0,1.3 L-9.5,-0.1 L-9.8,-1.6 L-9.8,-3.1 L-9.6,-4.7 L-9.1,-6.4 L-8.4,-7.9 L-7.3,-9.4 L-6.0,-10.8 L-4.5,-11.9 L-2.8,-12.9 L-0.8,-13.5 L1.2,-13.9 L3.4,-14.0 L5.6,-13.7 L7.8,-13.0 L9.9,-12.0 L11.9,-10.7 L13.7,-9.0 L15.2,-7.0 L16.5,-4.8 L17.4,-2.3 L18.0,0.3 L18.2,3.1 L17.9,5.9 L17.2,8.7 L16.0,11.4 L14.4,13.9"/></g></svg>Vata <span class="dim">Air &amp; Ether</span></th><th><svg class="pk-em" viewBox="-24 -24 48 48" aria-hidden="true"><clipPath id="pk-pitta"><circle cx="0" cy="0" r="21"/></clipPath><circle class="em" cx="0" cy="0" r="22"/><g class="em-in" clip-path="url(#pk-pitta)"><path d="M-18,8 C-20,-2 -10,-6 -12,-16 C-6,-6 -4,0 -6,8"/><path d="M-6,8 C-8,-2 2,-6 0,-16 C6,-6 8,0 6,8"/><path d="M6,8 C4,-2 14,-6 12,-16 C18,-6 20,0 18,8"/><path d="M-26,12 q6.5,-6 13.0,0 q6.5,6 13.0,0 q6.5,-6 13.0,0 q6.5,6 13.0,0"/></g></svg>Pitta <span class="dim">Fire &amp; Water</span></th><th><svg class="pk-em" viewBox="-24 -24 48 48" aria-hidden="true"><clipPath id="pk-kapha"><circle cx="0" cy="0" r="21"/></clipPath><circle class="em" cx="0" cy="0" r="22"/><g class="em-in" clip-path="url(#pk-kapha)"><path d="M-26,-12 q6.5,-6 13.0,0 q6.5,6 13.0,0 q6.5,-6 13.0,0 q6.5,6 13.0,0"/><path d="M-26,-5 q6.5,-6 13.0,0 q6.5,6 13.0,0 q6.5,-6 13.0,0 q6.5,6 13.0,0"/><line x1="-26" y1="4" x2="26" y2="4"/><line x1="-26" y1="10" x2="26" y2="10"/><line x1="-26" y1="16" x2="26" y2="16"/></g></svg>Kapha <span class="dim">Water &amp; Earth</span></th></tr></thead>
+      <tbody>
+        <tr><td>Frame</td><td><button type="button" data-d="v">Thin</button></td><td><button type="button" data-d="p">Moderate</button></td><td><button type="button" data-d="k">Thick</button></td></tr>
+        <tr><td>Body weight</td><td><button type="button" data-d="v">Low</button></td><td><button type="button" data-d="p">Moderate</button></td><td><button type="button" data-d="k">Heavy</button></td></tr>
+        <tr><td>Skin</td><td><button type="button" data-d="v">Dry, rough, cool; brown or black</button></td><td><button type="button" data-d="p">Soft, oily, warm; fair, red or yellowish</button></td><td><button type="button" data-d="k">Thick, oily, cool; pale or white</button></td></tr>
+        <tr><td>Hair</td><td><button type="button" data-d="v">Black, dry, kinky</button></td><td><button type="button" data-d="p">Soft, oily; yellow, red, or early grey</button></td><td><button type="button" data-d="k">Thick, oily, wavy; dark or light</button></td></tr>
+        <tr><td>Teeth</td><td><button type="button" data-d="v">Protruding, large and crooked; receding gums</button></td><td><button type="button" data-d="p">Moderate in size; soft gums; yellowish</button></td><td><button type="button" data-d="k">Strong and white</button></td></tr>
+        <tr><td>Eyes</td><td><button type="button" data-d="v">Small, dull, dry; brown or black</button></td><td><button type="button" data-d="p">Sharp, penetrating; green, grey or yellow</button></td><td><button type="button" data-d="k">Large, attractive; blue; thick lashes</button></td></tr>
+        <tr><td>Appetite</td><td><button type="button" data-d="v">Variable, scanty</button></td><td><button type="button" data-d="p">Good, excessive, hard to bear</button></td><td><button type="button" data-d="k">Slow but steady</button></td></tr>
+        <tr><td>Tastes liked</td><td><button type="button" data-d="v">Sweet, sour, salty</button></td><td><button type="button" data-d="p">Sweet, bitter, astringent</button></td><td><button type="button" data-d="k">Pungent, bitter, astringent</button></td></tr>
+        <tr><td>Thirst</td><td><button type="button" data-d="v">Variable</button></td><td><button type="button" data-d="p">Excessive</button></td><td><button type="button" data-d="k">Scanty</button></td></tr>
+        <tr><td>Elimination</td><td><button type="button" data-d="v">Dry, hard, constipated</button></td><td><button type="button" data-d="p">Soft, oily, loose</button></td><td><button type="button" data-d="k">Thick, oily, heavy, slow</button></td></tr>
+        <tr><td>Physical activity</td><td><button type="button" data-d="v">Very active</button></td><td><button type="button" data-d="p">Moderate</button></td><td><button type="button" data-d="k">Lethargic</button></td></tr>
+        <tr><td>Mind</td><td><button type="button" data-d="v">Restless, active</button></td><td><button type="button" data-d="p">Aggressive, intelligent</button></td><td><button type="button" data-d="k">Calm, slow</button></td></tr>
+        <tr><td>Temperament</td><td><button type="button" data-d="v">Fearful, insecure, unpredictable</button></td><td><button type="button" data-d="p">Aggressive, irritable, jealous</button></td><td><button type="button" data-d="k">Calm, greedy, attached</button></td></tr>
+        <tr><td>Faith</td><td><button type="button" data-d="v">Changeable</button></td><td><button type="button" data-d="p">Fanatical</button></td><td><button type="button" data-d="k">Steady</button></td></tr>
+        <tr><td>Memory</td><td><button type="button" data-d="v">Recent memory good, distant memory poor</button></td><td><button type="button" data-d="p">Sharp</button></td><td><button type="button" data-d="k">Slow but lasting</button></td></tr>
+        <tr><td>Dreams</td><td><button type="button" data-d="v">Fearful; flying, jumping, running</button></td><td><button type="button" data-d="p">Fiery; anger, violence, war</button></td><td><button type="button" data-d="k">Watery; rivers, oceans, lakes, swimming; romantic</button></td></tr>
+        <tr><td>Sleep</td><td><button type="button" data-d="v">Scanty, interrupted</button></td><td><button type="button" data-d="p">Little but sound</button></td><td><button type="button" data-d="k">Heavy, long</button></td></tr>
+        <tr><td>Speech</td><td><button type="button" data-d="v">Fast</button></td><td><button type="button" data-d="p">Sharp and cutting</button></td><td><button type="button" data-d="k">Slow, monotonous</button></td></tr>
+        <tr><td>Money</td><td><button type="button" data-d="v">Spends quickly, on trifles</button></td><td><button type="button" data-d="p">Moderate; spends on luxuries</button></td><td><button type="button" data-d="k">Saves; spends on food</button></td></tr>
+        <tr><td>Pulse</td><td><button type="button" data-d="v">Thready, feeble; moves like a snake</button></td><td><button type="button" data-d="p">Moderate; jumps like a frog</button></td><td><button type="button" data-d="k">Broad, slow; moves like a swan</button></td></tr>
+      </tbody></table></div>
+    <p class="pk-tally" aria-live="polite"><span>Vata <b id="pk-v">0</b></span><span>Pitta <b id="pk-p">0</b></span><span>Kapha <b id="pk-k">0</b></span><button type="button" id="pk-clear">Clear</button></p>
+    <p class="pk-note">Where how you are now differs from how you have always been, the dosha behind the change may be out of balance.</p>
+    <script>
+    /* the constitution: one choice a line, counted, and kept on this device */
+    (() => {
+      const KEY = 'prakruti-1', t = document.getElementById('pk'), rows = [...t.tBodies[0].rows];
+      let pick = {}; try { pick = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
+      function show(){
+        const n = {v: 0, p: 0, k: 0};
+        rows.forEach((r, i) => r.querySelectorAll('button').forEach(b => { const on = pick[i] === b.dataset.d; b.setAttribute('aria-pressed', on); if (on) n[b.dataset.d]++; }));
+        for (const d in n) document.getElementById('pk-' + d).textContent = n[d];
+        try { localStorage.setItem(KEY, JSON.stringify(pick)); } catch (e) {}
+      }
+      t.addEventListener('click', e => {
+        const b = e.target.closest('button'); if (!b) return;
+        const i = rows.indexOf(b.closest('tr'));
+        pick[i] = pick[i] === b.dataset.d ? undefined : b.dataset.d; show();
+      });
+      document.getElementById('pk-clear').addEventListener('click', () => { pick = {}; show(); });
+      show();
+    })();
+    </script>
 
     <h2 class="part" id="prana-agni-ama">Agni and ama</h2>
     <p class="part-lede">The key to health or disease, in Ayurveda, is how well the body&rsquo;s fire burns.</p>
