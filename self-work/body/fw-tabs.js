@@ -6,7 +6,9 @@
    system and tab in its detail.
    A page may also have extra views (.fw-extra, such as its sources), opened by
    buttons with data-extra: one shows in place of the systems, and pressing it
-   again, or any system's tab, goes back. #sources opens one directly. */
+   again, or any system's tab, goes back. #sources opens one directly.
+   A tab may hold a third, lighter row (.subtabs, buttons with data-sub) over its
+   .subpanels; a link to a subpanel, or anything in one, opens it too. */
 (() => {
   const $ = id => document.getElementById(id);
   const top = document.querySelector('.fw-tabs'), fwBtns = [...top.querySelectorAll('[role="tab"]')];
@@ -16,6 +18,13 @@
   const sel = {}; fws.forEach(f => { sel[f] = inner[f][0] ? inner[f][0].dataset.view : null; });   // a system may have no tabs of its own
   const extras = [...document.querySelectorAll('.fw-extra')].map(e => e.id), xBtns = [...document.querySelectorAll('[data-extra]')];
   let cur = fws[0];
+  const subBtns = [...document.querySelectorAll('[data-sub]')];
+  function openSub(id){                               // a subpanel, and its siblings closed
+    const p = $(id), box = p.parentElement;
+    box.querySelectorAll(':scope > .subpanel').forEach(x => { x.hidden = x !== p; });
+    box.querySelectorAll(':scope > .subtabs [data-sub]').forEach(b => b.setAttribute('aria-selected', b.dataset.sub === id));
+  }
+  document.querySelectorAll('.subtabs').forEach(row => { const b = row.querySelector('[data-sub]'); if (b) openSub(b.dataset.sub); });
   function extra(id, on){
     extras.forEach(x => { $(x).hidden = !(on && x === id); });
     xBtns.forEach(b => b.setAttribute('aria-pressed', on && b.dataset.extra === id));
@@ -55,7 +64,8 @@
     const id = decodeURIComponent(location.hash.slice(1)), el = id && $(id);
     if (fws.includes(id)) return show(id, null, null);
     if (extras.includes(id)) return showExtra(id);
-    const fw = el && el.closest('.fw'), panel = el && el.closest('.panel');
+    const fw = el && el.closest('.fw'), panel = el && el.closest('.panel'), sub = el && el.closest('.subpanel');
+    if (sub) openSub(sub.id);
     if (fw) return show(fw.id, panel ? panel.id : null, panel || el !== fw ? el : null);   // a system without tabs still scrolls to what was linked
     show(fws[0]);
   }
@@ -68,6 +78,11 @@
   xBtns.forEach(b => b.addEventListener('click', () => {
     if (b.getAttribute('aria-pressed') === 'true') { history.replaceState(null, '', '#' + (sel[cur] || cur)); show(cur); return; }
     history.replaceState(null, '', '#' + b.dataset.extra); showExtra(b.dataset.extra); toTop();
+  }));
+  subBtns.forEach(b => b.addEventListener('click', () => {
+    history.replaceState(null, '', '#' + b.dataset.sub); openSub(b.dataset.sub);
+    const row = b.closest('.subtabs'); row.style.scrollMarginTop = clearance(cur) + 'px';
+    if (row.getBoundingClientRect().top < clearance(cur) - 12) row.scrollIntoView({block: 'start'});
   }));
   addEventListener('hashchange', fromHash);
   addEventListener('resize', measure);
