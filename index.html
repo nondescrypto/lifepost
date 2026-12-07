@@ -400,6 +400,8 @@
   .chapter{position:absolute;inset:0;z-index:2;opacity:0;visibility:hidden;pointer-events:none;
     transition:opacity .7s ease,visibility .7s,transform .7s ease;transform:translateY(14px)}
   .chapter.on{opacity:1;visibility:visible;pointer-events:auto;transform:none}
+  /* once the journey has settled the script moves the words with the scene */
+  .settled .chapter{transition:none}
   .ch-title{font-family:var(--serif);font-weight:500;font-size:clamp(3rem,9vw,7rem);
     line-height:.98;margin:0;letter-spacing:-.01em}
   .ch-body p{font-family:var(--serif);font-size:clamp(1.05rem,1.9vw,1.3rem);line-height:1.5;
@@ -1206,7 +1208,11 @@
      q runs 0-1 through the pinned part of the section. Nothing plays
      backwards: what has been made is drawn from the furthest q reached
      (qMax), and scrolling back up only pans the view and changes the words.
-     The scene follows a smoothed scroll position, so wheel steps glide. */
+     The scene follows a smoothed scroll position, so wheel steps glide.
+     Once the globe has formed the journey settles into three panels, one
+     above the other: the crystal whole again (Self Work) a screen above the
+     line, the flowers and the banyan (Ground Work), and the globe (Net Work).
+     Scrolling back up then pans through them, each with its words. */
   (function(){
     var journey=document.getElementById('the-work');
     if(!journey) return;
@@ -1506,12 +1512,22 @@
       var pre=clamp(y/Math.max(1,jTop),0,1), qLive=clamp((y-jTop)/Math.max(1,jH-H),0,1);
       qMax=Math.max(qMax,qLive); var q=qMax;
 
+      // settled: the view pans through the three panels (V is how far down it looks)
+      var settled=q>=.94, S=H, V=G.P*ease(seg(qLive,.6,.82));
+      if(settled) V-=S*(1-ease(seg(qLive,.15,.4)));
+      stage.classList.toggle('settled',settled);
+
       // the crystal: from the hero to the middle of the screen. Once it has
-      // shattered it is gone from the journey, and the hero keeps its own.
+      // shattered it is gone from the journey, and the hero keeps its own;
+      // when the journey has settled it sits whole in its panel above the line.
       var whole=q<.335, away=y>2&&whole;
       art&&art.classList.toggle('crystal-away',away);
-      trav.classList.toggle('on',away&&q<.41);
-      if(heroPrism){
+      trav.classList.toggle('on',settled||(away&&q<.41));
+      if(settled){
+        var sTop=scrollY<jTop?jTop-scrollY:Math.min(0,jTop+jH-H-scrollY);   // the stage's top on screen, once unpinned
+        G.cy=G.crystalY-S-V+sTop; G.cr={x:G.cx,y:G.cy,s:G.cs,e:1,live:false};
+        place();
+      } else if(heroPrism){
         var b=heroPrism.getBoundingClientRect(), off=scrollY-y, e=ease(seg(pre,0,.9));   // off: where the page is vs the smoothed view
         var restY=lerp(G.crystalY,G.crystalHigh,ease(seg(q,.15,.25)));     // it rises as the line is drawn beneath it
         var x=lerp(b.left+b.width/2,G.cx,e), cy=lerp(b.top+off+b.height/2,restY,e), sc=lerp(b.height/44,G.cs,e);
@@ -1520,11 +1536,11 @@
       }
       // ...cracks, and shatters into dust that falls onto the line
       tcrack.style.strokeDashoffset=1-seg(q,.22,.29);
-      var sh=seg(q,.29,.335), dirs=[[1,-5,-14],[-7,4,-26],[7,5,24]];
+      var sh=settled?0:seg(q,.29,.335), dirs=[[1,-5,-14],[-7,4,-26],[7,5,24]];
       [].forEach.call(shards,function(s,i){var d=dirs[i];
         s.setAttribute('transform','translate('+f1(d[0]*sh*2)+' '+f1(d[1]*sh*2+sh*sh*14)+') rotate('+f1(d[2]*sh)+')');
         s.style.opacity=1-sh});
-      tfacets.style.opacity=.55*(1-sh); tcrack.style.opacity=1-sh;
+      tfacets.style.opacity=.55*(1-sh); tcrack.style.opacity=settled?0:1-sh;
       motes.forEach(function(m){
         var p=seg(q,.29+m.d,.365+m.d);
         if(p<=0||p>=1){m.el.setAttribute('opacity',0);return}
@@ -1565,7 +1581,7 @@
           l.el.setAttribute('opacity',(inStalk?1:cv).toFixed(2));
         });
       });
-      pan.setAttribute('transform','translate(0 '+f1(-G.P*ease(seg(qLive,.6,.82)))+')');   // the view: follows you both ways
+      pan.setAttribute('transform','translate(0 '+f1(-V)+')');   // the view: follows you both ways
       globeG.setAttribute('transform','translate(0 '+f1(drop)+')');
       var g=ease(seg(q,.84,.94));
       spinning=q>.79;
@@ -1573,9 +1589,19 @@
       dirt.forEach(function(d){d.el.setAttribute('opacity',(seg(q,.8+d.d,.85+d.d)*(1-g)).toFixed(2))});
       ocean.setAttribute('opacity',(.32*g).toFixed(2)); grat.setAttribute('opacity',(.6*g).toFixed(2)); lands.setAttribute('opacity',(.85*g).toFixed(2));
       // the words
-      ch.self.classList.toggle('on',pre>.75&&qLive<.17);
-      ch.ground.classList.toggle('on',qLive>.4&&qLive<.6);
-      ch.world.classList.toggle('on',qLive>.88);
+      if(settled){
+        // each panel's words move with it, and fade as the next panel comes in
+        [[ch.self,-S],[ch.ground,0],[ch.world,G.P]].forEach(function(c){
+          var off=c[1]-V, o=clamp(1-(Math.abs(off)-.15*H)/(.2*H),0,1);
+          c[0].classList.add('on');
+          c[0].style.transform='translateY('+f1(off)+'px)'; c[0].style.opacity=o.toFixed(2);
+          c[0].style.visibility=o>0?'visible':'hidden'; c[0].style.pointerEvents=o>.5?'auto':'none';
+        });
+      } else {
+        ch.self.classList.toggle('on',pre>.75&&qLive<.17);
+        ch.ground.classList.toggle('on',qLive>.4&&qLive<.6);
+        ch.world.classList.toggle('on',qLive>.88);
+      }
     }
 
     /* The crystal on the move keeps the hero's rhythm: it bobs on the same
