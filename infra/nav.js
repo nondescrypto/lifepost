@@ -16,7 +16,15 @@
   var NAV = [
     {name: 'Self Work', href: 'self-work/index.html', accent: '#d1a24e', wide: ['Insights and Origin Stories', 'self-work/insights.html'], groups: [
       {name: 'Mind', href: 'self-work/mind.html', button: ['Mapping the Mind', 'self-work/mapping-the-mind.html'], items: [['Meditation', 'self-work/meditation.html'], ['Journaling', 'self-work/journaling.html'], ['Learning', 'self-work/learning.html']]},
-      {name: 'Body', href: 'self-work/body.html', button: ['Feeling the Body', 'self-work/feeling-the-body.html'], items: [['Prana – India', 'self-work/prana.html'], ['Qi – China', 'self-work/qi.html'], ['Pneuma – Greece', 'self-work/pneuma.html'], ['Modern Science', 'self-work/modern-science.html']]},
+      {name: 'Body', href: 'self-work/body.html', button: ['Feeling the Body', 'self-work/feeling-the-body.html'], items: [
+        // an item can hold its own items: 'inline' ones show them indented beneath it; otherwise
+        // they fly out to the side on hover (and fold open under a small arrow in the phone menu)
+        ['Ancient frameworks', 'self-work/body.html', [
+          ['Prana – India', 'self-work/prana.html', [['Fundamentals', 'self-work/prana.html#fundamentals'], ['Ayurveda', 'self-work/prana.html#ayurveda'], ['Yoga', 'self-work/prana.html#practice'], ['Tantra', 'self-work/prana.html#tantra']]],
+          ['Qi – China', 'self-work/qi.html', [['Fundamentals', 'self-work/qi.html#fundamentals'], ['Qigong', 'self-work/qi.html#qigong'], ['Medicine', 'self-work/qi.html#medicine'], ['Yangsheng', 'self-work/qi.html#yangsheng']]],
+          ['Pneuma – Greece', 'self-work/pneuma.html', [['Fundamentals', 'self-work/pneuma.html#fundamentals'], ['Gymnastike', 'self-work/pneuma.html#gymnastike'], ['Diaita', 'self-work/pneuma.html#diaita']]]
+        ], 'inline'],
+        ['Modern Science', 'self-work/modern-science.html']]},
       {name: 'Path', href: 'self-work/path.html', button: ['Charting The Path', 'self-work/astrology.html'], items: [['Astrology', 'self-work/astrology-basics.html'], ['Human Design', 'self-work/human-design-basics.html'],
         ['Enneagram', 'self-work/enneagram.html'], ['Tarot', 'self-work/tarot.html']]}
     ]},
@@ -77,6 +85,19 @@
 .sn-group li{margin:0 0 6px}\
 .sn-group li a,.sn-all{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;font-size:1rem;opacity:.85;transition:opacity .2s,color .2s}\
 .sn-group li a:hover,.sn-group li a[aria-current]{opacity:1;color:var(--acc)}\
+.sn-group li.sn-inline>ul{margin:6px 0 0 12px}\
+.sn-group li.sn-fly{position:relative}\
+.sn-panel li.sn-fly>a::after{content:" \\203A";opacity:.5}\
+.sn-panel li.sn-fly>ul{position:absolute;left:100%;top:-10px;margin-left:12px;z-index:3;min-width:150px;padding:12px 16px 6px;\
+  background:rgba(14,14,16,.98);border:1px solid rgba(242,239,233,.12);border-left:2px solid var(--acc);box-shadow:0 12px 30px rgba(0,0,0,.5);\
+  opacity:0;visibility:hidden;transition:opacity .15s,visibility .15s}\
+.sn-panel li.sn-fly>ul::before{content:"";position:absolute;left:-14px;top:0;bottom:0;width:14px}\
+.sn-panel li.sn-fly:hover>ul,.sn-panel li.sn-fly:focus-within>ul{opacity:1;visibility:visible}\
+.sn-tog{display:none}\
+.sn-sheet .sn-tog{display:inline-block;margin-left:6px;padding:2px 6px;font-size:.75rem;line-height:1;color:inherit;background:none;border:0;opacity:.6;cursor:pointer;transition:transform .2s}\
+.sn-sheet li.sn-fly>ul{display:none;margin:10px 0 4px 14px}\
+.sn-sheet li.sn-fly.open>ul{display:block}\
+.sn-sheet li.sn-fly.open>.sn-tog{transform:rotate(180deg);opacity:1}\
 .sn-all{grid-column:1/-1;font-family:inherit;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--acc);\
   border-top:1px solid rgba(242,239,233,.1);padding-top:14px}\
 .sn-menu{display:none;width:40px;height:40px;padding:0;color:inherit;background:none;border:1px solid rgba(242,239,233,.35);cursor:pointer;\
@@ -103,11 +124,18 @@ body.has-nav:not(.nav-home){padding-top:56px}\
 
   var style = document.createElement('style'); style.textContent = css; document.head.appendChild(style);
 
+  // a list of topics; a topic with topics of its own shows them inline or as a fly-out
+  function itemsHTML(items) {
+    return '<ul>' + items.map(function (it) {
+      var cur = isHere(it[1]) && it[1].indexOf('#') < 0 ? ' aria-current="page"' : '', kids = it[2], inline = it[3] === 'inline';
+      return '<li' + (kids ? ' class="' + (inline ? 'sn-inline' : 'sn-fly') + '"' : '') + '><a href="' + url(it[1]) + '"' + cur + '>' + esc(it[0]) + '</a>' +
+        (kids && !inline ? '<button class="sn-tog" type="button" aria-expanded="false" aria-label="' + esc(it[0]) + ' topics">&#9662;</button>' : '') +
+        (kids ? itemsHTML(kids) : '') + '</li>';
+    }).join('') + '</ul>';
+  }
   function groupHTML(g, acc) {
     return '<div class="sn-group"><h3><a href="' + url(g.href) + '"' + (isHere(g.href) ? ' aria-current="page"' : '') + '>' + esc(g.name) + '</a></h3>' +
-      '<ul>' +
-      g.items.map(function (it) { return '<li><a href="' + url(it[1]) + '"' + (isHere(it[1]) ? ' aria-current="page"' : '') + '>' + esc(it[0]) + '</a></li>'; }).join('') +
-      '</ul>' +
+      itemsHTML(g.items) +
       (g.button ? '<a class="sn-btn" href="' + url(g.button[1]) + '"' + (isHere(g.button[1]) ? ' aria-current="page"' : '') + '>' + esc(g.button[0]) + '</a>' : '') + '</div>';
   }
   // one link as wide as the whole sphere, under its groups
@@ -177,6 +205,10 @@ body.has-nav:not(.nav-home){padding-top:56px}\
     var o = !sheet.classList.contains('open');
     sheet.classList.toggle('open', o); btn.setAttribute('aria-expanded', o); btn.setAttribute('aria-label', o ? 'Close menu' : 'Menu');
     document.documentElement.style.overflow = o ? 'hidden' : '';
+  });
+  sheet.addEventListener('click', function (e) {
+    var tog = e.target.closest('.sn-tog');
+    if (tog) { var li = tog.parentNode, o = !li.classList.contains('open'); li.classList.toggle('open', o); tog.setAttribute('aria-expanded', o); }
   });
   sheet.addEventListener('click', function (e) { if (e.target.closest('a')) { sheet.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-label', 'Menu'); document.documentElement.style.overflow = ''; } });
 
