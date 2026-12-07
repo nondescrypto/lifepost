@@ -7,14 +7,15 @@
 <link rel="stylesheet" href="../infra/subpage.css?v=6">
 <style>
   body{--ratio:1144/1919}
-  /* deck selector: the two covers */
-  .decks{display:flex;justify-content:center;gap:20px;margin:0 0 28px}
-  .decks button{background:none;border:1px solid var(--hair);padding:10px 10px 8px;cursor:pointer;color:var(--paper);
-    font:inherit;display:flex;flex-direction:column;align-items:center;gap:8px;opacity:.6;transition:opacity .2s,border-color .2s}
+  /* deck selector: the two covers in a line, as the systems are on the other Path pages;
+     the chosen one lit and underlined, the sets below it in boxes */
+  .decks{display:flex;justify-content:center;gap:0;margin:0 0 28px;border-bottom:1px solid var(--hair)}
+  .decks button{background:none;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;padding:8px clamp(14px,4vw,34px) 14px;cursor:pointer;color:var(--paper);
+    font:inherit;display:flex;flex-direction:column;align-items:center;gap:10px;opacity:.5;transition:opacity .2s,border-color .2s,color .2s}
   .decks button:hover{opacity:.9}
-  .decks button[aria-pressed="true"]{opacity:1;border-color:var(--accent)}
-  .decks img{width:min(110px,32vw);aspect-ratio:2/3;object-fit:cover;display:block}
-  .decks span{font-size:.7rem;letter-spacing:.16em;text-transform:uppercase}
+  .decks button[aria-pressed="true"]{opacity:1;border-bottom-color:var(--accent)}
+  .decks img{width:min(110px,30vw);aspect-ratio:2/3;object-fit:cover;display:block}
+  .decks span{font-family:var(--serif);font-size:clamp(1.05rem,2.6vw,1.3rem)}
   .decks button[aria-pressed="true"] span{color:var(--accent)}
   .missing{display:flex;align-items:center;justify-content:center;background:var(--panel);border:1px dashed var(--hair);
     font-size:.8rem;opacity:.6;text-align:center;padding:12px}
@@ -113,7 +114,7 @@
   .draw-btn:hover{background:rgba(209,162,78,.1)}
   @media(prefers-reduced-motion:reduce){ .mandala{animation:none} .draw-inner{transition:none} }
 </style>
-<script src="../infra/nav.js?v=53" defer></script>
+<script src="../infra/nav.js?v=54" defer></script>
 </head>
 <body class="self">
 <nav class="wrap crumbs" aria-label="Breadcrumb"><a href="../index.html" class="crumb-home" aria-label="Home"><svg class="sun-mark" viewBox="0 0 20 20" width="1em" height="1em" aria-hidden="true" style="width:2.2em;height:2.2em;vertical-align:-.75em;overflow:visible"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="10" cy="10" r="2.6" fill="currentColor"/></svg></a> <span>/</span> <a href="index.html">Self Work</a> <span>/</span> <a href="path.html">Path</a> <span>/</span> <span style="margin:0;opacity:.9">Tarot</span></nav>

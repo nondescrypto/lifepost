@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Syntheses</title>
+<link rel="stylesheet" href="../infra/subpage.css?v=6">
+<link rel="stylesheet" href="astrology/birth-form.css">
+<link rel="stylesheet" href="body/fw.css">
+<style>
+  :root{--pers:#e9e3d6;--des:#c9553f}
+  main{padding-bottom:40px}
+  .steps{counter-reset:step;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+  .steps .section{position:relative;padding-top:22px}
+  .steps .section::before{counter-increment:step;content:counter(step);font-family:var(--serif);font-size:2rem;color:var(--accent);
+    display:block;line-height:1;margin-bottom:8px}
+  .steps .section h3,.cards .section h3{font-family:var(--serif);font-weight:500;font-size:1.25rem;margin:0 0 8px}
+  .steps .section p,.cards .section p{font-size:.94rem}
+  .pd{display:inline-block;padding:0 6px;border:1px solid var(--hair);font-size:.85rem}
+  .pd.p{color:var(--pers)} .pd.d{color:var(--des)}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+  .cards .kind{font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin:0 0 8px;display:block}
+  .cards .gates{font-size:.8rem;opacity:.6;margin-top:8px;display:block}
+  .pair{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  @media(max-width:640px){.pair{grid-template-columns:1fr}}
+  .tbl{border:1px solid var(--hair);background:var(--panel);padding:18px;overflow-x:auto}
+  .tbl table{width:100%;border-collapse:collapse;font-size:.92rem}
+  .tbl th,.tbl td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--hair)}
+  .tbl th{font-weight:500;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;opacity:.6}
+  .tbl td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+  .lines{columns:2;column-gap:28px;margin:0;padding-left:1.2em}
+  .lines li{margin:0 0 8px;break-inside:avoid}
+  @media(max-width:640px){.lines{columns:1}}
+  .next{text-align:center;margin:56px 0 0}
+  .next a{font-family:var(--serif);font-size:1.25rem;color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(209,162,78,.4);padding-bottom:2px}
+  .tbl td.num{font-variant-numeric:tabular-nums}
+  .refs{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+  .refs li{border:1px solid var(--hair);background:var(--panel);padding:14px 18px}
+  .refs a{font-family:var(--serif);font-size:1.1rem;color:var(--accent);text-decoration:none}
+  .refs a:hover{text-decoration:underline}
+  .refs span{display:block;font-size:.88rem;opacity:.75;margin-top:3px}
+  h3.sub{font-family:var(--serif);font-weight:500;color:var(--accent);text-align:center;font-size:1.6rem;margin:56px 0 24px}
+  .cards .section a{color:var(--accent)}
+</style>
+<script src="../infra/nav.js?v=54" defer></script>
+</head>
+<body class="self">
+<nav class="wrap crumbs" aria-label="Breadcrumb"><a href="../index.html" class="crumb-home" aria-label="Home"><svg class="sun-mark" viewBox="0 0 20 20" width="1em" height="1em" aria-hidden="true" style="width:2.2em;height:2.2em;vertical-align:-.75em;overflow:visible"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="10" cy="10" r="2.6" fill="currentColor"/></svg></a> <span>/</span> <a href="index.html">Self Work</a> <span>/</span> <a href="path.html">Path</a> <span>/</span> <span style="margin:0;opacity:.9">Syntheses</span></nav>
+<header class="wrap page-head">
+  <h1>Syntheses</h1>
+  <p class="lede">Systems that weave several older ones into a single map.</p>
+</header>
+<main class="wrap">
+  <div class="fw-tabs" role="tablist" aria-label="Syntheses">
+    <button type="button" role="tab" data-fw="golden-dawn" aria-controls="golden-dawn">Golden Dawn</button>
+    <button type="button" role="tab" data-fw="human-design" aria-controls="human-design">Human Design</button>
+    <button type="button" role="tab" data-fw="gene-keys" aria-controls="gene-keys">Gene Keys</button>
+  </div>
+
+  <section class="fw" id="golden-dawn" role="tabpanel">
+    <p class="fw-lede">Kabbalah, astrology, tarot and alchemy, drawn into one system of initiation in Victorian London.</p>
+  <div class="tabs" role="tablist" aria-label="Golden Dawn topics">
+    <button type="button" role="tab" data-view="golden-dawn-overview" aria-controls="golden-dawn-overview">Overview</button>
+    <button type="button" role="tab" data-view="golden-dawn-grades" aria-controls="golden-dawn-grades">The grades</button>
+    <button type="button" role="tab" data-view="golden-dawn-tarot" aria-controls="golden-dawn-tarot">Tarot &amp; correspondences</button>
+  </div>
+  <section class="panel" id="golden-dawn-overview" role="tabpanel">
+    <h2 class="part">The Hermetic Order of the Golden Dawn</h2>
+    <p class="part-lede">A magical order founded in London in 1888, which drew Kabbalah, astrology, tarot, alchemy, geomancy and ceremonial
+      magic together into one course of study and initiation. Much of modern Western esotericism descends from it.</p>
+    <div class="cards">
+      <section class="section"><h3>The founders</h3><span class="kind">1888</span>
+        <p>Three Freemasons: William Wynn Westcott, Samuel Liddell MacGregor Mathers and William Robert Woodman. Westcott said the order
+          grew from a set of coded papers, the Cipher Manuscripts; Mathers wrote most of its rituals.</p></section>
+      <section class="section"><h3>The members</h3><span class="kind">Isis-Urania Temple</span>
+        <p>Among them the poet W. B. Yeats, the actress Florence Farr, Arthur Edward Waite, the artist Pamela Colman Smith, Moina Mathers
+          and Aleister Crowley. Women were admitted on equal terms with men.</p></section>
+      <section class="section"><h3>The split</h3><span class="kind">c. 1900</span>
+        <p>Quarrels over Mathers&rsquo; leadership broke the order apart, into successors such as the Stella Matutina and the Alpha et Omega.
+          Israel Regardie published its teachings and rituals in 1937&ndash;40.</p></section>
+    </div>
+  </section>
+  <section class="panel" id="golden-dawn-grades" role="tabpanel" hidden>
+    <h2 class="part" id="grades">The grades</h2>
+    <p class="part-lede">The order was laid out on the Kabbalah&rsquo;s Tree of Life. Each grade was tied to one of its spheres, the
+      <em>sephiroth</em>, climbed from the bottom up, and written as a pair of numbers: the grade, and the sphere counted from the top.</p>
+    <div class="tbl"><table>
+      <thead><tr><th>Grade</th><th>Number</th><th>Sphere</th><th>Element</th></tr></thead>
+      <tbody>
+        <tr><td>Neophyte</td><td class="num">0=0</td><td>The threshold</td><td>&ndash;</td></tr>
+        <tr><td>Zelator</td><td class="num">1=10</td><td>Malkuth, the Kingdom</td><td>Earth</td></tr>
+        <tr><td>Theoricus</td><td class="num">2=9</td><td>Yesod, the Foundation</td><td>Air</td></tr>
+        <tr><td>Practicus</td><td class="num">3=8</td><td>Hod, Splendour</td><td>Water</td></tr>
+        <tr><td>Philosophus</td><td class="num">4=7</td><td>Netzach, Victory</td><td>Fire</td></tr>
+        <tr><td>Adeptus Minor</td><td class="num">5=6</td><td>Tiphareth, Beauty</td><td>The Second Order</td></tr>
+      </tbody>
+    </table></div>
+    <p class="part-lede" style="margin-top:24px">The four elemental grades formed the Outer Order, which studied. The Second Order, beyond them,
+      practised magic. Above it was said to stand a Third Order of &ldquo;Secret Chiefs&rdquo;, not of this world.</p>
+  </section>
+  <section class="panel" id="golden-dawn-tarot" role="tabpanel" hidden>
+    <h2 class="part" id="tarot">Tarot and correspondences</h2>
+    <p class="part-lede">The order&rsquo;s great work of synthesis was a single table of correspondences, in which every card, letter, planet, sign
+      and element has its place. Its tarot became the modern tarot.</p>
+    <div class="cards">
+      <section class="section"><h3>The Major Arcana</h3><span class="kind">22 cards</span>
+        <p>Each matched to one of the 22 letters of the Hebrew alphabet, the 22 paths between the spheres of the Tree, and a sign,
+          planet or element. To fit the zodiac, Strength became 8 and Justice 11.</p></section>
+      <section class="section"><h3>The Minor Arcana</h3><span class="kind">56 cards</span>
+        <p>The suits to the four elements; the numbered cards two to ten to the 36 decans of the zodiac; the aces and court cards
+          to the elements and the quarters of the heavens.</p></section>
+      <section class="section"><h3>The decks</h3><span class="kind">Both on this site</span>
+        <p>Waite and Pamela Colman Smith made the Rider&ndash;Waite&ndash;Smith deck (1909); Crowley and Lady Frieda Harris the Thoth
+          deck (1938&ndash;43). <a href="tarot.html">See them in Tarot &rarr;</a></p></section>
+    </div>
+
+    <h3 class="sub">Sources</h3>
+    <ul class="refs">
+      <li><a href="https://en.wikipedia.org/wiki/Hermetic_Order_of_the_Golden_Dawn" target="_blank" rel="noopener">Hermetic Order of the Golden Dawn</a>
+        <span>Wikipedia. The order&rsquo;s history, members and grades.</span></li>
+      <li><a href="https://en.wikipedia.org/wiki/Cipher_Manuscripts" target="_blank" rel="noopener">The Cipher Manuscripts</a>
+        <span>Wikipedia. The coded papers the order was said to grow from.</span></li>
+      <li><a href="https://en.wikipedia.org/wiki/The_Golden_Dawn_(book)" target="_blank" rel="noopener"><em>The Golden Dawn</em></a>
+        <span>Israel Regardie, 1937&ndash;40. The order&rsquo;s rituals and teachings, made public.</span></li>
+    </ul>
+  </section>
+  </section>
+
+  <section class="fw" id="human-design" role="tabpanel" hidden>
+    <p class="fw-lede">A synthesis of many systems for understanding one&rsquo;s constitution and method of moving through the world.</p>
+  <div class="tabs" role="tablist" aria-label="Human Design topics">
+    <button type="button" role="tab" data-view="human-design-how" aria-controls="human-design-how">How it&rsquo;s made</button>
+    <button type="button" role="tab" data-view="human-design-centres" aria-controls="human-design-centres">Centres</button>
+    <button type="button" role="tab" data-view="human-design-defined" aria-controls="human-design-defined">Defined &amp; open</button>
+    <button type="button" role="tab" data-view="human-design-gates" aria-controls="human-design-gates">Gates &amp; lines</button>
+    <button type="button" role="tab" data-view="human-design-channels" aria-controls="human-design-channels">Channels</button>
+    <button type="button" role="tab" data-view="human-design-types" aria-controls="human-design-types">Types</button>
+    <button type="button" role="tab" data-view="human-design-authority" aria-controls="human-design-authority">Authority</button>
+    <button type="button" role="tab" data-view="human-design-profiles" aria-controls="human-design-profiles">Profile &amp; cross</button>
+  </div>
+  <section class="panel" id="human-design-how" role="tabpanel">
+  <h2 class="part" id="how">How a design is made</h2>
+  <p class="part-lede">Human Design was first set out by Ra Uru Hu in 1987. It weaves together astrology, the I Ching, the Kabbalah&rsquo;s
+    Tree of Life and the chakra system. A design is calculated from two moments in time.</p>
+  <div class="steps">
+    <section class="section"><h3>Two moments</h3>
+      <p>The <span class="pd p">Personality</span> is the sky at the moment of birth: the parts of you that you know consciously.
+      The <span class="pd d">Design</span> is the sky when the Sun stood exactly 88° earlier, about three months before birth,
+      when the body and brain are said to have formed. These are the parts that work beneath awareness.</p></section>
+    <section class="section"><h3>Thirteen positions</h3>
+      <p>For each moment, the positions of the Sun, Earth, Moon, the lunar nodes and the planets Mercury to Pluto are taken.
+      That gives 26 activations in all.</p></section>
+    <section class="section"><h3>The 64 gates</h3>
+      <p>The zodiac wheel is divided into 64 gates, one for each hexagram of the I Ching. Each gate is divided into six lines.
+      Every planetary position therefore lands on a gate and line, written as gate.line (e.g. 51.5).</p></section>
+    <section class="section"><h3>Channels &amp; centres</h3>
+      <p>Each gate belongs to one of nine centres in the bodygraph. When both gates at the ends of a channel are activated,
+      the channel is defined, and so are the two centres it joins. Coloured centres are consistent energy, and white centres are open to others.</p></section>
+    <section class="section"><h3>Type, authority, profile</h3>
+      <p>Which centres are defined, and how they connect, sets the <b>type</b> and its strategy, and the inner <b>authority</b> for decisions.
+      The lines of the two Suns give the <b>profile</b>. The four Sun and Earth gates make the <b>incarnation cross</b>.</p></section>
+  </div>
+  </section>
+  <section class="panel" id="human-design-centres" role="tabpanel" hidden>
+  <h2 class="part" id="centres">The nine centres</h2>
+  <p class="part-lede">The bodygraph has nine centres, a reworking of the seven chakras. Each processes a different kind of energy.
+    Motors generate it, awareness centres sense, pressure centres push, and the Throat turns it into action and speech.</p>
+  <div class="cards" id="centreCards"></div>
+  </section>
+  <section class="panel" id="human-design-defined" role="tabpanel" hidden>
+  <h2 class="part" id="defined">Defined &amp; open</h2>
+  <div class="pair">
+    <section class="section"><h3>Defined centres</h3>
+      <p>Coloured in on the chart, because a channel runs into them. They are your consistent, reliable way of operating in that area,
+        the same whoever you are with. They are what you give out to others.</p></section>
+    <section class="section"><h3>Open centres</h3>
+      <p>Left white. Here you take in and amplify the energy of the people around you, so you can feel it more strongly than they do.
+        This is where you are most conditioned, and also where you can grow wise about others. The work is to notice what isn&rsquo;t yours.</p></section>
+  </div>
+  </section>
+  <section class="panel" id="human-design-gates" role="tabpanel" hidden>
+  <h2 class="part" id="gates">Gates &amp; lines</h2>
+  <p class="part-lede">The 64 gates are the 64 hexagrams of the I Ching, placed around the zodiac and onto the centres. A gate on its own is a
+    &ldquo;hanging gate&rdquo;: a theme you carry that reaches out for its partner. Each gate has six lines, which colour how it is lived.</p>
+  <div class="tbl"><ol class="lines">
+    <li><b>Line 1, investigator:</b> needs a firm foundation; researches until secure.</li>
+    <li><b>Line 2, hermit:</b> natural talent that needs time alone, and is called out by others.</li>
+    <li><b>Line 3, martyr:</b> learns by trial and error; discovers what doesn&rsquo;t work.</li>
+    <li><b>Line 4, opportunist:</b> lives through a network of friends; influence through relationship.</li>
+    <li><b>Line 5, heretic:</b> others project onto them; brings practical solutions to a crisis.</li>
+    <li><b>Line 6, role model:</b> lives in three phases, trial, then observation, then becoming an example.</li>
+  </ol></div>
+  </section>
+  <section class="panel" id="human-design-channels" role="tabpanel" hidden>
+  <h2 class="part" id="channels">The 36 channels</h2>
+  <p class="part-lede">A channel joins two centres through a pair of gates, one at each end. When you have both gates, the channel is defined:
+    a steady flow of life force between those centres, and a dependable gift. Channels group into circuits: individual (empowering and
+    mutative), tribal (support and family), and collective (sharing and understanding).</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Gates</th><th>Joins</th></tr></thead>
+    <tbody id="channelRows"></tbody>
+  </table></div>
+  </section>
+  <section class="panel" id="human-design-types" role="tabpanel" hidden>
+  <h2 class="part" id="types">Types &amp; strategy</h2>
+  <p class="part-lede">How the defined centres connect sets one of five types, each with a strategy for meeting life,
+    and a signature feeling when you are living it well, as against a &ldquo;not-self&rdquo; feeling when you aren&rsquo;t.</p>
+  <div class="cards">
+    <section class="section"><h3>Generator</h3><span class="kind">Defined Sacral, about a third of people</span>
+      <p>Sustainable life force for work they love. <b>Strategy:</b> respond, rather than initiate. <b>Signature:</b> satisfaction. <b>Not-self:</b> frustration.</p></section>
+    <section class="section"><h3>Manifesting Generator</h3><span class="kind">Sacral connected to the Throat</span>
+      <p>Fast and multi-passionate, skipping steps. <b>Strategy:</b> respond, then inform others. <b>Signature:</b> satisfaction. <b>Not-self:</b> frustration and anger.</p></section>
+    <section class="section"><h3>Projector</h3><span class="kind">Sacral open, no motor to the Throat</span>
+      <p>Here to guide and see others deeply. <b>Strategy:</b> wait for the invitation. <b>Signature:</b> success. <b>Not-self:</b> bitterness.</p></section>
+    <section class="section"><h3>Manifestor</h3><span class="kind">A motor connected to the Throat, Sacral open</span>
+      <p>Here to initiate and set things moving. <b>Strategy:</b> inform before acting. <b>Signature:</b> peace. <b>Not-self:</b> anger.</p></section>
+    <section class="section"><h3>Reflector</h3><span class="kind">No centres defined, about one in a hundred</span>
+      <p>Mirrors the health of their community. <b>Strategy:</b> wait a full lunar cycle before big decisions. <b>Signature:</b> surprise. <b>Not-self:</b> disappointment.</p></section>
+  </div>
+  </section>
+  <section class="panel" id="human-design-authority" role="tabpanel" hidden>
+  <h2 class="part" id="authority">Inner authority</h2>
+  <p class="part-lede">Your authority is where a trustworthy decision comes from. It is checked in order: the first that applies is yours.</p>
+  <div class="tbl"><table><tbody>
+    <tr><td><b>Emotional</b></td><td>Solar Plexus defined. Ride your emotional wave over time; there is no truth in the now.</td></tr>
+    <tr><td><b>Sacral</b></td><td>Sacral defined. A gut response in the moment: an &ldquo;uh-huh&rdquo; or an &ldquo;un-un&rdquo;.</td></tr>
+    <tr><td><b>Splenic</b></td><td>Spleen defined. A quiet, instant intuition that speaks once.</td></tr>
+    <tr><td><b>Ego</b></td><td>Heart defined. What you truly want, and what you are willing to commit to.</td></tr>
+    <tr><td><b>Self-projected</b></td><td>G connected to the Throat. Hear yourself talk it through, and listen for your direction.</td></tr>
+    <tr><td><b>Mental (environmental)</b></td><td>No inner authority. Talk it over with trusted people, in the right surroundings.</td></tr>
+    <tr><td><b>Lunar</b></td><td>Reflectors. Let a decision ripen over the Moon&rsquo;s 28-day cycle.</td></tr>
+  </tbody></table></div>
+  </section>
+  <section class="panel" id="human-design-profiles" role="tabpanel" hidden>
+  <h2 class="part" id="profiles">Profile, definition &amp; cross</h2>
+  <div class="cards">
+    <section class="section"><h3>Profile</h3>
+      <p>The lines of your Personality Sun and Design Sun, such as 5/1. They describe your role in life. There are twelve:
+        1/3, 1/4, 2/4, 2/5, 3/5, 3/6, 4/6, 4/1, 5/1, 5/2, 6/2 and 6/3. The first number is the conscious side, the second the unconscious.</p></section>
+    <section class="section"><h3>Definition</h3>
+      <p>How your defined centres join up. Single: all connected. Split, triple split, quadruple split: separate groups, which others
+        can bridge for you. None: a Reflector.</p></section>
+    <section class="section"><h3>Incarnation cross</h3>
+      <p>The four gates of your Personality and Design Sun and Earth. Together they are said to describe your life&rsquo;s purpose,
+        and the angle (right, left or juxtaposition) follows from your profile.</p></section>
+  </div>
+  </section>
+  <p class="next"><a href="astrology.html?view=humandesign#chart">Calculate your design &rarr;</a></p>
+  </section>
+
+  <section class="fw" id="gene-keys" role="tabpanel" hidden>
+    <p class="fw-lede">The 64 gates of Human Design, read as a path of contemplation.</p>
+  <div class="tabs" role="tablist" aria-label="Gene Keys topics">
+    <button type="button" role="tab" data-view="gene-keys-overview" aria-controls="gene-keys-overview">Overview</button>
+    <button type="button" role="tab" data-view="gene-keys-spectrum" aria-controls="gene-keys-spectrum">Shadow, Gift, Siddhi</button>
+    <button type="button" role="tab" data-view="gene-keys-sequences" aria-controls="gene-keys-sequences">The Golden Path</button>
+  </div>
+  <section class="panel" id="gene-keys-overview" role="tabpanel">
+    <h2 class="part">The Gene Keys</h2>
+    <p class="part-lede">Set out by Richard Rudd in <em>The Gene Keys: Embracing Your Higher Purpose</em> (2009). Rudd had studied Human Design
+      with Ra Uru Hu, and the 64 Keys follow its 64 gates, which in turn follow the 64 hexagrams of the I Ching, read from the same
+      birth data. Where Human Design describes a mechanism, the Gene Keys ask for contemplation: living with each Key over time.</p>
+  </section>
+  <section class="panel" id="gene-keys-spectrum" role="tabpanel" hidden>
+    <h2 class="part" id="spectrum">Shadow, Gift and Siddhi</h2>
+    <p class="part-lede">Each Key is a spectrum of three frequencies of the same energy. Contemplating the Shadow, without judging it, is
+      said to release the Gift; the Siddhi is its highest flowering.</p>
+    <div class="cards">
+      <section class="section"><h3>Shadow</h3><span class="kind">Fear</span>
+        <p>The pattern as it plays out unconsciously, reacting or repressing.</p></section>
+      <section class="section"><h3>Gift</h3><span class="kind">Genius</span>
+        <p>The same energy, seen and accepted, turned to creative use.</p></section>
+      <section class="section"><h3>Siddhi</h3><span class="kind">Grace</span>
+        <p>Its highest expression, said to come unbidden rather than be reached.</p></section>
+    </div>
+    <div class="tbl" style="margin-top:24px"><table>
+      <thead><tr><th>Key</th><th>Shadow</th><th>Gift</th><th>Siddhi</th></tr></thead>
+      <tbody>
+        <tr><td class="num">1</td><td>Entropy</td><td>Freshness</td><td>Beauty</td></tr>
+        <tr><td class="num">2</td><td>Dislocation</td><td>Orientation</td><td>Unity</td></tr>
+        <tr><td class="num">64</td><td>Confusion</td><td>Imagination</td><td>Illumination</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+  <section class="panel" id="gene-keys-sequences" role="tabpanel" hidden>
+    <h2 class="part" id="sequences">The Golden Path</h2>
+    <p class="part-lede">Your Keys are read from the positions of the Sun, Earth, Moon and planets at birth, and again about 88 days before,
+      as in Human Design. Together they make a Hologenetic Profile, contemplated in three sequences.</p>
+    <div class="steps">
+      <section class="section"><h3>Activation</h3>
+        <p>Purpose. Four Keys from the Sun and Earth: your Life&rsquo;s Work, Evolution, Radiance and Purpose.</p></section>
+      <section class="section"><h3>Venus</h3>
+        <p>Relationship. The emotional and mental patterns laid down in childhood, and how they shape love.</p></section>
+      <section class="section"><h3>Pearl</h3>
+        <p>Prosperity. Vocation, culture and the simplicity in which work and life come together.</p></section>
+    </div>
+
+    <h3 class="sub">Sources</h3>
+    <ul class="refs">
+      <li><a href="https://genekeys.com/" target="_blank" rel="noopener">Gene Keys</a>
+        <span>Richard Rudd&rsquo;s own site, with each Key&rsquo;s Shadow, Gift and Siddhi.</span></li>
+      <li><a href="https://openlibrary.org/search?q=The+Gene+Keys+Richard+Rudd" target="_blank" rel="noopener"><em>The Gene Keys: Embracing Your Higher Purpose</em></a>
+        <span>Richard Rudd, 2009.</span></li>
+    </ul>
+  </section>
+  </section>
+</main>
+<footer class="wrap"><a href="../index.html" aria-label="Back to home">&larr; <svg class="sun-mark" viewBox="0 0 20 20" width="1em" height="1em" aria-hidden="true" style="width:2.2em;height:2.2em;vertical-align:-.75em;overflow:visible"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="10" cy="10" r="2.6" fill="currentColor"/></svg></a></footer>
+
+<script src="astrology/chart.js"></script>
+<script src="human-design/hd.js"></script>
+<script>
+(() => {
+  const H = window.HumanDesign;
+  // what each centre does, and what kind of centre it is
+  const INFO = {
+    head:   ['Pressure', 'Inspiration, questions and the pressure to know.'],
+    ajna:   ['Awareness', 'Thinking, concepts, opinions and certainty.'],
+    throat: ['Expression', 'Speech and action: where energy becomes manifest.'],
+    g:      ['Identity', 'Love, direction and your sense of self.'],
+    heart:  ['Motor', 'Willpower, self-worth, and the promises you can keep.'],
+    sacral: ['Motor', 'Life force, work, sexuality; answers by gut response.'],
+    solar:  ['Motor & awareness', 'Emotions, moods and the emotional wave.'],
+    spleen: ['Awareness', 'Intuition, health, fear and survival in the moment.'],
+    root:   ['Pressure & motor', 'Adrenal drive, stress and the push to get going.']
+  };
+  document.getElementById('centreCards').innerHTML = Object.entries(H.CENTERS).map(([k, c]) =>
+    `<section class="section"><h3>${c.name}</h3><span class="kind">${INFO[k][0]}</span><p>${INFO[k][1]}</p>
+      <span class="gates">Gates ${c.gates.slice().sort((a, b) => a - b).join(', ')}</span></section>`).join('');
+  document.getElementById('channelRows').innerHTML = H.CHANNELS.map(([a, b]) =>
+    `<tr><td class="num">${a}&ndash;${b}</td><td>${H.CENTERS[H.CENTER_OF[a]].name} &ndash; ${H.CENTERS[H.CENTER_OF[b]].name}</td></tr>`).join('');
+})();
+</script>
+<script src="body/fw-tabs.js"></script>
+</body>
+</html>

@@ -1,7 +1,9 @@
-/* Two levels of tabs for Ancient Frameworks: the frameworks (Prana, Qi, Pneuma)
-   across the top, and each one's own tabs beneath, shown once it is chosen.
-   #prana opens a framework; #prana-ayurveda one of its tabs; a link to anything
-   inside a tab opens both and goes there. Each framework remembers its tab. */
+/* Two levels of tabs (Ancient Frameworks, astrology fundamentals, the Enneagram,
+   Syntheses): the systems across the top (.fw-tabs), and each one's own tabs
+   beneath, shown once it is chosen. #prana opens a system; #prana-ayurveda one of
+   its tabs; a link to anything inside a tab opens both and goes there. Each system
+   remembers its tab. Every change fires 'fw:show' on the document, with the
+   system and tab in its detail. */
 (() => {
   const $ = id => document.getElementById(id);
   const top = document.querySelector('.fw-tabs'), fwBtns = [...top.querySelectorAll('[role="tab"]')];
@@ -23,6 +25,7 @@
     fwBtns.forEach(b => b.setAttribute('aria-selected', b.dataset.fw === f));
     if (view) sel[f] = view;
     inner[f].forEach(b => { $(b.dataset.view).hidden = b.dataset.view !== sel[f]; b.setAttribute('aria-selected', b.dataset.view === sel[f]); });
+    document.dispatchEvent(new CustomEvent('fw:show', {detail: {fw: f, view: sel[f]}}));
     if (target) requestAnimationFrame(() => {
       target.style.scrollMarginTop = clearance(f) + 'px';
       target.scrollIntoView({block: 'start'});

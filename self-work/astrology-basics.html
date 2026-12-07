@@ -6,6 +6,7 @@
 <title>Astrology fundamentals</title>
 <link rel="stylesheet" href="../infra/subpage.css?v=6">
 <link rel="stylesheet" href="astrology/birth-form.css">
+<link rel="stylesheet" href="body/fw.css">
 <style>
   :root{--fire:#c0673f;--earth:#7c9a6a;--air:#d1a24e;--water:#6f80c0;
     --glyph:"Noto Sans Symbols 2","Noto Sans Symbols","Segoe UI Symbol","Apple Symbols","DejaVu Sans",sans-serif;
@@ -78,7 +79,7 @@
     .ec-mid{display:none}
   }
 </style>
-<script src="../infra/nav.js?v=53" defer></script>
+<script src="../infra/nav.js?v=54" defer></script>
 </head>
 <body class="self">
 <nav class="wrap crumbs" aria-label="Breadcrumb"><a href="../index.html" class="crumb-home" aria-label="Home"><svg class="sun-mark" viewBox="0 0 20 20" width="1em" height="1em" aria-hidden="true" style="width:2.2em;height:2.2em;vertical-align:-.75em;overflow:visible"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="10" cy="10" r="2.6" fill="currentColor"/></svg></a> <span>/</span> <a href="index.html">Self Work</a> <span>/</span> <a href="path.html">Path</a> <span>/</span> <span style="margin:0;opacity:.9">Fundamentals of Astrology</span></nav>
@@ -87,19 +88,29 @@
   <p class="lede">The building blocks of three astrological traditions: Western tropical astrology, Vedic astrology and Chinese Bazi.</p>
 </header>
 <main class="wrap">
-  <div class="tabs" role="tablist" aria-label="Astrological system">
-    <button type="button" role="tab" data-view="tropical" aria-controls="tropical">Tropical</button>
-    <button type="button" role="tab" data-view="vedic" aria-controls="vedic">Vedic</button>
-    <button type="button" role="tab" data-view="bazi" aria-controls="bazi">Bazi</button>
+  <div class="fw-tabs" role="tablist" aria-label="Astrological systems">
+    <button type="button" role="tab" data-fw="tropical" aria-controls="tropical">Tropical</button>
+    <button type="button" role="tab" data-fw="vedic" aria-controls="vedic">Vedic</button>
+    <button type="button" role="tab" data-fw="bazi" aria-controls="bazi">Bazi</button>
   </div>
 
-  <!-- ====================== TROPICAL ====================== -->
-  <section class="panel" id="tropical" role="tabpanel">
+  <section class="fw" id="tropical" role="tabpanel">
+  <div class="tabs" role="tablist" aria-label="Tropical topics">
+    <button type="button" role="tab" data-view="tropical-overview" aria-controls="tropical-overview">Overview</button>
+    <button type="button" role="tab" data-view="tropical-elements" aria-controls="tropical-elements">Elements</button>
+    <button type="button" role="tab" data-view="tropical-modes" aria-controls="tropical-modes">Modes</button>
+    <button type="button" role="tab" data-view="tropical-planets" aria-controls="tropical-planets">Planets &amp; houses</button>
+    <button type="button" role="tab" data-view="tropical-aspects" aria-controls="tropical-aspects">Aspects</button>
+    <button type="button" role="tab" data-view="tropical-signs" aria-controls="tropical-signs">Signs</button>
+    <button type="button" role="tab" data-view="tropical-degrees" aria-controls="tropical-degrees">Degrees</button>
+  </div>
+  <section class="panel" id="tropical-overview" role="tabpanel">
     <h2 class="part">Tropical astrology</h2>
     <p class="part-lede">Western astrology ties the zodiac to the seasons: 0° Aries is the spring equinox, whatever the stars behind it.
       A chart is a sentence. The planets are <em>what</em> (the drives in you), the signs are <em>how</em> (the style each drive takes),
       the houses are <em>where</em> (the area of life), and the aspects are <em>how they talk to each other</em>.</p>
-
+  </section>
+  <section class="panel" id="tropical-elements" role="tabpanel" hidden>
     <h2 class="part" id="elements">The four elements</h2>
     <p class="part-lede">Each sign belongs to an element, a basic temperament. A chart heavy in one element leans on its strengths, and a missing element is often a place of effort or fascination.</p>
     <!-- the elements turn in a cycle: fire to earth, earth to air, air to water, water back to fire -->
@@ -119,7 +130,8 @@
       <span class="ec-arrow nw" aria-hidden="true"><svg viewBox="0 0 24 24" style="transform:rotate(315deg)"><path d="M3,12 H19 M13,6 L19,12 L13,18"/></svg></span>
       <p class="ec-mid">Fire becomes earth,<br>earth becomes air,<br>air becomes water,<br>water returns to fire.</p>
     </div>
-
+  </section>
+  <section class="panel" id="tropical-modes" role="tabpanel" hidden>
     <h2 class="part" id="modes">The three modes</h2>
     <p class="part-lede">Each element appears once in every mode, which describes how energy moves. The modes follow the seasons:
       each season starts with a cardinal sign, peaks in a fixed sign and dissolves into a mutable one.</p>
@@ -134,7 +146,8 @@
         <p>The adapters. They close each season and prepare the next, so they adjust, learn and connect. They are flexible and versatile,
           and can scatter or lose their own shape.</p></article>
     </div>
-
+  </section>
+  <section class="panel" id="tropical-planets" role="tabpanel" hidden>
     <h2 class="part" id="planets">Planets, angles &amp; houses</h2>
     <div class="cards">
       <article class="card"><h3>Planets</h3><ul>
@@ -173,7 +186,8 @@
         <li><b>12th</b>: solitude, the unconscious, endings</li>
       </ul></article>
     </div>
-
+  </section>
+  <section class="panel" id="tropical-aspects" role="tabpanel" hidden>
     <h2 class="part" id="aspects">Aspects</h2>
     <p class="part-lede">Aspects are the angles between planets around the wheel. They show which parts of you cooperate and which pull against each other.
       The <em>orb</em> is how far from exact an aspect can be and still count. Tighter aspects are stronger.</p>
@@ -188,11 +202,13 @@
         <tr><td><span class="g" style="color:#a678e0">⚻︎</span> Quincunx</td><td>150°</td><td>2°15′</td><td>Adjustment</td><td>Two planets with nothing in common. An awkward fit that asks for ongoing fine-tuning.</td></tr>
       </tbody></table>
       <p class="kw" style="margin:10px 0 4px">These are the birth chart&rsquo;s starting orbs. They widen by 1°30′ for the Sun and Moon and narrow by 2°15′ for the angles, node, Lilith and Chiron. The dial in Charting The Path makes them all tighter or wider.</p></div>
-
+  </section>
+  <section class="panel" id="tropical-signs" role="tabpanel" hidden>
     <h2 class="part" id="signs">The twelve signs</h2>
     <p class="part-lede">Each sign combines an element with a mode. Every element meets every mode once, which gives twelve distinct temperaments.</p>
     <div class="cards" id="signList"></div>
-
+  </section>
+  <section class="panel" id="tropical-degrees" role="tabpanel" hidden>
     <h2 class="part" id="degrees">Degree theory</h2>
     <p class="part-lede">Each sign spans 30 degrees, from 0° to 29°. Degree theory asks whether the degree itself adds something to a placement.
       Only the whole number counts: 12°58′ is read as 12°.</p>
@@ -225,10 +241,21 @@
         <tr><td><span class="g water">♓︎</span> Pisces</td><td>12°, 24°</td></tr>
       </tbody></table></div>
     <p class="part-lede" style="margin-top:24px">Stojanović&rsquo;s system is recent, first published in 2002, and not every astrologer uses it. Read the planet, sign, house and aspects first.</p>
+  
+  </section>
   </section>
 
-  <!-- ====================== VEDIC ====================== -->
-  <section class="panel" id="vedic" role="tabpanel" hidden>
+  <section class="fw" id="vedic" role="tabpanel" hidden>
+  <div class="tabs" role="tablist" aria-label="Vedic topics">
+    <button type="button" role="tab" data-view="vedic-overview" aria-controls="vedic-overview">Overview</button>
+    <button type="button" role="tab" data-view="vedic-rashis" aria-controls="vedic-rashis">Rashis</button>
+    <button type="button" role="tab" data-view="vedic-grahas" aria-controls="vedic-grahas">Grahas</button>
+    <button type="button" role="tab" data-view="vedic-dignity" aria-controls="vedic-dignity">Dignity</button>
+    <button type="button" role="tab" data-view="vedic-bhavas" aria-controls="vedic-bhavas">Bhavas</button>
+    <button type="button" role="tab" data-view="vedic-nakshatras" aria-controls="vedic-nakshatras">Nakshatras</button>
+    <button type="button" role="tab" data-view="vedic-dashas" aria-controls="vedic-dashas">Dashas</button>
+  </div>
+  <section class="panel" id="vedic-overview" role="tabpanel">
     <h2 class="part">Vedic astrology</h2>
     <p class="part-lede">Jyotish, "the science of light", is the astrology of India. It shares its planets and signs with Western astrology,
       but measures them against the stars, gives the Moon and the rising sign more weight, and times life through planetary periods.</p>
@@ -247,12 +274,14 @@
         <p>Our chart uses the <b>South Indian</b> layout: a square with the signs fixed in place, Pisces top-left and running clockwise.
           The Lagna's box is marked with a diagonal line. The <b>North Indian</b> layout, a diamond, fixes the houses instead.</p></article>
     </div>
-
+  </section>
+  <section class="panel" id="vedic-rashis" role="tabpanel" hidden>
     <h2 class="part" id="rashis">The twelve rashis</h2>
     <p class="part-lede">The signs carry the same meanings as in Western astrology, with Sanskrit names and only traditional rulers.</p>
     <div class="tbl"><table id="rashiTable">
       <thead><tr><th>Rashi</th><th>Sign</th><th>Ruler</th><th>Element</th><th>Quality</th><th>Sidereal span</th></tr></thead><tbody></tbody></table></div>
-
+  </section>
+  <section class="panel" id="vedic-grahas" role="tabpanel" hidden>
     <h2 class="part" id="grahas">The nine grahas</h2>
     <p class="part-lede">Graha means "that which seizes": a force that grips us. Natural benefics tend to give, and natural malefics tend to test.</p>
     <div class="cards">
@@ -266,7 +295,8 @@
       <article class="card"><h3>Rahu · North Node</h3><p class="meta">Shadow planet · malefic</p><p>Obsession, ambition, the foreign and unconventional, worldly hunger.</p></article>
       <article class="card"><h3>Ketu · South Node</h3><p class="meta">Shadow planet · malefic</p><p>Detachment, past-life skill, spirituality, loss and liberation.</p></article>
     </div>
-
+  </section>
+  <section class="panel" id="vedic-dignity" role="tabpanel" hidden>
     <h2 class="part" id="dignity">Dignity</h2>
     <p class="part-lede">A planet is strongest in its sign of exaltation, comfortable in its own sign, and weakest in its debilitation, the sign opposite its exaltation.</p>
     <div class="tbl"><table>
@@ -280,7 +310,8 @@
         <tr><td>Venus</td><td>Meena</td><td>Vrishabha, Tula</td><td>Kanya</td></tr>
         <tr><td>Saturn</td><td>Tula</td><td>Makara, Kumbha</td><td>Mesha</td></tr>
       </tbody></table></div>
-
+  </section>
+  <section class="panel" id="vedic-bhavas" role="tabpanel" hidden>
     <h2 class="part" id="bhavas">The twelve bhavas</h2>
     <p class="part-lede">With whole-sign houses, the Lagna's sign is the 1st house, the next sign the 2nd, and so on.</p>
     <div class="tbl"><table>
@@ -299,13 +330,15 @@
         <tr><td>11th</td><td>Labha</td><td>Gains, income, friends, wishes fulfilled</td></tr>
         <tr><td>12th</td><td>Vyaya</td><td>Loss, expense, foreign lands, sleep, liberation</td></tr>
       </tbody></table></div>
-
+  </section>
+  <section class="panel" id="vedic-nakshatras" role="tabpanel" hidden>
     <h2 class="part" id="nakshatras">The 27 nakshatras</h2>
     <p class="part-lede">The lunar mansions divide the zodiac into 27 segments of 13°20′, roughly one day of the Moon's travel. Each has four
       padas (quarters) and a ruling planet, which sets the order of the dashas. The Moon's nakshatra at birth (janma nakshatra) is a core part of identity.</p>
     <div class="tbl"><table id="nakTable">
       <thead><tr><th>#</th><th>Nakshatra</th><th>Sidereal span</th><th>Lord</th></tr></thead><tbody></tbody></table></div>
-
+  </section>
+  <section class="panel" id="vedic-dashas" role="tabpanel" hidden>
     <h2 class="part" id="dashas">Dashas &amp; divisional charts</h2>
     <div class="cards">
       <article class="card"><h3>Vimshottari dasha</h3>
@@ -317,10 +350,20 @@
           The <b>D9</b> (Navamsa) splits each sign into nine parts of 3°20′. It shows the inner strength of each planet and is the key chart for marriage and dharma.
           A planet strong in both D1 and D9 is said to be truly strong.</p></article>
     </div>
+  
+  </section>
   </section>
 
-  <!-- ====================== BAZI ====================== -->
-  <section class="panel" id="bazi" role="tabpanel" hidden>
+  <section class="fw" id="bazi" role="tabpanel" hidden>
+  <div class="tabs" role="tablist" aria-label="Bazi topics">
+    <button type="button" role="tab" data-view="bazi-overview" aria-controls="bazi-overview">Overview</button>
+    <button type="button" role="tab" data-view="bazi-pillars" aria-controls="bazi-pillars">Pillars</button>
+    <button type="button" role="tab" data-view="bazi-stems" aria-controls="bazi-stems">Stems</button>
+    <button type="button" role="tab" data-view="bazi-branches" aria-controls="bazi-branches">Branches</button>
+    <button type="button" role="tab" data-view="bazi-tengods" aria-controls="bazi-tengods">Ten gods</button>
+    <button type="button" role="tab" data-view="bazi-balance" aria-controls="bazi-balance">Balance &amp; luck</button>
+  </div>
+  <section class="panel" id="bazi-overview" role="tabpanel">
     <h2 class="part">Chinese astrology: Bazi</h2>
     <p class="part-lede">Bazi, "eight characters", also called the Four Pillars of Destiny, describes a birth moment with four pairs of characters:
       one each for the year, month, day and hour. It works on the solar calendar and reads a life through the balance of yin and yang and the five elements.</p>
@@ -341,7 +384,8 @@
       </div>
       <svg class="wuxing" id="wuxingSvg" viewBox="0 0 360 360" role="img" aria-label="The five elements: generating cycle around the circle, controlling cycle across the star"></svg>
     </div>
-
+  </section>
+  <section class="panel" id="bazi-pillars" role="tabpanel" hidden>
     <h2 class="part" id="pillars">The four pillars</h2>
     <p class="part-lede">Each pillar is a heavenly stem on top of an earthly branch. Together they describe different layers and stages of life.</p>
     <div class="cards">
@@ -354,17 +398,20 @@
       <article class="card"><h3>Hour</h3><p class="meta">Children · ambitions · later life</p>
         <p>Set by the two-hour period of birth. The Zi hour, 23:00 to 01:00, crosses midnight, and schools differ on whether the day changes at 23:00 or 00:00.</p></article>
     </div>
-
+  </section>
+  <section class="panel" id="bazi-stems" role="tabpanel" hidden>
     <h2 class="part" id="stems">The ten heavenly stems</h2>
     <p class="part-lede">The five elements, each in yang and yin form. Each Day Master is pictured as a natural image.</p>
     <div class="tbl"><table id="stemTable">
       <thead><tr><th>Stem</th><th>Pinyin</th><th>Element</th><th>Image &amp; character</th></tr></thead><tbody></tbody></table></div>
-
+  </section>
+  <section class="panel" id="bazi-branches" role="tabpanel" hidden>
     <h2 class="part" id="branches">The twelve earthly branches</h2>
     <p class="part-lede">The branches are the twelve animals. Each also marks a two-hour period and a solar month, and holds one to three hidden stems inside it.</p>
     <div class="tbl"><table id="branchTable">
       <thead><tr><th>Branch</th><th>Pinyin</th><th>Animal</th><th>Element</th><th>Hours</th><th>Solar month begins</th><th>Hidden stems</th></tr></thead><tbody></tbody></table></div>
-
+  </section>
+  <section class="panel" id="bazi-tengods" role="tabpanel" hidden>
     <h2 class="part" id="tengods">The Day Master &amp; the ten gods</h2>
     <p class="part-lede">Everything in the chart is read in relation to the Day Master. Each other stem is one of five relationships, in a same- or opposite-polarity version:
       the "ten gods". They name the roles that people and forces play in your life.</p>
@@ -377,7 +424,8 @@
         <tr><td>Element that controls me</td><td>Seven Killings</td><td>Direct Officer</td><td>Authority, pressure, career, rules, and for women the husband</td></tr>
         <tr><td>Element that produces me</td><td>Indirect Resource</td><td>Direct Resource</td><td>Support, learning, the mother, protection, intuition</td></tr>
       </tbody></table></div>
-
+  </section>
+  <section class="panel" id="bazi-balance" role="tabpanel" hidden>
     <h2 class="part" id="balance">Balance, hidden stems &amp; luck pillars</h2>
     <div class="cards">
       <article class="card"><h3>Balance</h3>
@@ -390,6 +438,8 @@
         <p>From a starting age set by the distance from birth to the nearest solar term (three days = one year), life moves through 10-year luck pillars.
           These run forward or backward from the month pillar, depending on the year's polarity and your sex. Each brings its own element into the chart.</p></article>
     </div>
+  
+  </section>
   </section>
 
   <!-- data-for: the tabs each entry belongs to; show() hides the rest -->
@@ -504,26 +554,10 @@
     $('wuxingSvg').innerHTML = s;
   })();
 
-  /* ---------- tabs: #tropical, #vedic, #bazi, or any anchor inside one of them ---------- */
-  const PANELS = ['tropical', 'vedic', 'bazi'];
-  function show(view, scrollTo){
-    PANELS.forEach(p => { $(p).hidden = p !== view; });
-    document.querySelectorAll('#sources [data-for]').forEach(li => { li.hidden = !li.dataset.for.split(' ').includes(view); });
-    document.querySelectorAll('.tabs [role="tab"]').forEach(b => b.setAttribute('aria-selected', b.dataset.view === view));
-    if (scrollTo) requestAnimationFrame(() => scrollTo.scrollIntoView({block: 'start'}));
-  }
-  function fromHash(){
-    const id = decodeURIComponent(location.hash.slice(1));
-    if (PANELS.includes(id)) return show(id);
-    const el = id && document.getElementById(id);
-    const panel = el && el.closest('.panel');
-    show(panel ? panel.id : 'tropical', panel ? el : null);
-  }
-  document.querySelectorAll('.tabs [role="tab"]').forEach(b => b.addEventListener('click', () => {
-    history.replaceState(null, '', '#' + b.dataset.view); show(b.dataset.view);
-  }));
-  window.addEventListener('hashchange', fromHash);
-  fromHash();
+  // the sources list shows the chosen system's entries (the tab script, loaded after this, says which)
+  document.addEventListener('fw:show', e => {
+    document.querySelectorAll('#sources [data-for]').forEach(li => { li.hidden = !li.dataset.for.split(' ').includes(e.detail.fw); });
+  });
 
   // coming from a chart: the back link returns to that same chart
   try {
@@ -532,5 +566,6 @@
   } catch {}
 })();
 </script>
+<script src="body/fw-tabs.js"></script>
 </body>
 </html>
