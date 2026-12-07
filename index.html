@@ -386,7 +386,8 @@
   .t-shard{fill:url(#t-fill);stroke:#fff;stroke-opacity:.9;stroke-width:.06;stroke-linejoin:round}
   .t-facets{fill:none;stroke:#fff;stroke-width:.05;opacity:.55}
   .t-crack{fill:none;stroke:#fff;stroke-width:.09;stroke-linecap:round;stroke-dasharray:1 1;stroke-dashoffset:1}
-  #t-crystal{filter:drop-shadow(0 0 8px rgba(255,255,255,.6))}
+  .t-solo{inset:auto;left:0;top:0;overflow:visible;transform-origin:50% 50%;will-change:transform;
+    filter:drop-shadow(0 0 8px rgba(255,255,255,.6))}
   .t-glint{fill:#fff}
   .t-drop{fill:#6f80c0;filter:drop-shadow(0 0 6px rgba(120,140,220,.85))}
   .t-mote{fill:#fff;filter:drop-shadow(0 0 3px rgba(255,255,255,.9))}
@@ -1057,7 +1058,9 @@
   </section>
   <!-- the crystal on its way down the page: it leaves the hero, follows the
        scroll to the middle of the screen, and later breaks into seeds -->
-  <svg class="traveller" id="traveller" aria-hidden="true">
+  <!-- the crystal itself is its own small layer, moved and scaled with a CSS
+       transform, so phones slide it without redrawing anything -->
+  <svg class="traveller t-solo" id="t-solo" aria-hidden="true" viewBox="-36 -36 72 72">
     <defs>
       <linearGradient id="t-fill" gradientUnits="userSpaceOnUse" x1="-14" y1="-22" x2="14" y2="22">
         <stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#d9dce1"/><stop offset="1" stop-color="#9aa0a9"/>
@@ -1071,6 +1074,8 @@
       <path class="t-crack" pathLength="1" d="M-14,-2.75 L-4,-6.88 L3,1.38 L14,-1.38 M3,1.38 L-2,12.38 L0,22"/>
       <path class="t-glint" opacity="0" d="M8,-23.38 L9.4,-14.3 L16,-12.38 L9.4,-10.45 L8,-1.38 L6.6,-10.45 L0,-12.38 L6.6,-14.3 Z"/>
     </g></g>
+  </svg>
+  <svg class="traveller" id="traveller" aria-hidden="true">
     <!-- a drop in the crystal's own units: round, r=9, its bottom at y=0 -->
     <path class="t-drop" id="t-drop" opacity="0" d="M0,-18 C5,-18 9,-14 9,-9 C9,-4 5,0 0,0 C-5,0 -9,-4 -9,-9 C-9,-14 -5,-18 0,-18 Z"/>
     <g id="t-dust"></g>
@@ -1222,8 +1227,9 @@
     var pan=document.getElementById('pan'), plants=document.getElementById('plants'), line=document.getElementById('g-line');
     var rootsG=document.getElementById('roots'), coilsG=document.getElementById('coils'), globeG=document.getElementById('globe'), seedsG=document.getElementById('seeds');
     var clipC=document.getElementById('globe-clip-c');
-    var trav=document.getElementById('traveller'), tc=document.getElementById('t-crystal'), dustG=document.getElementById('t-dust');
-    var shards=trav.querySelectorAll('.t-shard'), tcrack=trav.querySelector('.t-crack'), tfacets=trav.querySelector('.t-facets');
+    var trav=document.getElementById('traveller'), solo=document.getElementById('t-solo'), dustG=document.getElementById('t-dust');
+    var shards=solo.querySelectorAll('.t-shard'), tcrack=solo.querySelector('.t-crack'), tfacets=solo.querySelector('.t-facets');
+    function travOn(on){ trav.classList.toggle('on',on); solo.classList.toggle('on',on); }
     var art=document.querySelector('.hero-art'), heroPrism=art&&art.querySelector('.c-prism');
     var ch={self:document.getElementById('ch-self'),ground:document.getElementById('ch-ground'),world:document.getElementById('ch-world')};
     var NS='http://www.w3.org/2000/svg';
@@ -1241,7 +1247,6 @@
     function layout(){
       var W=innerWidth, H=stage.clientHeight||innerHeight, mobile=W<760, cx=W/2;
       scene.setAttribute('viewBox','0 0 '+W+' '+H);
-      trav.setAttribute('viewBox','0 0 '+W+' '+innerHeight);
       var cs=Math.min(H*.17,W*.24,150)/44;                       // crystal: art units -> px
       var lineY=H*(mobile?.5:.55);
       var Lw=Math.min(W*.88,900), k=Lw/340;                       // k: px per unit of the plants' drawing
@@ -1251,6 +1256,10 @@
       var gy=H*(mobile?.4:.57), gcy=gy+P, tipY=gcy-R;                // globe centre on screen, and in scene coords
       G={W:W,H:H,cx:cx,cs:cs,crystalY:H*(mobile?.44:.47),crystalHigh:H*(mobile?.24:.26),lineY:lineY,k:k,R:R,P:P,gcy:gcy,tipY:tipY,
          treeH:Math.min(H*.38,lineY-H*.08)};
+      // the solo layer is drawn at the crystal's largest size; the transform only ever shrinks it
+      var hp=heroPrism&&heroPrism.getBoundingClientRect().height/44;
+      G.base=Math.max(cs,hp||0)*1.05;
+      solo.style.width=solo.style.height=(72*G.base).toFixed(1)+'px';
       stage.style.setProperty('--ground-top',(lineY+16+6*k)+'px');
       stage.style.setProperty('--mid',Math.max(cs*44*1.8,R*2.5)+'px');
       // where the finished globe sits on screen (it drops 22px as it breaks free),
@@ -1510,7 +1519,7 @@
 
     var qMax=0, sy=scrollY;                                      // the furthest q reached; the smoothed scroll position
     function update(){
-      var y=sy, H=innerHeight, jTop=journey.offsetTop, jH=journey.offsetHeight;
+      var y=sy, H=G.H||innerHeight, jTop=journey.offsetTop, jH=journey.offsetHeight;
       var pre=clamp(y/Math.max(1,jTop),0,1), qLive=clamp((y-jTop)/Math.max(1,jH-H),0,1);
       qMax=Math.max(qMax,qLive); var q=qMax;
 
@@ -1527,7 +1536,7 @@
       // when the journey has settled it sits whole in its panel above the line.
       var whole=q<.335, away=y>2&&whole;
       art&&art.classList.toggle('crystal-away',away);
-      trav.classList.toggle('on',settled||(away&&q<.41));
+      travOn(settled||(away&&q<.41));
       if(settled){
         var sTop=scrollY<jTop?jTop-scrollY:Math.min(0,jTop+jH-H-scrollY);   // the stage's top on screen, once unpinned
         G.cy=G.crystalY-S-V+sTop; G.cr={x:G.cx,y:G.cy,s:G.cs,e:1,live:false};
@@ -1616,7 +1625,7 @@
        as usual, and at the moment it lets go (61.78%) this copy takes over at
        exactly its place and size and falls the rest of the way; the further
        you've scrolled, the further it falls. */
-    var tdrop=document.getElementById('t-drop'), tglint=trav.querySelector('.t-glint');
+    var tdrop=document.getElementById('t-drop'), tglint=solo.querySelector('.t-glint'), lastFilter='';
     var heroDrop=document.querySelector('.droplet');
     function clock(){                                    // ms into the hero's 9s cycle
       var a=heroDrop&&heroDrop.getAnimations&&heroDrop.getAnimations()[0];
@@ -1627,7 +1636,8 @@
       var T=clock(), formed=art&&art.classList.contains('formed');
       // bob: the hero's own bob is in the start position (weight 1-e); this adds ours (weight e)
       var bob=formed?-Math.sin(2*Math.PI*(((T+864)%4500)/4500))*1.6*c.e:0;    // crystal units, at rest as drops land
-      tc.setAttribute('transform','translate('+f1(c.x)+' '+f1(c.y)+') scale('+c.s.toFixed(3)+') translate(0 '+bob.toFixed(2)+')');
+      var half=36*G.base;
+      solo.style.transform='translate3d('+f1(c.x-half)+'px,'+f1(c.y+bob*c.s-half)+'px,0) scale('+(c.s/G.base).toFixed(4)+')';
       var p=T/9000, show=formed&&c.live&&trav.classList.contains('on');
       // the drop: lets go of the ring at 61.78%, falls onto the tip by 64.9%, splashes by 65.4%
       var tipY=c.y+(-22+bob)*c.s, op=0, dx=c.x, dy=0, sx=1, sy=1, rk=1;
@@ -1645,7 +1655,8 @@
       if(op>0) tdrop.setAttribute('transform','translate('+f1(dx)+' '+f1(dy)+') scale('+(rk*sx).toFixed(3)+' '+(rk*sy).toFixed(3)+')');
       // the flare and glint as it lands
       var fl=show?seg(p,.649,.662)*(1-seg(p,.662,.82)):0;
-      tc.style.filter='drop-shadow(0 0 '+f1(8+14*fl)+'px rgba(255,255,255,'+(.6+.35*fl).toFixed(2)+')) brightness('+(1+.3*fl).toFixed(2)+')';
+      var flt='drop-shadow(0 0 '+f1(8+14*fl)+'px rgba(255,255,255,'+(.6+.35*fl).toFixed(2)+')) brightness('+(1+.3*fl).toFixed(2)+')';
+      if(flt!==lastFilter){ solo.style.filter=flt; lastFilter=flt; }        // only repaint the glow when it changes
       var g=show?seg(p,.656,.674)*(1-seg(p,.674,.7)):0;
       tglint.setAttribute('opacity',g.toFixed(2));
       tglint.setAttribute('transform','translate(8 -12.38) rotate('+f1(90*seg(p,.656,.7))+') scale('+(.2+g).toFixed(2)+') translate(-8 12.38)');
@@ -1667,7 +1678,12 @@
     function onScroll(){ if(!gliding){gliding=true;lastT=0;requestAnimationFrame(glide)} }
     var rt;
     addEventListener('scroll',onScroll,{passive:true});
-    addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){sy=scrollY;layout();update()},120)});
+    var lastW=innerWidth, lastH=innerHeight;
+    addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){
+      var minor=innerWidth===lastW&&Math.abs(innerHeight-lastH)<160;   // a phone's toolbar sliding in or out
+      if(!minor){ lastW=innerWidth; lastH=innerHeight; sy=scrollY; layout(); }
+      update();
+    },120)});
     layout(); update();
   })();
 </script>
