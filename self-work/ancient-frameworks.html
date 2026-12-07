@@ -19,7 +19,7 @@
   .samkhya .flowl,.samkhya .rajas path{fill:none;stroke:var(--accent);stroke-width:1.2;opacity:.8}
   .samkhya .dash{stroke-dasharray:4 4}
   .samkhya .rays line{stroke:var(--accent);stroke-width:1.2;opacity:.6}
-  .samkhya .seed{fill:var(--accent)}
+  .samkhya .seed,.samkhya .start,.samkhya .arr{fill:var(--accent)}
   .samkhya marker path{fill:var(--accent)}
   .samkhya text{text-anchor:middle;fill:var(--paper)}
   .samkhya .name{font-size:17px;fill:var(--accent)}
@@ -92,13 +92,15 @@
       <svg viewBox="0 -14 600 470" role="img" aria-labelledby="sk-t">
         <title id="sk-t">Samkhya's unfolding of creation: Purusha and Prakruti, joined, give rise to Mahad, then Ahamkar, which works through the three gunas. Through satva come the organic universe; through tamas the inorganic; rajas moves both.</title>
         <defs><marker id="sk-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z"/></marker></defs>
-        <!-- Purusha and Prakruti, held in one figure of eight: the witness and the one who creates -->
-        <path class="loop" d="M300,66 C370,-22 520,-22 520,66 C520,154 370,154 300,66 C230,-22 80,-22 80,66 C80,154 230,154 300,66" />
+        <!-- one movement in a figure of eight: it begins beneath Prakruti, rises over her, crosses down beneath Purusha,
+             rises over him, and comes down into Mahad -->
+        <path class="loop" marker-end="url(#sk-a)" d="M392,128 C452,140 518,118 518,66 C518,2 368,-22 300,66 C266,110 226,134 180,132 C128,130 82,110 82,66 C82,2 232,-26 290,40 C302,58 300,90 300,126" />
+        <circle class="start" cx="392" cy="128" r="3.5"/>
+        <g class="arrows"><path class="arr" d="M-5,-4 L5,0 L-5,4 Z" transform="translate(477.5 121.0) rotate(-24)"/><path class="arr" d="M-5,-4 L5,0 L-5,4 Z" transform="translate(448.0 10.5) rotate(-171)"/><path class="arr" d="M-5,-4 L5,0 L-5,4 Z" transform="translate(244.5 116.2) rotate(151)"/><path class="arr" d="M-5,-4 L5,0 L-5,4 Z" transform="translate(111.5 114.8) rotate(-149)"/><path class="arr" d="M-5,-4 L5,0 L-5,4 Z" transform="translate(138.5 10.2) rotate(-18)"/></g>
         <circle class="node" cx="180" cy="66" r="46"/><circle class="node" cx="420" cy="66" r="46"/>
         <text class="name" x="180" y="62">Purusha</text><text class="sub" x="180" y="82">the witness</text>
         <text class="name" x="420" y="62">Prakruti</text><text class="sub" x="420" y="82">the creator</text>
         <!-- Mahad: cosmic intellect, drawn as light -->
-        <line class="flowl" x1="300" y1="72" x2="300" y2="124" marker-end="url(#sk-a)"/>
         <g class="rays"><line x1="338.0" y1="178.0" x2="348.0" y2="178.0"/><line x1="332.9" y1="197.0" x2="341.6" y2="202.0"/><line x1="319.0" y1="210.9" x2="324.0" y2="219.6"/><line x1="300.0" y1="216.0" x2="300.0" y2="226.0"/><line x1="281.0" y1="210.9" x2="276.0" y2="219.6"/><line x1="267.1" y1="197.0" x2="258.4" y2="202.0"/><line x1="262.0" y1="178.0" x2="252.0" y2="178.0"/><line x1="267.1" y1="159.0" x2="258.4" y2="154.0"/><line x1="281.0" y1="145.1" x2="276.0" y2="136.4"/><line x1="300.0" y1="140.0" x2="300.0" y2="130.0"/><line x1="319.0" y1="145.1" x2="324.0" y2="136.4"/><line x1="332.9" y1="159.0" x2="341.6" y2="154.0"/></g>
         <circle class="node" cx="300" cy="178" r="34"/><text class="name" x="300" y="184">Mahad</text>
         <text class="side" x="356" y="174">Cosmic Intellect</text><text class="side dim" x="356" y="192">Buddhi</text>
