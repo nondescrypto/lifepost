@@ -223,7 +223,6 @@ body.has-nav:not(.nav-home){padding-top:56px}\
       return '<svg viewBox="0 0 20 20" width="' + size + '" height="' + size + '" aria-hidden="true" style="overflow:visible">' +
         '<path d="' + path + '" fill="currentColor"/><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="' + (line || 1.6) + '"/></svg>';
     };
-    var date = now.toLocaleDateString('en-GB', {day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC'});
     var age = 'About ' + Math.round(e / 360 * 29.53) + ' days since the new moon';
     // the bar: the mark alone; its name is there for a hover and for screen readers
     // both Moons lead to Charting The Path
@@ -248,7 +247,7 @@ body.has-nav:not(.nav-home){padding-top:56px}\
     if (!foot) return;
     var el = document.createElement('a');
     el.className = 'sn-moon'; el.href = path; el.title = age + '. Charting The Path';
-    el.innerHTML = '<span>' + name + ' &middot; ' + Math.round(lit * 100) + '% lit &middot; ' + date + ' UTC</span>' + svg('2.2em');
+    el.innerHTML = '<span>' + name + ' &middot; ' + Math.round(lit * 100) + '% lit</span>' + svg('2.2em');
     if (!foot.classList.contains('site-foot')) foot.classList.add('sn-has-moon');
     (foot.querySelector('.foot-row') || foot).appendChild(el);     // the home page keeps a row for it, beside the Sun
   })();
