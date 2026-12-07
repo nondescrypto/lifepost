@@ -1315,6 +1315,13 @@
       var tb0=tg[tg.length-1], trBack=mk('g',{transform:'translate('+f1(tb0[0])+' '+f1(tb0[1])+') scale('+k.toFixed(3)+')'},plants);
       var r2=rng(11);
       nettlePatch();
+      // more bushes on the right of the main trunk, behind the trunks: blueberry,
+      // amber and elderberry, between and beyond the two red-berried ones in front
+      var BERRIES=[['#3f4a9e','#a9b2ea'],['#e3892b','#ffd39a'],['#2b1b2e','#8d6f93']];
+      [34,52,82,111,140,158].forEach(function(d,n){
+        var bx=tb0[0]+d*k;
+        bush(onLine(bx),{back:true, scale:1.15+(n%2)*.2, berry:BERRIES[n%3], delay:(.2+n*.15).toFixed(2)});
+      });
       // tg runs out from the centre, alternating left and right (0 -38, 1 +38, 2 -67, 3 +67 ...).
       // 8 (far left) is a clump of nettles; 6 (2nd from the left) a zucchini vine; 5 and 3 (3rd and 4th from the right) are
       // berry bushes; 0, 1, 2 and 4 grow nothing (GONE, which the roots below skip too)
@@ -1370,11 +1377,15 @@
           mk('path',{d:leaf(2.6,1.1),fill:'#5f8a4e',transform:'translate('+f1(lean)+' '+f1(-h)+') rotate(-90)'},n);   // the tip
         }
       }
-      // a low bush, dense and rounded, hung with red berries; drawn last, in front
-      // of the banyan's aerial roots
-      function bush(p){
-        var g=mk('g',{transform:'translate('+f1(p[0])+' '+f1(p[1])+') scale('+(k*1.5).toFixed(3)+')'},plants);
-        var b=mk('g',{class:'pl-bush'},g), greens=['#4f6b44','#5d7a4f','#6a8a5a','#78995f'];
+      // a low bush, dense and rounded, hung with berries. The two red-berried ones
+      // are drawn last, in front of the banyan's aerial roots; others stand further
+      // back (o.back), behind the trunks, a little smaller and darker, their berries
+      // in o.berry ([fill, highlight])
+      function bush(p,o){
+        o=o||{};
+        var g=mk('g',{transform:'translate('+f1(p[0])+' '+f1(p[1])+') scale('+(k*(o.scale||1.5)).toFixed(3)+')'},o.parent||plants);
+        var b=mk('g',{class:'pl-bush',style:o.delay?'transition-delay:'+o.delay+'s':''},g);
+        var greens=o.back?['#435d3b','#4f6b44','#5a7650','#668559']:['#4f6b44','#5d7a4f','#6a8a5a','#78995f'];
         var CL=[[-9,-2,3.2,0],[9,-2,3.2,0],[-6.5,-4.5,4.4,1],[6.5,-4.5,4.4,1],[0,-4.5,5.2,1],[-3.5,-9,4.6,2],[3.5,-9.5,4.6,2],[0,-13,4,3]];
         CL.forEach(function(l){
           mk('circle',{cx:l[0],cy:l[1],r:l[2],fill:greens[l[3]]},b);
@@ -1386,7 +1397,8 @@
           var cl=CL[2+Math.floor(r2()*(CL.length-2))], ba=r2()*6.28, bd=Math.sqrt(r2())*(cl[2]-1.6);
           var bx=cl[0]+Math.cos(ba)*bd, by=cl[1]+Math.sin(ba)*bd;
           var bg=mk('g',{class:'pl-berry',style:'transition-delay:'+(j*.09).toFixed(2)+'s'},mk('g',{transform:'translate('+f1(bx)+' '+f1(by)+')'},g));
-          mk('circle',{r:1,fill:'#b3263a'},bg); mk('circle',{cx:-.32,cy:-.32,r:.32,fill:'#f2b5bd'},bg);
+          var bc=o.berry||['#b3263a','#f2b5bd'];
+          mk('circle',{r:1,fill:bc[0]},bg); mk('circle',{cx:-.32,cy:-.32,r:.32,fill:bc[1]},bg);
         }
       }
       // the banyan: a gnarled trunk of fused strands, long level limbs, a wide
@@ -1476,7 +1488,7 @@
             transform:'translate('+f1(Math.cos(la)*ld)+' '+f1(Math.sin(la)*ld)+') rotate('+f1(r()*360)+') scale('+(.32+r()*.18).toFixed(2)+')'},g);
         }
       });
-      bushes.forEach(bush);
+      bushes.forEach(function(p){ bush(p); });
     }
 
     // A rammed-earth hut in the distance, under the left of the banyan's crown:
