@@ -1351,14 +1351,14 @@
       G.pillars=[];
       for(var i=0;i<16;i++){
         // the trunks the aerial roots have thickened into, by slot (0 is the far left, 15 the far right;
-        // 7 and 8 fall in the main trunk): from the left the 2nd is the thickest and the 4th next;
-        // from the right the 4th, then the 1st, 2nd and 6th alike
-        var PW={1:9, 3:7.2, 5:3.6, 10:5.6, 12:8.4, 14:5.6, 15:5.6};
+        // 7 and 8 fall in the main trunk). From the left: the 4th is by far the thickest, then the
+        // 2nd, then the 3rd; the 5th has gone. From the right: the 4th, then the 1st, 2nd and 6th alike.
+        var PW={1:9, 2:4, 3:21.6, 5:3.6, 10:5.6, 12:8.4, 14:5.6, 15:5.6};
         var ax=(-.9+1.8*(i+.5)/16+(r()-.5)*.06)*Wc, top=cyc+Hc*.06, sway=(r()-.5)*5, pillar=i in PW;
-        if(Math.abs(ax)<16) continue;                                // not through the main trunk
+        if(Math.abs(ax)<16||i===4) continue;                         // not through the main trunk; and the 5th from the left is gone
         var rw=[3,5,10,12].indexOf(i)>=0?0:r();                       // (keeps the drawing's random sequence as it was)
         var pw=pillar?PW[i]:(.8+rw*.8), pe=null;
-        if(pillar) G.pillars.push(pe={x:base[0]+(ax+sway*.3)*k, y:onLine(base[0]+(ax+sway*.3)*k)[1], w:pw});
+        if(pillar) G.pillars.push(pe={i:i, x:base[0]+(ax+sway*.3)*k, y:onLine(base[0]+(ax+sway*.3)*k)[1], w:pw});
         // where the ground is under this one: the line arches, so each trunk has its own foot
         var foot=(onLine(base[0]+(ax+sway*.3)*k)[1]-base[1])/k;
         var ag=mk('g',{class:'pl-aerial',style:'transition-delay:'+(2+r()*.8).toFixed(2)+'s'},tr);
@@ -1405,10 +1405,9 @@
         return 'M'+p.join(' L')+' Z';
       }
       // the climbers: the morning glory from its seed up the nearest trunk on the
-      // left, and clematis up the two outermost trunks on the right
+      // left, and clematis up the 4th trunk from the right (slot 12)
       if(glory) climber(glory, nearest(glory[0]), 'glory');
-      var right=(G.pillars||[]).slice(-2);
-      right.forEach(function(P,n){ climber(null, P, 'clematis', n); });
+      climber(null, (G.pillars||[]).filter(function(P){return P.i===12})[0], 'clematis', 0);
       lobes.forEach(function(l,i){
         var h=Math.max(0,Math.min(1,(cyc-l[0])/dome)), shade=Math.min(4,Math.floor(h*4.2+r()*.8));
         // position on the outer group: the growing animation's CSS transform would override it on the inner one
@@ -1425,7 +1424,7 @@
 
     // Climbers twine up the banyan's trunks. The morning glory runs along the
     // ground from where its seed fell to the nearest trunk and twines up it, with
-    // heart-shaped leaves and blue trumpets. The clematis rises from a trunk's
+    // heart-shaped leaves and blue trumpets. The clematis rises from its trunk's
     // own foot with paired narrow leaves and pink-violet six-petalled stars.
     function nearest(x){
       return (G.pillars||[]).reduce(function(a,b){return !a||Math.abs(b.x-x)<Math.abs(a.x-x)?b:a},null);
@@ -1520,7 +1519,7 @@
         addRoot(tb[0]+o*k*.9,tb[1]+1,.7+r()*.15,[4,5.5,7,5.5,4][i],1.6+r()*.5,true);
       });
       (G.pillars||[]).forEach(function(p){
-        var n=p.w>5?2:1, w=Math.max(1.4,p.w*.48/n*1.6);
+        var n=p.w>5?2:1, w=Math.min(7,Math.max(1.4,p.w*.48/n*1.6));   // (capped, so the giant's roots don't outweigh the banyan's own)
         for(var j=0;j<n;j++) addRoot(p.x+(j-(n-1)/2)*3*k,p.y+1,Math.min(.85,.5+p.w*.04+r()*.08),w,1.3+r()*.4,p.w>5);
       });
       // the globe the ball becomes: drawn as a real sphere (orthographic), so it can turn
