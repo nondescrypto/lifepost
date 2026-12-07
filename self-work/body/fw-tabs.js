@@ -56,7 +56,7 @@
     if (fws.includes(id)) return show(id, null, null);
     if (extras.includes(id)) return showExtra(id);
     const fw = el && el.closest('.fw'), panel = el && el.closest('.panel');
-    if (fw) return show(fw.id, panel ? panel.id : null, panel ? el : null);
+    if (fw) return show(fw.id, panel ? panel.id : null, panel || el !== fw ? el : null);   // a system without tabs still scrolls to what was linked
     show(fws[0]);
   }
   fwBtns.forEach(b => b.addEventListener('click', () => {
