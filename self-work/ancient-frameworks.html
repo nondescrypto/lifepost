@@ -9,6 +9,23 @@
 <link rel="stylesheet" href="body/fw.css?v=2">
 <script src="../infra/nav.js?v=58" defer></script>
 <style>
+  /* the seats of the three doshas */
+  .seats{max-width:560px;margin:8px auto 36px}
+  .seats svg{display:block;width:100%;font-family:var(--serif)}
+  .seats .body{fill:none;stroke:var(--paper);stroke-width:1.4;opacity:.75;stroke-linecap:round}
+  .seats .organ{fill:none;stroke:var(--accent);stroke-width:1.3;stroke-linejoin:round;stroke-linecap:round;opacity:.9}
+  .seats .organ.thin{stroke-width:1.1;opacity:.75}
+  .seats .brace{fill:none;stroke:var(--accent);stroke-width:1.3}
+  .seats .em{fill:var(--panel);stroke:var(--accent);stroke-width:1.3}
+  .seats .em-in path,.seats .em-in line{fill:none;stroke:var(--accent);stroke-width:1.1}
+  .seats .prana{fill:none;stroke:var(--accent);stroke-width:1.7;stroke-dasharray:2 6;stroke-linecap:round}
+  .seats marker path{fill:var(--accent)}
+  .seats text{fill:var(--paper)}
+  .seats .dn{fill:var(--accent);font-size:19px}
+  .seats .ds,.seats .ps{font-family:var(--sans);font-size:12.5px;opacity:.75}
+  .seats .pl{fill:var(--accent);font-size:15px}
+  .seats .end{text-anchor:end}
+  @media (max-width:560px){.seats .ds,.seats .ps{font-size:15px}.seats .dn{font-size:21px}}
   #prana-twenty-four{font-size:1.6rem;margin-top:56px}   /* a smaller heading, still above the text beneath it */
   /* the head in profile, with each element at its sense */
   .head{max-width:560px;margin:8px auto 28px}
@@ -265,6 +282,37 @@
         <tr><td>Feelings</td><td>Freshness; nervousness, fear, anxiety</td><td>Intelligence; anger, hate, jealousy</td><td>Calm, forgiveness, love; attachment, greed, envy</td></tr>
         <tr><td>Seats</td><td>Large intestine, pelvis, bones, skin, ears, thighs</td><td>Small intestine, stomach, sweat glands, blood, fat, eyes, skin</td><td>Chest above all; throat, sinuses, head, nose, mouth, stomach, joints</td></tr>
       </tbody></table></div>
+    <h3 class="sub" id="prana-seats">The seats of the doshas</h3>
+    <figure class="seats">
+      <svg viewBox="0 0 560 600" role="img" aria-labelledby="st-t">
+        <title id="st-t">The seats of the three doshas in the body: Kapha in the chest, Pitta in the stomach and small intestine, Vata in the large intestine and pelvis. Vital prana enters from above, at the crown; nutrient prana with the breath and food.</title>
+        <defs><marker id="st-a" viewBox="0 0 12 10" refX="11" refY="5" markerWidth="11" markerHeight="9.2" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L12,5 L0,10 L3,5 Z"/></marker></defs>
+        <!-- prana: vital, from above into the crown; nutrient, with breath and food -->
+        <path class="prana" d="M390,6 L390,64" marker-end="url(#st-a)"/>
+        <text class="pl" x="400" y="22">Vital prana</text>
+        <path class="prana" d="M228,104 Q300,118 360,134" marker-end="url(#st-a)"/>
+        <text class="pl end" x="220" y="100">Nutrient prana</text><text class="ps end" x="220" y="116">with breath and food</text>
+        <!-- the figure -->
+        <ellipse class="body" cx="390" cy="118" rx="34" ry="42"/>
+        <path class="body" d="M377,159 L377,180 C350,186 304,192 290,210 C278,226 280,262 282,300 C286,360 294,400 286,470 C280,520 278,560 280,590"/>
+        <path class="body" d="M403,159 L403,180 C430,186 476,192 490,210 C502,226 500,262 498,300 C494,360 486,400 494,470 C500,520 502,560 500,590"/>
+        <!-- lungs, windpipe and diaphragm -->
+        <path class="organ" d="M390,170 L390,236 M390,236 Q382,244 374,250 M390,236 Q398,244 406,250"/>
+        <path class="organ" d="M380,228 C346,222 312,250 312,296 C312,326 338,334 374,322 C380,300 382,260 380,228 Z"/>
+        <path class="organ" d="M400,228 C434,222 468,250 468,296 C468,326 442,334 406,322 C400,300 398,260 400,228 Z"/>
+        <path class="organ" d="M306,340 Q390,318 474,340"/>
+        <!-- stomach -->
+        <path class="organ" d="M396,342 C424,340 438,360 430,382 C422,404 390,410 370,398 C360,390 368,380 380,384"/>
+        <!-- the large intestine, framing the small -->
+        <path class="organ" d="M370,572 C350,572 324,560 324,540 L324,440 C324,426 334,420 348,420 L432,420 C446,420 456,426 456,440 L456,526 C456,546 434,552 410,548 C394,546 390,556 390,584"/>
+        <path class="organ thin" d="M350,446 C370,432 410,432 430,446 C444,458 420,470 390,464 C360,458 336,472 350,486 C364,500 416,498 430,486 C444,474 440,510 420,514 C400,518 360,516 348,508"/>
+        <!-- the three seats, bracketed, with their emblems -->
+        <path class="brace" d="M266,212 q-9,0 -9,10 L257,261 q0,10 -9,10 q9,0 9,10 L257,320 q0,10 9,10"/><path class="brace" d="M266,338 q-9,0 -9,10 L257,365 q0,10 -9,10 q9,0 9,10 L257,402 q0,10 9,10"/><path class="brace" d="M266,420 q-9,0 -9,10 L257,490 q0,10 -9,10 q9,0 9,10 L257,570 q0,10 9,10"/>
+        <clipPath id="em-kapha"><circle cx="86" cy="274" r="21"/></clipPath><circle class="em" cx="86" cy="274" r="22"/><g class="em-in" clip-path="url(#em-kapha)"><path d="M60,262 q6.5,-6 13.0,0 q6.5,6 13.0,0 q6.5,-6 13.0,0 q6.5,6 13.0,0"/><path d="M60,269 q6.5,-6 13.0,0 q6.5,6 13.0,0 q6.5,-6 13.0,0 q6.5,6 13.0,0"/><line x1="60" y1="278" x2="112" y2="278"/><line x1="60" y1="284" x2="112" y2="284"/><line x1="60" y1="290" x2="112" y2="290"/></g><text class="dn" x="126" y="270">Kapha</text><text class="ds" x="126" y="288">Water &amp; Earth</text>
+        <clipPath id="em-pitta"><circle cx="86" cy="374" r="21"/></clipPath><circle class="em" cx="86" cy="374" r="22"/><g class="em-in" clip-path="url(#em-pitta)"><path d="M68,382 C66,372 76,368 74,358 C80,368 82,374 80,382"/><path d="M80,382 C78,372 88,368 86,358 C92,368 94,374 92,382"/><path d="M92,382 C90,372 100,368 98,358 C104,368 106,374 104,382"/><path d="M60,386 q6.5,-6 13.0,0 q6.5,6 13.0,0 q6.5,-6 13.0,0 q6.5,6 13.0,0"/></g><text class="dn" x="126" y="370">Pitta</text><text class="ds" x="126" y="388">Fire &amp; Water</text>
+        <clipPath id="em-vata"><circle cx="86" cy="494" r="21"/></clipPath><circle class="em" cx="86" cy="494" r="22"/><g class="em-in" clip-path="url(#em-vata)"><path d="M87.0,494.0 L87.4,494.2 L87.7,494.5 L88.0,495.0 L88.2,495.5 L88.2,496.1 L88.1,496.7 L87.9,497.3 L87.5,498.0 L87.0,498.5 L86.4,499.0 L85.6,499.4 L84.7,499.7 L83.7,499.8 L82.6,499.8 L81.6,499.5 L80.5,499.1 L79.5,498.4 L78.5,497.5 L77.7,496.5 L77.0,495.3 L76.5,493.9 L76.2,492.4 L76.2,490.9 L76.4,489.3 L76.9,487.6 L77.6,486.1 L78.7,484.6 L80.0,483.2 L81.5,482.1 L83.2,481.1 L85.2,480.5 L87.2,480.1 L89.4,480.0 L91.6,480.3 L93.8,481.0 L95.9,482.0 L97.9,483.3 L99.7,485.0 L101.2,487.0 L102.5,489.2 L103.4,491.7 L104.0,494.3 L104.2,497.1 L103.9,499.9 L103.2,502.7 L102.0,505.4 L100.4,507.9"/></g><text class="dn" x="126" y="490">Vata</text><text class="ds" x="126" y="508">Air &amp; Ether</text>
+      </svg>
+    </figure>
     <p class="table-soon">Dosha attributes <span class="soon">Coming soon</span></p>
     <p class="table-soon">Constitution test <span class="soon">Coming soon</span></p>
 
