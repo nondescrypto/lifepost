@@ -1037,14 +1037,30 @@
     </div>
     <div class="subpanel" id="prana-treatment" role="tabpanel" hidden>
       <div class="subtabs inner" role="tablist" aria-label="Treatment">
-        <button type="button" role="tab" data-sub="prana-tx-pancha-karma" aria-controls="prana-tx-pancha-karma">Pancha Karma</button>
+        <button type="button" role="tab" data-sub="prana-tx-overview" aria-controls="prana-tx-overview">Overview</button>
         <button type="button" role="tab" data-sub="prana-tx-vaman" aria-controls="prana-tx-vaman">Vaman</button>
         <button type="button" role="tab" data-sub="prana-tx-virechan" aria-controls="prana-tx-virechan">Virechan</button>
         <button type="button" role="tab" data-sub="prana-tx-basti" aria-controls="prana-tx-basti">Basti</button>
         <button type="button" role="tab" data-sub="prana-tx-nasya" aria-controls="prana-tx-nasya">Nasya</button>
+        <button type="button" role="tab" data-sub="prana-tx-rakta-moksha" aria-controls="prana-tx-rakta-moksha">Rakta Moksha</button>
+        <button type="button" role="tab" data-sub="prana-tx-shamana" aria-controls="prana-tx-shamana">Shamana</button>
       </div>
-      <div class="subpanel" id="prana-tx-pancha-karma" role="tabpanel">
-      <h2 class="part" id="prana-pancha-karma">Pancha karma</h2>
+      <div class="subpanel" id="prana-tx-overview" role="tabpanel">
+      <h2 class="part" id="prana-treatment-aim">Treatment</h2>
+      <p class="part-lede">Every Ayurvedic treatment aims at one thing: to bring vata, pitta and kapha back into balance, since disease comes of their falling out of it.</p>
+      <p class="part-lede">Ayurveda holds that no treatment, whether medicine, acupuncture, chiropractic, massage or any other, should begin until the toxins behind the disease have been cleared. Treat on top of them and they are only pushed deeper into the tissues. The symptoms may ease, but the cause is untouched, and the illness comes back in the same form or another.</p>
+      <p class="part-lede">So there are two kinds of treatment: <em>eliminating</em> the toxins, and <em>neutralizing</em> them. Both work on the body and on the emotions.</p>
+      <h3 class="sub" id="prana-emotional-release">Emotional release</h3>
+      <p class="part-lede">Anger, fear, anxiety, nervousness, jealousy, possessiveness and greed are part of being human, yet most of us learn as children not to show them, and begin early to hold them down. Held down, they unbalance the doshas and breed the toxins that make disease. Ayurveda asks for them to be released.</p>
+      <p class="part-lede">The way is to watch and let go. When anger comes, be wholly aware of it, and follow it from its start to its end. Watching it shows you what it is, and then it can be let go. Every negative emotion can be met this way, and through awareness released.</p>
+      <div class="scroll"><table class="dx-table">
+        <thead><tr><th>Emotion</th><th>Dosha</th><th>Held down, it disturbs</th></tr></thead>
+        <tbody>
+          <tr><td>Fear</td><td>Vata</td><td>The kidneys</td></tr>
+          <tr><td>Anger</td><td>Pitta</td><td>The liver</td></tr>
+          <tr><td>Greed, envy and possessiveness</td><td>Kapha</td><td>The heart and spleen</td></tr>
+        </tbody></table></div>
+      <h3 class="sub" id="prana-pancha-karma">Pancha karma</h3>
       <p class="part-lede">Some troubles call for the body to be cleared out: mucus in the chest, bile in the intestines, kapha in the stomach, gas held in the large intestine. For these Ayurveda uses <em>pancha karma</em>, "the five actions". They cleanse the body, and the mind and emotions with it.</p>
       <div class="scroll"><table class="dx-table">
         <thead><tr><th>Action</th><th>What it is</th><th>What it does</th></tr></thead>
@@ -1052,8 +1068,8 @@
           <tr><td>Vaman</td><td>Therapeutic vomiting</td><td>Clears kapha, through the upper pathways</td></tr>
           <tr><td>Virechan</td><td>Purgatives and laxatives</td><td>Clears pitta, through the lower pathways</td></tr>
           <tr><td>Basti</td><td>Medicated enemas</td><td>Calms vata, in the colon</td></tr>
-          <tr><td>Nasya</td><td>Medicine through the nose</td><td>Reaches the head, the brain and consciousness</td></tr>
-          <tr><td>Rakta moksha</td><td>Purifying the blood</td><td>Clears toxins carried in the blood</td></tr>
+          <tr><td>Nasya</td><td>Medicine through the nose</td><td>Clears the head, the door to the brain</td></tr>
+          <tr><td>Rakta moksha</td><td>Blood-letting</td><td>Purifies the blood</td></tr>
         </tbody></table></div>
       <p class="part-lede">These are Lad's accounts of treatments given under a practitioner's care. They are set out here to be understood, not followed at home.</p>
       </div>
@@ -1096,7 +1112,7 @@
       </div>
       <div class="subpanel" id="prana-tx-virechan" role="tabpanel" hidden>
       <h2 class="part" id="prana-virechan">Virechan, the purgation therapy</h2>
-      <p class="part-lede">Elimination through the lower pathways. When too much bile is made and gathers in the gallbladder, liver or intestines, it can break out as a rash or inflamed skin. Purgatives and laxatives clear the excess pitta down and out through the bowel, and cleanse the blood of its toxins.</p>
+      <p class="part-lede">Elimination through the lower pathways. When too much bile is made and gathers in the gallbladder, liver or intestines, it can break out as a rash or inflamed skin, such as acne or dermatitis, or as chronic fever, fluid in the belly, vomiting of bile, or jaundice. Purgatives and laxatives clear the excess pitta, and cleanse the blood of its toxins.</p>
       <figure class="seats treat">
           <svg viewBox="200 276 280 276" role="img" aria-labelledby="tr-t">
             <title id="tr-t">Virechan, the purgation therapy. The stomach, with fire in it, opens into the folded small intestine, framed by the large intestine; arrows run down through them and pitta leaves through the bowel.</title>
@@ -1109,10 +1125,19 @@
             <clipPath id="tr-pitta"><circle cx="250" cy="512" r="21"/></clipPath><circle class="em" cx="250" cy="512" r="22"/><g class="em-in" clip-path="url(#tr-pitta)"><path d="M232,515 C230,507 240,504 238,496 C244,504 246,509 244,515"/><path d="M244,515 C242,507 252,504 250,496 C256,504 258,509 256,515"/><path d="M256,515 C254,507 264,504 262,496 C268,504 270,509 268,515"/><path d="M224,520 q6.5,-6 13.0,0 q6.5,6 13.0,0 q6.5,-6 13.0,0 q6.5,6 13.0,0"/><path d="M224,527 q6.5,-6 13.0,0 q6.5,6 13.0,0 q6.5,-6 13.0,0 q6.5,6 13.0,0"/></g><text class="dn" x="380" y="524">Pitta</text>
           </svg>
       </figure>
+      <p class="part-lede">A gentle start: senna leaf tea is a mild laxative, though in vata people it can bring griping pain, since it drives the movement of the large intestine. For vata or pitta, a better one is a glass of hot milk with two teaspoons of ghee, taken at bedtime; it eases the excess pitta behind the trouble with bile, and purgatives can clear excess pitta entirely. While taking them, keep to a diet that does not stir up your ruling dosha or unsettle the three.</p>
+      <div class="scroll"><table class="dx-table">
+        <tbody>
+          <tr><td>Before</td><td>Given three days after vaman, or on its own when vaman is not called for. Oil and heat are applied beforehand, to the rectum and the abdomen.</td></tr>
+          <tr><td>What it cleanses</td><td>The sweat glands, small intestine, colon, kidneys, stomach, liver and spleen</td></tr>
+          <tr><td>Used for</td><td>Skin diseases, chronic fever, piles, abdominal tumors, worms, gout, jaundice</td></tr>
+          <tr><td>Not for</td><td>Children, old age, weakness, acute fever, low agni, indigestion, diarrhea, severe constipation, bleeding from the rectum or the lungs, cavities in the lungs, a foreign body in the stomach, straight after vaman or an enema, emaciation, ulcerative colitis, a prolapsed rectum</td></tr>
+          <tr><td>Substances</td><td>Senna, prune, bran, flaxseed husk, dandelion root, psyllium seed, cow's milk, salt, castor oil, raisins, mango juice</td></tr>
+        </tbody></table></div>
       </div>
       <div class="subpanel" id="prana-tx-basti" role="tabpanel" hidden>
       <h2 class="part" id="prana-basti">Basti, the enema therapy</h2>
-      <p class="part-lede">Elimination and medicine through the lower pathways. Vata is seated in the large intestine, so the enema works where vata lives: oil or a decoction taken into the colon both cleanses it and carries medicine in.</p>
+      <p class="part-lede">Elimination and medicine through the lower pathways. Vata is the chief cause of disease: it governs the holding and letting go of stool, urine, bile and the other wastes. Basti carries sesame oil, calamus oil or herbal decoctions into the rectum, and is the complete treatment for vata.</p>
       <figure class="seats treat">
           <svg viewBox="0 0 600 380" role="img" aria-labelledby="tb-t">
             <title id="tb-t">Basti, the enema therapy. The large intestine, with vata leaving it; an enema bag hangs above the level of the body, its tube running down to the nozzle.</title>
@@ -1135,11 +1160,23 @@
             <text class="ps" x="300" y="286">the bag hangs above the level</text><text class="ps" x="300" y="302">of the nozzle</text>
           </svg>
       </figure>
-      <p class="part-lede">For the enema to run, the bag hangs higher than the nozzle.</p>
+      <p class="part-lede">Vata lives mainly in the colon, and in the bones too. The lining of the colon is akin to the periosteum, the outer skin of the bones that feeds them, so medicine given through the rectum works its way up to asthi dhatu, the bone, and into the deeper tissues, and puts vata right there. There are at least eighty disorders of vata, and basti is a complete treatment for four in five of them. The bag hangs higher than the nozzle, and the enema is held for at least thirty minutes, longer if possible.</p>
+      <div class="scroll"><table class="dx-table">
+        <thead><tr><th>Kind</th><th>What goes in</th><th>Not for</th></tr></thead>
+        <tbody>
+          <tr><td>Oil</td><td>Half to one cup of warm sesame oil. For chronic constipation.</td><td>Diabetes, obesity, indigestion, chronic indigestion, low agni, an enlarged spleen, cough, breathlessness, diarrhea, severe anemia, unconsciousness; the aged, and children under seven</td></tr>
+          <tr><td>Decoction</td><td>Half a cup of gotu kola or comfrey decoction, or licorice, with half a cup of warm sesame oil</td><td>Weakness, hiccups, hemorrhoids, an inflamed anus, diarrhea, acute fever, cold, paralysis, heart pain, severe pain in the abdomen, emaciation, pregnancy, fluid in the belly, diabetes</td></tr>
+          <tr><td>Nourishing</td><td>A cup of warm milk, meat broth or bone marrow soup</td><td>Diabetes, obesity, blocked lymph, fluid in the belly</td></tr>
+        </tbody></table></div>
+      <div class="scroll"><table class="dx-table">
+        <tbody>
+          <tr><td>Used for</td><td>Constipation, bloating, low backache, gout, rheumatism, sciatica, arthritis, nervous disorders, vata headache, emaciation, wasting muscles; also chronic fever, the common cold, sexual disorders, kidney stones, heart pain, vomiting, backache, neck pain and hyperacidity</td></tr>
+          <tr><td>Not for</td><td>No medicated enema with diarrhea or bleeding from the rectum</td></tr>
+        </tbody></table></div>
       </div>
       <div class="subpanel" id="prana-tx-nasya" role="tabpanel" hidden>
       <h2 class="part" id="prana-nasya">Nasya, medicine through the nose</h2>
-      <p class="part-lede">The nose is the door to the brain and to consciousness. Medicine given through it reaches prana in the head.</p>
+      <p class="part-lede">Too much of a dosha gathered in the throat, nose, sinuses or head is cleared by the nearest opening, the nose. The nose is the door to the brain and to consciousness: prana enters the body with the breath drawn in through it, and prana keeps the senses and movement working. Medicine through the nose helps put right the disorders of prana that touch the higher functions of the brain, the senses and movement.</p>
       <figure class="seats treat pair">
           <svg viewBox="256 22 200 176" role="img" aria-labelledby="tn-t">
             <title id="tn-t">Nasya. A head in profile, with prana in the brain; an arrow enters the nostril and rises into the head.</title>
@@ -1174,10 +1211,29 @@
           <tr><td>Nourishing</td><td>Ghee, oils and salt. For vata troubles: migraine, a dry voice, a dry nose, nervousness, anxiety, fear, dizziness, emptiness, negativity, drooping eyelids, bursitis, a stiff neck, cervical spondylosis, dry sinuses, loss of smell.</td></tr>
           <tr><td>Soothing</td><td>Aloe vera juice, warm milk, asparagus root or gotu kola juice. Only for pitta troubles: hair loss, conjunctivitis, ringing in the ear.</td></tr>
           <tr><td>Oil</td><td>Decoctions and oils together, for vata, pitta or kapha.</td></tr>
-          <tr><td>Nasal massage</td><td>The little finger, with its nail kept short, is dipped in ghee or the right oil and worked as deep into each nostril as it will go, slowly massaging the inner walls. It eases the breath, relaxes the deeper tissues and opens the emotions, and can be done every day, or whenever under stress.</td></tr>
+          <tr><td>Nasal massage</td><td>The little finger, with its nail kept short, is dipped in ghee or the right oil and worked as deep into each nostril as it will go, slowly massaging the inner walls. Never force the finger: go in slowly, turning it first clockwise, then counterclockwise. Most septums are a little off center, so one side goes in more easily than the other. Done morning and evening, it relaxes the deeper tissues and releases emotions held in the breathing passages; the breath changes as they go, and the eyesight improves.</td></tr>
+          <tr><td>Used for</td><td>Dryness of the nose, congested sinuses, hoarseness, migraine, convulsions, and some eye and ear problems</td></tr>
           <tr><td>Not for</td><td>Pregnancy and menstruation; nor after sex, a bath, food or alcohol.</td></tr>
           <tr><td>Substances</td><td>Calamus powder, gotu kola, onion, garlic, black pepper, cayenne, ginger, ghee and oil decoctions</td></tr>
         </tbody></table></div>
+      </div>
+      <div class="subpanel" id="prana-tx-rakta-moksha" role="tabpanel" hidden>
+      <h2 class="part" id="prana-rakta-moksha">Rakta moksha, blood-letting</h2>
+      <p class="part-lede">Toxins taken into the bloodstream from the gut travel all through the body, and can settle under the skin or in the spaces of the joints and cause disease. Then the toxins must be cleared and the blood purified.</p>
+      <p class="part-lede">Pitta shows itself in the waste products of the blood, so in many pitta troubles, rash and acne among them, the toxins are carried in the blood. Taking a little blood from a vein eases the strain the toxins put on it, and spurs the blood to make its own defenses against them, so that many disorders of the blood and bones can be cured at the root.</p>
+      <div class="scroll"><table class="dx-table">
+        <tbody>
+          <tr><td>Used for</td><td>Repeated skin trouble: urticaria, rash, eczema, acne, scabies, leucoderma, chronic itching and hives; an enlarged liver and spleen; gout</td></tr>
+          <tr><td>Not for</td><td>Anemia, swelling, weakness; young children and the aged</td></tr>
+          <tr><td>Only by a physician</td><td>Lad notes that blood-letting is to be done only by a physician.</td></tr>
+        </tbody></table></div>
+      <h3 class="sub" id="prana-blood-purifiers">Purifying the blood with herbs</h3>
+      <p class="part-lede">Burdock root tea is the best purifier of the blood. For troubles the blood carries, such as allergy, rash or acne, take a milk laxative, then from the next evening a teaspoon of burdock powder in a cup of hot water, every night; the herb slowly cleans the blood. Saffron, sandalwood powder, turmeric and calamus root powder purify it too, and pomegranate juice, orange juice and asparagus root are good for it. These may follow blood-letting.</p>
+      <p class="part-lede">Too much sugar, salt, yogurt and sour food is toxic to the blood; in some blood disorders they are best left out.</p>
+      </div>
+      <div class="subpanel" id="prana-tx-shamana" role="tabpanel" hidden>
+      <h2 class="part" id="prana-shamana">Shamana, palliation</h2>
+      <p class="part-lede">Once the worst toxins have been cleared out, <em>shamana</em> neutralizes what remains. It kindles agni and wakes the digestion by fasting. Hot, pungent herbs such as ginger and black pepper neutralize toxins too, and so do bearing hunger and thirst for a time, exercise, sunbathing and sitting in the fresh air.</p>
       </div>
     </div>
 </section>
