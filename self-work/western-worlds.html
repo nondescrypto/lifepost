@@ -54,10 +54,22 @@
   .wfig .ring3{fill:var(--panel);stroke:var(--paper);stroke-width:1;stroke-opacity:.4}.wfig .core{fill:#2a2418;stroke:var(--accent);stroke-width:2}
   .wfig .orb{fill:none;stroke:var(--accent);stroke-width:1;opacity:.5}.wfig .orb.sun{opacity:.9}.wfig .orb.out{stroke-width:3;opacity:1}
   .wfig .earth{fill:#2a2418;stroke:var(--accent);stroke-width:1.4}.wfig .sunb{fill:#f2c76a}
+
+  .wfig .dome{fill:none;stroke:var(--accent);stroke-width:2.4}.wfig .sunarc{fill:none;stroke:var(--accent);stroke-width:1.1;stroke-dasharray:3 5;opacity:.75}
+  .wfig .earthd{fill:#2a2418;stroke:var(--accent);stroke-width:1.4}.wfig .mtn{fill:#4a3c24;stroke:var(--accent);stroke-width:1.4}
+  .wfig .ocean{fill:#16202a;stroke:#8fb3d0;stroke-width:1.2}.wfig .hades{fill:#141210;stroke:var(--paper);stroke-width:1;stroke-opacity:.45}
+  .wfig .tart{fill:#000;stroke:var(--accent);stroke-width:1.2;stroke-opacity:.6}.wfig .meas{stroke:var(--paper);stroke-width:1;stroke-dasharray:2 4;opacity:.5}
+  .wfig .grid{stroke:var(--paper);stroke-width:1;opacity:.12}.wfig .life{fill:var(--panel);stroke:var(--accent);stroke-width:1.2}.wfig .life.hi{fill:var(--accent)}
+  .people{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;max-width:900px;margin:20px auto 28px}
+  .person{border:1px solid var(--hair);padding:18px 18px 16px}
+  .person .mono{display:flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50%;border:1.5px solid var(--accent);color:var(--accent);font-family:var(--serif);font-size:1.3rem;margin-bottom:10px}
+  .person h3{margin:0;font-family:var(--serif);font-weight:500;color:var(--accent);font-size:1.25rem}
+  .person .when{display:block;font-family:var(--sans);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;opacity:.6;margin:4px 0 10px}
+  .person p{margin:0;line-height:1.55}
 </style>
 </head>
 <body class="self">
-<nav class="wrap crumbs" aria-label="Breadcrumb"><a href="../index.html" class="crumb-home" aria-label="Home"><svg class="sun-mark" viewBox="0 0 20 20" width="1em" height="1em" aria-hidden="true" style="width:2.2em;height:2.2em;vertical-align:-.75em;overflow:visible"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="10" cy="10" r="2.6" fill="currentColor"/></svg></a> <span>/</span> <a href="index.html">Self Work</a> <span>/</span> <a href="body.html">Body</a> <span>/</span> <span style="margin:0;opacity:.9">Western Worlds</span></nav>
+<nav class="wrap crumbs" aria-label="Breadcrumb"><a href="../index.html" class="crumb-home" aria-label="Home"><svg class="sun-mark" viewBox="0 0 20 20" width="1em" height="1em" aria-hidden="true" style="width:2.2em;height:2.2em;vertical-align:-.75em;overflow:visible"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="10" cy="10" r="2.6" fill="currentColor"/></svg></a> <span>/</span> <a href="index.html">Self Work</a> <span>/</span> <a href="body.html">Body</a> <span>/</span> <span style="margin:0;opacity:.9">Eastern Worlds</span></nav>
 <header class="wrap page-head">
   <h1>Western Worlds</h1>
   <p class="lede">Two old ways of seeing the world and the body, from around the Mediterranean: Greek thought, and the Roman thought built on it.</p>
@@ -85,6 +97,14 @@
     <section class="panel" id="greek-kosmos" role="tabpanel">
     <h2 class="part" id="greek-kosmos-what">Kosmos</h2>
     <p class="part-lede">Order, and ornament: the Greek word for a world arranged and beautiful. The Greeks told its making twice, first as a family of gods, then as a search for what everything is made of.</p>
+    <h2 class="part" id="greek-poets">The poets</h2>
+    <p class="part-lede">The Greeks learned their gods from two poets before any philosopher wrote a word.</p>
+    <div class="people">
+      <section class="person"><span class="mono" aria-hidden="true">Ο</span><h3>Homer</h3><span class="when">About the 8th century BCE · Ionia</span>
+        <p>The poet of the <em>Iliad</em> and the <em>Odyssey</em>, if he was one person. The Greeks learned their gods, heroes and manners from him first, and quoted him as later ages quoted scripture.</p></section>
+      <section class="person"><span class="mono" aria-hidden="true">Η</span><h3>Hesiod</h3><span class="when">About 700 BCE · Boeotia</span>
+        <p>A farmer who says the Muses met him while he tended sheep on Mount Helicon, gave him a laurel staff, and breathed into him a voice to sing of the gods (Theogony 22–34).</p></section>
+    </div>
     <h2 class="part" id="greek-theogony">The birth of the gods</h2>
     <p class="part-lede">Hesiod’s <em>Theogony</em>, from about 700 BCE, is the oldest Greek account of how the world began.</p>
     <blockquote class="zq"><p>First of all came Chaos; and after it broad-breasted Earth, the ever-sure seat of all, and misty Tartarus in the depths, and Eros, fairest of the deathless gods.</p><cite>Hesiod, Theogony 116–120</cite></blockquote>
@@ -233,6 +253,83 @@
       </svg>
     </figure>
     <blockquote class="zq"><p>Now truly is the race of iron. Never by day will they rest from toil and sorrow, nor by night from wasting away.</p><cite>Hesiod, Works and Days 176–178</cite></blockquote>
+    <h2 class="part" id="greek-olympians">The Olympians</h2>
+    <p class="part-lede">Twelve gods lived on Mount Olympus. Hestia sometimes gives up her seat to Dionysus; Hades, the thirteenth sibling, lives below. Rome matched each with a god of its own; their Latin names are the ones the planets and months still carry.</p>
+    <div class="scroll"><table>
+      <thead><tr><th>Greek</th><th>Roman</th><th>Realm</th><th>Signs</th></tr></thead>
+      <tbody>
+        <tr><td>Zeus</td><td>Jupiter</td><td>Sky, thunder, kingship, oaths and guests</td><td>Thunderbolt, eagle, oak</td></tr>
+        <tr><td>Hera</td><td>Juno</td><td>Marriage, women, childbirth</td><td>Peacock, diadem</td></tr>
+        <tr><td>Poseidon</td><td>Neptune</td><td>The sea, earthquakes, horses</td><td>Trident</td></tr>
+        <tr><td>Demeter</td><td>Ceres</td><td>Grain and harvest</td><td>Sheaf of wheat, torch</td></tr>
+        <tr><td>Athena</td><td>Minerva</td><td>Wisdom, crafts, the strategy of war</td><td>Owl, olive, aegis</td></tr>
+        <tr><td>Apollo</td><td>Apollo</td><td>Light, music, prophecy, healing</td><td>Lyre, laurel, bow</td></tr>
+        <tr><td>Artemis</td><td>Diana</td><td>The hunt, wild places, the moon</td><td>Bow, deer</td></tr>
+        <tr><td>Ares</td><td>Mars</td><td>War</td><td>Spear, helmet</td></tr>
+        <tr><td>Aphrodite</td><td>Venus</td><td>Love and beauty</td><td>Dove, myrtle, shell</td></tr>
+        <tr><td>Hephaestus</td><td>Vulcan</td><td>Fire and the forge</td><td>Hammer, anvil</td></tr>
+        <tr><td>Hermes</td><td>Mercury</td><td>Messengers, travelers, trade, thieves; guide of the dead</td><td>Winged sandals, herald’s staff</td></tr>
+        <tr><td>Dionysus</td><td>Bacchus, Liber</td><td>Wine, ecstasy, the theater</td><td>Vine, ivy, the thyrsus</td></tr>
+        <tr><td>Hestia</td><td>Vesta</td><td>The hearth</td><td>The fire itself</td></tr>
+        <tr><td>Hades</td><td>Pluto, Dis</td><td>The dead and the riches under the earth</td><td>Helmet of invisibility, Cerberus</td></tr>
+      </tbody></table></div>
+    <h2 class="part" id="greek-world-shape">The shape of the world</h2>
+    <p class="part-lede">Homer and Hesiod pictured a flat earth under a dome of sky, ringed by a great river (Theogony 720–725).</p>
+    <figure class="qfig wfig wide">
+      <svg viewBox="-70 0 1020 650" role="img" aria-labelledby="wn-t">
+        <title id="wn-t">The shape of the world in Homer and Hesiod: a flat earth ringed by the river Okeanos, with Mount Olympus rising from it and the bronze dome of the sky above. Helios drives the sun across the sky by day and sails back on Okeanos by night. The Isles of the Blessed lie at the western edge. Beneath the earth is Hades, the house of the dead, and as far below that as the sky is above the earth lies Tartarus, where the Titans are walled in.</title>
+        <defs><marker id="wn-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
+        <path class="dome" d="M110,250 C150,40 710,40 750,250"/>
+        <text class="nm big" x="430" y="40">Ouranos</text><text class="sb it" x="430" y="58">the sky, a bronze dome</text>
+        <path class="sunarc" marker-end="url(#wn-a)" d="M700,230 C640,90 220,90 160,230"/>
+        <circle class="sunb" cx="430" cy="125" r="10"/><text class="sb" x="430" y="150">Helios drives the sun east to west</text>
+        <path class="earthd" d="M140,250 L720,250 L700,270 L160,270 Z"/>
+        <path class="mtn" d="M385,250 L430,192 L475,250"/><text class="nm" x="430" y="182">Olympus</text><text class="sb st" x="482" y="232">the gods’ home</text>
+        <ellipse class="ocean" cx="115" cy="262" rx="26" ry="14"/>
+        <ellipse class="ocean" cx="745" cy="262" rx="26" ry="14"/>
+        <text class="nm" x="115" y="300">Okeanos</text><text class="sb" x="115" y="316">the river round the world</text>
+        <text class="nm" x="745" y="300">Okeanos</text>
+        <text class="sb en it" x="96" y="190">the Isles of the Blessed,</text><text class="sb en it" x="96" y="206">at the western edge</text>
+        <path class="hades" d="M200,272 C220,452 640,452 660,272"/>
+        <path class="sunarc" marker-end="url(#wn-a)" d="M170,284 C320,306 540,306 690,284"/>
+        <text class="sb" x="430" y="318">and sails back by night on Okeanos, in a golden cup</text>
+        <text class="nm big" x="430" y="356">Hades</text><text class="sb" x="430" y="374">the house of the dead, beneath the earth</text>
+        <path class="tart" d="M300,610 C330,560 530,560 560,610 Z"/>
+        <text class="nm big" x="430" y="552">Tartarus</text><text class="sb" x="430" y="634">the pit where the Titans are walled in</text>
+        <path class="meas" d="M820,70 L820,250"/><path class="meas" d="M820,270 L820,590"/>
+        <text class="sb st it" x="832" y="160">a bronze anvil</text><text class="sb st it" x="832" y="176">falls nine days</text><text class="sb st it" x="832" y="192">from sky to earth</text>
+        <text class="sb st it" x="832" y="420">and nine more</text><text class="sb st it" x="832" y="436">from earth</text><text class="sb st it" x="832" y="452">to Tartarus</text>
+      </svg>
+    </figure>
+    <h2 class="part" id="greek-underworld">The underworld</h2>
+    <p class="part-lede">Every soul went down to the house of Hades. What happened there depended on the teller.</p>
+    <div class="cards">
+      <section class="section"><h3>The way down</h3><span class="who">Hermes, Charon, Cerberus</span>
+        <p>Hermes leads the dead down. The ferryman Charon takes them across the river for a coin laid in the mouth; the unburied must wait on the bank. The hound Cerberus welcomes all who enter and devours any who try to leave (Theogony 769–773).</p></section>
+      <section class="section"><h3>Five rivers</h3><span class="who">Styx, Acheron, Cocytus, Phlegethon, Lethe</span>
+        <p>Hate, by which the gods swear their unbreakable oaths; woe; wailing; fire; and forgetting, drunk by souls before they are born again.</p></section>
+      <section class="section"><h3>The judges</h3><span class="who">Minos, Rhadamanthys, Aeacus</span>
+        <p>In Plato’s telling, three sons of Zeus judge each soul naked, stripped of its body, its rank and its friends (Gorgias 523e–524a).</p></section>
+      <section class="section"><h3>Three fates of the dead</h3><span class="who">Asphodel, Elysium, Tartarus</span>
+        <p>Most drift as shades in the Asphodel Meadows. Heroes favored by the gods go to Elysium or the Isles of the Blessed. Those who defied the gods are punished: Tantalus reaching for fruit that pulls away, Sisyphus pushing his stone uphill forever.</p></section>
+    </div>
+    <blockquote class="zq"><p>I would rather be a hired hand on earth, working for a poor man with little to live on, than be king over all the perished dead.</p><cite>Homer, Odyssey 11.489–491, the shade of Achilles</cite></blockquote>
+    <h2 class="part" id="greek-fates">Fate and the heroes</h2>
+    <p class="part-lede">The Moirai spin each life: Clotho spins the thread, Lachesis measures it, Atropos cuts it. Between gods and people stood the heroes, mortal children of gods or favored by them, who could win a name that did not die.</p>
+    <div class="cards">
+      <section class="section"><h3>Heracles</h3><span class="who">Son of Zeus</span>
+        <p>Driven mad by Hera, he killed his own children, and served twelve labors in penance, from the Nemean lion to Cerberus. At death he was taken up to Olympus.</p></section>
+      <section class="section"><h3>Perseus</h3><span class="who">Son of Zeus</span>
+        <p>Beheaded the Gorgon Medusa, whose look turned people to stone, and freed Andromeda from a sea monster.</p></section>
+      <section class="section"><h3>Theseus</h3><span class="who">King of Athens</span>
+        <p>Killed the Minotaur in the Cretan labyrinth and found his way out by Ariadne’s thread.</p></section>
+      <section class="section"><h3>Jason</h3><span class="who">The Argonauts</span>
+        <p>Sailed the Argo to the edge of the world for the Golden Fleece, won with the help of Medea.</p></section>
+      <section class="section"><h3>Achilles</h3><span class="who">The Iliad</span>
+        <p>Chose a short life with lasting glory over a long one without it, and died at Troy.</p></section>
+      <section class="section"><h3>Odysseus</h3><span class="who">The Odyssey</span>
+        <p>Ten years at war and ten more getting home, by wit more than strength; refused a goddess’s offer of immortality to go back to his wife.</p></section>
+    </div>
     <h2 class="part" id="greek-arche">From myth to nature</h2>
     <p class="part-lede">In the sixth century BCE, in the Greek cities of Ionia, people began to ask the question without the gods: what is everything made of, and how does it change? What they sought was the <em>arche</em>, the first principle.</p>
     <div class="scroll"><table>
@@ -247,6 +344,16 @@
         <tr><td>Empedocles</td><td>450 BCE</td><td>Four roots, earth, water, air and fire, joined by Love and parted by Strife</td></tr>
         <tr><td>Democritus</td><td>420 BCE</td><td>Atoms and the void</td></tr>
       </tbody></table></div>
+    <div class="people">
+      <section class="person"><span class="mono" aria-hidden="true">Θ</span><h3>Thales</h3><span class="when">About 624–546 BCE · Miletus</span>
+        <p>Counted the first philosopher. Said to have foretold an eclipse, and to have fallen into a well while watching the stars (Plato, Theaetetus 174a). All things, he held, come from water.</p></section>
+      <section class="person"><span class="mono" aria-hidden="true">Π</span><h3>Pythagoras</h3><span class="when">About 570–495 BCE · Samos, then Croton</span>
+        <p>Founded a brotherhood in southern Italy bound by secrecy, diet and music. Found that harmony is number: halve a string, and its note rises an octave. Taught that souls are born again.</p></section>
+      <section class="person"><span class="mono" aria-hidden="true">Η</span><h3>Heraclitus</h3><span class="when">About 535–475 BCE · Ephesus</span>
+        <p>Called the Obscure for his riddling sayings. All things flow and turn into their opposites, held in measure by the logos, which most people never notice.</p></section>
+      <section class="person"><span class="mono" aria-hidden="true">Ε</span><h3>Empedocles</h3><span class="when">About 494–434 BCE · Acragas, Sicily</span>
+        <p>Poet, healer and, he claimed, a god walking among mortals. Named the four roots and the forces of Love and Strife. Legend says he leapt into Etna to prove he was divine.</p></section>
+    </div>
     <blockquote class="zq"><p>This world-order, the same for all, no god or man made. It always was, and is, and will be: an ever-living fire, kindled in measures and put out in measures.</p><cite>Heraclitus, fragment 30</cite></blockquote>
     <blockquote class="zq"><p>As our soul, being air, holds us together and rules us, so breath and air surround the whole world.</p><cite>Anaximenes, fragment 2<sup class="ct" title="Contested: the wording may be a later paraphrase">*</sup></cite></blockquote>
     <h2 class="part" id="greek-timaeus">The craftsman</h2>
@@ -355,6 +462,10 @@
     <div class="subpanel" id="greek-hippocrates" role="tabpanel" hidden>
     <h2 class="part" id="greek-hippocrates-who">Hippocrates</h2>
     <p class="part-lede">A physician of Kos, about 460–370 BCE. Little is known of his life. The sixty-odd works under his name, the Hippocratic Corpus, were written by many hands over more than a century.</p>
+    <div class="people">
+      <section class="person"><span class="mono" aria-hidden="true">Ι</span><h3>Hippocrates</h3><span class="when">About 460–370 BCE · Kos</span>
+        <p>A physician of the Asclepiad family of Kos, who taught for pay and traveled widely. Plato and Aristotle both name him as the model physician; almost everything else told of him is legend.</p></section>
+    </div>
     <blockquote class="zq"><p>It is not, I think, any more divine or sacred than other diseases. It has a nature and a cause, like them; people call it divine from ignorance and wonder.</p><cite>On the Sacred Disease 1, of epilepsy</cite></blockquote>
     <h2 class="part" id="greek-method">The physician’s method</h2>
     <div class="cards">
@@ -471,7 +582,73 @@
     <section class="panel" id="greek-eudaimonia" role="tabpanel" hidden>
     <h2 class="part" id="greek-eudaimonia-what">Eudaimonia</h2>
     <p class="part-lede">Literally, having a good spirit: flourishing. The Greeks had no single word for enlightenment. What they sought was a life lived as well as a life can be and, for some, the soul’s return to the divine.</p>
+    <h2 class="part" id="greek-lives">The thinkers, in order</h2>
+    <figure class="qfig wfig wide">
+      <svg viewBox="0 0 900 504" role="img" aria-labelledby="wo-t">
+        <title id="wo-t">The lives of the Greek poets and thinkers, from Homer and Hesiod around 750 and 700 BCE, through the first philosophers, to Socrates, Plato and Aristotle, and the founders of the later schools around 300 BCE.</title>
+        <path class="grid" d="M200,32 L200,488"/><text class="sb" x="200" y="24">750 BCE</text>
+        <path class="grid" d="M312,32 L312,488"/><text class="sb" x="312" y="24">650 BCE</text>
+        <path class="grid" d="M424,32 L424,488"/><text class="sb" x="424" y="24">550 BCE</text>
+        <path class="grid" d="M536,32 L536,488"/><text class="sb" x="536" y="24">450 BCE</text>
+        <path class="grid" d="M648,32 L648,488"/><text class="sb" x="648" y="24">350 BCE</text>
+        <path class="grid" d="M760,32 L760,488"/><text class="sb" x="760" y="24">250 BCE</text>
+        <text class="nm en" x="186" y="55">Homer</text>
+        <circle class="dot" cx="200.0" cy="50" r="6"/>
+        <text class="sb st" x="210" y="54">poet</text>
+        <text class="nm en" x="186" y="83">Hesiod</text>
+        <circle class="dot" cx="256.0" cy="78" r="6"/>
+        <text class="sb st" x="266" y="82">poet</text>
+        <text class="nm en" x="186" y="111">Thales</text>
+        <rect class="life" x="341.1" y="100" width="87.4" height="12" rx="6"/>
+        <text class="sb st" x="438.5" y="110">water</text>
+        <text class="nm en" x="186" y="139">Pythagoras</text>
+        <rect class="life" x="401.6" y="128" width="84.0" height="12" rx="6"/>
+        <text class="sb st" x="495.6" y="138">number</text>
+        <text class="nm en" x="186" y="167">Heraclitus</text>
+        <rect class="life" x="440.8" y="156" width="67.2" height="12" rx="6"/>
+        <text class="sb st" x="518" y="166">fire and logos</text>
+        <text class="nm en" x="186" y="195">Parmenides</text>
+        <rect class="life" x="463.2" y="184" width="72.8" height="12" rx="6"/>
+        <text class="sb st" x="546" y="194">what is</text>
+        <text class="nm en" x="186" y="223">Empedocles</text>
+        <rect class="life" x="486.7" y="212" width="67.2" height="12" rx="6"/>
+        <text class="sb st" x="563.9" y="222">four roots</text>
+        <text class="nm en big" x="186" y="251">Socrates</text>
+        <rect class="life hi" x="513.6" y="240" width="79.5" height="12" rx="6"/>
+        <text class="sb st" x="603.1" y="250">the examined life</text>
+        <text class="nm en" x="186" y="279">Hippocrates</text>
+        <rect class="life" x="524.8" y="268" width="100.8" height="12" rx="6"/>
+        <text class="sb st" x="635.6" y="278">medicine</text>
+        <text class="nm en" x="186" y="307">Democritus</text>
+        <rect class="life" x="524.8" y="296" width="100.8" height="12" rx="6"/>
+        <text class="sb st" x="635.6" y="306">atoms</text>
+        <text class="nm en big" x="186" y="335">Plato</text>
+        <rect class="life hi" x="560.6" y="324" width="89.6" height="12" rx="6"/>
+        <text class="sb st" x="660.2" y="334">the forms</text>
+        <text class="nm en" x="186" y="363">Diogenes</text>
+        <rect class="life" x="578.6" y="352" width="99.7" height="12" rx="6"/>
+        <text class="sb st" x="688.2" y="362">the Cynics</text>
+        <text class="nm en big" x="186" y="391">Aristotle</text>
+        <rect class="life hi" x="609.9" y="380" width="69.4" height="12" rx="6"/>
+        <text class="sb st" x="689.4" y="390">the mean</text>
+        <text class="nm en" x="186" y="419">Pyrrho</text>
+        <rect class="life" x="636.8" y="408" width="100.8" height="12" rx="6"/>
+        <text class="sb st" x="747.6" y="418">the Skeptics</text>
+        <text class="nm en" x="186" y="447">Epicurus</text>
+        <rect class="life" x="658.1" y="436" width="79.5" height="12" rx="6"/>
+        <text class="sb st" x="747.6" y="446">the Garden</text>
+        <text class="nm en" x="186" y="475">Zeno</text>
+        <rect class="life" x="665.9" y="464" width="80.6" height="12" rx="6"/>
+        <text class="sb st" x="756.6" y="474">the Stoics</text>
+      </svg>
+    </figure>
+    <h2 class="part" id="greek-socrates">Socrates</h2>
+    <div class="people">
+      <section class="person"><span class="mono" aria-hidden="true">Σ</span><h3>Socrates</h3><span class="when">470–399 BCE · Athens</span>
+        <p>A stonemason’s son who wrote nothing and questioned everyone. The oracle at Delphi said no one was wiser; he decided his wisdom was knowing that he did not know. Athens tried him for impiety and corrupting the young, and he drank the hemlock.</p></section>
+    </div>
     <blockquote class="zq"><p>The unexamined life is not worth living for a human being.</p><cite>Plato, Apology 38a, Socrates at his trial</cite></blockquote>
+    <p class="part-lede after">He called himself a midwife: he delivered no ideas of his own, but helped others give birth to theirs, and tested whether they were sound (Theaetetus 150b–151d). Most of what we know of him comes from Plato.</p>
     <h2 class="part" id="greek-mysteries">The mysteries</h2>
     <p class="part-lede">Before philosophy, there were initiations.</p>
     <div class="cards">
@@ -485,6 +662,10 @@
     <blockquote class="zq"><p>Blessed is the one on earth who has seen these things. But the one not initiated, who has no share in them, never has the same lot once dead, down in the gloom.</p><cite>Homeric Hymn to Demeter 480–482</cite></blockquote>
     <h2 class="part" id="greek-ascent">Plato’s ascent</h2>
     <p class="part-lede">For Plato, the soul climbs from the shadows of the senses toward what is truly real, the forms, and at the summit the Good (Republic 509d–511e).</p>
+    <div class="people">
+      <section class="person"><span class="mono" aria-hidden="true">Π</span><h3>Plato</h3><span class="when">About 428–348 BCE · Athens</span>
+        <p>Socrates’s student, who wrote him into dialogues and founded the Academy, a school that lasted in some form for centuries. The world we see, he taught, is an image of eternal forms, and the soul can climb back to them.</p></section>
+    </div>
     <figure class="qfig wfig wide">
       <svg viewBox="0 0 880 540" role="img" aria-labelledby="wf-t">
         <title id="wf-t">Plato&#8217;s divided line. From the bottom: imagining, which grasps shadows and reflections; belief, living and made things; thought, numbers and shapes; understanding, the forms themselves. The lower two are the visible world and opinion, the upper two the intelligible world and knowledge. Above all, the Good, like the sun.</title>
@@ -534,6 +715,10 @@
     </div>
     <h2 class="part" id="greek-contemplation">Aristotle: the life of thought</h2>
     <p class="part-lede">Happiness is the activity of the soul in keeping with virtue, over a complete life (Nicomachean Ethics I.7). Its highest form is contemplation, <em>theoria</em>, the nearest a human comes to the divine.</p>
+    <div class="people">
+      <section class="person"><span class="mono" aria-hidden="true">Α</span><h3>Aristotle</h3><span class="when">384–322 BCE · Stagira, then Athens</span>
+        <p>Plato’s student for twenty years, then tutor to the young Alexander the Great, then founder of his own school, the Lyceum. He wrote on nearly everything: logic, animals, the soul, ethics, politics, poetry. Where Plato looked up to the forms, Aristotle looked at things.</p></section>
+    </div>
     <blockquote class="zq"><p>One swallow does not make a spring, nor one fine day. So one day, or a short time, does not make a person blessed and happy.</p><cite>Aristotle, Nicomachean Ethics I.7</cite></blockquote>
     <blockquote class="zq"><p>We should not follow those who tell us, being human, to think human thoughts, and being mortal, mortal ones. As far as we can, we should make ourselves immortal, and live by the best thing in us.</p><cite>Aristotle, Nicomachean Ethics X.7</cite></blockquote>
     <h2 class="part" id="greek-schools">The schools of calm</h2>
@@ -546,10 +731,24 @@
         <tr><td>Skeptics</td><td>Pyrrho of Elis, about 320 BCE</td><td><em>Ataraxia</em></td><td>Suspending judgment, <em>epoche</em>; calm follows like a shadow</td></tr>
         <tr><td>Cynics</td><td>Diogenes of Sinope, about 350 BCE</td><td>Self-sufficiency, <em>autarkeia</em></td><td>Living by nature, with nothing to spare and no shame</td></tr>
       </tbody></table></div>
+    <div class="people">
+      <section class="person"><span class="mono" aria-hidden="true">Δ</span><h3>Diogenes</h3><span class="when">About 412–323 BCE · Sinope, then Athens</span>
+        <p>Lived in a large storage jar in the marketplace and threw away his cup when he saw a boy drink from his hands. Asked by Alexander the Great what he wanted, he said: stand out of my sun.</p></section>
+      <section class="person"><span class="mono" aria-hidden="true">Π</span><h3>Pyrrho</h3><span class="when">About 360–270 BCE · Elis</span>
+        <p>Went east with Alexander’s army and met the naked wise men of India. He came home teaching that nothing can be known for sure, and that letting go of judgment brings calm.</p></section>
+      <section class="person"><span class="mono" aria-hidden="true">Ε</span><h3>Epicurus</h3><span class="when">341–270 BCE · Samos, then Athens</span>
+        <p>Taught in a garden outside Athens, open to women and slaves. Pleasure was the goal, but he meant the absence of pain and fear: he lived on bread and water, and asked a friend for a pot of cheese as a feast.</p></section>
+      <section class="person"><span class="mono" aria-hidden="true">Ζ</span><h3>Zeno</h3><span class="when">About 334–262 BCE · Citium, then Athens</span>
+        <p>A merchant shipwrecked near Athens, who wandered into a bookshop, read about Socrates, and asked where such men could be found. He taught in the Painted Porch, the Stoa, which gave the Stoics their name.</p></section>
+    </div>
     <blockquote class="zq"><p>Death is nothing to us. While we are, death is not; when death is, we are not.</p><cite>Epicurus, Letter to Menoeceus 125</cite></blockquote>
     <p class="part-lede after">Later Epicureans summed it up as the fourfold cure: god is nothing to fear, death nothing to feel; the good is easy to get, the terrible easy to bear (Philodemus).</p>
     <h2 class="part" id="greek-henosis">Union with the One</h2>
     <p class="part-lede">Plotinus, a Greek teaching in Rome in the third century CE, taught that all things flow from the One, and the soul can turn back and rise to it. His student Porphyry wrote that Plotinus reached that union four times while he knew him (Life of Plotinus 23).</p>
+    <div class="people">
+      <section class="person"><span class="mono" aria-hidden="true">Π</span><h3>Plotinus</h3><span class="when">204–270 CE · Egypt, then Rome</span>
+        <p>He seemed ashamed of being in a body, Porphyry says, and would never tell his birthday. His student gathered his writings into six sets of nine, the <em>Enneads</em>.</p></section>
+    </div>
     <blockquote class="zq"><p>This is the life of gods, and of godlike and blessed people: release from the things of this world, a life that takes no pleasure in them, the flight of the alone to the alone.</p><cite>Plotinus, Enneads VI.9.11</cite></blockquote>
 </section>
 
@@ -618,6 +817,7 @@
       <section class="section"><h3>Philia</h3><span class="who">Friendship</span>
         <p>Aristotle gives it two books of the <em>Ethics</em>. The best friends love each other for who they are, wishing each other good for the other’s sake.</p></section>
     </div>
+    <p class="part-lede after">For <a href="#greek-socrates">Socrates</a>, no one does wrong willingly: wrongdoing is ignorance of what is truly good, and harms the doer most of all.</p>
     <blockquote class="zq"><p>If I had to choose between doing wrong and suffering it, I would choose to suffer it rather than do it.</p><cite>Plato, Gorgias 469c, Socrates</cite></blockquote>
 </section>
 
@@ -651,6 +851,30 @@
         <p>Each man’s own spirit, honored on his birthday; a woman’s was her <em>juno</em>. Places had them too.</p></section>
     </div>
     <p class="part-lede after">As Rome met Greece, its great gods took on Greek stories: Jupiter became Zeus, Juno Hera, Minerva Athena, Mars Ares, Venus Aphrodite.</p>
+    <h2 class="part" id="rome-gods">Rome’s own gods</h2>
+    <p class="part-lede">Many Roman gods took on Greek stories, but kept a Roman character, and some had no Greek match at all. For the Greek names of each, see <a href="#greek-olympians">the Olympians</a>.</p>
+    <div class="scroll"><table>
+      <thead><tr><th>Roman</th><th>Greek likeness</th><th>What was Roman about them</th></tr></thead>
+      <tbody>
+        <tr><td>Jupiter Optimus Maximus</td><td>Zeus</td><td>“Best and Greatest,” housed on the Capitoline hill with Juno and Minerva. A general’s triumph ended at his temple.</td></tr>
+        <tr><td>Mars</td><td>Ares</td><td>Father of Romulus, so of the Romans, and guardian of fields as well as war. The Greeks thought less of Ares; Rome named its first month for Mars.</td></tr>
+        <tr><td>Quirinus</td><td>None</td><td>Romulus himself, made a god after he vanished in a storm.</td></tr>
+        <tr><td>Saturn</td><td>Kronos</td><td>Fled from Jupiter to Italy and ruled a golden age there. His December feast turned the world upside down.</td></tr>
+        <tr><td>Janus</td><td>None</td><td>Doors, gates and beginnings. His temple’s gates stood open in war and closed in peace, which was rare.</td></tr>
+        <tr><td>Venus</td><td>Aphrodite</td><td>Mother of Aeneas. Julius Caesar claimed descent from her.</td></tr>
+        <tr><td>Liber</td><td>Dionysus</td><td>Wine and freedom, honored with Ceres on the Aventine, the hill of the common people.</td></tr>
+        <tr><td>Faunus</td><td>Pan</td><td>God of woods and flocks, who spoke prophecy in the voices of the forest.</td></tr>
+      </tbody></table></div>
+    <blockquote class="zq"><p>He gathered the wild people scattered over the high mountains and gave them laws, and called the land Latium, because he had lain hidden there, safe. Under his rule were the golden ages they tell of.</p><cite>Virgil, Aeneid 8.321–325, of Saturn</cite></blockquote>
+    <h2 class="part" id="rome-festivals">The year’s festivals</h2>
+    <div class="scroll"><table>
+      <thead><tr><th>Festival</th><th>When</th><th>What happened</th></tr></thead>
+      <tbody>
+        <tr><td>Lupercalia</td><td>15 February</td><td>Young men, naked but for goatskins, ran around the Palatine striking women with hide thongs, for fertility, from the cave where the wolf had nursed the twins.</td></tr>
+        <tr><td>Parilia</td><td>21 April</td><td>The shepherds’ feast, and Rome’s birthday. People leapt through bonfires to be purified.</td></tr>
+        <tr><td>Vestalia</td><td>June</td><td>Women walked barefoot to Vesta’s temple with offerings of food.</td></tr>
+        <tr><td>Saturnalia</td><td>17 December, and after</td><td>Masters served their slaves, gifts were given, and gambling was allowed in the streets.</td></tr>
+      </tbody></table></div>
     <h2 class="part" id="rome-founding">The founding</h2>
     <figure class="qfig wfig wide">
       <svg viewBox="0 0 880 200" role="img" aria-labelledby="wh-t">
@@ -683,6 +907,24 @@
         <p>A man of peace who, by tradition, gave Rome its priesthoods, calendar and rites, advised by the nymph Egeria.</p></section>
     </div>
     <blockquote class="zq"><p>So great a labor it was to found the Roman people.</p><cite>Virgil, Aeneid 1.33</cite></blockquote>
+    <div class="people">
+      <section class="person"><span class="mono" aria-hidden="true">V</span><h3>Virgil</h3><span class="when">70–19 BCE · Mantua</span>
+        <p>Rome’s great poet. He spent eleven years on the <em>Aeneid</em> and asked on his deathbed that it be burned. Augustus forbade it.</p></section>
+      <section class="person"><span class="mono" aria-hidden="true">L</span><h3>Livy</h3><span class="when">About 59 BCE–17 CE · Patavium</span>
+        <p>Wrote Rome’s history from its founding in 142 books, of which 35 survive. The earliest stories, he admitted, were more poetry than record (preface 6).</p></section>
+    </div>
+    <h2 class="part" id="rome-early">Stories of the early city</h2>
+    <p class="part-lede">Livy’s first book is a gallery of examples, good and bad.</p>
+    <div class="cards">
+      <section class="section"><h3>The Sabine women</h3><span class="who">A city of men</span>
+        <p>Short of wives, Romulus’s men seized the daughters of their Sabine neighbors at a festival. When the fathers came to fight, the women ran between the armies and made peace.</p></section>
+      <section class="section"><h3>Tarpeia</h3><span class="who">The traitor</span>
+        <p>She opened the citadel to the Sabines for what they wore on their arms, and they crushed her with their shields. Traitors were thrown from the Tarpeian Rock ever after.</p></section>
+      <section class="section"><h3>The Horatii</h3><span class="who">Three against three</span>
+        <p>Rome and Alba Longa settled a war by a fight between two sets of triplets. One Roman survived, and won.</p></section>
+      <section class="section"><h3>Lucretia</h3><span class="who">The end of the kings</span>
+        <p>Raped by the king’s son, she told her family and killed herself. Brutus swore on her blood to drive out the kings, and in 509 BCE Rome became a republic.</p></section>
+    </div>
     <h2 class="part" id="rome-cosmos">How the world began</h2>
     <p class="part-lede">Rome’s poets told the beginning two ways.</p>
     <div class="cards">
@@ -691,8 +933,27 @@
       <section class="section"><h3>Lucretius</h3><span class="who">On the Nature of Things</span>
         <p>Epicurus’s answer, in Latin verse: atoms falling through the void, swerving and colliding. No god made the world, and none need be feared.</p></section>
     </div>
+    <div class="people">
+      <section class="person"><span class="mono" aria-hidden="true">O</span><h3>Ovid</h3><span class="when">43 BCE–17 CE · Sulmo</span>
+        <p>Poet of love and of change. Augustus exiled him to the Black Sea for, in his words, a poem and a mistake; he never came home.</p></section>
+      <section class="person"><span class="mono" aria-hidden="true">L</span><h3>Lucretius</h3><span class="when">About 99–55 BCE</span>
+        <p>Almost nothing is known of his life. His one poem set Epicurus’s atoms in Latin verse, and was nearly lost until a copy was found in a monastery in 1417.</p></section>
+    </div>
     <blockquote class="zq"><p>Nothing is ever made from nothing by the will of the gods.</p><cite>Lucretius, On the Nature of Things 1.150</cite></blockquote>
     <blockquote class="zq"><p>All things change; nothing dies.</p><cite>Ovid, Metamorphoses 15.165</cite></blockquote>
+    <h2 class="part" id="rome-underworld">The Roman underworld</h2>
+    <p class="part-lede">Virgil’s sixth book took the Greek house of Hades and made it Roman. Aeneas goes down to find his father.</p>
+    <div class="cards">
+      <section class="section"><h3>The Sibyl</h3><span class="who">At Cumae</span>
+        <p>The prophetess guides him in. To pass, he must break off a golden bough from a tree in the forest; it will come only for one the fates allow.</p></section>
+      <section class="section"><h3>The unburied</h3><span class="who">On the bank</span>
+        <p>Charon refuses those who were never buried. They wander the shore a hundred years.</p></section>
+      <section class="section"><h3>Dido</h3><span class="who">The fields of mourning</span>
+        <p>Among those who died of love, he meets the queen he left. He weeps and pleads; she turns away without a word.</p></section>
+      <section class="section"><h3>Elysium</h3><span class="who">The fields of the blessed</span>
+        <p>In a light of their own, the good dead wrestle, dance and sing. There Anchises shows his son the souls by the river Lethe, drinking forgetfulness so that they can be born again as Rome’s great men.</p></section>
+    </div>
+    <blockquote class="zq"><p>You, Roman, remember to rule the peoples with your power. These will be your arts: to set the ways of peace, to spare the conquered, and to beat down the proud.</p><cite>Virgil, Aeneid 6.851–853, Anchises to Aeneas</cite></blockquote>
 </section>
 
     <section class="panel" id="rome-corpus" role="tabpanel" hidden>
@@ -709,6 +970,10 @@
     </div>
     <h2 class="part" id="rome-healthy">Health for the healthy</h2>
     <p class="part-lede">Celsus begins his advice with how the well should live.</p>
+    <div class="people">
+      <section class="person"><span class="mono" aria-hidden="true">C</span><h3>Celsus</h3><span class="when">About 25 BCE–50 CE</span>
+        <p>Probably not a physician but a learned gentleman who wrote an encyclopedia; only its eight books on medicine survive. Found again in the 1400s, it was among the first medical books printed.</p></section>
+    </div>
     <blockquote class="zq"><p>A person in good health, who feels well and is their own master, should bind themselves by no rules. Let them vary their life: now in the country, now in town, more often on the farm; sail, hunt, rest at times, but exercise more often.</p><cite>Celsus, On Medicine 1.1</cite></blockquote>
     <h2 class="part" id="rome-baths">The baths</h2>
     <p class="part-lede">Bathing was daily, public and cheap. A visit moved from warm to hot to cold, often after exercise, and oil was scraped from the skin with a curved blade, the strigil.</p>
@@ -746,7 +1011,10 @@
         <tr><td>Empiricists</td><td>Hidden causes can’t be known; only what works</td><td>Experience, recorded and compared</td></tr>
         <tr><td>Methodists</td><td>Every disease is a state of the body’s pores: tight, loose, or mixed</td><td>A few general treatments, quickly taught</td></tr>
       </tbody></table></div>
-    <p class="part-lede after">Galen, the Greek from Pergamon who served as physician to Marcus Aurelius, took from all three and claimed Hippocrates as his own. One of his books is titled <em>That the Best Physician Is Also a Philosopher</em>. His system ruled medicine until the 1600s.</p>
+    <div class="people">
+      <section class="person"><span class="mono" aria-hidden="true">Γ</span><h3>Galen</h3><span class="when">129–about 216 CE · Pergamon, then Rome</span>
+        <p>Began as physician to the gladiators of Pergamon, where wounds showed him the body’s insides. In Rome he cared for Marcus Aurelius, took from all three schools and claimed Hippocrates as his own. One of his books is titled <em>That the Best Physician Is Also a Philosopher</em>. His system ruled medicine until the 1600s.</p></section>
+    </div>
 </section>
 
     <section class="panel" id="rome-medicine" role="tabpanel" hidden>
@@ -790,8 +1058,8 @@
         <p>Legionary forts along the frontiers had stone hospitals, rows of wards around a courtyard. The army had its own medics.</p></section>
       <section class="section"><h3>Instruments</h3><span class="who">Pompeii</span>
         <p>The House of the Surgeon at Pompeii held scalpels, probes and forceps in bronze, close in form to modern ones.</p></section>
-      <section class="section"><h3>Pliny the Elder</h3><span class="who">Natural History 20–32</span>
-        <p>Thirteen books of remedies from plants and animals: some useful, many fanciful.</p></section>
+      <section class="section"><h3>Pliny the Elder</h3><span class="who">23–79 CE</span>
+        <p>Thirteen books of his <em>Natural History</em> are remedies from plants and animals: some useful, many fanciful. He died sailing toward Vesuvius as it erupted, to watch it and to rescue friends.</p></section>
       <section class="section"><h3>Scribonius Largus</h3><span class="who">Under Claudius</span>
         <p>A court physician who treated headache by laying a live electric ray on the head.</p></section>
     </div>
@@ -801,8 +1069,78 @@
     <section class="panel" id="rome-sapientia" role="tabpanel" hidden>
     <h2 class="part" id="rome-sapientia-what">Sapientia</h2>
     <p class="part-lede">Wisdom. For Rome’s philosophers the summit was the sage, <em>sapiens</em>: one whose judgment is never wrong, who fears nothing and lacks nothing, in agreement with nature. Seneca thought such a person is born perhaps once in five hundred years, like the phoenix (Letters 42.1). The rest of us make progress.</p>
+    <h2 class="part" id="rome-lives">The thinkers, in order</h2>
+    <figure class="qfig wfig wide">
+      <svg viewBox="0 0 900 504" role="img" aria-labelledby="wp-t">
+        <title id="wp-t">The lives of the Roman writers and thinkers, from Ennius and Cato around 200 BCE, through Cicero, Lucretius, Virgil, Livy and Ovid, to Seneca, Epictetus, Marcus Aurelius, Galen and Plotinus in the third century CE.</title>
+        <path class="grid" d="M200,32 L200,488"/><text class="sb" x="200" y="24">250 BCE</text>
+        <path class="grid" d="M312,32 L312,488"/><text class="sb" x="312" y="24">150 BCE</text>
+        <path class="grid" d="M424,32 L424,488"/><text class="sb" x="424" y="24">50 BCE</text>
+        <path class="grid" d="M536,32 L536,488"/><text class="sb" x="536" y="24">50 CE</text>
+        <path class="grid" d="M648,32 L648,488"/><text class="sb" x="648" y="24">150 CE</text>
+        <path class="grid" d="M760,32 L760,488"/><text class="sb" x="760" y="24">250 CE</text>
+        <text class="nm en" x="186" y="55">Ennius</text>
+        <rect class="life" x="212.3" y="44" width="78.4" height="12" rx="6"/>
+        <text class="sb st" x="300.7" y="54">poet</text>
+        <text class="nm en" x="186" y="83">Cato</text>
+        <rect class="life" x="217.9" y="72" width="95.2" height="12" rx="6"/>
+        <text class="sb st" x="323.1" y="82">farmer, censor</text>
+        <text class="nm en big" x="186" y="111">Cicero</text>
+        <rect class="life hi" x="361.3" y="100" width="70.6" height="12" rx="6"/>
+        <text class="sb st" x="441.8" y="110">orator, philosopher</text>
+        <text class="nm en" x="186" y="139">Lucretius</text>
+        <rect class="life" x="369.1" y="128" width="49.3" height="12" rx="6"/>
+        <text class="sb st" x="428.4" y="138">Epicurean poet</text>
+        <text class="nm en big" x="186" y="167">Virgil</text>
+        <rect class="life hi" x="401.6" y="156" width="57.1" height="12" rx="6"/>
+        <text class="sb st" x="468.7" y="166">the Aeneid</text>
+        <text class="nm en" x="186" y="195">Livy</text>
+        <rect class="life" x="413.9" y="184" width="85.1" height="12" rx="6"/>
+        <text class="sb st" x="509" y="194">historian</text>
+        <text class="nm en" x="186" y="223">Ovid</text>
+        <rect class="life" x="431.8" y="212" width="67.2" height="12" rx="6"/>
+        <text class="sb st" x="509" y="222">Metamorphoses</text>
+        <text class="nm en" x="186" y="251">Celsus</text>
+        <rect class="life" x="452.0" y="240" width="84.0" height="12" rx="6"/>
+        <text class="sb st" x="546" y="250">On Medicine</text>
+        <text class="nm en big" x="186" y="279">Seneca</text>
+        <rect class="life hi" x="475.5" y="268" width="77.3" height="12" rx="6"/>
+        <text class="sb st" x="562.8" y="278">Stoic</text>
+        <text class="nm en" x="186" y="307">Pliny the Elder</text>
+        <rect class="life" x="505.8" y="296" width="62.7" height="12" rx="6"/>
+        <text class="sb st" x="578.5" y="306">Natural History</text>
+        <text class="nm en big" x="186" y="335">Epictetus</text>
+        <rect class="life hi" x="536.0" y="324" width="95.2" height="12" rx="6"/>
+        <text class="sb st" x="641.2" y="334">Stoic</text>
+        <text class="nm en" x="186" y="363">Juvenal</text>
+        <rect class="life" x="541.6" y="352" width="81.8" height="12" rx="6"/>
+        <text class="sb st" x="633.4" y="362">satirist</text>
+        <text class="nm en big" x="186" y="391">Marcus Aurelius</text>
+        <rect class="life hi" x="615.5" y="380" width="66.1" height="12" rx="6"/>
+        <text class="sb st" x="691.6" y="390">Stoic emperor</text>
+        <text class="nm en" x="186" y="419">Apuleius</text>
+        <rect class="life" x="618.9" y="408" width="51.5" height="12" rx="6"/>
+        <text class="sb st" x="680.4" y="418">The Golden Ass</text>
+        <text class="nm en" x="186" y="447">Galen</text>
+        <rect class="life" x="624.5" y="436" width="97.4" height="12" rx="6"/>
+        <text class="sb st" x="731.9" y="446">physician</text>
+        <text class="nm en" x="186" y="475">Plotinus</text>
+        <rect class="life" x="708.5" y="464" width="73.9" height="12" rx="6"/>
+        <text class="sb st" x="792.4" y="474">the One</text>
+      </svg>
+    </figure>
+    <h2 class="part" id="rome-stoics">Three Stoics</h2>
+    <p class="part-lede">A statesman, a slave and an emperor.</p>
+    <div class="people">
+      <section class="person"><span class="mono" aria-hidden="true">S</span><h3>Seneca</h3><span class="when">About 4 BCE–65 CE · Corduba, then Rome</span>
+        <p>Stoic, playwright, and Nero’s tutor and adviser, one of the richest men in Rome. Ordered by Nero to kill himself, he did so calmly, consoling his weeping friends.</p></section>
+      <section class="person"><span class="mono" aria-hidden="true">Ε</span><h3>Epictetus</h3><span class="when">About 50–135 CE · Hierapolis, then Nicopolis</span>
+        <p>Born a slave, lame in one leg. Freed, he taught philosophy in Rome until the emperor banished the philosophers, then in Greece. His student Arrian wrote down his teaching.</p></section>
+      <section class="person"><span class="mono" aria-hidden="true">M</span><h3>Marcus Aurelius</h3><span class="when">121–180 CE · Rome</span>
+        <p>Emperor for nineteen years, many of them at war on the Danube. In camp he wrote notes to himself, in Greek, never meant for anyone else: the <em>Meditations</em>.</p></section>
+    </div>
     <h2 class="part" id="rome-control">What is up to us</h2>
-    <p class="part-lede">Epictetus, a freed slave who taught in Greek, began his <em>Handbook</em> here.</p>
+    <p class="part-lede">Epictetus began his <em>Handbook</em> here.</p>
     <figure class="qfig wfig">
       <svg viewBox="-280 -280 560 580" role="img" aria-labelledby="wk-t">
         <title id="wk-t">Epictetus&#8217;s two circles. Inside, what is up to us: judgment, impulse, desire and aversion. Outside, what is not: the body, property, reputation and office.</title>
@@ -876,13 +1214,17 @@
         <text class="sb it" x="0" y="330">Seen from here, the earth was so small that Scipio was ashamed of the empire</text>
       </svg>
     </figure>
+    <div class="people">
+      <section class="person"><span class="mono" aria-hidden="true">C</span><h3>Cicero</h3><span class="when">106–43 BCE · Arpinum, then Rome</span>
+        <p>Lawyer, consul and orator, and the man who gave Greek philosophy its Latin words. He spoke against Mark Antony and was killed for it; his head and hands were nailed up in the Forum.</p></section>
+    </div>
     <blockquote class="zq"><p>Know that it is not you who are mortal, but this body. You are not the shape that can be pointed at; each person is their mind.</p><cite>Cicero, Republic 6.26</cite></blockquote>
     <h2 class="part" id="rome-lucretius">Peace without fear</h2>
     <p class="part-lede">Lucretius carried Epicurus into Latin: understanding nature frees the mind from fear of the gods and of death.</p>
     <blockquote class="zq"><p>Death, then, is nothing to us, and matters not at all, since the nature of the mind is mortal.</p><cite>Lucretius, On the Nature of Things 3.830</cite></blockquote>
     <p class="part-lede after">Look back at the endless time before you were born, he says: that is the mirror nature holds up of the time after death. Is there anything frightening in it? (3.972–977)</p>
     <h2 class="part" id="rome-mysteries">Initiation</h2>
-    <p class="part-lede">Rome had its mysteries too, many from the East: Isis from Egypt, Mithras, the Great Mother.</p>
+    <p class="part-lede">Rome had its mysteries too, many from the East: Isis from Egypt, Mithras, the Great Mother. In Rome, too, <a href="#greek-henosis">Plotinus</a> taught union with the One.</p>
     <blockquote class="zq"><p>I came to the boundary of death and set foot on Proserpina’s threshold. Carried through all the elements, I came back. At midnight I saw the sun shining with a brilliant light.</p><cite>Apuleius, The Golden Ass 11.23, an initiation into the rites of Isis</cite></blockquote>
 </section>
 
@@ -904,7 +1246,7 @@
         <tr><td>Humanitas</td><td>Learning and kindness: being fully human</td><td>Cicero’s ideal</td></tr>
       </tbody></table></div>
     <h2 class="part" id="rome-duties">On duties</h2>
-    <p class="part-lede">Cicero’s last book of philosophy, written to his son in 44 BCE, became the West’s handbook of conduct for more than a thousand years. What is honorable, <em>honestum</em>, has four sources (On Duties 1.15).</p>
+    <p class="part-lede"><a href="#rome-dream">Cicero</a>’s last book of philosophy, written to his son in 44 BCE, became the West’s handbook of conduct for more than a thousand years. What is honorable, <em>honestum</em>, has four sources (On Duties 1.15).</p>
     <div class="cards">
       <section class="section"><h3>Wisdom</h3><span class="who">Seeing the truth</span>
         <p>The search for what is true.</p></section>
