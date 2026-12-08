@@ -8,7 +8,8 @@
    buttons with data-extra: one shows in place of the systems, and pressing it
    again, or any system's tab, goes back. #sources opens one directly.
    A tab may hold a third, lighter row (.subtabs, buttons with data-sub) over its
-   .subpanels; a link to a subpanel, or anything in one, opens it too. */
+   .subpanels, and a subpanel may hold another such row; a link to a subpanel,
+   or anything in one, opens it and every one it sits inside. */
 (() => {
   const $ = id => document.getElementById(id);
   const top = document.querySelector('.fw-tabs'), fwBtns = [...top.querySelectorAll('[role="tab"]')];
@@ -65,7 +66,7 @@
     if (fws.includes(id)) return show(id, null, null);
     if (extras.includes(id)) return showExtra(id);
     const fw = el && el.closest('.fw'), panel = el && el.closest('.panel'), sub = el && el.closest('.subpanel');
-    if (sub) openSub(sub.id);
+    for (let sp = sub; sp; sp = sp.parentElement.closest('.subpanel')) openSub(sp.id);   // and any it sits inside
     if (fw) return show(fw.id, panel ? panel.id : null, panel || el !== fw ? el : null);   // a system without tabs still scrolls to what was linked
     show(fws[0]);
   }
