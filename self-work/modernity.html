@@ -88,7 +88,7 @@
 
   .wfig .yang{fill:var(--accent)}.wfig .yang.chg{fill:#f2c76a}.wfig .yang.sm{opacity:.85}.wfig .chgm.y{fill:#f2c76a;font-size:20px}.wfig .chgm{fill:var(--black,#0a0a0b);font-size:14px;font-weight:700;text-anchor:middle}
   .wfig .tjc{fill:#2a2418;stroke:var(--accent);stroke-width:1.4}.wfig .tjy{fill:var(--accent)}.wfig .tjc2{fill:#2a2418}
-  .wfig .cj{fill:var(--paper);font-size:22px;text-anchor:middle;opacity:.9}.wfig .cj.sm{font-size:18px}
+  .wfig .cj{fill:var(--paper);font-size:22px;text-anchor:middle;opacity:.9}.wfig .cj.sm{font-size:18px}.wfig .cj.lg{font-size:32px}.wfig .nm.xl{font-size:26px}.wfig .sb.lg{font-size:18px}
   .wfig .kcell{fill:var(--panel);stroke:var(--accent);stroke-opacity:.35}.wfig .kcell.d{fill:#3a2e1c;stroke-opacity:.8}.wfig .kn{fill:var(--paper);font-size:18px;text-anchor:middle}
   .wfig .pil{stroke:none}.wfig .pil.blk{fill:#141210}.wfig .pil.wht{fill:#2c2a26}.wfig .pil.mid{fill:#1e1a14}
   .wfig .flash{fill:none;stroke:#f2c76a;stroke-width:3;stroke-linejoin:round;opacity:.55}
@@ -102,7 +102,7 @@
   .wfig .axis{stroke:var(--accent);stroke-width:1.6}
   .wfig .bin{fill:var(--accent);font-size:20px;text-anchor:middle;font-family:monospace;letter-spacing:.1em}
 
-  .wfig .kno{fill:var(--accent);font-size:13px;text-anchor:middle;font-weight:600}.wfig .kno2{fill:var(--accent);font-size:15px;font-weight:600;text-anchor:middle}.wfig .flowline{fill:none;stroke:var(--accent);stroke-width:3;stroke-linejoin:round}.wfig .ar.dash2{stroke-dasharray:6 5;opacity:.75}
+  .wfig .kno{fill:var(--accent);font-size:13px;text-anchor:middle;font-weight:600}.wfig .kno2{fill:var(--accent);font-size:15px;font-weight:600;text-anchor:middle}.wfig .ar.thick{stroke-width:2}.wfig .gl.lg{font-size:24px}.wfig .flowline{fill:none;stroke:var(--accent);stroke-width:3;stroke-linejoin:round}.wfig .ar.dash2{stroke-dasharray:6 5;opacity:.75}
 </style>
 </head>
 <body class="self">
@@ -459,29 +459,29 @@
     <h2 class="part" id="science-method-what">The Method</h2>
     <p class="part-lede">Science’s code of conduct: trust nothing on authority, test everything against the world, and let others check your work.</p>
     <blockquote class="zq"><p>Take nobody’s word for it.</p><cite>Nullius in verba, motto of the Royal Society, founded 1660</cite></blockquote>
-    <figure class="qfig wfig">
-      <svg viewBox="-420 -290 840 580" role="img" aria-labelledby="amd-t">
+    <figure class="qfig wfig wide">
+      <svg viewBox="-480 -320 960 640" role="img" aria-labelledby="amd-t">
         <title id="amd-t">The scientific method as a cycle: observe something; ask a question; guess an answer, a hypothesis; predict what must follow if it is true; test it, trying to prove it wrong; share the results so others can check. Then round again.</title>
         <defs><marker id="md-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
-        <circle class="node" cx="0.0" cy="-170.0" r="46"/><text class="nm big" x="0" y="-164">Observe</text>
-        <text class="sb" x="0" y="-252">notice something</text>
-        <path class="ar" marker-end="url(#md-a)" d="M55.3,-160.7 A170,170 0 0 1 111.5,-128.3"/>
-        <circle class="node" cx="147.2" cy="-85.0" r="46"/><text class="nm big" x="147.2" y="-79">Ask</text>
-        <text class="sb st" x="214.8" y="-120">frame a question</text>
-        <path class="ar" marker-end="url(#md-a)" d="M166.9,-32.4 A170,170 0 0 1 166.9,32.4"/>
-        <circle class="node" cx="147.2" cy="85.0" r="46"/><text class="nm big" x="147.2" y="91">Guess</text>
-        <text class="sb st" x="214.8" y="128">a hypothesis</text>
-        <path class="ar" marker-end="url(#md-a)" d="M111.5,128.3 A170,170 0 0 1 55.3,160.7"/>
-        <circle class="node" cx="0.0" cy="170.0" r="46"/><text class="nm big" x="0" y="176">Predict</text>
-        <text class="sb" x="0" y="262">what must follow</text>
-        <path class="ar" marker-end="url(#md-a)" d="M-55.3,160.7 A170,170 0 0 1 -111.5,128.3"/>
-        <circle class="node" cx="-147.2" cy="85.0" r="46"/><text class="nm big" x="-147.2" y="91">Test</text>
-        <text class="sb en" x="-214.8" y="128">try to prove it wrong</text>
-        <path class="ar" marker-end="url(#md-a)" d="M-166.9,32.4 A170,170 0 0 1 -166.9,-32.4"/>
-        <circle class="node" cx="-147.2" cy="-85.0" r="46"/><text class="nm big" x="-147.2" y="-79">Share</text>
-        <text class="sb en" x="-214.8" y="-128">publish; let others check</text>
-        <path class="ar" marker-end="url(#md-a)" d="M-111.5,-128.3 A170,170 0 0 1 -55.3,-160.7"/>
-        <text class="gl" x="0" y="-4">and round</text><text class="gl" x="0" y="20">again</text>
+        <circle class="node" cx="0.0" cy="-200.0" r="62"/><text class="nm xl" x="0" y="-191">Observe</text>
+        <text class="sb lg" x="0" y="-282">notice something</text>
+        <path class="ar thick" marker-end="url(#md-a)" d="M68.4,-187.9 A200,200 0 0 1 128.6,-153.2"/>
+        <circle class="node" cx="173.2" cy="-100.0" r="62"/><text class="nm xl" x="173.2" y="-91">Ask</text>
+        <text class="sb lg st" x="251.2" y="-93">frame a question</text>
+        <path class="ar thick" marker-end="url(#md-a)" d="M197.0,-34.7 A200,200 0 0 1 197.0,34.7"/>
+        <circle class="node" cx="173.2" cy="100.0" r="62"/><text class="nm xl" x="173.2" y="109">Guess</text>
+        <text class="sb lg st" x="251.2" y="107">a hypothesis</text>
+        <path class="ar thick" marker-end="url(#md-a)" d="M128.6,153.2 A200,200 0 0 1 68.4,187.9"/>
+        <circle class="node" cx="0.0" cy="200.0" r="62"/><text class="nm xl" x="0" y="209">Predict</text>
+        <text class="sb lg" x="0" y="300">what must follow</text>
+        <path class="ar thick" marker-end="url(#md-a)" d="M-68.4,187.9 A200,200 0 0 1 -128.6,153.2"/>
+        <circle class="node" cx="-173.2" cy="100.0" r="62"/><text class="nm xl" x="-173.2" y="109">Test</text>
+        <text class="sb lg en" x="-251.2" y="107">try to prove it wrong</text>
+        <path class="ar thick" marker-end="url(#md-a)" d="M-197.0,34.7 A200,200 0 0 1 -197.0,-34.7"/>
+        <circle class="node" cx="-173.2" cy="-100.0" r="62"/><text class="nm xl" x="-173.2" y="-91">Share</text>
+        <text class="sb lg en" x="-251.2" y="-93">publish; let others check</text>
+        <path class="ar thick" marker-end="url(#md-a)" d="M-128.6,-153.2 A200,200 0 0 1 -68.4,-187.9"/>
+        <text class="gl lg" x="0" y="-6">and round</text><text class="gl lg" x="0" y="26">again</text>
       </svg>
     </figure>
     <div class="cards">
