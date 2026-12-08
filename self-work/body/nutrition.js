@@ -37,6 +37,19 @@
         });
         r.hidden = (cats.length && !cats.includes(r.dataset.cat)) || !any;
       });
+      const an = $('fg-an');                           // the antidotes answer the same search
+      if (an) {
+        const groups = {};
+        [...an.tBodies[0].rows].forEach(r => {
+          if (r.classList.contains('grp')) return;
+          const on = !term || norm(r.textContent).includes(term);
+          r.hidden = !on; if (on && term) hits++;
+          groups[r.dataset.g] = groups[r.dataset.g] || on;
+        });
+        [...an.tBodies[0].rows].filter(r => r.classList.contains('grp')).forEach(r => {
+          const g = r.nextElementSibling && r.nextElementSibling.dataset.g; r.hidden = !groups[g];
+        });
+      }
       note.textContent = term ? (hits ? '' : 'No match for “' + q.value.trim() + '”.')
         : fromTest && dosha !== 'all' ? 'Showing ' + NAME[dosha] + ', the strongest dosha in your constitution test.' : '';
     }
@@ -104,5 +117,56 @@
     q.addEventListener('input', filter);
     $('fd-clear').addEventListener('click', () => { sels.forEach(s => { s.value = ''; }); q.value = ''; filter(); });
     filter();
+  }
+
+  /* ---- medicines: the kitchen remedies, or first aid; one search finds both ---- */
+  const mr = $('md-r'), ma = $('md-a');
+  if (mr && ma) {
+    $('md-bar').hidden = false;
+    const views = [...document.querySelectorAll('#md-bar [data-view]')], q = $('md-q'), count = $('md-n');
+    const sels = [...document.querySelectorAll('#md-sels select')];
+    const rBody = mr.tBodies[0], rRows = [...rBody.rows], aRows = [...ma.tBodies[0].rows], heads = [...mr.tHead.rows[0].cells];
+    const RANK = {'-': 0, 'o': 1, 'x': 2, '+': 3, 'n': 4}, IDX = {v: 0, p: 1, k: 2};
+    let view = 'r', sortK = null, dir = 1;
+    const key = (r, k) => k === 'name' ? norm(r.cells[0].textContent) : k === 'h' ? (r.dataset.h || '~')
+      : RANK[r.dataset.e[{v: 0, pi: 1, k: 2}[k]]];
+    heads.forEach(h => {
+      if (!h.dataset.k) return;
+      const b = document.createElement('button');
+      b.type = 'button'; b.textContent = h.textContent; h.textContent = ''; h.append(b);
+      b.addEventListener('click', () => {
+        dir = sortK === h.dataset.k ? -dir : 1; sortK = h.dataset.k;
+        heads.forEach(x => x.removeAttribute('aria-sort'));
+        h.setAttribute('aria-sort', dir > 0 ? 'ascending' : 'descending');
+        rRows.slice().sort((a, b) => {
+          const x = key(a, sortK), y = key(b, sortK);
+          return (x < y ? -1 : x > y ? 1 : +a.dataset.i - +b.dataset.i) * dir;
+        }).forEach(r => rBody.append(r));
+      });
+    });
+    function show(){
+      const term = norm(q.value.trim()), f = {};
+      sels.forEach(s => { f[s.dataset.f] = s.value; });
+      let nr = 0, na = 0;
+      rRows.forEach(r => {
+        let ok = !term || norm(r.textContent).includes(term);
+        for (const d in IDX) if (ok && f[d]) {
+          const e = r.dataset.e[IDX[d]];
+          ok = f[d] === 'good' ? (e === '-' || e === 'o') : (e === '+' || e === 'x');
+        }
+        r.hidden = !ok; if (ok) nr++;
+      });
+      aRows.forEach(r => { const ok = !term || norm(r.textContent).includes(term); r.hidden = !ok; if (ok) na++; });
+      views.forEach(b => b.setAttribute('aria-pressed', b.dataset.view === view));
+      $('md-v-r').hidden = view !== 'r'; $('md-v-a').hidden = view !== 'a';
+      $('md-sels').hidden = view !== 'r';
+      const other = view === 'r' ? na : nr, otherName = view === 'r' ? 'first aid' : 'remedies';
+      count.textContent = (view === 'r' ? nr + ' of ' + rRows.length + ' remedies' : na + ' of ' + aRows.length + ' complaints')
+        + (term && other ? ' · ' + other + ' more in ' + otherName : '');
+    }
+    views.forEach(b => b.addEventListener('click', () => { view = b.dataset.view; show(); }));
+    sels.forEach(s => s.addEventListener('change', show));
+    q.addEventListener('input', show);
+    show();
   }
 })();
