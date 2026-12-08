@@ -9,6 +9,8 @@
 <link rel="stylesheet" href="body/fw.css?v=7">
 <script src="../infra/nav.js?v=59" defer></script>
 <style>
+  .tips{max-width:640px;margin:0 0 28px;padding-left:1.2em;line-height:1.7}
+  .tips li{margin:0 0 6px}.tips li::marker{color:var(--accent)}
   /* nutrition: the food guidelines and the foods, with their bars of controls */
   .nu-bar{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin:4px 0 16px}
   .nu-bar input[type=search]{flex:1 1 200px;max-width:320px;background:var(--panel);color:var(--paper);border:1px solid rgba(242,239,233,.2);border-radius:4px;padding:7px 10px;font:inherit;font-size:.9rem}
@@ -523,7 +525,7 @@
       <button type="button" role="tab" data-sub="prana-principles" aria-controls="prana-principles">Principles</button>
       <button type="button" role="tab" data-sub="prana-diagnosis" aria-controls="prana-diagnosis">Diagnosis</button>
       <button type="button" role="tab" data-sub="prana-treatment" aria-controls="prana-treatment">Treatment</button>
-      <button type="button" role="tab" data-sub="prana-nutrition" aria-controls="prana-nutrition">Nutrition</button>
+      <button type="button" role="tab" data-sub="prana-lifestyle" aria-controls="prana-lifestyle">Lifestyle</button>
     </div>
     <div class="subpanel" id="prana-principles" role="tabpanel">
       <div class="subtabs inner" role="tablist" aria-label="Principles">
@@ -786,7 +788,7 @@
           <tr><td>Astringent</td><td>Cold</td><td>Pungent</td><td>Pomegranate <span class="dim">Sweet vipak</span></td></tr>
         </tbody></table></div>
       <p class="part-lede">So, in general, sweet and salty tastes have a sweet vipak, sour a sour one, and pungent, bitter and astringent a pungent one. Prabhav is the exception: honey is sweet yet heating, and pomegranate astringent yet sweet after digestion.</p>
-      <p class="part-lede">More in Nutrition: <a href="#prana-tastes">the six tastes and their actions</a>, <a href="#prana-food-guidelines">food guidelines for each dosha</a>, and <a href="#prana-foods">ninety foods by rasa, virya and vipak</a>.</p>
+      <p class="part-lede">More in Lifestyle: <a href="#prana-tastes">the six tastes and their actions</a>, <a href="#prana-food-guidelines">food guidelines for each dosha</a>, and <a href="#prana-foods">ninety foods by rasa, virya and vipak</a>.</p>
       </div>
     </div>
     <div class="subpanel" id="prana-diagnosis" role="tabpanel" hidden>
@@ -1300,11 +1302,12 @@
       <p class="part-lede">Once the worst toxins have been cleared out, <em>shamana</em> neutralizes what remains. It kindles agni and wakes the digestion by fasting. Hot, pungent herbs such as ginger and black pepper neutralize toxins too, and so do bearing hunger and thirst for a time, exercise, sunbathing and sitting in the fresh air.</p>
       </div>
     </div>
-    <div class="subpanel" id="prana-nutrition" role="tabpanel" hidden>
-      <div class="subtabs inner" role="tablist" aria-label="Nutrition">
+    <div class="subpanel" id="prana-lifestyle" role="tabpanel" hidden>
+      <div class="subtabs inner" role="tablist" aria-label="Lifestyle">
         <button type="button" role="tab" data-sub="prana-nu-guidelines" aria-controls="prana-nu-guidelines">Food Guidelines</button>
         <button type="button" role="tab" data-sub="prana-nu-tastes" aria-controls="prana-nu-tastes">Tastes</button>
         <button type="button" role="tab" data-sub="prana-nu-foods" aria-controls="prana-nu-foods">Foods</button>
+        <button type="button" role="tab" data-sub="prana-nu-suggestions" aria-controls="prana-nu-suggestions">Suggestions</button>
       </div>
       <div class="subpanel" id="prana-nu-guidelines" role="tabpanel">
         <h2 class="part" id="prana-food-guidelines">Food guidelines</h2>
@@ -1483,6 +1486,75 @@
             <tr data-i="90" data-g="Nuts &amp; seeds" data-t="sweet, astringent" data-h="heating" data-p="sweet" data-e="-++"><th scope="row">Walnut</th><td data-label="Group">Nuts &amp; seeds</td><td data-label="Taste">Sweet, astringent</td><td data-label="Virya">Heating</td><td data-label="Vipak">Sweet</td><td class="ef ec" data-label="Vata" data-v="-"><span aria-hidden="true">↓</span> calms</td><td class="ef er" data-label="Pitta" data-v="+"><span aria-hidden="true">↑</span> raises</td><td class="ef er" data-label="Kapha" data-v="+"><span aria-hidden="true">↑</span> raises</td><td class="q" data-label="Qualities">Heavy, dry</td></tr>
           </tbody></table></div>
         <p class="nu-foot">↓ calms · suits, or fine in moderation · ↑ raises · ↑? can raise, in excess</p>
+      </div>
+      <div class="subpanel" id="prana-nu-suggestions" role="tabpanel" hidden>
+        <h2 class="part" id="prana-suggestions">Suggestions for a creative, healthy life</h2>
+        <p class="part-lede">Lad's suggestions for daily living, from the tradition: for the routine of the day, for eating, for the body, and for the mind.</p>
+        <h3 class="sub" id="prana-routine">Routine</h3>
+        <ul class="tips">
+          <li>Wake before sunrise.</li>
+          <li>Empty the bowels and bladder after waking.</li>
+          <li>Bathe every day, for the freshness it brings the body.</li>
+          <li>Twelve pranayamas, morning or evening, freshen mind and body.</li>
+          <li>Have breakfast no later than 8 a.m.</li>
+          <li>Wash your hands before and after eating.</li>
+          <li>Brush your teeth after meals.</li>
+          <li>Take a short walk fifteen minutes after eating.</li>
+          <li>Eat in silence, aware of the food.</li>
+          <li>Eat slowly.</li>
+          <li>Massage the gums each day with a finger and sesame oil.</li>
+          <li>Fast one day a week, to help clear toxins from the body.</li>
+          <li>Go to sleep before 10 p.m.</li>
+        </ul>
+        <h3 class="sub" id="prana-diet">Diet and digestion</h3>
+        <ul class="tips">
+          <li>A teaspoon of grated fresh ginger with a pinch of salt wakes the appetite.</li>
+          <li><em>Lassi</em>, buttermilk, with a pinch of ginger or cumin powder helps digestion.</li>
+          <li>A teaspoon of ghee with rice helps digestion.</li>
+          <li>A glass of raw, warm milk with ginger at bedtime nourishes the body and calms the mind.</li>
+          <li>Overeating is unhealthy.</li>
+          <li>Drinking water just before or after a meal weakens digestion.</li>
+          <li>Long fasts are unhealthy.</li>
+          <li>Too much water can lead to obesity.</li>
+          <li>Too many cold drinks lower resistance and make extra mucus.</li>
+          <li>Water kept in a copper vessel, or with copper coins in it, is good for the liver and spleen.</li>
+          <li>A nap after lunch raises kapha and body weight.</li>
+        </ul>
+        <h3 class="sub" id="prana-physical-hygiene">Physical hygiene</h3>
+        <ul class="tips">
+          <li>If you can, look at the rays of the sun at dawn for five minutes a day, to improve the eyesight.*</li>
+          <li>Gazing at a steady flame for ten minutes, morning and evening, improves the eyesight.</li>
+          <li>Don't hold back the body's natural urges: to empty the bowels or bladder, cough, sneeze, yawn, belch or pass gas.</li>
+          <li>During a fever, don't eat; fast on ginger tea.</li>
+          <li>Rubbing the soles of the feet with sesame oil at bedtime brings calm, quiet sleep.</li>
+          <li>Oil on the head calms the mind and brings sound sleep.</li>
+          <li>Oil massage helps the circulation and eases excess vata.</li>
+          <li>Don't sleep on your belly.</li>
+          <li>Reading in bed harms the eyesight.</li>
+          <li>Bad breath can point to constipation, poor digestion, an unclean mouth, or toxins in the colon.</li>
+          <li>Body odor points to toxins in the system.</li>
+          <li>Lying on the back for fifteen minutes, <em>shavasan</em>, calms the mind and relaxes the body.</li>
+          <li>Dry your hair straight after washing it, to keep the sinuses clear.</li>
+          <li>Blowing the nose hard can harm the ears, eyes and nose.</li>
+          <li>Constant nose-picking and scratching of the anus can be a sign of worms.</li>
+          <li>Long fingernails can be unhygienic.</li>
+          <li>Cracking the joints can harm the body; it disturbs vata.</li>
+          <li>Frequent masturbation can harm the body; it disturbs vata.</li>
+          <li>Sex during menstruation is harmful; it disturbs vata.</li>
+          <li>After sex, milk warmed with raw cashews and raw sugar builds strength and keeps up sexual energy.</li>
+          <li>Oral and anal sex are unhygienic, and disturb vata.</li>
+          <li>Sex straight after a meal harms the body.</li>
+          <li>Avoid physical exertion, such as yoga or running, during menstruation.</li>
+        </ul>
+        <p class="pk-note">* Eye doctors warn that looking at the sun, even low at dawn, can burn the retina.</p>
+        <h3 class="sub" id="prana-mental-hygiene">Mental hygiene</h3>
+        <ul class="tips">
+          <li>Fear and nervousness scatter energy and aggravate vata.</li>
+          <li>Possessiveness, greed and attachment increase kapha.</li>
+          <li>Worry weakens the heart.</li>
+          <li>Hate and anger make toxins in the body and aggravate pitta.</li>
+          <li>Too much talking scatters energy and aggravates vata.</li>
+        </ul>
       </div>
     </div>
 </section>
