@@ -1,4 +1,4 @@
-/* Lifestyle, in Timeless Wisdom's Ayurveda: the food guidelines, shown for one
+/* Lifestyle, in Eastern Worlds' Ayurveda: the food guidelines, shown for one
    dosha or all three, searched and narrowed by kind of food; and the table of
    foods, sorted by any column and filtered by group, taste, virya, vipak and
    what each does to the doshas. The tables are whole without this script; it

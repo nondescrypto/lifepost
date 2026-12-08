@@ -1,4 +1,4 @@
-/* Two levels of tabs, shared by Timeless Wisdom, the astrology fundamentals,
+/* Two levels of tabs, shared by Eastern and Western Worlds, the astrology fundamentals,
    the Enneagram and Syntheses: the systems as a line of tabs along the top, and
    each one's own parts as boxed tabs beneath, shown once it is chosen. */
 .fw-tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:0;margin:0 0 4px;position:sticky;top:56px;z-index:6;background:var(--black);padding:10px 0 0;border-bottom:1px solid var(--hair)}
