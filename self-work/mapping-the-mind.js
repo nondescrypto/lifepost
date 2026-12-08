@@ -1,4 +1,4 @@
-/* Mapping the Mind: two timers, a Vipassana sitting and work in measure.
+/* Charting The Path (mapping-the-mind.html): two timers, a Vipassana sitting and work in measure.
    Bells are made with Web Audio: a temple gong built from inharmonic partials that ring and fade,
    with a soft mallet strike. Timing follows the audio clock, and the bells still to come are
    scheduled on it in advance, so they ring on time even if the page is in the background. */
@@ -72,7 +72,7 @@
       $('vt-time').textContent = fmt(rem);
       $('vt-ring').style.strokeDashoffset = R * (1 - rem / (mins * 60));
       if (state === 'running') document.title = fmt(rem) + ' · Sitting';
-      else if (!running.work) document.title = 'Mapping the Mind';
+      else if (!running.work) document.title = 'Charting The Path';
     }
     function ui(){
       $('vt-go').textContent = {idle: 'Begin', running: 'Pause', paused: 'Resume', done: 'Begin again'}[state];
@@ -144,7 +144,7 @@
       $('wt-rounds').textContent = state === 'idle' ? '' : 'Round ' + p.round + (done ? ' · ' + done + ' done' : '');
       if (state === 'running' && i > upto - 4) extend();     // running low on bells ahead: add more
       if (state === 'running') document.title = fmt(rem) + ' · ' + label;
-      else if (!running.sit) document.title = 'Mapping the Mind';
+      else if (!running.sit) document.title = 'Charting The Path';
       return i;
     }
     function ui(){
