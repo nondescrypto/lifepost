@@ -9,6 +9,26 @@
 <link rel="stylesheet" href="body/fw.css?v=7">
 <script src="../infra/nav.js?v=59" defer></script>
 <style>
+  /* yoga: the eight limbs */
+  .limbs-fig{max-width:820px;margin:8px auto 28px}
+  .limbs-fig svg{display:block;width:100%}
+  .limbs-fig .path{stroke:var(--paper);stroke-width:1.2;opacity:.4}
+  .limbs-fig .node{fill:var(--panel);stroke:var(--accent);stroke-width:1.4}.limbs-fig .node.in{fill:#2a2418;stroke-width:2.2}
+  .limbs-fig .num{fill:var(--accent);font-family:var(--serif);font-size:15px;text-anchor:middle}
+  .limbs-fig .ln{fill:var(--accent);font-family:var(--serif);font-size:16px;text-anchor:middle}
+  .limbs-fig .lt{fill:var(--paper);font-family:var(--sans);font-size:11.5px;text-anchor:middle;opacity:.7}
+  .limbs-fig .br{fill:none;stroke:var(--accent);stroke-width:1.2}
+  .limbs-fig .bl{fill:var(--accent);font-family:var(--serif);font-size:15px;text-anchor:middle}
+  .limbs-fig .bs{fill:var(--paper);font-family:var(--sans);font-size:11px;text-anchor:middle;opacity:.7}
+  .limbs-fig .flow{stroke:var(--accent);stroke-width:1.2;stroke-dasharray:2 5;stroke-linecap:round}.limbs-fig marker path{fill:var(--accent)}
+  .limb{position:relative}.limb .limb-n{position:absolute;top:18px;right:20px;font-family:var(--serif);color:var(--accent);opacity:.5;font-size:1.4rem}
+  .limb.inner{border-color:rgba(209,162,78,.45)}
+  .limb ul.five{display:block;list-style:none;margin:10px 0 0;padding:0;font-size:.88rem;line-height:1.7}
+  .limb ul.five b{font-family:var(--serif);font-weight:500;color:var(--accent)}
+  .limbs-t td:first-child .dim{display:block;font-family:var(--sans);font-size:.75rem;opacity:.6;color:var(--paper)}
+  .limbs-t .chips{display:flex;flex-wrap:wrap;gap:5px}
+  .limbs-t .chip{border:1px solid rgba(209,162,78,.45);border-radius:99px;padding:2px 9px;font-size:.8rem;white-space:nowrap}
+  .limbs-t .chip .dim{opacity:.6;font-size:.9em}
   /* the three malas */
   .cards.malas{grid-template-columns:repeat(3,1fr)}
   .mala svg{display:block;width:100%;max-width:190px;height:170px;margin:8px auto 14px}
@@ -2089,24 +2109,52 @@
 
     <section class="panel" id="prana-practice" role="tabpanel" hidden>
     <h2 class="part" id="prana-limbs">The eight limbs</h2>
-    <p class="part-lede">Patanjali&rsquo;s <em>Yoga Sutras</em>, compiled in the early centuries CE, set out yoga as eight limbs that move from the outer to the inner.</p>
-    <div class="cards">
-      <section class="section"><h3>Yama</h3><span class="who">Restraint</span>
-        <p>How we treat others.</p></section>
-      <section class="section"><h3>Niyama</h3><span class="who">Observance</span>
-        <p>How we treat ourselves.</p></section>
-      <section class="section"><h3>Asana</h3><span class="who">Posture</span>
-        <p>A seat that is steady and comfortable.</p></section>
-      <section class="section"><h3>Pranayama</h3><span class="who">Breath</span>
-        <p>Working with the breath, and through it prana.</p></section>
-      <section class="section"><h3>Pratyahara</h3><span class="who">Withdrawal</span>
-        <p>Turning the senses inward.</p></section>
-      <section class="section"><h3>Dharana</h3><span class="who">Concentration</span>
-        <p>Holding attention in one place.</p></section>
-      <section class="section"><h3>Dhyana</h3><span class="who">Meditation</span>
-        <p>Attention that flows unbroken.</p></section>
-      <section class="section"><h3>Samadhi</h3><span class="who">Absorption</span>
-        <p>The sense of a separate observer falls away.</p></section>
+    <p class="part-lede">Patanjali&rsquo;s <em>Yoga Sutras</em>, compiled in the early centuries CE, open with a definition: <em>yogas chitta vritti nirodhah</em>, yoga is the stilling of the movements of the mind (1.2). The second of its four books sets out how, as eight limbs, <em>ashtanga</em>, that lead from conduct in the world, through the body, breath and senses, inward to absorption. The aim is <em>kaivalya</em>: the seer, Purusha, known as apart from all it sees.</p>
+    <figure class="limbs-fig">
+      <svg viewBox="0 0 800 214" role="img" aria-labelledby="yg-t">
+        <title id="yg-t">Patanjali's eight limbs in a line, from the outer to the inner: yama, niyama, asana, pranayama and pratyahara, the outer limbs; then dharana, dhyana and samadhi, the inner limbs, which together make samyama.</title>
+        <defs><marker id="yg-a" viewBox="0 0 12 10" refX="10" refY="5" markerWidth="9" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L12,5 L0,10 L3,5 Z"/></marker></defs>
+        <line class="path" x1="56" y1="96" x2="742" y2="96"/>
+        <circle class="node" cx="56" cy="96" r="17"/><text class="num" x="56" y="101">1</text>
+        <text class="ln" x="56" y="142">Yama</text><text class="lt" x="56" y="160">Restraint</text>
+        <circle class="node" cx="154" cy="96" r="17"/><text class="num" x="154" y="101">2</text>
+        <text class="ln" x="154" y="142">Niyama</text><text class="lt" x="154" y="160">Observance</text>
+        <circle class="node" cx="252" cy="96" r="17"/><text class="num" x="252" y="101">3</text>
+        <text class="ln" x="252" y="142">Asana</text><text class="lt" x="252" y="160">Seat</text>
+        <circle class="node" cx="350" cy="96" r="17"/><text class="num" x="350" y="101">4</text>
+        <text class="ln" x="350" y="142">Pranayama</text><text class="lt" x="350" y="160">Breath</text>
+        <circle class="node" cx="448" cy="96" r="17"/><text class="num" x="448" y="101">5</text>
+        <text class="ln" x="448" y="142">Pratyahara</text><text class="lt" x="448" y="160">Withdrawal</text>
+        <circle class="node in" cx="546" cy="96" r="20"/><text class="num" x="546" y="101">6</text>
+        <text class="ln" x="546" y="142">Dharana</text><text class="lt" x="546" y="160">Concentration</text>
+        <circle class="node in" cx="644" cy="96" r="20"/><text class="num" x="644" y="101">7</text>
+        <text class="ln" x="644" y="142">Dhyana</text><text class="lt" x="644" y="160">Meditation</text>
+        <circle class="node in" cx="742" cy="96" r="20"/><text class="num" x="742" y="101">8</text>
+        <text class="ln" x="742" y="142">Samadhi</text><text class="lt" x="742" y="160">Absorption</text>
+        <path class="br" d="M32,64 L32,54 L472,54 L472,64"/><text class="bl" x="252" y="32">Bahiranga</text><text class="bs" x="252" y="46">the outer limbs: conduct, body, breath, senses</text>
+        <path class="br" d="M522,64 L522,54 L766,54 L766,64"/><text class="bl" x="644" y="32">Antaranga</text><text class="bs" x="644" y="46">the inner limbs, together samyama</text>
+        <path class="flow" d="M56,186 L742,186" marker-end="url(#yg-a)"/><text class="lt" x="399" y="202">from the outer to the inner, toward kaivalya, freedom</text>
+      </svg>
+    </figure>
+    <div class="cards limbs">
+      <section class="section limb"><span class="limb-n">1</span><h3>Yama</h3><span class="who">Restraint · Sutra 2.30</span>
+          <p>How we treat others: five restraints, which Patanjali calls a great vow, holding whatever one's birth, place, time or circumstance.</p>
+          <ul class="five"><li><b>Ahimsa</b> not harming</li><li><b>Satya</b> truthfulness</li><li><b>Asteya</b> not stealing</li><li><b>Brahmacharya</b> restraint of the senses, chastity</li><li><b>Aparigraha</b> not grasping</li></ul></section>
+      <section class="section limb"><span class="limb-n">2</span><h3>Niyama</h3><span class="who">Observance · Sutra 2.32</span>
+          <p>How we treat ourselves: five observances that steady and purify the one who practices.</p>
+          <ul class="five"><li><b>Shaucha</b> cleanliness</li><li><b>Santosha</b> contentment</li><li><b>Tapas</b> discipline, ardor</li><li><b>Svadhyaya</b> self-study, and study of the texts</li><li><b>Ishvara pranidhana</b> surrender to the Lord</li></ul></section>
+      <section class="section limb"><span class="limb-n">3</span><h3>Asana</h3><span class="who">Seat · Sutras 2.46&ndash;48</span>
+          <p><em>Sthira sukham asanam</em>: the seat is steady and at ease. It comes as effort relaxes and the mind rests on the infinite, and then the pairs of opposites, heat and cold and the like, no longer disturb. Patanjali says no more of it than this.</p></section>
+      <section class="section limb"><span class="limb-n">4</span><h3>Pranayama</h3><span class="who">Breath · Sutras 2.49&ndash;53</span>
+          <p>Once the seat is steady, the flow of the breath in and out is regulated: held out, held in, or stopped, and made long and fine. The covering over the inner light thins, and the mind becomes fit for concentration.</p></section>
+      <section class="section limb"><span class="limb-n">5</span><h3>Pratyahara</h3><span class="who">Withdrawal · Sutras 2.54&ndash;55</span>
+          <p>The senses leave their objects and follow the mind inward, as the commentary has it, like bees following their queen. With this comes mastery of the senses.</p></section>
+      <section class="section limb inner"><span class="limb-n">6</span><h3>Dharana</h3><span class="who">Concentration · Sutra 3.1</span>
+          <p>Binding the mind to one place: a point in the body, such as the navel or the heart, or an outer object.</p></section>
+      <section class="section limb inner"><span class="limb-n">7</span><h3>Dhyana</h3><span class="who">Meditation · Sutra 3.2</span>
+          <p>The attention flows toward that one place unbroken, like oil poured from one vessel into another.</p></section>
+      <section class="section limb inner"><span class="limb-n">8</span><h3>Samadhi</h3><span class="who">Absorption · Sutra 3.3</span>
+          <p>Only the object shines, as though empty of one's own form: the sense of a separate observer falls away. Dharana, dhyana and samadhi practiced together on one object Patanjali calls <em>samyama</em>.</p></section>
     </div>
     <h2 class="part" id="prana-history">From seat to sequence</h2>
     <p class="part-lede">Posture was one limb of eight. How it came to stand for the whole is a recent story.</p>
@@ -2118,6 +2166,18 @@
       <section class="section"><h3>Modern yoga</h3><span class="who">From the 1920s</span>
         <p>Yogendra, Kuvalayananda and Krishnamacharya built a practice of postures, drawing on hatha yoga and on Western gymnastics.</p></section>
     </div>
+    <h2 class="part" id="prana-limbs-contested">Different versions of the eight limbs</h2>
+    <p class="part-lede">Patanjali&rsquo;s list, yama, niyama, asana, pranayama, pratyahara, dharana, dhyana, samadhi, was one scheme among many. The <em>Maitri Upanishad</em> and Buddhist tantras such as the <em>Kalachakra</em> teach a six-limbed yoga with no yama, niyama or asana at all. The <em>Gheranda Samhita</em> has seven limbs. The hatha yoga texts change what each limb means, and put far more weight on posture, breath and the energy locks. Patanjali himself barely discusses asana: for him it means a steady, comfortable seat.</p>
+    <div class="scroll"><table class="dx-table limbs-t">
+      <thead><tr><th>Scheme</th><th>Limbs</th><th>In order</th></tr></thead>
+      <tbody>
+        <tr><td>Patanjali<span class="dim"><em>Yoga Sutras</em>, early centuries CE</span></td><td>Eight</td><td><span class="chips"><span class="chip">Yama</span><span class="chip">Niyama</span><span class="chip">Asana</span><span class="chip">Pranayama</span><span class="chip">Pratyahara</span><span class="chip">Dharana</span><span class="chip">Dhyana</span><span class="chip">Samadhi</span></span></td></tr>
+        <tr><td>Maitri Upanishad<span class="dim">6.18, a late Upanishad</span></td><td>Six</td><td><span class="chips"><span class="chip">Pranayama</span><span class="chip">Pratyahara</span><span class="chip">Dhyana</span><span class="chip">Dharana</span><span class="chip">Tarka <span class="dim">reflection</span></span><span class="chip">Samadhi</span></span></td></tr>
+        <tr><td>Kalachakra Tantra<span class="dim">Buddhist, 11th century</span></td><td>Six</td><td><span class="chips"><span class="chip">Pratyahara</span><span class="chip">Dhyana</span><span class="chip">Pranayama</span><span class="chip">Dharana</span><span class="chip">Anusmriti <span class="dim">recollection</span></span><span class="chip">Samadhi</span></span></td></tr>
+        <tr><td>Gheranda Samhita<span class="dim">Hatha manual, c. 17th century</span></td><td>Seven</td><td><span class="chips"><span class="chip">Shatkarma <span class="dim">cleansing</span></span><span class="chip">Asana</span><span class="chip">Mudra <span class="dim">seals</span></span><span class="chip">Pratyahara</span><span class="chip">Pranayama</span><span class="chip">Dhyana</span><span class="chip">Samadhi</span></span></td></tr>
+        <tr><td>Hatha Yoga Pradipika<span class="dim">15th century</span></td><td>Four parts</td><td><span class="chips"><span class="chip">Asana</span><span class="chip">Pranayama <span class="dim">with kumbhaka</span></span><span class="chip">Mudra and bandha <span class="dim">seals and locks</span></span><span class="chip">Nadanusandhana <span class="dim">inner sound</span></span></span></td></tr>
+      </tbody></table></div>
+    <p class="part-lede">Where Patanjali starts from conduct, the six-limbed yogas start from the breath and the senses, and the hatha texts from cleansing the body and holding postures. The eight limbs taught in yoga classes today are Patanjali&rsquo;s names, mostly read through the hatha emphasis he did not share.</p>
 </section>
 
     <section class="panel" id="prana-tantra" role="tabpanel" hidden>
