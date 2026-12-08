@@ -9,6 +9,11 @@
 <link rel="stylesheet" href="body/fw.css?v=7">
 <script src="../infra/nav.js?v=59" defer></script>
 <style>
+  /* the widest tables leave the text column on laptop screens and up, centred, so they need not scroll */
+  @media (min-width:960px){
+    .scroll.wide{position:relative;left:50%;transform:translateX(-50%);width:min(1320px,calc(100vw - 64px))}
+    .scroll.wide table.foods,.scroll.wide table.meds,.scroll.wide table.gem-t,.scroll.wide table.fg{min-width:0}
+  }
   /* medicines, antidotes, gems, metals and colors */
   #prana-lifestyle [hidden]{display:none!important}   /* bars and rows set their own display; hidden must still win */
   sup.ct{color:var(--accent);font-weight:700;padding-left:1px}
@@ -1524,7 +1529,7 @@
           <div class="nu-chips" role="group" aria-label="Kinds of food"><button type="button" data-cat="Fruits" aria-pressed="false">Fruits</button><button type="button" data-cat="Vegetables" aria-pressed="false">Vegetables</button><button type="button" data-cat="Grains" aria-pressed="false">Grains</button><button type="button" data-cat="Animal foods" aria-pressed="false">Animal foods</button><button type="button" data-cat="Legumes" aria-pressed="false">Legumes</button><button type="button" data-cat="Nuts" aria-pressed="false">Nuts</button><button type="button" data-cat="Seeds" aria-pressed="false">Seeds</button><button type="button" data-cat="Sweeteners" aria-pressed="false">Sweeteners</button><button type="button" data-cat="Condiments" aria-pressed="false">Condiments</button><button type="button" data-cat="Dairy" aria-pressed="false">Dairy</button><button type="button" data-cat="Oils" aria-pressed="false">Oils</button></div>
           <p class="nu-note" id="fg-note" aria-live="polite"></p>
         </div>
-        <div class="scroll"><table class="fg" id="fg" data-d="all">
+        <div class="scroll wide"><table class="fg" id="fg" data-d="all">
           <thead>
             <tr><th rowspan="2"></th><th class="v" colspan="2">Vata</th><th class="p" colspan="2">Pitta</th><th class="k" colspan="2">Kapha</th></tr>
             <tr><th class="v bal">Balances</th><th class="v agg">Aggravates</th><th class="p bal">Balances</th><th class="p agg">Aggravates</th><th class="k bal">Balances</th><th class="k agg">Aggravates</th></tr>
@@ -1643,7 +1648,7 @@
           </div>
           <p class="nu-note" aria-live="polite"><span id="fd-n"></span> <button type="button" id="fd-clear">Clear</button></p>
         </div>
-        <div class="scroll"><table class="foods" id="fd">
+        <div class="scroll wide"><table class="foods" id="fd">
           <thead><tr><th scope="col" data-k="name">Food</th><th scope="col" data-k="g">Group</th><th scope="col" data-k="t">Taste</th><th scope="col" data-k="h">Virya</th><th scope="col" data-k="p">Vipak</th><th scope="col" data-k="v">Vata</th><th scope="col" data-k="pi">Pitta</th><th scope="col" data-k="k">Kapha</th><th scope="col">Qualities and actions</th></tr></thead>
           <tbody>
             <tr data-i="0" data-g="Meat" data-t="sweet" data-h="heating" data-p="sweet" data-e="-++"><th scope="row">Beef</th><td data-label="Group">Meat</td><td data-label="Taste">Sweet</td><td data-label="Virya">Heating</td><td data-label="Vipak">Sweet</td><td class="ef ec" data-label="Vata" data-v="-"><span aria-hidden="true">↓</span> calms</td><td class="ef er" data-label="Pitta" data-v="+"><span aria-hidden="true">↑</span> raises</td><td class="ef er" data-label="Kapha" data-v="+"><span aria-hidden="true">↑</span> raises</td><td class="q" data-label="Qualities">Heavy, thick</td></tr>
@@ -1756,7 +1761,7 @@
         </div>
         <div class="md-view" id="md-v-r">
         <h3 class="sub" id="prana-kitchen-pharmacy">The kitchen pharmacy</h3>
-        <div class="scroll"><table class="foods meds" id="md-r">
+        <div class="scroll wide"><table class="foods meds" id="md-r">
           <thead><tr><th scope="col" data-k="name">Remedy</th><th scope="col">Nature</th><th scope="col" data-k="h">Virya</th><th scope="col" data-k="v">Vata</th><th scope="col" data-k="pi">Pitta</th><th scope="col" data-k="k">Kapha</th><th scope="col">Used for</th><th scope="col">How to take it</th></tr></thead>
           <tbody>
             <tr data-i="0" data-h="" data-e="-n-"><th scope="row">Alfalfa</th><td data-label="Nature">Astringent, slightly bitter</td><td data-label="Virya">—</td><td class="ef ec" data-label="Vata"><span aria-hidden="true">↓</span> calms</td><td class="ef en" data-label="Pitta">—</td><td class="ef ec" data-label="Kapha"><span aria-hidden="true">↓</span> calms</td><td class="q" data-label="Used for">Clears toxins from the large intestine; eases inflammation and pain; sciatica, arthritis, rheumatism, colitis, ulcers, anemia</td><td class="q" data-label="How">A cup of alfalfa tea at bedtime</td></tr>
@@ -1865,7 +1870,7 @@
             <tr><td>Protection against anger</td><td>Pearl, opal</td></tr>
           </tbody></table></div>
         </div>
-        <div class="scroll"><table class="dx-table gem-t">
+        <div class="scroll wide"><table class="dx-table gem-t">
           <thead><tr><th>Gem</th><th>Color</th><th>Elements</th><th>Doshas</th><th>Qualities</th><th>How it is worn</th></tr></thead>
           <tbody>
             <tr><td>Agate</td><td>Smoky</td><td>Ether, air, fire</td><td>Calms kapha</td><td>Protects children from fear, helps them walk early and keep their balance; spiritual awakening</td><td>On a gold necklace</td></tr>
