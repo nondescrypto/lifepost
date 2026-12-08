@@ -100,7 +100,7 @@
   .pending{border:1px dashed var(--hair);padding:48px 24px;text-align:center}
   .pending h3{font-family:var(--serif);font-weight:500;font-size:1.5rem;margin:0 0 8px;color:var(--accent)}
 
-  /* Vedic: South Indian charts */
+  /* Jyotish: South Indian charts */
   .si-pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
   .si-pair figure{margin:0}
   .si-pair figcaption{text-align:center;font-size:.82rem;opacity:.65;margin-top:8px}
@@ -267,7 +267,7 @@
     </div>
     <div class="tabs" data-group="astrology" role="tablist" aria-label="Astrological system">
       <button type="button" role="tab" data-view="tropical" aria-controls="view-tropical">Tropical</button>
-      <button type="button" role="tab" data-view="vedic" aria-controls="view-vedic">Vedic</button>
+      <button type="button" role="tab" data-view="jyotish" aria-controls="view-jyotish">Jyotish</button>
       <button type="button" role="tab" data-view="bazi" aria-controls="view-bazi">Bazi</button>
       <button type="button" role="tab" data-view="egyptian" aria-controls="view-egyptian">Egyptian</button>
       <button type="button" role="tab" data-view="persian" aria-controls="view-persian">Persian</button>
@@ -353,7 +353,7 @@
         <p class="note">A copied link now carries both people&rsquo;s birth details. Share it only if they are happy with that.</p>
       </div>
     </div>
-    <div class="view" id="view-vedic" role="tabpanel" hidden></div>
+    <div class="view" id="view-jyotish" role="tabpanel" hidden></div>
     <div class="view" id="view-bazi" role="tabpanel" hidden></div>
     <div class="view" id="view-tarot" role="tabpanel" hidden></div>
     <div class="view" id="view-humandesign" role="tabpanel" hidden></div>
@@ -456,7 +456,7 @@
     $('trOver').checked = state.over;
     renderTransits();
     if (state.other) compare();
-    window.AstroViews.renderVedic($('view-vedic'), window.Vedic.compute(chart), {timeKnown: inp.timeKnown});
+    window.AstroViews.renderVedic($('view-jyotish'), window.Vedic.compute(chart), {timeKnown: inp.timeKnown});
     renderBazi();
     window.TarotView.renderTarot($('view-tarot'), chart, inp);
     renderHumanDesign();
@@ -468,10 +468,10 @@
 
   /* ---------- system selector ---------- */
   const state = {view: 'tropical', sex: '', trueSolar: true, ziAt23: true, when: null, over: true, other: null, orbs: {birth: 6, transits: 2, synastry: 4}};   // Bazi uses true solar time unless switched off
-  const VIEWS = ['tropical', 'transits', 'synastry', 'vedic', 'bazi', 'egyptian', 'persian', 'tarot', 'enneagram', 'goldendawn', 'humandesign', 'genekeys'];
+  const VIEWS = ['tropical', 'transits', 'synastry', 'jyotish', 'bazi', 'egyptian', 'persian', 'tarot', 'enneagram', 'goldendawn', 'humandesign', 'genekeys'];
   const WESTERN = ['tropical', 'transits', 'synastry'];
   // each view's place in the line, and the view each part of the line opens on (then the last one you chose there)
-  const GROUP = {tropical: 'astrology', transits: 'astrology', synastry: 'astrology', vedic: 'astrology', bazi: 'astrology', egyptian: 'astrology', persian: 'astrology',
+  const GROUP = {tropical: 'astrology', transits: 'astrology', synastry: 'astrology', jyotish: 'astrology', bazi: 'astrology', egyptian: 'astrology', persian: 'astrology',
     tarot: 'tarot', enneagram: 'enneagram', goldendawn: 'syntheses', humandesign: 'syntheses', genekeys: 'syntheses'};
   const lastIn = {astrology: 'tropical', tarot: 'tarot', enneagram: 'enneagram', syntheses: 'humandesign'};
   function showView(v){
@@ -486,7 +486,7 @@
       b.dataset.view === (western && !b.closest('.subtabs') ? 'tropical' : state.view)));
     VIEWS.forEach(k => { $('view-' + k).hidden = k !== state.view; });
     // the wording stays the same; the link opens the fundamentals on the tab for the system you're viewing
-    const LEARN = {tropical: ['tropical', 'tropical astrology'], transits: ['tropical', 'tropical astrology'], synastry: ['tropical', 'tropical astrology'], vedic: ['vedic', 'Vedic astrology'], bazi: ['bazi', 'Chinese astrology'],
+    const LEARN = {tropical: ['tropical', 'tropical astrology'], transits: ['tropical', 'tropical astrology'], synastry: ['tropical', 'tropical astrology'], jyotish: ['jyotish', 'Jyotish'], bazi: ['bazi', 'Chinese astrology'],
       tarot: ['tropical', 'tropical astrology'], humandesign: ['tropical', 'tropical astrology'], enneagram: ['tropical', 'tropical astrology'],
       egyptian: ['egyptian', 'Egyptian astrology'], persian: ['persian', 'Persian astrology'], goldendawn: ['tropical', 'tropical astrology'], genekeys: ['tropical', 'tropical astrology']}[state.view];
     $('learnLink').href = 'astrology.html#' + LEARN[0];
