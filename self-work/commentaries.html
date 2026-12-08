@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Commentaries</title>
+<link rel="stylesheet" href="../infra/subpage.css?v=6">
+<link rel="stylesheet" href="body/body.css?v=2">
+<link rel="stylesheet" href="body/fw.css?v=9">
+<script src="../infra/nav.js?v=64" defer></script>
+<style>
+  .zq{margin:18px auto 22px;max-width:640px;padding:4px 0 4px 18px;border-left:2px solid var(--accent)}
+  .zq p{margin:0;font-family:var(--serif);font-size:1.15rem;line-height:1.55}
+  .zq cite{display:block;margin-top:8px;font-family:var(--sans);font-style:normal;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;opacity:.6}
+  .qfig{max-width:560px;margin:10px auto 28px}.qfig.wide{max-width:820px}.qfig svg{display:block;width:100%}
+  .qfig figcaption{font-size:.85rem;opacity:.7;text-align:center;margin-top:10px}
+  .qfig text{font-family:var(--serif)}
+  .qfig .nd{fill:var(--panel);stroke:var(--accent);stroke-width:1.4}.qfig .nd.em{stroke-dasharray:4 4}
+  .qfig .cj{fill:var(--accent);font-size:32px;text-anchor:middle}.qfig .cj.sm{font-size:28px}
+  .qfig .nm{fill:var(--accent);font-size:15px;text-anchor:middle}.qfig .nm.sm2{font-size:13px}
+  .qfig .sb{fill:var(--paper);font-family:var(--sans);font-size:11px;text-anchor:middle;opacity:.7}.qfig .it{font-style:italic}
+  .qfig .st{text-anchor:start}.qfig .en{text-anchor:end}
+  .qfig .ar{fill:none;stroke:var(--accent);stroke-width:1.3}
+  .qfig .ret,.qfig .flow{fill:none;stroke:var(--accent);stroke-width:1.2;stroke-dasharray:2 5;stroke-linecap:round}
+  .qfig marker path{fill:var(--accent)}.qfig .yang{fill:var(--accent)}.qfig .yin{fill:var(--panel)}
+  .qfig .yl{stroke:var(--accent);stroke-width:4}.qfig .dot{fill:var(--accent)}.qfig .dot.sm{opacity:.7}
+  .qfig .ring{fill:none;stroke:var(--paper);opacity:.12}.qfig .ke{fill:none;stroke:var(--accent);stroke-width:1;stroke-dasharray:4 4;opacity:.75}
+  .qfig .ring2{fill:none;stroke:var(--accent);stroke-width:1.2}.qfig .tick{stroke:var(--accent);stroke-width:1;opacity:.5}
+  .qfig .ln{stroke:var(--paper);opacity:.35}
+  .qfig .fig{fill:none;stroke:var(--paper);stroke-width:1.4;opacity:.85;stroke-linejoin:round}.qfig .fig.arm{fill:var(--panel)}
+  .qfig .du{fill:none;stroke:var(--accent);stroke-width:1.6}.qfig .ren{fill:none;stroke:var(--accent);stroke-width:1.6;stroke-dasharray:5 4}
+  .qfig .df{fill:var(--accent);fill-opacity:.35;stroke:var(--accent);stroke-width:1.2}
+  .qfig .lead{fill:none;stroke:var(--paper);stroke-width:.8;opacity:.5}.qfig .step{fill:none;stroke:var(--accent);stroke-width:1.4}
+  .part-lede.prana-line{text-align:center;margin-left:auto;margin-right:auto}
+  sup.ct{color:var(--accent);font-weight:700;padding-left:1px}
+  .credit{max-width:62ch;margin:0 auto 22px;padding:14px 18px;border:1px solid var(--accent);font-family:var(--serif);text-align:center;line-height:1.55}   /* the Ayurveda credit, set apart */
+  table .dim{opacity:.65}
+  .wfig .nm{font-size:16px}.wfig .nm.big{font-size:19px}.wfig .sb{font-size:12.5px;opacity:.8}
+  .wfig .br{fill:none;stroke:var(--accent);stroke-width:1.4;opacity:.8}
+  .wfig .ar.dash{stroke-dasharray:4 4;opacity:.6}
+  .wfig .gl{fill:var(--paper);font-size:18px;font-style:italic;text-anchor:middle}.wfig .gl.st{text-anchor:start}
+  .wfig .blk{fill:var(--panel);stroke:var(--accent);stroke-width:1.4}.wfig .blk.h0{fill:var(--panel)}.wfig .blk.h1{fill:#1a1813}
+  .wfig .blk.h2{fill:#2a2418}.wfig .blk.h3{fill:#4a3c24}.wfig .blk.h4{fill:#7a6232}
+  .wfig .opp{stroke:var(--paper);stroke-dasharray:4 6;opacity:.35}
+  .wfig .hubw{fill:var(--panel);stroke:var(--accent);stroke-width:1.2}
+  .wfig .qbox{fill:var(--black,#0a0a0b);stroke:var(--accent);stroke-width:1.2}
+  .wfig .zone{stroke:none;opacity:.5}.wfig .z1{fill:#7a6232}.wfig .z2{fill:#4a3c24}.wfig .z3{fill:#2a2418}
+  .wfig .cut{stroke:var(--accent);stroke-width:1.2;stroke-dasharray:5 4}
+  .wfig .sun{fill:var(--accent)}
+  .wfig .xtr{fill:var(--panel);stroke:var(--paper);stroke-width:1.2;opacity:.6}
+  .wfig .room{stroke:var(--accent);stroke-width:1.3}.wfig .room.t0{fill:#16202a;stroke:#8fb3d0}.wfig .room.t1{fill:var(--panel)}
+  .wfig .room.t2{fill:#1a1813}.wfig .room.t3{fill:#3a2e1c}.wfig .room.t5{fill:#6a3e1e;stroke:#e0904c}
+  .wfig .spk{stroke:var(--accent);stroke-width:1.3}
+  .wfig .ring3{fill:var(--panel);stroke:var(--paper);stroke-width:1;stroke-opacity:.4}.wfig .core{fill:#2a2418;stroke:var(--accent);stroke-width:2}
+  .wfig .orb{fill:none;stroke:var(--accent);stroke-width:1;opacity:.5}.wfig .orb.sun{opacity:.9}.wfig .orb.out{stroke-width:3;opacity:1}
+  .wfig .earth{fill:#2a2418;stroke:var(--accent);stroke-width:1.4}.wfig .sunb{fill:#f2c76a}
+
+  .wfig .dome{fill:none;stroke:var(--accent);stroke-width:2.4}.wfig .sunarc{fill:none;stroke:var(--accent);stroke-width:1.1;stroke-dasharray:3 5;opacity:.75}
+  .wfig .earthd{fill:#2a2418;stroke:var(--accent);stroke-width:1.4}.wfig .mtn{fill:#4a3c24;stroke:var(--accent);stroke-width:1.4}
+  .wfig .ocean{fill:#16202a;stroke:#8fb3d0;stroke-width:1.2}.wfig .hades{fill:#141210;stroke:var(--paper);stroke-width:1;stroke-opacity:.45}
+  .wfig .tart{fill:#000;stroke:var(--accent);stroke-width:1.2;stroke-opacity:.6}.wfig .meas{stroke:var(--paper);stroke-width:1;stroke-dasharray:2 4;opacity:.5}
+  .wfig .grid{stroke:var(--paper);stroke-width:1;opacity:.12}.wfig .life{fill:var(--panel);stroke:var(--accent);stroke-width:1.2}.wfig .life.hi{fill:var(--accent)}
+  .people{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;max-width:900px;margin:20px auto 28px}
+  .person{border:1px solid var(--hair);padding:18px 18px 16px}
+  .person .mono{display:flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50%;border:1.5px solid var(--accent);color:var(--accent);font-family:var(--serif);font-size:1.3rem;margin-bottom:10px}
+  .person h3{margin:0;font-family:var(--serif);font-weight:500;color:var(--accent);font-size:1.25rem}
+  .person .when{display:block;font-family:var(--sans);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;opacity:.6;margin:4px 0 10px}
+  .person p{margin:0;line-height:1.55}
+
+  .wfig .yang{fill:var(--accent)}.wfig .yang.chg{fill:#f2c76a}.wfig .yang.sm{opacity:.85}.wfig .chgm.y{fill:#f2c76a;font-size:20px}.wfig .chgm{fill:var(--black,#0a0a0b);font-size:14px;font-weight:700;text-anchor:middle}
+  .wfig .tjc{fill:#2a2418;stroke:var(--accent);stroke-width:1.4}.wfig .tjy{fill:var(--accent)}.wfig .tjc2{fill:#2a2418}
+  .wfig .cj{fill:var(--paper);font-size:22px;text-anchor:middle;opacity:.9}.wfig .cj.sm{font-size:18px}
+  .wfig .kcell{fill:var(--panel);stroke:var(--accent);stroke-opacity:.35}.wfig .kcell.d{fill:#3a2e1c;stroke-opacity:.8}.wfig .kn{fill:var(--paper);font-size:18px;text-anchor:middle}
+  .wfig .pil{stroke:none}.wfig .pil.blk{fill:#141210}.wfig .pil.wht{fill:#2c2a26}.wfig .pil.mid{fill:#1e1a14}
+  .wfig .flash{fill:none;stroke:#f2c76a;stroke-width:3;stroke-linejoin:round;opacity:.55}
+  .wfig .nm.s15{font-size:15px}.wfig .sb.pl{fill:var(--accent);opacity:.95;font-style:italic}
+  .wfig .daath{fill:none;stroke:var(--accent);stroke-width:1.2;stroke-dasharray:4 4;opacity:.7}
+  .wfig .veil{fill:var(--paper);font-size:15px;font-style:italic;text-anchor:middle;opacity:.75}.wfig .veilarc{fill:none;stroke:var(--accent);stroke-width:1;opacity:.5}
+  .wfig .plab{fill:var(--black,#0a0a0b);stroke:var(--accent);stroke-width:1}.wfig .pn{fill:var(--paper);font-size:13px;text-anchor:middle}.wfig .ph{fill:var(--accent);font-size:17px;text-anchor:middle}
+  .wfig .qh{fill:var(--accent);font-size:30px;text-anchor:middle}
+  .wfig .psy{fill:var(--panel);stroke:var(--accent);stroke-width:2}.wfig .pz0{fill:#4a3c24}.wfig .pz1{fill:#2a2418}.wfig .pz2{fill:#141210}
+  .wfig .persona{fill:none;stroke:var(--accent);stroke-width:3;stroke-linecap:round}.wfig .self{fill:#f2c76a;stroke:var(--accent)}
+  .wfig .axis{stroke:var(--accent);stroke-width:1.6}
+  .wfig .bin{fill:var(--accent);font-size:20px;text-anchor:middle;font-family:monospace;letter-spacing:.1em}
+</style>
+</head>
+<body class="self">
+<nav class="wrap crumbs" aria-label="Breadcrumb"><a href="../index.html" class="crumb-home" aria-label="Home"><svg class="sun-mark" viewBox="0 0 20 20" width="1em" height="1em" aria-hidden="true" style="width:2.2em;height:2.2em;vertical-align:-.75em;overflow:visible"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="10" cy="10" r="2.6" fill="currentColor"/></svg></a> <span>/</span> <a href="index.html">Self Work</a> <span>/</span> <a href="mind.html">Mind</a> <span>/</span> <span style="margin:0;opacity:.9">Commentaries</span></nav>
+<header class="wrap page-head">
+  <h1>Commentaries</h1>
+  <p class="lede">Thinkers who stood across many systems and drew their insights together into something of their own.</p>
+</header>
+<main class="wrap">
+  <div class="fw-tabs fw-line fw-below" aria-label="Thinkers">
+    <button type="button" class="fw-side" data-extra="sources" aria-pressed="false">Sources</button>
+    <div class="fw-mid" role="tablist" aria-label="Thinkers">
+      <button type="button" role="tab" data-fw="jung" aria-controls="jung">Jung</button>
+      <button type="button" role="tab" data-fw="leibniz" aria-controls="leibniz">Leibniz</button>
+    </div>
+    <button type="button" class="fw-side" data-extra="further-reading" aria-pressed="false">Readings</button>
+  </div>
+
+  <section class="fw" id="jung" role="tabpanel">
+    <p class="fw-lede">Analytical psychology: the collective unconscious, the archetypes, and synchronicity, read across myth, religion, alchemy and the oracles.</p>
+    <div class="tabs" role="tablist" aria-label="Jung topics">
+      <button type="button" role="tab" data-view="jung-life" aria-controls="jung-life">Life</button>
+      <button type="button" role="tab" data-view="jung-psyche" aria-controls="jung-psyche">The psyche</button>
+      <button type="button" role="tab" data-view="jung-types" aria-controls="jung-types">Types</button>
+      <button type="button" role="tab" data-view="jung-synchronicity" aria-controls="jung-synchronicity">Synchronicity</button>
+      <button type="button" role="tab" data-view="jung-individuation" aria-controls="jung-individuation">Individuation</button>
+    </div>
+
+    <section class="panel" id="jung-life" role="tabpanel">
+    <h2 class="part" id="jung-life-what">Carl Gustav Jung</h2>
+    <p class="part-lede">A Swiss psychiatrist who began as Freud’s heir and spent the rest of his life mapping the depths of the psyche through dreams, myths, religions, alchemy, astrology and the <em>I Ching</em>, looking for what they all have in common.</p>
+    <div class="people">
+      <section class="person"><span class="mono" aria-hidden="true">J</span><h3>C. G. Jung</h3><span class="when">1875–1961 · Kesswil, then Küsnacht, near Zurich</span>
+        <p>A pastor’s son who trained in medicine and worked at the Burghölzli asylum in Zurich. He founded analytical psychology, and treated the symbols of every culture as evidence about the human mind.</p></section>
+    </div>
+    <div class="cards">
+      <section class="section"><h3>Freud</h3><span class="who">1907–1913</span>
+        <p>They met in Vienna and talked for thirteen hours. Freud named him his successor; they broke over Jung’s <em>Symbols of Transformation</em>, which refused to reduce all energy of the psyche to sex.</p></section>
+      <section class="section"><h3>The Red Book</h3><span class="who">1913–1930</span>
+        <p>After the break, Jung let fantasies and visions rise and painted them in a great illuminated book. He called those years the source of all his later work. It was published only in 2009.</p></section>
+      <section class="section"><h3>Bollingen</h3><span class="who">From 1923</span>
+        <p>A stone tower he built with his own hands on the shore of Lake Zurich, without electricity, where he carved, cooked and wrote.</p></section>
+      <section class="section"><h3>The journeys</h3><span class="who">1920s–1938</span>
+        <p>To the Pueblo people of New Mexico, to Mount Elgon in Kenya, and to India, to see the psyche of other peoples at first hand.</p></section>
+      <section class="section"><h3>Late work</h3><span class="who">1944–1961</span>
+        <p>Alchemy, the God-image in <em>Answer to Job</em>, synchronicity with the physicist Wolfgang Pauli, and the memoir <em>Memories, Dreams, Reflections</em>, written with Aniela Jaffé.</p></section>
+    </div>
+    <blockquote class="zq"><p>My life has been the story of the unconscious realizing itself.</p><cite>Memories, Dreams, Reflections, Prologue</cite></blockquote>
+    <div class="people">
+      <section class="person"><span class="mono" aria-hidden="true">F</span><h3>Sigmund Freud</h3><span class="when">1856–1939 · Vienna, then London</span>
+        <p>Founder of psychoanalysis; the unconscious as the store of what is repressed.</p></section>
+      <section class="person"><span class="mono" aria-hidden="true">P</span><h3>Wolfgang Pauli</h3><span class="when">1900–1958 · Vienna, then Zurich</span>
+        <p>Nobel physicist and Jung’s patient, then collaborator: together they asked whether mind and matter are two sides of one reality.</p></section>
+      <section class="person"><span class="mono" aria-hidden="true">V</span><h3>Marie-Louise von Franz</h3><span class="when">1915–1998 · Munich, then Küsnacht</span>
+        <p>His closest colleague, who carried on his work on fairy tales, alchemy and number.</p></section>
+    </div>
+</section>
+
+    <section class="panel" id="jung-psyche" role="tabpanel" hidden>
+    <h2 class="part" id="jung-psyche-what">The psyche</h2>
+    <p class="part-lede">Freud found a personal unconscious of forgotten and repressed things. Jung found beneath it another layer, shared by all people: the collective unconscious, whose patterns he called archetypes.</p>
+    <figure class="qfig wfig">
+      <svg viewBox="-280 -345 760 615" role="img" aria-labelledby="aga-t">
+        <title id="aga-t">Jung’s map of the psyche as a circle. At the top, consciousness, with the ego at its center, and above it the persona, the mask turned to the world. Below, the personal unconscious, with the shadow and the complexes. Deepest and widest, the collective unconscious, home of the archetypes. The Self is both the center and the whole circle.</title>
+        <circle class="psy" cx="0" cy="0" r="230"/>
+        <path class="pz2" d="M-230,0 A230,230 0 0 0 230,0 L230,0 z"/>
+        <path class="pz1" d="M-196,-120 A230,230 0 0 1 196,-120 L196,-120 z"/><path class="pz0" d="M-120,-196 A230,230 0 0 1 120,-196 z"/>
+        <path class="persona" d="M-140,-250 Q0,-300 140,-250"/><text class="nm big" x="0" y="-318">Persona</text><text class="sb" x="0" y="-300">the mask turned to the world</text>
+        <circle class="dot" cx="0" cy="-206" r="7"/><text class="nm" x="0" y="-176">Ego</text><text class="sb" x="0" y="-160">center of consciousness</text>
+        <text class="gl" x="0" y="-60">personal unconscious</text><text class="sb" x="0" y="-38">the shadow · complexes · the forgotten and repressed</text>
+        <text class="gl" x="0" y="92">collective unconscious</text><text class="sb" x="0" y="116">the archetypes: anima and animus, the mother,</text><text class="sb" x="0" y="134">the wise old man, the child, the trickster, the hero</text>
+        <circle class="self" cx="0" cy="18" r="16"/><text class="nm st" x="26" y="24">Self</text>
+        <path class="lead" d="M232,40 L300,40"/><text class="sb st" x="306" y="36">the Self: the center</text><text class="sb st" x="306" y="52">and the whole circle</text>
+        <path class="lead" d="M150,-176 L250,-176"/><text class="sb st" x="256" y="-172">consciousness</text>
+      </svg>
+    </figure>
+    <div class="cards">
+      <section class="section"><h3>The ego</h3><span class="who">Who I think I am</span>
+        <p>The center of consciousness: a small island in a large sea.</p></section>
+      <section class="section"><h3>The persona</h3><span class="who">The mask</span>
+        <p>The face we show the world, made for fitting in. Useful, until we mistake it for ourselves.</p></section>
+      <section class="section"><h3>The shadow</h3><span class="who">What I would rather not be</span>
+        <p>Everything in us we have disowned, good as well as bad. We meet it first in others, as what most annoys us.</p></section>
+      <section class="section"><h3>Anima and animus</h3><span class="who">The inner other</span>
+        <p>The image of the other sex within: a bridge to the unconscious, seen first in whom we fall for.</p></section>
+      <section class="section"><h3>The Self</h3><span class="who">The whole</span>
+        <p>The center and circumference of the psyche at once, the archetype of wholeness, which Jung found pictured in mandalas and in images of God.</p></section>
+    </div>
+    <blockquote class="zq"><p>The shadow is everything a person would rather not be.</p><cite>After Jung, The Psychology of the Transference, 1946</cite></blockquote>
+    <h2 class="part" id="jung-archetypes">Archetypes</h2>
+    <p class="part-lede">Not images themselves, but inborn tendencies to form certain images, as birds are born to build nests. They show up in dreams, myths and religions of every place and time.</p>
+    <div class="scroll"><table>
+      <thead><tr><th>Archetype</th><th>Where it appears</th></tr></thead>
+      <tbody>
+        <tr><td>The Great Mother</td><td>Goddesses, the earth, the sea, the witch</td></tr>
+        <tr><td>The Wise Old Man</td><td>Prophets, magicians, the hermit of the tarot</td></tr>
+        <tr><td>The Child</td><td>The divine infant; new beginnings</td></tr>
+        <tr><td>The Hero</td><td>The quest, the dragon fight, the return</td></tr>
+        <tr><td>The Trickster</td><td>Hermes, Coyote, the fool</td></tr>
+        <tr><td>The Self</td><td>The mandala, the circle, the philosopher’s stone</td></tr>
+      </tbody></table></div>
+</section>
+
+    <section class="panel" id="jung-types" role="tabpanel" hidden>
+    <h2 class="part" id="jung-types-what">Psychological types</h2>
+    <p class="part-lede">In <em>Psychological Types</em> (1921) Jung sorted people by where their energy flows and how they meet the world.</p>
+    <div class="cards">
+      <section class="section"><h3>Introversion</h3><span class="who">Energy inward</span>
+        <p>Turns first to the inner world of thoughts and images.</p></section>
+      <section class="section"><h3>Extraversion</h3><span class="who">Energy outward</span>
+        <p>Turns first to people and things.</p></section>
+    </div>
+    <h2 class="part" id="jung-functions">The four functions</h2>
+    <p class="part-lede">Two ways of perceiving and two of judging. One leads; its opposite lags behind, half wild, and often carries the shadow.</p>
+    <figure class="qfig wfig">
+      <svg viewBox="-420 -250 840 520" role="img" aria-labelledby="agb-t">
+        <title id="agb-t">Jung’s four functions on two axes. Up and down, the judging pair: thinking, which says what a thing is, and feeling, which says what it is worth. Across, the perceiving pair: sensation, which says that it is, and intuition, which sees where it is going. One function leads and its opposite lags. Each can be turned inward, introverted, or outward, extraverted.</title>
+        <path class="axis" d="M0.0,-190.0 L0.0,190.0"/><path class="axis" d="M-260.0,0.0 L260.0,0.0"/><circle class="ring2" cx="0" cy="0" r="150"/>
+        <text class="nm big" x="0" y="-210">Thinking</text><text class="sb" x="0" y="-190">what it is, by logic</text>
+        <text class="nm big" x="0" y="232">Feeling</text><text class="sb" x="0" y="252">what it is worth</text>
+        <text class="nm big en" x="-280" y="6">Sensation</text><text class="sb en" x="-280" y="26">that it is</text>
+        <text class="nm big st" x="280" y="6">Intuition</text><text class="sb st" x="280" y="26">where it is going</text>
+        <text class="sb it" x="64" y="-100">judging</text><text class="sb it" x="64" y="112">judging</text><text class="sb it" x="-205" y="-12">perceiving</text><text class="sb it" x="205" y="-12">perceiving</text>
+        <text class="gl" x="0" y="-6">introvert</text>
+        <text class="gl" x="0" y="22">or extravert</text>
+      </svg>
+    </figure>
+    <p class="part-lede after">Later, Katharine Briggs and her daughter Isabel Briggs Myers built a questionnaire on Jung’s types: the Myers–Briggs Type Indicator, first published in 1962.</p>
+</section>
+
+    <section class="panel" id="jung-synchronicity" role="tabpanel" hidden>
+    <h2 class="part" id="jung-synchronicity-what">Synchronicity</h2>
+    <p class="part-lede">A meaningful coincidence: an inner event and an outer one that match in meaning, with no cause linking them. Jung called it an acausal connecting principle.</p>
+    <div class="cards">
+      <section class="section"><h3>The scarab</h3><span class="who">Zurich, 1920s</span>
+        <p>A patient was telling him a dream of a golden scarab when a beetle tapped at the window. He caught it, a rose chafer, the nearest thing to a scarab in Switzerland, and handed it to her. Her stuck analysis began to move.</p></section>
+      <section class="section"><h3>With Pauli</h3><span class="who">1952</span>
+        <p>His essay on synchronicity was published with Pauli’s on Kepler, in one volume: a psychologist and a physicist, asking how mind and matter meet.</p></section>
+    </div>
+    <h2 class="part" id="jung-iching">Jung and the I Ching</h2>
+    <p class="part-lede">He used the <em>I Ching</em> for thirty years and saw in it synchronicity at work: the moment’s fall of coins matching the moment’s situation.</p>
+    <blockquote class="zq"><p>Asked what it thought of being brought to the West, the book answered with the Caldron, a vessel holding nourishment for others.</p><cite>After Jung’s foreword to the Wilhelm–Baynes I Ching, 1949: hexagram 50, changing to 35, Progress</cite></blockquote>
+    <p class="part-lede after">See <a href="symbolism.html#iching">the I Ching</a> on Symbolism.</p>
+    <h2 class="part" id="jung-astrology">Jung and astrology</h2>
+    <p class="part-lede">He drew up horoscopes of patients and, for the synchronicity essay, compared the charts of hundreds of married couples. The results matched what the researchers hoped for, and he read that as synchronicity rather than proof that the planets cause anything.</p>
+    <p class="part-lede after">See <a href="astrology.html">Astrology</a>, and your own chart in <a href="mapping-the-mind.html">Mapping the Mind</a>.</p>
+</section>
+
+    <section class="panel" id="jung-individuation" role="tabpanel" hidden>
+    <h2 class="part" id="jung-individuation-what">Individuation</h2>
+    <p class="part-lede">Becoming who one is: a lifelong work of bringing the unconscious into consciousness, until the ego serves the Self instead of standing in its place.</p>
+    <div class="cards">
+      <section class="section"><h3>Meeting the shadow</h3><span class="who">The first task</span>
+        <p>Owning what we projected onto others.</p></section>
+      <section class="section"><h3>Meeting anima or animus</h3><span class="who">The second</span>
+        <p>Taking back the inner image from the people who carried it.</p></section>
+      <section class="section"><h3>The Self</h3><span class="who">The goal</span>
+        <p>Not perfection, but wholeness: the opposites held together.</p></section>
+    </div>
+    <h2 class="part" id="jung-methods">The methods</h2>
+    <div class="cards">
+      <section class="section"><h3>Dreams</h3><span class="who">The unconscious speaking</span>
+        <p>Dreams compensate for one-sided waking life. Read them as a series, not one by one.</p></section>
+      <section class="section"><h3>Active imagination</h3><span class="who">Waking dreams</span>
+        <p>Letting an inner image move and speak while staying awake to it, then drawing, painting or writing it.</p></section>
+      <section class="section"><h3>Mandalas</h3><span class="who">Circles of the Self</span>
+        <p>In 1918 and 1919 he drew a small circular drawing each morning, and saw his inner state change in them. He came to see the mandala as the Self’s own picture.</p></section>
+      <section class="section"><h3>Alchemy</h3><span class="who">An old mirror</span>
+        <p>He read the alchemists’ work of turning lead to gold as a picture, projected into matter, of the soul’s own transformation. His study of <em>The Secret of the Golden Flower</em>, with Wilhelm, came first, in 1929.</p></section>
+    </div>
+    <blockquote class="zq"><p>Whoever looks outward, dreams; whoever looks inward, wakes.</p><cite>After Jung, letter to Fanny Bowditch, 1916</cite></blockquote>
+</section>
+
+    <p class="credit">The passages are our own short renderings of Jung’s writings, cited by work. The drawings are original.</p>
+  </section>
+
+  <section class="fw" id="leibniz" role="tabpanel" hidden>
+    <p class="fw-lede">The philosopher who found binary in the I Ching, pictured the world as mirrors, and looked for one philosophy running through all.</p>
+    <div class="tabs" role="tablist" aria-label="Leibniz topics">
+      <button type="button" role="tab" data-view="leibniz-life" aria-controls="leibniz-life">Life</button>
+      <button type="button" role="tab" data-view="leibniz-monads" aria-controls="leibniz-monads">Monads</button>
+      <button type="button" role="tab" data-view="leibniz-binary" aria-controls="leibniz-binary">Binary</button>
+      <button type="button" role="tab" data-view="leibniz-china" aria-controls="leibniz-china">China</button>
+      <button type="button" role="tab" data-view="leibniz-perennial" aria-controls="leibniz-perennial">One philosophy</button>
+    </div>
+
+    <section class="panel" id="leibniz-life" role="tabpanel">
+    <h2 class="part" id="leibniz-life-what">Gottfried Wilhelm Leibniz</h2>
+    <p class="part-lede">The last person, it is often said, who knew everything: lawyer, diplomat, mathematician, philosopher, engineer, historian and librarian, who wanted to reconcile every science and every faith in one system.</p>
+    <div class="people">
+      <section class="person"><span class="mono" aria-hidden="true">L</span><h3>G. W. Leibniz</h3><span class="when">1646–1716 · Leipzig, Paris, then Hanover</span>
+        <p>Took a doctorate in law at twenty, served the Elector of Mainz, and spent four years in Paris, where he invented the calculus. From 1676 he was librarian and counselor to the dukes of Hanover until he died.</p></section>
+    </div>
+    <div class="cards">
+      <section class="section"><h3>The calculus</h3><span class="who">Paris, 1675</span>
+        <p>He worked it out apart from Newton; his notation, <em>dx</em> and the long S of the integral, is the one we still use. Their followers fought for decades over who came first.</p></section>
+      <section class="section"><h3>The stepped reckoner</h3><span class="who">1670s</span>
+        <p>A calculating machine that could multiply and divide.</p></section>
+      <section class="section"><h3>The Berlin Academy</h3><span class="who">1700</span>
+        <p>He founded it and was its first president.</p></section>
+      <section class="section"><h3>The end</h3><span class="who">1716</span>
+        <p>He died in Hanover out of favor; only his secretary followed the coffin.</p></section>
+    </div>
+</section>
+
+    <section class="panel" id="leibniz-monads" role="tabpanel" hidden>
+    <h2 class="part" id="leibniz-monads-what">Monads</h2>
+    <p class="part-lede">In the <em>Monadology</em> (1714) Leibniz pictured the world as made of simple, unextended substances, monads: not atoms of matter but centers of perception, each mirroring the whole universe from its own point of view.</p>
+    <blockquote class="zq"><p>Monads have no windows through which anything could come in or go out.</p><cite>Monadology 7</cite></blockquote>
+    <blockquote class="zq"><p>Each monad is a living mirror of the universe, never still.</p><cite>Monadology 56</cite></blockquote>
+    <div class="cards">
+      <section class="section"><h3>Pre-established harmony</h3><span class="who">Two clocks</span>
+        <p>Mind and body do not act on each other; God set them going in step, like two clocks made to keep the same time.</p></section>
+      <section class="section"><h3>Sufficient reason</h3><span class="who">Nothing without a cause</span>
+        <p>Nothing happens without a reason why it is so and not otherwise.</p></section>
+      <section class="section"><h3>The best of all possible worlds</h3><span class="who">Theodicy, 1710</span>
+        <p>God, choosing among all possible worlds, chose the best: evil included, as the price of the greatest whole. Voltaire mocked the idea in <em>Candide</em>.</p></section>
+    </div>
+</section>
+
+    <section class="panel" id="leibniz-binary" role="tabpanel" hidden>
+    <h2 class="part" id="leibniz-binary-what">Binary and the I Ching</h2>
+    <p class="part-lede">Leibniz worked out arithmetic in base two, with only 0 and 1, by 1679. Then, in 1701, the Jesuit Joachim Bouvet sent him from Beijing Shao Yong’s charts of the sixty-four hexagrams.</p>
+    <figure class="qfig wfig wide">
+      <svg viewBox="-60 10 940 260" role="img" aria-labelledby="ala-t">
+        <title id="ala-t">The eight trigrams in Shao Yong’s order, as Leibniz saw them in 1701: earth, mountain, water, wind, thunder, fire, lake, heaven. Reading a broken line as 0 and a solid line as 1, from the bottom up, they count in binary from 000 to 111: zero to seven. The sixty-four hexagrams, in the same order, count from zero to sixty-three.</title>
+        <rect class="yang" x="40" y="130" width="25.2" height="10"/><rect class="yang" x="74.8" y="130" width="25.2" height="10"/><rect class="yang" x="40" y="112" width="25.2" height="10"/><rect class="yang" x="74.8" y="112" width="25.2" height="10"/><rect class="yang" x="40" y="94" width="25.2" height="10"/><rect class="yang" x="74.8" y="94" width="25.2" height="10"/><text class="nm big" x="70" y="40">Kun</text><text class="cj sm" x="70" y="66">坤</text>
+        <text class="bin" x="70" y="176">000</text><text class="num" x="70" y="210">0</text>
+        <rect class="yang" x="144" y="130" width="25.2" height="10"/><rect class="yang" x="178.8" y="130" width="25.2" height="10"/><rect class="yang" x="144" y="112" width="25.2" height="10"/><rect class="yang" x="178.8" y="112" width="25.2" height="10"/><rect class="yang" x="144" y="94" width="60" height="10"/><text class="nm big" x="174" y="40">Gen</text><text class="cj sm" x="174" y="66">艮</text>
+        <text class="bin" x="174" y="176">001</text><text class="num" x="174" y="210">1</text>
+        <rect class="yang" x="248" y="130" width="25.2" height="10"/><rect class="yang" x="282.8" y="130" width="25.2" height="10"/><rect class="yang" x="248" y="112" width="60" height="10"/><rect class="yang" x="248" y="94" width="25.2" height="10"/><rect class="yang" x="282.8" y="94" width="25.2" height="10"/><text class="nm big" x="278" y="40">Kan</text><text class="cj sm" x="278" y="66">坎</text>
+        <text class="bin" x="278" y="176">010</text><text class="num" x="278" y="210">2</text>
+        <rect class="yang" x="352" y="130" width="25.2" height="10"/><rect class="yang" x="386.8" y="130" width="25.2" height="10"/><rect class="yang" x="352" y="112" width="60" height="10"/><rect class="yang" x="352" y="94" width="60" height="10"/><text class="nm big" x="382" y="40">Xun</text><text class="cj sm" x="382" y="66">巽</text>
+        <text class="bin" x="382" y="176">011</text><text class="num" x="382" y="210">3</text>
+        <rect class="yang" x="456" y="130" width="60" height="10"/><rect class="yang" x="456" y="112" width="25.2" height="10"/><rect class="yang" x="490.8" y="112" width="25.2" height="10"/><rect class="yang" x="456" y="94" width="25.2" height="10"/><rect class="yang" x="490.8" y="94" width="25.2" height="10"/><text class="nm big" x="486" y="40">Zhen</text><text class="cj sm" x="486" y="66">震</text>
+        <text class="bin" x="486" y="176">100</text><text class="num" x="486" y="210">4</text>
+        <rect class="yang" x="560" y="130" width="60" height="10"/><rect class="yang" x="560" y="112" width="25.2" height="10"/><rect class="yang" x="594.8" y="112" width="25.2" height="10"/><rect class="yang" x="560" y="94" width="60" height="10"/><text class="nm big" x="590" y="40">Li</text><text class="cj sm" x="590" y="66">離</text>
+        <text class="bin" x="590" y="176">101</text><text class="num" x="590" y="210">5</text>
+        <rect class="yang" x="664" y="130" width="60" height="10"/><rect class="yang" x="664" y="112" width="60" height="10"/><rect class="yang" x="664" y="94" width="25.2" height="10"/><rect class="yang" x="698.8" y="94" width="25.2" height="10"/><text class="nm big" x="694" y="40">Dui</text><text class="cj sm" x="694" y="66">兌</text>
+        <text class="bin" x="694" y="176">110</text><text class="num" x="694" y="210">6</text>
+        <rect class="yang" x="768" y="130" width="60" height="10"/><rect class="yang" x="768" y="112" width="60" height="10"/><rect class="yang" x="768" y="94" width="60" height="10"/><text class="nm big" x="798" y="40">Qian</text><text class="cj sm" x="798" y="66">乾</text>
+        <text class="bin" x="798" y="176">111</text><text class="num" x="798" y="210">7</text>
+        <text class="sb en" x="8" y="180">binary</text><text class="sb en" x="8" y="214">number</text>
+        <text class="sb it" x="434" y="252">broken line 0, solid line 1, read from the bottom line up as the digits from left to right</text>
+      </svg>
+    </figure>
+    <p class="part-lede after">Read in Shao Yong’s order, broken lines as 0 and solid as 1, the hexagrams counted from zero to sixty-three. Leibniz concluded that Fu Xi, thousands of years before, had known binary, and that its meaning had been lost. He published the discovery in 1703, in his <em>Explanation of Binary Arithmetic</em>.</p>
+    <h2 class="part" id="leibniz-creation">One out of nothing</h2>
+    <p class="part-lede">Binary meant more to him than arithmetic. All numbers made from 1 and 0 were, to him, a picture of creation: everything made by God, the one, out of nothing.</p>
+    <blockquote class="zq"><p>One is enough to draw everything out of nothing.</p><cite>The motto Leibniz proposed for a medal of binary, letter to Duke Rudolph August, 1697</cite></blockquote>
+    <div class="people">
+      <section class="person"><span class="mono" aria-hidden="true">B</span><h3>Joachim Bouvet</h3><span class="when">1656–1730 · Le Mans, then Beijing</span>
+        <p>A French Jesuit at the court of the Kangxi emperor, who taught him mathematics and believed the <em>I Ching</em> held traces of the oldest revelation.</p></section>
+    </div>
+    <p class="part-lede after">Every computer now runs on the arithmetic of 0 and 1. For the hexagrams themselves, see <a href="symbolism.html#iching-64">the sixty-four</a>.</p>
+</section>
+
+    <section class="panel" id="leibniz-china" role="tabpanel" hidden>
+    <h2 class="part" id="leibniz-china-what">China</h2>
+    <p class="part-lede">Leibniz followed China more closely than almost anyone in Europe, through letters with the Jesuit missionaries.</p>
+    <div class="cards">
+      <section class="section"><h3>News from China</h3><span class="who">1697</span>
+        <p>In <em>Novissima Sinica</em> he proposed an exchange: Europe would send its revealed religion, China its natural theology and its ethics of daily life.</p></section>
+      <section class="section"><h3>The natural theology of the Chinese</h3><span class="who">1716</span>
+        <p>In his last long work he argued that the Confucian ideas of <em>li</em>, principle, and <em>qi</em>, vital force, fit a belief in one rational God.</p></section>
+      <section class="section"><h3>The rites</h3><span class="who">The controversy</span>
+        <p>He sided with the Jesuits, who let Chinese converts keep honoring Confucius and their ancestors, against those in Rome who forbade it.</p></section>
+    </div>
+</section>
+
+    <section class="panel" id="leibniz-perennial" role="tabpanel" hidden>
+    <h2 class="part" id="leibniz-perennial-what">A perennial philosophy</h2>
+    <p class="part-lede">Leibniz believed every school held part of the truth, and that gathering the parts would show one philosophy running through them all.</p>
+    <blockquote class="zq"><p>The truth is more widespread than people think; a kind of perennial philosophy runs through all the schools.</p><cite>After Leibniz, letter to Nicolas Remond, 1714</cite></blockquote>
+    <p class="part-lede after">The phrase passed to Aldous Huxley, whose <em>The Perennial Philosophy</em> (1945) gathered the mystics of every faith. See <a href="perennial-philosophy.html">The Perennial Philosophy</a>.</p>
+    <h2 class="part" id="leibniz-characteristic">An alphabet of thought</h2>
+    <p class="part-lede">His lifelong dream: a universal language of symbols for every simple idea, and a calculus to combine them, so that arguments could be settled like sums.</p>
+    <blockquote class="zq"><p>Let us calculate.</p><cite>Leibniz, on how disputes would be settled in his universal characteristic</cite></blockquote>
+</section>
+
+    <p class="credit">The passages are our own short renderings of Leibniz’s writings, cited by work and section. The drawings are original.</p>
+  </section>
+
+  <!-- opened by Sources and Readings at either end of the line of thinkers -->
+  <section class="fw-extra" id="sources" hidden>
+    <h2 class="part">Sources</h2>
+    <h3 class="sub">Jung</h3>
+    <ul class="refs">
+    <li><a href="https://en.wikipedia.org/wiki/Carl_Jung" target="_blank" rel="noopener">Carl Jung</a>
+      <span>His life and work.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Collective_unconscious" target="_blank" rel="noopener">Collective unconscious</a>
+      <span>And the archetypes.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Synchronicity" target="_blank" rel="noopener">Synchronicity</a>
+      <span>The idea and its history.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Psychological_Types" target="_blank" rel="noopener">Psychological Types</a>
+      <span>The four functions.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/The_Red_Book_(Jung)" target="_blank" rel="noopener">The Red Book</a>
+      <span>Liber Novus.</span></li>
+    </ul>
+    <h3 class="sub">Leibniz</h3>
+    <ul class="refs">
+    <li><a href="https://en.wikipedia.org/wiki/Gottfried_Wilhelm_Leibniz" target="_blank" rel="noopener">Gottfried Wilhelm Leibniz</a>
+      <span>His life and work.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Monadology" target="_blank" rel="noopener">Monadology</a>
+      <span>The monads.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Binary_number" target="_blank" rel="noopener">Binary number</a>
+      <span>Its history, including Leibniz and the I Ching.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Joachim_Bouvet" target="_blank" rel="noopener">Joachim Bouvet</a>
+      <span>His correspondent in Beijing.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Perennial_philosophy" target="_blank" rel="noopener">Perennial philosophy</a>
+      <span>The idea, from Leibniz to Huxley.</span></li>
+    </ul>
+  </section>
+  <section class="fw-extra" id="further-reading" hidden>
+    <h2 class="part">Readings</h2>
+    <h3 class="sub">Jung</h3>
+    <h4 class="rd">His own works</h4>
+    <ul class="refs">
+    <li><em>Memories, Dreams, Reflections</em>
+      <span>C. G. Jung, with Aniela Jaffé, 1962. His life, told from within.</span></li>
+    <li><em>Man and His Symbols</em>
+      <span>C. G. Jung and others, 1964. His introduction for general readers.</span></li>
+    <li><em>The Archetypes and the Collective Unconscious</em>
+      <span>Collected Works, volume 9, part 1.</span></li>
+    <li><em>Psychological Types</em>
+      <span>Collected Works, volume 6. 1921.</span></li>
+    <li><em>Synchronicity: An Acausal Connecting Principle</em>
+      <span>1952.</span></li>
+    <li><em>The Red Book</em>
+      <span>Edited by Sonu Shamdasani, 2009.</span></li>
+    </ul>
+    <h4 class="rd">Top sources</h4>
+    <ul class="refs">
+    <li><em>Jung: A Biography</em>
+      <span>Deirdre Bair, 2003.</span></li>
+    <li><em>Jung and the Tao of Psychology</em>
+      <span>Jean Shinoda Bolen, 1979. Synchronicity, simply told.</span></li>
+    </ul>
+    <h3 class="sub">Leibniz</h3>
+    <h4 class="rd">His own works</h4>
+    <ul class="refs">
+    <li><em>Philosophical Essays</em>
+      <span>Translated by Roger Ariew and Daniel Garber, 1989. Including the <em>Monadology</em> and the <em>Discourse on Metaphysics</em>.</span></li>
+    <li><em>Writings on China</em>
+      <span>Translated by Daniel J. Cook and Henry Rosemont Jr., 1994. Including the <em>Novissima Sinica</em> and the letter on Chinese natural theology.</span></li>
+    </ul>
+    <h4 class="rd">Top sources</h4>
+    <ul class="refs">
+    <li><em>Leibniz: An Intellectual Biography</em>
+      <span>Maria Rosa Antognazza, 2009.</span></li>
+    <li><em>The Courtier and the Heretic</em>
+      <span>Matthew Stewart, 2006. Leibniz and Spinoza.</span></li>
+    </ul>
+  </section>
+</main>
+<footer class="wrap"><a href="../index.html" aria-label="Back to home">&larr; <svg class="sun-mark" viewBox="0 0 20 20" width="1em" height="1em" aria-hidden="true" style="width:2.2em;height:2.2em;vertical-align:-.75em;overflow:visible"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="10" cy="10" r="2.6" fill="currentColor"/></svg></a></footer>
+<script src="body/fw-tabs.js?v=4"></script>
+</body>
+</html>

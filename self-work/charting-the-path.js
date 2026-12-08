@@ -1,4 +1,4 @@
-/* Charting The Path (mapping-the-mind.html): two timers, a Vipassana sitting and work in measure.
+/* Charting The Path (charting-the-path.html): two timers, a Vipassana sitting and work in measure.
    Bells are made with Web Audio: a temple gong built from inharmonic partials that ring and fade,
    with a soft mallet strike. Timing follows the audio clock, and the bells still to come are
    scheduled on it in advance, so they ring on time even if the page is in the background. */

@@ -3,861 +3,617 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mapping the Mind</title>
+<title>Astrology</title>
 <link rel="stylesheet" href="../infra/subpage.css?v=6">
 <link rel="stylesheet" href="astrology/birth-form.css">
-<link rel="stylesheet" href="body/fw.css">
-<link rel="stylesheet" href="human-design/hd-view.css">
+<link rel="stylesheet" href="body/fw.css?v=2">
 <style>
   :root{--fire:#c0673f;--earth:#7c9a6a;--air:#d1a24e;--water:#6f80c0;
-    --glyph:"Noto Sans Symbols 2","Noto Sans Symbols","Segoe UI Symbol","Apple Symbols","DejaVu Sans",sans-serif}
+    --glyph:"Noto Sans Symbols 2","Noto Sans Symbols","Segoe UI Symbol","Apple Symbols","DejaVu Sans",sans-serif;
+    --cjk:"Noto Serif CJK SC","Songti SC","SimSun",serif}
+  main{padding-bottom:72px}
   .g{font-family:var(--glyph);font-style:normal}
   .fire{color:var(--fire)} .earth{color:var(--earth)} .air{color:var(--air)} .water{color:var(--water)}
-  main{padding-bottom:72px}
-  /* results */
-  .results[hidden]{display:none}
-  .summary{text-align:center;margin:48px 0 8px}
-  .summary h3{font-family:var(--serif);font-weight:500;font-size:1.6rem;margin:0}
-  .summary p{margin:6px 0 0;opacity:.7;font-size:.9rem}
-  .big3{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin:28px 0}
-  .big3 div{border:1px solid var(--hair);background:var(--panel);padding:18px 20px;text-align:center}
-  .big3 b{display:block;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;opacity:.6;font-weight:500}
-  .big3 a{font-family:var(--serif);font-size:1.45rem;text-decoration:none;display:block;margin:6px 0 4px}
-  .big3 span{font-size:.88rem;opacity:.75}
-  .wheel-wrap{width:100vw;margin-left:calc(50% - 50vw);display:flex;justify-content:center;padding:12px 16px}
-  .wheel{width:min(720px,100%);height:auto;display:block}
-  .wheel text{font-family:var(--sans)}
-  .wheel .gl{font-family:var(--glyph)}
-  .note{font-size:.88rem;opacity:.7;text-align:center;max-width:60ch;margin:8px auto}
-  .tables{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px;margin-top:32px}
-  .tbl{border:1px solid var(--hair);background:var(--panel);padding:18px 18px 12px;overflow-x:auto;scrollbar-width:thin;scrollbar-color:rgba(242,239,233,.2) transparent}
-  .tbl h4{font-family:var(--serif);font-weight:500;font-size:1.2rem;color:var(--accent);margin:0 0 10px}
-  .tbl table{width:100%;border-collapse:collapse;font-size:.92rem}
-  .tbl th, .tbl td{padding:6px 6px;border-bottom:1px solid var(--hair);text-align:left;white-space:nowrap}
-  .tbl th{font-weight:500;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;opacity:.6}
-  .tbl td a{text-decoration:none}
-  .tbl td a:hover{text-decoration:underline}
-  .tbl .num{font-variant-numeric:tabular-nums}
-  .rx{color:var(--fire);font-size:.8rem;margin-left:4px}
-  .balance{display:grid;grid-template-columns:auto 1fr auto;gap:6px 10px;align-items:center;font-size:.92rem}
-  .balance .bar{height:6px;background:var(--hair)} .balance .bar i{display:block;height:100%}
-  .balance h5{grid-column:1/-1;margin:10px 0 2px;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;opacity:.6;font-weight:500}
-  .grid-aspects{overflow-x:auto}
-  .grid-aspects table{border-collapse:collapse;margin:0 auto}
-  .grid-aspects td, .grid-aspects th{width:34px;height:34px;min-width:34px;text-align:center;padding:0;border:1px solid var(--hair);font-size:1rem}
-  .grid-aspects th{border:none;font-weight:400;opacity:.85}
-  .grid-aspects td.blank{border:none}
-  .grid-aspects td small{display:block;font-size:.58rem;opacity:.7;line-height:1;margin-top:-2px}
-  /* one color per aspect; the wheels read the same variables */
-  :root{--conjunction:#d1a24e;--opposition:#d0694a;--square:#ff7ab8;--trine:#7d93d6;--sextile:#7c9a6a;--quincunx:#a678e0}
-  .k-conjunction{color:var(--conjunction)} .k-opposition{color:var(--opposition)} .k-square{color:var(--square)}
-  .k-trine{color:var(--trine)} .k-sextile{color:var(--sextile)} .k-quincunx{color:var(--quincunx)}
-  .legend{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:center;font-size:.82rem;opacity:.8;margin-top:12px}
+  .wood{color:#8fb07a} .bfire{color:#d3734a} .bearth{color:#c9a46e} .metal{color:#d8d2c4} .bwater{color:#7d93d6}
+  .cjk{font-family:var(--cjk)}
 
-  /* transits: the sky alone needs no birth details, so the rest of the results stay out of the way */
-  .sky-only .summary,.sky-only .tabs,.sky-only .chart-line{display:none}
-  /* the line of readings sits in the page, not pinned to the top */
-  .results .chart-line{position:static;margin:8px 0 18px}
-  .tabs[hidden]{display:none}
-  .results.sky-only{margin-top:40px}
-  .tr-controls{display:flex;flex-wrap:wrap;gap:12px 20px;justify-content:center;align-items:center;margin-bottom:12px;font-size:.9rem}
-  .tr-controls label{display:flex;align-items:center;gap:8px;cursor:pointer}
-  .tr-controls input[type="datetime-local"]{font:inherit;background:var(--panel);color:var(--paper);border:1px solid var(--hair);padding:8px 10px;color-scheme:dark}
-  .tr-controls input[type="checkbox"]{accent-color:var(--accent)}
-  .tr-controls .btn{padding:9px 16px}
-  #view-synastry .form{margin-bottom:36px}
-  /* once a chart is made its form folds away into a single button, which brings it back */
-  .form[hidden]{display:none}
-  .chart-bar{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:8px 0 32px}
-  .chart-bar[hidden]{display:none}
-  .tr-dir{display:block;font-size:.75rem;line-height:1.2;opacity:.6}
-
-  .orb{display:flex;justify-content:center;align-items:center;gap:12px;margin:4px 0 10px;font-size:.85rem}
-  .orb > span{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;opacity:.7}
-  .orb input{width:min(240px,42vw);accent-color:var(--accent);cursor:pointer}
-  .orb output{min-width:9.5em;font-variant-numeric:tabular-nums;opacity:.85}
-
-  /* system selector */
-  .tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:8px 0 28px}
+  .tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0 0 8px;position:sticky;top:56px;z-index:5;
+    background:var(--black);padding:12px 0}
   .tabs button{font:inherit;font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;background:none;color:var(--paper);
     border:1px solid var(--hair);padding:10px 18px;cursor:pointer}
   .tabs button:hover{border-color:var(--accent)}
   .tabs button[aria-selected="true"]{border-color:var(--accent);color:var(--accent)}
-  .view[hidden]{display:none}
-  /* the Western charts, on a second line under Tropical */
-  .tabs:has(+ .subtabs:not([hidden])){margin-bottom:12px}
-  .subtabs[hidden]{display:none}
-  .subtabs button{border-color:transparent;border-bottom-color:var(--hair);padding:7px 14px;font-size:.7rem}
-  .subtabs button:hover,.subtabs button[aria-selected="true"]{border-color:transparent;border-bottom-color:var(--accent)}
-  .view-note{text-align:center;font-size:.85rem;opacity:.7;margin:0 0 20px}
-  .dim{opacity:.6} .small{font-size:.85rem}
-  .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:0 0 28px}
-  .facts div{border:1px solid var(--hair);background:var(--panel);padding:14px 16px}
-  .facts b{display:block;font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;opacity:.6;font-weight:500;margin-bottom:4px}
-  .facts span{font-family:var(--serif);font-size:1.15rem}
-  .facts small{display:block;font-family:var(--sans);font-size:.78rem;opacity:.65}
-  .tbl tr.hl td{color:var(--accent)}
-  .pending{border:1px dashed var(--hair);padding:48px 24px;text-align:center}
-  .pending h3{font-family:var(--serif);font-weight:500;font-size:1.5rem;margin:0 0 8px;color:var(--accent)}
+  .panel[hidden]{display:none}
+  .panel h2[id]{scroll-margin-top:130px}   /* clear of the site nav and the tabs */
+  .panel > h2.part:first-child{margin-top:32px}
 
-  /* Vedic: South Indian charts */
-  .si-pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
-  .si-pair figure{margin:0}
-  .si-pair figcaption{text-align:center;font-size:.82rem;opacity:.65;margin-top:8px}
-  .si-chart{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(4,1fr);aspect-ratio:1;
-    border:1px solid rgba(242,239,233,.4);background:var(--panel)}
-  .si-cell{border:1px solid var(--hair);padding:5px 6px;display:flex;flex-direction:column;gap:1px;font-size:.78rem;overflow:hidden;position:relative}
-  .si-cell.lagna{background:rgba(209,162,78,.1);
-    background-image:linear-gradient(to top right,transparent calc(50% - 1px),rgba(209,162,78,.45) 50%,transparent calc(50% + 1px))}
-  .si-sign{font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;opacity:.5;margin-bottom:2px}
-  .si-p{white-space:nowrap}
-  .si-p.asc{color:var(--accent);font-weight:600}
-  .si-center{grid-row:2/4;grid-column:2/4;display:flex;align-items:center;justify-content:center;text-align:center;
-    font-family:var(--serif);font-size:1.3rem;color:var(--accent);line-height:1.2}
-  .si-center small{font-family:var(--sans);font-size:.72rem;letter-spacing:.14em;opacity:.7;color:var(--paper)}
-  .dasha details{border-bottom:1px solid var(--hair)}
-  .dasha summary{display:flex;justify-content:space-between;gap:12px;padding:8px 4px;cursor:pointer;font-size:.92rem}
-  .dasha details.cur > summary{color:var(--accent)}
-  .dasha ul{list-style:none;margin:0 0 8px;padding:0 0 0 18px}
-  .dasha li{display:flex;justify-content:space-between;gap:12px;font-size:.85rem;padding:3px 4px;opacity:.8}
-  .dasha li.cur{color:var(--accent);opacity:1}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+  .card{border:1px solid var(--hair);background:var(--panel);padding:22px 22px 24px;scroll-margin-top:80px}
+  .card:target{border-color:var(--accent)}
+  .card h3{font-family:var(--serif);font-weight:500;font-size:1.4rem;margin:0 0 4px}
+  .card .meta{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;opacity:.6;margin:0 0 12px}
+  .card p{margin:0 0 10px;opacity:.88;font-size:.95rem}
+  .card ul{margin:0;padding:0;list-style:none}
+  .card li{margin:0 0 6px;font-size:.92rem}
+  .card li b{font-weight:500}
+  .card .big{font-size:2rem;line-height:1;margin-right:10px;vertical-align:-4px}
+  .card .kw{font-size:.88rem;opacity:.75}
 
-  /* Bazi */
-  .wood{color:#8fb07a} .fire{color:#d3734a} .earth{color:#c9a46e} .metal{color:#d8d2c4} .water{color:#7d93d6}
-  .bg-wood{background:#8fb07a} .bg-fire{background:#d3734a} .bg-earth{background:#c9a46e} .bg-metal{background:#d8d2c4} .bg-water{background:#7d93d6}
-  .bazi-controls{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:center;align-items:center;margin-bottom:12px;font-size:.85rem}
-  .bazi-controls label{display:flex;align-items:center;gap:8px}
-  .bazi-controls select{font:inherit;background:var(--panel);color:var(--paper);border:1px solid var(--hair);padding:6px 8px;color-scheme:dark}
-  .pillars{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-  .pillar{border:1px solid var(--hair);background:var(--panel);padding:16px 10px;text-align:center}
-  .pillar.day{border-color:var(--accent)}
-  .pillar.empty{display:flex;flex-direction:column;justify-content:center;opacity:.6}
-  .p-name{font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;opacity:.6}
-  .p-god{font-size:.78rem;opacity:.8;margin:6px 0 4px;min-height:1.2em}
-  .pillar.day .p-god{color:var(--accent)}
-  .p-char{font-size:clamp(2rem,6vw,2.8rem);line-height:1.15;font-family:"Noto Serif CJK SC","Songti SC","SimSun",serif}
-  .p-sub{font-size:.7rem;opacity:.65;margin-bottom:8px}
-  .p-hidden{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;border-top:1px solid var(--hair);padding-top:8px}
-  .p-hidden span{font-size:1.1rem;display:flex;flex-direction:column;align-items:center}
-  .p-hidden small{font-size:.58rem;color:var(--paper);opacity:.6;max-width:6em;line-height:1.2}
-  .dm{font-size:1rem} .dm .p-char{font-size:2rem;vertical-align:middle}
-  .luck{display:grid;grid-template-columns:repeat(auto-fit,minmax(78px,1fr));gap:8px;margin-top:8px}
-  .luck div{border:1px solid var(--hair);padding:8px 4px;display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center}
-  .luck div.cur{border-color:var(--accent)}
-  .luck .la{font-size:.7rem;opacity:.7} .luck .ly{font-size:.7rem;opacity:.5}
-  .luck .lc{font-size:1.5rem;line-height:1.1;font-family:"Noto Serif CJK SC","Songti SC","SimSun",serif}
-  .luck .lg{font-size:.6rem;opacity:.6;line-height:1.2}
-  @media (max-width:560px){ .pillars{grid-template-columns:repeat(2,1fr)} }
-
-  /* Tarot: the life path cards; the sign's card, its ruler's and its element's; then the decan card and its kin */
-  .thoth{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin:0 auto 28px}
-  .thoth.n2{grid-template-columns:repeat(2,1fr);max-width:580px}
-  .thoth.n1{grid-template-columns:1fr;max-width:320px}
-  .thoth figure,.decan-main figure{margin:0;text-align:center}
-  .t-role{margin-bottom:12px}
-  .t-role b{display:block;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;opacity:.6;font-weight:500}
-  .t-role > span{display:block;height:1.8em;line-height:1.8em;font-family:var(--serif);font-size:1.2rem}   /* fixed height, so labels with and without a glyph line up */
-  .t-role .g{line-height:1}
-  .thoth img,.decan-main img{display:block;width:100%;aspect-ratio:2180/3250;object-fit:contain;background:var(--panel);border:1px solid var(--hair)}
-  .thoth:not(.kin) figure:first-child img,.lifepath .thoth img,.decan-main img{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
-  .thoth figcaption,.decan-main figcaption{font-family:var(--serif);font-size:1.15rem;margin-top:12px}
-  .thoth small,.decan-main small{display:block;font-family:var(--sans);font-size:.85rem;line-height:1.45;opacity:.7;margin-top:4px}
-  .decan{border-top:1px solid var(--hair);margin-top:48px;padding-top:40px}
-  .decan h3,.lifepath h3{font-family:var(--serif);font-weight:500;font-size:1.6rem;color:var(--accent);text-align:center;margin:0 0 20px}
-  .decan h4{font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;font-weight:500;opacity:.6;text-align:center;margin:44px 0 20px}
-  .decan-main{width:min(320px,78vw);margin:0 auto}
-  .thoth.kin{max-width:720px}
-  .decan-intro{font-family:var(--serif);text-align:center;max-width:52ch;margin:0 auto 32px;opacity:.85}
-  .decan-all{max-width:720px;margin:40px auto 28px}
-  .decan-all summary{cursor:pointer;font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;opacity:.75;margin-bottom:14px}
-  .path-sum{font-family:var(--serif);font-size:1.3rem;text-align:center;margin:0 0 32px}
-  .path-sum span{display:block}
-  .lifepath .t-role b,.decan-main .t-role b,.kin .t-role b{display:none}   /* the section heading already says it */
-  @media (max-width:640px){
-    .thoth:not(.kin){grid-template-columns:repeat(2,1fr);gap:28px 14px}
-    .thoth:not(.kin) figure:first-child{grid-column:1/-1;width:min(320px,78vw);margin:0 auto}
-    .thoth.n2 figure:last-child{grid-column:1/-1;width:min(320px,78vw);margin:0 auto}
-    .thoth.kin{gap:10px}
-    .kin .t-role > span{font-size:.85rem;height:2.8em;line-height:1.4em}
-    .kin figcaption{font-size:.95rem} .kin small{font-size:.75rem}
+  .tbl{border:1px solid var(--hair);background:var(--panel);padding:18px 18px 12px;overflow-x:auto}
+  .tbl table{width:100%;border-collapse:collapse;font-size:.92rem}
+  .tbl th, .tbl td{padding:7px 8px;border-bottom:1px solid var(--hair);text-align:left;vertical-align:top}
+  .tbl th{font-weight:500;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;opacity:.6;white-space:nowrap}
+  .tbl td.c{font-size:1.5rem;line-height:1;white-space:nowrap}
+  .tbl .dim{opacity:.6}
+  .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;align-items:start}
+  .wuxing{width:min(360px,100%);height:auto;display:block;margin:0 auto}
+  .refs{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+  .refs li{border:1px solid var(--hair);background:var(--panel);padding:14px 18px}
+  .refs a{font-family:var(--serif);font-size:1.1rem;color:var(--accent);text-decoration:none}
+  .refs a:hover{text-decoration:underline}
+  .refs span{display:block;font-size:.88rem;opacity:.75;margin-top:3px}
+  .back{text-align:center;margin:56px 0 0}
+  .back a{font-family:var(--serif);font-size:1.2rem;color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(209,162,78,.4)}
+  /* the four elements in a circle, turning clockwise: fire, earth, air, water */
+  .el-cycle{position:relative;display:grid;grid-template-columns:1fr 1fr 1fr;grid-template-areas:"nw fire ne" "water mid earth" "sw air se";gap:18px;align-items:center}
+  .ec-ring{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+  .ec-ring ellipse{fill:none;stroke:var(--accent);stroke-width:1.2;stroke-dasharray:3 6;opacity:.5;vector-effect:non-scaling-stroke}
+  .el-cycle .card{position:relative;z-index:1}
+  .ec-fire{grid-area:fire} .ec-earth{grid-area:earth} .ec-air{grid-area:air} .ec-water{grid-area:water}
+  .ec-arrow{position:relative;z-index:1;justify-self:center;width:46px;height:46px}
+  .ec-arrow.ne{grid-area:ne} .ec-arrow.se{grid-area:se} .ec-arrow.sw{grid-area:sw} .ec-arrow.nw{grid-area:nw}
+  .ec-arrow svg{width:100%;height:100%;fill:none;stroke:var(--accent);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+  .ec-mid{grid-area:mid;text-align:center;font-family:var(--serif);font-style:italic;opacity:.8;margin:0;position:relative;z-index:1}
+  /* phones: a column, each element flowing into the next, and back round */
+  @media(max-width:760px){
+    .el-cycle{grid-template-columns:1fr;grid-template-areas:"fire" "ne" "earth" "se" "air" "sw" "water" "nw" "mid"}
+    .ec-ring{display:none}
+    .ec-arrow svg{transform:rotate(90deg) !important}
+    .ec-arrow.nw::after{content:"back to fire";display:block;text-align:center;font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin-top:2px}
+    .ec-arrow.nw svg{transform:rotate(-90deg) !important}
+    .ec-arrow.nw{height:auto;width:auto}
+    .ec-arrow.nw svg{width:46px;height:46px;display:block;margin:0 auto}
+    .ec-mid{display:none}
   }
-
-  /* Enneagram */
-  .enn-pick{display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px}
-  .enn-pick select:disabled{opacity:.45}
-  @media (max-width:560px){ .enn-pick{grid-template-columns:1fr 1fr} .enn-pick select:first-child{grid-column:1/-1} }
-  .enn-head{text-align:center}
-  .enn-head b{font-family:var(--serif);font-weight:500;font-size:2.2rem;line-height:1.2}
-  .enn-head h3{font-family:var(--serif);font-weight:500;font-size:1.5rem;color:var(--accent);margin:4px 0 0}
-  .enn-text{font-family:var(--serif);font-size:1.1rem;max-width:60ch;margin:18px auto 32px;opacity:.9}
-
-  .learn{text-align:center;margin:56px 0 64px}
-  .learn a{font-family:var(--serif);font-size:1.25rem;color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(209,162,78,.4);padding-bottom:2px}
-  .learn a:hover{border-color:var(--accent)}
 </style>
-<script src="../infra/nav.js?v=63" defer></script>
+<script src="../infra/nav.js?v=64" defer></script>
 </head>
 <body class="self">
-<nav class="wrap crumbs" aria-label="Breadcrumb"><a href="../index.html" class="crumb-home" aria-label="Home"><svg class="sun-mark" viewBox="0 0 20 20" width="1em" height="1em" aria-hidden="true" style="width:2.2em;height:2.2em;vertical-align:-.75em;overflow:visible"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="10" cy="10" r="2.6" fill="currentColor"/></svg></a> <span>/</span> <a href="index.html">Self Work</a> <span>/</span> <a href="mind.html">Mind</a> <span>/</span> <span style="margin:0;opacity:.9">Mapping the Mind</span></nav>
+<nav class="wrap crumbs" aria-label="Breadcrumb"><a href="../index.html" class="crumb-home" aria-label="Home"><svg class="sun-mark" viewBox="0 0 20 20" width="1em" height="1em" aria-hidden="true" style="width:2.2em;height:2.2em;vertical-align:-.75em;overflow:visible"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="10" cy="10" r="2.6" fill="currentColor"/></svg></a> <span>/</span> <a href="index.html">Self Work</a> <span>/</span> <a href="mind.html">Mind</a> <span>/</span> <span style="margin:0;opacity:.9">Astrology</span></nav>
 <header class="wrap page-head">
-  <h1>Mapping the Mind</h1>
-  <p class="lede">Observing the effects the massive entities of the solar system have on Earth and self.</p>
+  <h1>Astrology</h1>
+  <p class="lede">The building blocks of astrological traditions: Western tropical astrology, Vedic astrology and Chinese Bazi, with Egyptian and Persian to come.</p>
 </header>
 <main class="wrap">
-
-  <h2 class="part" id="chart">Birth chart</h2>
-  <div class="chart-bar" id="chartBar" hidden>
-    <button class="btn" type="button" id="remake">Make a chart</button>
-    <button class="btn ghost" type="button" id="copyLink">Copy link to chart</button>
+  <div class="fw-tabs fw-line fw-below" aria-label="Astrological systems">
+    <button type="button" class="fw-side" data-extra="sources" aria-pressed="false">Sources</button>
+    <div class="fw-mid" role="tablist" aria-label="Astrological systems">
+      <button type="button" role="tab" data-fw="tropical" aria-controls="tropical">Tropical</button>
+      <button type="button" role="tab" data-fw="vedic" aria-controls="vedic">Vedic</button>
+      <button type="button" role="tab" data-fw="bazi" aria-controls="bazi">Bazi</button>
+      <button type="button" role="tab" data-fw="egyptian" aria-controls="egyptian">Egyptian</button>
+      <button type="button" role="tab" data-fw="persian" aria-controls="persian">Persian</button>
+    </div>
+    <button type="button" class="fw-side" data-extra="further-reading" aria-pressed="false">Readings</button>
   </div>
-  <p class="part-lede" id="chartIntro">Enter your date, time and place of birth. The chart is calculated in your browser.
-    Planet positions come from an astronomical ephemeris, and houses default to the Placidus system.</p>
 
-  <form class="form" id="form" autocomplete="off" novalidate>
-    <label class="field"><span>Name (optional)</span><input id="name" type="text" maxlength="60"></label>
-    <label class="field"><span>Date of birth</span><input id="date" type="date" min="1800-01-01" max="2199-12-31" required></label>
-    <div class="field"><label for="time" class="lbl">Time of birth</label>
-      <input id="time" type="time" value="12:00">
-      <label class="check"><input id="noTime" type="checkbox"> Time unknown</label></div>
-    <div class="field wide">
-      <label for="place" class="lbl">Place of birth</label>
-      <input id="place" type="text" placeholder="Start typing a city…" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="suggest">
-      <ul class="suggest" id="suggest" role="listbox" hidden></ul>
-      <div class="place-info" id="placeInfo" aria-live="polite"></div>
-    </div>
-    <details class="manual" id="manual">
-      <summary>Or enter coordinates manually</summary>
-      <div class="row">
-        <label class="field"><span>Latitude (N +, S −)</span><input id="lat" type="number" step="0.0001" min="-90" max="90" placeholder="40.7128"></label>
-        <label class="field"><span>Longitude (E +, W −)</span><input id="lon" type="number" step="0.0001" min="-180" max="180" placeholder="-74.0060"></label>
-        <label class="field"><span>Time zone</span><select id="tz"></select></label>
-      </div>
-    </details>
-    <label class="field"><span>House system (tropical)</span>
-      <select id="hs">
-        <option value="placidus">Placidus</option>
-        <option value="koch">Koch</option>
-        <option value="whole">Whole Sign</option>
-        <option value="equal">Equal</option>
-        <option value="porphyry">Porphyry</option>
-      </select></label>
-    <div class="field wide" role="group" aria-labelledby="ennLabel">
-      <span id="ennLabel">Enneagram (optional)</span>
-      <div class="enn-pick">
-        <select id="ennInstinct" aria-label="Instinct"><option value="">Instinct</option></select>
-        <select id="ennType" aria-label="Type"><option value="">Type</option></select>
-        <select id="ennWing" aria-label="Wing" disabled><option value="">Wing</option></select>
-      </div>
-    </div>
-    <div class="actions">
-      <button class="btn" type="submit">Calculate chart</button>
-      <button class="btn ghost" type="button" id="skyNow">The sky now</button>
-      <span class="error" id="error" role="alert"></span>
-    </div>
-  </form>
-
-  <section class="results" id="results" hidden aria-live="polite">
-    <div class="summary" id="summary"></div>
-    <!-- the line: four kinds of reading; Astrology and Syntheses each have their own row of tabs beneath -->
-    <div class="fw-tabs chart-line" role="tablist" aria-label="Readings">
-      <button type="button" role="tab" data-group="astrology">Astrology</button>
-      <button type="button" role="tab" data-group="tarot">Tarot</button>
-      <button type="button" role="tab" data-group="enneagram">Enneagram</button>
-      <button type="button" role="tab" data-group="syntheses">Syntheses</button>
-    </div>
-    <div class="tabs" data-group="astrology" role="tablist" aria-label="Astrological system">
-      <button type="button" role="tab" data-view="tropical" aria-controls="view-tropical">Tropical</button>
-      <button type="button" role="tab" data-view="vedic" aria-controls="view-vedic">Vedic</button>
-      <button type="button" role="tab" data-view="bazi" aria-controls="view-bazi">Bazi</button>
-      <button type="button" role="tab" data-view="egyptian" aria-controls="view-egyptian">Egyptian</button>
-      <button type="button" role="tab" data-view="persian" aria-controls="view-persian">Persian</button>
-    </div>
-    <div class="tabs" data-group="syntheses" role="tablist" aria-label="Syntheses" hidden>
-      <button type="button" role="tab" data-view="goldendawn" aria-controls="view-goldendawn">Golden Dawn</button>
-      <button type="button" role="tab" data-view="humandesign" aria-controls="view-humandesign">Human Design</button>
-      <button type="button" role="tab" data-view="genekeys" aria-controls="view-genekeys">Gene Keys</button>
-    </div>
-    <div class="tabs subtabs" id="western" role="tablist" aria-label="Western astrology">
-      <button type="button" role="tab" data-view="tropical" aria-controls="view-tropical">Birth chart</button>
-      <button type="button" role="tab" data-view="transits" aria-controls="view-transits">Transits</button>
-      <button type="button" role="tab" data-view="synastry" aria-controls="view-synastry">Synastry</button>
-    </div>
-    <div class="view" id="view-tropical" role="tabpanel">
-    <div class="big3" id="big3"></div>
-    <div class="wheel-wrap"><svg class="wheel" id="wheel" viewBox="-40 -40 720 720" role="img" aria-label="Birth chart wheel"></svg></div>
-    <label class="orb"><span>Orbs</span><input type="range" data-orb="birth" min="0.5" max="10" step="0.5" aria-label="Orb for conjunctions, in degrees"><output id="orb-birth"></output></label>
-    <p class="note" id="chartNote"></p>
-    <div class="legend">
-      <span class="k-conjunction"><span class="g">☌︎</span> Conjunction</span><span class="k-opposition"><span class="g">☍︎</span> Opposition</span>
-      <span class="k-square"><span class="g">□︎</span> Square</span><span class="k-trine"><span class="g">△︎</span> Trine</span>
-      <span class="k-sextile"><span class="g">⚹︎</span> Sextile</span><span class="k-quincunx"><span class="g">⚻︎</span> Quincunx</span>
-    </div>
-    <div class="tables">
-      <div class="tbl"><h4>Planets</h4><table id="planets"></table></div>
-      <div class="tbl" id="housesBox"><h4>Houses</h4><table id="houses"></table></div>
-      <div class="tbl"><h4>Elements &amp; modes</h4><div class="balance" id="balance"></div></div>
-    </div>
-    <div class="tables"><div class="tbl grid-aspects"><h4>Aspects</h4><table id="aspectGrid"></table></div></div>
-    </div>
-    <div class="view" id="view-transits" role="tabpanel" hidden>
-      <div class="tr-controls">
-        <label>Date and time <input id="trWhen" type="datetime-local" min="1800-01-01T00:00" max="2199-12-31T23:59"></label>
-        <button class="btn ghost" type="button" id="trNow">Now</button>
-        <label><input id="trOver" type="checkbox"> Lay over my birth chart</label>
-      </div>
-      <p class="view-note" id="trNote" aria-live="polite"></p>
-      <div class="wheel-wrap"><svg class="wheel" id="trWheel" role="img" aria-label="Transit wheel"></svg></div>
-      <label class="orb"><span>Orbs</span><input type="range" data-orb="transits" min="0.5" max="5" step="0.5" aria-label="Orb for conjunctions, in degrees"><output id="orb-transits"></output></label>
-      <div class="legend" id="trLegend"></div>
-      <div class="tables">
-        <div class="tbl"><h4>The sky</h4><table id="trSky"></table></div>
-        <div class="tbl"><h4 id="trAspTitle"></h4><table id="trAsp"></table></div>
-      </div>
-    </div>
-    <div class="view" id="view-synastry" role="tabpanel" hidden>
-      <div class="chart-bar" id="s-bar" hidden><button class="btn" type="button" id="s-change">Change Synastry</button></div>
-      <p class="view-note" id="s-intro">Two birth charts, one laid over the other. Enter the second person&rsquo;s details; yours stay as they are above.</p>
-      <form class="form" id="s-form" autocomplete="off" novalidate aria-label="Second person">
-        <label class="field"><span>Name (optional)</span><input id="s-name" type="text" maxlength="60"></label>
-        <label class="field"><span>Date of birth</span><input id="s-date" type="date" min="1800-01-01" max="2199-12-31" required></label>
-        <div class="field"><label for="s-time" class="lbl">Time of birth</label>
-          <input id="s-time" type="time" value="12:00">
-          <label class="check"><input id="s-noTime" type="checkbox"> Time unknown</label></div>
-        <div class="field wide">
-          <label for="s-place" class="lbl">Place of birth</label>
-          <input id="s-place" type="text" placeholder="Start typing a city…" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="s-suggest">
-          <ul class="suggest" id="s-suggest" role="listbox" hidden></ul>
-          <div class="place-info" id="s-placeInfo" aria-live="polite"></div>
-        </div>
-        <details class="manual">
-          <summary>Or enter coordinates manually</summary>
-          <div class="row">
-            <label class="field"><span>Latitude (N +, S −)</span><input id="s-lat" type="number" step="0.0001" min="-90" max="90"></label>
-            <label class="field"><span>Longitude (E +, W −)</span><input id="s-lon" type="number" step="0.0001" min="-180" max="180"></label>
-            <label class="field"><span>Time zone</span><select id="s-tz"></select></label>
-          </div>
-        </details>
-        <div class="actions">
-          <button class="btn" type="submit">Compare charts</button>
-          <button class="btn ghost" type="button" id="s-clear" hidden>Remove</button>
-          <span class="error" id="s-error" role="alert"></span>
-        </div>
-      </form>
-      <div id="s-results" hidden>
-        <p class="view-note" id="s-note"></p>
-        <div class="wheel-wrap"><svg class="wheel" id="s-wheel" role="img" aria-label="Synastry wheel"></svg></div>
-        <label class="orb"><span>Orbs</span><input type="range" data-orb="synastry" min="0.5" max="10" step="0.5" aria-label="Orb for conjunctions, in degrees"><output id="orb-synastry"></output></label>
-        <div class="legend" id="s-legend"></div>
-        <div class="tables"><div class="tbl"><h4>Aspects between you</h4><table id="s-asp"></table></div></div>
-        <div class="tables" id="s-houses"></div>
-        <p class="note">A copied link now carries both people&rsquo;s birth details. Share it only if they are happy with that.</p>
-      </div>
-    </div>
-    <div class="view" id="view-vedic" role="tabpanel" hidden></div>
-    <div class="view" id="view-bazi" role="tabpanel" hidden></div>
-    <div class="view" id="view-tarot" role="tabpanel" hidden></div>
-    <div class="view" id="view-humandesign" role="tabpanel" hidden></div>
-    <div class="view" id="view-enneagram" role="tabpanel" hidden></div>
-    <div class="view" id="view-egyptian" role="tabpanel" hidden>
-      <div class="pending"><h3>Egyptian: pending</h3>
-        <p class="dim">The decans of your Sun, Moon and Ascendant with their Egyptian names, the Egyptian bounds your planets fall in,
-          and the techniques born in Hellenistic Alexandria: the Lot of Fortune, sect and whole-sign houses. It is not built yet.</p></div>
-    </div>
-    <div class="view" id="view-persian" role="tabpanel" hidden>
-      <div class="pending"><h3>Persian: pending</h3>
-        <p class="dim">The techniques of Sasanian and Abbasid Persia: your firdaria (the planets ruling each period of life), the profection
-          of your year, and the four royal stars. It is not built yet.</p></div>
-    </div>
-    <div class="view" id="view-goldendawn" role="tabpanel" hidden>
-      <div class="pending"><h3>Golden Dawn: coming soon</h3>
-        <p class="dim">Your chart through the order&rsquo;s correspondences: its signs and planets as cards, letters and paths. It is not built yet.
-          <a href="syntheses.html#golden-dawn">Read about the Golden Dawn &rarr;</a></p></div>
-    </div>
-    <div class="view" id="view-genekeys" role="tabpanel" hidden>
-      <div class="pending"><h3>Gene Keys: coming soon</h3>
-        <p class="dim">Your Hologenetic Profile, read from the same birth data as Human Design. It is not built yet.
-          <a href="syntheses.html#gene-keys">Read about the Gene Keys &rarr;</a></p></div>
+  <section class="fw" id="tropical" role="tabpanel">
+  <div class="tabs" role="tablist" aria-label="Tropical topics">
+    <button type="button" role="tab" data-view="tropical-overview" aria-controls="tropical-overview">Overview</button>
+    <button type="button" role="tab" data-view="tropical-elements" aria-controls="tropical-elements">Elements</button>
+    <button type="button" role="tab" data-view="tropical-modes" aria-controls="tropical-modes">Modes</button>
+    <button type="button" role="tab" data-view="tropical-planets" aria-controls="tropical-planets">Planets &amp; houses</button>
+    <button type="button" role="tab" data-view="tropical-aspects" aria-controls="tropical-aspects">Aspects</button>
+    <button type="button" role="tab" data-view="tropical-signs" aria-controls="tropical-signs">Signs</button>
+    <button type="button" role="tab" data-view="tropical-degrees" aria-controls="tropical-degrees">Degrees</button>
+  </div>
+  <section class="panel" id="tropical-overview" role="tabpanel">
+    <h2 class="part">Tropical astrology</h2>
+    <p class="part-lede">Western astrology ties the zodiac to the seasons: 0° Aries is the spring equinox, whatever the stars behind it.
+      A chart is a sentence. The planets are <em>what</em> (the drives in you), the signs are <em>how</em> (the style each drive takes),
+      the houses are <em>where</em> (the area of life), and the aspects are <em>how they talk to each other</em>.</p>
+  </section>
+  <section class="panel" id="tropical-elements" role="tabpanel" hidden>
+    <h2 class="part" id="elements">The four elements</h2>
+    <p class="part-lede">Each sign belongs to an element, a basic temperament. A chart heavy in one element leans on its strengths, and a missing element is often a place of effort or fascination.</p>
+    <!-- the elements turn in a cycle: fire to earth, earth to air, air to water, water back to fire -->
+    <div class="el-cycle">
+      <svg class="ec-ring" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><ellipse cx="50" cy="50" rx="33.3" ry="34"/></svg>
+      <article class="card ec-fire"><h3 class="fire">Fire</h3><p class="meta">Aries · Leo · Sagittarius</p>
+        <p>Spirit, will and enthusiasm. Fire acts, inspires and believes before it has proof. It brings courage, warmth and vision. Too much burns out or runs over others, and too little lacks spark and confidence.</p></article>
+      <span class="ec-arrow ne" aria-hidden="true"><svg viewBox="0 0 24 24" style="transform:rotate(45deg)"><path d="M3,12 H19 M13,6 L19,12 L13,18"/></svg></span>
+      <article class="card ec-earth"><h3 class="earth">Earth</h3><p class="meta">Taurus · Virgo · Capricorn</p>
+        <p>The body, matter and the practical. Earth builds, maintains and makes things real. It brings patience, reliability and skill. Too much becomes rigid or materialistic, and too little struggles to ground ideas.</p></article>
+      <span class="ec-arrow se" aria-hidden="true"><svg viewBox="0 0 24 24" style="transform:rotate(135deg)"><path d="M3,12 H19 M13,6 L19,12 L13,18"/></svg></span>
+      <article class="card ec-air"><h3 class="air">Air</h3><p class="meta">Gemini · Libra · Aquarius</p>
+        <p>Mind, language and connection. Air thinks, communicates and sees patterns and relationships. It brings perspective, fairness and ideas. Too much is detached from feeling, and too little finds it hard to step back and reflect.</p></article>
+      <span class="ec-arrow sw" aria-hidden="true"><svg viewBox="0 0 24 24" style="transform:rotate(225deg)"><path d="M3,12 H19 M13,6 L19,12 L13,18"/></svg></span>
+      <article class="card ec-water"><h3 class="water">Water</h3><p class="meta">Cancer · Scorpio · Pisces</p>
+        <p>Feeling, intuition and bonding. Water senses what is unspoken and merges with others. It brings empathy, depth and imagination. Too much is overwhelmed by moods, and too little is guarded or out of touch with emotion.</p></article>
+      <span class="ec-arrow nw" aria-hidden="true"><svg viewBox="0 0 24 24" style="transform:rotate(315deg)"><path d="M3,12 H19 M13,6 L19,12 L13,18"/></svg></span>
+      <p class="ec-mid">Fire becomes earth,<br>earth becomes air,<br>air becomes water,<br>water returns to fire.</p>
     </div>
   </section>
+  <section class="panel" id="tropical-modes" role="tabpanel" hidden>
+    <h2 class="part" id="modes">The three modes</h2>
+    <p class="part-lede">Each element appears once in every mode, which describes how energy moves. The modes follow the seasons:
+      each season starts with a cardinal sign, peaks in a fixed sign and dissolves into a mutable one.</p>
+    <div class="cards">
+      <article class="card"><h3>Cardinal</h3><p class="meta">Aries · Cancer · Libra · Capricorn</p>
+        <p>The initiators. They open the seasons at the equinoxes and solstices, so they start things, take the lead and set direction.
+          They are good at beginnings and less at follow-through.</p></article>
+      <article class="card"><h3>Fixed</h3><p class="meta">Taurus · Leo · Scorpio · Aquarius</p>
+        <p>The sustainers. They hold the middle of each season, so they stabilise, persist and deepen. They are loyal and determined,
+          and can resist change long after it is due.</p></article>
+      <article class="card"><h3>Mutable</h3><p class="meta">Gemini · Virgo · Sagittarius · Pisces</p>
+        <p>The adapters. They close each season and prepare the next, so they adjust, learn and connect. They are flexible and versatile,
+          and can scatter or lose their own shape.</p></article>
+    </div>
+  </section>
+  <section class="panel" id="tropical-planets" role="tabpanel" hidden>
+    <h2 class="part" id="planets">Planets, angles &amp; houses</h2>
+    <div class="cards">
+      <article class="card"><h3>Planets</h3><ul>
+        <li><b>☉︎ Sun</b>: identity, vitality, the self you are growing into</li>
+        <li><b>☽︎ Moon</b>: emotions, needs, instinct, what feels like home</li>
+        <li><b>☿︎ Mercury</b>: mind, speech, learning, how you connect ideas</li>
+        <li><b>♀︎ Venus</b>: love, beauty, values, what you're drawn to</li>
+        <li><b>♂︎ Mars</b>: drive, desire, courage, how you go after things</li>
+        <li><b>♃︎ Jupiter</b>: growth, faith, meaning, where life opens up</li>
+        <li><b>♄︎ Saturn</b>: structure, limits, discipline, mastery over time</li>
+        <li><b>♅︎ Uranus</b>: freedom, disruption, invention, awakening</li>
+        <li><b>♆︎ Neptune</b>: dreams, imagination, compassion, dissolving boundaries</li>
+        <li><b>♇︎ Pluto</b>: power, depth, endings and regeneration</li>
+        <li><b>☊︎ North Node</b>: the direction of growth in this life</li>
+        <li><b>⚸︎ Lilith</b>: the raw, unadapted part of you, and what was refused</li>
+      </ul></article>
+      <article class="card"><h3>Angles</h3><ul>
+        <li><b>Ascendant (AC)</b>: the sign rising on the eastern horizon at birth. Your approach to life and the first impression you make</li>
+        <li><b>Midheaven (MC)</b>: the highest point of the chart. Your calling and public direction</li>
+        <li><b>Descendant (DC)</b>: opposite the Ascendant. What you seek and meet in partners</li>
+        <li><b>Imum Coeli (IC)</b>: the lowest point. Roots, family and your private foundation</li>
+        <li id="vertex"><b>Vertex (Vx)</b>: the point of the zodiac due west of the birthplace, where the prime vertical (the great circle through east, west and the point overhead) crosses the ecliptic. Astrologers read it as a point of fated meetings: people and events that seem to arrive from outside, often through partners</li>
+      </ul>
+      <p class="kw" style="margin-top:12px">The angles depend on the exact birth time and place: the Ascendant moves through a whole sign in about two hours.
+        The Vertex was proposed by L. Edward Johndro in the 1930s and developed by Charles Jayne. It is not one of the four angles but is read alongside them,
+        usually in the 5th to 8th houses; for births in the tropics it can fall in the east.</p></article>
+      <article class="card"><h3>Houses</h3><ul>
+        <li><b>1st</b>: self, body, how you begin</li>
+        <li><b>2nd</b>: resources, money, self-worth</li>
+        <li><b>3rd</b>: communication, siblings, local world</li>
+        <li><b>4th</b>: home, family, roots</li>
+        <li><b>5th</b>: creativity, romance, play, children</li>
+        <li><b>6th</b>: work, health, daily routines</li>
+        <li><b>7th</b>: partnership, the other</li>
+        <li><b>8th</b>: intimacy, shared resources, transformation</li>
+        <li><b>9th</b>: belief, travel, higher learning</li>
+        <li><b>10th</b>: career, reputation, vocation</li>
+        <li><b>11th</b>: friends, community, hopes</li>
+        <li><b>12th</b>: solitude, the unconscious, endings</li>
+      </ul></article>
+    </div>
+  </section>
+  <section class="panel" id="tropical-aspects" role="tabpanel" hidden>
+    <h2 class="part" id="aspects">Aspects</h2>
+    <p class="part-lede">Aspects are the angles between planets around the wheel. They show which parts of you cooperate and which pull against each other.
+      The <em>orb</em> is how far from exact an aspect can be and still count. Tighter aspects are stronger.</p>
+    <div class="tbl"><table>
+      <thead><tr><th>Aspect</th><th>Angle</th><th>Orb used</th><th>Nature</th><th>Meaning</th></tr></thead>
+      <tbody>
+        <tr><td><span class="g" style="color:#d1a24e">☌︎</span> Conjunction</td><td>0°</td><td>6°</td><td>Blending</td><td>Two planets fuse and act as one. Powerful, and its tone depends on the planets involved.</td></tr>
+        <tr><td><span class="g" style="color:#d0694a">☍︎</span> Opposition</td><td>180°</td><td>6°</td><td>Tension</td><td>A polarity. Awareness grows through the other side, often projected onto people around you.</td></tr>
+        <tr><td><span class="g" style="color:#ff7ab8">□︎</span> Square</td><td>90°</td><td>5°15′</td><td>Friction</td><td>Two drives that block each other. Uncomfortable, and the engine of effort and growth.</td></tr>
+        <tr><td><span class="g" style="color:#7d93d6">△︎</span> Trine</td><td>120°</td><td>5°15′</td><td>Flow</td><td>Natural ease and talent between two planets in the same element. Easy to take for granted.</td></tr>
+        <tr><td><span class="g" style="color:#7c9a6a">⚹︎</span> Sextile</td><td>60°</td><td>3°45′</td><td>Opportunity</td><td>Compatible energies that reward a little effort. A door that opens if you knock.</td></tr>
+        <tr><td><span class="g" style="color:#a678e0">⚻︎</span> Quincunx</td><td>150°</td><td>2°15′</td><td>Adjustment</td><td>Two planets with nothing in common. An awkward fit that asks for ongoing fine-tuning.</td></tr>
+      </tbody></table>
+      <p class="kw" style="margin:10px 0 4px">These are the birth chart&rsquo;s starting orbs. They widen by 1°30′ for the Sun and Moon and narrow by 2°15′ for the angles, node, Lilith and Chiron. The dial in Charting The Path makes them all tighter or wider.</p></div>
+  </section>
+  <section class="panel" id="tropical-signs" role="tabpanel" hidden>
+    <h2 class="part" id="signs">The twelve signs</h2>
+    <p class="part-lede">Each sign combines an element with a mode. Every element meets every mode once, which gives twelve distinct temperaments.</p>
+    <div class="cards" id="signList"></div>
+  </section>
+  <section class="panel" id="tropical-degrees" role="tabpanel" hidden>
+    <h2 class="part" id="degrees">Degree theory</h2>
+    <p class="part-lede">Each sign spans 30 degrees, from 0° to 29°. Degree theory asks whether the degree itself adds something to a placement.
+      Only the whole number counts: 12°58′ is read as 12°.</p>
+    <div class="cards">
+      <article class="card"><h3>A sign in each degree</h3><p class="meta">Nikola Stojanović</p>
+        <p>The degrees repeat the order of the zodiac, starting with 1° as Aries. The degree adds a second, quieter sign: a Sun at 12° Leo is still Leo, with a note of Pisces.</p></article>
+      <article class="card"><h3>The fame degree</h3><p class="meta">28°</p>
+        <p>Often called the household name degree: a name that reaches into people&rsquo;s homes and is remembered. It is a Cancer degree, so the renown comes through feeling and familiarity. A modern, popular reading, and astrologers differ on it.</p></article>
+      <article class="card"><h3>0°</h3><p class="meta">The threshold</p>
+        <p>A planet that has just entered its sign, often read as that sign at its purest. Accounts of the theory disagree on which sign 0° carries, so it is left out of the table.</p></article>
+      <article class="card"><h3>29°</h3><p class="meta">The anaretic degree</p>
+        <p>The last degree before the next sign. Read as urgency, and as finishing something.</p></article>
+      <article class="card"><h3>Critical degrees</h3><p class="meta">An older, separate idea</p>
+        <p>Points where a planet is thought to speak more strongly. Cardinal signs: 0°, 13°, 26°. Fixed: 8&ndash;9°, 21&ndash;22°. Mutable: 4°, 17°.</p></article>
+    </div>
+    <div class="tbl" style="margin-top:20px"><table>
+      <thead><tr><th>Sign</th><th>Degrees</th></tr></thead>
+      <tbody>
+        <tr><td><span class="g fire">♈︎</span> Aries</td><td>1°, 13°, 25°</td></tr>
+        <tr><td><span class="g earth">♉︎</span> Taurus</td><td>2°, 14°, 26°</td></tr>
+        <tr><td><span class="g air">♊︎</span> Gemini</td><td>3°, 15°, 27°</td></tr>
+        <tr><td><span class="g water">♋︎</span> Cancer</td><td>4°, 16°, 28°</td></tr>
+        <tr><td><span class="g fire">♌︎</span> Leo</td><td>5°, 17°, 29°</td></tr>
+        <tr><td><span class="g earth">♍︎</span> Virgo</td><td>6°, 18°</td></tr>
+        <tr><td><span class="g air">♎︎</span> Libra</td><td>7°, 19°</td></tr>
+        <tr><td><span class="g water">♏︎</span> Scorpio</td><td>8°, 20°</td></tr>
+        <tr><td><span class="g fire">♐︎</span> Sagittarius</td><td>9°, 21°</td></tr>
+        <tr><td><span class="g earth">♑︎</span> Capricorn</td><td>10°, 22°</td></tr>
+        <tr><td><span class="g air">♒︎</span> Aquarius</td><td>11°, 23°</td></tr>
+        <tr><td><span class="g water">♓︎</span> Pisces</td><td>12°, 24°</td></tr>
+      </tbody></table></div>
+    <p class="part-lede" style="margin-top:24px">Stojanović&rsquo;s system is recent, first published in 2002, and not every astrologer uses it. Read the planet, sign, house and aspects first.</p>
+  
+  </section>
 
-  <p class="learn"><a id="learnLink" href="astrology-basics.html#tropical">Learn the fundamentals of astrology <span aria-hidden="true">→</span></a></p>
+  </section>
+
+  <section class="fw" id="vedic" role="tabpanel" hidden>
+  <div class="tabs" role="tablist" aria-label="Vedic topics">
+    <button type="button" role="tab" data-view="vedic-overview" aria-controls="vedic-overview">Overview</button>
+    <button type="button" role="tab" data-view="vedic-rashis" aria-controls="vedic-rashis">Rashis</button>
+    <button type="button" role="tab" data-view="vedic-grahas" aria-controls="vedic-grahas">Grahas</button>
+    <button type="button" role="tab" data-view="vedic-dignity" aria-controls="vedic-dignity">Dignity</button>
+    <button type="button" role="tab" data-view="vedic-bhavas" aria-controls="vedic-bhavas">Bhavas</button>
+    <button type="button" role="tab" data-view="vedic-nakshatras" aria-controls="vedic-nakshatras">Nakshatras</button>
+    <button type="button" role="tab" data-view="vedic-dashas" aria-controls="vedic-dashas">Dashas</button>
+  </div>
+  <section class="panel" id="vedic-overview" role="tabpanel">
+    <h2 class="part">Vedic astrology</h2>
+    <p class="part-lede">Jyotish, "the science of light", is the astrology of India. It shares its planets and signs with Western astrology,
+      but measures them against the stars, gives the Moon and the rising sign more weight, and times life through planetary periods.</p>
+
+    <div class="cards">
+      <article class="card" id="sidereal"><h3>Sidereal zodiac</h3>
+        <p>Vedic astrology uses the <b>sidereal</b> zodiac, fixed to the constellations. Because the Earth's axis slowly wobbles (precession),
+          the seasons drift against the stars by about 1° every 72 years. Today the two zodiacs are about 24° apart.</p>
+        <p>That gap is the <b>ayanamsa</b>. We use Lahiri's, India's official standard. As a result, most people's Vedic Sun sign is the sign
+          before their Western one.</p></article>
+      <article class="card"><h3>What matters most</h3>
+        <p>The <b>Lagna</b> (rising sign) sets the houses and is the lens of the whole chart. The <b>Moon</b> sign (Rashi) and the Moon's
+          nakshatra describe the mind and set the dasha timeline. The Sun matters, but less than in Western astrology.</p>
+        <p>Vedic charts use the seven visible planets plus the lunar nodes. Uranus, Neptune and Pluto are traditionally left out.</p></article>
+      <article class="card"><h3>Reading the chart</h3>
+        <p>Our chart uses the <b>South Indian</b> layout: a square with the signs fixed in place, Pisces top-left and running clockwise.
+          The Lagna's box is marked with a diagonal line. The <b>North Indian</b> layout, a diamond, fixes the houses instead.</p></article>
+    </div>
+  </section>
+  <section class="panel" id="vedic-rashis" role="tabpanel" hidden>
+    <h2 class="part" id="rashis">The twelve rashis</h2>
+    <p class="part-lede">The signs carry the same meanings as in Western astrology, with Sanskrit names and only traditional rulers.</p>
+    <div class="tbl"><table id="rashiTable">
+      <thead><tr><th>Rashi</th><th>Sign</th><th>Ruler</th><th>Element</th><th>Quality</th><th>Sidereal span</th></tr></thead><tbody></tbody></table></div>
+  </section>
+  <section class="panel" id="vedic-grahas" role="tabpanel" hidden>
+    <h2 class="part" id="grahas">The nine grahas</h2>
+    <p class="part-lede">Graha means "that which seizes": a force that grips us. Natural benefics tend to give, and natural malefics tend to test.</p>
+    <div class="cards">
+      <article class="card"><h3>Surya · Sun</h3><p class="meta">Malefic (mild) · rules Simha</p><p>The soul, father, authority, vitality and self-respect.</p></article>
+      <article class="card"><h3>Chandra · Moon</h3><p class="meta">Benefic when waxing · rules Karka</p><p>The mind, mother, emotions, nourishment and the public.</p></article>
+      <article class="card"><h3>Mangala · Mars</h3><p class="meta">Malefic · rules Mesha, Vrishchika</p><p>Energy, courage, siblings, land, conflict and drive.</p></article>
+      <article class="card"><h3>Budha · Mercury</h3><p class="meta">Neutral, takes on its company · rules Mithuna, Kanya</p><p>Intellect, speech, trade, learning and humour.</p></article>
+      <article class="card"><h3>Guru · Jupiter</h3><p class="meta">Great benefic · rules Dhanu, Meena</p><p>Wisdom, teachers, children, fortune, dharma and expansion.</p></article>
+      <article class="card"><h3>Shukra · Venus</h3><p class="meta">Benefic · rules Vrishabha, Tula</p><p>Love, marriage, beauty, art, comfort and pleasure.</p></article>
+      <article class="card"><h3>Shani · Saturn</h3><p class="meta">Great malefic · rules Makara, Kumbha</p><p>Time, discipline, hardship, endurance, service and karma.</p></article>
+      <article class="card"><h3>Rahu · North Node</h3><p class="meta">Shadow planet · malefic</p><p>Obsession, ambition, the foreign and unconventional, worldly hunger.</p></article>
+      <article class="card"><h3>Ketu · South Node</h3><p class="meta">Shadow planet · malefic</p><p>Detachment, past-life skill, spirituality, loss and liberation.</p></article>
+    </div>
+  </section>
+  <section class="panel" id="vedic-dignity" role="tabpanel" hidden>
+    <h2 class="part" id="dignity">Dignity</h2>
+    <p class="part-lede">A planet is strongest in its sign of exaltation, comfortable in its own sign, and weakest in its debilitation, the sign opposite its exaltation.</p>
+    <div class="tbl"><table>
+      <thead><tr><th>Graha</th><th>Exalted</th><th>Own sign</th><th>Debilitated</th></tr></thead>
+      <tbody>
+        <tr><td>Sun</td><td>Mesha</td><td>Simha</td><td>Tula</td></tr>
+        <tr><td>Moon</td><td>Vrishabha</td><td>Karka</td><td>Vrishchika</td></tr>
+        <tr><td>Mars</td><td>Makara</td><td>Mesha, Vrishchika</td><td>Karka</td></tr>
+        <tr><td>Mercury</td><td>Kanya</td><td>Mithuna, Kanya</td><td>Meena</td></tr>
+        <tr><td>Jupiter</td><td>Karka</td><td>Dhanu, Meena</td><td>Makara</td></tr>
+        <tr><td>Venus</td><td>Meena</td><td>Vrishabha, Tula</td><td>Kanya</td></tr>
+        <tr><td>Saturn</td><td>Tula</td><td>Makara, Kumbha</td><td>Mesha</td></tr>
+      </tbody></table></div>
+  </section>
+  <section class="panel" id="vedic-bhavas" role="tabpanel" hidden>
+    <h2 class="part" id="bhavas">The twelve bhavas</h2>
+    <p class="part-lede">With whole-sign houses, the Lagna's sign is the 1st house, the next sign the 2nd, and so on.</p>
+    <div class="tbl"><table>
+      <thead><tr><th>House</th><th>Name</th><th>Signifies</th></tr></thead>
+      <tbody>
+        <tr><td>1st</td><td>Tanu</td><td>Body, self, health, temperament</td></tr>
+        <tr><td>2nd</td><td>Dhana</td><td>Wealth, family, speech, food</td></tr>
+        <tr><td>3rd</td><td>Sahaja</td><td>Courage, siblings, effort, short journeys</td></tr>
+        <tr><td>4th</td><td>Sukha</td><td>Home, mother, happiness, vehicles, land</td></tr>
+        <tr><td>5th</td><td>Putra</td><td>Children, intelligence, creativity, past merit</td></tr>
+        <tr><td>6th</td><td>Ari</td><td>Enemies, illness, debt, service, competition</td></tr>
+        <tr><td>7th</td><td>Kalatra</td><td>Spouse, partnership, contracts</td></tr>
+        <tr><td>8th</td><td>Ayu</td><td>Longevity, the hidden, sudden change, inheritance</td></tr>
+        <tr><td>9th</td><td>Dharma</td><td>Fortune, father, teachers, faith, long journeys</td></tr>
+        <tr><td>10th</td><td>Karma</td><td>Career, action, status, reputation</td></tr>
+        <tr><td>11th</td><td>Labha</td><td>Gains, income, friends, wishes fulfilled</td></tr>
+        <tr><td>12th</td><td>Vyaya</td><td>Loss, expense, foreign lands, sleep, liberation</td></tr>
+      </tbody></table></div>
+  </section>
+  <section class="panel" id="vedic-nakshatras" role="tabpanel" hidden>
+    <h2 class="part" id="nakshatras">The 27 nakshatras</h2>
+    <p class="part-lede">The lunar mansions divide the zodiac into 27 segments of 13°20′, roughly one day of the Moon's travel. Each has four
+      padas (quarters) and a ruling planet, which sets the order of the dashas. The Moon's nakshatra at birth (janma nakshatra) is a core part of identity.</p>
+    <div class="tbl"><table id="nakTable">
+      <thead><tr><th>#</th><th>Nakshatra</th><th>Sidereal span</th><th>Lord</th></tr></thead><tbody></tbody></table></div>
+  </section>
+  <section class="panel" id="vedic-dashas" role="tabpanel" hidden>
+    <h2 class="part" id="dashas">Dashas &amp; divisional charts</h2>
+    <div class="cards">
+      <article class="card"><h3>Vimshottari dasha</h3>
+        <p>A 120-year cycle of planetary periods. It starts with the lord of the Moon's nakshatra at birth, part-way through depending on how far the Moon had travelled.
+          Each mahadasha (major period) is split into nine antardashas (sub-periods) in the same order.</p>
+        <p class="kw">Ketu 7 · Venus 20 · Sun 6 · Moon 10 · Mars 7 · Rahu 18 · Jupiter 16 · Saturn 19 · Mercury 17 years</p></article>
+      <article class="card"><h3>Divisional charts (vargas)</h3>
+        <p>Each sign can be divided further to zoom in on an area of life. The <b>D1</b> (Rashi) is the birth chart itself.
+          The <b>D9</b> (Navamsa) splits each sign into nine parts of 3°20′. It shows the inner strength of each planet and is the key chart for marriage and dharma.
+          A planet strong in both D1 and D9 is said to be truly strong.</p></article>
+    </div>
+  
+  </section>
+
+  </section>
+
+  <section class="fw" id="bazi" role="tabpanel" hidden>
+  <div class="tabs" role="tablist" aria-label="Bazi topics">
+    <button type="button" role="tab" data-view="bazi-overview" aria-controls="bazi-overview">Overview</button>
+    <button type="button" role="tab" data-view="bazi-pillars" aria-controls="bazi-pillars">Pillars</button>
+    <button type="button" role="tab" data-view="bazi-stems" aria-controls="bazi-stems">Stems</button>
+    <button type="button" role="tab" data-view="bazi-branches" aria-controls="bazi-branches">Branches</button>
+    <button type="button" role="tab" data-view="bazi-tengods" aria-controls="bazi-tengods">Ten gods</button>
+    <button type="button" role="tab" data-view="bazi-balance" aria-controls="bazi-balance">Balance &amp; luck</button>
+  </div>
+  <section class="panel" id="bazi-overview" role="tabpanel">
+    <h2 class="part">Chinese astrology: Bazi</h2>
+    <p class="part-lede">Bazi, "eight characters", also called the Four Pillars of Destiny, describes a birth moment with four pairs of characters:
+      one each for the year, month, day and hour. It works on the solar calendar and reads a life through the balance of yin and yang and the five elements.</p>
+
+    <div class="two">
+      <div class="cards" style="grid-template-columns:1fr">
+        <article class="card" id="yinyang"><h3>Yin &amp; yang</h3>
+          <p><b>Yang</b> is active, outward, bright and firm. <b>Yin</b> is receptive, inward, dark and soft.
+            Neither is better. Every element comes in a yang and a yin form, and every stem and branch has a polarity.</p></article>
+        <article class="card" id="wuxing"><h3>The five elements</h3>
+          <p>Wu Xing, the five phases, are stages of change rather than substances: <span class="wood">Wood</span> grows,
+            <span class="bfire">Fire</span> peaks, <span class="bearth">Earth</span> stabilises, <span class="metal">Metal</span> contracts and
+            <span class="bwater">Water</span> rests.</p>
+          <ul>
+            <li><b>Generating cycle</b> (outer circle): Wood feeds Fire, Fire makes Earth (ash), Earth bears Metal, Metal carries Water (condensation), Water nourishes Wood.</li>
+            <li><b>Controlling cycle</b> (inner star): Wood parts Earth, Earth dams Water, Water quenches Fire, Fire melts Metal, Metal cuts Wood.</li>
+          </ul></article>
+      </div>
+      <svg class="wuxing" id="wuxingSvg" viewBox="0 0 360 360" role="img" aria-label="The five elements: generating cycle around the circle, controlling cycle across the star"></svg>
+    </div>
+  </section>
+  <section class="panel" id="bazi-pillars" role="tabpanel" hidden>
+    <h2 class="part" id="pillars">The four pillars</h2>
+    <p class="part-lede">Each pillar is a heavenly stem on top of an earthly branch. Together they describe different layers and stages of life.</p>
+    <div class="cards">
+      <article class="card"><h3>Year</h3><p class="meta">Ancestry · society · early childhood</p>
+        <p>Set by the solar year, which begins at Lichun around 4 February, not at Chinese New Year. It gives the zodiac animal most people know.</p></article>
+      <article class="card"><h3>Month</h3><p class="meta">Parents · upbringing · career environment</p>
+        <p>Set by the solar terms. Each month begins when the Sun reaches a set point. It shows the season you were born into, which strongly shapes the balance of elements.</p></article>
+      <article class="card"><h3>Day</h3><p class="meta">The self · spouse</p>
+        <p>Set by an unbroken 60-day cycle running for thousands of years. Its stem is the <b>Day Master</b>, you. Its branch is the house of the spouse.</p></article>
+      <article class="card"><h3>Hour</h3><p class="meta">Children · ambitions · later life</p>
+        <p>Set by the two-hour period of birth. The Zi hour, 23:00 to 01:00, crosses midnight, and schools differ on whether the day changes at 23:00 or 00:00.</p></article>
+    </div>
+  </section>
+  <section class="panel" id="bazi-stems" role="tabpanel" hidden>
+    <h2 class="part" id="stems">The ten heavenly stems</h2>
+    <p class="part-lede">The five elements, each in yang and yin form. Each Day Master is pictured as a natural image.</p>
+    <div class="tbl"><table id="stemTable">
+      <thead><tr><th>Stem</th><th>Pinyin</th><th>Element</th><th>Image &amp; character</th></tr></thead><tbody></tbody></table></div>
+  </section>
+  <section class="panel" id="bazi-branches" role="tabpanel" hidden>
+    <h2 class="part" id="branches">The twelve earthly branches</h2>
+    <p class="part-lede">The branches are the twelve animals. Each also marks a two-hour period and a solar month, and holds one to three hidden stems inside it.</p>
+    <div class="tbl"><table id="branchTable">
+      <thead><tr><th>Branch</th><th>Pinyin</th><th>Animal</th><th>Element</th><th>Hours</th><th>Solar month begins</th><th>Hidden stems</th></tr></thead><tbody></tbody></table></div>
+  </section>
+  <section class="panel" id="bazi-tengods" role="tabpanel" hidden>
+    <h2 class="part" id="tengods">The Day Master &amp; the ten gods</h2>
+    <p class="part-lede">Everything in the chart is read in relation to the Day Master. Each other stem is one of five relationships, in a same- or opposite-polarity version:
+      the "ten gods". They name the roles that people and forces play in your life.</p>
+    <div class="tbl"><table>
+      <thead><tr><th>Relationship to the Day Master</th><th>Same polarity</th><th>Opposite polarity</th><th>Represents</th></tr></thead>
+      <tbody>
+        <tr><td>Same element</td><td>Friend</td><td>Rob Wealth</td><td>Peers, siblings, competition, self-reliance</td></tr>
+        <tr><td>Element I produce</td><td>Eating God</td><td>Hurting Officer</td><td>Expression, talent, creativity, enjoyment, rebellion</td></tr>
+        <tr><td>Element I control</td><td>Indirect Wealth</td><td>Direct Wealth</td><td>Money, assets, the father, and for men the wife</td></tr>
+        <tr><td>Element that controls me</td><td>Seven Killings</td><td>Direct Officer</td><td>Authority, pressure, career, rules, and for women the husband</td></tr>
+        <tr><td>Element that produces me</td><td>Indirect Resource</td><td>Direct Resource</td><td>Support, learning, the mother, protection, intuition</td></tr>
+      </tbody></table></div>
+  </section>
+  <section class="panel" id="bazi-balance" role="tabpanel" hidden>
+    <h2 class="part" id="balance">Balance, hidden stems &amp; luck pillars</h2>
+    <div class="cards">
+      <article class="card"><h3>Balance</h3>
+        <p>A Bazi reading starts by asking whether the Day Master is strong or weak: supported by its season and by its own and resource elements, or drained by the others.
+          A chart works best in balance. The elements that restore it are called the useful god (yong shen).</p></article>
+      <article class="card"><h3>Hidden stems</h3>
+        <p>Each branch contains one to three stems: a main qi and sometimes a middle and residual qi. They are quieter than the visible stems,
+          but they count toward the elements and can be "revealed" when the same stem appears on top of a pillar.</p></article>
+      <article class="card"><h3>Luck pillars</h3>
+        <p>From a starting age set by the distance from birth to the nearest solar term (three days = one year), life moves through 10-year luck pillars.
+          These run forward or backward from the month pillar, depending on the year's polarity and your sex. Each brings its own element into the chart.</p></article>
+    </div>
+  
+  </section>
+
+  </section>
+
+  <section class="fw" id="egyptian" role="tabpanel" hidden>
+    <h2 class="part">Egyptian astrology</h2>
+    <p class="part-lede"><span class="soon">Pending</span></p>
+    <p class="part-lede">Egypt gave astrology its decans: 36 groups of stars rising one after another through the night, drawn as star clocks on
+      coffin lids from about 2100 BCE. The birth chart itself was born in Hellenistic Alexandria, where Babylonian omens, Egyptian decans and
+      Greek geometry met. This section will cover the decans, the Egyptian bounds, the Lot of Fortune, sect and whole-sign houses.</p>
+  </section>
+
+  <section class="fw" id="persian" role="tabpanel" hidden>
+    <h2 class="part">Persian astrology</h2>
+    <p class="part-lede"><span class="soon">Pending</span></p>
+    <p class="part-lede">In Sasanian Persia the Greek and Indian astrologers were translated into Middle Persian, and Persian astrologers added
+      techniques of their own, carried on under the Abbasids by astrologers such as Abu Ma&rsquo;shar. This section will cover the firdaria,
+      profections, the great conjunctions of Jupiter and Saturn, and the four royal stars.</p>
+  </section>
+
+  <!-- opened by Sources and Readings at either end of the line -->
+  <section class="fw-extra" id="sources" hidden>
+    <h2 class="part">Sources</h2>
+    <h3 class="sub">Tropical</h3>
+    <ul class="refs">
+    <li><a href="https://github.com/cosinekitty/astronomy" target="_blank" rel="noopener">Astronomy Engine</a>
+      <span>Don Cross. The open-source library behind the positions of the Sun, Moon and planets.</span></li>
+    <li><a href="https://ssd.jpl.nasa.gov/horizons/" target="_blank" rel="noopener">JPL Horizons</a>
+      <span>NASA&rsquo;s Jet Propulsion Laboratory. The source of Chiron&rsquo;s positions.</span></li>
+    <li><a href="https://www.astro.com/swisseph/swephprg.htm" target="_blank" rel="noopener">Swiss Ephemeris programmer&rsquo;s documentation</a>
+      <span>Astrodienst. How the Vertex is defined and calculated: the point on the ecliptic in the precise western direction.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Jean_Meeus" target="_blank" rel="noopener">Jean Meeus</a>
+      <span>Author of <em>Astronomical Algorithms</em>, the source of the lunar node formulas.</span></li>
+    <li><a href="https://www.astrology.com/article/degree-theory-astrology/" target="_blank" rel="noopener">What Is Degree Theory?</a>
+      <span>Astrology.com. Stojanović&rsquo;s system.</span></li>
+    <li><a href="https://www.augurine.com/degree-theory" target="_blank" rel="noopener">Degree Theory in Astrology</a>
+      <span>Augurine. The sign of each degree, and the dates of publication.</span></li>
+    <li><a href="https://www.augurine.com/degree-theory/28-degrees" target="_blank" rel="noopener">28 Degrees in Astrology</a>
+      <span>Augurine. The Cancer degree, and its link with fame.</span></li>
+    <li><a href="https://cafeastrology.com/criticaldegrees.html" target="_blank" rel="noopener">Critical Degrees and the 29th Degree</a>
+      <span>Cafe Astrology.</span></li>
+    <li><a href="https://open-meteo.com/en/docs/geocoding-api" target="_blank" rel="noopener">Open-Meteo</a>
+      <span>Finds the birth place. What you type in that field is sent to its search service.</span></li>
+    </ul>
+    <h3 class="sub">Vedic</h3>
+    <ul class="refs">
+    <li><a href="https://github.com/cosinekitty/astronomy" target="_blank" rel="noopener">Astronomy Engine</a>
+      <span>Don Cross. The open-source library behind the positions of the Sun, Moon and planets.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Jean_Meeus" target="_blank" rel="noopener">Jean Meeus</a>
+      <span>Author of <em>Astronomical Algorithms</em>, the source of the lunar node formulas.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Ayan%C4%81%E1%B9%83%C5%9Ba" target="_blank" rel="noopener">Lahiri ayanamsa</a>
+      <span>The offset between the tropical and sidereal zodiacs used for the Vedic charts.</span></li>
+    <li><a href="https://open-meteo.com/en/docs/geocoding-api" target="_blank" rel="noopener">Open-Meteo</a>
+      <span>Finds the birth place. What you type in that field is sent to its search service.</span></li>
+    </ul>
+    <h3 class="sub">Bazi</h3>
+    <ul class="refs">
+    <li><a href="https://github.com/cosinekitty/astronomy" target="_blank" rel="noopener">Astronomy Engine</a>
+      <span>Don Cross. The open-source library behind the positions of the Sun, Moon and planets.</span></li>
+    <li><a href="https://open-meteo.com/en/docs/geocoding-api" target="_blank" rel="noopener">Open-Meteo</a>
+      <span>Finds the birth place. What you type in that field is sent to its search service.</span></li>
+    </ul>
+  </section>
+  <section class="fw-extra" id="further-reading" hidden>
+    <h2 class="part">Readings</h2>
+    <h3 class="sub">Tropical</h3>
+    <ul class="refs">
+    <li><a href="https://en.wikipedia.org/wiki/Tetrabiblos" target="_blank" rel="noopener"><em>Tetrabiblos</em></a>
+      <span>Ptolemy. A founding text of Western astrology.</span></li>
+    <li><a href="https://openroadmedia.com/ebook/horoscope-symbols/9781507300428" target="_blank" rel="noopener"><em>Horoscope Symbols</em></a>
+      <span>Robert Hand, 1981. Modern meanings of the planets, signs, houses and aspects.</span></li>
+    </ul>
+    <h3 class="sub">Vedic</h3>
+    <ul class="refs">
+    <li><a href="https://en.wikipedia.org/wiki/Brihat_Parashara_Hora_Shastra" target="_blank" rel="noopener"><em>Brihat Parashara Hora Shastra</em></a>
+      <span>Attributed to Parashara. A foundational text of Vedic astrology.</span></li>
+    <li><a href="https://www.penguin.co.in/book/light-on-life/" target="_blank" rel="noopener"><em>Light on Life: An Introduction to the Astrology of India</em></a>
+      <span>Hart de Fouw and Robert Svoboda.</span></li>
+    </ul>
+    <h3 class="sub">Bazi</h3>
+    <ul class="refs">
+    <li><a href="https://en.wikipedia.org/wiki/Yuanhai_Ziping" target="_blank" rel="noopener"><em>Yuanhai Ziping</em></a>
+      <span>The first systematic book on the Four Pillars.</span></li>
+    </ul>
+  </section>
+
+  <p class="back"><a href="mapping-the-mind.html#chart">← Mapping the Mind</a></p>
 </main>
 <footer class="wrap"><a href="../index.html" aria-label="Back to home">&larr; <svg class="sun-mark" viewBox="0 0 20 20" width="1em" height="1em" aria-hidden="true" style="width:2.2em;height:2.2em;vertical-align:-.75em;overflow:visible"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="10" cy="10" r="2.6" fill="currentColor"/></svg></a></footer>
 
-<script src="../infra/lib/astronomy-engine-2.1.19.min.js"></script>
-<script src="astrology/chiron.js"></script>
 <script src="astrology/chart.js?v=4"></script>
-<script src="astrology/transits.js?v=4"></script>
 <script src="astrology/signs.js"></script>
-<script src="astrology/cities.js"></script>
-<script src="astrology/place-search.js?v=2"></script>
 <script src="astrology/vedic.js"></script>
 <script src="astrology/bazi.js"></script>
-<script src="astrology/views.js"></script>
-<script src="astrology/tarot-view.js"></script>
-<script src="human-design/hd.js?v=2"></script>
-<script src="human-design/hd-view.js"></script>
-<script src="enneagram/types.js"></script>
-<script src="enneagram/enneagram-view.js"></script>
 <script>
 (() => {
-  const C = window.AstroChart;
-  const VS = '︎';                                 // text-style glyphs, never emoji
-  const SIGN_GLYPHS = ['♈','♉','♊','♋','♌','♍','♎','♏','♐','♑','♒','♓'].map(g => g + VS);
-  const ELEM_CLASS = ['fire','earth','air','water'];
-
-  const SIGN_TEXT = window.SIGN_TEXT;
-
-  /* ---------- form ---------- */
+  const C = window.AstroChart, V = window.Vedic, B = window.Bazi;
   const $ = id => document.getElementById(id);
-  const form = $('form'), placeEl = $('place');
-  const tzSel = $('tz');
-  ['', 's-'].forEach(x => $(x + 'noTime').addEventListener('change', e => { $(x + 'time').disabled = e.target.checked; }));
+  const VS = '︎';
+  const GLYPHS = ['♈','♉','♊','♋','♌','♍','♎','♏','♐','♑','♒','♓'].map(g => g + VS);
+  const ELEM_CLASS = ['fire', 'earth', 'air', 'water'];
+  const dm = x => { const d = Math.floor(x + 1e-9), m = Math.round((x - d) * 60); return m ? `${d}°${String(m).padStart(2, '0')}′` : `${d}°`; };
 
-  const {setPlace, fmtLat, fmtLon, esc} = window.PlaceSearch.init();
-  const setOtherPlace = window.PlaceSearch.init('s-').setPlace;
+  // tropical: the twelve signs
+  $('signList').innerHTML = window.SIGN_TEXT.map((s, i) => `<article class="card" id="sign-${C.SIGNS[i].toLowerCase()}">
+      <h3><span class="g big ${ELEM_CLASS[i % 4]}">${GLYPHS[i]}</span>${C.SIGNS[i]}</h3>
+      <p class="meta">${s.dates} · ${C.MODES[i % 3]} ${C.ELEMENTS[i % 4]} · ${s.symbol} · Ruled by ${s.ruler}</p>
+      <p>${s.text}</p>
+      <p class="kw"><b>Gifts:</b> ${s.kw}<br><b>Shadow:</b> ${s.shadow}</p></article>`).join('');
 
-  /* ---------- calculate ---------- */
-  form.addEventListener('submit', e => {
-    e.preventDefault();
-    if (!state.chart) state.view = state.view === 'transits' ? 'tropical' : state.view;   // coming from the sky alone, show the birth chart
-    if (calculate(true)) fold(true);
-  });
-  // the birth form folds into "Make a chart" once a chart is made; the button opens it again, details kept
-  function fold(on){
-    form.hidden = on; $('chartIntro').hidden = on; $('chartBar').hidden = !on;
-  }
-  $('remake').addEventListener('click', () => { fold(false); $('chart').scrollIntoView({block: 'start'}); $('date').focus({preventScroll: true}); });
-  $('hs').addEventListener('change', () => { if (state.chart) calculate(true); });
+  // vedic: rashis and nakshatras
+  const TRAD = ['Mars','Venus','Mercury','Moon','Sun','Mercury','Venus','Mars','Jupiter','Saturn','Saturn','Jupiter'];
+  $('rashiTable').tBodies[0].innerHTML = V.RASHI.map((r, i) => `<tr><td>${r}</td><td><span class="g ${ELEM_CLASS[i % 4]}">${GLYPHS[i]}</span> ${C.SIGNS[i]}</td>
+    <td>${TRAD[i]}</td><td>${C.ELEMENTS[i % 4]}</td><td>${['Movable (chara)', 'Fixed (sthira)', 'Dual (dvisvabhava)'][i % 3]}</td>
+    <td class="dim">${i * 30}°–${i * 30 + 30}°</td></tr>`).join('');
+  const arc = 360 / 27;
+  const span = (a, b) => { const s = Math.floor(a / 30), e = Math.floor((b - 1e-9) / 30);
+    return `${dm(a - s * 30)} ${V.RASHI[s]} – ${dm(b - e * 30)} ${V.RASHI[e]}`; };
+  $('nakTable').tBodies[0].innerHTML = V.NAKSHATRAS.map((n, i) => `<tr><td class="dim">${i + 1}</td><td>${n}</td>
+    <td>${span(i * arc, (i + 1) * arc)}</td><td>${V.DASHA[i % 9][0]}</td></tr>`).join('');
 
-  function readInputs(x = ''){           // x = 's-' reads the second person in the Synastry tab
-    const date = $(x + 'date').value, timeKnown = !$(x + 'noTime').checked;
-    const time = timeKnown ? ($(x + 'time').value || '12:00') : '12:00';
-    const lat = parseFloat($(x + 'lat').value), lon = parseFloat($(x + 'lon').value), tz = $(x + 'tz').value;
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return {error: 'Enter a date of birth.'};
-    const [y, mo, d] = date.split('-').map(Number);
-    if (y < 1800 || y > 2199) return {error: 'Dates between 1800 and 2199 are supported.'};
-    if (!isFinite(lat) || !isFinite(lon) || Math.abs(lat) > 90 || Math.abs(lon) > 180 || !tz)
-      return {error: 'Choose a place of birth from the list, or enter latitude, longitude and time zone.'};
-    const [h, mi] = time.split(':').map(Number);
-    return {y, mo, d, h, mi, lat, lon, tz, timeKnown, date, time,
-      name: $(x + 'name').value.trim(), label: $(x + 'place').value.trim() || `${fmtLat(lat)}, ${fmtLon(lon)}`, hs: $('hs').value};
-  }
+  // bazi: stems, branches and the five-element diagram
+  const EL = ['wood', 'bfire', 'bearth', 'metal', 'bwater'];
+  $('stemTable').tBodies[0].innerHTML = B.STEMS.map((s, i) => `<tr><td class="c cjk ${EL[s.el]}">${s.ch}</td><td>${s.py}</td>
+    <td>${s.yang ? 'Yang' : 'Yin'} ${B.ELEMENTS[s.el]}</td><td>${B.DAY_MASTERS[i]}</td></tr>`).join('');
+  const MONTHS = ['Daxue ~7 Dec', 'Xiaohan ~6 Jan', 'Lichun ~4 Feb', 'Jingzhe ~6 Mar', 'Qingming ~5 Apr', 'Lixia ~6 May',
+                  'Mangzhong ~6 Jun', 'Xiaoshu ~7 Jul', 'Liqiu ~8 Aug', 'Bailu ~8 Sep', 'Hanlu ~8 Oct', 'Lidong ~7 Nov'];
+  $('branchTable').tBodies[0].innerHTML = B.BRANCHES.map((b, i) => {
+    const h0 = (i * 2 + 23) % 24, h1 = (h0 + 2) % 24;
+    return `<tr><td class="c cjk ${EL[b.el]}">${b.ch}</td><td>${b.py}</td><td>${b.animal}</td><td>${i % 2 ? 'Yin' : 'Yang'} ${B.ELEMENTS[b.el]}</td>
+      <td>${String(h0).padStart(2, '0')}–${String(h1).padStart(2, '0')}</td><td>${MONTHS[i]}</td>
+      <td class="cjk">${b.hidden.map(s => `<span class="${EL[B.STEMS[s].el]}" title="${B.STEMS[s].py}">${B.STEMS[s].ch}</span>`).join(' ')}</td></tr>`;
+  }).join('');
 
-  function calculate(updateUrl){
-    const inp = readInputs();
-    $('error').textContent = inp.error || '';
-    if (inp.error) return false;
-    const {utc, offset} = C.localToUtc(inp.y, inp.mo, inp.d, inp.h, inp.mi, inp.tz);
-    const chart = C.compute({utc, lat: inp.lat, lon: inp.lon, houseSystem: inp.hs, timeKnown: inp.timeKnown, orb: state.orbs.birth});
-    state.inp = inp; state.utc = utc; state.offset = offset; state.chart = chart;
-    $('results').classList.remove('sky-only');
-    render(chart, inp, offset);
-    $('trOver').checked = state.over;
-    renderTransits();
-    if (state.other) compare();
-    window.AstroViews.renderVedic($('view-vedic'), window.Vedic.compute(chart), {timeKnown: inp.timeKnown});
-    renderBazi();
-    window.TarotView.renderTarot($('view-tarot'), chart, inp);
-    renderHumanDesign();
-    renderEnneagram();
-    showView(state.view);
-    if (updateUrl) saveUrl();
-    return true;
-  }
-
-  /* ---------- system selector ---------- */
-  const state = {view: 'tropical', sex: '', trueSolar: true, ziAt23: true, when: null, over: true, other: null, orbs: {birth: 6, transits: 2, synastry: 4}};   // Bazi uses true solar time unless switched off
-  const VIEWS = ['tropical', 'transits', 'synastry', 'vedic', 'bazi', 'egyptian', 'persian', 'tarot', 'enneagram', 'goldendawn', 'humandesign', 'genekeys'];
-  const WESTERN = ['tropical', 'transits', 'synastry'];
-  // each view's place in the line, and the view each part of the line opens on (then the last one you chose there)
-  const GROUP = {tropical: 'astrology', transits: 'astrology', synastry: 'astrology', vedic: 'astrology', bazi: 'astrology', egyptian: 'astrology', persian: 'astrology',
-    tarot: 'tarot', enneagram: 'enneagram', goldendawn: 'syntheses', humandesign: 'syntheses', genekeys: 'syntheses'};
-  const lastIn = {astrology: 'tropical', tarot: 'tarot', enneagram: 'enneagram', syntheses: 'humandesign'};
-  function showView(v){
-    if (v === 'synthesis') v = 'humandesign';            // the old Synthesis placeholder, in links made before
-    state.view = VIEWS.includes(v) ? v : 'tropical';
-    const group = GROUP[state.view]; lastIn[group] = state.view;
-    const western = WESTERN.includes(state.view);       // these three share Tropical's place in the Astrology row
-    $('western').hidden = !western;
-    document.querySelectorAll('.chart-line [data-group]').forEach(b => b.setAttribute('aria-selected', b.dataset.group === group));
-    document.querySelectorAll('.results .tabs[data-group]').forEach(t => { t.hidden = t.dataset.group !== group; });
-    document.querySelectorAll('.tabs [role="tab"]').forEach(b => b.setAttribute('aria-selected',
-      b.dataset.view === (western && !b.closest('.subtabs') ? 'tropical' : state.view)));
-    VIEWS.forEach(k => { $('view-' + k).hidden = k !== state.view; });
-    // the wording stays the same; the link opens the fundamentals on the tab for the system you're viewing
-    const LEARN = {tropical: ['tropical', 'tropical astrology'], transits: ['tropical', 'tropical astrology'], synastry: ['tropical', 'tropical astrology'], vedic: ['vedic', 'Vedic astrology'], bazi: ['bazi', 'Chinese astrology'],
-      tarot: ['tropical', 'tropical astrology'], humandesign: ['tropical', 'tropical astrology'], enneagram: ['tropical', 'tropical astrology'],
-      egyptian: ['egyptian', 'Egyptian astrology'], persian: ['persian', 'Persian astrology'], goldendawn: ['tropical', 'tropical astrology'], genekeys: ['tropical', 'tropical astrology']}[state.view];
-    $('learnLink').href = 'astrology-basics.html#' + LEARN[0];
-  }
-  document.querySelectorAll('.tabs [role="tab"]').forEach(b => b.addEventListener('click', () => { showView(b.dataset.view); saveUrl(); }));
-  document.querySelectorAll('.chart-line [data-group]').forEach(b => b.addEventListener('click', () => { showView(lastIn[b.dataset.group]); saveUrl(); }));
-  /* ---------- orb dials: each sets the orb for a conjunction, and the other aspects follow in proportion ---------- */
-  const ORB_DEFAULT = {...state.orbs};
-  const showOrb = (k, count) => { $('orb-' + k).textContent = `${state.orbs[k]}° · ${count} aspect${count === 1 ? '' : 's'}`; document.querySelector(`[data-orb="${k}"]`).value = state.orbs[k]; };
-  document.querySelectorAll('[data-orb]').forEach(el => {
-    el.addEventListener('input', () => {
-      const k = el.dataset.orb;
-      state.orbs[k] = +el.value;
-      if (k === 'birth'){ state.chart.aspects = C.aspects(state.chart.points, state.orbs.birth); render(state.chart, state.inp, state.offset); }
-      else if (k === 'transits') renderTransits();
-      else compare();
+  (function wuxing(){
+    const cx = 180, cy = 185, R = 130, COL = ['#8fb07a', '#d3734a', '#c9a46e', '#d8d2c4', '#7d93d6'];
+    const P = i => { const a = (-90 + i * 72) * Math.PI / 180; return [cx + R * Math.cos(a), cy + R * Math.sin(a)]; };
+    const f = n => n.toFixed(1);
+    let s = `<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="rgba(242,239,233,.7)"/></marker>
+      <marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#c9553f"/></marker></defs>`;
+    const short = (a, b, k) => { const dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy);
+      return [[a[0] + dx * k / L, a[1] + dy * k / L], [b[0] - dx * k / L, b[1] - dy * k / L]]; };
+    for (let i = 0; i < 5; i++){                         // generating: around the circle
+      const [a, b] = short(P(i), P((i + 1) % 5), 34);
+      s += `<path d="M${f(a[0])},${f(a[1])} A${R},${R} 0 0,1 ${f(b[0])},${f(b[1])}" fill="none" stroke="rgba(242,239,233,.55)" stroke-width="1.6" marker-end="url(#arr)"/>`;
+    }
+    for (let i = 0; i < 5; i++){                         // controlling: across the star
+      const [a, b] = short(P(i), P((i + 2) % 5), 34);
+      s += `<line x1="${f(a[0])}" y1="${f(a[1])}" x2="${f(b[0])}" y2="${f(b[1])}" stroke="#c9553f" stroke-width="1.3" stroke-dasharray="5 4" marker-end="url(#arr2)"/>`;
+    }
+    ['Wood', 'Fire', 'Earth', 'Metal', 'Water'].forEach((n, i) => {
+      const [x, y] = P(i);
+      s += `<circle cx="${f(x)}" cy="${f(y)}" r="27" fill="#16161a" stroke="${COL[i]}" stroke-width="2"/>
+        <text x="${f(x)}" y="${f(y)}" fill="${COL[i]}" font-size="13" text-anchor="middle" dominant-baseline="central" font-family="var(--sans)">${n}</text>`;
     });
-    el.addEventListener('change', saveUrl);
-  });
-  /* ---------- transits ---------- */
-  // state.when is null for "now", so a shared link shows the sky when it is opened
-  const localValue = d => new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
-  function renderTransits(){
-    const T = window.Transits, when = state.when || new Date(), sky = T.sky(when);
-    const natal = state.chart && state.over ? state.chart : null;
-    $('trWhen').value = localValue(when);
-    $('trNote').textContent = `${when.toLocaleString('en-GB', {day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit'})}, in your device's time zone.` +
-      (natal ? ' Your birth chart is inside; the sky is outside.' + (natal.timeKnown ? '' : ' Without a birth time there are no houses or angles, and your Moon may be up to about 6° off.') : '');
-    sky.aspects = C.aspects(sky.points, state.orbs.transits);
-    const asp = natal ? T.toNatal(sky, natal, state.orbs.transits) : sky.aspects.slice().sort((x, y) => x.orb - y.orb);
-    drawWheel(natal || sky, $('trWheel'), natal ? {sky, aspects: asp} : null);
-    showOrb('transits', asp.length);
-    $('trLegend').innerHTML = document.querySelector('#view-tropical .legend').innerHTML;
-    const cusps = natal && natal.houses && natal.houses.cusps;
-    $('trSky').innerHTML = `<thead><tr><th>Planet</th><th>Sign</th><th>Position</th>${cusps ? '<th>House</th>' : ''}</tr></thead><tbody>` + sky.points.map(p => {
-      const pos = C.fmtPos(p.lon);
-      return `<tr><td><span class="g">${p.glyph + VS}</span> ${p.name}</td><td>${signLink(pos.sign)}</td>
-        <td class="num">${pos.text}${p.retro ? '<span class="rx" title="Retrograde">℞</span>' : ''}</td>${cusps ? `<td class="num">${T.houseOf(p.lon, cusps)}</td>` : ''}</tr>`;
-    }).join('') + '</tbody>';
-    $('trAspTitle').textContent = natal ? 'Transits to your chart' : 'Aspects in the sky';
-    $('trAsp').innerHTML = `<thead><tr><th>${natal ? 'Transiting' : 'Planet'}</th><th>Aspect</th><th>${natal ? 'Your' : 'Planet'}</th><th>Orb</th></tr></thead><tbody>` +
-      (asp.map(x => `<tr><td>${x.a.name}</td><td class="k-${x.aspect.key}"><span class="g">${x.aspect.glyph + VS}</span> ${x.aspect.name}</td><td>${x.b.name}</td>
-        <td class="num">${C.fmtDeg(x.orb)}${natal ? `<span class="tr-dir">${x.applying ? 'applying' : 'separating'}</span>` : ''}</td></tr>`).join('') || '<tr><td colspan="4">No close aspects</td></tr>') + '</tbody>';
-  }
-  function openSky(){
-    $('results').hidden = false;
-    if (!state.chart){ $('results').classList.add('sky-only'); $('trOver').checked = false; }
-    renderTransits(); showView('transits');
-  }
-  $('skyNow').addEventListener('click', () => { state.when = null; openSky(); saveUrl(); $('view-transits').scrollIntoView({block: 'start'}); });
-  $('trNow').addEventListener('click', () => { state.when = null; renderTransits(); saveUrl(); });
-  $('trWhen').addEventListener('change', e => {
-    const d = new Date(e.target.value), y = d.getFullYear();
-    if (!(y >= 1800 && y <= 2199)) return;      // cleared, or outside the supported years
-    state.when = d; renderTransits(); saveUrl();
-  });
-  $('trOver').addEventListener('change', e => {
-    state.over = e.target.checked;
-    if (state.over && !state.chart){            // no chart yet: try the details in the form
-      if (!calculate(true)){ e.target.checked = false; $('trNote').textContent = 'Enter your birth details in the form above first. ' + $('error').textContent; }
-      return;
-    }
-    renderTransits(); saveUrl();
-  });
-  /* ---------- synastry: this chart inside, the second person's outside ---------- */
-  function compare(){
-    const inp = readInputs('s-');
-    $('s-error').textContent = inp.error || '';
-    if (inp.error) return false;
-    const {utc} = C.localToUtc(inp.y, inp.mo, inp.d, inp.h, inp.mi, inp.tz);
-    const one = state.chart, two = C.compute({utc, lat: inp.lat, lon: inp.lon, houseSystem: inp.hs, timeKnown: inp.timeKnown});
-    const n1 = state.inp.name || 'You', n2 = inp.name || 'Them', asp = window.Transits.synastry(one, two, state.orbs.synastry);
-    state.other = inp;
-    $('s-results').hidden = false; $('s-clear').hidden = false; sFold(true);
-    $('s-note').textContent = `${n1} inside, ${n2} outside in gold.` + (one.timeKnown && two.timeKnown ? '' : ' Where a birth time is unknown there are no houses or angles, and that Moon may be up to about 6° off.');
-    drawWheel(one, $('s-wheel'), {sky: two, aspects: asp, label: n2});
-    showOrb('synastry', asp.length);
-    $('s-legend').innerHTML = document.querySelector('#view-tropical .legend').innerHTML;
-    $('s-asp').innerHTML = `<thead><tr><th>${esc(n1)}</th><th>Aspect</th><th>${esc(n2)}</th><th>Orb</th></tr></thead><tbody>` + (asp.map(x => `<tr><td>${x.a.name}</td>
-      <td class="k-${x.aspect.key}"><span class="g">${x.aspect.glyph + VS}</span> ${x.aspect.name}</td><td>${x.b.name}</td><td class="num">${C.fmtDeg(x.orb)}</td></tr>`).join('') || '<tr><td colspan="4">No close aspects</td></tr>') + '</tbody>';
-    // each person's planets, and the house of the other's chart they fall in
-    const placed = (name, chart, otherName, other) => `<div class="tbl"><h4>${esc(name)}</h4><table><thead><tr><th>Planet</th><th>Sign</th><th>Position</th>${other.houses ? `<th>House (${esc(otherName)})</th>` : ''}</tr></thead><tbody>` +
-      chart.points.map(p => { const pos = C.fmtPos(p.lon); return `<tr><td><span class="g">${p.angle ? '' : p.glyph + VS}</span> ${p.name}</td><td>${signLink(pos.sign)}</td><td class="num">${pos.text}</td>
-        ${other.houses ? `<td class="num">${window.Transits.houseOf(p.lon, other.houses.cusps)}</td>` : ''}</tr>`; }).join('') + '</tbody></table></div>';
-    $('s-houses').innerHTML = placed(n1, one, n2, two) + placed(n2, two, n1, one);
-    return true;
-  }
-  $('s-form').addEventListener('submit', e => { e.preventDefault(); if (compare()) saveUrl(); });
-  // the second person's form folds into "Change Synastry" once the charts are compared
-  function sFold(on){ $('s-form').hidden = on; $('s-intro').hidden = on; $('s-bar').hidden = !on; }
-  $('s-change').addEventListener('click', () => { sFold(false); $('s-date').focus(); });
-  $('s-clear').addEventListener('click', () => {
-    state.other = null; $('s-form').reset(); $('s-time').disabled = false; $('s-placeInfo').textContent = '';
-    $('s-results').hidden = true; $('s-clear').hidden = true; sFold(false); saveUrl();
-  });
-  // the Enneagram type is chosen, not calculated, so it can change without recalculating
-  const EV = window.EnneagramView;
-  const addOptions = (sel, pairs) => pairs.forEach(([v, t]) => sel.add(new Option(t, v)));
-  addOptions($('ennInstinct'), Object.entries(EV.INSTINCTS));
-  addOptions($('ennType'), [1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => [n, n]));
-  function fillWings(){               // only the type's two neighbours can be its wing
-    const type = +$('ennType').value, sel = $('ennWing');
-    sel.length = 1;                   // a new type starts with no wing chosen
-    if (type) addOptions(sel, window.Enneagram.wings(type).map(w => [w, `${type}w${w}`]));
-    sel.disabled = !type;
-  }
-  function enneagram(){               // null until a type is chosen
-    const type = +$('ennType').value;
-    return type ? {type, wing: +$('ennWing').value || null, instinct: $('ennInstinct').value || null} : null;
-  }
-  const renderEnneagram = () => EV.render($('view-enneagram'), enneagram());
-  $('ennType').addEventListener('change', fillWings);
-  ['ennInstinct', 'ennType', 'ennWing'].forEach(id => $(id).addEventListener('change', () => { renderEnneagram(); saveUrl(); }));
-  // Human Design depends on the time of birth, so without one there is no chart to show
-  function renderHumanDesign(){
-    const el = $('view-humandesign');
-    if (!state.inp.timeKnown){
-      el.innerHTML = `<div class="pending"><h3>Needs a birth time</h3>
-        <p class="dim">A Human Design chart can change within hours, so it can't be drawn without a time of birth.</p></div>`;
-      return;
-    }
-    const r = window.HumanDesign.compute(state.utc);
-    const when = r.design.toLocaleString('en-GB', {day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit', timeZone: 'UTC'});
-    el.innerHTML = `<p class="view-note">Design moment, when the Sun was 88° earlier: ${when} UTC</p><div class="hd-view"></div>
-      <p class="note"><a href="syntheses.html#human-design">Learn the fundamentals of Human Design</a></p>`;
-    window.HumanDesignView.render(el.querySelector('.hd-view'), r);
-  }
-  function renderBazi(){
-    const {inp, utc, offset} = state;
-    const b = window.Bazi.compute({utc, offsetMin: offset, lon: inp.lon, timeKnown: inp.timeKnown,
-      trueSolar: state.trueSolar, ziAt23: state.ziAt23, sex: state.sex});
-    window.AstroViews.renderBazi($('view-bazi'), b, {timeKnown: inp.timeKnown, trueSolar: state.trueSolar, ziAt23: state.ziAt23, sex: state.sex});
-  }
-  $('view-bazi').addEventListener('change', e => {
-    const o = e.target.dataset.opt;
-    if (o === 'sex') state.sex = e.target.value;
-    else if (o === 'trueSolar') state.trueSolar = e.target.checked;
-    else if (o === 'zi') state.ziAt23 = e.target.value === '23';
-    else return;
-    renderBazi(); saveUrl();
-  });
-  function saveUrl(){
-    const inp = state.inp, sky = q => { if (state.view === 'transits' && state.when) q.set('tr', state.when.toISOString().slice(0, 16));
-      Object.entries(state.orbs).forEach(([k, v]) => { if (v !== ORB_DEFAULT[k]) q.set('orb-' + k, v); }); return q; };
-    if (!inp){
-      if (state.view === 'transits') history.replaceState(null, '', '?' + sky(new URLSearchParams({view: 'transits'})) + '#chart');
-      return;
-    }
-    const q = new URLSearchParams({d: inp.date, t: inp.timeKnown ? inp.time : 'unknown', lat: inp.lat, lon: inp.lon, tz: inp.tz, p: inp.label, hs: inp.hs});
-    if (inp.name) q.set('n', inp.name);
-    if (enneagram()) q.set('e', EV.format(enneagram()));
-    if (state.view !== 'tropical') q.set('view', state.view);
-    if (state.sex) q.set('sex', state.sex);
-    if (!state.trueSolar) q.set('tst', '0');
-    if (!state.ziAt23) q.set('zi', '0');
-    if (!state.over) q.set('over', '0');
-    sky(q);
-    const o = state.other;
-    if (o) Object.entries({d2: o.date, t2: o.timeKnown ? o.time : 'unknown', lat2: o.lat, lon2: o.lon, tz2: o.tz, p2: o.label, n2: o.name}).forEach(([k, v]) => { if (v !== '') q.set(k, v); });
-    history.replaceState(null, '', '?' + q + '#chart');
-  }
-  $('copyLink').addEventListener('click', async () => {
-    try { await navigator.clipboard.writeText(location.href); $('copyLink').textContent = 'Link copied'; }
-    catch { $('copyLink').textContent = 'Copy the address bar'; }
-    setTimeout(() => { $('copyLink').textContent = 'Copy link to chart'; }, 2000);
-  });
+    $('wuxingSvg').innerHTML = s;
+  })();
 
-  /* ---------- render ---------- */
-  const signLink = (s, extra = '') => `<a href="astrology-basics.html#sign-${C.SIGNS[s].toLowerCase()}" class="${ELEM_CLASS[s % 4]}"><span class="g">${SIGN_GLYPHS[s]}</span> ${C.SIGNS[s]}${extra}</a>`;
-  const ord = n => n + ({1: 'st', 2: 'nd', 3: 'rd'}[n] || 'th');
-  const HS_NAMES = {placidus:'Placidus', koch:'Koch', whole:'Whole Sign', equal:'Equal', porphyry:'Porphyry'};
-
-  function render(chart, inp, offset){
-    $('results').hidden = false;
-    const off = `UTC${offset >= 0 ? '+' : '−'}${String(Math.floor(Math.abs(offset) / 60)).padStart(2, '0')}:${String(Math.abs(offset) % 60).padStart(2, '0')}`;
-    const dateStr = new Date(Date.UTC(inp.y, inp.mo - 1, inp.d)).toLocaleDateString('en-GB', {day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC'});
-    $('summary').innerHTML = `<h3>${inp.name ? esc(inp.name) : 'Your chart'}</h3>
-      <p>${dateStr}, ${inp.timeKnown ? inp.time + ' (' + off + ')' : 'time unknown'} · ${esc(inp.label)}</p>
-      <p>${fmtLat(inp.lat)}, ${fmtLon(inp.lon)}${chart.houses ? ' · ' + HS_NAMES[chart.houses.system] + ' houses' : ''}</p>`;
-
-    const get = k => chart.points.find(p => p.key === k);
-    const sun = get('sun'), moon = get('moon'), asc = get('asc');
-    const kw = s => SIGN_TEXT[s].kw.split(', ').slice(0, 2).join(', ');
-    $('big3').innerHTML = [['Sun', sun], ['Moon', moon], ['Rising', asc]].map(([label, p]) => p
-      ? `<div><b>${label}</b>${signLink(p.sign.index)}<span>${C.fmtPos(p.lon).text} · ${kw(p.sign.index)}</span></div>`
-      : `<div><b>${label}</b><a>Unknown</a><span>Needs a birth time</span></div>`).join('');
-
-    const notes = [];
-    if (!chart.timeKnown) notes.push('Without a birth time the chart is cast for noon, so houses and angles are left out and the Moon may be up to about 6° off.');
-    if (chart.houses?.note) notes.push(chart.houses.note);
-    $('chartNote').textContent = notes.join(' ');
-
-    // planets table
-    const bodies = chart.points.filter(p => !p.angle);
-    $('planets').innerHTML = `<thead><tr><th>Planet</th><th>Sign</th><th>Position</th>${chart.houses ? '<th>House</th>' : ''}</tr></thead><tbody>` +
-      chart.points.map(p => {
-        const pos = C.fmtPos(p.lon);
-        return `<tr><td><span class="g">${p.angle ? '' : p.glyph + VS}</span> ${p.name}</td><td>${signLink(pos.sign)}</td>
-          <td class="num">${pos.text}${p.retro ? '<span class="rx" title="Retrograde">℞</span>' : ''}</td>
-          ${chart.houses ? `<td class="num">${p.house || ''}</td>` : ''}</tr>`;
-      }).join('') + '</tbody>';
-
-    // houses table
-    $('housesBox').hidden = !chart.houses;
-    if (chart.houses) $('houses').innerHTML = '<thead><tr><th>House</th><th>Sign</th><th>Cusp</th></tr></thead><tbody>' +
-      chart.houses.cusps.map((c, i) => { const pos = C.fmtPos(c); return `<tr><td>${ord(i + 1)}${i === 0 ? ' (AC)' : i === 9 && chart.houses.system !== 'whole' && chart.houses.system !== 'equal' ? ' (MC)' : ''}</td><td>${signLink(pos.sign)}</td><td class="num">${pos.text}</td></tr>`; }).join('') + '</tbody>';
-
-    // elements & modes: Sun to Pluto, plus the Ascendant when known
-    const counted = bodies.filter(p => !['node', 'lilith', 'chiron'].includes(p.key)).concat(asc ? [asc] : []);
-    const tally = (arr, f) => arr.map(x => [x, counted.filter(p => f(p) === x)]);
-    const bar = (label, list, cls, max) => `<span class="${cls}">${label}</span><span class="bar"><i style="width:${list.length / max * 100}%;background:${cls ? 'var(--' + cls + ')' : 'var(--accent)'}"></i></span>
-      <span title="${list.map(p => p.name).join(', ')}">${list.length}</span>`;
-    $('balance').innerHTML = '<h5>Elements</h5>' + tally(C.ELEMENTS, p => p.sign.element).map(([e, l]) => bar(e, l, e.toLowerCase(), counted.length)).join('') +
-      '<h5>Modes</h5>' + tally(C.MODES, p => p.sign.mode).map(([m, l]) => bar(m, l, '', counted.length)).join('');
-
-    // aspect grid (lower triangle)
-    const pts = chart.points;
-    const find = (a, b) => chart.aspects.find(x => (x.a === a && x.b === b) || (x.a === b && x.b === a));
-    let g = '<tbody>';
-    pts.forEach((row, i) => {
-      g += '<tr>';
-      for (let j = 0; j < i; j++){
-        const x = find(row, pts[j]);
-        g += x ? `<td class="k-${x.aspect.key}" title="${row.name} ${x.aspect.name.toLowerCase()} ${pts[j].name}, orb ${C.fmtDeg(x.orb)}"><span class="g">${x.aspect.glyph}${VS}</span><small>${C.fmtDeg(x.orb).replace(/′$/, '')}</small></td>` : '<td></td>';
-      }
-      g += `<th title="${row.name}"><span class="g">${row.angle ? '' : row.glyph + VS}</span>${row.angle ? row.glyph : ''}</th></tr>`;
-    });
-    $('aspectGrid').innerHTML = g + '</tbody>';
-
-    showOrb('birth', chart.aspects.length);
-    drawWheel(chart);
-  }
-
-  /* ---------- wheel ---------- */
-  // over = {sky, aspects} draws transiting planets in a ring outside the chart, with their aspects to it
-  function drawWheel(chart, svg = $('wheel'), over = null){
-    const c = 320;
-    svg.setAttribute('viewBox', over ? '-80 -80 800 800' : '-40 -40 720 720');
-    const R = {out: 300, zod: 256, glyph: 228, deg: 205, num: 156, asp: 140};
-    const ref = chart.angles ? chart.angles.asc : 0;        // Ascendant on the left
-    const ang = lon => (180 + lon - ref) * Math.PI / 180;
-    const pt = (r, lon) => [c + r * Math.cos(ang(lon)), c - r * Math.sin(ang(lon))];
-    const f = n => n.toFixed(2);
-    const line = (r1, r2, lon, attrs) => { const [x1, y1] = pt(r1, lon), [x2, y2] = pt(r2, lon); return `<line x1="${f(x1)}" y1="${f(y1)}" x2="${f(x2)}" y2="${f(y2)}" ${attrs}/>`; };
-    const elemColor = ['var(--fire)', 'var(--earth)', 'var(--air)', 'var(--water)'];
-    let s = '';
-
-    // zodiac band
-    for (let i = 0; i < 12; i++){
-      const a0 = i * 30, a1 = a0 + 30;
-      const [x0, y0] = pt(R.out, a0), [x1, y1] = pt(R.out, a1), [x2, y2] = pt(R.zod, a1), [x3, y3] = pt(R.zod, a0);
-      s += `<path d="M${f(x0)},${f(y0)} A${R.out},${R.out} 0 0,0 ${f(x1)},${f(y1)} L${f(x2)},${f(y2)} A${R.zod},${R.zod} 0 0,1 ${f(x3)},${f(y3)} Z"
-        fill="${elemColor[i % 4]}" fill-opacity=".12" stroke="rgba(242,239,233,.25)"/>`;
-      const [gx, gy] = pt((R.out + R.zod) / 2, a0 + 15);
-      s += `<text class="gl" x="${f(gx)}" y="${f(gy)}" font-size="24" fill="${elemColor[i % 4]}" text-anchor="middle" dominant-baseline="central">${SIGN_GLYPHS[i]}</text>`;
-    }
-    for (let d = 0; d < 360; d++){
-      const len = d % 10 === 0 ? 9 : d % 5 === 0 ? 6 : 3;
-      s += line(R.zod, R.zod - len, d, 'stroke="rgba(242,239,233,.35)" stroke-width="1"');
-    }
-    s += `<circle cx="${c}" cy="${c}" r="${R.zod - 10}" fill="none" stroke="rgba(242,239,233,.14)"/>`;
-    s += `<circle cx="${c}" cy="${c}" r="${R.asp}" fill="rgba(10,10,11,.6)" stroke="rgba(242,239,233,.3)"/>`;
-
-    // houses
-    if (chart.houses){
-      const cusps = chart.houses.cusps;
-      cusps.forEach((cu, i) => {
-        const axis = i % 3 === 0;
-        s += line(R.asp, R.zod - 10, cu, `stroke="${axis ? 'var(--paper)' : 'rgba(242,239,233,.3)'}" stroke-width="${axis ? 1.4 : 1}"`);
-        const next = cusps[(i + 1) % 12], mid = cu + C.norm(next - cu) / 2;
-        const [tx, ty] = pt(R.num, mid);
-        s += `<text x="${f(tx)}" y="${f(ty)}" font-size="12" fill="rgba(242,239,233,.55)" text-anchor="middle" dominant-baseline="central">${i + 1}</text>`;
-      });
-      const a = chart.angles;
-      [['AC', a.asc], ['DC', a.dsc], ['MC', a.mc], ['IC', a.ic]].forEach(([lbl, lon]) => {
-        const reach = over ? 58 : 14;
-        s += line(R.out, R.out + reach, lon, `stroke="var(--accent)" stroke-width="${over ? 1 : 1.6}" ${over ? 'stroke-opacity=".5"' : ''}`);
-        const [tx, ty] = pt(R.out + reach + 12, lon);
-        s += `<text x="${f(tx)}" y="${f(ty)}" font-size="13" font-weight="600" fill="var(--accent)" text-anchor="middle" dominant-baseline="central">${lbl}</text>`;
-      });
-      if (a.vx != null && !over) {                        // the Vertex: a short tick and its label, lighter than the four angles
-        s += line(R.out, R.out + 8, a.vx, 'stroke="var(--accent)" stroke-width="1" stroke-opacity=".7"');
-        const [tx, ty] = pt(R.out + 20, a.vx);
-        s += `<text x="${f(tx)}" y="${f(ty)}" font-size="11" fill="var(--accent)" fill-opacity=".8" text-anchor="middle" dominant-baseline="central">Vx</text>`;
-      }
-    }
-
-    // aspects
-    (over ? over.aspects : chart.aspects).forEach(x => {
-      if (x.aspect.kind === 'neutral') return;
-      const [x1, y1] = pt(R.asp, x.a.lon), [x2, y2] = pt(R.asp, x.b.lon);
-      s += `<line x1="${f(x1)}" y1="${f(y1)}" x2="${f(x2)}" y2="${f(y2)}" stroke="var(--${x.aspect.key})" stroke-width="${x.orb < 2 ? 1.6 : 1}"
-        stroke-opacity="${(0.9 - x.orb / 12).toFixed(2)}" ${x.aspect.kind === 'minor' ? 'stroke-dasharray="4 3"' : ''}><title>${x.a.name} ${x.aspect.name.toLowerCase()} ${x.b.name}</title></line>`;
-    });
-
-    // planets, spread apart where they crowd together
-    const spread = (points, MIN, angles = false) => {
-      const bodies = points.filter(p => angles || !p.angle).map(p => ({p, d: p.lon}));
-      for (let iter = 0; iter < 80; iter++){
-        bodies.sort((a, b) => C.norm(a.d - ref) - C.norm(b.d - ref));
-        let moved = false;
-        for (let i = 0; i < bodies.length; i++){
-          const a = bodies[i], b = bodies[(i + 1) % bodies.length];
-          const gap = C.norm(b.d - a.d);
-          if (gap < MIN){ const push = (MIN - gap) / 2 + 0.01; a.d = C.norm(a.d - push); b.d = C.norm(b.d + push); moved = true; }
-        }
-        if (!moved) break;
-      }
-      return bodies;
-    };
-    const bodies = spread(chart.points, 9.5);
-    bodies.forEach(({p, d}) => {
-      const col = elemColor[p.sign.index % 4];
-      s += line(R.zod - 10, R.zod - 18, p.lon, `stroke="${col}" stroke-width="2"`);
-      const [ax, ay] = pt(R.zod - 18, p.lon), [bx, by] = pt(R.glyph + 15, d);
-      s += `<line x1="${f(ax)}" y1="${f(ay)}" x2="${f(bx)}" y2="${f(by)}" stroke="rgba(242,239,233,.25)"/>`;
-      // degree, minutes and retrograde mark stack inward under the glyph so labels never collide
-      const pos = C.fmtPos(p.lon), [deg, min] = pos.text.split('°');
-      const t = (r, size, fill, txt, cls = '') => { const [x, y] = pt(r, d);
-        return `<text ${cls} x="${f(x)}" y="${f(y)}" font-size="${size}" fill="${fill}" text-anchor="middle" dominant-baseline="central">${txt}</text>`; };
-      s += `<g><title>${p.name} ${pos.text} ${C.SIGNS[pos.sign]}${p.retro ? ' (retrograde)' : ''}</title>` +
-        t(R.glyph, 22, 'var(--paper)', p.glyph + VS, 'class="gl"') +
-        t(R.deg, 12, 'rgba(242,239,233,.8)', deg + '°') +
-        t(R.deg - 14, 10, 'rgba(242,239,233,.55)', min) +
-        (p.retro ? t(R.deg - 27, 10, 'var(--fire)', '℞') : '') + '</g>';
-    });
-    if (over){
-      s += `<circle cx="${c}" cy="${c}" r="${R.out + 58}" fill="none" stroke="rgba(242,239,233,.14)"/>`;
-      spread(over.sky.points, 7.5, true).forEach(({p, d}) => {
-        const pos = C.fmtPos(p.lon), [gx, gy] = pt(R.out + 24, d), [dx, dy] = pt(R.out + 45, d);
-        s += line(R.out, R.out + 8, p.lon, 'stroke="var(--accent)" stroke-width="2"');
-        s += `<g><title>${over.label ? esc(over.label) + ':' : 'Transiting'} ${p.name} ${pos.text} ${C.SIGNS[pos.sign]}${p.retro ? ' (retrograde)' : ''}</title>
-          <text ${p.angle ? 'font-weight="600"' : 'class="gl"'} x="${f(gx)}" y="${f(gy)}" font-size="${p.angle ? 12 : 20}" fill="var(--accent)" text-anchor="middle" dominant-baseline="central">${p.angle ? p.glyph : p.glyph + VS}</text>
-          <text x="${f(dx)}" y="${f(dy)}" font-size="11" fill="rgba(242,239,233,.7)" text-anchor="middle" dominant-baseline="central">${pos.text.split('°')[0]}°${p.retro ? '℞' : ''}</text></g>`;
-      });
-    }
-    svg.innerHTML = s;
-  }
-
-  /* ---------- restore a shared chart from the URL ---------- */
-  const q = new URLSearchParams(location.search);
-  if (q.get('view')) state.view = q.get('view');        // a link can choose the tab without carrying a chart
-  if (q.get('tr') && !isNaN(new Date(q.get('tr') + 'Z'))) state.when = new Date(q.get('tr') + 'Z');
-  state.over = q.get('over') !== '0';
-  Object.keys(state.orbs).forEach(k => { const v = parseFloat(q.get('orb-' + k)); if (v >= .5 && v <= 10) state.orbs[k] = v; });
-  const enn = EV.parse(q.get('e') || '');
-  if (enn){
-    $('ennInstinct').value = enn.instinct || ''; $('ennType').value = enn.type || '';
-    fillWings(); $('ennWing').value = enn.wing || '';
-  }
-  if (q.get('d')){
-    $('date').value = q.get('d');
-    if (q.get('t') === 'unknown'){ $('noTime').checked = true; $('time').disabled = true; } else if (q.get('t')) $('time').value = q.get('t');
-    if (q.get('n')) $('name').value = q.get('n');
-    if (q.get('hs')) $('hs').value = q.get('hs');
-    if (q.get('sex') === 'm' || q.get('sex') === 'f') state.sex = q.get('sex');
-    state.trueSolar = q.get('tst') !== '0';
-    state.ziAt23 = q.get('zi') !== '0';
-    const lat = parseFloat(q.get('lat')), lon = parseFloat(q.get('lon')), tz = q.get('tz');
-    if (isFinite(lat) && isFinite(lon) && tz) setPlace({label: q.get('p') || `${fmtLat(lat)}, ${fmtLon(lon)}`, lat, lon, tz});
-    if (q.get('d2')){
-      $('s-date').value = q.get('d2'); $('s-name').value = q.get('n2') || '';
-      if (q.get('t2') === 'unknown'){ $('s-noTime').checked = true; $('s-time').disabled = true; } else if (q.get('t2')) $('s-time').value = q.get('t2');
-      const la = parseFloat(q.get('lat2')), lo = parseFloat(q.get('lon2'));
-      if (isFinite(la) && isFinite(lo) && q.get('tz2')) setOtherPlace({label: q.get('p2') || `${fmtLat(la)}, ${fmtLon(lo)}`, lat: la, lon: lo, tz: q.get('tz2')});
-      state.other = true;                      // calculate() draws the comparison
-    }
-    if (calculate(false)) fold(true);
-    if (state.other === true) state.other = null;         // the second person's details couldn't be read
-  } else if (state.view === 'transits') openSky();
+  // coming from a chart: the back link returns to that same chart
+  try {
+    const ref = new URL(document.referrer);
+    if (/\/astrology\.html$/.test(ref.pathname) && ref.search) document.querySelector('.back a').href = ref.pathname.split('/').pop() + ref.search + '#chart';
+  } catch {}
 })();
 </script>
+<script src="body/fw-tabs.js"></script>
 </body>
 </html>
