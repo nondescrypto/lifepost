@@ -9,6 +9,18 @@
 <link rel="stylesheet" href="body/fw.css?v=7">
 <script src="../infra/nav.js?v=59" defer></script>
 <style>
+  /* treatments: the pancha karma figures share the seats figure's look */
+  .treat .body.fade{stroke:url(#tv-fade)}.treat .body.low{stroke:url(#tv-low);opacity:1}
+  .treat .fl{fill:none;stroke:var(--accent);stroke-width:1.5;stroke-linecap:round}.treat .fl.in{stroke-width:1.2}
+  .treat .pr{fill:none;stroke:var(--accent);stroke-width:1.6;stroke-dasharray:1.5 3.5;stroke-linecap:round}
+  .treat .pt{fill:var(--accent);font-size:11px;text-anchor:middle}
+  .treat .bag{fill:var(--panel);stroke:var(--accent);stroke-width:1.4;stroke-linejoin:round}
+  .treat .bag-in{fill:none;stroke:var(--accent);stroke-width:.9;opacity:.7}
+  .treat .hose{fill:none;stroke:var(--accent);stroke-width:3;stroke-linecap:round}
+  .treat .level,.treat .lead{stroke:var(--paper);stroke-width:1;opacity:.5}.treat .level{stroke-dasharray:6 5}
+  .treat .ps{text-anchor:middle}.treat .ps.start{text-anchor:start}
+  .treat.pair{display:grid;grid-template-columns:1fr 1.3fr;gap:24px;align-items:center;max-width:640px}
+  @media (max-width:560px){.treat.pair{grid-template-columns:1fr}}
   /* the other readings: tongue, face, lips, nails, eyes */
   .dx-fig{max-width:420px;margin:8px auto 28px}
   .dx-fig.face{max-width:620px}.dx-fig.lips{max-width:620px}
@@ -460,6 +472,7 @@
     <div class="subtabs" role="tablist" aria-label="Ayurveda">
       <button type="button" role="tab" data-sub="prana-principles" aria-controls="prana-principles">Principles</button>
       <button type="button" role="tab" data-sub="prana-diagnosis" aria-controls="prana-diagnosis">Diagnosis</button>
+      <button type="button" role="tab" data-sub="prana-treatment" aria-controls="prana-treatment">Treatment</button>
     </div>
     <div class="subpanel" id="prana-principles" role="tabpanel">
       <div class="subtabs inner" role="tablist" aria-label="Principles">
@@ -1020,6 +1033,151 @@
         </svg>
       </figure>
       <p class="pk-note">These are traditional readings, not a medical test. Red or very dark urine, or any lasting change, is a reason to see a doctor.</p>
+      </div>
+    </div>
+    <div class="subpanel" id="prana-treatment" role="tabpanel" hidden>
+      <div class="subtabs inner" role="tablist" aria-label="Treatment">
+        <button type="button" role="tab" data-sub="prana-tx-pancha-karma" aria-controls="prana-tx-pancha-karma">Pancha Karma</button>
+        <button type="button" role="tab" data-sub="prana-tx-vaman" aria-controls="prana-tx-vaman">Vaman</button>
+        <button type="button" role="tab" data-sub="prana-tx-virechan" aria-controls="prana-tx-virechan">Virechan</button>
+        <button type="button" role="tab" data-sub="prana-tx-basti" aria-controls="prana-tx-basti">Basti</button>
+        <button type="button" role="tab" data-sub="prana-tx-nasya" aria-controls="prana-tx-nasya">Nasya</button>
+      </div>
+      <div class="subpanel" id="prana-tx-pancha-karma" role="tabpanel">
+      <h2 class="part" id="prana-pancha-karma">Pancha karma</h2>
+      <p class="part-lede">Some troubles call for the body to be cleared out: mucus in the chest, bile in the intestines, kapha in the stomach, gas held in the large intestine. For these Ayurveda uses <em>pancha karma</em>, "the five actions". They cleanse the body, and the mind and emotions with it.</p>
+      <div class="scroll"><table class="dx-table">
+        <thead><tr><th>Action</th><th>What it is</th><th>What it does</th></tr></thead>
+        <tbody>
+          <tr><td>Vaman</td><td>Therapeutic vomiting</td><td>Clears kapha, through the upper pathways</td></tr>
+          <tr><td>Virechan</td><td>Purgatives and laxatives</td><td>Clears pitta, through the lower pathways</td></tr>
+          <tr><td>Basti</td><td>Medicated enemas</td><td>Calms vata, in the colon</td></tr>
+          <tr><td>Nasya</td><td>Medicine through the nose</td><td>Reaches the head, the brain and consciousness</td></tr>
+          <tr><td>Rakta moksha</td><td>Purifying the blood</td><td>Clears toxins carried in the blood</td></tr>
+        </tbody></table></div>
+      <p class="part-lede">These are Lad's accounts of treatments given under a practitioner's care. They are set out here to be understood, not followed at home.</p>
+      </div>
+      <div class="subpanel" id="prana-tx-vaman" role="tabpanel" hidden>
+      <h2 class="part" id="prana-vaman">Vaman, the emesis therapy</h2>
+      <p class="part-lede">Elimination through the upper pathways. When congestion in the lungs brings attack after attack of bronchitis, cough, cold or asthma, vaman clears the excess kapha that makes the mucus. Once the mucus is out, relief is immediate: congestion, wheezing and breathlessness go, and the sinuses clear.</p>
+      <figure class="seats treat">
+          <svg viewBox="150 0 400 372" role="img" aria-labelledby="tv-t">
+            <title id="tv-t">Vaman, the emesis therapy. A figure, head in profile, with prana in the head. Arrows rise from the stomach up the gullet, and from the lungs up the airways, and kapha leaves by the mouth.</title>
+            <defs><marker id="tv-a" viewBox="0 0 12 10" refX="10" refY="5" markerWidth="8" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L12,5 L0,10 L3,5 Z"/></marker><linearGradient id="tv-fade" gradientUnits="userSpaceOnUse" x1="0" y1="236" x2="0" y2="296"><stop class="fade-a" offset="0"/><stop class="fade-b" offset="1"/></linearGradient><linearGradient id="tv-low" gradientUnits="userSpaceOnUse" x1="0" y1="320" x2="0" y2="372"><stop class="fade-a" offset="0"/><stop class="fade-b" offset="1"/></linearGradient></defs>
+            <path class="body" d="M318.0,152.0 C290.0,136.0 282.0,96.0 292.0,70.0 C304.0,44.0 344.0,32.0 370.0,44.0 C384.0,52.0 389.0,70.0 387.0,84.0 C387.0,88.0 390.0,90.0 389.0,93.0 L398.0,113.0 C401.0,118.0 397.0,121.0 391.0,121.0 C390.0,124.0 391.0,126.0 393.0,128.0 C394.0,130.0 390.0,131.0 389.0,132.0 C393.0,133.0 393.0,137.0 390.0,139.0 C391.0,144.0 387.0,149.0 380.0,150.0 C370.0,151.0 362.0,152.0 360.0,160.0 L360.0,174.0"/><path class="body" d="M318.0,152.0 C316.0,158.0 316.0,166.0 316.0,174.0"/><path class="body" d="M360.0,174.0 C374.0,184.0 410.0,184.0 438.0,194.0 C452.0,200.0 458.0,214.0 456.0,232.0"/><path class="body" d="M316.0,174.0 C302.0,184.0 270.0,184.0 242.0,194.0 C228.0,200.0 222.0,214.0 224.0,232.0"/>
+            <path class="body fade" d="M456.0,232.0 C455.0,256.0 456.0,276.0 457.0,300.0"/><path class="body fade" d="M224.0,232.0 C225.0,256.0 224.0,276.0 223.0,300.0"/>
+            <path class="body low" d="M426.0,236.0 C428.0,270.0 426.0,310.0 425.0,340.0 C424.0,370.0 430.0,400.0 432.0,430.0 L432.0,486.0"/><path class="body low" d="M254.0,236.0 C252.0,270.0 254.0,310.0 255.0,340.0 C256.0,370.0 250.0,400.0 248.0,430.0 L248.0,486.0"/>
+            <path class="body thin" d="M350.0,96.0 C338.0,92.0 334.0,112.0 342.0,122.0 C346.0,126.0 348.0,128.0 352.0,127.0"/>
+    <path class="body thin" d="M368.0,88.0 Q374.0,84.0 380.0,88.0 Q374.0,90.0 368.0,88.0"/>
+    <path class="body thin" d="M366.0,82.0 Q374.0,78.0 382.0,81.0"/>
+            <circle class="pr" cx="326" cy="74" r="20"/><text class="pt" x="326" y="78">Prana</text>
+            <path class="lung" d="M324.0,206.0 C309.0,198.0 286.0,206.0 278.0,236.0 C272.0,262.0 272.0,282.0 276.0,292.1 L281.8,291.0 L287.5,290.0 L293.2,289.2 L299.0,288.5 L304.8,287.9 L310.5,287.5 L316.2,287.1 L322.0,286.8 C328.0,268.0 328.0,236.0 324.0,206.0"/><path class="lung" d="M358.0,206.0 C372.0,198.0 394.0,206.0 402.0,236.0 C408.0,262.0 408.0,282.0 404.0,292.1 L400.0,291.3 L396.0,290.6 L392.0,289.9 L388.0,289.4 L384.0,288.9 L380.0,288.4 L376.0,288.0 L372.0,287.7 C368.0,282.0 376.0,270.0 366.0,262.0 C358.0,250.0 356.0,230.0 358.0,206.0"/>
+    <path class="drop" d="M308.0,207.5 C311.2,211.4 311.2,215.0 308.0,215.0 C304.8,215.0 304.8,211.4 308.0,207.5 Z"/><path class="drop" d="M291.5,218.5 C294.7,222.4 294.7,226.0 291.5,226.0 C288.3,226.0 288.3,222.4 291.5,218.5 Z"/><path class="drop" d="M302.5,218.5 C305.7,222.4 305.7,226.0 302.5,226.0 C299.3,226.0 299.3,222.4 302.5,218.5 Z"/><path class="drop" d="M313.5,218.5 C316.7,222.4 316.7,226.0 313.5,226.0 C310.3,226.0 310.3,222.4 313.5,218.5 Z"/><path class="drop" d="M286.0,229.5 C289.2,233.4 289.2,237.0 286.0,237.0 C282.8,237.0 282.8,233.4 286.0,229.5 Z"/><path class="drop" d="M297.0,229.5 C300.2,233.4 300.2,237.0 297.0,237.0 C293.8,237.0 293.8,233.4 297.0,229.5 Z"/><path class="drop" d="M308.0,229.5 C311.2,233.4 311.2,237.0 308.0,237.0 C304.8,237.0 304.8,233.4 308.0,229.5 Z"/><path class="drop" d="M291.5,240.5 C294.7,244.4 294.7,248.0 291.5,248.0 C288.3,248.0 288.3,244.4 291.5,240.5 Z"/><path class="drop" d="M286.0,251.5 C289.2,255.4 289.2,259.0 286.0,259.0 C282.8,259.0 282.8,255.4 286.0,251.5 Z"/><path class="drop" d="M297.0,251.5 C300.2,255.4 300.2,259.0 297.0,259.0 C293.8,259.0 293.8,255.4 297.0,251.5 Z"/><path class="drop" d="M319.0,251.5 C322.2,255.4 322.2,259.0 319.0,259.0 C315.8,259.0 315.8,255.4 319.0,251.5 Z"/><path class="drop" d="M280.5,262.5 C283.7,266.4 283.7,270.0 280.5,270.0 C277.3,270.0 277.3,266.4 280.5,262.5 Z"/><path class="drop" d="M291.5,262.5 C294.7,266.4 294.7,270.0 291.5,270.0 C288.3,270.0 288.3,266.4 291.5,262.5 Z"/><path class="drop" d="M302.5,262.5 C305.7,266.4 305.7,270.0 302.5,270.0 C299.3,270.0 299.3,266.4 302.5,262.5 Z"/><path class="drop" d="M313.5,262.5 C316.7,266.4 316.7,270.0 313.5,270.0 C310.3,270.0 310.3,266.4 313.5,262.5 Z"/><path class="drop" d="M286.0,273.5 C289.2,277.4 289.2,281.0 286.0,281.0 C282.8,281.0 282.8,277.4 286.0,273.5 Z"/><path class="drop" d="M297.0,273.5 C300.2,277.4 300.2,281.0 297.0,281.0 C293.8,281.0 293.8,277.4 297.0,273.5 Z"/><path class="drop" d="M308.0,273.5 C311.2,277.4 311.2,281.0 308.0,281.0 C304.8,281.0 304.8,277.4 308.0,273.5 Z"/><path class="drop" d="M374.0,207.5 C377.2,211.4 377.2,215.0 374.0,215.0 C370.8,215.0 370.8,211.4 374.0,207.5 Z"/><path class="drop" d="M368.5,218.5 C371.7,222.4 371.7,226.0 368.5,226.0 C365.3,226.0 365.3,222.4 368.5,218.5 Z"/><path class="drop" d="M379.5,218.5 C382.7,222.4 382.7,226.0 379.5,226.0 C376.3,226.0 376.3,222.4 379.5,218.5 Z"/><path class="drop" d="M374.0,229.5 C377.2,233.4 377.2,237.0 374.0,237.0 C370.8,237.0 370.8,233.4 374.0,229.5 Z"/><path class="drop" d="M385.0,229.5 C388.2,233.4 388.2,237.0 385.0,237.0 C381.8,237.0 381.8,233.4 385.0,229.5 Z"/><path class="drop" d="M379.5,240.5 C382.7,244.4 382.7,248.0 379.5,248.0 C376.3,248.0 376.3,244.4 379.5,240.5 Z"/><path class="drop" d="M390.5,240.5 C393.7,244.4 393.7,248.0 390.5,248.0 C387.3,248.0 387.3,244.4 390.5,240.5 Z"/><path class="drop" d="M385.0,251.5 C388.2,255.4 388.2,259.0 385.0,259.0 C381.8,259.0 381.8,255.4 385.0,251.5 Z"/><path class="drop" d="M396.0,251.5 C399.2,255.4 399.2,259.0 396.0,259.0 C392.8,259.0 392.8,255.4 396.0,251.5 Z"/><path class="drop" d="M379.5,262.5 C382.7,266.4 382.7,270.0 379.5,270.0 C376.3,270.0 376.3,266.4 379.5,262.5 Z"/><path class="drop" d="M390.5,262.5 C393.7,266.4 393.7,270.0 390.5,270.0 C387.3,270.0 387.3,266.4 390.5,262.5 Z"/><path class="drop" d="M385.0,273.5 C388.2,277.4 388.2,281.0 385.0,281.0 C381.8,281.0 381.8,277.4 385.0,273.5 Z"/><path class="drop" d="M396.0,273.5 C399.2,277.4 399.2,281.0 396.0,281.0 C392.8,281.0 392.8,277.4 396.0,273.5 Z"/>
+    <path class="dia" d="M256.0,300.0 C290.0,284.0 390.0,284.0 424.0,300.0"/>
+    <path class="tube-o" d="M370.0,132.0 C362.0,150.0 344.0,170.0 340.0,194.0 L340.0,226.0" stroke-width="9.0"/><path class="tube-o" d="M340.0,226.0 C334.0,234.0 324.0,240.0 308.0,250.0" stroke-width="7.0"/><path class="tube-o" d="M340.0,226.0 C346.0,234.0 356.0,240.0 372.0,250.0" stroke-width="7.0"/><path class="tube-o" d="M340.0,226.0 L340.0,280.0 C340.0,296.0 350.0,306.0 362.0,309.0 L372.0,312.0" stroke-width="8.0"/>
+    <path class="stom" d="M362.0,308.0 C366.0,296.0 394.0,292.0 406.0,304.0 C418.0,318.0 414.0,342.0 394.0,350.0 C372.0,358.0 342.0,352.0 328.0,342.0 L320.0,338.0 L322.0,332.0 C336.0,338.0 356.0,336.0 366.0,326.0 C370.0,320.0 368.0,312.0 362.0,308.0 Z"/>
+    <path class="tube-i" d="M370.0,132.0 C362.0,150.0 344.0,170.0 340.0,194.0 L340.0,226.0" stroke-width="6.4"/><path class="tube-i" d="M340.0,226.0 C334.0,234.0 324.0,240.0 308.0,250.0" stroke-width="4.4"/><path class="tube-i" d="M340.0,226.0 C346.0,234.0 356.0,240.0 372.0,250.0" stroke-width="4.4"/><path class="tube-i" d="M340.0,226.0 L340.0,280.0 C340.0,296.0 350.0,306.0 362.0,309.0 L372.0,312.0" stroke-width="5.4"/>
+            <path class="fl" d="M340.0,276.0 L340.0,236.0" marker-end="url(#tv-a)"/><path class="fl" d="M340.0,206.0 C341.0,184.0 350.0,164.0 360.0,148.0" marker-end="url(#tv-a)"/><path class="fl" d="M296.0,280.0 C298.0,270.0 304.0,258.0 312.0,250.0" marker-end="url(#tv-a)"/><path class="fl" d="M384.0,280.0 C382.0,270.0 376.0,258.0 368.0,250.0" marker-end="url(#tv-a)"/><path class="fl" d="M380.0,336.0 C398.0,330.0 400.0,312.0 376.0,308.0" marker-end="url(#tv-a)"/>
+            <path class="fl out" d="M402.0,124.0 L444.0,104.0" marker-end="url(#tv-a)"/><path class="fl out" d="M402.0,128.0 L452.0,130.0" marker-end="url(#tv-a)"/><path class="fl out" d="M402.0,132.0 L444.0,154.0" marker-end="url(#tv-a)"/>
+            <clipPath id="tv-kapha"><circle cx="490" cy="128" r="21"/></clipPath><circle class="em" cx="490" cy="128" r="22"/><g class="em-in" clip-path="url(#tv-kapha)"><path d="M464,116 q6.5,-6 13.0,0 q6.5,6 13.0,0 q6.5,-6 13.0,0 q6.5,6 13.0,0"/><path d="M464,123 q6.5,-6 13.0,0 q6.5,6 13.0,0 q6.5,-6 13.0,0 q6.5,6 13.0,0"/><line x1="464" y1="132" x2="516" y2="132"/><line x1="464" y1="138" x2="516" y2="138"/><line x1="464" y1="144" x2="516" y2="144"/></g><text class="dn" x="468" y="78">Kapha</text>
+          </svg>
+      </figure>
+      <p class="part-lede">A simple form: three or four glasses of licorice or calamus root tea are drunk, and vomiting is brought on by rubbing the tongue, which also releases the emotions. Or, in the morning before brushing the teeth, two glasses of salt water, which further stir up kapha, and then the tongue is rubbed.</p>
+      <div class="scroll"><table class="dx-table">
+        <tbody>
+          <tr><td>Before</td><td>Oil massage and heat the night before. For one to three days beforehand, a cup of oil two or three times a day, until the stool turns oily or nausea comes, and a diet that raises kapha. On the morning itself, in kapha's hours, basmati rice and yogurt with plenty of salt. Heat on the chest and back loosens the kapha.</td></tr>
+          <tr><td>The treatment</td><td>Sitting calmly on a knee-high chair, the person drinks a measured decoction of licorice and honey, or calamus root tea. When nausea comes, the tongue is rubbed to bring on vomiting, until bile appears.</td></tr>
+          <tr><td>How it went</td><td>Counted by the number of vomitings, eight at most, six medium, four least; and by the amount brought up, about a quart at most, a pint and a half medium, a pint least.</td></tr>
+          <tr><td>After</td><td>Rest and fasting, medicated smoke, and not holding back the body's urges: urine, stool, gas, sneezing, coughing.</td></tr>
+          <tr><td>Used for</td><td>Cough, cold, asthma, kapha fever, nausea, loss of appetite, anemia, bleeding through the lower channels, poisoning, skin diseases, diabetes, blocked lymph, chronic indigestion, swelling, epilepsy between attacks, chronic sinus trouble, repeated tonsillitis</td></tr>
+          <tr><td>Not for</td><td>Children, old age, weakness, hunger, heart disease, cavities in the lungs, bleeding through the upper channels, menstruation, pregnancy, emaciation, grief, obesity</td></tr>
+          <tr><td>Substances</td><td>Licorice, calamus, salt, cardamom, nux vomica</td></tr>
+        </tbody></table></div>
+      </div>
+      <div class="subpanel" id="prana-tx-virechan" role="tabpanel" hidden>
+      <h2 class="part" id="prana-virechan">Virechan, the purgation therapy</h2>
+      <p class="part-lede">Elimination through the lower pathways. When too much bile is made and gathers in the gallbladder, liver or intestines, it can break out as a rash or inflamed skin. Purgatives and laxatives clear the excess pitta down and out through the bowel, and cleanse the blood of its toxins.</p>
+      <figure class="seats treat">
+          <svg viewBox="200 276 280 276" role="img" aria-labelledby="tr-t">
+            <title id="tr-t">Virechan, the purgation therapy. The stomach, with fire in it, opens into the folded small intestine, framed by the large intestine; arrows run down through them and pitta leaves through the bowel.</title>
+            <defs><marker id="tr-a" viewBox="0 0 12 10" refX="10" refY="5" markerWidth="8" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L12,5 L0,10 L3,5 Z"/></marker></defs>
+            <path class="body" d="M426.0,290.0 C425.0,340.0 424.0,370.0 430.0,400.0 C432.0,430.0 432.0,460.0 432.0,486.0"/><path class="body" d="M254.0,290.0 C255.0,340.0 256.0,370.0 250.0,400.0 C248.0,430.0 248.0,460.0 248.0,486.0"/>
+            <path class="tube-o" d="M334.0,338.0 L320.0,336.0 C304.0,342.0 290.0,378.0 304.0,378.0 C308.4,381.2 312.9,381.2 317.3,378.0 C321.8,374.8 326.2,374.8 330.7,378.0 C335.1,381.2 339.6,381.2 344.0,378.0 C348.4,374.8 352.9,374.8 357.3,378.0 C361.8,381.2 366.2,381.2 370.7,378.0 C375.1,374.8 379.6,374.8 384.0,378.0 C390.0,378.0 390.0,389.0 384.0,389.0 C379.6,385.8 375.1,385.8 370.7,389.0 C366.2,392.2 361.8,392.2 357.3,389.0 C352.9,385.8 348.4,385.8 344.0,389.0 C339.6,392.2 335.1,392.2 330.7,389.0 C326.2,385.8 321.8,385.8 317.3,389.0 C312.9,392.2 308.4,392.2 304.0,389.0 C298.0,389.0 298.0,400.0 304.0,400.0 C308.4,403.2 312.9,403.2 317.3,400.0 C321.8,396.8 326.2,396.8 330.7,400.0 C335.1,403.2 339.6,403.2 344.0,400.0 C348.4,396.8 352.9,396.8 357.3,400.0 C361.8,403.2 366.2,403.2 370.7,400.0 C375.1,396.8 379.6,396.8 384.0,400.0 C390.0,400.0 390.0,411.0 384.0,411.0 C379.6,407.8 375.1,407.8 370.7,411.0 C366.2,414.2 361.8,414.2 357.3,411.0 C352.9,407.8 348.4,407.8 344.0,411.0 C339.6,414.2 335.1,414.2 330.7,411.0 C326.2,407.8 321.8,407.8 317.3,411.0 C312.9,414.2 308.4,414.2 304.0,411.0 C298.0,411.0 298.0,422.0 304.0,422.0 C308.4,425.2 312.9,425.2 317.3,422.0 C321.8,418.8 326.2,418.8 330.7,422.0 C335.1,425.2 339.6,425.2 344.0,422.0 C348.4,418.8 352.9,418.8 357.3,422.0 C361.8,425.2 366.2,425.2 370.7,422.0 C375.1,418.8 379.6,418.8 384.0,422.0 C390.0,422.0 390.0,433.0 384.0,433.0 C379.6,429.8 375.1,429.8 370.7,433.0 C366.2,436.2 361.8,436.2 357.3,433.0 C352.9,429.8 348.4,429.8 344.0,433.0 C339.6,436.2 335.1,436.2 330.7,433.0 C326.2,429.8 321.8,429.8 317.3,433.0 C312.9,436.2 308.4,436.2 304.0,433.0 C300.0,433.0 298.0,433.0 296.0,433.0 C290.0,433.0 286.0,438.0 280.0,440.0" stroke-width="10.0"/><path class="stom" d="M362.0,308.0 C366.0,296.0 394.0,292.0 406.0,304.0 C418.0,318.0 414.0,342.0 394.0,350.0 C372.0,358.0 342.0,352.0 328.0,342.0 L320.0,338.0 L322.0,332.0 C336.0,338.0 356.0,336.0 366.0,326.0 C370.0,320.0 368.0,312.0 362.0,308.0 Z"/><path class="tube-i" d="M334.0,338.0 L320.0,336.0 C304.0,342.0 290.0,378.0 304.0,378.0 C308.4,381.2 312.9,381.2 317.3,378.0 C321.8,374.8 326.2,374.8 330.7,378.0 C335.1,381.2 339.6,381.2 344.0,378.0 C348.4,374.8 352.9,374.8 357.3,378.0 C361.8,381.2 366.2,381.2 370.7,378.0 C375.1,374.8 379.6,374.8 384.0,378.0 C390.0,378.0 390.0,389.0 384.0,389.0 C379.6,385.8 375.1,385.8 370.7,389.0 C366.2,392.2 361.8,392.2 357.3,389.0 C352.9,385.8 348.4,385.8 344.0,389.0 C339.6,392.2 335.1,392.2 330.7,389.0 C326.2,385.8 321.8,385.8 317.3,389.0 C312.9,392.2 308.4,392.2 304.0,389.0 C298.0,389.0 298.0,400.0 304.0,400.0 C308.4,403.2 312.9,403.2 317.3,400.0 C321.8,396.8 326.2,396.8 330.7,400.0 C335.1,403.2 339.6,403.2 344.0,400.0 C348.4,396.8 352.9,396.8 357.3,400.0 C361.8,403.2 366.2,403.2 370.7,400.0 C375.1,396.8 379.6,396.8 384.0,400.0 C390.0,400.0 390.0,411.0 384.0,411.0 C379.6,407.8 375.1,407.8 370.7,411.0 C366.2,414.2 361.8,414.2 357.3,411.0 C352.9,407.8 348.4,407.8 344.0,411.0 C339.6,414.2 335.1,414.2 330.7,411.0 C326.2,407.8 321.8,407.8 317.3,411.0 C312.9,414.2 308.4,414.2 304.0,411.0 C298.0,411.0 298.0,422.0 304.0,422.0 C308.4,425.2 312.9,425.2 317.3,422.0 C321.8,418.8 326.2,418.8 330.7,422.0 C335.1,425.2 339.6,425.2 344.0,422.0 C348.4,418.8 352.9,418.8 357.3,422.0 C361.8,425.2 366.2,425.2 370.7,422.0 C375.1,418.8 379.6,418.8 384.0,422.0 C390.0,422.0 390.0,433.0 384.0,433.0 C379.6,429.8 375.1,429.8 370.7,433.0 C366.2,436.2 361.8,436.2 357.3,433.0 C352.9,429.8 348.4,429.8 344.0,433.0 C339.6,436.2 335.1,436.2 330.7,433.0 C326.2,429.8 321.8,429.8 317.3,433.0 C312.9,436.2 308.4,436.2 304.0,433.0 C300.0,433.0 298.0,433.0 296.0,433.0 C290.0,433.0 286.0,438.0 280.0,440.0" stroke-width="7.4"/><clipPath id="tr-stom"><path d="M362.0,308.0 C366.0,296.0 394.0,292.0 406.0,304.0 C418.0,318.0 414.0,342.0 394.0,350.0 C372.0,358.0 342.0,352.0 328.0,342.0 L320.0,338.0 L322.0,332.0 C336.0,338.0 356.0,336.0 366.0,326.0 C370.0,320.0 368.0,312.0 362.0,308.0 Z"/></clipPath><g clip-path="url(#tr-stom)"><path class="flame" d="M362.3,343.0 C360.4,333.5 369.9,329.7 368.0,320.2 C373.7,329.7 375.6,335.4 373.7,343.0"/><path class="flame" d="M373.8,344.0 C371.4,332.0 383.4,327.2 381.0,315.2 C388.2,327.2 390.6,334.4 388.2,344.0"/><path class="flame" d="M387.7,340.0 C385.6,329.5 396.1,325.3 394.0,314.8 C400.3,325.3 402.4,331.6 400.3,340.0"/><path class="flame" d="M326.0,347.0 q7.0,-4 14.0,0 q7.0,4 14.0,0 q7.0,-4 14.0,0 q7.0,4 14.0,0 q7.0,-4 14.0,0 q7.0,4 14.0,0 q7.0,-4 14.0,0"/></g>
+            <path class="tube-o" d="M279.0,446.0 L278.0,432.0 L278.0,382.0 C278.0,368.0 286.0,362.0 298.0,362.0 C320.0,364.0 360.0,364.0 386.0,362.0 C400.0,362.0 406.0,370.0 406.0,384.0 L406.0,430.0 C406.0,448.0 392.0,452.0 374.0,450.0 C358.0,448.0 346.0,452.0 344.0,462.0 L344.0,478.0" stroke-width="14"/><path class="tube-i" d="M290.0,435.5 L280.0,440.0" stroke-width="7.4"/><path class="tube-i" d="M279.0,446.0 L278.0,432.0 L278.0,382.0 C278.0,368.0 286.0,362.0 298.0,362.0 C320.0,364.0 360.0,364.0 386.0,362.0 C400.0,362.0 406.0,370.0 406.0,384.0 L406.0,430.0 C406.0,448.0 392.0,452.0 374.0,450.0 C358.0,448.0 346.0,452.0 344.0,462.0 L344.0,478.0" stroke-width="11.4"/>
+            <path class="fl in" d="M278.0,432.0 L278.0,392.0" marker-end="url(#tr-a)"/><path class="fl in" d="M312.0,362.0 L364.0,362.0" marker-end="url(#tr-a)"/><path class="fl in" d="M406.0,390.0 L406.0,428.0" marker-end="url(#tr-a)"/><path class="fl in" d="M384.0,450.0 C370.0,449.0 358.0,448.0 350.0,454.0" marker-end="url(#tr-a)"/><path class="fl in" d="M344.0,462.0 L344.0,475.0" marker-end="url(#tr-a)"/>
+            <path class="tube-o" d="M340.0,270.0 L340.0,280.0 C340.0,296.0 350.0,306.0 362.0,309.0 L372.0,312.0" stroke-width="8.0"/><path class="tube-i" d="M340.0,270.0 L340.0,280.0 C340.0,296.0 350.0,306.0 362.0,309.0 L372.0,312.0" stroke-width="5.4"/><path class="fl in" d="M340.0,276.0 L340.0,296.0" marker-end="url(#tr-a)"/><path class="fl out" d="M344,484 L322,518" marker-end="url(#tr-a)"/><path class="fl out" d="M344,484 L333,518" marker-end="url(#tr-a)"/><path class="fl out" d="M344,484 L344,518" marker-end="url(#tr-a)"/><path class="fl out" d="M344,484 L355,518" marker-end="url(#tr-a)"/><path class="fl out" d="M344,484 L366,518" marker-end="url(#tr-a)"/>
+            <clipPath id="tr-pitta"><circle cx="250" cy="512" r="21"/></clipPath><circle class="em" cx="250" cy="512" r="22"/><g class="em-in" clip-path="url(#tr-pitta)"><path d="M232,515 C230,507 240,504 238,496 C244,504 246,509 244,515"/><path d="M244,515 C242,507 252,504 250,496 C256,504 258,509 256,515"/><path d="M256,515 C254,507 264,504 262,496 C268,504 270,509 268,515"/><path d="M224,520 q6.5,-6 13.0,0 q6.5,6 13.0,0 q6.5,-6 13.0,0 q6.5,6 13.0,0"/><path d="M224,527 q6.5,-6 13.0,0 q6.5,6 13.0,0 q6.5,-6 13.0,0 q6.5,6 13.0,0"/></g><text class="dn" x="380" y="524">Pitta</text>
+          </svg>
+      </figure>
+      </div>
+      <div class="subpanel" id="prana-tx-basti" role="tabpanel" hidden>
+      <h2 class="part" id="prana-basti">Basti, the enema therapy</h2>
+      <p class="part-lede">Elimination and medicine through the lower pathways. Vata is seated in the large intestine, so the enema works where vata lives: oil or a decoction taken into the colon both cleanses it and carries medicine in.</p>
+      <figure class="seats treat">
+          <svg viewBox="0 0 600 380" role="img" aria-labelledby="tb-t">
+            <title id="tb-t">Basti, the enema therapy. The large intestine, with vata leaving it; an enema bag hangs above the level of the body, its tube running down to the nozzle.</title>
+            <defs><marker id="tb-a" viewBox="0 0 12 10" refX="10" refY="5" markerWidth="8" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L12,5 L0,10 L3,5 Z"/></marker></defs>
+            <g transform="translate(-300,-430) scale(1.3)">
+              <path class="body" d="M426.0,236.0 C428.0,270.0 426.0,310.0 425.0,340.0 C424.0,370.0 430.0,400.0 432.0,430.0 L432.0,486.0"/><path class="body" d="M254.0,236.0 C252.0,270.0 254.0,310.0 255.0,340.0 C256.0,370.0 250.0,400.0 248.0,430.0 L248.0,486.0"/>
+              <path class="tube-o" d="M279.0,446.0 L278.0,432.0 L278.0,382.0 C278.0,368.0 286.0,362.0 298.0,362.0 C320.0,364.0 360.0,364.0 386.0,362.0 C400.0,362.0 406.0,370.0 406.0,384.0 L406.0,430.0 C406.0,448.0 392.0,452.0 374.0,450.0 C358.0,448.0 346.0,452.0 344.0,462.0 L344.0,478.0" stroke-width="14"/><path class="tube-i" d="M279.0,446.0 L278.0,432.0 L278.0,382.0 C278.0,368.0 286.0,362.0 298.0,362.0 C320.0,364.0 360.0,364.0 386.0,362.0 C400.0,362.0 406.0,370.0 406.0,384.0 L406.0,430.0 C406.0,448.0 392.0,452.0 374.0,450.0 C358.0,448.0 346.0,452.0 344.0,462.0 L344.0,478.0" stroke-width="11.4"/>
+              <path class="fl in" d="M278.0,432.0 L278.0,392.0" marker-end="url(#tb-a)"/><path class="fl in" d="M312.0,362.0 L364.0,362.0" marker-end="url(#tb-a)"/><path class="fl in" d="M406.0,390.0 L406.0,428.0" marker-end="url(#tb-a)"/><path class="fl in" d="M384.0,450.0 C370.0,449.0 358.0,448.0 350.0,454.0" marker-end="url(#tb-a)"/><path class="fl in" d="M344.0,462.0 L344.0,475.0" marker-end="url(#tb-a)"/>
+              <path class="fl out" d="M344,484 L322,518" marker-end="url(#tb-a)"/><path class="fl out" d="M344,484 L333,518" marker-end="url(#tb-a)"/><path class="fl out" d="M344,484 L344,518" marker-end="url(#tb-a)"/><path class="fl out" d="M344,484 L355,518" marker-end="url(#tb-a)"/><path class="fl out" d="M344,484 L366,518" marker-end="url(#tb-a)"/>
+            </g>
+            <clipPath id="tb-vata"><circle cx="62" cy="214" r="21"/></clipPath><circle class="em" cx="62" cy="214" r="22"/><g class="em-in" clip-path="url(#tb-vata)"><path d="M63.0,214.0 L63.4,214.2 L63.7,214.5 L64.0,215.0 L64.2,215.5 L64.2,216.1 L64.1,216.7 L63.9,217.3 L63.5,218.0 L63.0,218.5 L62.4,219.0 L61.6,219.4 L60.7,219.7 L59.7,219.8 L58.6,219.8 L57.6,219.5 L56.5,219.1 L55.5,218.4 L54.5,217.5 L53.7,216.5 L53.0,215.3 L52.5,213.9 L52.2,212.4 L52.2,210.9 L52.4,209.3 L52.9,207.6 L53.6,206.1 L54.7,204.6 L56.0,203.2 L57.5,202.1 L59.2,201.1 L61.2,200.5 L63.2,200.1 L65.4,200.0 L67.6,200.3 L69.8,201.0 L71.9,202.0 L73.9,203.3 L75.7,205.0 L77.2,207.0 L78.5,209.2 L79.4,211.7 L80.0,214.3 L80.2,217.1 L79.9,219.9 L79.2,222.7 L78.0,225.4 L76.4,227.9"/></g><text class="dn" x="176" y="226">Vata</text>
+            <!-- the bag, hung above the level of the body, and its tube down to the nozzle -->
+            <path class="bag" d="M452,56 L524,56 Q534,56 534,66 L534,196 Q534,208 522,212 L500,222 L500,240 L476,240 L476,222 L454,212 Q442,208 442,196 L442,66 Q442,56 452,56 Z"/>
+            <path class="bag-in" d="M456,72 L520,72 L520,192 L456,192 Z"/><path class="bag-in" d="M488,76 L488,188 M466,96 L488,112 L510,96 M466,128 L488,144 L510,128 M466,160 L488,176 L510,160"/>
+            <path class="bag" d="M480,56 Q480,38 488,36 Q496,38 496,56"/><circle class="bag-in" cx="488" cy="44" r="3"/>
+            <path class="hose" d="M488,240 C488,300 470,330 420,334 C320,342 200,322 120,330 C90,333 70,338 56,342"/>
+            <path class="bag" d="M60,336 L22,348 Q14,352 18,358 Q22,362 30,358 L66,346 Z"/><circle class="bag-in" cx="24" cy="354" r="2"/>
+            <line class="level" x1="0" y1="262" x2="600" y2="262"/>
+            <path class="fl" d="M420,262 L420,236" marker-end="url(#tb-a)"/><path class="fl" d="M420,262 L420,320" marker-end="url(#tb-a)"/>
+            <text class="ps" x="300" y="286">the bag hangs above the level</text><text class="ps" x="300" y="302">of the nozzle</text>
+          </svg>
+      </figure>
+      <p class="part-lede">For the enema to run, the bag hangs higher than the nozzle.</p>
+      </div>
+      <div class="subpanel" id="prana-tx-nasya" role="tabpanel" hidden>
+      <h2 class="part" id="prana-nasya">Nasya, medicine through the nose</h2>
+      <p class="part-lede">The nose is the door to the brain and to consciousness. Medicine given through it reaches prana in the head.</p>
+      <figure class="seats treat pair">
+          <svg viewBox="256 22 200 176" role="img" aria-labelledby="tn-t">
+            <title id="tn-t">Nasya. A head in profile, with prana in the brain; an arrow enters the nostril and rises into the head.</title>
+            <defs><marker id="tn-a" viewBox="0 0 12 10" refX="10" refY="5" markerWidth="8" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L12,5 L0,10 L3,5 Z"/></marker></defs>
+            <path class="body" d="M318.0,152.0 C290.0,136.0 282.0,96.0 292.0,70.0 C304.0,44.0 344.0,32.0 370.0,44.0 C384.0,52.0 389.0,70.0 387.0,84.0 C387.0,88.0 390.0,90.0 389.0,93.0 L398.0,113.0 C401.0,118.0 397.0,121.0 391.0,121.0 C390.0,124.0 391.0,126.0 393.0,128.0 C394.0,130.0 390.0,131.0 389.0,132.0 C393.0,133.0 393.0,137.0 390.0,139.0 C391.0,144.0 387.0,149.0 380.0,150.0 C370.0,151.0 362.0,152.0 360.0,160.0 L360.0,174.0"/><path class="body" d="M318.0,152.0 C316.0,158.0 316.0,166.0 316.0,174.0"/>
+            <path class="body thin" d="M350.0,96.0 C338.0,92.0 334.0,112.0 342.0,122.0 C346.0,126.0 348.0,128.0 352.0,127.0"/>
+    <path class="body thin" d="M368.0,88.0 Q374.0,84.0 380.0,88.0 Q374.0,90.0 368.0,88.0"/>
+    <path class="body thin" d="M366.0,82.0 Q374.0,78.0 382.0,81.0"/>
+            <circle class="pr" cx="330" cy="74" r="24"/><text class="pt" x="330" y="78">Prana</text>
+            <path class="fl" d="M432.0,150.0 L394.0,118.0 L352.0,82.0" marker-end="url(#tn-a)"/>
+          </svg>
+          <svg viewBox="256 -50 260 214" role="img" aria-labelledby="tn2-t">
+            <title id="tn2-t">Nasya with oil. A person lies with the head tipped back and the nose upward; a dropper above lets drops of oil or decoction fall into the nostril.</title>
+            <g transform="rotate(-90 340 100)">
+              <path class="body" d="M318.0,152.0 C290.0,136.0 282.0,96.0 292.0,70.0 C304.0,44.0 344.0,32.0 370.0,44.0 C384.0,52.0 389.0,70.0 387.0,84.0 C387.0,88.0 390.0,90.0 389.0,93.0 L398.0,113.0 C401.0,118.0 397.0,121.0 391.0,121.0 C390.0,124.0 391.0,126.0 393.0,128.0 C394.0,130.0 390.0,131.0 389.0,132.0 C393.0,133.0 393.0,137.0 390.0,139.0 C391.0,144.0 387.0,149.0 380.0,150.0 C370.0,151.0 362.0,152.0 360.0,160.0 L360.0,174.0"/><path class="body" d="M318.0,152.0 C316.0,158.0 316.0,166.0 316.0,174.0"/>
+              <path class="body thin" d="M350.0,96.0 C338.0,92.0 334.0,112.0 342.0,122.0 C346.0,126.0 348.0,128.0 352.0,127.0"/>
+    <path class="body thin" d="M368.0,88.0 Q374.0,84.0 380.0,88.0 Q374.0,90.0 368.0,88.0"/>
+    <path class="body thin" d="M366.0,82.0 Q374.0,78.0 382.0,81.0"/>
+            </g>
+            <path class="body" d="M414,80 L516,78 M414,124 L516,126"/>
+            <path class="bag" d="M355,-44 C347,-44 349,-26 356,-22 L366,-22 C373,-26 375,-44 367,-44 Z"/>
+            <path class="bag" d="M356,-22 L356,18 L361,26 L366,18 L366,-22"/>
+            <path class="drop" d="M361,34 C363,38 364,42 361,42 C358,42 359,38 361,34 Z"/>
+            <path class="lead" d="M373,0 L395,0"/><text class="ps start" x="401" y="4">oil or decoction</text>
+          </svg>
+      </figure>
+      <p class="part-lede">To take oil or a decoction, lie with the head tipped back and the nose upward, put five drops into each nostril, and stay so for a minute or more.</p>
+      <div class="scroll"><table class="dx-table">
+        <thead><tr><th>Kind</th><th>How, and what for</th></tr></thead>
+        <tbody>
+          <tr><td>Powder (virechana)</td><td>A dry powder of gotu kola, blown into the nose through a tube. For kapha troubles: headache and heaviness in the head, cold, runny nose, sticky eyes, hoarseness from sticky kapha, sinusitis, swollen glands in the neck, tumors, worms, skin diseases, epilepsy, drowsiness, Parkinson's, chronic rhinitis, and attachment and greed.</td></tr>
+          <tr><td>Nourishing</td><td>Ghee, oils and salt. For vata troubles: migraine, a dry voice, a dry nose, nervousness, anxiety, fear, dizziness, emptiness, negativity, drooping eyelids, bursitis, a stiff neck, cervical spondylosis, dry sinuses, loss of smell.</td></tr>
+          <tr><td>Soothing</td><td>Aloe vera juice, warm milk, asparagus root or gotu kola juice. Only for pitta troubles: hair loss, conjunctivitis, ringing in the ear.</td></tr>
+          <tr><td>Oil</td><td>Decoctions and oils together, for vata, pitta or kapha.</td></tr>
+          <tr><td>Nasal massage</td><td>The little finger, with its nail kept short, is dipped in ghee or the right oil and worked as deep into each nostril as it will go, slowly massaging the inner walls. It eases the breath, relaxes the deeper tissues and opens the emotions, and can be done every day, or whenever under stress.</td></tr>
+          <tr><td>Not for</td><td>Pregnancy and menstruation; nor after sex, a bath, food or alcohol.</td></tr>
+          <tr><td>Substances</td><td>Calamus powder, gotu kola, onion, garlic, black pepper, cayenne, ginger, ghee and oil decoctions</td></tr>
+        </tbody></table></div>
       </div>
     </div>
 </section>
