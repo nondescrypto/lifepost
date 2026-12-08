@@ -78,7 +78,9 @@
   .wfig .choir{stroke:var(--accent);stroke-width:1.4}.wfig .c0{fill:#f2c76a}.wfig .c1{fill:#7a6232}.wfig .c2{fill:#2a2418}.wfig .gl.en{text-anchor:end}
   .wfig .room0{fill:#141210;stroke:var(--accent);stroke-opacity:.5}.wfig .room1{fill:#1a1813;stroke:var(--accent);stroke-opacity:.55}.wfig .room2{fill:#221e15;stroke:var(--accent);stroke-opacity:.6}
   .wfig .room3{fill:#2a2418;stroke:var(--accent);stroke-opacity:.7}.wfig .room4{fill:#3a2e1c;stroke:var(--accent);stroke-opacity:.8}.wfig .room5{fill:#4a3c24;stroke:var(--accent)}.wfig .room6{fill:#7a6232;stroke:var(--accent)}
-  .wfig .tree{fill:#4a3c24;stroke:var(--accent);stroke-width:1.4}
+  .wfig .tree{fill:#4a3c24;stroke:var(--accent);stroke-width:1.4}.wfig .trunk{fill:none;stroke:var(--accent);stroke-width:3;stroke-linecap:round}
+  .wfig .leaf{fill:#4a3c24;stroke:var(--accent);stroke-width:1.2;fill-opacity:.92}.wfig .hl{fill:var(--paper);font-size:15px;text-anchor:end;opacity:.85}.wfig .hl.st{text-anchor:start}.wfig .hl.mid{text-anchor:middle}
+  .wfig .ascent{fill:none;stroke:var(--accent);stroke-width:1.8;stroke-dasharray:6 5}.wfig .cap{fill:var(--paper);font-size:15px;font-style:italic;text-anchor:middle;opacity:.8}
   .wfig .heav{stroke:var(--accent);stroke-width:1.1}.wfig .heav.h0{fill:#141210}.wfig .heav.h1{fill:#1a1813}.wfig .heav.h2{fill:#221e15}.wfig .heav.h3{fill:#2a2418}.wfig .heav.h4{fill:#3a2e1c}.wfig .heav.h5{fill:#4a3c24}.wfig .heav.h6{fill:#5e4a28}
   .wfig .earthb{stroke:var(--accent);stroke-width:2}
   .wfig .roof{fill:#4a3c24;stroke:var(--accent);stroke-width:1.6}.wfig .pillar{fill:#2a2418;stroke:var(--accent);stroke-width:1.4}.wfig .baseln{stroke:var(--accent);stroke-width:3}
@@ -887,30 +889,41 @@
     <h2 class="part" id="tawhid-miraj">The Night Journey</h2>
     <p class="part-lede">In a single night, the tradition holds, the Prophet was carried from Mecca to Jerusalem (Quran 17:1), then up through the seven heavens to the Lote Tree of the Utmost Boundary (53:14). There the daily prayers were given: fifty at first, then, on Moses’s urging, five.</p>
     <figure class="qfig wfig">
-      <svg viewBox="0 -10 900 620" role="img" aria-labelledby="aia-t">
-        <title id="aia-t">The Night Journey: from Mecca to Jerusalem, then up through seven heavens, a prophet in each. First, Adam; second, John and Jesus; third, Joseph; fourth, Idris; fifth, Aaron; sixth, Moses; seventh, Abraham. Above them, the Lote Tree of the Utmost Boundary.</title>
+      <svg viewBox="110 -70 750 760" role="img" aria-labelledby="aia-t">
+        <title id="aia-t">The Night Journey: by night from Mecca to Jerusalem, then up through seven heavens, a prophet in each. First, Adam; second, John and Jesus; third, Joseph; fourth, Idris; fifth, Aaron; sixth, Moses; seventh, Abraham. Above them, the Lote Tree of the Utmost Boundary.</title>
         <defs><marker id="ia-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
-        <path class="tree" d="M450,62 C420,40 400,20 430,6 C440,-4 460,-4 470,6 C500,20 480,40 450,62 Z"/>
-        <text class="nm big" x="450" y="88">The Lote Tree of the Utmost Boundary</text>
-        <rect class="heav h0" x="190" y="449" width="520" height="42" rx="21"/>
-        <text class="sb en" x="436" y="475">First heaven</text><text class="nm st" x="464" y="476">Adam</text>
-        <rect class="heav h1" x="205" y="397" width="490" height="42" rx="21"/>
-        <text class="sb en" x="436" y="423">Second</text><text class="nm st" x="464" y="424">John and Jesus</text>
-        <rect class="heav h2" x="220" y="345" width="460" height="42" rx="21"/>
-        <text class="sb en" x="436" y="371">Third</text><text class="nm st" x="464" y="372">Joseph</text>
-        <rect class="heav h3" x="235" y="293" width="430" height="42" rx="21"/>
-        <text class="sb en" x="436" y="319">Fourth</text><text class="nm st" x="464" y="320">Idris</text>
-        <rect class="heav h4" x="250" y="241" width="400" height="42" rx="21"/>
-        <text class="sb en" x="436" y="267">Fifth</text><text class="nm st" x="464" y="268">Aaron</text>
-        <rect class="heav h5" x="265" y="189" width="370" height="42" rx="21"/>
-        <text class="sb en" x="436" y="215">Sixth</text><text class="nm st" x="464" y="216">Moses</text>
-        <rect class="heav h6" x="280" y="137" width="340" height="42" rx="21"/>
-        <text class="sb en" x="436" y="163">Seventh</text><text class="nm st" x="464" y="164">Abraham</text>
-        <path class="earthb" d="M150,540 L750,540"/><text class="nm" x="300" y="566">Mecca</text><text class="nm" x="600" y="566">Jerusalem</text>
-        <path class="ar dash" marker-end="url(#ia-a)" d="M340,561 L550,561"/>
-        <path class="ar dash" marker-end="url(#ia-a)" d="M600,540 C600,520 800,420 800,140 C800,110 520,96 470,96"/>
-        <text class="sb it st" x="812" y="300">the ascent,</text><text class="sb it st" x="812" y="316">the Mi’raj</text>
-        <text class="sb it" x="450" y="596">by night from Mecca to Jerusalem, then up through the heavens; a prophet greets him in each</text>
+        <rect class="heav h0" x="260" y="458" width="380" height="44" rx="22"/>
+        <text class="hl" x="438" y="486">First heaven</text><text class="nm big st" x="462" y="487">Adam</text>
+        <rect class="heav h1" x="272" y="406" width="356" height="44" rx="22"/>
+        <text class="hl" x="438" y="434">Second</text><text class="nm big st" x="462" y="435">John and Jesus</text>
+        <rect class="heav h2" x="284" y="354" width="332" height="44" rx="22"/>
+        <text class="hl" x="438" y="382">Third</text><text class="nm big st" x="462" y="383">Joseph</text>
+        <rect class="heav h3" x="296" y="302" width="308" height="44" rx="22"/>
+        <text class="hl" x="438" y="330">Fourth</text><text class="nm big st" x="462" y="331">Idris</text>
+        <rect class="heav h4" x="308" y="250" width="284" height="44" rx="22"/>
+        <text class="hl" x="438" y="278">Fifth</text><text class="nm big st" x="462" y="279">Aaron</text>
+        <rect class="heav h5" x="320" y="198" width="260" height="44" rx="22"/>
+        <text class="hl" x="438" y="226">Sixth</text><text class="nm big st" x="462" y="227">Moses</text>
+        <rect class="heav h6" x="332" y="146" width="236" height="44" rx="22"/>
+        <text class="hl" x="438" y="174">Seventh</text><text class="nm big st" x="462" y="175">Abraham</text>
+        <path class="trunk" d="M444,78 C446,60 440,46 432,36 M450,78 L450,30 M456,78 C454,60 462,46 470,38"/>
+        <circle class="leaf" cx="450" cy="4" r="34"/>
+        <circle class="leaf" cx="414" cy="18" r="26"/>
+        <circle class="leaf" cx="486" cy="18" r="26"/>
+        <circle class="leaf" cx="428" cy="-14" r="24"/>
+        <circle class="leaf" cx="472" cy="-14" r="24"/>
+        <circle class="leaf" cx="450" cy="-30" r="22"/>
+        <circle class="leaf" cx="396" cy="-2" r="18"/>
+        <circle class="leaf" cx="504" cy="-2" r="18"/>
+        <text class="nm big en" x="376" y="-4">The Lote Tree</text><text class="hl" x="376" y="16">of the Utmost Boundary</text>
+        <path class="earthb" d="M150,600 L760,600"/>
+        <circle class="dot" cx="210" cy="600" r="7"/><circle class="dot" cx="450" cy="600" r="7"/>
+        <text class="nm big" x="210" y="630">Mecca</text><text class="nm big" x="450" y="630">Jerusalem</text>
+        <path class="ar dash" marker-end="url(#ia-a)" d="M222,590 C300,566 360,566 436,588"/>
+        <text class="hl it mid" x="330" y="556">by night</text>
+        <path class="ascent" marker-end="url(#ia-a)" d="M450,590 A257.5,257.5 0 0 0 450,75"/>
+        <text class="nm big st" x="726" y="330">The ascent</text><text class="hl it st" x="726" y="350">the Mi’raj</text>
+        <text class="cap" x="450" y="672">up through the seven heavens; a prophet greets him in each</text>
       </svg>
     </figure>
     <h2 class="part" id="tawhid-lives">The figures, in order</h2>
