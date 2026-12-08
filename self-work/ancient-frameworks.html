@@ -9,6 +9,32 @@
 <link rel="stylesheet" href="body/fw.css?v=7">
 <script src="../infra/nav.js?v=59" defer></script>
 <style>
+  /* the tri-dosha mandala */
+  .mandala{max-width:660px;margin:8px auto 28px}
+  .mandala svg{display:block;width:100%;font-family:var(--sans)}
+  .mandala text{fill:var(--paper);text-transform:uppercase}
+  .mandala .ring{fill:none;stroke:var(--paper);stroke-width:1.2;opacity:.55}.mandala .ring.thin{stroke-width:.8;opacity:.35}.mandala .ring.bold{stroke:var(--accent);stroke-width:2.4;opacity:1}
+  .mandala .disc{fill:var(--panel);stroke:var(--accent);stroke-width:1.4}
+  .mandala .season{fill:var(--accent);font-family:var(--serif);font-size:19px;letter-spacing:.12em}.mandala .season .sd{font-size:12px;fill:var(--paper);opacity:.8}
+  .mandala .month{font-size:11px;letter-spacing:.14em;opacity:.8}.mandala .qual{font-size:8.6px;letter-spacing:.08em;opacity:.75}
+  .mandala .emo{font-size:11px;letter-spacing:.12em;fill:var(--accent)}.mandala .col{font-size:10px;letter-spacing:.14em;opacity:.85}
+  .mandala .el{font-size:9.5px;letter-spacing:.12em;opacity:.8}.mandala .time{font-size:9.5px;letter-spacing:.1em}.mandala .time .sd{fill:var(--accent)}
+  .mandala .sun{fill:var(--black);stroke:var(--accent);stroke-width:1.2}.mandala .ray{stroke:var(--accent);stroke-width:1.1}.mandala .moon{fill:var(--accent);stroke:var(--accent);stroke-width:1.2}
+  .mandala .fig{fill:var(--black);stroke:var(--paper);stroke-width:3.4;opacity:.9}
+  .mandala + .scroll{margin-bottom:20px}
+  /* asanas: the three seats */
+  .as-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:8px 0 36px}
+  .as-head{display:flex;gap:12px;align-items:center;margin-bottom:10px}.as-head h3{margin:0}
+  .as-em{width:44px;height:44px;flex:none}
+  .as-em .em{fill:var(--panel);stroke:var(--accent);stroke-width:1.3}.as-em .em-in path,.as-em .em-in line{fill:none;stroke:var(--accent);stroke-width:1.1}
+  .as-org{display:block;width:100%;max-width:170px;height:150px;margin:4px auto 14px}
+  .as-org .lung{fill:var(--panel);stroke:var(--accent);stroke-width:1.3}.as-org .drop{fill:none;stroke:var(--accent);stroke-width:1;opacity:.8}
+  .as-org .tube-o{fill:none;stroke:var(--accent);stroke-linecap:round;stroke-linejoin:round}.as-org .tube-i{fill:none;stroke:var(--panel);stroke-linecap:round;stroke-linejoin:round}
+  .as-org .stom{fill:var(--panel);stroke:var(--accent);stroke-width:1.4;stroke-linejoin:round}.as-org .flame{fill:none;stroke:var(--accent);stroke-width:1.1;stroke-linejoin:round;stroke-linecap:round}
+  .as-card p{font-size:.88rem;margin:0 0 10px}
+  .as-card p b{display:block;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;opacity:.6;font-weight:500}
+  .as-card .as-pos{color:var(--accent);font-family:var(--serif);font-size:.98rem}
+  @media (max-width:760px){.as-cards{grid-template-columns:1fr}}
   .tips{max-width:640px;margin:0 0 28px;padding-left:1.2em;line-height:1.7}
   .tips li{margin:0 0 6px}.tips li::marker{color:var(--accent)}
   /* nutrition: the food guidelines and the foods, with their bars of controls */
@@ -648,6 +674,92 @@
           <tr><td>Cloudy <span class="dim">Avila</span></td><td>Kapha</td><td>Vata, Pitta, Agni</td><td>Heals fractures; unclearness, lack of perception</td></tr>
           <tr><td>Clear <span class="dim">Vishada</span></td><td>Vata, Pitta, Agni</td><td>Kapha</td><td>Pacifies; isolation, diversion</td></tr>
         </tbody></table></div>
+      <h2 class="part" id="prana-mandala">The tri-dosha mandala</h2>
+      <p class="part-lede">The doshas move through the year and through every day. Each season and each part of the day belongs to one of them, and brings out its qualities, its emotions and its colors.</p>
+      <figure class="mandala">
+    <svg viewBox="-330 -330 660 660" role="img" aria-labelledby="md-t">
+      <title id="md-t">The tri-dosha mandala: the seasons and the times of day. Around the outside, the year: spring, of kapha and pitta, from March to May; summer, of pitta, June to August; fall, of vata, September to November; winter, of kapha, December to February. Each season has its qualities, emotions and colors. Inside, the day: kapha from six to ten, morning and evening; pitta from ten to two, midday and midnight; vata from two to six, afternoon and before dawn; each with its elements. A person stands at the center.</title>
+      <circle class="ring" r="318"/>
+      <circle class="ring thin" r="278"/>
+      <circle class="ring bold" r="246"/>
+      <circle class="ring bold" r="168"/>
+      <circle class="ring" r="134"/>
+      <circle class="disc" r="86"/>
+      <path class="ring thin" d="M-318,0 L-168,0 M168,0 L318,0 M0,-318 L0,-168 M0,168 L0,318"/>
+      <path id="md-p1" d="M-294.9,-25.8 A296.0,296.0 0 0 1 -25.8,-294.9" fill="none"/><text class="season"><textPath href="#md-p1" startOffset="50%">Spring <tspan class="sd">Kapha · Pitta</tspan></textPath></text>
+      <path id="md-p2" d="M-258.0,-4.5 A258.0,258.0 0 0 1 -225.7,-125.1" fill="none"/><text class="month"><textPath href="#md-p2" startOffset="50%">March</textPath></text>
+      <path id="md-p3" d="M-221.1,-132.9 A258.0,258.0 0 0 1 -132.9,-221.1" fill="none"/><text class="month"><textPath href="#md-p3" startOffset="50%">April</textPath></text>
+      <path id="md-p4" d="M-125.1,-225.7 A258.0,258.0 0 0 1 -4.5,-258.0" fill="none"/><text class="month"><textPath href="#md-p4" startOffset="50%">May</textPath></text>
+      <path id="md-p5" d="M-224.0,-3.9 A224.0,224.0 0 0 1 -3.9,-224.0" fill="none"/><text class="qual"><textPath href="#md-p5" startOffset="50%">Cool · wet · mobile · soft · light · cloudy · slimy</textPath></text>
+      <path id="md-p6" d="M-201.0,-3.5 A201.0,201.0 0 0 1 -3.5,-201.0" fill="none"/><text class="emo"><textPath href="#md-p6" startOffset="50%">Joy · clarity · compassion</textPath></text>
+      <path id="md-p7" d="M-178.0,-3.1 A178.0,178.0 0 0 1 -3.1,-178.0" fill="none"/><text class="col"><textPath href="#md-p7" startOffset="50%">Blue · green</textPath></text>
+      <path id="md-p8" d="M25.8,-294.9 A296.0,296.0 0 0 1 294.9,-25.8" fill="none"/><text class="season"><textPath href="#md-p8" startOffset="50%">Summer <tspan class="sd">Pitta</tspan></textPath></text>
+      <path id="md-p9" d="M4.5,-258.0 A258.0,258.0 0 0 1 125.1,-225.7" fill="none"/><text class="month"><textPath href="#md-p9" startOffset="50%">June</textPath></text>
+      <path id="md-p10" d="M132.9,-221.1 A258.0,258.0 0 0 1 221.1,-132.9" fill="none"/><text class="month"><textPath href="#md-p10" startOffset="50%">July</textPath></text>
+      <path id="md-p11" d="M225.7,-125.1 A258.0,258.0 0 0 1 258.0,-4.5" fill="none"/><text class="month"><textPath href="#md-p11" startOffset="50%">August</textPath></text>
+      <path id="md-p12" d="M3.9,-224.0 A224.0,224.0 0 0 1 224.0,-3.9" fill="none"/><text class="qual"><textPath href="#md-p12" startOffset="50%">Hot · dry · light · penetrating · mobile · clear · subtle</textPath></text>
+      <path id="md-p13" d="M3.5,-201.0 A201.0,201.0 0 0 1 201.0,-3.5" fill="none"/><text class="emo"><textPath href="#md-p13" startOffset="50%">Anger · hate · jealousy</textPath></text>
+      <path id="md-p14" d="M3.1,-178.0 A178.0,178.0 0 0 1 178.0,-3.1" fill="none"/><text class="col"><textPath href="#md-p14" startOffset="50%">Yellow · orange · red</textPath></text>
+      <path id="md-p15" d="M26.5,302.8 A304.0,304.0 0 0 0 302.8,26.5" fill="none"/><text class="season"><textPath href="#md-p15" startOffset="50%">Fall <tspan class="sd">Vata</tspan></textPath></text>
+      <path id="md-p16" d="M232.6,129.0 A266.0,266.0 0 0 0 266.0,4.6" fill="none"/><text class="month"><textPath href="#md-p16" startOffset="50%">September</textPath></text>
+      <path id="md-p17" d="M137.0,228.0 A266.0,266.0 0 0 0 228.0,137.0" fill="none"/><text class="month"><textPath href="#md-p17" startOffset="50%">October</textPath></text>
+      <path id="md-p18" d="M4.6,266.0 A266.0,266.0 0 0 0 129.0,232.6" fill="none"/><text class="month"><textPath href="#md-p18" startOffset="50%">November</textPath></text>
+      <path id="md-p19" d="M4.0,232.0 A232.0,232.0 0 0 0 232.0,4.0" fill="none"/><text class="qual"><textPath href="#md-p19" startOffset="50%">Cool · mobile · dry · rough · light · subtle · clear</textPath></text>
+      <path id="md-p20" d="M3.6,209.0 A209.0,209.0 0 0 0 209.0,3.6" fill="none"/><text class="emo"><textPath href="#md-p20" startOffset="50%">Fear · emptiness · anxiety</textPath></text>
+      <path id="md-p21" d="M3.2,186.0 A186.0,186.0 0 0 0 186.0,3.2" fill="none"/><text class="col"><textPath href="#md-p21" startOffset="50%">Brown</textPath></text>
+      <path id="md-p22" d="M-302.8,26.5 A304.0,304.0 0 0 0 -26.5,302.8" fill="none"/><text class="season"><textPath href="#md-p22" startOffset="50%">Winter <tspan class="sd">Kapha</tspan></textPath></text>
+      <path id="md-p23" d="M-129.0,232.6 A266.0,266.0 0 0 0 -4.6,266.0" fill="none"/><text class="month"><textPath href="#md-p23" startOffset="50%">December</textPath></text>
+      <path id="md-p24" d="M-228.0,137.0 A266.0,266.0 0 0 0 -137.0,228.0" fill="none"/><text class="month"><textPath href="#md-p24" startOffset="50%">January</textPath></text>
+      <path id="md-p25" d="M-266.0,4.6 A266.0,266.0 0 0 0 -232.6,129.0" fill="none"/><text class="month"><textPath href="#md-p25" startOffset="50%">February</textPath></text>
+      <path id="md-p26" d="M-232.0,4.0 A232.0,232.0 0 0 0 -4.0,232.0" fill="none"/><text class="qual"><textPath href="#md-p26" startOffset="50%">Heavy · cold · wet · slow · dense · cloudy · static</textPath></text>
+      <path id="md-p27" d="M-209.0,3.6 A209.0,209.0 0 0 0 -3.6,209.0" fill="none"/><text class="emo"><textPath href="#md-p27" startOffset="50%">Attachment · dullness · confusion</textPath></text>
+      <path id="md-p28" d="M-186.0,3.2 A186.0,186.0 0 0 0 -3.2,186.0" fill="none"/><text class="col"><textPath href="#md-p28" startOffset="50%">White</textPath></text>
+      <path id="md-p29" d="M-146.9,-5.1 A147.0,147.0 0 0 1 -77.9,-124.7" fill="none"/><text class="el"><textPath href="#md-p29" startOffset="50%">Earth · Water</textPath></text>
+      <line class="ring thin" x1="-134.0" y1="-0.0" x2="-168.0" y2="-0.0"/>
+      <path id="md-p30" d="M-69.0,-129.8 A147.0,147.0 0 0 1 69.0,-129.8" fill="none"/><text class="el"><textPath href="#md-p30" startOffset="50%">Fire · Water</textPath></text>
+      <line class="ring thin" x1="-67.0" y1="-116.0" x2="-84.0" y2="-145.5"/>
+      <path id="md-p31" d="M77.9,-124.7 A147.0,147.0 0 0 1 146.9,-5.1" fill="none"/><text class="el"><textPath href="#md-p31" startOffset="50%">Air · Ether</textPath></text>
+      <line class="ring thin" x1="67.0" y1="-116.0" x2="84.0" y2="-145.5"/>
+      <path id="md-p32" d="M82.1,131.4 A155.0,155.0 0 0 0 154.9,5.4" fill="none"/><text class="el"><textPath href="#md-p32" startOffset="50%">Earth · Water</textPath></text>
+      <line class="ring thin" x1="134.0" y1="0.0" x2="168.0" y2="0.0"/>
+      <path id="md-p33" d="M-72.8,136.9 A155.0,155.0 0 0 0 72.8,136.9" fill="none"/><text class="el"><textPath href="#md-p33" startOffset="50%">Fire · Water</textPath></text>
+      <line class="ring thin" x1="67.0" y1="116.0" x2="84.0" y2="145.5"/>
+      <path id="md-p34" d="M-154.9,5.4 A155.0,155.0 0 0 0 -82.1,131.4" fill="none"/><text class="el"><textPath href="#md-p34" startOffset="50%">Air · Ether</textPath></text>
+      <line class="ring thin" x1="-67.0" y1="116.0" x2="-84.0" y2="145.5"/>
+      <circle class="sun" cx="-98.0" cy="-0.0" r="6.5"/><path class="moon" d="M-104.5,-0.0 A6.5,6.5 0 0 0 -91.5,-0.0 Z"/>
+      <path id="md-p35" d="M-99.6,57.5 A115.0,115.0 0 0 1 -99.6,-57.5" fill="none"/><text class="time"><textPath href="#md-p35" startOffset="50%">6 am</textPath></text>
+      <circle class="sun" cx="-69.3" cy="-69.3" r="6.5"/><line class="ray" x1="-60.3" y1="-69.3" x2="-57.3" y2="-69.3"/><line class="ray" x1="-62.9" y1="-62.9" x2="-60.8" y2="-60.8"/><line class="ray" x1="-69.3" y1="-60.3" x2="-69.3" y2="-57.3"/><line class="ray" x1="-75.7" y1="-62.9" x2="-77.8" y2="-60.8"/><line class="ray" x1="-78.3" y1="-69.3" x2="-81.3" y2="-69.3"/><line class="ray" x1="-75.7" y1="-75.7" x2="-77.8" y2="-77.8"/><line class="ray" x1="-69.3" y1="-78.3" x2="-69.3" y2="-81.3"/><line class="ray" x1="-62.9" y1="-75.7" x2="-60.8" y2="-77.8"/>
+      <path id="md-p36" d="M-111.1,-29.8 A115.0,115.0 0 0 1 -29.8,-111.1" fill="none"/><text class="time"><textPath href="#md-p36" startOffset="50%">9 am · <tspan class="sd">Kapha</tspan></textPath></text>
+      <circle class="sun" cx="0.0" cy="-98.0" r="6.5"/><line class="ray" x1="9.0" y1="-98.0" x2="12.0" y2="-98.0"/><line class="ray" x1="6.4" y1="-91.6" x2="8.5" y2="-89.5"/><line class="ray" x1="0.0" y1="-89.0" x2="0.0" y2="-86.0"/><line class="ray" x1="-6.4" y1="-91.6" x2="-8.5" y2="-89.5"/><line class="ray" x1="-9.0" y1="-98.0" x2="-12.0" y2="-98.0"/><line class="ray" x1="-6.4" y1="-104.4" x2="-8.5" y2="-106.5"/><line class="ray" x1="0.0" y1="-107.0" x2="0.0" y2="-110.0"/><line class="ray" x1="6.4" y1="-104.4" x2="8.5" y2="-106.5"/>
+      <path id="md-p37" d="M-57.5,-99.6 A115.0,115.0 0 0 1 57.5,-99.6" fill="none"/><text class="time"><textPath href="#md-p37" startOffset="50%">Noon · <tspan class="sd">Pitta</tspan></textPath></text>
+      <circle class="sun" cx="69.3" cy="-69.3" r="6.5"/><line class="ray" x1="78.3" y1="-69.3" x2="81.3" y2="-69.3"/><line class="ray" x1="75.7" y1="-62.9" x2="77.8" y2="-60.8"/><line class="ray" x1="69.3" y1="-60.3" x2="69.3" y2="-57.3"/><line class="ray" x1="62.9" y1="-62.9" x2="60.8" y2="-60.8"/><line class="ray" x1="60.3" y1="-69.3" x2="57.3" y2="-69.3"/><line class="ray" x1="62.9" y1="-75.7" x2="60.8" y2="-77.8"/><line class="ray" x1="69.3" y1="-78.3" x2="69.3" y2="-81.3"/><line class="ray" x1="75.7" y1="-75.7" x2="77.8" y2="-77.8"/>
+      <path id="md-p38" d="M29.8,-111.1 A115.0,115.0 0 0 1 111.1,-29.8" fill="none"/><text class="time"><textPath href="#md-p38" startOffset="50%">3 pm · <tspan class="sd">Vata</tspan></textPath></text>
+      <circle class="sun" cx="98.0" cy="0.0" r="6.5"/><path class="moon" d="M91.5,0.0 A6.5,6.5 0 0 0 104.5,0.0 Z"/>
+      <path id="md-p39" d="M99.6,-57.5 A115.0,115.0 0 0 1 99.6,57.5" fill="none"/><text class="time"><textPath href="#md-p39" startOffset="50%">6 pm</textPath></text>
+      <circle class="moon" cx="69.3" cy="69.3" r="6.5"/>
+      <path id="md-p40" d="M31.8,118.8 A123.0,123.0 0 0 0 118.8,31.8" fill="none"/><text class="time"><textPath href="#md-p40" startOffset="50%">9 pm · <tspan class="sd">Kapha</tspan></textPath></text>
+      <circle class="moon" cx="0.0" cy="98.0" r="6.5"/>
+      <path id="md-p41" d="M-61.5,106.5 A123.0,123.0 0 0 0 61.5,106.5" fill="none"/><text class="time"><textPath href="#md-p41" startOffset="50%">Midnight · <tspan class="sd">Pitta</tspan></textPath></text>
+      <circle class="moon" cx="-69.3" cy="69.3" r="6.5"/>
+      <path id="md-p42" d="M-118.8,31.8 A123.0,123.0 0 0 0 -31.8,118.8" fill="none"/><text class="time"><textPath href="#md-p42" startOffset="50%">3 am · <tspan class="sd">Vata</tspan></textPath></text>
+      <g transform="translate(0,-74) scale(.355)"><circle class="fig" cx="0" cy="36" r="24"/><path class="fig" d="M0,224 L-4,228 C-10,262 -12,330 -10,404 L-8,424 L-50,422 C-48,414 -34,410 -32,398 C-36,330 -38,252 -36,208 C-34,180 -38,150 -42,122 C-52,160 -60,206 -64,248 C-64,258 -70,266 -76,262 C-82,256 -78,246 -74,234 C-66,190 -56,130 -50,96 C-44,82 -26,78 -10,76 L-8,60 L8,60 L10,76 C26,78 44,82 50,96 C56,130 66,190 74,234 C78,246 82,256 76,262 C70,266 64,258 64,248 C60,206 52,160 42,122 C38,150 34,180 36,208 C38,252 36,330 32,398 C34,410 48,414 50,422 L8,424 L10,404 C12,330 10,262 4,228 L0,224 Z"/></g>
+    </svg>
+      </figure>
+      <div class="scroll"><table class="dx-table">
+        <thead><tr><th>Season</th><th>Months</th><th>Dosha</th><th>Qualities</th><th>Emotions</th><th>Colors</th></tr></thead>
+        <tbody>
+          <tr><td>Spring</td><td>March to May</td><td>Kapha, Pitta</td><td>Cool, wet, mobile, soft, light, cloudy, slimy</td><td>Joy, clarity, compassion</td><td>Blue, green</td></tr>
+          <tr><td>Summer</td><td>June to August</td><td>Pitta</td><td>Hot, dry, light, penetrating, mobile, clear, subtle</td><td>Anger, hate, jealousy</td><td>Yellow, orange, red</td></tr>
+          <tr><td>Fall</td><td>September to November</td><td>Vata</td><td>Cool, mobile, dry, rough, light, subtle, clear</td><td>Fear, emptiness, anxiety</td><td>Brown</td></tr>
+          <tr><td>Winter</td><td>December to February</td><td>Kapha</td><td>Heavy, cold, wet, slow, dense, cloudy, static</td><td>Attachment, dullness, confusion</td><td>White</td></tr>
+        </tbody></table></div>
+      <div class="scroll"><table class="dx-table">
+        <thead><tr><th>Dosha</th><th>Hours</th><th>Elements</th></tr></thead>
+        <tbody>
+          <tr><td>Kapha</td><td>6 to 10, morning and evening</td><td>Earth, water</td></tr>
+          <tr><td>Pitta</td><td>10 to 2, midday and midnight</td><td>Fire, water</td></tr>
+          <tr><td>Vata</td><td>2 to 6, afternoon and before dawn</td><td>Air, ether</td></tr>
+        </tbody></table></div>
       </div>
       <div class="subpanel" id="prana-seven-dhatus" role="tabpanel" hidden>
       <h2 class="part" id="prana-dhatus">The seven dhatus</h2>
@@ -1110,6 +1222,7 @@
         <button type="button" role="tab" data-sub="prana-tx-nasya" aria-controls="prana-tx-nasya">Nasya</button>
         <button type="button" role="tab" data-sub="prana-tx-rakta-moksha" aria-controls="prana-tx-rakta-moksha">Rakta Moksha</button>
         <button type="button" role="tab" data-sub="prana-tx-shamana" aria-controls="prana-tx-shamana">Shamana</button>
+        <button type="button" role="tab" data-sub="prana-tx-asanas" aria-controls="prana-tx-asanas">Asanas</button>
       </div>
       <div class="subpanel" id="prana-tx-overview" role="tabpanel">
       <h2 class="part" id="prana-treatment-aim">Treatment</h2>
@@ -1300,6 +1413,83 @@
       <div class="subpanel" id="prana-tx-shamana" role="tabpanel" hidden>
       <h2 class="part" id="prana-shamana">Shamana, palliation</h2>
       <p class="part-lede">Once the worst toxins have been cleared out, <em>shamana</em> neutralizes what remains. It kindles agni and wakes the digestion by fasting. Hot, pungent herbs such as ginger and black pepper neutralize toxins too, and so do bearing hunger and thirst for a time, exercise, sunbathing and sitting in the fresh air.</p>
+      </div>
+      <div class="subpanel" id="prana-tx-asanas" role="tabpanel" hidden>
+        <h2 class="part" id="prana-asanas">Asanas</h2>
+        <p class="part-lede">Each dosha has its own seat in the body. Postures that work on that seat bring the dosha back into balance.</p>
+        <div class="as-cards">
+          <section class="section as-card">
+            <div class="as-head"><svg class="as-em" viewBox="-24 -24 48 48" aria-hidden="true"><clipPath id="as-vata"><circle cx="0" cy="0" r="21"/></clipPath><circle class="em" cx="0" cy="0" r="22"/><g class="em-in" clip-path="url(#as-vata)"><path d="M1.0,0.0 L1.4,0.2 L1.7,0.5 L2.0,1.0 L2.2,1.5 L2.2,2.1 L2.1,2.7 L1.9,3.3 L1.5,4.0 L1.0,4.5 L0.4,5.0 L-0.4,5.4 L-1.3,5.7 L-2.3,5.8 L-3.4,5.8 L-4.4,5.5 L-5.5,5.1 L-6.5,4.4 L-7.5,3.5 L-8.3,2.5 L-9.0,1.3 L-9.5,-0.1 L-9.8,-1.6 L-9.8,-3.1 L-9.6,-4.7 L-9.1,-6.4 L-8.4,-7.9 L-7.3,-9.4 L-6.0,-10.8 L-4.5,-11.9 L-2.8,-12.9 L-0.8,-13.5 L1.2,-13.9 L3.4,-14.0 L5.6,-13.7 L7.8,-13.0 L9.9,-12.0 L11.9,-10.7 L13.7,-9.0 L15.2,-7.0 L16.5,-4.8 L17.4,-2.3 L18.0,0.3 L18.2,3.1 L17.9,5.9 L17.2,8.7 L16.0,11.4 L14.4,13.9"/></g></svg><div><h3>Vata</h3><span class="who">Movement, the movement-making humor</span></div></div>
+            <svg class="as-org" viewBox="270 352 140 134" role="img" aria-label="The large intestine, the seat of vata"><path class="tube-o" d="M279.0,446.0 L278.0,432.0 L278.0,382.0 C278.0,368.0 286.0,362.0 298.0,362.0 C320.0,364.0 360.0,364.0 386.0,362.0 C400.0,362.0 406.0,370.0 406.0,384.0 L406.0,430.0 C406.0,448.0 392.0,452.0 374.0,450.0 C358.0,448.0 346.0,452.0 344.0,462.0 L344.0,478.0" stroke-width="14.0"/><path class="tube-i" d="M279.0,446.0 L278.0,432.0 L278.0,382.0 C278.0,368.0 286.0,362.0 298.0,362.0 C320.0,364.0 360.0,364.0 386.0,362.0 C400.0,362.0 406.0,370.0 406.0,384.0 L406.0,430.0 C406.0,448.0 392.0,452.0 374.0,450.0 C358.0,448.0 346.0,452.0 344.0,462.0 L344.0,478.0" stroke-width="11.4"/></svg>
+            <p><b>Seat</b> Colon, pelvic cavity</p>
+            <p><b>Qualities</b> Dry, light, cold, subtle, rough, moving, clear</p>
+            <p><b>Asanas that balance it</b> Postures that press on the pelvis and colon, done with slow, regular, silent breathing; meditative postures that press on the lower belly and ground the body; and balancing postures that build concentration, making prana smoother and finer.</p>
+            <p class="as-pos">Lotus, backward bend, head knee, plough, locust, corpse, cobra, knee to chest, head stand</p>
+          </section>
+          <section class="section as-card">
+            <div class="as-head"><svg class="as-em" viewBox="-24 -24 48 48" aria-hidden="true"><clipPath id="as-pitta"><circle cx="0" cy="0" r="21"/></clipPath><circle class="em" cx="0" cy="0" r="22"/><g class="em-in" clip-path="url(#as-pitta)"><path d="M-18,3 C-20,-5 -10,-8 -12,-16 C-6,-8 -4,-3 -6,3"/><path d="M-6,3 C-8,-5 2,-8 0,-16 C6,-8 8,-3 6,3"/><path d="M6,3 C4,-5 14,-8 12,-16 C18,-8 20,-3 18,3"/><path d="M-26,8 q6.5,-6 13.0,0 q6.5,6 13.0,0 q6.5,-6 13.0,0 q6.5,6 13.0,0"/><path d="M-26,15 q6.5,-6 13.0,0 q6.5,6 13.0,0 q6.5,-6 13.0,0 q6.5,6 13.0,0"/></g></svg><div><h3>Pitta</h3><span class="who">Heat, the heat-making humor</span></div></div>
+            <svg class="as-org" viewBox="276 290 130 160" role="img" aria-label="The stomach and the folded small intestine, the seat of pitta"><path class="tube-o" d="M334.0,338.0 L320.0,336.0 C304.0,342.0 290.0,378.0 304.0,378.0 C308.4,381.2 312.9,381.2 317.3,378.0 C321.8,374.8 326.2,374.8 330.7,378.0 C335.1,381.2 339.6,381.2 344.0,378.0 C348.4,374.8 352.9,374.8 357.3,378.0 C361.8,381.2 366.2,381.2 370.7,378.0 C375.1,374.8 379.6,374.8 384.0,378.0 C390.0,378.0 390.0,389.0 384.0,389.0 C379.6,385.8 375.1,385.8 370.7,389.0 C366.2,392.2 361.8,392.2 357.3,389.0 C352.9,385.8 348.4,385.8 344.0,389.0 C339.6,392.2 335.1,392.2 330.7,389.0 C326.2,385.8 321.8,385.8 317.3,389.0 C312.9,392.2 308.4,392.2 304.0,389.0 C298.0,389.0 298.0,400.0 304.0,400.0 C308.4,403.2 312.9,403.2 317.3,400.0 C321.8,396.8 326.2,396.8 330.7,400.0 C335.1,403.2 339.6,403.2 344.0,400.0 C348.4,396.8 352.9,396.8 357.3,400.0 C361.8,403.2 366.2,403.2 370.7,400.0 C375.1,396.8 379.6,396.8 384.0,400.0 C390.0,400.0 390.0,411.0 384.0,411.0 C379.6,407.8 375.1,407.8 370.7,411.0 C366.2,414.2 361.8,414.2 357.3,411.0 C352.9,407.8 348.4,407.8 344.0,411.0 C339.6,414.2 335.1,414.2 330.7,411.0 C326.2,407.8 321.8,407.8 317.3,411.0 C312.9,414.2 308.4,414.2 304.0,411.0 C298.0,411.0 298.0,422.0 304.0,422.0 C308.4,425.2 312.9,425.2 317.3,422.0 C321.8,418.8 326.2,418.8 330.7,422.0 C335.1,425.2 339.6,425.2 344.0,422.0 C348.4,418.8 352.9,418.8 357.3,422.0 C361.8,425.2 366.2,425.2 370.7,422.0 C375.1,418.8 379.6,418.8 384.0,422.0 C390.0,422.0 390.0,433.0 384.0,433.0 C379.6,429.8 375.1,429.8 370.7,433.0 C366.2,436.2 361.8,436.2 357.3,433.0 C352.9,429.8 348.4,429.8 344.0,433.0 C339.6,436.2 335.1,436.2 330.7,433.0 C326.2,429.8 321.8,429.8 317.3,433.0 C312.9,436.2 308.4,436.2 304.0,433.0 C300.0,433.0 298.0,433.0 296.0,433.0 C290.0,433.0 286.0,438.0 280.0,440.0" stroke-width="10.0"/><path class="stom" d="M362.0,308.0 C366.0,296.0 394.0,292.0 406.0,304.0 C418.0,318.0 414.0,342.0 394.0,350.0 C372.0,358.0 342.0,352.0 328.0,342.0 L320.0,338.0 L322.0,332.0 C336.0,338.0 356.0,336.0 366.0,326.0 C370.0,320.0 368.0,312.0 362.0,308.0 Z"/><path class="tube-i" d="M334.0,338.0 L320.0,336.0 C304.0,342.0 290.0,378.0 304.0,378.0 C308.4,381.2 312.9,381.2 317.3,378.0 C321.8,374.8 326.2,374.8 330.7,378.0 C335.1,381.2 339.6,381.2 344.0,378.0 C348.4,374.8 352.9,374.8 357.3,378.0 C361.8,381.2 366.2,381.2 370.7,378.0 C375.1,374.8 379.6,374.8 384.0,378.0 C390.0,378.0 390.0,389.0 384.0,389.0 C379.6,385.8 375.1,385.8 370.7,389.0 C366.2,392.2 361.8,392.2 357.3,389.0 C352.9,385.8 348.4,385.8 344.0,389.0 C339.6,392.2 335.1,392.2 330.7,389.0 C326.2,385.8 321.8,385.8 317.3,389.0 C312.9,392.2 308.4,392.2 304.0,389.0 C298.0,389.0 298.0,400.0 304.0,400.0 C308.4,403.2 312.9,403.2 317.3,400.0 C321.8,396.8 326.2,396.8 330.7,400.0 C335.1,403.2 339.6,403.2 344.0,400.0 C348.4,396.8 352.9,396.8 357.3,400.0 C361.8,403.2 366.2,403.2 370.7,400.0 C375.1,396.8 379.6,396.8 384.0,400.0 C390.0,400.0 390.0,411.0 384.0,411.0 C379.6,407.8 375.1,407.8 370.7,411.0 C366.2,414.2 361.8,414.2 357.3,411.0 C352.9,407.8 348.4,407.8 344.0,411.0 C339.6,414.2 335.1,414.2 330.7,411.0 C326.2,407.8 321.8,407.8 317.3,411.0 C312.9,414.2 308.4,414.2 304.0,411.0 C298.0,411.0 298.0,422.0 304.0,422.0 C308.4,425.2 312.9,425.2 317.3,422.0 C321.8,418.8 326.2,418.8 330.7,422.0 C335.1,425.2 339.6,425.2 344.0,422.0 C348.4,418.8 352.9,418.8 357.3,422.0 C361.8,425.2 366.2,425.2 370.7,422.0 C375.1,418.8 379.6,418.8 384.0,422.0 C390.0,422.0 390.0,433.0 384.0,433.0 C379.6,429.8 375.1,429.8 370.7,433.0 C366.2,436.2 361.8,436.2 357.3,433.0 C352.9,429.8 348.4,429.8 344.0,433.0 C339.6,436.2 335.1,436.2 330.7,433.0 C326.2,429.8 321.8,429.8 317.3,433.0 C312.9,436.2 308.4,436.2 304.0,433.0 C300.0,433.0 298.0,433.0 296.0,433.0 C290.0,433.0 286.0,438.0 280.0,440.0" stroke-width="7.4"/><clipPath id="as-stom"><path d="M362.0,308.0 C366.0,296.0 394.0,292.0 406.0,304.0 C418.0,318.0 414.0,342.0 394.0,350.0 C372.0,358.0 342.0,352.0 328.0,342.0 L320.0,338.0 L322.0,332.0 C336.0,338.0 356.0,336.0 366.0,326.0 C370.0,320.0 368.0,312.0 362.0,308.0 Z"/></clipPath><g clip-path="url(#as-stom)"><path class="flame" d="M362.3,343.0 C360.4,333.5 369.9,329.7 368.0,320.2 C373.7,329.7 375.6,335.4 373.7,343.0"/><path class="flame" d="M373.8,344.0 C371.4,332.0 383.4,327.2 381.0,315.2 C388.2,327.2 390.6,334.4 388.2,344.0"/><path class="flame" d="M387.7,340.0 C385.6,329.5 396.1,325.3 394.0,314.8 C400.3,325.3 402.4,331.6 400.3,340.0"/><path class="flame" d="M326.0,347.0 q7.0,-4 14.0,0 q7.0,4 14.0,0 q7.0,-4 14.0,0 q7.0,4 14.0,0 q7.0,-4 14.0,0 q7.0,4 14.0,0 q7.0,-4 14.0,0"/></g></svg>
+            <p><b>Seat</b> Small intestine</p>
+            <p><b>Qualities</b> Oily, sharp, hot, light, sour-smelling, liquid, fluid</p>
+            <p><b>Asanas that balance it</b> Postures that work on the navel, make the gastric fire more efficient and stir digestion; and postures that stir the liver, spleen and small intestine and strengthen agni.</p>
+            <p class="as-pos">Hidden lotus, ear knee, bow, fish, shoulder stand, half wheel, sheetali</p>
+          </section>
+          <section class="section as-card">
+            <div class="as-head"><svg class="as-em" viewBox="-24 -24 48 48" aria-hidden="true"><clipPath id="as-kapha"><circle cx="0" cy="0" r="21"/></clipPath><circle class="em" cx="0" cy="0" r="22"/><g class="em-in" clip-path="url(#as-kapha)"><path d="M-26,-12 q6.5,-6 13.0,0 q6.5,6 13.0,0 q6.5,-6 13.0,0 q6.5,6 13.0,0"/><path d="M-26,-5 q6.5,-6 13.0,0 q6.5,6 13.0,0 q6.5,-6 13.0,0 q6.5,6 13.0,0"/><line x1="-26" y1="4" x2="26" y2="4"/><line x1="-26" y1="10" x2="26" y2="10"/><line x1="-26" y1="16" x2="26" y2="16"/></g></svg><div><h3>Kapha</h3><span class="who">Structure, the structure-making humor</span></div></div>
+            <svg class="as-org" viewBox="262 196 156 166" role="img" aria-label="The lungs and the stomach, the seat of kapha"><path class="lung" d="M324.0,206.0 C309.0,198.0 286.0,206.0 278.0,236.0 C272.0,262.0 272.0,282.0 276.0,292.1 L281.8,291.0 L287.5,290.0 L293.2,289.2 L299.0,288.5 L304.8,287.9 L310.5,287.5 L316.2,287.1 L322.0,286.8 C328.0,268.0 328.0,236.0 324.0,206.0"/><path class="lung" d="M358.0,206.0 C372.0,198.0 394.0,206.0 402.0,236.0 C408.0,262.0 408.0,282.0 404.0,292.1 L400.0,291.3 L396.0,290.6 L392.0,289.9 L388.0,289.4 L384.0,288.9 L380.0,288.4 L376.0,288.0 L372.0,287.7 C368.0,282.0 376.0,270.0 366.0,262.0 C358.0,250.0 356.0,230.0 358.0,206.0"/><path class="drop" d="M308.0,207.5 C311.2,211.4 311.2,215.0 308.0,215.0 C304.8,215.0 304.8,211.4 308.0,207.5 Z"/><path class="drop" d="M291.5,218.5 C294.7,222.4 294.7,226.0 291.5,226.0 C288.3,226.0 288.3,222.4 291.5,218.5 Z"/><path class="drop" d="M302.5,218.5 C305.7,222.4 305.7,226.0 302.5,226.0 C299.3,226.0 299.3,222.4 302.5,218.5 Z"/><path class="drop" d="M313.5,218.5 C316.7,222.4 316.7,226.0 313.5,226.0 C310.3,226.0 310.3,222.4 313.5,218.5 Z"/><path class="drop" d="M286.0,229.5 C289.2,233.4 289.2,237.0 286.0,237.0 C282.8,237.0 282.8,233.4 286.0,229.5 Z"/><path class="drop" d="M297.0,229.5 C300.2,233.4 300.2,237.0 297.0,237.0 C293.8,237.0 293.8,233.4 297.0,229.5 Z"/><path class="drop" d="M308.0,229.5 C311.2,233.4 311.2,237.0 308.0,237.0 C304.8,237.0 304.8,233.4 308.0,229.5 Z"/><path class="drop" d="M291.5,240.5 C294.7,244.4 294.7,248.0 291.5,248.0 C288.3,248.0 288.3,244.4 291.5,240.5 Z"/><path class="drop" d="M286.0,251.5 C289.2,255.4 289.2,259.0 286.0,259.0 C282.8,259.0 282.8,255.4 286.0,251.5 Z"/><path class="drop" d="M297.0,251.5 C300.2,255.4 300.2,259.0 297.0,259.0 C293.8,259.0 293.8,255.4 297.0,251.5 Z"/><path class="drop" d="M319.0,251.5 C322.2,255.4 322.2,259.0 319.0,259.0 C315.8,259.0 315.8,255.4 319.0,251.5 Z"/><path class="drop" d="M280.5,262.5 C283.7,266.4 283.7,270.0 280.5,270.0 C277.3,270.0 277.3,266.4 280.5,262.5 Z"/><path class="drop" d="M291.5,262.5 C294.7,266.4 294.7,270.0 291.5,270.0 C288.3,270.0 288.3,266.4 291.5,262.5 Z"/><path class="drop" d="M302.5,262.5 C305.7,266.4 305.7,270.0 302.5,270.0 C299.3,270.0 299.3,266.4 302.5,262.5 Z"/><path class="drop" d="M313.5,262.5 C316.7,266.4 316.7,270.0 313.5,270.0 C310.3,270.0 310.3,266.4 313.5,262.5 Z"/><path class="drop" d="M286.0,273.5 C289.2,277.4 289.2,281.0 286.0,281.0 C282.8,281.0 282.8,277.4 286.0,273.5 Z"/><path class="drop" d="M297.0,273.5 C300.2,277.4 300.2,281.0 297.0,281.0 C293.8,281.0 293.8,277.4 297.0,273.5 Z"/><path class="drop" d="M308.0,273.5 C311.2,277.4 311.2,281.0 308.0,281.0 C304.8,281.0 304.8,277.4 308.0,273.5 Z"/><path class="drop" d="M374.0,207.5 C377.2,211.4 377.2,215.0 374.0,215.0 C370.8,215.0 370.8,211.4 374.0,207.5 Z"/><path class="drop" d="M368.5,218.5 C371.7,222.4 371.7,226.0 368.5,226.0 C365.3,226.0 365.3,222.4 368.5,218.5 Z"/><path class="drop" d="M379.5,218.5 C382.7,222.4 382.7,226.0 379.5,226.0 C376.3,226.0 376.3,222.4 379.5,218.5 Z"/><path class="drop" d="M374.0,229.5 C377.2,233.4 377.2,237.0 374.0,237.0 C370.8,237.0 370.8,233.4 374.0,229.5 Z"/><path class="drop" d="M385.0,229.5 C388.2,233.4 388.2,237.0 385.0,237.0 C381.8,237.0 381.8,233.4 385.0,229.5 Z"/><path class="drop" d="M379.5,240.5 C382.7,244.4 382.7,248.0 379.5,248.0 C376.3,248.0 376.3,244.4 379.5,240.5 Z"/><path class="drop" d="M390.5,240.5 C393.7,244.4 393.7,248.0 390.5,248.0 C387.3,248.0 387.3,244.4 390.5,240.5 Z"/><path class="drop" d="M385.0,251.5 C388.2,255.4 388.2,259.0 385.0,259.0 C381.8,259.0 381.8,255.4 385.0,251.5 Z"/><path class="drop" d="M396.0,251.5 C399.2,255.4 399.2,259.0 396.0,259.0 C392.8,259.0 392.8,255.4 396.0,251.5 Z"/><path class="drop" d="M379.5,262.5 C382.7,266.4 382.7,270.0 379.5,270.0 C376.3,270.0 376.3,266.4 379.5,262.5 Z"/><path class="drop" d="M390.5,262.5 C393.7,266.4 393.7,270.0 390.5,270.0 C387.3,270.0 387.3,266.4 390.5,262.5 Z"/><path class="drop" d="M385.0,273.5 C388.2,277.4 388.2,281.0 385.0,281.0 C381.8,281.0 381.8,277.4 385.0,273.5 Z"/><path class="drop" d="M396.0,273.5 C399.2,277.4 399.2,281.0 396.0,281.0 C392.8,281.0 392.8,277.4 396.0,273.5 Z"/><path class="tube-o" d="M340.0,204.0 L340.0,226.0" stroke-width="9.0"/><path class="tube-o" d="M340.0,226.0 C334.0,234.0 324.0,240.0 308.0,250.0" stroke-width="7.0"/><path class="tube-o" d="M340.0,226.0 C346.0,234.0 356.0,240.0 372.0,250.0" stroke-width="7.0"/><path class="tube-o" d="M340.0,226.0 L340.0,280.0 C340.0,296.0 350.0,306.0 362.0,309.0 L372.0,312.0" stroke-width="8.0"/><path class="stom" d="M362.0,308.0 C366.0,296.0 394.0,292.0 406.0,304.0 C418.0,318.0 414.0,342.0 394.0,350.0 C372.0,358.0 342.0,352.0 328.0,342.0 L320.0,338.0 L322.0,332.0 C336.0,338.0 356.0,336.0 366.0,326.0 C370.0,320.0 368.0,312.0 362.0,308.0 Z"/><path class="tube-i" d="M340.0,204.0 L340.0,226.0" stroke-width="6.4"/><path class="tube-i" d="M340.0,226.0 C334.0,234.0 324.0,240.0 308.0,250.0" stroke-width="4.4"/><path class="tube-i" d="M340.0,226.0 C346.0,234.0 356.0,240.0 372.0,250.0" stroke-width="4.4"/><path class="tube-i" d="M340.0,226.0 L340.0,280.0 C340.0,296.0 350.0,306.0 362.0,309.0 L372.0,312.0" stroke-width="5.4"/></svg>
+            <p><b>Seat</b> Chest, stomach</p>
+            <p><b>Qualities</b> Cold, oily, heavy, slow, steady, smooth, dense</p>
+            <p><b>Asanas that balance it</b> Postures that work on the chest, stomach and head, bringing energy into the seat of kapha; and strengthening postures that make the body supple and reduce fat and kapha.</p>
+            <p class="as-pos">Spinal twist, boat, lion, head knee, palm tree, half wheel</p>
+          </section>
+        </div>
+        <h2 class="part" id="prana-asana-ailments">Postures for ailments</h2>
+        <p class="part-lede">Do every posture with deep, quiet breathing.</p>
+        <h3 class="sub" id="prana-asanas-vata">For vata</h3>
+        <div class="scroll"><table class="dx-table">
+          <thead><tr><th>Ailment</th><th>Postures</th></tr></thead>
+          <tbody>
+            <tr><td>Asthma, of the vata kind</td><td>Backward bend, plough, knee to chest, corpse</td></tr>
+            <tr><td>Backache</td><td>Knee to chest, plough, half wheel, backward bend</td></tr>
+            <tr><td>Constipation</td><td>Backward bend, yoga mudra, knee to chest, shoulder stand, corpse; draw the belly in while doing them</td></tr>
+            <tr><td>Depression</td><td>Yoga mudra, plough, corpse, palm tree, lotus</td></tr>
+            <tr><td>Sciatica</td><td>Knee to chest, backward bend, plough, yoga mudra, half wheel</td></tr>
+            <tr><td>Sexual weakness</td><td>Backward bend, plough, shoulder stand, elevated lotus</td></tr>
+            <tr><td>Varicose veins</td><td>Head stand, backward bend, corpse</td></tr>
+            <tr><td>Wrinkles</td><td>Yoga mudra, backward bend, head stand, plough</td></tr>
+            <tr><td>Rheumatoid arthritis</td><td>Half wheel, bow, plough, head stand, backward bend</td></tr>
+            <tr><td>Headache</td><td>Plough, yoga mudra, head stand</td></tr>
+            <tr><td>Insomnia</td><td>Corpse, cobra, backward bend</td></tr>
+            <tr><td>Menstrual disorders</td><td>Plough, cobra, half wheel, yoga mudra</td></tr>
+          </tbody></table></div>
+        <h3 class="sub" id="prana-asanas-pitta">For pitta</h3>
+        <div class="scroll"><table class="dx-table">
+          <thead><tr><th>Ailment</th><th>Postures</th></tr></thead>
+          <tbody>
+            <tr><td>Peptic ulcer</td><td>Hidden lotus, sheetali (breathing in through the curled tongue)</td></tr>
+            <tr><td>Overactive thyroid</td><td>Shoulder stand, ear knee</td></tr>
+            <tr><td>Poor absorption</td><td>Knee to chest, fish, locust</td></tr>
+            <tr><td>High blood pressure</td><td>Shoulder stand, cobra, half bow, quiet breathing</td></tr>
+            <tr><td>Anger or hate</td><td>Half bow, shoulder stand, hidden lotus, corpse</td></tr>
+            <tr><td>Migraine</td><td>Sheetali, shoulder stand, fish</td></tr>
+            <tr><td>Colitis</td><td>Fish, ear knee, boat, bow</td></tr>
+            <tr><td>Liver disorder</td><td>Fish, shoulder stand, ear knee, hidden lotus</td></tr>
+            <tr><td>Hemorrhoids</td><td>Fish, shoulder stand, bow</td></tr>
+            <tr><td>Inflamed tongue</td><td>Sheetali</td></tr>
+          </tbody></table></div>
+        <h3 class="sub" id="prana-asanas-kapha">For kapha</h3>
+        <div class="scroll"><table class="dx-table">
+          <thead><tr><th>Ailment</th><th>Postures</th></tr></thead>
+          <tbody>
+            <tr><td>Bronchitis</td><td>Head stand, plough, forward bend, backward bend, half wheel, fish</td></tr>
+            <tr><td>Emphysema</td><td>Half wheel, shoulder stand</td></tr>
+            <tr><td>Sinus congestion</td><td>Fish, boat, plough, bow, breath of fire (bhastrika)</td></tr>
+            <tr><td>Sinus headache</td><td>Lion, head knee, fish</td></tr>
+            <tr><td>Diabetes</td><td>Boat, fish, half wheel, backward bend, forward bend</td></tr>
+            <tr><td>Chronic gut disorders</td><td>Fish, locust, cobra</td></tr>
+            <tr><td>Sore throat</td><td>Lion, shoulder stand, locust, fish</td></tr>
+            <tr><td>Asthma</td><td>Half wheel, bow, boat, shoulder stand, palm tree, fish, cobra</td></tr>
+          </tbody></table></div>
       </div>
     </div>
     <div class="subpanel" id="prana-lifestyle" role="tabpanel" hidden>
