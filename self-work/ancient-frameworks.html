@@ -9,6 +9,9 @@
 <link rel="stylesheet" href="body/fw.css?v=7">
 <script src="../infra/nav.js?v=59" defer></script>
 <style>
+  .mini-t{border-left:2px solid var(--accent);padding:2px 0 2px 14px;margin:6px 0 22px;max-width:640px}
+  .mini-t h3{margin:0 0 2px;font-family:var(--serif);font-weight:500;font-size:1.15rem;color:var(--accent)}
+  .mini-t p{margin:0;font-size:.88rem;opacity:.8}
   /* tantra: the one-pager */
   .tn-fig{max-width:460px;margin:8px auto 24px}.tn-fig.wide{max-width:820px}.tn-fig svg{display:block;width:100%}
   .tn-fig figcaption{font-size:.85rem;opacity:.7;text-align:center;margin-top:10px}
@@ -437,15 +440,13 @@
   <section class="fw" id="prana" role="tabpanel">
     <p class="fw-lede">India: Ayurveda, Yoga and Tantra, one trinity of life.</p>
     <div class="tabs" role="tablist" aria-label="Prana topics">
-      <button type="button" role="tab" data-view="prana-fundamentals" aria-controls="prana-fundamentals">Cosmic Creation</button>
+      <button type="button" role="tab" data-view="prana-fundamentals" aria-controls="prana-fundamentals">Samkhya</button>
       <button type="button" role="tab" data-view="prana-ayurveda" aria-controls="prana-ayurveda">Ayurveda</button>
       <button type="button" role="tab" data-view="prana-practice" aria-controls="prana-practice">Yoga</button>
       <button type="button" role="tab" data-view="prana-tantra" aria-controls="prana-tantra">Tantra</button>
     </div>
 
     <section class="panel" id="prana-fundamentals" role="tabpanel">
-    <h2 class="part" id="prana-breath">Prana</h2>
-    <p class="part-lede">Breath, life force. In yoga and Ayurveda it moves through all things, and through the body as five winds, the <em>vayus</em>.</p>
     <h2 class="part" id="prana-roots">Roots</h2>
     <p class="part-lede">Ayurveda rests on Samkhya, a philosophy of how creation unfolds. The name joins <em>sam</em>, truth, and <em>khya</em>, to know.</p>
     <p class="part-lede">Ayurveda, Yoga and Tantra are ancient disciplines of life named in the Vedas and Upanishads. They depend on one another, and Ayurveda comes first.</p>
@@ -623,6 +624,8 @@
     <section class="panel" id="prana-ayurveda" role="tabpanel" hidden>
     <h2 class="part" id="prana-meaning">Ayurveda</h2>
     <p class="part-lede">The science of life: <em>ayu</em>, life, and <em>veda</em>, knowing.</p>
+    <div class="mini-t"><h3 id="prana-breath">Prana</h3>
+      <p>Breath, life force. In yoga and Ayurveda it moves through all things, and through the body as five winds, the <em>vayus</em>.</p></div>
     <div class="subtabs" role="tablist" aria-label="Ayurveda">
       <button type="button" role="tab" data-sub="prana-principles" aria-controls="prana-principles">Principles</button>
       <button type="button" role="tab" data-sub="prana-diagnosis" aria-controls="prana-diagnosis">Diagnosis</button>
