@@ -9,6 +9,11 @@
 <link rel="stylesheet" href="body/fw.css?v=7">
 <script src="../infra/nav.js?v=61" defer></script>
 <style>
+  .dcfig .bx{fill:var(--panel);stroke:var(--accent);stroke-width:1.3}.dcfig .bx.base{fill:#2a2418;stroke-width:1.8}
+  .dcfig .root{fill:none;stroke:var(--accent);stroke-width:1.1;opacity:.6}
+  .dcfig .arc{fill:none;stroke:var(--accent);stroke-width:1.5}.dcfig .arc.hi{stroke-width:3}
+  .dcfig .pent{fill:none;stroke:var(--accent);stroke-width:1;stroke-dasharray:4 4;opacity:.5}.dcfig .sb.dim{opacity:.5}
+  .dcfig .rg{fill:none;stroke:var(--accent);stroke-width:1.2}.dcfig .rg.r40{fill:#2a2418;stroke-width:1.8}.dcfig .rg.r76{fill:#1f1c15}.dcfig .rg.r112{fill:#17150f}.dcfig .rg.r150{fill:var(--panel)}
   /* qi: china */
   .zq{margin:18px auto 22px;max-width:640px;padding:4px 0 4px 18px;border-left:2px solid var(--accent)}
   .zq p{margin:0;font-family:var(--serif);font-size:1.15rem;line-height:1.55}
@@ -468,6 +473,7 @@
       <button type="button" role="tab" data-view="prana-ayurveda" aria-controls="prana-ayurveda">Ayurveda</button>
       <button type="button" role="tab" data-view="prana-practice" aria-controls="prana-practice">Yoga</button>
       <button type="button" role="tab" data-view="prana-tantra" aria-controls="prana-tantra">Tantra</button>
+      <button type="button" role="tab" data-view="prana-dharma" aria-controls="prana-dharma">Dharma</button>
     </div>
 
     <section class="panel" id="prana-fundamentals" role="tabpanel">
@@ -2451,6 +2457,95 @@
     <p class="credit">This page follows the outline of Christopher Wallis&rsquo;s <em>Tantra Illuminated</em>, which is listed in Readings. The wording and diagrams are original.</p>
 </section>
 
+    <section class="panel" id="prana-dharma" role="tabpanel" hidden>
+    <h2 class="part" id="prana-dharma-what">Dharma</h2>
+    <p class="part-lede">From the root <em>dhri</em>, to hold or support: dharma is what upholds. In the Vedas the order of things was <em>rita</em>, which keeps the sun on its path and the seasons turning. Dharma grew from it to mean the order of the world, of society and of a single life: law, duty and virtue, and for Buddhists and Jains, the teaching itself.</p>
+    <div class="cards">
+      <section class="section"><h3>Rita</h3><span class="who">Cosmic order</span>
+        <p>In the Vedas, the order that holds the world together, kept by the gods and renewed by sacrifice.</p></section>
+      <section class="section"><h3>Duty</h3><span class="who">The law books</span>
+        <p>The Dharmasutras and Dharmashastras, from about the 3rd century BCE, set out each person&rsquo;s duties by class and stage of life.</p></section>
+      <section class="section"><h3>Virtue</h3><span class="who">Right conduct</span>
+        <p>What is right for anyone to do: honesty, restraint, not harming.</p></section>
+      <section class="section"><h3>Teaching</h3><span class="who">The Buddha&rsquo;s dhamma</span>
+        <p>For Buddhists and Jains, dharma is the truth taught and the path that follows it.</p></section>
+    </div>
+
+    <h2 class="part" id="prana-aims">The four aims of life</h2>
+    <p class="part-lede">The <em>purusharthas</em>: what a human life rightly pursues. Wealth and pleasure are not opposed to the spiritual life, so long as they stand on dharma. Release lies beyond all three.</p>
+    <figure class="qfig dcfig">
+      <svg viewBox="90 10 420 400" role="img" aria-labelledby="da-t">
+        <title id="da-t">The four aims of life as a building: dharma the ground; artha, wealth, and kama, pleasure, two pillars standing on it; moksha, release, a circle above. Beneath the ground, roots: health, which Charaka calls the root of all four.</title>
+        <defs><marker id="da-a" viewBox="0 0 12 10" refX="10" refY="5" markerWidth="8" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L12,5 L0,10 L3,5 Z"/></marker></defs>
+        <circle class="nd em" cx="300" cy="62" r="44"/><text class="nm" x="300" y="58">Moksha</text><text class="sb" x="300" y="75">release</text>
+        <path class="ar" d="M300,150 L300,112" marker-end="url(#da-a)"/>
+        <rect class="bx" x="150" y="150" width="110" height="120" rx="4"/><text class="nm" x="205" y="204">Artha</text><text class="sb" x="205" y="221">wealth, means</text>
+        <rect class="bx" x="340" y="150" width="110" height="120" rx="4"/><text class="nm" x="395" y="204">Kama</text><text class="sb" x="395" y="221">pleasure, love</text>
+        <rect class="bx base" x="110" y="270" width="380" height="56" rx="4"/><text class="nm" x="300" y="296">Dharma</text><text class="sb" x="300" y="313">what upholds: duty, right order</text>
+        <path class="root" d="M300,326 C300,346 290,356 270,366 M300,326 C300,348 312,358 334,368 M300,326 L300,372 M270,366 C258,372 250,374 240,376 M334,368 C346,372 354,374 364,376"/>
+        <text class="sb it" x="300" y="396">beneath them all, arogya: health, the root (Charaka)</text>
+      </svg>
+    </figure>
+    <div class="cards">
+      <section class="section"><h3>Dharma</h3><span class="who">What upholds</span>
+        <p>Duty and right order: the ground the others stand on.</p></section>
+      <section class="section"><h3>Artha</h3><span class="who">Wealth, means</span>
+        <p>Livelihood, property and power, sought rightly.</p></section>
+      <section class="section"><h3>Kama</h3><span class="who">Pleasure, love</span>
+        <p>Desire, beauty and the arts, enjoyed rightly.</p></section>
+      <section class="section"><h3>Moksha</h3><span class="who">Release</span>
+        <p>Freedom from the round of birth and death.</p></section>
+    </div>
+    <blockquote class="zq"><p>Health is the supreme root of dharma, artha, kama and moksha.</p><cite>Charaka Samhita, Sutrasthana 1.15</cite></blockquote>
+    <p class="part-lede after">This is why <a href="#prana-meaning">Ayurveda</a> calls itself the science of life: a body kept well is the ground for all four aims.</p>
+
+    <h2 class="part" id="prana-ashramas">The four stages of life</h2>
+    <p class="part-lede">The <em>ashramas</em>: an ideal life laid out in the law books, a quarter at a time. It was written for upper-caste men, and few ever lived it in full.</p>
+    <figure class="qfig dcfig wide">
+      <svg viewBox="40 30 680 236" role="img" aria-labelledby="db-t">
+        <title id="db-t">The four stages of life as an arc rising and setting like the sun: the student, then the householder at the height, the forest dweller, and the renunciant.</title>
+        <defs></defs>
+        <path class="ln" d="M40,210 L720,210"/>
+        <path class="arc" d="M80.0,230.0 A300,186.0 0 0 1 167.9,98.5"/>
+        <circle class="dot" cx="80.0" cy="230.0" r="4"/>
+        <text class="nm" x="176.0" y="176.0">Brahmacharya</text><text class="sb" x="176.0" y="192.0">the student · to about 25</text>
+        <path class="arc hi" d="M167.9,98.5 A300,186.0 0 0 1 380.0,44.0"/>
+        <circle class="dot" cx="167.9" cy="98.5" r="4"/>
+        <text class="nm" x="268.0" y="112.0">Grihastha</text><text class="sb" x="268.0" y="128.0">the householder · about 25 to 50</text>
+        <path class="arc" d="M380.0,44.0 A300,186.0 0 0 1 592.1,98.5"/>
+        <circle class="dot" cx="380.0" cy="44.0" r="4"/>
+        <text class="nm" x="492.0" y="112.0">Vanaprastha</text><text class="sb" x="492.0" y="128.0">the forest dweller · about 50 to 75</text>
+        <path class="arc" d="M592.1,98.5 A300,186.0 0 0 1 680.0,230.0"/>
+        <circle class="dot" cx="592.1" cy="98.5" r="4"/>
+        <text class="nm" x="584.0" y="176.0">Sannyasa</text><text class="sb" x="584.0" y="192.0">the renunciant · after 75</text>
+        <circle class="dot" cx="680.0" cy="230.0" r="4"/>
+        <text class="sb it" x="380" y="254">a life as one day: rising, the height of the household, and setting toward release</text>
+      </svg>
+    </figure>
+    <div class="cards">
+      <section class="section"><h3>Brahmacharya</h3><span class="who">The student</span>
+        <p>Living with a teacher, learning the Veda, chaste and disciplined.</p></section>
+      <section class="section"><h3>Grihastha</h3><span class="who">The householder</span>
+        <p>Marriage, work, children and hospitality. The law books call it the stage the others depend on.</p></section>
+      <section class="section"><h3>Vanaprastha</h3><span class="who">The forest dweller</span>
+        <p>Handing on the household and withdrawing to simplicity and study.</p></section>
+      <section class="section"><h3>Sannyasa</h3><span class="who">The renunciant</span>
+        <p>Giving up home, name and ritual, wandering toward release.</p></section>
+    </div>
+
+    <h2 class="part" id="prana-svadharma">One&rsquo;s own dharma</h2>
+    <p class="part-lede">In the <em>Bhagavad Gita</em>, the warrior Arjuna will not fight a war against his own family. Krishna answers that he must do his own dharma, and do it without clinging to the outcome: this is karma yoga, the yoga of action.</p>
+    <blockquote class="zq"><p>Better your own dharma, done imperfectly, than another&rsquo;s done well.</p><cite>Bhagavad Gita 3.35</cite></blockquote>
+    <blockquote class="zq"><p>Your right is to the action alone, never to its fruits.</p><cite>Bhagavad Gita 2.47</cite></blockquote>
+    <p class="part-lede after">The <em>Mahabharata</em>, of which the Gita is a part, says again and again that dharma is subtle. Its heroes face choices where every path breaks some duty.</p>
+
+    <h2 class="part" id="prana-common-dharma">The common dharma</h2>
+    <p class="part-lede">Beside the duties of each class, the law books name a dharma for everyone. The <em>Laws of Manu</em> (10.63) lists five: not harming, truthfulness, not stealing, purity, and restraint of the senses. Four of them are among <a href="#prana-limbs">Patanjali&rsquo;s yamas and niyamas</a>.</p>
+
+    <h2 class="part" id="prana-varna">Varna and caste</h2>
+    <p class="part-lede">The law books order society into four <em>varnas</em>: priests and teachers, rulers and warriors, merchants and farmers, and laborers. In practice society was made of thousands of birth groups, <em>jatis</em>. The hierarchy fixed by birth, and the untouchability beneath it, were defended in dharma&rsquo;s name.<sup class="ct" title="Contested">*</sup> They were also rejected from within: by the Buddha, by the bhakti poets, and by B. R. Ambedkar, who publicly burned the <em>Laws of Manu</em> in 1927 and later drafted India&rsquo;s constitution, which abolished untouchability in 1950.</p>
+</section>
+
     <p class="note">This is educational material, not medical advice. Talk to a qualified practitioner before making changes to your health.</p>
   </section>
 
@@ -2461,6 +2556,7 @@
       <button type="button" role="tab" data-view="qi-medicine" aria-controls="qi-medicine">Medicine</button>
       <button type="button" role="tab" data-view="qi-qigong" aria-controls="qi-qigong">Qigong</button>
       <button type="button" role="tab" data-view="qi-neidan" aria-controls="qi-neidan">Neidan</button>
+      <button type="button" role="tab" data-view="qi-confucian" aria-controls="qi-confucian">Confucianism</button>
     </div>
 
     <section class="panel" id="qi-fundamentals" role="tabpanel">
@@ -2896,6 +2992,110 @@
     <p class="credit">The medical diagrams follow the conventions of Giovanni Maciocia&rsquo;s <em>The Foundations of Chinese Medicine</em>. The drawings are original, and the passages from the <em>Zhuangzi</em> are our own renderings of the Chinese.</p>
 </section>
 
+    <section class="panel" id="qi-confucian" role="tabpanel" hidden>
+    <h2 class="part" id="qi-kongzi">Confucianism</h2>
+    <p class="part-lede">Kongzi, Master Kong (551&ndash;479 BCE), whom Jesuit missionaries Latinized as Confucius, taught that a good life is lived among others: in the family, through ritual, and in government. His sayings were gathered by his followers as the <em>Analects</em>. Mencius and Xunzi carried the teaching on; the Han dynasty made it state orthodoxy; and from the 7th century until 1905 the civil-service exams were set on its classics.</p>
+    <blockquote class="zq"><p>At fifteen I set my heart on learning. At thirty I stood firm. At forty I was free of doubt. At fifty I knew the decree of heaven. At sixty my ear was attuned. At seventy I could follow my heart&rsquo;s desire without overstepping what is right.</p><cite>Analects 2.4</cite></blockquote>
+
+    <h2 class="part" id="qi-constants">The five constants</h2>
+    <p class="part-lede">The <em>wuchang</em>, the lasting virtues. Han scholars paired each with one of the <a href="#qi-phases">five phases</a>, so that the person&rsquo;s character and the cosmos follow one pattern.</p>
+    <figure class="qfig dcfig">
+      <svg viewBox="-280 -226 560 426" role="img" aria-labelledby="dc-t">
+        <title id="dc-t">The five constant virtues on a pentagon, each paired with a phase: li, ritual propriety, with fire at the top; xin, trustworthiness, with earth; yi, rightness, with metal; zhi, wisdom, with water; and ren, humaneness, with wood. The person stands at the center.</title>
+        <defs></defs>
+        <path class="pent" d="M0.0,-130.0 L123.6,-40.2 L76.4,105.2 L-76.4,105.2 L-123.6,-40.2 Z"/>
+        <text class="cj" x="0" y="12">人</text><text class="sb" x="0" y="34">the person</text>
+        <circle class="nd" cx="0.0" cy="-130.0" r="32"/><text class="cj sm" x="0.0" y="-121.0">禮</text>
+        <text class="nm" x="0.0" y="-204.0">Li</text><text class="sb" x="0.0" y="-188.0">ritual propriety</text><text class="sb dim" x="0.0" y="-174.0">Fire</text>
+        <circle class="nd" cx="123.6" cy="-40.2" r="32"/><text class="cj sm" x="123.6" y="-31.2">信</text>
+        <text class="nm st" x="165.6" y="-46.2">Xin</text><text class="sb st" x="165.6" y="-30.2">trustworthiness</text><text class="sb dim st" x="165.6" y="-16.2">Earth</text>
+        <circle class="nd" cx="76.4" cy="105.2" r="32"/><text class="cj sm" x="76.4" y="114.2">義</text>
+        <text class="nm" x="76.4" y="157.2">Yi</text><text class="sb" x="76.4" y="173.2">rightness</text><text class="sb dim" x="76.4" y="187.2">Metal</text>
+        <circle class="nd" cx="-76.4" cy="105.2" r="32"/><text class="cj sm" x="-76.4" y="114.2">智</text>
+        <text class="nm" x="-76.4" y="157.2">Zhi</text><text class="sb" x="-76.4" y="173.2">wisdom</text><text class="sb dim" x="-76.4" y="187.2">Water</text>
+        <circle class="nd" cx="-123.6" cy="-40.2" r="32"/><text class="cj sm" x="-123.6" y="-31.2">仁</text>
+        <text class="nm en" x="-165.6" y="-46.2">Ren</text><text class="sb en" x="-165.6" y="-30.2">humaneness</text><text class="sb dim en" x="-165.6" y="-16.2">Wood</text>
+      </svg>
+    </figure>
+    <div class="cards">
+      <section class="section"><h3>Ren</h3><span class="who">Humaneness</span>
+        <p>The heart of the teaching: care for others, grown first in the family.</p></section>
+      <section class="section"><h3>Yi</h3><span class="who">Rightness</span>
+        <p>Doing what is fitting, not what is profitable.</p></section>
+      <section class="section"><h3>Li</h3><span class="who">Ritual propriety</span>
+        <p>The forms of respect and ceremony that shape feeling into conduct.</p></section>
+      <section class="section"><h3>Zhi</h3><span class="who">Wisdom</span>
+        <p>Knowing right from wrong, and people as they are.</p></section>
+      <section class="section"><h3>Xin</h3><span class="who">Trustworthiness</span>
+        <p>Keeping one&rsquo;s word.</p></section>
+    </div>
+    <blockquote class="zq"><p>What you do not want for yourself, do not do to others.</p><cite>Analects 15.24</cite></blockquote>
+    <blockquote class="zq"><p>To restrain the self and return to ritual: that is humaneness.</p><cite>Analects 12.1</cite></blockquote>
+
+    <h2 class="part" id="qi-relations">The five relationships</h2>
+    <p class="part-lede">Mencius names the bonds that hold society together. All but the last are unequal, but each runs both ways: each side owes the other something.</p>
+    <div class="scroll"><table>
+      <thead><tr><th>Between</th><th>What binds them</th></tr></thead>
+      <tbody>
+        <tr><td>Father and son</td><td>Affection</td></tr>
+        <tr><td>Ruler and minister</td><td>Rightness</td></tr>
+        <tr><td>Husband and wife</td><td>Distinction</td></tr>
+        <tr><td>Elder and younger</td><td>Order</td></tr>
+        <tr><td>Friend and friend</td><td>Trust</td></tr>
+      </tbody></table></div>
+
+    <h2 class="part" id="qi-great-learning">The Great Learning</h2>
+    <p class="part-lede">A short classic that sets out eight steps, from the inside outward. Order in the world begins in a sincere heart.</p>
+    <figure class="qfig dcfig wide">
+      <svg viewBox="20 10 540 330" role="img" aria-labelledby="dd-t">
+        <title id="dd-t">The eight steps of the Great Learning: four inner steps, investigating things, extending knowledge, making the intention sincere and setting the heart right, lead into the self at the center of four rings; from the cultivated self outward, the family in order, the state governed, and all under heaven at peace.</title>
+        <defs><marker id="dd-a" viewBox="0 0 12 10" refX="10" refY="5" markerWidth="8" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L12,5 L0,10 L3,5 Z"/></marker></defs>
+        <circle class="rg r150" cx="400" cy="170" r="150"/>
+        <circle class="rg r112" cx="400" cy="170" r="112"/>
+        <circle class="rg r76" cx="400" cy="170" r="76"/>
+        <circle class="rg r40" cx="400" cy="170" r="40"/>
+        <text class="nm" x="400" y="43.0">All under heaven</text>
+        <text class="nm" x="400" y="80.0">The state</text>
+        <text class="nm" x="400" y="116.0">The family</text>
+        <text class="nm" x="400" y="168.0">The self</text>
+        <text class="sb" x="400" y="185">cultivated</text>
+        <text class="nm st" x="40" y="90">1. Investigate things</text>
+        <path class="ar" d="M54,98 L54,114" marker-end="url(#dd-a)"/>
+        <text class="nm st" x="40" y="128">2. Extend knowledge</text>
+        <path class="ar" d="M54,136 L54,152" marker-end="url(#dd-a)"/>
+        <text class="nm st" x="40" y="166">3. Make the intention sincere</text>
+        <path class="ar" d="M54,174 L54,190" marker-end="url(#dd-a)"/>
+        <text class="nm st" x="40" y="204">4. Set the heart right</text>
+        <path class="ar" d="M214,204 C270,214 320,196 362,178" marker-end="url(#dd-a)"/>
+        <text class="sb st" x="40" y="256">the inner steps, then outward ring by ring</text>
+      </svg>
+    </figure>
+    <blockquote class="zq"><p>From the Son of Heaven down to the common people, all alike take cultivating the self as the root.</p><cite>The Great Learning</cite></blockquote>
+
+    <h2 class="part" id="qi-mencius">Mencius</h2>
+    <p class="part-lede">Mencius (4th century BCE) held that human nature is good, and that goodness grows the way a plant does: it can be tended, or stunted, but not forced.</p>
+    <div class="cards">
+      <section class="section"><h3>The child at the well</h3><span class="who">The four sprouts</span>
+        <p>Anyone who suddenly sees a child about to fall into a well feels alarm and pity, not for gain or praise. Everyone has four such sprouts: compassion, shame, deference and a sense of right and wrong. Grown, they become humaneness, rightness, propriety and wisdom.</p></section>
+      <section class="section"><h3>The flood-like qi</h3><span class="who">Haoran zhi qi</span>
+        <p>A qi vast and unbending that, nourished by rightness and never harmed, fills the space between heaven and earth. Without rightness it shrivels.</p></section>
+      <section class="section"><h3>The man of Song</h3><span class="who">Pulling the seedlings</span>
+        <p>A farmer, worried his crop was slow, went out and tugged each seedling a little higher. He came home pleased with his work. By the time his son ran out to look, the field had withered.</p></section>
+    </div>
+
+    <h2 class="part" id="qi-zhuxi">Pattern and qi</h2>
+    <p class="part-lede">The Neo-Confucians answered Buddhism and Daoism with a metaphysics of their own. For Zhu Xi (1130&ndash;1200), everything is <em>qi</em>, the stuff, ordered by <em>li</em>, its pattern. He advised half the day in quiet sitting, <em>jingzuo</em>, and half in study.</p>
+    <div class="cards">
+      <section class="section"><h3>The body is a gift</h3><span class="who">The Classic of Filial Piety</span>
+        <p>It opens by saying that the body, down to the hair and skin, is received from one&rsquo;s parents, and that not daring to harm it is where filial piety begins. Keeping well was a duty to one&rsquo;s family.</p></section>
+      <section class="section"><h3>Scholar-physicians</h3><span class="who">Ruyi</span>
+        <p>From the Song dynasty, many doctors were Confucian scholars who saw medicine as a way of practicing humaneness.</p></section>
+    </div>
+
+    <h2 class="part" id="qi-confucian-criticism">Criticism</h2>
+    <p class="part-lede">The hierarchy of the relationships, and the &ldquo;three obediences&rdquo; that bound a woman to her father, husband and son, were long used to keep people in their place.<sup class="ct" title="Contested">*</sup> The May Fourth movement of 1919 called for overthrowing the &ldquo;Confucian shop&rdquo;, and Mao&rsquo;s campaigns of the 1970s attacked Confucius by name. Today the teaching is being revived, in China and beyond.</p>
+</section>
+
     <p class="note">This is educational material, not medical advice. Talk to a qualified practitioner before making changes to your health.</p>
   </section>
 
@@ -3075,6 +3275,12 @@
       <span>Christopher D. Wallis, 2013. The philosophy, history and practice of classical tantra.</span></li>
     <li><em>Kali Rising</em>
       <span>Rudolph Ballentine, 2010. Tantra&rsquo;s principles for the present day.</span></li>
+    <li><em>The Bhagavad Gita</em>
+      <span>Eknath Easwaran, 1985. A clear translation, with an introduction to each chapter.</span></li>
+    <li><em>The Law Code of Manu</em>
+      <span>Patrick Olivelle, 2004. The best-known law book on dharma, translated by its leading scholar.</span></li>
+    <li><em>The Difficulty of Being Good</em>
+      <span>Gurcharan Das, 2009. The <em>Mahabharata</em> on why dharma is subtle.</span></li>
     </ul>
     <h3 class="sub">Qi &ndash; China</h3>
     <ul class="refs">
@@ -3092,6 +3298,12 @@
       <span>Fabrizio Pregadio, 2019. An anthology of neidan texts in translation.</span></li>
     <li><em>Awaken Healing Energy Through the Tao</em>
       <span>Mantak Chia, 1983. The microcosmic orbit, in a popular modern form.</span></li>
+    <li><em>Confucius: Analects</em>
+      <span>Edward Slingerland, 2003. A translation with the traditional commentaries.</span></li>
+    <li><em>Mengzi</em>
+      <span>Bryan W. Van Norden, 2008. Mencius, with selections from the commentaries.</span></li>
+    <li><em>Confucianism: A Very Short Introduction</em>
+      <span>Daniel K. Gardner, 2014.</span></li>
     </ul>
   </section>
 </main>
