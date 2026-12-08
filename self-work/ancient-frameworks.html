@@ -9,6 +9,9 @@
 <link rel="stylesheet" href="body/fw.css?v=7">
 <script src="../infra/nav.js?v=61" defer></script>
 <style>
+  .chain .ln{stroke:var(--paper);opacity:.3}.chain .nd{fill:var(--panel);stroke:#e0b45c;stroke-width:2}.chain .nd.hi{fill:#e0b45c}
+  .chain .nm{fill:#e0b45c;font-size:16px}.chain .sb{font-size:12px;opacity:.8}
+  .chain .br{fill:none;stroke:#e0b45c;stroke-width:1.6}.chain .gl2{fill:var(--paper);font-size:19px;text-anchor:middle;font-style:italic}
   .wheel .rimband{fill:none;stroke:#2a2418;stroke-width:28}.wheel .rim{fill:none;stroke:#e0b45c;stroke-width:2.4}
   .wheel .spk2{stroke:#e0b45c;stroke-width:3;stroke-linecap:round}.wheel .knob{fill:#e0b45c}
   .wheel .hub{fill:#2a2418;stroke:#e0b45c;stroke-width:2.4}.wheel .hubdot{fill:#e0b45c}
@@ -2623,7 +2626,7 @@
       <button type="button" role="tab" data-view="pali-body" aria-controls="pali-body">The Body</button>
       <button type="button" role="tab" data-view="pali-meditation" aria-controls="pali-meditation">Meditation</button>
       <button type="button" role="tab" data-view="pali-awakening" aria-controls="pali-awakening">Awakening</button>
-      <button type="button" role="tab" data-view="pali-sila" aria-controls="pali-sila">Sila</button>
+      <button type="button" role="tab" data-view="pali-dhamma" aria-controls="pali-dhamma">Dhamma</button>
     </div>
 
     <section class="panel" id="pali-world" role="tabpanel">
@@ -3139,64 +3142,178 @@
     <blockquote class="zq"><p>All conditioned things are bound to pass away. Strive on with care.</p><cite>The Buddha&rsquo;s last words, Digha Nikaya 16</cite></blockquote>
 </section>
 
-    <section class="panel" id="pali-sila" role="tabpanel" hidden>
-    <h2 class="part" id="pali-precepts">The five precepts</h2>
-    <p class="part-lede">The ground of the path for everyone, lay or ordained: to refrain from killing living beings, from taking what is not given, from sexual misconduct, from false speech, and from drink and drugs that cloud the mind.</p>
-    <p class="part-lede after">The Buddha called them five great gifts: whoever keeps them gives countless beings freedom from fear, hostility and harm, and shares in that freedom too (Anguttara Nikaya 8.39).</p>
-    <h2 class="part" id="pali-kamma">Kamma in the Buddha&rsquo;s words</h2>
-    <p class="part-lede">He made kamma a matter of intention, and refused to make it everything: illness, as he told Sivaka, has many causes.</p>
-    <blockquote class="zq"><p>It is intention, monks, that I call kamma. Having intended, one acts, by body, speech and mind.</p><cite>Anguttara Nikaya 6.63</cite></blockquote>
-    <blockquote class="zq"><p>Beings own their actions and inherit their actions. Their actions are their birth, their kin and their refuge. It is action that divides beings into the low and the high.</p><cite>Majjhima Nikaya 135</cite></blockquote>
-    <p class="part-lede after">Why is one person short-lived and another long-lived, one sickly and another healthy, one poor and another rich? The young brahmin Subha asked, and the Buddha answered in that discourse, case by case. Yet he also named the working-out of kamma one of four things not to be thought through, for down that road lies madness (Anguttara Nikaya 4.77).</p>
-    <h2 class="part" id="pali-brahmavihara">The four sublime abidings</h2>
-    <p class="part-lede"><em>Brahmaviharas</em>: four boundless states of heart, spread in every direction, above, below and across, to the whole world.</p>
-    <div class="cards">
-      <section class="section"><h3>Metta</h3><span class="who">Loving-kindness</span>
-        <p>Wishing all beings well.</p></section>
-      <section class="section"><h3>Karuna</h3><span class="who">Compassion</span>
-        <p>Feeling with those who suffer.</p></section>
-      <section class="section"><h3>Mudita</h3><span class="who">Sympathetic joy</span>
-        <p>Gladness at another&rsquo;s good fortune.</p></section>
-      <section class="section"><h3>Upekkha</h3><span class="who">Equanimity</span>
-        <p>A heart that stays level through gain and loss.</p></section>
-    </div>
-    <blockquote class="zq"><p>As a mother would guard her only child with her own life, so toward all beings one should grow a boundless heart.</p><cite>Sutta Nipata 1.8, the discourse on loving-kindness</cite></blockquote>
-    <h2 class="part" id="pali-sigala">The six directions</h2>
-    <p class="part-lede">Young Sigala, keeping his father&rsquo;s dying wish, bathed each morning and bowed to the six directions. The Buddha met him and gave the old rite a new meaning: each direction is a relationship, owing and owed (Digha Nikaya 31).</p>
-    <figure class="qfig pfig">
-      <svg viewBox="-240 -206 480 412" role="img" aria-labelledby="pi-t">
-        <title id="pi-t">The six directions as the Buddha taught them to Sigala: at the center the householder; to the east, mother and father; to the south, teachers; to the west, partner and children; to the north, friends; below, workers and servants; and above, ascetics and brahmins.</title>
-        <defs></defs>
-        <path class="lnk" d="M0,-104 L0,104 M-134,0 L134,0"/>
-        <path class="lnk dash" d="M-176,-146 L176,146"/>
-        <circle class="nd hi" r="56"/><text class="nm s13" x="0.0" y="-1.0">Householder</text><text class="sb s13" x="0.0" y="13.0">at the center</text>
-        <circle class="nd" cx="0" cy="-150" r="50"/><text class="nm s13" x="0.0" y="-151.0">East</text><text class="sb s13 out" x="0.0" y="-137.0">parents</text>
-        <circle class="nd" cx="180" cy="0" r="50"/><text class="nm s13" x="180.0" y="-1.0">South</text><text class="sb s13 out" x="180.0" y="13.0">teachers</text>
-        <circle class="nd" cx="0" cy="150" r="50"/><text class="nm s13" x="0.0" y="149.0">West</text><text class="sb s13 out" x="0.0" y="163.0">partner, children</text>
-        <circle class="nd" cx="-180" cy="0" r="50"/><text class="nm s13" x="-180.0" y="-1.0">North</text><text class="sb s13 out" x="-180.0" y="13.0">friends</text>
-        <circle class="nd" cx="-180" cy="-150" r="40"/><text class="nm s13" x="-180.0" y="-151.0">Above</text><text class="sb s13" x="-180.0" y="-137.0">ascetics</text>
-        <circle class="nd" cx="180" cy="150" r="40"/><text class="nm s13" x="180.0" y="149.0">Below</text><text class="sb s13" x="180.0" y="163.0">workers</text>
+    <section class="panel" id="pali-dhamma" role="tabpanel" hidden>
+    <h2 class="part" id="pali-dhamma-what">Dhamma</h2>
+    <p class="part-lede">The teaching, and the truth it points to. The Buddha gathered the whole path into three trainings, <em>sikkha</em>: virtue, concentration and wisdom. Each is the ground for the next.</p>
+    <blockquote class="zq"><p>This is virtue, this is concentration, this is wisdom. Concentration grounded in virtue brings great fruit. Wisdom grounded in concentration brings great fruit. The mind grounded in wisdom is freed from the taints.</p><cite>Digha Nikaya 16, said again and again in the Buddha&rsquo;s last year</cite></blockquote>
+    <figure class="qfig pfig wide chain">
+      <svg viewBox="0 0 1100 236" role="img" aria-labelledby="pj-t">
+        <title id="pj-t">The chain from virtue to release, in eleven steps: virtue, no regret, gladness, joy, calm, ease, concentration, seeing things as they are, disenchantment, dispassion and release. Brackets beneath group them: virtue is sila; the steps up to concentration are samadhi; seeing as it is through release is panna.</title>
+        <path class="ln" d="M40,96 L1060,96"/>
+        <circle class="nd hi" cx="50" cy="96" r="13"/>
+        <text class="nm" x="50" y="58">Virtue</text><text class="sb" x="50" y="74">sila</text>
+        <circle class="nd" cx="150" cy="96" r="13"/>
+        <text class="nm" x="150" y="140">No regret</text><text class="sb" x="150" y="156">avippatisara</text>
+        <circle class="nd" cx="250" cy="96" r="13"/>
+        <text class="nm" x="250" y="58">Gladness</text><text class="sb" x="250" y="74">pamojja</text>
+        <circle class="nd" cx="350" cy="96" r="13"/>
+        <text class="nm" x="350" y="140">Joy</text><text class="sb" x="350" y="156">piti</text>
+        <circle class="nd" cx="450" cy="96" r="13"/>
+        <text class="nm" x="450" y="58">Calm</text><text class="sb" x="450" y="74">passaddhi</text>
+        <circle class="nd" cx="550" cy="96" r="13"/>
+        <text class="nm" x="550" y="140">Ease</text><text class="sb" x="550" y="156">sukha</text>
+        <circle class="nd hi" cx="650" cy="96" r="13"/>
+        <text class="nm" x="650" y="58">Concentration</text><text class="sb" x="650" y="74">samadhi</text>
+        <circle class="nd" cx="750" cy="96" r="13"/>
+        <text class="nm" x="750" y="140">Seeing as it is</text><text class="sb" x="750" y="156">yathabhuta</text>
+        <circle class="nd" cx="850" cy="96" r="13"/>
+        <text class="nm" x="850" y="58">Disenchantment</text><text class="sb" x="850" y="74">nibbida</text>
+        <circle class="nd" cx="950" cy="96" r="13"/>
+        <text class="nm" x="950" y="140">Dispassion</text><text class="sb" x="950" y="156">viraga</text>
+        <circle class="nd hi" cx="1050" cy="96" r="13"/>
+        <text class="nm" x="1050" y="58">Release</text><text class="sb" x="1050" y="74">vimutti</text>
+        <path class="br" d="M16,186 L16,194 L84,194 L84,186"/><text class="gl2" x="50" y="220">Sila</text>
+        <path class="br" d="M116,186 L116,194 L684,194 L684,186"/><text class="gl2" x="400" y="220">Samadhi</text>
+        <path class="br" d="M716,186 L716,194 L1084,194 L1084,186"/><text class="gl2" x="900" y="220">Panna</text>
       </svg>
     </figure>
-    <div class="cards">
-      <section class="section"><h3>East</h3><span class="who">Parents</span>
-        <p>A child supports them, keeps the family and its traditions, and honors them after death. They hold the child back from harm, guide it toward good, teach it a skill, and pass on what they have.</p></section>
-      <section class="section"><h3>South</h3><span class="who">Teachers</span>
-        <p>A student rises for them, serves and listens. They train the student well and speak well of them.</p></section>
-      <section class="section"><h3>West</h3><span class="who">Partner and children</span>
-        <p>A husband honors his wife, is faithful, and shares authority and wealth. She manages the home well, is faithful and skilled.</p></section>
-      <section class="section"><h3>North</h3><span class="who">Friends</span>
-        <p>Generosity, kind words, help and loyalty, given and returned.</p></section>
-      <section class="section"><h3>Below</h3><span class="who">Workers</span>
-        <p>An employer gives fair work, food and wages, care in sickness, and rest. Workers rise early, work well, and speak well of the house.</p></section>
-      <section class="section"><h3>Above</h3><span class="who">Ascetics</span>
-        <p>The household offers kindness and support. The ascetic restrains them from harm, teaches, and shows the way.</p></section>
+    <p class="part-lede after">One step leads to the next without effort, the Buddha said: a person of virtue need not wish to be free of regret; it is natural that they are (Anguttara Nikaya 10.2). The path&rsquo;s eight factors fall into the same three (Majjhima Nikaya 44): speech, action and livelihood are virtue; effort, mindfulness and concentration are concentration; view and intention are wisdom.</p>
+    <div class="subtabs" role="tablist" aria-label="Dhamma">
+      <button type="button" role="tab" data-sub="pali-sila" aria-controls="pali-sila">Sila</button>
+      <button type="button" role="tab" data-sub="pali-samadhi" aria-controls="pali-samadhi">Samadhi</button>
+      <button type="button" role="tab" data-sub="pali-panna" aria-controls="pali-panna">Panna</button>
     </div>
-    <h2 class="part" id="pali-kalamas">The Kalamas</h2>
-    <p class="part-lede">The people of Kesaputta were weary of teachers who each praised their own doctrine and damned the rest. Whom should they believe? (Anguttara Nikaya 3.65).</p>
-    <blockquote class="zq"><p>Do not go by what is repeated, by tradition, by rumor, by scripture, by logic, by inference, by appearances, by liking a view, by a speaker&rsquo;s seeming ability, or because you think, &ldquo;this monk is our teacher.&rdquo; When you know for yourselves that these things are unwholesome and lead to harm and suffering, give them up.</p><cite>Anguttara Nikaya 3.65</cite></blockquote>
-    <h2 class="part" id="pali-friendship">Good friends</h2>
-    <p class="part-lede">Ananda once said that good friendship is half of the holy life. &ldquo;Not so, Ananda,&rdquo; the Buddha replied. &ldquo;It is the whole of the holy life&rdquo; (Samyutta Nikaya 45.2).</p>
+      <div class="subpanel" id="pali-sila" role="tabpanel">
+        <h2 class="part" id="pali-precepts">The five precepts</h2>
+        <p class="part-lede">The ground of the path for everyone, lay or ordained: to refrain from killing living beings, from taking what is not given, from sexual misconduct, from false speech, and from drink and drugs that cloud the mind.</p>
+        <p class="part-lede after">The Buddha called them five great gifts: whoever keeps them gives countless beings freedom from fear, hostility and harm, and shares in that freedom too (Anguttara Nikaya 8.39).</p>
+        <h2 class="part" id="pali-kamma">Kamma in the Buddha&rsquo;s words</h2>
+        <p class="part-lede">He made kamma a matter of intention, and refused to make it everything: illness, as he told Sivaka, has many causes.</p>
+        <blockquote class="zq"><p>It is intention, monks, that I call kamma. Having intended, one acts, by body, speech and mind.</p><cite>Anguttara Nikaya 6.63</cite></blockquote>
+        <blockquote class="zq"><p>Beings own their actions and inherit their actions. Their actions are their birth, their kin and their refuge. It is action that divides beings into the low and the high.</p><cite>Majjhima Nikaya 135</cite></blockquote>
+        <p class="part-lede after">Why is one person short-lived and another long-lived, one sickly and another healthy, one poor and another rich? The young brahmin Subha asked, and the Buddha answered in that discourse, case by case. Yet he also named the working-out of kamma one of four things not to be thought through, for down that road lies madness (Anguttara Nikaya 4.77).</p>
+        <h2 class="part" id="pali-brahmavihara">The four sublime abidings</h2>
+        <p class="part-lede"><em>Brahmaviharas</em>: four boundless states of heart, spread in every direction, above, below and across, to the whole world.</p>
+        <div class="cards">
+          <section class="section"><h3>Metta</h3><span class="who">Loving-kindness</span>
+            <p>Wishing all beings well.</p></section>
+          <section class="section"><h3>Karuna</h3><span class="who">Compassion</span>
+            <p>Feeling with those who suffer.</p></section>
+          <section class="section"><h3>Mudita</h3><span class="who">Sympathetic joy</span>
+            <p>Gladness at another&rsquo;s good fortune.</p></section>
+          <section class="section"><h3>Upekkha</h3><span class="who">Equanimity</span>
+            <p>A heart that stays level through gain and loss.</p></section>
+        </div>
+        <blockquote class="zq"><p>As a mother would guard her only child with her own life, so toward all beings one should grow a boundless heart.</p><cite>Sutta Nipata 1.8, the discourse on loving-kindness</cite></blockquote>
+        <h2 class="part" id="pali-sigala">The six directions</h2>
+        <p class="part-lede">Young Sigala, keeping his father&rsquo;s dying wish, bathed each morning and bowed to the six directions. The Buddha met him and gave the old rite a new meaning: each direction is a relationship, owing and owed (Digha Nikaya 31).</p>
+        <figure class="qfig pfig">
+          <svg viewBox="-240 -206 480 412" role="img" aria-labelledby="pi-t">
+            <title id="pi-t">The six directions as the Buddha taught them to Sigala: at the center the householder; to the east, mother and father; to the south, teachers; to the west, partner and children; to the north, friends; below, workers and servants; and above, ascetics and brahmins.</title>
+            <defs></defs>
+            <path class="lnk" d="M0,-104 L0,104 M-134,0 L134,0"/>
+            <path class="lnk dash" d="M-176,-146 L176,146"/>
+            <circle class="nd hi" r="56"/><text class="nm s13" x="0.0" y="-1.0">Householder</text><text class="sb s13" x="0.0" y="13.0">at the center</text>
+            <circle class="nd" cx="0" cy="-150" r="50"/><text class="nm s13" x="0.0" y="-151.0">East</text><text class="sb s13 out" x="0.0" y="-137.0">parents</text>
+            <circle class="nd" cx="180" cy="0" r="50"/><text class="nm s13" x="180.0" y="-1.0">South</text><text class="sb s13 out" x="180.0" y="13.0">teachers</text>
+            <circle class="nd" cx="0" cy="150" r="50"/><text class="nm s13" x="0.0" y="149.0">West</text><text class="sb s13 out" x="0.0" y="163.0">partner, children</text>
+            <circle class="nd" cx="-180" cy="0" r="50"/><text class="nm s13" x="-180.0" y="-1.0">North</text><text class="sb s13 out" x="-180.0" y="13.0">friends</text>
+            <circle class="nd" cx="-180" cy="-150" r="40"/><text class="nm s13" x="-180.0" y="-151.0">Above</text><text class="sb s13" x="-180.0" y="-137.0">ascetics</text>
+            <circle class="nd" cx="180" cy="150" r="40"/><text class="nm s13" x="180.0" y="149.0">Below</text><text class="sb s13" x="180.0" y="163.0">workers</text>
+          </svg>
+        </figure>
+        <div class="cards">
+          <section class="section"><h3>East</h3><span class="who">Parents</span>
+            <p>A child supports them, keeps the family and its traditions, and honors them after death. They hold the child back from harm, guide it toward good, teach it a skill, and pass on what they have.</p></section>
+          <section class="section"><h3>South</h3><span class="who">Teachers</span>
+            <p>A student rises for them, serves and listens. They train the student well and speak well of them.</p></section>
+          <section class="section"><h3>West</h3><span class="who">Partner and children</span>
+            <p>A husband honors his wife, is faithful, and shares authority and wealth. She manages the home well, is faithful and skilled.</p></section>
+          <section class="section"><h3>North</h3><span class="who">Friends</span>
+            <p>Generosity, kind words, help and loyalty, given and returned.</p></section>
+          <section class="section"><h3>Below</h3><span class="who">Workers</span>
+            <p>An employer gives fair work, food and wages, care in sickness, and rest. Workers rise early, work well, and speak well of the house.</p></section>
+          <section class="section"><h3>Above</h3><span class="who">Ascetics</span>
+            <p>The household offers kindness and support. The ascetic restrains them from harm, teaches, and shows the way.</p></section>
+        </div>
+        <h2 class="part" id="pali-kalamas">The Kalamas</h2>
+        <p class="part-lede">The people of Kesaputta were weary of teachers who each praised their own doctrine and damned the rest. Whom should they believe? (Anguttara Nikaya 3.65).</p>
+        <blockquote class="zq"><p>Do not go by what is repeated, by tradition, by rumor, by scripture, by logic, by inference, by appearances, by liking a view, by a speaker&rsquo;s seeming ability, or because you think, &ldquo;this monk is our teacher.&rdquo; When you know for yourselves that these things are unwholesome and lead to harm and suffering, give them up.</p><cite>Anguttara Nikaya 3.65</cite></blockquote>
+        <h2 class="part" id="pali-friendship">Good friends</h2>
+        <p class="part-lede">Ananda once said that good friendship is half of the holy life. &ldquo;Not so, Ananda,&rdquo; the Buddha replied. &ldquo;It is the whole of the holy life&rdquo; (Samyutta Nikaya 45.2).</p>
+      </div>
+      <div class="subpanel" id="pali-samadhi" role="tabpanel" hidden>
+        <h2 class="part" id="pali-samadhi-what">Samadhi</h2>
+        <p class="part-lede">Concentration: the mind gathered into one. It is the middle of the three trainings, and the ground for wisdom.</p>
+        <blockquote class="zq"><p>Unification of mind is concentration. The four foundations of mindfulness are its basis, the four right efforts its equipment, and their practice, repeated and developed, is its development.</p><cite>Majjhima Nikaya 44, the nun Dhammadinna</cite></blockquote>
+        <blockquote class="zq"><p>Develop concentration, monks. One who is concentrated knows things as they really are.</p><cite>Samyutta Nikaya 22.5</cite></blockquote>
+        <h2 class="part" id="pali-efforts">The four right efforts</h2>
+        <p class="part-lede">Right effort, the sixth factor of the path, in full (Anguttara Nikaya 4.13).</p>
+        <div class="cards">
+          <section class="section"><h3>To prevent</h3><span class="who">Samvara</span>
+            <p>Keeping unwholesome states that have not arisen from arising.</p></section>
+          <section class="section"><h3>To abandon</h3><span class="who">Pahana</span>
+            <p>Letting go of unwholesome states that have arisen.</p></section>
+          <section class="section"><h3>To develop</h3><span class="who">Bhavana</span>
+            <p>Arousing wholesome states that have not yet arisen.</p></section>
+          <section class="section"><h3>To maintain</h3><span class="who">Anurakkhana</span>
+            <p>Keeping wholesome states that have arisen, and bringing them to fullness.</p></section>
+        </div>
+        <h2 class="part" id="pali-four-developments">Four ways to develop concentration</h2>
+        <p class="part-lede">The Buddha named four, each with its own fruit (Anguttara Nikaya 4.41).</p>
+        <div class="cards">
+          <section class="section"><h3>The four jhanas</h3><span class="who">A pleasant abiding</span>
+            <p>Leads to living at ease, here and now.</p></section>
+          <section class="section"><h3>The perception of light</h3><span class="who">Day as night, night as day</span>
+            <p>Leads to knowledge and vision.</p></section>
+          <section class="section"><h3>Knowing as things arise</h3><span class="who">Feelings, perceptions, thoughts</span>
+            <p>Knowing each as it arises, stays and passes. Leads to mindfulness and clear knowing.</p></section>
+          <section class="section"><h3>Rise and fall</h3><span class="who">The five aggregates</span>
+            <p>Watching each aggregate arise and pass. Leads to the ending of the taints.</p></section>
+        </div>
+        <h2 class="part" id="pali-faculties">The five faculties</h2>
+        <p class="part-lede">Faith, energy, mindfulness, concentration and wisdom: strengths to be kept in balance, faith with wisdom, energy with concentration, and mindfulness watching over all (Samyutta Nikaya 48).</p>
+        <div class="cards">
+          <section class="section"><h3>The lute</h3><span class="who">Anguttara Nikaya 6.55</span>
+            <p>The monk Sona, once a musician, strove so hard his feet bled, and nearly gave up. The Buddha asked: when your lute&rsquo;s strings were too tight, did it sound well? Too slack? &ldquo;No, only when they were neither.&rdquo; So with effort: too much becomes restlessness, too little laziness. Tune it evenly.</p></section>
+        </div>
+        <p class="part-lede after">The practices themselves are in Meditation: <a href="#pali-breathing">mindfulness of breathing</a>, <a href="#pali-hindrances">the five hindrances</a> and <a href="#pali-jhanas">the four jhanas</a>.</p>
+      </div>
+      <div class="subpanel" id="pali-panna" role="tabpanel" hidden>
+        <h2 class="part" id="pali-panna-what">Panna</h2>
+        <p class="part-lede">Wisdom: not knowing more, but seeing clearly. It completes the three trainings, and it is what frees.</p>
+        <blockquote class="zq"><p>The noble disciple is wise, with the wisdom that sees arising and passing away: noble, piercing, and leading to the full ending of suffering.</p><cite>Samyutta Nikaya 48.10</cite></blockquote>
+        <h2 class="part" id="pali-three-wisdoms">Three kinds of wisdom</h2>
+        <p class="part-lede">Wisdom grows in three ways (Digha Nikaya 33).</p>
+        <div class="cards">
+          <section class="section"><h3>Hearing</h3><span class="who">Sutamaya</span>
+            <p>From the teaching: listening, learning, remembering.</p></section>
+          <section class="section"><h3>Thinking</h3><span class="who">Cintamaya</span>
+            <p>From reflection: turning the teaching over and testing it.</p></section>
+          <section class="section"><h3>Developing</h3><span class="who">Bhavanamaya</span>
+            <p>From practice: seen directly in one&rsquo;s own experience.</p></section>
+        </div>
+        <h2 class="part" id="pali-roots">The roots</h2>
+        <p class="part-lede">Asked what right view is, Sariputta answered: to know the wholesome and its roots, and the unwholesome and its roots (Majjhima Nikaya 9).</p>
+        <div class="scroll"><table>
+          <thead><tr><th>Unwholesome roots</th><th>Wholesome roots</th></tr></thead>
+          <tbody>
+            <tr><td>Greed, <span class="dim">lobha</span></td><td>Non-greed: generosity</td></tr>
+            <tr><td>Hatred, <span class="dim">dosa</span></td><td>Non-hatred: goodwill</td></tr>
+            <tr><td>Delusion, <span class="dim">moha</span></td><td>Non-delusion: wisdom</td></tr>
+          </tbody></table></div>
+        <h2 class="part" id="pali-right-view">Two kinds of right view</h2>
+        <p class="part-lede">The first factor of the path works on two levels (Majjhima Nikaya 117).</p>
+        <div class="cards">
+          <section class="section"><h3>Ordinary right view</h3><span class="who">With the taints</span>
+            <p>That giving has fruit, that good and bad actions bear results, that there is this world and the next, and that there are those who live well and know it. It leads to a good rebirth.</p></section>
+          <section class="section"><h3>Noble right view</h3><span class="who">Beyond the world</span>
+            <p>The wisdom of one on the path: seeing the four truths directly. It leads out of the round altogether.</p></section>
+        </div>
+        <h2 class="part" id="pali-seeing">Seeing things as they are</h2>
+        <p class="part-lede">Wisdom&rsquo;s work is to see the <a href="#pali-marks">three marks</a> in the <a href="#pali-aggregates">five aggregates</a>, and the <a href="#pali-dependent">chain of conditions</a> that turns them. What follows is <a href="#pali-stages">awakening</a>.</p>
+        <blockquote class="zq"><p>Seeing so, the well-taught noble disciple grows weary of form, of feeling, of perception, of formations, of consciousness. Weary, they fade from him. Fading, he is freed.</p><cite>Samyutta Nikaya 22.59</cite></blockquote>
+      </div>
     <p class="credit">The passages from the Pali are our own renderings, cited by collection and sutta number. The canon itself has no diagrams; the drawings here are original, made to show what the texts describe.</p>
 </section>
 
