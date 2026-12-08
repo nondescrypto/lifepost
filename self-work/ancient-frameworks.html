@@ -9,6 +9,10 @@
 <link rel="stylesheet" href="body/fw.css?v=7">
 <script src="../infra/nav.js?v=59" defer></script>
 <style>
+  .recipe .rlab{font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;opacity:.6;margin:14px 0 4px}
+  .recipe ul.ring{display:block;list-style:none;margin:0;padding:0;font-size:.88rem;line-height:1.6}
+  .recipe ul.ring li::before{content:"· ";color:var(--accent)}
+  .recipe ol.rmet{margin:0;padding-left:1.2em;font-size:.88rem;line-height:1.6}.recipe ol.rmet li{margin-bottom:4px}.recipe ol.rmet li::marker{color:var(--accent)}
   /* the widest tables leave the text column on laptop screens and up, centred, so they need not scroll */
   @media (min-width:960px){
     .scroll.wide{position:relative;left:50%;transform:translateX(-50%);width:min(1320px,calc(100vw - 64px))}
@@ -1517,6 +1521,7 @@
         <button type="button" role="tab" data-sub="prana-nu-tastes" aria-controls="prana-nu-tastes">Tastes</button>
         <button type="button" role="tab" data-sub="prana-nu-foods" aria-controls="prana-nu-foods">Foods</button>
         <button type="button" role="tab" data-sub="prana-nu-medicines" aria-controls="prana-nu-medicines">Medicines</button>
+        <button type="button" role="tab" data-sub="prana-nu-recipes" aria-controls="prana-nu-recipes">Recipes</button>
         <button type="button" role="tab" data-sub="prana-nu-gems" aria-controls="prana-nu-gems">Gems, Metals &amp; Colors</button>
         <button type="button" role="tab" data-sub="prana-nu-suggestions" aria-controls="prana-nu-suggestions">Suggestions</button>
       </div>
@@ -1836,6 +1841,52 @@
           </tbody></table></div>
         </div>
         <p class="nu-foot"><sup class="ct">*</sup> Contested: kept as Lad gives it, but disputed, or unsafe to try. For any poisoning, call emergency services.</p>
+      </div>
+      <div class="subpanel" id="prana-nu-recipes" role="tabpanel" hidden>
+        <h2 class="part" id="prana-recipes">Recipes</h2>
+        <p class="part-lede">The preparations the remedies call for: ghee and the medicated ghees, the oils, lassi, and two drinks.</p>
+        <div class="cards recipes">
+          <section class="section recipe" id="prana-recipe-almond-drink"><h3>Almond drink</h3><span class="who">For energy and ojas</span>
+            <p class="rlab">You need</p>
+            <ul class="ring"><li>10 almonds</li><li>1 cup warm milk</li><li>A pinch each of cardamom powder and freshly ground black pepper</li><li>1 teaspoon honey</li></ul>
+            <p class="rlab">Method</p>
+            <ol class="rmet"><li>Soak the almonds in water overnight.</li><li>In the morning, slip off their skins.</li><li>Blend them with the milk, cardamom, pepper and honey for five minutes on high, and drink.</li></ol></section>
+          <section class="section recipe" id="prana-recipe-lassi"><h3>Lassi</h3><span class="who">Buttermilk, for digestion</span>
+            <p class="rlab">You need</p>
+            <ul class="ring"><li>1 quart milk</li><li>A little lemon juice</li><li>1 tablespoon yogurt culture</li><li>Water</li><li>Maple syrup, if you like</li></ul>
+            <p class="rlab">Method</p>
+            <ol class="rmet"><li>Bring the milk just to the boil, then let it simmer and squeeze in a little lemon juice.</li><li>Stir in the yogurt culture, cover, and keep it somewhere warm and dark overnight.</li><li>By morning it is fresh yogurt: blend it with an equal amount of water, sweetened with maple syrup if you like.</li></ol></section>
+          <section class="section recipe" id="prana-recipe-ghee"><h3>Ghee</h3><span class="who">Clarified butter</span>
+            <p class="rlab">You need</p>
+            <ul class="ring"><li>1 pound unsalted butter</li></ul>
+            <p class="rlab">Method</p>
+            <ol class="rmet"><li>Melt the butter over a medium heat, then let it boil for about twelve minutes. Leave the froth that rises: it holds medicinal properties.</li><li>Turn the heat low. The butter turns golden and smells rather like popcorn.</li><li>It is ready when a drop or two of water crackles in it. Let it cool and pour it through a strainer.</li><li>Ghee keeps without a refrigerator.</li></ol></section>
+          <section class="section recipe" id="prana-recipe-licorice-ghee"><h3>Licorice ghee</h3><span class="who">For diabetes, bronchitis, colds, asthma, ulcers and wounds</span>
+            <p class="rlab">You need</p>
+            <ul class="ring"><li>1 part licorice powder</li><li>8 parts water</li><li>Ghee</li></ul>
+            <p class="rlab">Method</p>
+            <ol class="rmet"><li>Boil the licorice in the water until a quarter of it remains: this is the decoction.</li><li>Add an equal part of ghee, then an equal part of water.</li><li>Boil until all the water has gone. What remains is licorice ghee.</li></ol></section>
+          <section class="section recipe" id="prana-recipe-calamus-root-ghee"><h3>Calamus root ghee</h3><span class="who">A medicine for the mind and senses</span>
+            <p class="rlab">You need</p>
+            <ul class="ring"><li>1 part calamus root powder</li><li>8 parts water</li><li>Ghee</li></ul>
+            <p class="rlab">Method</p>
+            <ol class="rmet"><li>Boil the calamus in the water until a quarter of it remains.</li><li>Add an equal part of ghee, then an equal part of water.</li><li>Boil until the water has gone. What remains is calamus root ghee.</li></ol></section>
+          <section class="section recipe" id="prana-recipe-clove-oil"><h3>Clove oil</h3><span class="who">For toothache and ringing in the ears</span>
+            <p class="rlab">You need</p>
+            <ul class="ring"><li>5 whole cloves</li><li>1 tablespoon sesame oil</li></ul>
+            <p class="rlab">Method</p>
+            <ol class="rmet"><li>Boil the cloves in the oil, and leave them in it.</li><li>Use it warm.</li></ol></section>
+          <section class="section recipe" id="prana-recipe-garlic-oil"><h3>Garlic oil</h3><span class="who">For earache, toothache and the gums</span>
+            <p class="rlab">You need</p>
+            <ul class="ring"><li>2 cloves garlic</li><li>1 tablespoon sesame oil</li></ul>
+            <p class="rlab">Method</p>
+            <ol class="rmet"><li>Crush the garlic into the oil and bring it to the boil.</li><li>Leave the garlic in, and use the oil warm.</li></ol></section>
+          <section class="section recipe" id="prana-recipe-yogi-tea"><h3>Yogi tea</h3><span class="who">A warming, digestive tea</span>
+            <p class="rlab">You need</p>
+            <ul class="ring"><li>2 teaspoons fresh grated ginger</li><li>4 whole cardamom seeds</li><li>8 whole cloves</li><li>1 cinnamon stick</li><li>8 cups water</li><li>1 ounce cow's milk</li></ul>
+            <p class="rlab">Method</p>
+            <ol class="rmet"><li>Boil the spices in the water until half the liquid remains.</li><li>Let it cool, add the milk, and drink.</li></ol></section>
+        </div>
       </div>
       <div class="subpanel" id="prana-nu-gems" role="tabpanel" hidden>
         <h2 class="part" id="prana-gems">Gems and stones</h2>
