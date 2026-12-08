@@ -60,3 +60,10 @@
   .subtabs{position:sticky;top:calc(56px + var(--fwh,60px) + var(--above,0px));z-index:4;background:var(--black)}
   .subtabs.inner{z-index:3}
 }
+/* the credit box under a framework, and any credit straight after cards or a table, kept clear of what is above it */
+.fw > .credit{margin-top:48px}
+.cards + .credit,.people + .credit,.scroll + .credit,.cards + .note{margin-top:40px}
+/* blocks that follow one another directly: room between them */
+.fw .cards + .cards{margin-top:32px}
+.fw .cards + .qfig,.fw .people + .qfig,.fw .scroll + .qfig{margin-top:36px}
+.fw .cards + .people,.fw .scroll + .people{margin-top:32px}
