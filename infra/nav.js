@@ -14,7 +14,7 @@
   var url = function (href) { return new URL(href, root).href; };
 
   var NAV = [
-    {name: 'Self Work', href: 'self-work/index.html', accent: '#d1a24e', wide: ['Insights and Origin Stories', 'self-work/insights.html'], groups: [
+    {name: 'Self Work', href: 'self-work/index.html', accent: '#d1a24e', groups: [
       {name: 'Mind', href: 'self-work/mind.html', button: ['Mapping the Mind', 'self-work/mapping-the-mind.html'], items: [['Astrology', 'self-work/astrology.html'], ['Symbolism', 'self-work/symbolism.html'],
         ['Syntheses', 'self-work/syntheses.html'], ['Commentaries', 'self-work/commentaries.html']]},
       {name: 'Body', href: 'self-work/body.html', button: ['Feeling the Body', 'self-work/feeling-the-body.html'], items: [['Eastern Worlds', 'self-work/ancient-frameworks.html'], ['Western Worlds', 'self-work/western-worlds.html'], ['Abrahamic Worlds', 'self-work/abrahamic-worlds.html'], ['Modernity', 'self-work/modernity.html']]},

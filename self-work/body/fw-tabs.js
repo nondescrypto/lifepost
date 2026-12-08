@@ -75,6 +75,8 @@
     const id = decodeURIComponent(location.hash.slice(1)), el = id && $(id);
     if (fws.includes(id)) return show(id, null, null);
     if (extras.includes(id)) return showExtra(id);
+    const ex = el && el.closest('.fw-extra');                     // something inside an extra view, such as one card of a rope
+    if (ex) { showExtra(ex.id); requestAnimationFrame(() => el.scrollIntoView({block: 'start'})); return; }
     const fw = el && el.closest('.fw'), panel = el && el.closest('.panel'), sub = el && el.closest('.subpanel');
     for (let sp = sub; sp; sp = sp.parentElement.closest('.subpanel')) openSub(sp.id);   // and any it sits inside
     measure();
