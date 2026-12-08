@@ -9,6 +9,13 @@
 <link rel="stylesheet" href="body/fw.css?v=7">
 <script src="../infra/nav.js?v=61" defer></script>
 <style>
+  .wheel .rimband{fill:none;stroke:#2a2418;stroke-width:28}.wheel .rim{fill:none;stroke:#e0b45c;stroke-width:2.4}
+  .wheel .spk2{stroke:#e0b45c;stroke-width:3;stroke-linecap:round}.wheel .knob{fill:#e0b45c}
+  .wheel .hub{fill:#2a2418;stroke:#e0b45c;stroke-width:2.4}.wheel .hubdot{fill:#e0b45c}
+  .wheel .nm.big{font-size:18px;fill:#e0b45c}.wheel .sb.br{font-size:12.5px;opacity:.9}
+  .wheel .nm.big.st,.wheel .sb.br.st{text-anchor:start}.wheel .nm.big.en,.wheel .sb.br.en{text-anchor:end}
+  .wheel .grp2{fill:none;stroke:#e0b45c;stroke-width:2.2;stroke-linecap:round}
+  .wheel .gl2{fill:var(--paper);font-size:19px;text-anchor:middle;font-style:italic;letter-spacing:.02em}.wheel .gl2.st{text-anchor:start}.wheel .gl2.en{text-anchor:end}
   /* buddhism: the pali canon */
   .pfig .bk{fill:var(--panel);stroke:var(--accent);stroke-width:1.4}.pfig .bk.hi{fill:#2a2418}.pfig .wv{fill:none;stroke:var(--accent);stroke-width:.8;opacity:.45}
   .pfig .li{fill:var(--paper);font-family:var(--sans);font-size:11.5px;text-anchor:middle;opacity:.75}.pfig .li .lt{fill:var(--accent);font-family:var(--serif);font-size:13px;opacity:1}
@@ -2863,33 +2870,39 @@
     <blockquote class="zq"><p>One eats not for fun, not for indulgence, not for looks, but only to keep this body going, to ease hunger, and to support the holy life.</p><cite>Majjhima Nikaya 2</cite></blockquote>
     <h2 class="part" id="pali-elements">The body&rsquo;s elements</h2>
     <p class="part-lede">In several discourses the Buddha takes the body apart into its elements, and asks the listener to see each as just an element: &ldquo;this is not mine, this I am not, this is not my self&rdquo; (Majjhima Nikaya 28, 62 and 140).</p>
-    <figure class="qfig pfig">
-      <svg viewBox="-206 -206 412 412" role="img" aria-labelledby="pe-t">
-        <title id="pe-t">The elements of the body, from the Buddha&#8217;s own analysis: a circle in four quarters. Earth, what is solid: hair, nails, teeth, skin, flesh, bones and organs. Water, what is liquid: bile, phlegm, blood, sweat and urine. Fire, what warms, ages and digests. Air, what moves: the winds within and the breath. At the center, space.</title>
+    <figure class="qfig pfig wide wheel">
+      <svg viewBox="-590 -410 1180 820" role="img" aria-labelledby="pf-t">
+        <title id="pf-t">The noble eightfold path as a wheel of eight spokes: right view, intention, speech, action, livelihood, effort, mindfulness and concentration. Outer arcs group them: wisdom, the first two; ethics, the next three; concentration, the last three.</title>
         <defs></defs>
-        <circle class="ring2" r="196"/><path class="lnk" d="M-196,0 L196,0 M0,-196 L0,196"/>
-        <text class="nm" x="-92" y="-106">Earth <tspan class="lt">pathavi</tspan></text>
-        <text class="sb" x="-92" y="-86">what is hard and solid:</text>
-        <text class="sb" x="-92" y="-72">hair, nails, teeth,</text>
-        <text class="sb" x="-92" y="-58">skin, flesh, sinews,</text>
-        <text class="sb" x="-92" y="-44">bones, organs</text>
-        <text class="nm" x="92" y="-106">Water <tspan class="lt">apo</tspan></text>
-        <text class="sb" x="92" y="-86">what is liquid and</text>
-        <text class="sb" x="92" y="-72">cohesive: bile, phlegm,</text>
-        <text class="sb" x="92" y="-58">pus, blood, sweat, fat,</text>
-        <text class="sb" x="92" y="-44">tears, urine</text>
-        <text class="nm" x="-92" y="58">Fire <tspan class="lt">tejo</tspan></text>
-        <text class="sb" x="-92" y="78">what warms: by which</text>
-        <text class="sb" x="-92" y="92">the body is heated,</text>
-        <text class="sb" x="-92" y="106">ages, burns, and</text>
-        <text class="sb" x="-92" y="120">digests</text>
-        <text class="nm" x="92" y="58">Air <tspan class="lt">vayo</tspan></text>
-        <text class="sb" x="92" y="78">what moves: winds going</text>
-        <text class="sb" x="92" y="92">up and down, in the</text>
-        <text class="sb" x="92" y="106">belly and bowels,</text>
-        <text class="sb" x="92" y="120">through the limbs, and</text>
-        <text class="sb" x="92" y="134">the breath</text>
-        <circle class="nd" r="30"/><text class="nm s13" x="0.0" y="-1.0">Space</text><text class="sb s13" x="0.0" y="13.0">akasa</text>
+        <circle class="rimband" r="146"/><circle class="rim" r="160"/><circle class="rim" r="132"/>
+        <path class="spk2" d="M0.0,-34.0 L0.0,-132.0"/>
+        <circle class="knob" cx="0.0" cy="-172.0" r="7"/>
+        <path class="spk2" d="M24.0,-24.0 L93.3,-93.3"/>
+        <circle class="knob" cx="121.6" cy="-121.6" r="7"/>
+        <path class="spk2" d="M34.0,0.0 L132.0,0.0"/>
+        <circle class="knob" cx="172.0" cy="0.0" r="7"/>
+        <path class="spk2" d="M24.0,24.0 L93.3,93.3"/>
+        <circle class="knob" cx="121.6" cy="121.6" r="7"/>
+        <path class="spk2" d="M0.0,34.0 L0.0,132.0"/>
+        <circle class="knob" cx="0.0" cy="172.0" r="7"/>
+        <path class="spk2" d="M-24.0,24.0 L-93.3,93.3"/>
+        <circle class="knob" cx="-121.6" cy="121.6" r="7"/>
+        <path class="spk2" d="M-34.0,0.0 L-132.0,0.0"/>
+        <circle class="knob" cx="-172.0" cy="0.0" r="7"/>
+        <path class="spk2" d="M-24.0,-24.0 L-93.3,-93.3"/>
+        <circle class="knob" cx="-121.6" cy="-121.6" r="7"/>
+        <circle class="hub" r="34"/><circle class="hubdot" r="12"/>
+        <text class="nm big" x="0.0" y="-199.0">Right view</text><text class="sb br" x="0.0" y="-182.0">samma ditthi</text>
+        <text class="nm big st" x="149.4" y="-133.6">Right intention</text><text class="sb br st" x="149.4" y="-116.6">sankappa</text>
+        <text class="nm big" x="250.0" y="-14">Right speech</text><text class="sb br" x="250.0" y="24">vaca</text>
+        <text class="nm big st" x="149.4" y="143.6">Right action</text><text class="sb br st" x="149.4" y="160.6">kammanta</text>
+        <text class="nm big" x="0.0" y="209.0">Right livelihood</text><text class="sb br" x="0.0" y="226.0">ajiva</text>
+        <text class="nm big en" x="-149.4" y="143.6">Right effort</text><text class="sb br en" x="-149.4" y="160.6">vayama</text>
+        <text class="nm big" x="-250.0" y="-14">Right mindfulness</text><text class="sb br" x="-250.0" y="24">sati</text>
+        <text class="nm big en" x="-149.4" y="-133.6">Right concentration</text><text class="sb br en" x="-149.4" y="-116.6">samadhi</text>
+        <path class="grp2" d="M-108.2,-353.8 A370,370 0 0 1 326.7,-173.7"/><text class="gl2 st" x="147.0" y="-352.5">Wisdom</text>
+        <path class="grp2" d="M353.8,-108.2 A370,370 0 0 1 -108.2,353.8"/><text class="gl2 st" x="271.5" y="280.4">Ethics</text>
+        <path class="grp2" d="M-173.7,326.7 A370,370 0 0 1 -173.7,-326.7"/><text class="gl2 en" x="-384.0" y="6.0">Concentration</text>
       </svg>
     </figure>
     <h3 class="sub" id="pali-parts">The parts of the body</h3>
