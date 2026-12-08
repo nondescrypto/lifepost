@@ -67,3 +67,5 @@
 .fw .cards + .cards{margin-top:32px}
 .fw .cards + .qfig,.fw .people + .qfig,.fw .scroll + .qfig{margin-top:36px}
 .fw .cards + .people,.fw .scroll + .people{margin-top:32px}
+/* Readings: the holy books or classic texts first, then the top sources */
+.fw-extra h4.rd{font-family:var(--serif);font-weight:500;font-size:1rem;letter-spacing:.06em;text-transform:uppercase;opacity:.75;margin:22px 0 6px}
