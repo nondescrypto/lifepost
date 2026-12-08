@@ -9,6 +9,34 @@
 <link rel="stylesheet" href="body/fw.css?v=7">
 <script src="../infra/nav.js?v=59" defer></script>
 <style>
+  /* reading the pulse: the wrist, the seven points, the meridians */
+  .pulse-fig{max-width:560px;margin:8px auto 28px}
+  .pulse-fig.wrist{max-width:420px}.pulse-fig.mer{max-width:480px}
+  .pulse-fig svg{display:block;width:100%;font-family:var(--serif)}
+  .pulse-fig .hand{fill:var(--panel);stroke:var(--paper);stroke-width:1.4;opacity:.85;stroke-linejoin:round}
+  .pulse-fig .artery{fill:none;stroke:var(--accent);stroke-width:1.2;stroke-dasharray:3 4;opacity:.7}
+  .pulse-fig .pt{fill:var(--accent)}
+  .pulse-fig .lead{stroke:var(--paper);stroke-width:1;opacity:.5}
+  .pulse-fig .pl{fill:var(--accent);font-size:15px}
+  .pulse-fig .ps{fill:var(--paper);font-family:var(--sans);font-size:11.5px;opacity:.75}
+  .pulse-fig .end{text-anchor:end}.pulse-fig .middle{text-anchor:middle}.pulse-fig .start{text-anchor:start}
+  .pulse-fig .mer{fill:none;stroke:var(--accent);stroke-width:1.3;stroke-dasharray:4 4}
+  .pulse-fig .ast{fill:var(--accent);font-size:18px;text-anchor:middle}
+  .pulse-fig .oc{fill:var(--panel);stroke:var(--accent);stroke-width:1.4}
+  .pulse-fig .ic path,.pulse-fig .ic line{fill:none;stroke:var(--accent);stroke-width:1.1}
+  .pulse-cards .section{text-align:center}
+  .pulse-cards .pk-em{display:block;width:44px;height:44px;margin:0 auto 10px}
+  .pulse-cards .pk-em .em{fill:var(--panel);stroke:var(--accent);stroke-width:1.3}
+  .pulse-cards .pk-em .em-in path,.pulse-cards .pk-em .em-in line{fill:none;stroke:var(--accent);stroke-width:1.1}
+  .pulse-cards .rate b{font-family:var(--serif);font-size:1.4rem;color:var(--accent);font-weight:500}
+  .pulse-cards .move{display:block;width:100%;max-width:200px;margin:10px auto 0}
+  .pulse-cards .move path{fill:none;stroke:var(--accent);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+  .pulse-cards .dim{font-style:italic;opacity:.75}
+  .pulse-organs td:first-child,.pulse-age td:first-child{font-family:var(--serif);color:var(--accent);white-space:nowrap}
+  .pulse-organs td:first-child .dim{display:block;font-family:var(--sans);font-size:.78em;color:var(--paper)}
+  .pulse-list{columns:2;max-width:520px;margin:0 auto 32px;padding-left:1.2em;line-height:1.8}
+  .pulse-age{max-width:420px;margin:0 auto}
+  @media (max-width:560px){.pulse-fig .ps{font-size:14px}.pulse-fig .pl{font-size:18px}.pulse-list{columns:1}}
   .credit{max-width:62ch;margin:0 auto 22px;padding:14px 18px;border:1px solid var(--accent);font-family:var(--serif);text-align:center;line-height:1.55}   /* the Ayurveda credit, set apart */
   /* the twenty attributes, paired; the attributes of the tridoshas under their emblems */
   .gunas20 td:first-child{font-family:var(--serif);color:var(--accent);white-space:nowrap}
@@ -667,30 +695,134 @@
       </div>
     </div>
     <div class="subpanel" id="prana-diagnosis" role="tabpanel" hidden>
-    <h2 class="part" id="prana-urine">Examining the urine</h2>
-    <p class="part-lede">Collect the first urine of the morning, from midstream, in a clean vessel, and look at its color.</p>
-    <div class="scroll"><table class="urine">
-      <thead><tr><th>Color</th><th>Points to</th></tr></thead>
-      <tbody>
-        <tr><td>Blackish brown</td><td>Vata out of balance</td></tr>
-        <tr><td>Dark yellow</td><td>Pitta out of balance; or constipation, or too little water</td></tr>
-        <tr><td>Cloudy</td><td>Kapha out of balance</td></tr>
-        <tr><td>Red</td><td>A disorder of the blood</td></tr>
-      </tbody></table></div>
-    <h3 class="sub" id="prana-oil-drop">The oil drop test</h3>
-    <p class="part-lede">Let one drop of sesame oil fall onto the urine, and watch how it behaves.</p>
-    <figure class="oil">
-      <svg viewBox="0 0 600 216" role="img" aria-labelledby="ur-t">
-        <title id="ur-t">The oil drop test: three bowls of urine, each marked with a dosha's emblem. In the Vata bowl the drop of oil scatters in small waves; in the Pitta bowl it spreads in rings; in the Kapha bowl it gathers into pearls.</title>
-        <path class="bw" d="M26,58 C26,118 40,154 100,156 C160,154 174,118 174,58"/><ellipse class="bw rim" cx="100" cy="58" rx="74" ry="22"/><ellipse class="liq" cx="100" cy="62" rx="66" ry="17"/><clipPath id="ur-vata"><ellipse cx="100" cy="62" rx="64" ry="15.5"/></clipPath><g clip-path="url(#ur-vata)"><path class="sf" d="M69.7,63.1 q2.6,-2.5 5.1,0 q2.6,2.5 5.1,0"/><path class="sf" d="M109.2,65.0 q2.1,-2.5 4.2,0 q2.1,2.5 4.2,0"/><path class="sf" d="M45.4,70.1 q2.4,-2.5 4.8,0 q2.4,2.5 4.8,0"/><path class="sf" d="M69.3,73.9 q2.7,-2.5 5.4,0 q2.7,2.5 5.4,0"/><path class="sf" d="M134.3,61.4 q3.0,-2.5 5.9,0 q3.0,2.5 5.9,0"/><path class="sf" d="M60.3,65.2 q3.3,-2.5 6.6,0 q3.3,2.5 6.6,0"/><path class="sf" d="M100.5,67.8 q3.0,-2.5 6.0,0 q3.0,2.5 6.0,0"/><path class="sf" d="M50.9,68.2 q2.9,-2.5 5.8,0 q2.9,2.5 5.8,0"/><path class="sf" d="M76.5,50.7 q3.3,-2.5 6.6,0 q3.3,2.5 6.6,0"/><path class="sf" d="M95.1,67.3 q3.3,-2.5 6.6,0 q3.3,2.5 6.6,0"/><path class="sf" d="M121.1,72.1 q2.6,-2.5 5.2,0 q2.6,2.5 5.2,0"/><path class="sf" d="M130.5,60.7 q3.4,-2.5 6.8,0 q3.4,2.5 6.8,0"/><path class="sf" d="M138.9,52.3 q2.2,-2.5 4.4,0 q2.2,2.5 4.4,0"/><path class="sf" d="M67.4,73.2 q2.7,-2.5 5.3,0 q2.7,2.5 5.3,0"/><path class="sf" d="M111.7,57.2 q2.8,-2.5 5.5,0 q2.8,2.5 5.5,0"/><path class="sf" d="M85.7,58.4 q2.9,-2.5 5.8,0 q2.9,2.5 5.8,0"/><path class="sf" d="M107.1,71.7 q3.0,-2.5 6.0,0 q3.0,2.5 6.0,0"/><path class="sf" d="M144.3,70.6 q3.5,-2.5 7.0,0 q3.5,2.5 7.0,0"/><path class="sf" d="M116.5,53.9 q3.3,-2.5 6.6,0 q3.3,2.5 6.6,0"/><path class="sf" d="M148.2,71.7 q2.9,-2.5 5.7,0 q2.9,2.5 5.7,0"/><path class="sf" d="M121.1,55.1 q3.2,-2.5 6.5,0 q3.2,2.5 6.5,0"/><path class="sf" d="M105.9,56.8 q2.1,-2.5 4.2,0 q2.1,2.5 4.2,0"/><path class="sf" d="M136.2,73.8 q2.1,-2.5 4.3,0 q2.1,2.5 4.3,0"/><path class="sf" d="M130.5,59.9 q2.2,-2.5 4.5,0 q2.2,2.5 4.5,0"/><path class="sf" d="M75.7,68.5 q3.3,-2.5 6.6,0 q3.3,2.5 6.6,0"/><path class="sf" d="M48.8,64.7 q2.1,-2.5 4.1,0 q2.1,2.5 4.1,0"/></g><g transform="translate(100,112) scale(.9)"><clipPath id="ur-em-vata"><circle cx="0" cy="0" r="21"/></clipPath><circle class="em" cx="0" cy="0" r="22"/><g class="em-in" clip-path="url(#ur-em-vata)"><path d="M1.0,0.0 L1.4,0.2 L1.7,0.5 L2.0,1.0 L2.2,1.5 L2.2,2.1 L2.1,2.7 L1.9,3.3 L1.5,4.0 L1.0,4.5 L0.4,5.0 L-0.4,5.4 L-1.3,5.7 L-2.3,5.8 L-3.4,5.8 L-4.4,5.5 L-5.5,5.1 L-6.5,4.4 L-7.5,3.5 L-8.3,2.5 L-9.0,1.3 L-9.5,-0.1 L-9.8,-1.6 L-9.8,-3.1 L-9.6,-4.7 L-9.1,-6.4 L-8.4,-7.9 L-7.3,-9.4 L-6.0,-10.8 L-4.5,-11.9 L-2.8,-12.9 L-0.8,-13.5 L1.2,-13.9 L3.4,-14.0 L5.6,-13.7 L7.8,-13.0 L9.9,-12.0 L11.9,-10.7 L13.7,-9.0 L15.2,-7.0 L16.5,-4.8 L17.4,-2.3 L18.0,0.3 L18.2,3.1 L17.9,5.9 L17.2,8.7 L16.0,11.4 L14.4,13.9"/></g></g>
-        <text class="n" x="100" y="190">Vata</text><text class="s" x="100" y="208">scatters in waves</text>
-        <path class="bw" d="M226,58 C226,118 240,154 300,156 C360,154 374,118 374,58"/><ellipse class="bw rim" cx="300" cy="58" rx="74" ry="22"/><ellipse class="liq" cx="300" cy="62" rx="66" ry="17"/><clipPath id="ur-pitta"><ellipse cx="300" cy="62" rx="64" ry="15.5"/></clipPath><g clip-path="url(#ur-pitta)"><ellipse class="sf" cx="300" cy="62" rx="6" ry="1.4"/><ellipse class="sf faint" cx="300" cy="62" rx="13" ry="3.1"/><ellipse class="sf" cx="300" cy="62" rx="20" ry="4.8"/><ellipse class="sf faint" cx="300" cy="62" rx="27" ry="6.5"/><ellipse class="sf" cx="300" cy="62" rx="34" ry="8.2"/><ellipse class="sf faint" cx="300" cy="62" rx="41" ry="9.8"/><ellipse class="sf" cx="300" cy="62" rx="48" ry="11.5"/><ellipse class="sf faint" cx="300" cy="62" rx="55" ry="13.2"/><ellipse class="sf" cx="300" cy="62" rx="62" ry="14.9"/><ellipse class="sf faint" cx="300" cy="62" rx="69" ry="16.6"/></g><g transform="translate(300,112) scale(.9)"><clipPath id="ur-em-pitta"><circle cx="0" cy="0" r="21"/></clipPath><circle class="em" cx="0" cy="0" r="22"/><g class="em-in" clip-path="url(#ur-em-pitta)"><path d="M-18,3 C-20,-5 -10,-8 -12,-16 C-6,-8 -4,-3 -6,3"/><path d="M-6,3 C-8,-5 2,-8 0,-16 C6,-8 8,-3 6,3"/><path d="M6,3 C4,-5 14,-8 12,-16 C18,-8 20,-3 18,3"/><path d="M-26,8 q6.5,-6 13.0,0 q6.5,6 13.0,0 q6.5,-6 13.0,0 q6.5,6 13.0,0"/><path d="M-26,15 q6.5,-6 13.0,0 q6.5,6 13.0,0 q6.5,-6 13.0,0 q6.5,6 13.0,0"/></g></g>
-        <text class="n" x="300" y="190">Pitta</text><text class="s" x="300" y="208">spreads in rings of color</text>
-        <path class="bw" d="M426,58 C426,118 440,154 500,156 C560,154 574,118 574,58"/><ellipse class="bw rim" cx="500" cy="58" rx="74" ry="22"/><ellipse class="liq" cx="500" cy="62" rx="66" ry="17"/><clipPath id="ur-kapha"><ellipse cx="500" cy="62" rx="64" ry="15.5"/></clipPath><g clip-path="url(#ur-kapha)"><circle class="sf" cx="478.9" cy="53.7" r="2.5"/><circle class="sf" cx="490.9" cy="54.0" r="2.6"/><circle class="sf" cx="499.2" cy="53.3" r="2.3"/><circle class="sf" cx="509.1" cy="53.5" r="2.2"/><circle class="sf" cx="522.4" cy="53.4" r="1.9"/><circle class="sf" cx="471.0" cy="59.2" r="2.6"/><circle class="sf" cx="482.1" cy="59.3" r="2.2"/><circle class="sf" cx="491.6" cy="59.7" r="2.3"/><circle class="sf" cx="502.7" cy="59.7" r="2.6"/><circle class="sf" cx="513.5" cy="59.4" r="2.4"/><circle class="sf" cx="523.5" cy="59.2" r="2.6"/><circle class="sf" cx="535.6" cy="59.6" r="1.9"/><circle class="sf" cx="466.7" cy="65.1" r="1.9"/><circle class="sf" cx="478.5" cy="65.2" r="1.9"/><circle class="sf" cx="489.5" cy="64.9" r="2.4"/><circle class="sf" cx="499.4" cy="65.3" r="2.4"/><circle class="sf" cx="509.1" cy="64.3" r="2.4"/><circle class="sf" cx="523.9" cy="64.6" r="2.2"/><circle class="sf" cx="533.4" cy="64.7" r="2.2"/><circle class="sf" cx="479.8" cy="70.3" r="2.3"/><circle class="sf" cx="490.7" cy="70.3" r="2.4"/><circle class="sf" cx="500.6" cy="70.6" r="2.4"/><circle class="sf" cx="512.7" cy="70.1" r="2.5"/><circle class="sf" cx="523.5" cy="70.0" r="2.2"/></g><g transform="translate(500,112) scale(.9)"><clipPath id="ur-em-kapha"><circle cx="0" cy="0" r="21"/></clipPath><circle class="em" cx="0" cy="0" r="22"/><g class="em-in" clip-path="url(#ur-em-kapha)"><path d="M-26,-12 q6.5,-6 13.0,0 q6.5,6 13.0,0 q6.5,-6 13.0,0 q6.5,6 13.0,0"/><path d="M-26,-5 q6.5,-6 13.0,0 q6.5,6 13.0,0 q6.5,-6 13.0,0 q6.5,6 13.0,0"/><line x1="-26" y1="4" x2="26" y2="4"/><line x1="-26" y1="10" x2="26" y2="10"/><line x1="-26" y1="16" x2="26" y2="16"/></g></g>
-        <text class="n" x="500" y="190">Kapha</text><text class="s" x="500" y="208">gathers into pearls</text>
-      </svg>
-    </figure>
-    <p class="pk-note">These are traditional readings, not a medical test. Red or very dark urine, or any lasting change, is a reason to see a doctor.</p>
+      <div class="subtabs inner" role="tablist" aria-label="Diagnosis">
+        <button type="button" role="tab" data-sub="prana-dx-pulse" aria-controls="prana-dx-pulse">Pulse</button>
+        <button type="button" role="tab" data-sub="prana-dx-urine" aria-controls="prana-dx-urine">Urine</button>
+      </div>
+      <div class="subpanel" id="prana-dx-pulse" role="tabpanel">
+      <h2 class="part" id="prana-pulse">Reading the pulse</h2>
+      <p class="part-lede">Three fingers rest in a line on the radial artery of the wrist, just below the thumb: the index finger nearest the hand, then the middle and ring fingers. Each feels one dosha, and whichever beats strongest shows the dosha that leads.</p>
+      <figure class="pulse-fig wrist">
+        <svg viewBox="0 0 420 470" role="img" aria-labelledby="pw-t">
+          <title id="pw-t">A right hand, palm up, and its wrist. Three fingers rest in a line on the radial artery below the thumb: the index finger nearest the hand reads vata, the middle finger pitta, the ring finger kapha.</title>
+          <g transform="translate(110,0)"><path class="hand" d="M110,470 L112,330 C108,310 96,290 80,264 C66,240 50,216 42,202 C36,188 48,178 58,188 C74,204 94,228 108,244 C114,250 118,248 118,240 L118,86 A14.0,14.0 0 0 1 146,86 L146,196 Q149,202 152,196 L152,66 A14.0,14.0 0 0 1 180,66 L180,196 Q183,202 186,196 L186,82 A13.0,13.0 0 0 1 212,82 L212,204 Q215,210 218,204 L218,126 A11.0,11.0 0 0 1 240,126 L240,220 C242,260 236,300 222,330 L218,470"/>
+          <path class="artery" d="M120,250 C124,300 124,380 122,468"/>
+          <circle class="pt" cx="123" cy="350" r="9"/><line class="lead" x1="112" y1="350" x2="-6" y2="350"/><text class="pl end" x="-12" y="348">Vata</text><text class="ps end" x="-12" y="364">index finger</text><circle class="pt" cx="123" cy="390" r="9"/><line class="lead" x1="112" y1="390" x2="-6" y2="390"/><text class="pl end" x="-12" y="388">Pitta</text><text class="ps end" x="-12" y="404">middle finger</text><circle class="pt" cx="123" cy="430" r="9"/><line class="lead" x1="112" y1="430" x2="-6" y2="430"/><text class="pl end" x="-12" y="428">Kapha</text><text class="ps end" x="-12" y="444">ring finger</text></g>
+        </svg>
+      </figure>
+      <div class="cards pulse-cards">
+          <section class="section"><svg class="pk-em" viewBox="-24 -24 48 48" aria-hidden="true"><clipPath id="pu-vata"><circle cx="0" cy="0" r="21"/></clipPath><circle class="em" cx="0" cy="0" r="22"/><g class="em-in" clip-path="url(#pu-vata)"><path d="M1.0,0.0 L1.4,0.2 L1.7,0.5 L2.0,1.0 L2.2,1.5 L2.2,2.1 L2.1,2.7 L1.9,3.3 L1.5,4.0 L1.0,4.5 L0.4,5.0 L-0.4,5.4 L-1.3,5.7 L-2.3,5.8 L-3.4,5.8 L-4.4,5.5 L-5.5,5.1 L-6.5,4.4 L-7.5,3.5 L-8.3,2.5 L-9.0,1.3 L-9.5,-0.1 L-9.8,-1.6 L-9.8,-3.1 L-9.6,-4.7 L-9.1,-6.4 L-8.4,-7.9 L-7.3,-9.4 L-6.0,-10.8 L-4.5,-11.9 L-2.8,-12.9 L-0.8,-13.5 L1.2,-13.9 L3.4,-14.0 L5.6,-13.7 L7.8,-13.0 L9.9,-12.0 L11.9,-10.7 L13.7,-9.0 L15.2,-7.0 L16.5,-4.8 L17.4,-2.3 L18.0,0.3 L18.2,3.1 L17.9,5.9 L17.2,8.7 L16.0,11.4 L14.4,13.9"/></g></svg><h3>Vata</h3><span class="who">Index finger</span>
+            <p>Fast, narrow, feeble, cool, irregular.</p><p class="rate"><b>80&ndash;100</b> beats a minute</p>
+            <svg class="move" viewBox="0 0 164 60" aria-hidden="true"><path d="M6,30 q6.5,-12 13.0,0 q6.5,18 13.0,0 q6.5,-10 13.0,0 q6.5,20 13.0,0 q6.5,-14 13.0,0 q6.5,8 13.0,0 q6.5,-18 13.0,0 q6.5,12 13.0,0 q6.5,-16 13.0,0 q6.5,10 13.0,0 q6.5,-18 13.0,0 q6.5,12 13.0,0"/></svg><p class="dim">Moves like a snake: quick and slithering.</p></section>
+          <section class="section"><svg class="pk-em" viewBox="-24 -24 48 48" aria-hidden="true"><clipPath id="pu-pitta"><circle cx="0" cy="0" r="21"/></clipPath><circle class="em" cx="0" cy="0" r="22"/><g class="em-in" clip-path="url(#pu-pitta)"><path d="M-18,3 C-20,-5 -10,-8 -12,-16 C-6,-8 -4,-3 -6,3"/><path d="M-6,3 C-8,-5 2,-8 0,-16 C6,-8 8,-3 6,3"/><path d="M6,3 C4,-5 14,-8 12,-16 C18,-8 20,-3 18,3"/><path d="M-26,8 q6.5,-6 13.0,0 q6.5,6 13.0,0 q6.5,-6 13.0,0 q6.5,6 13.0,0"/><path d="M-26,15 q6.5,-6 13.0,0 q6.5,6 13.0,0 q6.5,-6 13.0,0 q6.5,6 13.0,0"/></g></svg><h3>Pitta</h3><span class="who">Middle finger</span>
+            <p>Jumping, excited, prominent, hot, moderate, regular.</p><p class="rate"><b>70&ndash;80</b> beats a minute</p>
+            <svg class="move" viewBox="0 0 164 60" aria-hidden="true"><path d="M6,44 q17,-56 34,0 l4,0 q17,-56 34,0 l4,0 q17,-56 34,0 l4,0 q17,-56 34,0 l4,0"/></svg><p class="dim">Moves like a frog: active and jumpy.</p></section>
+          <section class="section"><svg class="pk-em" viewBox="-24 -24 48 48" aria-hidden="true"><clipPath id="pu-kapha"><circle cx="0" cy="0" r="21"/></clipPath><circle class="em" cx="0" cy="0" r="22"/><g class="em-in" clip-path="url(#pu-kapha)"><path d="M-26,-12 q6.5,-6 13.0,0 q6.5,6 13.0,0 q6.5,-6 13.0,0 q6.5,6 13.0,0"/><path d="M-26,-5 q6.5,-6 13.0,0 q6.5,6 13.0,0 q6.5,-6 13.0,0 q6.5,6 13.0,0"/><line x1="-26" y1="4" x2="26" y2="4"/><line x1="-26" y1="10" x2="26" y2="10"/><line x1="-26" y1="16" x2="26" y2="16"/></g></svg><h3>Kapha</h3><span class="who">Ring finger</span>
+            <p>Slow, strong, steady, soft, broad, regular, warm.</p><p class="rate"><b>60&ndash;70</b> beats a minute</p>
+            <svg class="move" viewBox="0 0 164 60" aria-hidden="true"><path d="M6,30 q25,-26 50,0 q25,26 50,0 q25,-26 50,0"/></svg><p class="dim">Moves like a swan: slow and floating.</p></section>
+      </div>
+
+      <h3 class="sub" id="prana-pulse-organs">The pulse and the organs</h3>
+      <p class="part-lede">Each finger reads two organs: one with a light touch, and one pressing deeper. The organs differ between the right wrist and the left.</p>
+      <div class="scroll"><table class="pulse-organs">
+        <thead><tr><th>Finger</th><th>Right wrist, light</th><th>Right wrist, deep</th><th>Left wrist, light</th><th>Left wrist, deep</th></tr></thead>
+        <tbody>
+          <tr><td>Index <span class="dim">Vata</span></td><td>Large intestine</td><td>Lungs</td><td>Small intestine</td><td>Heart</td></tr>
+          <tr><td>Middle <span class="dim">Pitta</span></td><td>Gall bladder</td><td>Liver</td><td>Stomach</td><td>Spleen</td></tr>
+          <tr><td>Ring <span class="dim">Kapha</span></td><td>Pericardium</td><td>Vata, pitta and kapha together</td><td>Bladder</td><td>Kidneys</td></tr>
+        </tbody></table></div>
+
+      <h3 class="sub" id="prana-pulse-points">Where the pulse can be felt</h3>
+      <figure class="pulse-fig points">
+        <svg viewBox="-250 0 540 440" role="img" aria-labelledby="pp-t">
+          <title id="pp-t">A standing figure with the seven places the pulse can be felt: at the temple, the side of the neck, the inner arm above the elbow, the wrist, where the leg meets the pelvis, behind the inner ankle, and on the top of the foot.</title>
+          <circle class="hand" cx="0" cy="36" r="24"/><path class="hand" d="M0,224 L-4,228 C-10,262 -12,330 -10,404 L-8,424 L-50,422 C-48,414 -34,410 -32,398 C-36,330 -38,252 -36,208 C-34,180 -38,150 -42,122 C-52,160 -60,206 -64,248 C-64,258 -70,266 -76,262 C-82,256 -78,246 -74,234 C-66,190 -56,130 -50,96 C-44,82 -26,78 -10,76 L-8,60 L8,60 L10,76 C26,78 44,82 50,96 C56,130 66,190 74,234 C78,246 82,256 76,262 C70,266 64,258 64,248 C60,206 52,160 42,122 C38,150 34,180 36,208 C38,252 36,330 32,398 C34,410 48,414 50,422 L8,424 L10,404 C12,330 10,262 4,228 L0,224 Z"/>
+          <line class="lead" x1="-18" y1="30" x2="-66" y2="30"/><circle class="pt" cx="-18" cy="30" r="4.5"/><text class="pl end" x="-70" y="28">1. Temporal</text><text class="ps end" x="-70" y="42">at the temple</text>
+          <line class="lead" x1="-9" y1="72" x2="-66" y2="72"/><circle class="pt" cx="-9" cy="72" r="4.5"/><text class="pl end" x="-70" y="70">2. Carotid</text><text class="ps end" x="-70" y="84">side of the neck</text>
+          <line class="lead" x1="55" y1="146" x2="92" y2="146"/><circle class="pt" cx="55" cy="146" r="4.5"/><text class="pl start" x="96" y="144">3. Brachial</text><text class="ps start" x="96" y="158">inner arm, above the elbow</text>
+          <line class="lead" x1="-70" y1="236" x2="-106" y2="236"/><circle class="pt" cx="-70" cy="236" r="4.5"/><text class="pl end" x="-110" y="234">4. Radial</text><text class="ps end" x="-110" y="248">the wrist</text>
+          <line class="lead" x1="16" y1="220" x2="92" y2="220"/><circle class="pt" cx="16" cy="220" r="4.5"/><text class="pl start" x="96" y="218">5. Femoral</text><text class="ps start" x="96" y="232">where the leg meets the pelvis</text>
+          <line class="lead" x1="-12" y1="402" x2="-66" y2="394"/><circle class="pt" cx="-12" cy="402" r="4.5"/><text class="pl end" x="-70" y="392">6. Posterior tibial</text><text class="ps end" x="-70" y="406">behind the inner ankle</text>
+          <line class="lead" x1="26" y1="416" x2="92" y2="424"/><circle class="pt" cx="26" cy="416" r="4.5"/><text class="pl start" x="96" y="422">7. Dorsalis pedis</text><text class="ps start" x="96" y="436">top of the foot</text>
+        </svg>
+      </figure>
+
+      <h3 class="sub" id="prana-meridians">The meridians and the five elements</h3>
+      <p class="part-lede">Each finger carries one of the five elements, and a channel runs from its tip to an organ.</p>
+      <figure class="pulse-fig mer">
+        <svg viewBox="-90 20 510 650" role="img" aria-labelledby="pm-t">
+          <title id="pm-t">A hand with an element at each fingertip, and a channel running from each fingertip down to an organ: ether from the thumb to the brain, air from the index finger to the lungs, fire from the middle finger to the intestines, water from the ring finger to the kidneys, and earth from the little finger to the heart.</title>
+          <path class="hand" d="M110,400 L112,330 C108,310 96,290 80,264 C66,240 50,216 42,202 C36,188 48,178 58,188 C74,204 94,228 108,244 C114,250 118,248 118,240 L118,86 A14.0,14.0 0 0 1 146,86 L146,196 Q149,202 152,196 L152,66 A14.0,14.0 0 0 1 180,66 L180,196 Q183,202 186,196 L186,82 A13.0,13.0 0 0 1 212,82 L212,204 Q215,210 218,204 L218,126 A11.0,11.0 0 0 1 240,126 L240,220 C242,260 236,300 222,330 L218,400"/>
+          <path class="mer" d="M44,200 C62.15,420 34.35,392 -36,476"/>
+          <text class="ast" x="44" y="199">*</text>
+          <text class="pl middle" x="44" y="178">Ether</text>
+          <clipPath id="mc-brain"><circle cx="-36" cy="512" r="32"/></clipPath><circle class="oc" cx="-36" cy="512" r="34"/><g clip-path="url(#mc-brain)"><g class="ic" transform="translate(-36,514) scale(.9)"><path d="M-24,8 C-30,-4 -22,-18 -6,-18 C4,-22 20,-16 24,-4 C28,6 22,14 10,14 C4,14 -2,12 -6,14 C-12,16 -20,14 -24,8 Z"/><path d="M10,14 C13,22 23,21 24,11"/><path d="M2,14 C2,20 0,25 -3,29"/><path d="M-1,-18 C-4,-9 3,-4 -1,6"/><path d="M-20,-4 q3,-5 7,-1 q3,4 6,-1"/><path d="M5,-12 q4,-3 7,1 q3,4 7,1"/><path d="M-18,6 q3,-4 7,-1 q4,3 7,0"/><path d="M5,2 q4,-4 7,0 q3,4 7,0"/></g></g>
+          <text class="pl middle" x="-36" y="564">Brain</text>
+          <path class="mer" d="M132,88 C136.95,308 91.55,440 52,524"/>
+          <text class="ast" x="132" y="87">*</text>
+          <text class="pl end" x="140" y="60">Air</text>
+          <clipPath id="mc-lungs"><circle cx="52" cy="560" r="32"/></clipPath><circle class="oc" cx="52" cy="560" r="34"/><g clip-path="url(#mc-lungs)"><g class="ic" transform="translate(52,560)"><path d="M0,-24 L0,-8 M0,-8 Q-5,-4 -9,-2 M0,-8 Q5,-4 9,-2"/><path d="M-5,-14 C-14,-18 -24,-10 -26,4 C-28,16 -24,24 -18,26 C-12,24 -6,22 -4,18 C-2,6 -2,-6 -5,-14 Z"/><path d="M5,-14 C14,-18 24,-10 26,4 C28,16 24,24 18,26 C12,24 6,22 4,18 C2,6 2,-6 5,-14 Z"/></g></g>
+          <text class="pl middle" x="52" y="612">Lungs</text>
+          <path class="mer" d="M166,68 C165.85,288 165,466 165,550"/>
+          <text class="ast" x="166" y="67">*</text>
+          <text class="pl middle" x="166" y="42">Fire</text>
+          <clipPath id="mc-intestines"><circle cx="165" cy="586" r="32"/></clipPath><circle class="oc" cx="165" cy="586" r="34"/><g clip-path="url(#mc-intestines)"><g class="ic" transform="translate(165,586)"><path d="M-20,-18 L20,-18 Q26,-18 26,-12 L26,18 Q26,24 20,24 L4,24"/><path d="M-20,-18 Q-26,-18 -26,-12 L-26,14"/><path d="M-16,-8 q4,-4 8,0 q4,4 8,0 q4,-4 8,0 q4,4 8,0 M16,-8 q4,0 4,4 q0,4 -4,4 M16,0 q-4,-4 -8,0 q-4,4 -8,0 q-4,-4 -8,0 q-4,4 -8,0 q-4,0 -4,4 q0,4 4,4 M-16,8 q4,-4 8,0 q4,4 8,0 q4,-4 8,0 q4,4 8,0"/></g></g>
+          <text class="pl middle" x="165" y="638">Intestines</text>
+          <path class="mer" d="M199,84 C193.9,304 238.45,440 278,524"/>
+          <text class="ast" x="199" y="83">*</text>
+          <text class="pl start" x="198" y="60">Water</text>
+          <clipPath id="mc-kidneys"><circle cx="278" cy="560" r="32"/></clipPath><circle class="oc" cx="278" cy="560" r="34"/><g clip-path="url(#mc-kidneys)"><g class="ic" transform="translate(278,560)"><path d="M-6,-18 C-16,-24 -26,-22 -26,-8 C-26,6 -16,22 -8,20 C-2,18 -4,10 -8,4 C-12,0 -10,-4 -6,-8 C-4,-12 -4,-14 -6,-18 Z"/><path d="M6,-18 C16,-24 26,-22 26,-8 C26,6 16,22 8,20 C2,18 4,10 8,4 C12,0 10,-4 6,-8 C4,-12 4,-14 6,-18 Z"/><path d="M-9,-6 C-4,2 -3,14 -3,26 M9,-6 C4,2 3,14 3,26"/></g></g>
+          <text class="pl middle" x="278" y="612">Kidneys</text>
+          <path class="mer" d="M229,128 C219.4,348 295.65,392 366,476"/>
+          <text class="ast" x="229" y="127">*</text>
+          <text class="pl start" x="246" y="124">Earth</text>
+          <clipPath id="mc-heart"><circle cx="366" cy="512" r="32"/></clipPath><circle class="oc" cx="366" cy="512" r="34"/><g clip-path="url(#mc-heart)"><g class="ic" transform="translate(366,515) rotate(-18) scale(1.2)"><path d="M0,14 C-9,8 -16,1 -16,-6 C-16,-13 -9,-16 -3,-12 L0,-9 L3,-12 C9,-16 16,-13 16,-6 C16,1 9,8 0,14 Z"/><path d="M-16,-6 C-17,-19 -7,-25 0,-23 C7,-25 17,-19 16,-6 C10,-12 -10,-12 -16,-6 Z"/></g></g>
+          <text class="pl middle" x="366" y="564">Heart</text>
+        </svg>
+      </figure>
+
+      <h3 class="sub" id="prana-pulse-when">When not to read the pulse</h3>
+      <ul class="pulse-list">
+        <li>After a massage</li><li>After food or alcohol</li><li>After sunbathing</li><li>After sitting close to a fire</li>
+        <li>After hard physical work</li><li>After sex</li><li>When hungry</li><li>While bathing</li>
+      </ul>
+
+      <h3 class="sub" id="prana-pulse-age">Pulse rate with age</h3>
+      <div class="scroll"><table class="pulse-age">
+        <thead><tr><th>Age</th><th>Beats a minute</th></tr></thead>
+        <tbody>
+          <tr><td>In the womb</td><td>160</td></tr><tr><td>Just born</td><td>140</td></tr><tr><td>Birth to one year</td><td>130</td></tr>
+          <tr><td>One to two years</td><td>100</td></tr><tr><td>Three to seven years</td><td>95</td></tr><tr><td>Eight to fourteen years</td><td>80</td></tr>
+          <tr><td>Adult, on average</td><td>72</td></tr><tr><td>Old age</td><td>65</td></tr><tr><td>In sickness</td><td>120</td></tr><tr><td>At the time of death</td><td>160</td></tr>
+        </tbody></table></div>
+
+      </div>
+      <div class="subpanel" id="prana-dx-urine" role="tabpanel" hidden>
+      <h2 class="part" id="prana-urine">Examining the urine</h2>
+      <p class="part-lede">Collect the first urine of the morning, from midstream, in a clean vessel, and look at its color.</p>
+      <div class="scroll"><table class="urine">
+        <thead><tr><th>Color</th><th>Points to</th></tr></thead>
+        <tbody>
+          <tr><td>Blackish brown</td><td>Vata out of balance</td></tr>
+          <tr><td>Dark yellow</td><td>Pitta out of balance; or constipation, or too little water</td></tr>
+          <tr><td>Cloudy</td><td>Kapha out of balance</td></tr>
+          <tr><td>Red</td><td>A disorder of the blood</td></tr>
+        </tbody></table></div>
+      <h3 class="sub" id="prana-oil-drop">The oil drop test</h3>
+      <p class="part-lede">Let one drop of sesame oil fall onto the urine, and watch how it behaves.</p>
+      <figure class="oil">
+        <svg viewBox="0 0 600 216" role="img" aria-labelledby="ur-t">
+          <title id="ur-t">The oil drop test: three bowls of urine, each marked with a dosha's emblem. In the Vata bowl the drop of oil scatters in small waves; in the Pitta bowl it spreads in rings; in the Kapha bowl it gathers into pearls.</title>
+          <path class="bw" d="M26,58 C26,118 40,154 100,156 C160,154 174,118 174,58"/><ellipse class="bw rim" cx="100" cy="58" rx="74" ry="22"/><ellipse class="liq" cx="100" cy="62" rx="66" ry="17"/><clipPath id="ur-vata"><ellipse cx="100" cy="62" rx="64" ry="15.5"/></clipPath><g clip-path="url(#ur-vata)"><path class="sf" d="M69.7,63.1 q2.6,-2.5 5.1,0 q2.6,2.5 5.1,0"/><path class="sf" d="M109.2,65.0 q2.1,-2.5 4.2,0 q2.1,2.5 4.2,0"/><path class="sf" d="M45.4,70.1 q2.4,-2.5 4.8,0 q2.4,2.5 4.8,0"/><path class="sf" d="M69.3,73.9 q2.7,-2.5 5.4,0 q2.7,2.5 5.4,0"/><path class="sf" d="M134.3,61.4 q3.0,-2.5 5.9,0 q3.0,2.5 5.9,0"/><path class="sf" d="M60.3,65.2 q3.3,-2.5 6.6,0 q3.3,2.5 6.6,0"/><path class="sf" d="M100.5,67.8 q3.0,-2.5 6.0,0 q3.0,2.5 6.0,0"/><path class="sf" d="M50.9,68.2 q2.9,-2.5 5.8,0 q2.9,2.5 5.8,0"/><path class="sf" d="M76.5,50.7 q3.3,-2.5 6.6,0 q3.3,2.5 6.6,0"/><path class="sf" d="M95.1,67.3 q3.3,-2.5 6.6,0 q3.3,2.5 6.6,0"/><path class="sf" d="M121.1,72.1 q2.6,-2.5 5.2,0 q2.6,2.5 5.2,0"/><path class="sf" d="M130.5,60.7 q3.4,-2.5 6.8,0 q3.4,2.5 6.8,0"/><path class="sf" d="M138.9,52.3 q2.2,-2.5 4.4,0 q2.2,2.5 4.4,0"/><path class="sf" d="M67.4,73.2 q2.7,-2.5 5.3,0 q2.7,2.5 5.3,0"/><path class="sf" d="M111.7,57.2 q2.8,-2.5 5.5,0 q2.8,2.5 5.5,0"/><path class="sf" d="M85.7,58.4 q2.9,-2.5 5.8,0 q2.9,2.5 5.8,0"/><path class="sf" d="M107.1,71.7 q3.0,-2.5 6.0,0 q3.0,2.5 6.0,0"/><path class="sf" d="M144.3,70.6 q3.5,-2.5 7.0,0 q3.5,2.5 7.0,0"/><path class="sf" d="M116.5,53.9 q3.3,-2.5 6.6,0 q3.3,2.5 6.6,0"/><path class="sf" d="M148.2,71.7 q2.9,-2.5 5.7,0 q2.9,2.5 5.7,0"/><path class="sf" d="M121.1,55.1 q3.2,-2.5 6.5,0 q3.2,2.5 6.5,0"/><path class="sf" d="M105.9,56.8 q2.1,-2.5 4.2,0 q2.1,2.5 4.2,0"/><path class="sf" d="M136.2,73.8 q2.1,-2.5 4.3,0 q2.1,2.5 4.3,0"/><path class="sf" d="M130.5,59.9 q2.2,-2.5 4.5,0 q2.2,2.5 4.5,0"/><path class="sf" d="M75.7,68.5 q3.3,-2.5 6.6,0 q3.3,2.5 6.6,0"/><path class="sf" d="M48.8,64.7 q2.1,-2.5 4.1,0 q2.1,2.5 4.1,0"/></g><g transform="translate(100,112) scale(.9)"><clipPath id="ur-em-vata"><circle cx="0" cy="0" r="21"/></clipPath><circle class="em" cx="0" cy="0" r="22"/><g class="em-in" clip-path="url(#ur-em-vata)"><path d="M1.0,0.0 L1.4,0.2 L1.7,0.5 L2.0,1.0 L2.2,1.5 L2.2,2.1 L2.1,2.7 L1.9,3.3 L1.5,4.0 L1.0,4.5 L0.4,5.0 L-0.4,5.4 L-1.3,5.7 L-2.3,5.8 L-3.4,5.8 L-4.4,5.5 L-5.5,5.1 L-6.5,4.4 L-7.5,3.5 L-8.3,2.5 L-9.0,1.3 L-9.5,-0.1 L-9.8,-1.6 L-9.8,-3.1 L-9.6,-4.7 L-9.1,-6.4 L-8.4,-7.9 L-7.3,-9.4 L-6.0,-10.8 L-4.5,-11.9 L-2.8,-12.9 L-0.8,-13.5 L1.2,-13.9 L3.4,-14.0 L5.6,-13.7 L7.8,-13.0 L9.9,-12.0 L11.9,-10.7 L13.7,-9.0 L15.2,-7.0 L16.5,-4.8 L17.4,-2.3 L18.0,0.3 L18.2,3.1 L17.9,5.9 L17.2,8.7 L16.0,11.4 L14.4,13.9"/></g></g>
+          <text class="n" x="100" y="190">Vata</text><text class="s" x="100" y="208">scatters in waves</text>
+          <path class="bw" d="M226,58 C226,118 240,154 300,156 C360,154 374,118 374,58"/><ellipse class="bw rim" cx="300" cy="58" rx="74" ry="22"/><ellipse class="liq" cx="300" cy="62" rx="66" ry="17"/><clipPath id="ur-pitta"><ellipse cx="300" cy="62" rx="64" ry="15.5"/></clipPath><g clip-path="url(#ur-pitta)"><ellipse class="sf" cx="300" cy="62" rx="6" ry="1.4"/><ellipse class="sf faint" cx="300" cy="62" rx="13" ry="3.1"/><ellipse class="sf" cx="300" cy="62" rx="20" ry="4.8"/><ellipse class="sf faint" cx="300" cy="62" rx="27" ry="6.5"/><ellipse class="sf" cx="300" cy="62" rx="34" ry="8.2"/><ellipse class="sf faint" cx="300" cy="62" rx="41" ry="9.8"/><ellipse class="sf" cx="300" cy="62" rx="48" ry="11.5"/><ellipse class="sf faint" cx="300" cy="62" rx="55" ry="13.2"/><ellipse class="sf" cx="300" cy="62" rx="62" ry="14.9"/><ellipse class="sf faint" cx="300" cy="62" rx="69" ry="16.6"/></g><g transform="translate(300,112) scale(.9)"><clipPath id="ur-em-pitta"><circle cx="0" cy="0" r="21"/></clipPath><circle class="em" cx="0" cy="0" r="22"/><g class="em-in" clip-path="url(#ur-em-pitta)"><path d="M-18,3 C-20,-5 -10,-8 -12,-16 C-6,-8 -4,-3 -6,3"/><path d="M-6,3 C-8,-5 2,-8 0,-16 C6,-8 8,-3 6,3"/><path d="M6,3 C4,-5 14,-8 12,-16 C18,-8 20,-3 18,3"/><path d="M-26,8 q6.5,-6 13.0,0 q6.5,6 13.0,0 q6.5,-6 13.0,0 q6.5,6 13.0,0"/><path d="M-26,15 q6.5,-6 13.0,0 q6.5,6 13.0,0 q6.5,-6 13.0,0 q6.5,6 13.0,0"/></g></g>
+          <text class="n" x="300" y="190">Pitta</text><text class="s" x="300" y="208">spreads in rings of color</text>
+          <path class="bw" d="M426,58 C426,118 440,154 500,156 C560,154 574,118 574,58"/><ellipse class="bw rim" cx="500" cy="58" rx="74" ry="22"/><ellipse class="liq" cx="500" cy="62" rx="66" ry="17"/><clipPath id="ur-kapha"><ellipse cx="500" cy="62" rx="64" ry="15.5"/></clipPath><g clip-path="url(#ur-kapha)"><circle class="sf" cx="478.9" cy="53.7" r="2.5"/><circle class="sf" cx="490.9" cy="54.0" r="2.6"/><circle class="sf" cx="499.2" cy="53.3" r="2.3"/><circle class="sf" cx="509.1" cy="53.5" r="2.2"/><circle class="sf" cx="522.4" cy="53.4" r="1.9"/><circle class="sf" cx="471.0" cy="59.2" r="2.6"/><circle class="sf" cx="482.1" cy="59.3" r="2.2"/><circle class="sf" cx="491.6" cy="59.7" r="2.3"/><circle class="sf" cx="502.7" cy="59.7" r="2.6"/><circle class="sf" cx="513.5" cy="59.4" r="2.4"/><circle class="sf" cx="523.5" cy="59.2" r="2.6"/><circle class="sf" cx="535.6" cy="59.6" r="1.9"/><circle class="sf" cx="466.7" cy="65.1" r="1.9"/><circle class="sf" cx="478.5" cy="65.2" r="1.9"/><circle class="sf" cx="489.5" cy="64.9" r="2.4"/><circle class="sf" cx="499.4" cy="65.3" r="2.4"/><circle class="sf" cx="509.1" cy="64.3" r="2.4"/><circle class="sf" cx="523.9" cy="64.6" r="2.2"/><circle class="sf" cx="533.4" cy="64.7" r="2.2"/><circle class="sf" cx="479.8" cy="70.3" r="2.3"/><circle class="sf" cx="490.7" cy="70.3" r="2.4"/><circle class="sf" cx="500.6" cy="70.6" r="2.4"/><circle class="sf" cx="512.7" cy="70.1" r="2.5"/><circle class="sf" cx="523.5" cy="70.0" r="2.2"/></g><g transform="translate(500,112) scale(.9)"><clipPath id="ur-em-kapha"><circle cx="0" cy="0" r="21"/></clipPath><circle class="em" cx="0" cy="0" r="22"/><g class="em-in" clip-path="url(#ur-em-kapha)"><path d="M-26,-12 q6.5,-6 13.0,0 q6.5,6 13.0,0 q6.5,-6 13.0,0 q6.5,6 13.0,0"/><path d="M-26,-5 q6.5,-6 13.0,0 q6.5,6 13.0,0 q6.5,-6 13.0,0 q6.5,6 13.0,0"/><line x1="-26" y1="4" x2="26" y2="4"/><line x1="-26" y1="10" x2="26" y2="10"/><line x1="-26" y1="16" x2="26" y2="16"/></g></g>
+          <text class="n" x="500" y="190">Kapha</text><text class="s" x="500" y="208">gathers into pearls</text>
+        </svg>
+      </figure>
+      <p class="pk-note">These are traditional readings, not a medical test. Red or very dark urine, or any lasting change, is a reason to see a doctor.</p>
+      </div>
     </div>
 </section>
 
