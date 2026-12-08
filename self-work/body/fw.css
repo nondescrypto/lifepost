@@ -64,7 +64,7 @@
 .fw > .credit{margin-top:48px}
 .cards + .credit,.people + .credit,.scroll + .credit,.cards + .note{margin-top:40px}
 /* blocks that follow one another directly: room between them */
-.fw .cards + .cards{margin-top:32px}
+.fw :is(.cards,.people,.scroll) + :is(.cards,.people,.scroll){margin-top:32px}
 .fw .cards + .qfig,.fw .people + .qfig,.fw .scroll + .qfig{margin-top:36px}
 .fw .cards + .people,.fw .scroll + .people{margin-top:32px}
 /* Readings: the holy books or classic texts first, then the top sources */
