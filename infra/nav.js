@@ -219,9 +219,10 @@ body.has-nav:not(.nav-home){padding-top:56px}\
     var lune = 218.316 + 13.176396 * d + 6.289 * Math.sin(Mm) + 1.274 * Math.sin(2 * D - Mm) + .658 * Math.sin(2 * D)
       + .214 * Math.sin(2 * Mm) - .186 * Math.sin(g) - .114 * Math.sin(2 * F);
     var e = ((lune - sun) % 360 + 360) % 360, lit = (1 - Math.cos(e * R)) / 2;
-    // the four main phases get their name within about half a day either side; between them, the in-between names
-    var near = function (a) { return Math.abs(((e - a + 540) % 360) - 180) < 6; };
-    var name = near(0) ? 'New Moon' : near(90) ? 'First Quarter' : near(180) ? 'Full Moon' : near(270) ? 'Last Quarter'
+    // the four main phases get their name within about half a day either side; between them, the in-between names.
+    // New and full also take any moment the lit share rounds to 0% or 100%, so the name never contradicts the figure
+    var near = function (a) { return Math.abs(((e - a + 540) % 360) - 180) < 6; }, pct = Math.round(lit * 100);
+    var name = near(0) || pct === 0 ? 'New Moon' : near(90) ? 'First Quarter' : near(180) || pct === 100 ? 'Full Moon' : near(270) ? 'Last Quarter'
       : e < 90 ? 'Waxing Crescent' : e < 180 ? 'Waxing Gibbous' : e < 270 ? 'Waning Gibbous' : 'Waning Crescent';
     // the shape: each name has one drawing, set a little away from new and full so they read apart. The lit
     // part is a half disc on the lit side, closed by the terminator (a half ellipse).
