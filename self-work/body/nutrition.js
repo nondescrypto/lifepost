@@ -1,4 +1,4 @@
-/* Lifestyle, in The Flowing Body's Ayurveda: the food guidelines, shown for one
+/* Lifestyle, in Flowing Body's Ayurveda: the food guidelines, shown for one
    dosha or all three, searched and narrowed by kind of food; and the table of
    foods, sorted by any column and filtered by group, taste, virya, vipak and
    what each does to the doshas. The tables are whole without this script; it
