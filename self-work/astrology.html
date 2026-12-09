@@ -167,7 +167,14 @@
   /* Jyotish: the English name small above each Sanskrit one, as on the Body pages */
   .tabs button .slot{display:block;font-size:.56rem;letter-spacing:.2em;opacity:.5;margin:0 0 4px}
   .tabs button[aria-selected="true"] .slot{opacity:.75}
-</style>
+  /* Sanskrit words in Jyotish: hover or tap one to see it in English */
+  .gl-t{border-bottom:1px dotted rgba(209,162,78,.6);cursor:help;position:relative}
+  .gl-t::after{content:attr(data-en);position:absolute;left:50%;bottom:calc(100% + 6px);transform:translateX(-50%);white-space:nowrap;
+    background:var(--black);color:var(--accent);border:1px solid var(--accent);padding:4px 8px;font-family:var(--sans);font-size:.75rem;font-style:normal;
+    letter-spacing:.04em;line-height:1.3;opacity:0;pointer-events:none;transition:opacity .15s;z-index:20}
+  .gl-t:hover::after,.gl-t:focus::after{opacity:1}
+  .tbl .gl-t::after{bottom:auto;top:calc(100% + 6px)}
+
 <script src="../infra/nav.js?v=73" defer></script>
 </head>
 <body class="self">
@@ -587,39 +594,39 @@
   </div>
   <section class="panel" id="jyotish-overview" role="tabpanel">
     <h2 class="part">Jyotish</h2>
-    <p class="part-lede">Jyotish, "the science of light", is the astrology of India. It shares its planets and signs with Western astrology,
+    <p class="part-lede"><span class="gl-t" tabindex="0" data-en="the science of light: Indian astrology">Jyotish</span>, "the science of light", is the astrology of India. It shares its planets and signs with Western astrology,
       but measures them against the stars, gives the Moon and the rising sign more weight, and times life through planetary periods.</p>
 
     <div class="cards">
       <article class="card" id="sidereal"><h3>Sidereal zodiac</h3>
-        <p>Jyotish uses the <b>sidereal</b> zodiac, fixed to the constellations. Because the Earth's axis slowly wobbles (precession),
+        <p><span class="gl-t" tabindex="0" data-en="the science of light: Indian astrology">Jyotish</span> uses the <b>sidereal</b> zodiac, fixed to the constellations. Because the Earth's axis slowly wobbles (precession),
           the seasons drift against the stars by about 1° every 72 years. Today the two zodiacs are about 24° apart.</p>
-        <p>That gap is the <b>ayanamsa</b>. We use Lahiri's, India's official standard. As a result, most people's sidereal Sun sign is the sign
+        <p>That gap is the <b><span class="gl-t" tabindex="0" data-en="the gap between the sidereal and tropical zodiacs">ayanamsa</span></b>. We use Lahiri's, India's official standard. As a result, most people's sidereal Sun sign is the sign
           before their Western one.</p></article>
       <article class="card"><h3>What matters most</h3>
-        <p>The <b>Lagna</b> (rising sign) sets the houses and is the lens of the whole chart. The <b>Moon</b> sign (Rashi) and the Moon's
-          nakshatra describe the mind and set the dasha timeline. The Sun matters, but less than the Moon.</p>
-        <p>Jyotish charts use the seven visible planets plus the lunar nodes. Uranus, Neptune and Pluto are traditionally left out.</p></article>
+        <p>The <b><span class="gl-t" tabindex="0" data-en="the ascendant, the rising sign">Lagna</span></b> (rising sign) sets the houses and is the lens of the whole chart. The <b>Moon</b> sign (<span class="gl-t" tabindex="0" data-en="sign">Rashi</span>) and the Moon's
+          <span class="gl-t" tabindex="0" data-en="lunar mansion">nakshatra</span> describe the mind and set the <span class="gl-t" tabindex="0" data-en="planetary period">dasha</span> timeline. The Sun matters, but less than the Moon.</p>
+        <p><span class="gl-t" tabindex="0" data-en="the science of light: Indian astrology">Jyotish</span> charts use the seven visible planets plus the lunar nodes. Uranus, Neptune and Pluto are traditionally left out.</p></article>
       <article class="card"><h3>Reading the chart</h3>
         <p>Our chart uses the <b>South Indian</b> layout: a square with the signs fixed in place, Pisces top-left and running clockwise.
-          The Lagna's box is marked with a diagonal line. The <b>North Indian</b> layout, a diamond, fixes the houses instead.</p></article>
+          The <span class="gl-t" tabindex="0" data-en="the ascendant, the rising sign">Lagna</span>'s box is marked with a diagonal line. The <b>North Indian</b> layout, a diamond, fixes the houses instead.</p></article>
     </div>
   </section>
   <section class="panel" id="jyotish-history" role="tabpanel" hidden>
     <h2 class="part" id="jyotish-history-what">Where it came from</h2>
-    <p class="part-lede">Jyotish is one of the six limbs of the Veda, “the eye of the Veda”: knowledge of time, so that rites could be held at the right moment. The horoscope came later, and grew from meetings with the Greek world.</p>
+    <p class="part-lede"><span class="gl-t" tabindex="0" data-en="the science of light: Indian astrology">Jyotish</span> is one of the six limbs of the Veda, “the eye of the Veda”: knowledge of time, so that rites could be held at the right moment. The horoscope came later, and grew from meetings with the Greek world.</p>
     <div class="tbl"><table>
       <thead><tr><th>When</th><th>Text or teacher</th><th>What it added</th></tr></thead>
       <tbody>
         <tr><td>Late centuries BCE</td><td><em>Vedanga Jyotisha</em></td><td>A calendar for the rites: the Sun and Moon, the lunar mansions, the five-year cycle. No horoscopes yet</td></tr>
         <tr><td>2nd–3rd century CE</td><td><em>Yavanajataka</em>, “the horoscopy of the Greeks”</td><td>A Greek text put into Sanskrit, then into verse by Sphujidhvaja around 270 CE: signs, houses, the birth chart</td></tr>
         <tr><td>6th century</td><td>Varahamihira</td><td><em>Brihat Jataka</em> for births and <em>Brihat Samhita</em> for omens, weather and much else: the classics of the system</td></tr>
-        <tr><td>Attributed to the sage Parashara</td><td><em>Brihat Parashara Hora Shastra</em></td><td>The great manual: divisional charts, dashas, yogas. Its present form was put together much later, and editions differ</td></tr>
+        <tr><td>Attributed to the sage Parashara</td><td><em>Brihat Parashara Hora Shastra</em></td><td>The great manual: divisional charts, <span class="gl-t" tabindex="0" data-en="planetary periods">dashas</span>, yogas. Its present form was put together much later, and editions differ</td></tr>
         <tr><td>20th century</td><td>B. V. Raman and others</td><td>Magazines, colleges, and a revival across India; from the 1980s the system was taught in the West as “Vedic astrology”</td></tr>
       </tbody></table></div>
     <div class="cards">
       <article class="card"><h3>Jyotish or Vedic?</h3><p class="meta">The name</p>
-        <p>Jyotish is its own name, and the one used in India. “Vedic astrology” is a modern English label, made popular in the West from the 1980s; the Vedas themselves contain a calendar, not horoscopes. This page uses Jyotish.</p></article>
+        <p><span class="gl-t" tabindex="0" data-en="the science of light: Indian astrology">Jyotish</span> is its own name, and the one used in India. “Vedic astrology” is a modern English label, made popular in the West from the 1980s; the Vedas themselves contain a calendar, not horoscopes. This page uses <span class="gl-t" tabindex="0" data-en="the science of light: Indian astrology">Jyotish</span>.</p></article>
       <article class="card"><h3>The ayanamsa</h3><p class="meta">Where the zodiacs part</p>
         <p>On the Lahiri reckoning, India’s official one, the sidereal and tropical zodiacs lined up around 285 CE. They have drifted apart ever since, and now stand about 24° apart.</p></article>
     </div>
@@ -632,15 +639,15 @@
   </section>
   <section class="panel" id="jyotish-grahas" role="tabpanel" hidden>
     <h2 class="part" id="grahas">The nine grahas</h2>
-    <p class="part-lede">Graha means "that which seizes": a force that grips us. Natural benefics tend to give, and natural malefics tend to test.</p>
+    <p class="part-lede"><span class="gl-t" tabindex="0" data-en="planet (“seizer”)">Graha</span> means "that which seizes": a force that grips us. Natural benefics tend to give, and natural malefics tend to test.</p>
     <div class="cards">
-      <article class="card"><h3>Surya · Sun</h3><p class="meta">Malefic (mild) · rules Simha</p><p>The soul, father, authority, vitality and self-respect.</p></article>
-      <article class="card"><h3>Chandra · Moon</h3><p class="meta">Benefic when waxing · rules Karka</p><p>The mind, mother, emotions, nourishment and the public.</p></article>
-      <article class="card"><h3>Mangala · Mars</h3><p class="meta">Malefic · rules Mesha, Vrishchika</p><p>Energy, courage, siblings, land, conflict and drive.</p></article>
-      <article class="card"><h3>Budha · Mercury</h3><p class="meta">Neutral, takes on its company · rules Mithuna, Kanya</p><p>Intellect, speech, trade, learning and humour.</p></article>
-      <article class="card"><h3>Guru · Jupiter</h3><p class="meta">Great benefic · rules Dhanu, Meena</p><p>Wisdom, teachers, children, fortune, dharma and expansion.</p></article>
-      <article class="card"><h3>Shukra · Venus</h3><p class="meta">Benefic · rules Vrishabha, Tula</p><p>Love, marriage, beauty, art, comfort and pleasure.</p></article>
-      <article class="card"><h3>Shani · Saturn</h3><p class="meta">Great malefic · rules Makara, Kumbha</p><p>Time, discipline, hardship, endurance, service and karma.</p></article>
+      <article class="card"><h3>Surya · Sun</h3><p class="meta">Malefic (mild) · rules <span class="gl-t" tabindex="0" data-en="Leo">Simha</span></p><p>The soul, father, authority, vitality and self-respect.</p></article>
+      <article class="card"><h3>Chandra · Moon</h3><p class="meta">Benefic when waxing · rules <span class="gl-t" tabindex="0" data-en="Cancer">Karka</span></p><p>The mind, mother, emotions, nourishment and the public.</p></article>
+      <article class="card"><h3>Mangala · Mars</h3><p class="meta">Malefic · rules <span class="gl-t" tabindex="0" data-en="Aries">Mesha</span>, <span class="gl-t" tabindex="0" data-en="Scorpio">Vrishchika</span></p><p>Energy, courage, siblings, land, conflict and drive.</p></article>
+      <article class="card"><h3>Budha · Mercury</h3><p class="meta">Neutral, takes on its company · rules <span class="gl-t" tabindex="0" data-en="Gemini">Mithuna</span>, <span class="gl-t" tabindex="0" data-en="Virgo">Kanya</span></p><p>Intellect, speech, trade, learning and humour.</p></article>
+      <article class="card"><h3>Guru · Jupiter</h3><p class="meta">Great benefic · rules <span class="gl-t" tabindex="0" data-en="Sagittarius">Dhanu</span>, <span class="gl-t" tabindex="0" data-en="Pisces">Meena</span></p><p>Wisdom, teachers, children, fortune, dharma and expansion.</p></article>
+      <article class="card"><h3>Shukra · Venus</h3><p class="meta">Benefic · rules <span class="gl-t" tabindex="0" data-en="Taurus">Vrishabha</span>, <span class="gl-t" tabindex="0" data-en="Libra">Tula</span></p><p>Love, marriage, beauty, art, comfort and pleasure.</p></article>
+      <article class="card"><h3>Shani · Saturn</h3><p class="meta">Great malefic · rules <span class="gl-t" tabindex="0" data-en="Capricorn">Makara</span>, <span class="gl-t" tabindex="0" data-en="Aquarius">Kumbha</span></p><p>Time, discipline, hardship, endurance, service and karma.</p></article>
       <article class="card"><h3>Rahu · North Node</h3><p class="meta">Shadow planet · malefic</p><p>Obsession, ambition, the foreign and unconventional, worldly hunger.</p></article>
       <article class="card"><h3>Ketu · South Node</h3><p class="meta">Shadow planet · malefic</p><p>Detachment, past-life skill, spirituality, loss and liberation.</p></article>
     </div>
@@ -651,39 +658,39 @@
     <div class="tbl"><table>
       <thead><tr><th>Graha</th><th>Exalted</th><th>Own sign</th><th>Debilitated</th></tr></thead>
       <tbody>
-        <tr><td>Sun</td><td>Mesha</td><td>Simha</td><td>Tula</td></tr>
-        <tr><td>Moon</td><td>Vrishabha</td><td>Karka</td><td>Vrishchika</td></tr>
-        <tr><td>Mars</td><td>Makara</td><td>Mesha, Vrishchika</td><td>Karka</td></tr>
-        <tr><td>Mercury</td><td>Kanya</td><td>Mithuna, Kanya</td><td>Meena</td></tr>
-        <tr><td>Jupiter</td><td>Karka</td><td>Dhanu, Meena</td><td>Makara</td></tr>
-        <tr><td>Venus</td><td>Meena</td><td>Vrishabha, Tula</td><td>Kanya</td></tr>
-        <tr><td>Saturn</td><td>Tula</td><td>Makara, Kumbha</td><td>Mesha</td></tr>
+        <tr><td>Sun</td><td><span class="gl-t" tabindex="0" data-en="Aries">Mesha</span></td><td><span class="gl-t" tabindex="0" data-en="Leo">Simha</span></td><td><span class="gl-t" tabindex="0" data-en="Libra">Tula</span></td></tr>
+        <tr><td>Moon</td><td><span class="gl-t" tabindex="0" data-en="Taurus">Vrishabha</span></td><td><span class="gl-t" tabindex="0" data-en="Cancer">Karka</span></td><td><span class="gl-t" tabindex="0" data-en="Scorpio">Vrishchika</span></td></tr>
+        <tr><td>Mars</td><td><span class="gl-t" tabindex="0" data-en="Capricorn">Makara</span></td><td><span class="gl-t" tabindex="0" data-en="Aries">Mesha</span>, <span class="gl-t" tabindex="0" data-en="Scorpio">Vrishchika</span></td><td><span class="gl-t" tabindex="0" data-en="Cancer">Karka</span></td></tr>
+        <tr><td>Mercury</td><td><span class="gl-t" tabindex="0" data-en="Virgo">Kanya</span></td><td><span class="gl-t" tabindex="0" data-en="Gemini">Mithuna</span>, <span class="gl-t" tabindex="0" data-en="Virgo">Kanya</span></td><td><span class="gl-t" tabindex="0" data-en="Pisces">Meena</span></td></tr>
+        <tr><td>Jupiter</td><td><span class="gl-t" tabindex="0" data-en="Cancer">Karka</span></td><td><span class="gl-t" tabindex="0" data-en="Sagittarius">Dhanu</span>, <span class="gl-t" tabindex="0" data-en="Pisces">Meena</span></td><td><span class="gl-t" tabindex="0" data-en="Capricorn">Makara</span></td></tr>
+        <tr><td>Venus</td><td><span class="gl-t" tabindex="0" data-en="Pisces">Meena</span></td><td><span class="gl-t" tabindex="0" data-en="Taurus">Vrishabha</span>, <span class="gl-t" tabindex="0" data-en="Libra">Tula</span></td><td><span class="gl-t" tabindex="0" data-en="Virgo">Kanya</span></td></tr>
+        <tr><td>Saturn</td><td><span class="gl-t" tabindex="0" data-en="Libra">Tula</span></td><td><span class="gl-t" tabindex="0" data-en="Capricorn">Makara</span>, <span class="gl-t" tabindex="0" data-en="Aquarius">Kumbha</span></td><td><span class="gl-t" tabindex="0" data-en="Aries">Mesha</span></td></tr>
       </tbody></table></div>
   </section>
   <section class="panel" id="jyotish-bhavas" role="tabpanel" hidden>
     <h2 class="part" id="bhavas">The twelve bhavas</h2>
-    <p class="part-lede">With whole-sign houses, the Lagna's sign is the 1st house, the next sign the 2nd, and so on.</p>
+    <p class="part-lede">With whole-sign houses, the <span class="gl-t" tabindex="0" data-en="the ascendant, the rising sign">Lagna</span>'s sign is the 1st house, the next sign the 2nd, and so on.</p>
     <div class="tbl"><table>
       <thead><tr><th>House</th><th>Name</th><th>Signifies</th></tr></thead>
       <tbody>
-        <tr><td>1st</td><td>Tanu</td><td>Body, self, health, temperament</td></tr>
-        <tr><td>2nd</td><td>Dhana</td><td>Wealth, family, speech, food</td></tr>
-        <tr><td>3rd</td><td>Sahaja</td><td>Courage, siblings, effort, short journeys</td></tr>
-        <tr><td>4th</td><td>Sukha</td><td>Home, mother, happiness, vehicles, land</td></tr>
-        <tr><td>5th</td><td>Putra</td><td>Children, intelligence, creativity, past merit</td></tr>
-        <tr><td>6th</td><td>Ari</td><td>Enemies, illness, debt, service, competition</td></tr>
-        <tr><td>7th</td><td>Kalatra</td><td>Spouse, partnership, contracts</td></tr>
-        <tr><td>8th</td><td>Ayu</td><td>Longevity, the hidden, sudden change, inheritance</td></tr>
-        <tr><td>9th</td><td>Dharma</td><td>Fortune, father, teachers, faith, long journeys</td></tr>
-        <tr><td>10th</td><td>Karma</td><td>Career, action, status, reputation</td></tr>
-        <tr><td>11th</td><td>Labha</td><td>Gains, income, friends, wishes fulfilled</td></tr>
-        <tr><td>12th</td><td>Vyaya</td><td>Loss, expense, foreign lands, sleep, liberation</td></tr>
+        <tr><td>1st</td><td><span class="gl-t" tabindex="0" data-en="body">Tanu</span></td><td>Body, self, health, temperament</td></tr>
+        <tr><td>2nd</td><td><span class="gl-t" tabindex="0" data-en="wealth">Dhana</span></td><td>Wealth, family, speech, food</td></tr>
+        <tr><td>3rd</td><td><span class="gl-t" tabindex="0" data-en="siblings (the co-born)">Sahaja</span></td><td>Courage, siblings, effort, short journeys</td></tr>
+        <tr><td>4th</td><td><span class="gl-t" tabindex="0" data-en="happiness">Sukha</span></td><td>Home, mother, happiness, vehicles, land</td></tr>
+        <tr><td>5th</td><td><span class="gl-t" tabindex="0" data-en="children">Putra</span></td><td>Children, intelligence, creativity, past merit</td></tr>
+        <tr><td>6th</td><td><span class="gl-t" tabindex="0" data-en="enemies">Ari</span></td><td>Enemies, illness, debt, service, competition</td></tr>
+        <tr><td>7th</td><td><span class="gl-t" tabindex="0" data-en="spouse">Kalatra</span></td><td>Spouse, partnership, contracts</td></tr>
+        <tr><td>8th</td><td><span class="gl-t" tabindex="0" data-en="life, longevity">Ayu</span></td><td>Longevity, the hidden, sudden change, inheritance</td></tr>
+        <tr><td>9th</td><td><span class="gl-t" tabindex="0" data-en="right way, duty">Dharma</span></td><td>Fortune, father, teachers, faith, long journeys</td></tr>
+        <tr><td>10th</td><td><span class="gl-t" tabindex="0" data-en="action">Karma</span></td><td>Career, action, status, reputation</td></tr>
+        <tr><td>11th</td><td><span class="gl-t" tabindex="0" data-en="gains">Labha</span></td><td>Gains, income, friends, wishes fulfilled</td></tr>
+        <tr><td>12th</td><td><span class="gl-t" tabindex="0" data-en="loss, expense">Vyaya</span></td><td>Loss, expense, foreign lands, sleep, liberation</td></tr>
       </tbody></table></div>
   </section>
   <section class="panel" id="jyotish-nakshatras" role="tabpanel" hidden>
     <h2 class="part" id="nakshatras">The 27 nakshatras</h2>
     <p class="part-lede">The lunar mansions divide the zodiac into 27 segments of 13°20′, roughly one day of the Moon's travel. Each has four
-      padas (quarters) and a ruling planet, which sets the order of the dashas. The Moon's nakshatra at birth (janma nakshatra) is a core part of identity.</p>
+      padas (quarters) and a ruling planet, which sets the order of the <span class="gl-t" tabindex="0" data-en="planetary periods">dashas</span>. The Moon's <span class="gl-t" tabindex="0" data-en="lunar mansion">nakshatra</span> at birth (<span class="gl-t" tabindex="0" data-en="birth lunar mansion">janma nakshatra</span>) is a core part of identity.</p>
     <div class="tbl"><table id="nakTable">
       <thead><tr><th>#</th><th>Nakshatra</th><th>Sidereal span</th><th>Lord</th><th>Deity</th><th>Symbol</th></tr></thead><tbody></tbody></table></div>
   </section>
@@ -691,22 +698,22 @@
     <h2 class="part" id="dashas">Dashas &amp; divisional charts</h2>
     <div class="cards">
       <article class="card"><h3>Vimshottari dasha</h3>
-        <p>A 120-year cycle of planetary periods. It starts with the lord of the Moon's nakshatra at birth, part-way through depending on how far the Moon had travelled.
-          Each mahadasha (major period) is split into nine antardashas (sub-periods) in the same order.</p>
-        <p class="kw">Ketu 7 · Venus 20 · Sun 6 · Moon 10 · Mars 7 · Rahu 18 · Jupiter 16 · Saturn 19 · Mercury 17 years</p></article>
+        <p>A 120-year cycle of planetary periods. It starts with the lord of the Moon's <span class="gl-t" tabindex="0" data-en="lunar mansion">nakshatra</span> at birth, part-way through depending on how far the Moon had travelled.
+          Each <span class="gl-t" tabindex="0" data-en="major period">mahadasha</span> (major period) is split into nine <span class="gl-t" tabindex="0" data-en="sub-periods">antardashas</span> (sub-periods) in the same order.</p>
+        <p class="kw"><span class="gl-t" tabindex="0" data-en="the south node of the Moon">Ketu</span> 7 · Venus 20 · Sun 6 · Moon 10 · Mars 7 · <span class="gl-t" tabindex="0" data-en="the north node of the Moon">Rahu</span> 18 · Jupiter 16 · Saturn 19 · Mercury 17 years</p></article>
       <article class="card"><h3>Divisional charts (vargas)</h3>
-        <p>Each sign can be divided further to zoom in on an area of life. The <b>D1</b> (Rashi) is the birth chart itself.
-          The <b>D9</b> (Navamsa) splits each sign into nine parts of 3°20′. It shows the inner strength of each planet and is the key chart for marriage and dharma.
+        <p>Each sign can be divided further to zoom in on an area of life. The <b>D1</b> (<span class="gl-t" tabindex="0" data-en="sign">Rashi</span>) is the birth chart itself.
+          The <b>D9</b> (<span class="gl-t" tabindex="0" data-en="the ninth-part chart">Navamsa</span>) splits each sign into nine parts of 3°20′. It shows the inner strength of each planet and is the key chart for marriage and dharma.
           A planet strong in both D1 and D9 is said to be truly strong. Others serve single questions: the D10 for career, the D7 for children.</p></article>
       <article class="card"><h3>Gochara: transits</h3>
-        <p>The planets moving today are read from the Moon’s sign at birth, not only from the Lagna. A transit gives what the dasha has promised: it opens the door the period has built.</p></article>
+        <p>The planets moving today are read from the Moon’s sign at birth, not only from the <span class="gl-t" tabindex="0" data-en="the ascendant, the rising sign">Lagna</span>. A transit gives what the <span class="gl-t" tabindex="0" data-en="planetary period">dasha</span> has promised: it opens the door the period has built.</p></article>
       <article class="card"><h3>Sade Sati</h3>
         <p>Saturn’s seven and a half years: its passage through the sign before the birth Moon, the Moon’s own sign and the sign after. Feared as a time of weight and loss, and also read as a time of maturing. It comes round every 29 or 30 years.</p></article>
     </div>
   </section>
   <section class="panel" id="jyotish-yogas" role="tabpanel" hidden>
     <h2 class="part" id="jyotish-yogas-what">Yogas</h2>
-    <p class="part-lede">A yoga is a “yoking”: a combination of planets, houses and signs that gives a particular result. The classics list hundreds; these are among the best known.</p>
+    <p class="part-lede">A <span class="gl-t" tabindex="0" data-en="combination">yoga</span> is a “yoking”: a combination of planets, houses and signs that gives a particular result. The classics list hundreds; these are among the best known.</p>
     <div class="cards">
       <article class="card"><h3>Raja yoga</h3><p class="meta">Power</p>
         <p>The lord of an angle (the 1st, 4th, 7th or 10th house) joined with the lord of a trine (the 1st, 5th or 9th): authority, rise and success.</p></article>
@@ -723,15 +730,15 @@
       <article class="card"><h3>Kemadruma yoga</h3><p class="meta">The lonely Moon</p>
         <p>No planet in the signs on either side of the Moon: hardship and isolation, unless other factors cancel it, as they often do.</p></article>
       <article class="card"><h3>Mangal dosha</h3><p class="meta">Mars and marriage</p>
-        <p>Mars in certain houses from the Lagna or the Moon, said to strain a marriage. It is checked, with the 36-point matching of nakshatras, before many Indian weddings.</p></article>
+        <p>Mars in certain houses from the <span class="gl-t" tabindex="0" data-en="the ascendant, the rising sign">Lagna</span> or the Moon, said to strain a marriage. It is checked, with the 36-point matching of <span class="gl-t" tabindex="0" data-en="lunar mansions">nakshatras</span>, before many Indian weddings.</p></article>
     </div>
   </section>
   <section class="panel" id="jyotish-timing" role="tabpanel" hidden>
     <h2 class="part" id="jyotish-timing-what">Timing &amp; remedies</h2>
-    <p class="part-lede">In India Jyotish is less about character than about acting at the right time, and putting things right.</p>
+    <p class="part-lede">In India <span class="gl-t" tabindex="0" data-en="the science of light: Indian astrology">Jyotish</span> is less about character than about acting at the right time, and putting things right.</p>
     <div class="cards">
       <article class="card"><h3>Panchanga</h3><p class="meta">The five limbs of the day</p>
-        <p>The almanac by which every day is judged: the tithi, the lunar day; the vara, the weekday; the nakshatra of the Moon; the yoga, of Sun and Moon together; and the karana, half a tithi.</p></article>
+        <p>The almanac by which every day is judged: the tithi, the lunar day; the vara, the weekday; the <span class="gl-t" tabindex="0" data-en="lunar mansion">nakshatra</span> of the Moon; the <span class="gl-t" tabindex="0" data-en="combination">yoga</span>, of Sun and Moon together; and the karana, half a tithi.</p></article>
       <article class="card"><h3>Muhurta</h3><p class="meta">Choosing the moment</p>
         <p>Weddings, housewarmings, journeys and new ventures are set for an auspicious moment chosen from the panchanga and the charts of those involved.</p></article>
       <article class="card"><h3>Prashna</h3><p class="meta">The question chart</p>
@@ -749,8 +756,8 @@
         <tr><td>Jupiter</td><td>Yellow sapphire</td><td>Thursday</td></tr>
         <tr><td>Venus</td><td>Diamond</td><td>Friday</td></tr>
         <tr><td>Saturn</td><td>Blue sapphire</td><td>Saturday</td></tr>
-        <tr><td>Rahu</td><td>Hessonite</td><td>—</td></tr>
-        <tr><td>Ketu</td><td>Cat’s eye</td><td>—</td></tr>
+        <tr><td><span class="gl-t" tabindex="0" data-en="the north node of the Moon">Rahu</span></td><td>Hessonite</td><td>—</td></tr>
+        <tr><td><span class="gl-t" tabindex="0" data-en="the south node of the Moon">Ketu</span></td><td>Cat’s eye</td><td>—</td></tr>
       </tbody></table></div>
   </section>
   <section class="panel" id="jyotish-ages" role="tabpanel" hidden>
@@ -775,17 +782,17 @@
     </figure>
     <div class="cards">
       <article class="card"><h3>The four ages</h3><p class="meta">Four to one</p>
-        <p>Satya, the age of truth, then Treta, Dvapara and Kali, in lengths of four, three, two and one. Dharma, pictured as a bull, stands on four legs in the first age and on one in the last.</p></article>
+        <p><span class="gl-t" tabindex="0" data-en="truth">Satya</span>, the age of truth, then <span class="gl-t" tabindex="0" data-en="the third">Treta</span>, <span class="gl-t" tabindex="0" data-en="the second">Dvapara</span> and Kali, in lengths of four, three, two and one. <span class="gl-t" tabindex="0" data-en="right way, duty">Dharma</span>, pictured as a bull, stands on four legs in the first age and on one in the last.</p></article>
       <article class="card"><h3>Kali Yuga</h3><p class="meta">Now</p>
-        <p>By the traditional reckoning, given by the astronomer Aryabhata, the Kali Yuga began at midnight on 17–18 February 3102 BCE, at the death of Krishna. We are a little over 5,100 years into its 432,000.</p></article>
-      <article class="card"><h3>A full cycle</h3><p class="meta">Mahayuga, kalpa, the life of Brahma</p>
+        <p>By the traditional reckoning, given by the astronomer Aryabhata, the <span class="gl-t" tabindex="0" data-en="the age of strife">Kali Yuga</span> began at midnight on 17–18 February 3102 BCE, at the death of Krishna. We are a little over 5,100 years into its 432,000.</p></article>
+      <article class="card"><h3>A full cycle</h3><p class="meta"><span class="gl-t" tabindex="0" data-en="great age">Mahayuga</span>, kalpa, the life of Brahma</p>
         <p>The four ages make a mahayuga of 4,320,000 years. Seventy-one mahayugas make a manvantara, the reign of one Manu; a thousand make a kalpa, a day of Brahma, followed by a night as long. Brahma lives a hundred years of such days, some 311 trillion of ours, and then all dissolves and is made again.</p></article>
       <article class="card"><h3>Where we stand</h3><p class="meta">In the scheme of the Puranas</p>
         <p>In the seventh manvantara, the 28th mahayuga, in the first day of Brahma’s 51st year.</p></article>
       <article class="card"><h3>The sixty years</h3><p class="meta">Jupiter’s cycle</p>
         <p>Indian calendars also name a cycle of sixty years, the samvatsaras, linked to Jupiter, from Prabhava to Akshaya.</p></article>
       <article class="card"><h3>A shorter reckoning</h3><p class="meta">Sri Yukteswar, 1894</p>
-        <p>In <em>The Holy Science</em>, Sri Yukteswar proposed a cycle of 24,000 years tied to precession, rising and falling through the four ages, and held that we entered a rising Dvapara around 1700 CE. It is a modern reading, not the classical one.</p></article>
+        <p>In <em>The Holy Science</em>, Sri Yukteswar proposed a cycle of 24,000 years tied to precession, rising and falling through the four ages, and held that we entered a rising <span class="gl-t" tabindex="0" data-en="the second">Dvapara</span> around 1700 CE. It is a modern reading, not the classical one.</p></article>
     </div>
   </section>
 
