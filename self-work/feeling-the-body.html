@@ -5,158 +5,949 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Feeling the Body</title>
 <link rel="stylesheet" href="../infra/subpage.css?v=6">
-<link rel="stylesheet" href="body/body.css">
+<link rel="stylesheet" href="body/body.css?v=3">
+<link rel="stylesheet" href="body/fw.css?v=10">
 <script src="../infra/nav.js?v=74" defer></script>
+<style>
+  /* the four pillars, each a colour (checked to stay apart for colour-blind readers) */
+  .p-fl{--pc:#d1a24e}.p-te{--pc:#3f9f95}.p-gi{--pc:#9a8fe0}.p-me{--pc:#d0603f}
+  .sw-i{display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--pc);margin-right:8px;vertical-align:0}
+  .pillars{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 22px;font-size:.85rem;margin:0 0 18px;opacity:.9}
+  .pillars a{color:var(--paper);font-family:var(--serif);font-size:1rem;margin-right:4px}
+  .cards .pc{border-top:2px solid var(--pc)}
+  .cards .pc .pl{display:block;font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;opacity:.55;margin:0 0 6px}
+  .scroll td.pt{white-space:nowrap;color:var(--paper)}
+  th small,td small{display:block;font-size:.72rem;opacity:.6;letter-spacing:.04em;font-weight:400}
+  table .dim,.dim{opacity:.6}
+  .tnote{max-width:68ch;margin:16px auto 0;font-size:.9rem;opacity:.8;text-align:center}
+  .zq{margin:22px auto;max-width:640px;padding:4px 0 4px 18px;border-left:2px solid var(--accent)}
+  .zq p{margin:0;font-family:var(--serif);font-size:1.12rem;line-height:1.55}
+  .zq cite{display:block;margin-top:8px;font-family:var(--sans);font-style:normal;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;opacity:.6}
+  h3.sub{font-family:var(--serif);font-weight:500;font-size:1.5rem;text-align:center;color:var(--accent);margin:22px 0 4px}
+  /* the time charts */
+  .tfig{margin:6px 0 10px}.tscroll{overflow-x:auto}.tscroll svg{display:block;width:100%;min-width:720px;height:auto}
+  .tfig figcaption{font-size:.85rem;opacity:.7;text-align:center;margin-top:8px}
+  .tfig text{font-family:var(--sans);fill:var(--paper)}
+  .tfig .ax{font-size:11px;text-anchor:middle;opacity:.55}
+  .tfig .grid{stroke:var(--paper);stroke-width:1;opacity:.06}.tfig .grid.maj{opacity:.14}
+  .tfig .band{fill:var(--paper);opacity:.07}
+  .tfig .ph{font-family:var(--serif);font-size:15px;fill:var(--paper)}
+  .tfig .sw{fill:var(--pc)}
+  .tfig .lb{font-size:12.5px;text-anchor:end;opacity:.85}
+  .tfig .vl{font-size:11.5px;opacity:.75}
+  .tfig .stem{stroke:var(--pc);stroke-width:1;opacity:.28}
+  .tfig .dot{fill:var(--pc);stroke:var(--black);stroke-width:2}
+  .tfig .arw{fill:var(--pc)}
+  .tfig .hit{fill:transparent}
+  .tfig a.sp:hover .hit,.tfig a.sp:focus .hit{fill:rgba(242,239,233,.05)}
+  .tfig a.sp:hover .lb,.tfig a.sp:focus .lb{opacity:1}
+  .tfig a.sp:focus{outline:none}
+  .tfig .rl{font-family:var(--serif);font-size:14px;text-anchor:end}
+  .tfig .yg{fill:var(--accent);stroke:var(--black);stroke-width:2}
+  .tfig .ag0,.tfig .ag1{fill:#3f9f95;stroke:var(--black);stroke-width:2}
+  .tfig .sl{font-size:11.5px;text-anchor:middle}.tfig .sl.dk{fill:var(--black);font-weight:600}
+  .tfig .rowline{stroke:var(--paper);opacity:.2}
+  .tfig .mk{fill:var(--pc)}.tfig .ml{font-size:11px;opacity:.85}
+  .tfig .now{stroke:var(--paper);stroke-width:1.2;stroke-dasharray:3 3;opacity:.7}.tfig .nowl{font-size:11px;text-anchor:middle;opacity:.8}
+  .tfig .cseg:focus,.tfig .cmk:focus{outline:none}.tfig .cseg:focus rect,.tfig .cseg:hover rect{stroke:var(--paper)}
+  .tdet{margin:8px 0 0}.tdet summary{cursor:pointer;text-align:center;font-size:.85rem;opacity:.75;margin-bottom:10px}
+  .spans-tbl td a{color:var(--paper)}
+  .ttip{position:fixed;z-index:50;max-width:300px;background:var(--black);color:var(--paper);border:1px solid var(--accent);padding:8px 11px;font-size:.82rem;line-height:1.4;pointer-events:none}
+  .ttip[hidden]{display:none}
+</style>
 </head>
 <body class="self">
 <nav class="wrap crumbs" aria-label="Breadcrumb"><a href="../index.html" class="crumb-home" aria-label="Home"><svg class="sun-mark" viewBox="0 0 20 20" width="1em" height="1em" aria-hidden="true" style="width:2.2em;height:2.2em;vertical-align:-.75em;overflow:visible"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="10" cy="10" r="2.6" fill="currentColor"/></svg></a> <span>/</span> <a href="index.html">Self Work</a> <span>/</span> <a href="body.html">Body</a> <span>/</span> <span style="margin:0;opacity:.9">Feeling the Body</span></nav>
 <header class="wrap page-head">
   <h1>Feeling the Body</h1>
-  <p class="lede">The precision of the West with the calm acceptance of the East.</p>
+  <p class="lede">The four pillars side by side: the elements they share, the body they map, the inner way that leads to peace, harmony and brotherly love, and the time they keep.</p>
 </header>
 <main class="wrap">
-  <div class="tabs" role="tablist" aria-label="Feeling the Body">
-    <button type="button" role="tab" data-view="maps" aria-controls="maps">Maps</button>
-    <button type="button" role="tab" data-view="movement" aria-controls="movement">Movement</button>
-    <button type="button" role="tab" data-view="food" aria-controls="food">Food</button>
-    <button type="button" role="tab" data-view="rhythm" aria-controls="rhythm">Rhythm</button>
-    <button type="button" role="tab" data-view="awareness" aria-controls="awareness">Awareness</button>
-    <button type="button" role="tab" data-view="sources" aria-controls="sources">Sources</button>
+  <div class="fw-tabs fw-line fw-below" aria-label="Comparisons">
+    <button type="button" class="fw-side" data-extra="sources" aria-pressed="false">Sources</button>
+    <div class="fw-mid" role="tablist" aria-label="Comparisons">
+      <button type="button" role="tab" data-fw="elements" aria-controls="elements">Elements</button>
+      <button type="button" role="tab" data-fw="body" aria-controls="body">Body</button>
+      <button type="button" role="tab" data-fw="inner-way" aria-controls="inner-way">Inner Way</button>
+      <button type="button" role="tab" data-fw="time" aria-controls="time">Time</button>
+    </div>
+    <button type="button" class="fw-side" data-extra="further-reading" aria-pressed="false">Readings</button>
   </div>
 
-  <section class="panel" id="maps" role="tabpanel">
-  <h2 class="part" id="three-maps">Four maps of one body</h2>
-  <div class="scroll"><table>
-    <thead><tr><th></th><th>Prana</th><th>Qi</th><th>Pneuma</th><th>Modern Science</th></tr></thead>
-    <tbody>
-      <tr><td>Made of</td><td>Five elements</td><td>Five phases</td><td>Four elements, four humors</td><td>Cells and molecules</td></tr>
-      <tr><td>Governed by</td><td>Three doshas</td><td>Yin and yang</td><td>The mix of humors</td><td>Homeostasis</td></tr>
-      <tr><td>Moved by</td><td>Prana</td><td>Qi</td><td>Pneuma</td><td>Metabolism and nerves</td></tr>
-      <tr><td>Health is</td><td>Doshas in their own balance</td><td>Qi moving freely</td><td>Eucrasia, a good mixture</td><td>Function, and absence of disease</td></tr>
-      <tr><td>Known through</td><td>Felt experience</td><td>Pattern and season</td><td>Observation and reason</td><td>Measurement</td></tr>
-    </tbody></table></div>
-  <div class="together"><h3>Together</h3>
-    <p>Prana, qi and pneuma all carry the sense of breath. All three old maps saw health as balance, and the person as part of the season and the place. Modern science let go of the old maps and gained the power to test.</p>
-    <p>The rows line up, but the words are not translations of each other. Qi is not metabolism, and a dosha is not a humor. Hold them side by side: let science say what is safe and what works, and let practice teach you to feel it.</p></div>
-</section>
+  <section class="fw" id="elements" role="tabpanel">
+    <p class="fw-lede">What the world is made of, and what each element means.</p>
+    <div class="tabs" role="tablist" aria-label="Elements topics">
+      <button type="button" role="tab" data-view="el-side" aria-controls="el-side">Side by side</button>
+      <button type="button" role="tab" data-view="el-meaning" aria-controls="el-meaning">What they mean</button>
+    </div>
 
-  <section class="panel" id="movement" role="tabpanel" hidden>
-  <h2 class="part" id="m">Movement</h2>
-  <div class="cards four">
-    <section class="section"><h3>Prana</h3><span class="who">India</span>
-      <p>A posture that is steady and comfortable, held with the breath.</p></section>
-    <section class="section"><h3>Qi</h3><span class="who">China</span>
-      <p>Slow, continuous movement, led by a calm mind.</p></section>
-    <section class="section"><h3>Pneuma</h3><span class="who">Greece</span>
-      <p>Training in measure, fitted to the person, their age and the season.</p></section>
-    <section class="section"><h3>Modern Science</h3><span class="who">Now</span>
-      <p>A weekly amount of effort, and strength for every major muscle group.</p></section>
-  </div>
-  <div class="together"><h3>Together</h3>
-    <p><b>Where they meet.</b> Move every day, and keep it up for life.</p>
-    <p><b>Where they differ.</b> Science counts minutes and load. Yoga and qigong ask how it feels from inside.</p>
-    <p><b>Try it.</b> Keep the weekly minutes and two days of strength. Begin each session with two minutes of standing and breathing, and let comfort set the pace.</p></div>
-</section>
+    <section class="panel" id="el-side" role="tabpanel">
+      <h2 class="part">Side by side</h2>
+      <p class="part-lede">Nearly every old world was built from a handful of elements, and most of them chose the same ones.</p>
+      <p class="pillars"><span><i class="sw-i p-fl"></i><a href="flowing-body.html">Flowing</a> India, the Buddha, China</span><span><i class="sw-i p-te"></i><a href="tempered-body.html">Tempered</a> Greece, Rome</span><span><i class="sw-i p-gi"></i><a href="given-body.html">Given</a> Judaism, Christianity, Islam</span><span><i class="sw-i p-me"></i><a href="measured-body.html">Measured</a> Science, Capital, Liberty</span></p>
+      <div class="scroll"><table class=""><thead><tr><th></th><th>Earth<small>what is solid and bears</small></th><th>Water<small>what binds and flows</small></th><th>Fire<small>what heats and changes</small></th><th>Air<small>what moves</small></th><th>The fifth<small>what holds the rest</small></th></tr></thead><tbody>
+<tr class="p-fl"><td class="pt"><span class="sw-i p-fl"></span>Veda<small>the great elements</small></td><td><em>Prithvi</em></td><td><em>Ap</em>, <em>jala</em></td><td><em>Agni</em>, <em>tejas</em></td><td><em>Vayu</em></td><td><em>Akasha</em>, space</td></tr>
+<tr class="p-fl"><td class="pt"><span class="sw-i p-fl"></span>The Buddha<small>the great elements</small></td><td><em>Pathavi</em>: hardness</td><td><em>Apo</em>: cohesion</td><td><em>Tejo</em>: heat</td><td><em>Vayo</em>: motion</td><td>Space, and consciousness, in the six elements</td></tr>
+<tr class="p-fl"><td class="pt"><span class="sw-i p-fl"></span>Dao<small>five phases</small></td><td>Earth</td><td>Water</td><td>Fire</td><td>&mdash; <span class="dim">(wood and metal instead)</span></td><td>&mdash;</td></tr>
+<tr class="p-te"><td class="pt"><span class="sw-i p-te"></span>Greece and Rome</td><td>Earth: cold and dry</td><td>Water: cold and wet</td><td>Fire: hot and dry</td><td>Air: hot and wet</td><td><em>Aether</em>, the stuff of the heavens (Aristotle); Latin <em>quinta essentia</em></td></tr>
+<tr class="p-gi"><td class="pt"><span class="sw-i p-gi"></span>Torah<small>Sefer Yetzirah</small></td><td><span class="dim">from water, in later readings</span></td><td>Mem</td><td>Shin</td><td>Aleph</td><td>Three &ldquo;mothers&rdquo;: fire above, water below, air between</td></tr>
+<tr class="p-gi"><td class="pt"><span class="sw-i p-gi"></span>Christianity, Islam</td><td>The Greek four, kept by both: in Hildegard, Aquinas, Avicenna</td><td>Water</td><td>Fire</td><td>Air</td><td>People from clay, jinn from smokeless fire, angels from light</td></tr>
+<tr class="p-me"><td class="pt"><span class="sw-i p-me"></span>Science</td><td>Solid</td><td>Liquid</td><td>Plasma, and energy</td><td>Gas</td><td>Fields and the vacuum</td></tr>
+</tbody></table></div>
+      <p class="tnote">The Buddha&rsquo;s list is the plainest about what the names mean: not four substances but four qualities found in anything you touch, hardness, cohesion, heat and motion (<em>Visuddhimagga</em> 11). Science&rsquo;s states of matter are not the old elements, but they fall into the same four places.</p>
+      <div class="together"><h3>Together</h3>
+        <p><b>Where they meet.</b> Earth, water, fire and air turn up in India, among the Buddhists, in Greece and, through Greece, in Judaism, Christianity and Islam. Each names a quality you can feel with the body: weight, wetness, warmth and movement. Most add a fifth, finer than the rest, that holds or fills them.</p>
+        <p><b>Where they differ.</b> China counts five phases, not four elements: wood, fire, earth, metal and water are stages of change, each giving rise to the next, more like seasons than substances. Science replaced the elements with the 118 of the periodic table, and kept the old four only as the states that matter passes through.</p>
+      </div>
+    </section>
 
-  <section class="panel" id="food" role="tabpanel" hidden>
-  <h2 class="part" id="f">Food</h2>
-  <div class="cards four">
-    <section class="section"><h3>Prana</h3><span class="who">India</span>
-      <p>Tend agni. Eat what suits your constitution, and only what you can digest.</p></section>
-    <section class="section"><h3>Qi</h3><span class="who">China</span>
-      <p>Eat with the season, in moderation, balancing warm and cool.</p></section>
-    <section class="section"><h3>Pneuma</h3><span class="who">Greece</span>
-      <p><em>Diaita</em>: food and drink fitted to the person and the season.</p></section>
-    <section class="section"><h3>Modern Science</h3><span class="who">Now</span>
-      <p>Mostly plants, little that is refined, and enough of each nutrient.</p></section>
-  </div>
-  <div class="together"><h3>Together</h3>
-    <p><b>Where they meet.</b> Whole food, in season, in moderate amounts.</p>
-    <p><b>Where they differ.</b> Science asks what is in the food. The others ask who is eating, and when.</p>
-    <p><b>Try it.</b> Build the plate from the evidence. Then eat it warm, unhurried and without a screen, and notice how you feel two hours later.</p></div>
-</section>
+    <section class="panel" id="el-meaning" role="tabpanel" hidden>
+      <h2 class="part">What they mean</h2>
+      <p class="part-lede">One element at a time, across the four pillars.</p>
+      <div class="cards four">
+        <section class="section pc p-fl"><span class="pl">Flowing</span><h3>Earth</h3><span class="who">Bearing and holding</span>
+          <p>Prithvi is the ground that bears all beings; the Buddha&rsquo;s earth is whatever is hard. In the body: bone, flesh, the solid parts.</p>
+          <a class="go" href="flowing-body.html#prana-elements">The great elements &rarr;</a></section>
+        <section class="section pc p-te"><span class="pl">Tempered</span><h3>Water</h3><span class="who">Binding and flowing</span>
+          <p>Thales held that all things are water. For Aristotle it is cold and wet: what takes the shape of its container. In the body: blood, lymph, phlegm.</p>
+          <a class="go" href="tempered-body.html#greek-elements">The four roots &rarr;</a></section>
+        <section class="section pc p-gi"><span class="pl">Given</span><h3>Fire</h3><span class="who">Heat and change</span>
+          <p>God speaks to Moses from a fire that does not consume (Exodus 3:2), and the Spirit comes at Pentecost as tongues of fire (Acts 2:3). In the body: digestion, warmth, the drive to act.</p>
+          <a class="go" href="given-body.html#torah-kabbalah">The Sefer Yetzirah &rarr;</a></section>
+        <section class="section pc p-me"><span class="pl">Measured</span><h3>Air</h3><span class="who">Breath and motion</span>
+          <p>Science measures what the old elements felt: oxygen is 21% of the air, and about two thirds of the body&rsquo;s mass. In the body: breath, nerves, movement.</p>
+          <a class="go" href="measured-body.html#science-body">The body, measured &rarr;</a></section>
+      </div>
+      <div class="scroll"><table><thead><tr><th>Element</th><th>In the body, by the old maps</th><th>Season</th><th>Temperament</th></tr></thead><tbody>
+<tr><td>Fire</td><td>Pitta (with water); yellow bile</td><td>Summer</td><td>Choleric: quick, driven</td></tr>
+<tr><td>Air</td><td>Vata (with space); blood</td><td>Spring</td><td>Sanguine: warm, sociable</td></tr>
+<tr><td>Earth</td><td>Kapha (with water); black bile</td><td>Autumn</td><td>Melancholic: deep, inward</td></tr>
+<tr><td>Water</td><td>Kapha (with earth); phlegm</td><td>Winter</td><td>Phlegmatic: calm, steady</td></tr>
+</tbody></table></div>
+      <p class="tnote">Ayurveda builds its three doshas from pairs of elements; Greek medicine ties one humor to each (the seasons and temperaments are the Greek and medieval scheme). Astrology, East and West, gives each sign an element: see <a href="astrology.html#tropical-elements">the four elements in astrology</a>.</p>
+      <div class="together"><h3>Together</h3>
+        <p><b>Where they meet.</b> Each element is a way the body feels from inside: heavy, fluid, warm, moving, open. That is why every tradition could map them onto the body, the seasons and character.</p>
+        <p><b>Where they differ.</b> Science asks what things are made of; the old elements describe how things behave. Neither answer replaces the other: a feverish body is hot, whatever its chemistry.</p>
+      </div>
+    </section>
 
-  <section class="panel" id="rhythm" role="tabpanel" hidden>
-  <h2 class="part" id="r">Rhythm</h2>
-  <div class="cards four">
-    <section class="section"><h3>Prana</h3><span class="who">India</span>
-      <p><em>Dinacharya</em>: a daily routine for waking, washing, eating, work and sleep.</p></section>
-    <section class="section"><h3>Qi</h3><span class="who">China</span>
-      <p><em>Yangsheng</em>: rise and rest with the season.</p></section>
-    <section class="section"><h3>Pneuma</h3><span class="who">Greece</span>
-      <p>Sleep and waking, motion and rest, each in proportion.</p></section>
-    <section class="section"><h3>Modern Science</h3><span class="who">Now</span>
-      <p>Circadian clocks: nearly every process in the body keeps time, set above all by light.</p></section>
-  </div>
-  <div class="together"><h3>Together</h3>
-    <p><b>Where they meet.</b> Regular hours, and a day that follows the sun.</p>
-    <p><b>Where they differ.</b> The old routines came from watching. Circadian science explains part of why they help, though not their organ clocks or doshas.</p>
-    <p><b>Try it.</b> Wake at the same time, and get outside light early. Eat at steady hours, dim the evening, and let winter nights be longer.</p></div>
-</section>
+  </section>
 
-  <section class="panel" id="awareness" role="tabpanel" hidden>
-  <h2 class="part" id="a">Awareness</h2>
-  <div class="cards four">
-    <section class="section"><h3>Prana</h3><span class="who">India</span>
-      <p>Attention turned inward, limb by limb, toward stillness.</p></section>
-    <section class="section"><h3>Qi</h3><span class="who">China</span>
-      <p>A quiet <em>shen</em>, with breath and movement as one.</p></section>
-    <section class="section"><h3>Pneuma</h3><span class="who">Greece</span>
-      <p>&ldquo;Know thyself&rdquo;, written at Delphi.</p></section>
-    <section class="section"><h3>Modern Science</h3><span class="who">Now</span>
-      <p>Interoception: how the brain senses the body from within.</p></section>
-  </div>
-  <div class="together"><h3>Together</h3>
-    <p><b>Where they meet.</b> The body can be listened to, and listening improves with practice.</p>
-    <p><b>Where they differ.</b> For yoga and Daoist practice, awareness is a path. For science it is a capacity to study. A feeling is information, not a diagnosis.</p>
-    <p><b>Try it.</b> Sit for five minutes. Feel the breath, then the weight of the body, then the whole. If something seems wrong and stays wrong, have it checked.</p></div>
-</section>
+  <section class="fw" id="body" role="tabpanel" hidden>
+    <p class="fw-lede">The same body, drawn four ways.</p>
+    <div class="tabs" role="tablist" aria-label="Body topics">
+      <button type="button" role="tab" data-view="maps" aria-controls="maps">Maps</button>
+      <button type="button" role="tab" data-view="body-breath" aria-controls="body-breath">Breath of life</button>
+      <button type="button" role="tab" data-view="body-centers" aria-controls="body-centers">Three centres</button>
+      <button type="button" role="tab" data-view="body-living" aria-controls="body-living">Living in it</button>
+    </div>
 
-  <section class="panel" id="sources" role="tabpanel" hidden>
+    <section class="panel" id="maps" role="tabpanel">
+      <h2 class="part" id="three-maps">Four maps of one body</h2>
+      <p class="part-lede">How each pillar answers the same questions about the body.</p>
+      <p class="pillars"><span><i class="sw-i p-fl"></i><a href="flowing-body.html">Flowing</a> India, the Buddha, China</span><span><i class="sw-i p-te"></i><a href="tempered-body.html">Tempered</a> Greece, Rome</span><span><i class="sw-i p-gi"></i><a href="given-body.html">Given</a> Judaism, Christianity, Islam</span><span><i class="sw-i p-me"></i><a href="measured-body.html">Measured</a> Science, Capital, Liberty</span></p>
+      <div class="scroll"><table class="maps"><thead><tr><th></th><th>Flowing<small>India, China</small></th><th>Tempered<small>Greece, Rome</small></th><th>Given<small>Judaism, Christianity, Islam</small></th><th>Measured<small>Science</small></th></tr></thead><tbody>
+<tr><td>Made of</td><td>Five elements; five phases</td><td>Four elements, four humors</td><td>Dust and the breath of God (Genesis 2:7); clay and the breathed spirit (Quran 15:28&ndash;29)</td><td>About 37 trillion cells</td></tr>
+<tr><td>Moved by</td><td><em>Prana</em>; <em>qi</em></td><td><em>Pneuma</em>; <em>spiritus</em></td><td><em>Ruach</em>, <em>neshamah</em>; the Holy Spirit; <em>ruh</em></td><td>Metabolism and nerves</td></tr>
+<tr><td>Channels</td><td>72,000 <em>nadis</em>; twelve meridians</td><td>Veins, arteries and nerves, each carrying its own spirit (Galen)</td><td>The sefirot drawn on the body of a man; the Sufis&rsquo; subtle centres</td><td>Nerves, blood and lymph</td></tr>
+<tr><td>Governed by</td><td>Three doshas; yin and yang</td><td>The mix of humors</td><td>The humors in medicine; the heart in the life of the soul</td><td>Homeostasis</td></tr>
+<tr><td>Health is</td><td>Doshas in their own balance; qi moving freely</td><td><em>Eucrasia</em>, a good mixture</td><td>Wholeness: the body kept as a trust, and the soul at peace</td><td>Function, and absence of disease</td></tr>
+<tr><td>The body is</td><td>A vehicle for awakening, and not the self</td><td>A mixture to be kept in measure</td><td>A gift held in trust: made in God&rsquo;s image (Genesis 1:27), a temple (1 Corinthians 6:19)</td><td>A system to be measured; for Capital, labour; for Liberty, your own</td></tr>
+<tr><td>Known through</td><td>Felt experience, pulse and pattern</td><td>Observation and reason</td><td>Revelation, and its tradition</td><td>Measurement and experiment</td></tr>
+</tbody></table></div>
+      <div class="together"><h3>Together</h3>
+        <p><b>Where they meet.</b> All four see the body as alive with something that moves through it, and three of the four named that something after breath. All see health as a balance kept, not a thing owned.</p>
+        <p><b>Where they differ.</b> The Flowing and Tempered maps are of the body as it is felt; the Given map is of the body as it is owed; the Measured map is of the body as it is seen from outside. The rows line up, but the words are not translations of each other: qi is not metabolism, and a dosha is not a humor.</p>
+      </div>
+    </section>
+
+    <section class="panel" id="body-breath" role="tabpanel" hidden>
+      <h2 class="part">The breath of life</h2>
+      <p class="part-lede">Almost every old word for what gives life to the body first meant breath.</p>
+      <div class="scroll"><table><thead><tr><th>Word</th><th>Language</th><th>First meaning</th><th>Came to mean</th></tr></thead><tbody>
+<tr class="p-fl"><td class="pt"><span class="sw-i p-fl"></span><em>Prana</em></td><td>Sanskrit</td><td>Breathing forth</td><td>The life-force, moving in five winds</td></tr>
+<tr class="p-fl"><td class="pt"><span class="sw-i p-fl"></span><em>Qi</em> &#27683;</td><td>Chinese</td><td>Vapour, steam rising from rice</td><td>The energy of all things, in body and world</td></tr>
+<tr class="p-te"><td class="pt"><span class="sw-i p-te"></span><em>Pneuma</em></td><td>Greek</td><td>Breath, wind</td><td>The vital spirit; in the New Testament, the Holy Spirit</td></tr>
+<tr class="p-te"><td class="pt"><span class="sw-i p-te"></span><em>Psyche</em></td><td>Greek</td><td>Breath</td><td>The soul, and so psychology</td></tr>
+<tr class="p-te"><td class="pt"><span class="sw-i p-te"></span><em>Spiritus</em>, <em>anima</em></td><td>Latin</td><td>Breath; a breeze</td><td>Spirit; soul, and so animal and animate</td></tr>
+<tr class="p-gi"><td class="pt"><span class="sw-i p-gi"></span><em>Ruach</em>, <em>neshamah</em></td><td>Hebrew</td><td>Wind; breath</td><td>Spirit; the higher soul</td></tr>
+<tr class="p-gi"><td class="pt"><span class="sw-i p-gi"></span><em>Ruh</em>, <em>nafs</em></td><td>Arabic</td><td>Breath, wind; <em>nafas</em> is a breath</td><td>The spirit; the self</td></tr>
+<tr class="p-me"><td class="pt"><span class="sw-i p-me"></span>Respiration</td><td>English, from Latin</td><td><em>Re-spirare</em>, to breathe again</td><td>Cells burning oxygen for energy</td></tr>
+</tbody></table></div>
+      <div class="together"><h3>Together</h3>
+        <p><b>Where they meet.</b> &ldquo;The Lord God formed man of the dust of the ground, and breathed into his nostrils the breath of life&rdquo; (Genesis 2:7). The Quran tells it the same way (15:29). In India and China the life-force is breath; in Greece the soul is. Even science, which dropped the spirit, kept the word: to respire is to breathe the spirit again.</p>
+        <p><b>Where they differ.</b> For the old maps, breath carried something more than air. For science it carries oxygen, and the &ldquo;something more&rdquo; is how the nervous system answers to the way you breathe.</p>
+        <p><b>Try it.</b> The practices built on this are on the <a href="meditation.html#breath">Breath</a> tab of Meditation.</p>
+      </div>
+    </section>
+
+    <section class="panel" id="body-centers" role="tabpanel" hidden>
+      <h2 class="part">Head, heart and belly</h2>
+      <p class="part-lede">Many maps find three centres in the body, stacked from the belly to the head.</p>
+      <div class="scroll"><table class=""><thead><tr><th></th><th>Belly</th><th>Heart</th><th>Head</th></tr></thead><tbody>
+<tr class="p-fl"><td class="pt"><span class="sw-i p-fl"></span>Daoist alchemy<small>three dantian</small></td><td>Lower dantian: jing, essence</td><td>Middle dantian: qi, energy</td><td>Upper dantian: shen, spirit</td></tr>
+<tr class="p-fl"><td class="pt"><span class="sw-i p-fl"></span>Tantra<small>the chakras</small></td><td>Manipura, the navel</td><td>Anahata, the heart</td><td>Ajna, between the brows</td></tr>
+<tr class="p-te"><td class="pt"><span class="sw-i p-te"></span>Plato<small>Timaeus 69&ndash;71</small></td><td>Appetite, below the midriff</td><td>Spirit, the courage of the chest</td><td>Reason, in the head</td></tr>
+<tr class="p-gi"><td class="pt"><span class="sw-i p-gi"></span>The heart<small>lev, kardia, qalb</small></td><td>&mdash;</td><td>The seat of the self and of knowing God, in all three: &ldquo;Blessed are the pure in heart&rdquo; (Matthew 5:8)</td><td>&mdash;</td></tr>
+<tr class="p-me"><td class="pt"><span class="sw-i p-me"></span>Science</td><td>The gut&rsquo;s own nervous system, some 500 million neurons, the &ldquo;second brain&rdquo;</td><td>The heart&rsquo;s rhythm, read by the brain, shapes emotion</td><td>The brain</td></tr>
+</tbody></table></div>
+      <div class="together"><h3>Together</h3>
+        <p><b>Where they meet.</b> Head, heart and belly as three kinds of knowing: thinking, feeling and instinct. Gurdjieff built his whole teaching on three such centres (<a href="syntheses.html#gurdjieff">Gurdjieff</a>).</p>
+        <p><b>Where they differ.</b> The Abrahamic traditions put almost everything in the heart, where the Greeks and Chinese split it into three. Science finds real nerve networks in the gut and the heart, but no centres of spirit.</p>
+      </div>
+    </section>
+
+    <section class="panel" id="body-living" role="tabpanel" hidden>
+      <h2 class="part">Living in it</h2>
+      <p class="part-lede">How each pillar asks you to move, eat, keep time and pay attention.</p>
+      <div class="subtabs" role="tablist" aria-label="Living in the body">
+        <button type="button" role="tab" data-sub="movement" aria-controls="movement">Movement</button>
+        <button type="button" role="tab" data-sub="food" aria-controls="food">Food</button>
+        <button type="button" role="tab" data-sub="rhythm" aria-controls="rhythm">Rhythm</button>
+        <button type="button" role="tab" data-sub="awareness" aria-controls="awareness">Awareness</button>
+      </div>
+      <div class="subpanel" id="movement" role="tabpanel">
+        <h3 class="sub" id="m">Movement</h3>
+      <div class="cards four">
+        <section class="section pc p-fl"><span class="pl">Flowing</span><h3>Posture and flow</h3><span class="who">India, China</span>
+          <p>A posture that is steady and comfortable, held with the breath; slow, continuous movement led by a calm mind.</p></section>
+        <section class="section pc p-te"><span class="pl">Tempered</span><h3>Measure</h3><span class="who">Greece, Rome</span>
+          <p>Training fitted to the person, their age and the season.</p></section>
+        <section class="section pc p-gi"><span class="pl">Given</span><h3>Prayer with the body</h3><span class="who">Judaism, Christianity, Islam</span>
+          <p>Standing, bowing and prostrating in salat; swaying in prayer; kneeling; pilgrimage on foot.</p></section>
+        <section class="section pc p-me"><span class="pl">Measured</span><h3>Dose</h3><span class="who">Science</span>
+          <p>A weekly amount of effort, and strength for every major muscle group.</p></section>
+      </div>
+      <div class="together"><h3>Together</h3>
+        <p><b>Where they meet.</b> Move every day, and keep it up for life.</p>
+        <p><b>Where they differ.</b> Science counts minutes and load. Yoga and qigong ask how it feels from inside. The Given traditions move the body to pray.</p>
+        <p><b>Try it.</b> Keep the weekly minutes and two days of strength. Begin each session with two minutes of standing and breathing, and let comfort set the pace.</p>
+      </div>
+      </div>
+      <div class="subpanel" id="food" role="tabpanel" hidden>
+        <h3 class="sub" id="f">Food</h3>
+      <div class="cards four">
+        <section class="section pc p-fl"><span class="pl">Flowing</span><h3>Digestion and season</h3><span class="who">India, China</span>
+          <p>Tend <em>agni</em>, the digestive fire; eat what suits your constitution, with the season, balancing warm and cool.</p></section>
+        <section class="section pc p-te"><span class="pl">Tempered</span><h3>Diaita</h3><span class="who">Greece, Rome</span>
+          <p>Food and drink fitted to the person and the season. Our word diet comes from it.</p></section>
+        <section class="section pc p-gi"><span class="pl">Given</span><h3>Law, blessing and fast</h3><span class="who">Judaism, Christianity, Islam</span>
+          <p>Kosher and halal; a blessing before and after; the fasts of Yom Kippur, Lent and Ramadan.</p></section>
+        <section class="section pc p-me"><span class="pl">Measured</span><h3>Nutrients</h3><span class="who">Science</span>
+          <p>Mostly plants, little that is refined, and enough of each nutrient.</p></section>
+      </div>
+      <div class="together"><h3>Together</h3>
+        <p><b>Where they meet.</b> Whole food, in season, in moderate amounts, with times of going without.</p>
+        <p><b>Where they differ.</b> Science asks what is in the food. Flowing and Tempered ask who is eating, and when. The Given traditions ask what the meal means.</p>
+        <p><b>Try it.</b> Build the plate from the evidence. Then eat it warm, unhurried and without a screen, give thanks, and notice how you feel two hours later.</p>
+      </div>
+      </div>
+      <div class="subpanel" id="rhythm" role="tabpanel" hidden>
+        <h3 class="sub" id="r">Rhythm</h3>
+      <div class="cards four">
+        <section class="section pc p-fl"><span class="pl">Flowing</span><h3>Daily routine</h3><span class="who">India, China</span>
+          <p><em>Dinacharya</em>, a routine for waking, washing, eating, work and sleep; <em>yangsheng</em>, rise and rest with the season.</p></section>
+        <section class="section pc p-te"><span class="pl">Tempered</span><h3>Proportion</h3><span class="who">Greece, Rome</span>
+          <p>Sleep and waking, motion and rest, each in proportion.</p></section>
+        <section class="section pc p-gi"><span class="pl">Given</span><h3>Holy time</h3><span class="who">Judaism, Christianity, Islam</span>
+          <p>The Sabbath each week; five prayers a day; the monastic hours, from Matins to Compline.</p></section>
+        <section class="section pc p-me"><span class="pl">Measured</span><h3>Body clocks</h3><span class="who">Science</span>
+          <p>Nearly every process in the body keeps time, set above all by light.</p></section>
+      </div>
+      <div class="together"><h3>Together</h3>
+        <p><b>Where they meet.</b> Regular hours, a day that follows the sun, and a day of rest.</p>
+        <p><b>Where they differ.</b> The old routines came from watching and from command. Circadian science explains part of why they help, though not their organ clocks or doshas.</p>
+        <p><b>Try it.</b> Wake at the same time and get outside light early. Eat at steady hours, dim the evening, and keep one day a week unlike the others.</p>
+      </div>
+      </div>
+      <div class="subpanel" id="awareness" role="tabpanel" hidden>
+        <h3 class="sub" id="a">Awareness</h3>
+      <div class="cards four">
+        <section class="section pc p-fl"><span class="pl">Flowing</span><h3>Turning inward</h3><span class="who">India, China</span>
+          <p>Attention turned inward, limb by limb, toward stillness; a quiet <em>shen</em>, with breath and movement as one.</p></section>
+        <section class="section pc p-te"><span class="pl">Tempered</span><h3>Know thyself</h3><span class="who">Greece, Rome</span>
+          <p>Written at Delphi; and the Stoics&rsquo; review of the day each evening.</p></section>
+        <section class="section pc p-gi"><span class="pl">Given</span><h3>Examining the heart</h3><span class="who">Judaism, Christianity, Islam</span>
+          <p><em>Heshbon ha-nefesh</em>, the soul&rsquo;s accounting; Ignatius&rsquo;s daily examen; <em>muhasaba</em>, taking stock of the self.</p></section>
+        <section class="section pc p-me"><span class="pl">Measured</span><h3>Interoception</h3><span class="who">Science</span>
+          <p>How the brain senses the body from within.</p></section>
+      </div>
+      <div class="together"><h3>Together</h3>
+        <p><b>Where they meet.</b> The body and the heart can be listened to, and listening improves with practice.</p>
+        <p><b>Where they differ.</b> For yoga and Daoist practice, awareness is a path; for the Given traditions, an examination of conscience; for science, a capacity to study. A feeling is information, not a diagnosis.</p>
+        <p><b>Try it.</b> Sit for five minutes. Feel the breath, then the weight of the body, then the whole. If something seems wrong and stays wrong, have it checked.</p>
+      </div>
+      </div>
+    </section>
+
+  </section>
+
+  <section class="fw" id="inner-way" role="tabpanel" hidden>
+    <p class="fw-lede">The ways inward, and the peace, harmony and love they lead to.</p>
+    <div class="tabs" role="tablist" aria-label="Inner-way topics">
+      <button type="button" role="tab" data-view="iw-peace" aria-controls="iw-peace">Peace</button>
+      <button type="button" role="tab" data-view="iw-harmony" aria-controls="iw-harmony">Harmony</button>
+      <button type="button" role="tab" data-view="iw-love" aria-controls="iw-love">Brotherly love</button>
+      <button type="button" role="tab" data-view="iw-way" aria-controls="iw-way">The way there</button>
+    </div>
+
+    <section class="panel" id="iw-peace" role="tabpanel">
+      <h2 class="part">Peace</h2>
+      <p class="part-lede">Every pillar names a peace at the end of its way, and the words are close kin.</p>
+      <div class="scroll"><table class=""><thead><tr><th></th><th>The word</th><th>What it means</th></tr></thead><tbody>
+<tr class="p-fl"><td class="pt"><span class="sw-i p-fl"></span>Veda</td><td><em>Shanti</em></td><td>Peace; the Upanishads end on it, three times</td></tr>
+<tr class="p-fl"><td class="pt"><span class="sw-i p-fl"></span>The Buddha</td><td><em>Nibbana</em></td><td>The going out of the fires of greed, hatred and delusion: &ldquo;the highest happiness&rdquo; (Dhammapada 204)</td></tr>
+<tr class="p-fl"><td class="pt"><span class="sw-i p-fl"></span>Dao</td><td><em>Jing</em>, stillness</td><td>&ldquo;Returning to the root is called stillness&rdquo; (Daodejing 16)</td></tr>
+<tr class="p-te"><td class="pt"><span class="sw-i p-te"></span>Greece</td><td><em>Ataraxia</em>, <em>apatheia</em></td><td>The untroubled mind (Epicurus); freedom from passions that overrule reason (the Stoics)</td></tr>
+<tr class="p-te"><td class="pt"><span class="sw-i p-te"></span>Rome</td><td><em>Tranquillitas animi</em>, <em>pax</em></td><td>Calm of mind, Seneca&rsquo;s subject; the peace of an order kept</td></tr>
+<tr class="p-gi"><td class="pt"><span class="sw-i p-gi"></span>Torah</td><td><em>Shalom</em></td><td>Wholeness, nothing missing: peace as completeness, not just quiet</td></tr>
+<tr class="p-gi"><td class="pt"><span class="sw-i p-gi"></span>Christianity</td><td><em>Eirene</em></td><td>&ldquo;The peace of God, which passeth all understanding&rdquo; (Philippians 4:7)</td></tr>
+<tr class="p-gi"><td class="pt"><span class="sw-i p-gi"></span>Islam</td><td><em>Salam</em>, <em>sakina</em></td><td>Peace, one of God&rsquo;s names (Quran 59:23); tranquillity sent into hearts (48:4)</td></tr>
+<tr class="p-me"><td class="pt"><span class="sw-i p-me"></span>Science</td><td>Wellbeing</td><td>Calm the body can measure: slower breath and heart, the relaxation response</td></tr>
+<tr class="p-me"><td class="pt"><span class="sw-i p-me"></span>Capital, Liberty</td><td>Commerce; perpetual peace</td><td>Trade that softens manners (Montesquieu, 1748); a league of free republics (Kant, 1795)</td></tr>
+</tbody></table></div>
+      <div class="together"><h3>Together</h3>
+        <p><b>Where they meet.</b> Peace in all of them is something whole, not only something quiet: a fire gone out, a root returned to, nothing missing. All of them place it beyond the restless wanting of the self.</p>
+        <p><b>Where they differ.</b> For Flowing and Tempered it is reached by your own practice. For the Given traditions it is given, by God, to a heart that turns to him: &ldquo;in the remembrance of God do hearts find rest&rdquo; (Quran 13:28). Measured peace is either in the body, which science can measure, or between peoples, which laws and trade can secure.</p>
+      </div>
+    </section>
+
+    <section class="panel" id="iw-harmony" role="tabpanel" hidden>
+      <h2 class="part">Harmony</h2>
+      <p class="part-lede">Peace inside is matched, in each pillar, by an order outside to live in tune with.</p>
+      <div class="scroll"><table class=""><thead><tr><th></th><th>The order</th><th>Living in tune with it</th></tr></thead><tbody>
+<tr class="p-fl"><td class="pt"><span class="sw-i p-fl"></span>Veda</td><td><em>Rta</em>, then <em>dharma</em></td><td>The cosmic order that keeps the sun in its course; your own duty within it</td></tr>
+<tr class="p-fl"><td class="pt"><span class="sw-i p-fl"></span>Dao</td><td>The Dao; <em>he</em> &#21644;</td><td>Effortless action, <em>wu wei</em>; and Confucius&rsquo;s gentleman, who seeks harmony, not sameness (Analects 13.23)</td></tr>
+<tr class="p-te"><td class="pt"><span class="sw-i p-te"></span>Greece</td><td><em>Logos</em>, <em>harmonia</em></td><td>The Pythagoreans heard the planets as music; the Stoics: live according to nature</td></tr>
+<tr class="p-te"><td class="pt"><span class="sw-i p-te"></span>Rome</td><td><em>Concordia</em></td><td>Harmony among citizens, worshipped as a goddess in the Forum</td></tr>
+<tr class="p-gi"><td class="pt"><span class="sw-i p-gi"></span>Islam</td><td><em>Mizan</em>, the balance</td><td>&ldquo;He set up the balance, so that you do not transgress the balance&rdquo; (Quran 55:7&ndash;8)</td></tr>
+<tr class="p-gi"><td class="pt"><span class="sw-i p-gi"></span>Torah, Christianity</td><td>Creation called good</td><td>Repairing the world, <em>tikkun olam</em>; &ldquo;Blessed are the peacemakers&rdquo; (Matthew 5:9)</td></tr>
+<tr class="p-me"><td class="pt"><span class="sw-i p-me"></span>Science</td><td>Equilibrium</td><td>Homeostasis in the body; balance in ecosystems</td></tr>
+<tr class="p-me"><td class="pt"><span class="sw-i p-me"></span>Capital, Liberty</td><td>The market; the constitution</td><td>An invisible hand (Adam Smith); powers checked by powers (Montesquieu)</td></tr>
+</tbody></table></div>
+      <div class="together"><h3>Together</h3>
+        <p><b>Where they meet.</b> The universe has an order, and a good life fits itself to it: rta, the Dao, the logos, the mizan, equilibrium.</p>
+        <p><b>Where they differ.</b> In the old pillars the order is moral as well as natural, so living in tune with it is virtue. Science&rsquo;s balances describe without commanding; Capital and Liberty build their balances on purpose, by trade and law.</p>
+      </div>
+    </section>
+
+    <section class="panel" id="iw-love" role="tabpanel" hidden>
+      <h2 class="part">Brotherly love</h2>
+      <p class="part-lede">Every pillar widens care from the self to the stranger, and most of them name it brotherhood.</p>
+      <div class="cards four">
+        <section class="section pc p-fl"><span class="pl">Flowing</span><h3>Metta, ren, universal love</h3><span class="who">India, the Buddha, China</span>
+          <p>Loving-kindness sent out to all beings, the enemy included; <em>ren</em>, humaneness; and Mozi, about 400 BCE, who taught <em>jian ai</em>: care for everyone, impartially, as for your own.</p>
+          <a class="go" href="meditation.html#med-flowing">Metta &rarr;</a></section>
+        <section class="section pc p-te"><span class="pl">Tempered</span><h3>Philadelphia, humanitas</h3><span class="who">Greece, Rome</span>
+          <p>The Greek word for brotherly love is <em>philadelphia</em>. The Stoic Hierocles drew the circles of care, self, family, city, humankind, and asked us to pull each one inward. &ldquo;I am human; nothing human is alien to me&rdquo; (Terence, 163 BCE).</p>
+          <a class="go" href="tempered-body.html#greek-arete">Arete &rarr;</a></section>
+        <section class="section pc p-gi"><span class="pl">Given</span><h3>Neighbour, stranger, brother</h3><span class="who">Judaism, Christianity, Islam</span>
+          <p>&ldquo;Thou shalt love thy neighbour as thyself&rdquo; and the stranger likewise (Leviticus 19:18, 34). &ldquo;Be kindly affectioned one to another with brotherly love&rdquo; (Romans 12:10). &ldquo;The believers are but brothers&rdquo; (Quran 49:10).</p>
+          <a class="go" href="given-body.html#agape-virtues">The virtues &rarr;</a></section>
+        <section class="section pc p-me"><span class="pl">Measured</span><h3>Altruism, fraternity</h3><span class="who">Science, Capital, Liberty</span>
+          <p>Comte made &ldquo;altruism&rdquo; a word, about 1830; biology explains it by kinship and reciprocity. Adam Smith opened his first book on our interest in others&rsquo; fortune. The UN declares that all people &ldquo;should act towards one another in a spirit of brotherhood&rdquo; (Article 1, 1948).</p>
+          <a class="go" href="measured-body.html#liberty-rights">Rights &rarr;</a></section>
+      </div>
+      <div class="together"><h3>Together</h3>
+        <p><b>Where they meet.</b> Love begins close and is meant to reach everyone: Hierocles&rsquo; circles, metta sent outward, the stranger loved as yourself, human rights. Each tradition also has its own Golden Rule: see <a href="syntheses.html#perennial-love">the Golden Rule in its many voices</a>.</p>
+        <p><b>Where they differ.</b> For the Flowing traditions it is a practice of the mind; for the Tempered, a duty of reason; for the Given, a command and a gift of God, who is love (1 John 4:8). The Measured pillars ground it in evolution, sympathy or rights, without a command behind it.</p>
+      </div>
+    </section>
+
+    <section class="panel" id="iw-way" role="tabpanel" hidden>
+      <h2 class="part">The way there</h2>
+      <p class="part-lede">How each pillar says you get there.</p>
+      <div class="cards four">
+        <section class="section pc p-fl"><span class="pl">Flowing</span><h3>Practice</h3><span class="who">India, the Buddha, China</span>
+          <p>Yoga&rsquo;s eight limbs, the Noble Eightfold Path, wu wei: train body, breath and mind until the self gets out of the way.</p>
+          <a class="go" href="flowing-body.html#pali-awakening">Awakening &rarr;</a></section>
+        <section class="section pc p-te"><span class="pl">Tempered</span><h3>Philosophy as a way of life</h3><span class="who">Greece, Rome</span>
+          <p>Virtue, practised daily: the review of the day, the view from above, the rehearsal of misfortune.</p>
+          <a class="go" href="tempered-body.html#rome-sapientia">Sapientia &rarr;</a></section>
+        <section class="section pc p-gi"><span class="pl">Given</span><h3>Law, prayer and love</h3><span class="who">Judaism, Christianity, Islam</span>
+          <p>Keep the commandments, pray, and love; and for the mystics, Kabbalah, theosis and Sufism, union with God.</p>
+          <a class="go" href="given-body.html#tawhid-tasawwuf">Tasawwuf &rarr;</a></section>
+        <section class="section pc p-me"><span class="pl">Measured</span><h3>Method</h3><span class="who">Science, Capital, Liberty</span>
+          <p>Therapy that is tested, mindfulness without doctrine, and institutions that protect each person&rsquo;s pursuit of happiness.</p>
+          <a class="go" href="psychology.html">Psychology &rarr;</a></section>
+      </div>
+      <div class="together"><h3>Together</h3>
+        <p><b>Where they meet.</b> Every way is a training: daily, repeated, using the body and the breath. See them practised side by side in <a href="meditation.html#med-traditions">Meditation: Traditions</a>.</p>
+        <p><b>Where they differ.</b> Some rely on effort, some on grace, some on ceasing to strive; some aim at union, some at freedom, some at a life that works.</p>
+      </div>
+    </section>
+
+  </section>
+
+  <section class="fw" id="time" role="tabpanel" hidden>
+    <p class="fw-lede">How long things last, and which way time runs.</p>
+    <div class="tabs" role="tablist" aria-label="Time topics">
+      <button type="button" role="tab" data-view="time-spans" aria-controls="time-spans">Spans</button>
+      <button type="button" role="tab" data-view="time-ages" aria-controls="time-ages">The great ages</button>
+      <button type="button" role="tab" data-view="time-now" aria-controls="time-now">Where we stand</button>
+      <button type="button" role="tab" data-view="time-echoes" aria-controls="time-echoes">Echoes</button>
+    </div>
+
+    <section class="panel" id="time-spans" role="tabpanel">
+      <h2 class="part">Spans of time</h2>
+      <p class="part-lede">Every pillar&rsquo;s great spans, on one scale. Each step to the right is ten times longer than the last.</p>
+      <p class="pillars"><span><i class="sw-i p-fl"></i><a href="flowing-body.html">Flowing</a> India, the Buddha, China</span><span><i class="sw-i p-te"></i><a href="tempered-body.html">Tempered</a> Greece, Rome</span><span><i class="sw-i p-gi"></i><a href="given-body.html">Given</a> Judaism, Christianity, Islam</span><span><i class="sw-i p-me"></i><a href="measured-body.html">Measured</a> Science, Capital, Liberty</span></p>
+      <figure class="tfig"><div class="tscroll">
+<svg viewBox="0 0 900 952" role="img" aria-labelledby="spans-title spans-desc">
+<title id="spans-title">Spans of time across the four pillars, on one scale</title>
+<desc id="spans-desc">Each row is one span, from eleven years to beyond counting, placed on a scale where each step to the right is ten times longer. The same spans are listed in the table below.</desc>
+<rect class="band" x="468.9" y="36" width="8.0" height="890"><title>precession</title></rect>
+<rect class="band" x="655.3" y="36" width="8.0" height="890"><title>a day of Brahma, the age of the Earth</title></rect>
+<rect class="band" x="816.0" y="36" width="17.7" height="890"><title>the life of Brahma, the last stars</title></rect>
+<line class="grid maj" x1="312.0" x2="312.0" y1="36" y2="922"/>
+<text class="ax" x="312.0" y="28">1 year</text>
+<text class="ax" x="312.0" y="940">1 year</text>
+<line class="grid" x1="348.0" x2="348.0" y1="36" y2="922"/>
+<line class="grid maj" x1="384.0" x2="384.0" y1="36" y2="922"/>
+<text class="ax" x="384.0" y="28">100</text>
+<text class="ax" x="384.0" y="940">100</text>
+<line class="grid" x1="420.0" x2="420.0" y1="36" y2="922"/>
+<line class="grid maj" x1="456.0" x2="456.0" y1="36" y2="922"/>
+<text class="ax" x="456.0" y="28">10,000</text>
+<text class="ax" x="456.0" y="940">10,000</text>
+<line class="grid" x1="492.0" x2="492.0" y1="36" y2="922"/>
+<line class="grid maj" x1="528.0" x2="528.0" y1="36" y2="922"/>
+<text class="ax" x="528.0" y="28">1 million</text>
+<text class="ax" x="528.0" y="940">1 million</text>
+<line class="grid" x1="564.0" x2="564.0" y1="36" y2="922"/>
+<line class="grid" x1="600.0" x2="600.0" y1="36" y2="922"/>
+<line class="grid maj" x1="636.0" x2="636.0" y1="36" y2="922"/>
+<text class="ax" x="636.0" y="28">1 billion</text>
+<text class="ax" x="636.0" y="940">1 billion</text>
+<line class="grid" x1="672.0" x2="672.0" y1="36" y2="922"/>
+<line class="grid" x1="708.0" x2="708.0" y1="36" y2="922"/>
+<line class="grid maj" x1="744.0" x2="744.0" y1="36" y2="922"/>
+<text class="ax" x="744.0" y="28">1 trillion</text>
+<text class="ax" x="744.0" y="940">1 trillion</text>
+<line class="grid" x1="780.0" x2="780.0" y1="36" y2="922"/>
+<line class="grid" x1="816.0" x2="816.0" y1="36" y2="922"/>
+<line class="grid maj" x1="852.0" x2="852.0" y1="36" y2="922"/>
+<text class="ax" x="852.0" y="28">1,000 trillion</text>
+<text class="ax" x="852.0" y="940">1,000 trillion</text>
+<rect class="sw p-fl" x="0" y="54" width="10" height="10" rx="2"/>
+<text class="ph" x="18" y="64">Flowing</text>
+<a href="flowing-body.html#qi-ages" class="sp p-fl" data-tip="Sixty-year cycle (China) — Ten stems and twelve branches paired in turn. The current cycle began in 1984." aria-label="Sixty-year cycle (China): 60 years. Ten stems and twelve branches paired in turn. The current cycle began in 1984.">
+<rect class="hit" x="0" y="76" width="900" height="23"/>
+<text class="lb" x="296" y="91">Sixty-year cycle (China)</text>
+<line class="stem" x1="312" x2="376.0" y1="87" y2="87"/>
+<circle class="dot" cx="376.0" cy="87" r="5"/>
+<text class="vl" x="386.0" y="91">60</text>
+</a>
+<a href="flowing-body.html#qi-ages" class="sp p-fl" data-tip="Three Yuan (feng shui) — Nine periods of twenty years. Period 9 runs 2024 to 2043." aria-label="Three Yuan (feng shui): 180 years. Nine periods of twenty years. Period 9 runs 2024 to 2043.">
+<rect class="hit" x="0" y="99" width="900" height="23"/>
+<text class="lb" x="296" y="114">Three Yuan (feng shui)</text>
+<line class="stem" x1="312" x2="393.2" y1="110" y2="110"/>
+<circle class="dot" cx="393.2" cy="110" r="5"/>
+<text class="vl" x="403.2" y="114">180</text>
+</a>
+<a href="astrology.html#jyotish-ages" class="sp p-fl" data-tip="Yukteswar’s cycle of the ages, 1894 — Sri Yukteswar’s modern reading: the four yugas rise and fall in 24,000 years, tied to precession." aria-label="Yukteswar’s cycle of the ages, 1894: 24,000 years. Sri Yukteswar’s modern reading: the four yugas rise and fall in 24,000 years, tied to precession.">
+<rect class="hit" x="0" y="122" width="900" height="23"/>
+<text class="lb" x="296" y="137">Yukteswar’s cycle of the ages, 1894</text>
+<line class="stem" x1="312" x2="469.7" y1="133" y2="133"/>
+<circle class="dot" cx="469.7" cy="133" r="5"/>
+<text class="vl" x="479.7" y="137">24,000</text>
+</a>
+<a href="flowing-body.html#qi-ages" class="sp p-fl" data-tip="Shao Yong’s cosmic year (yuan) — Twelve hui of 10,800 years, scaled up from the day. Eleventh-century China." aria-label="Shao Yong’s cosmic year (yuan): 129,600 years. Twelve hui of 10,800 years, scaled up from the day. Eleventh-century China.">
+<rect class="hit" x="0" y="145" width="900" height="23"/>
+<text class="lb" x="296" y="160">Shao Yong’s cosmic year (yuan)</text>
+<line class="stem" x1="312" x2="496.1" y1="156" y2="156"/>
+<circle class="dot" cx="496.1" cy="156" r="5"/>
+<text class="vl" x="506.1" y="160">129,600</text>
+</a>
+<a href="flowing-body.html#prana-ages" class="sp p-fl" data-tip="Kali Yuga, traditional — Our age, the shortest of the four. It began in 3102 BCE by the traditional count." aria-label="Kali Yuga, traditional: 432,000 years. Our age, the shortest of the four. It began in 3102 BCE by the traditional count.">
+<rect class="hit" x="0" y="168" width="900" height="23"/>
+<text class="lb" x="296" y="183">Kali Yuga, traditional</text>
+<line class="stem" x1="312" x2="514.9" y1="179" y2="179"/>
+<circle class="dot" cx="514.9" cy="179" r="5"/>
+<text class="vl" x="524.9" y="183">432,000</text>
+</a>
+<a href="flowing-body.html#prana-ages" class="sp p-fl" data-tip="Mahayuga, the four ages — Satya, Treta, Dvapara and Kali, in the proportion 4 : 3 : 2 : 1." aria-label="Mahayuga, the four ages: 4.32 million years. Satya, Treta, Dvapara and Kali, in the proportion 4 : 3 : 2 : 1.">
+<rect class="hit" x="0" y="191" width="900" height="23"/>
+<text class="lb" x="296" y="206">Mahayuga, the four ages</text>
+<line class="stem" x1="312" x2="550.9" y1="202" y2="202"/>
+<circle class="dot" cx="550.9" cy="202" r="5"/>
+<text class="vl" x="560.9" y="206">4.32 million</text>
+</a>
+<a href="flowing-body.html#prana-ages" class="sp p-fl" data-tip="Kalpa, one day of Brahma — A thousand mahayugas. As long again is Brahma’s night, while the worlds rest." aria-label="Kalpa, one day of Brahma: 4.32 billion years. A thousand mahayugas. As long again is Brahma’s night, while the worlds rest.">
+<rect class="hit" x="0" y="214" width="900" height="23"/>
+<text class="lb" x="296" y="229">Kalpa, one day of Brahma</text>
+<line class="stem" x1="312" x2="658.9" y1="225" y2="225"/>
+<circle class="dot" cx="658.9" cy="225" r="5"/>
+<text class="vl" x="668.9" y="229">4.32 billion</text>
+</a>
+<a href="flowing-body.html#prana-ages" class="sp p-fl" data-tip="The life of Brahma — A hundred years of Brahma’s days and nights. Then the whole begins again." aria-label="The life of Brahma: 311 trillion years. A hundred years of Brahma’s days and nights. Then the whole begins again.">
+<rect class="hit" x="0" y="237" width="900" height="23"/>
+<text class="lb" x="296" y="252">The life of Brahma</text>
+<line class="stem" x1="312" x2="833.7" y1="248" y2="248"/>
+<circle class="dot" cx="833.7" cy="248" r="5"/>
+<text class="vl" x="823.7" y="252" text-anchor="end">311 trillion</text>
+</a>
+<a href="flowing-body.html#pali-ages" class="sp p-fl" data-tip="A kappa (Pali) — The Buddha gave no number: a mountain of rock stroked with cloth once a century wears away first (Samyutta Nikaya 15.5)." aria-label="A kappa (Pali): beyond counting years. The Buddha gave no number: a mountain of rock stroked with cloth once a century wears away first (Samyutta Nikaya 15.5).">
+<rect class="hit" x="0" y="260" width="900" height="23"/>
+<text class="lb" x="296" y="275">A kappa (Pali)</text>
+<line class="stem" x1="312" x2="852.0" y1="271" y2="271"/>
+<path class="arw" d="M862 271 l-9 -5 v10 z"/>
+<text class="vl" x="846" y="275" text-anchor="end">beyond counting</text>
+</a>
+<rect class="sw p-te" x="0" y="297" width="10" height="10" rx="2"/>
+<text class="ph" x="18" y="307">Tempered</text>
+<a href="tempered-body.html#rome-saeculum" class="sp p-te" data-tip="Saeculum (Rome) — The longest human life. Rome held its secular games once in each." aria-label="Saeculum (Rome): 100–110 years. The longest human life. Rome held its secular games once in each.">
+<rect class="hit" x="0" y="319" width="900" height="23"/>
+<text class="lb" x="296" y="334">Saeculum (Rome)</text>
+<line class="stem" x1="312" x2="385.5" y1="330" y2="330"/>
+<circle class="dot" cx="385.5" cy="330" r="5"/>
+<text class="vl" x="395.5" y="334">100–110</text>
+</a>
+<a href="astrology.html#tropical-ages" class="sp p-te" data-tip="An astrological age — One twelfth of the precession cycle, named for the sign behind the Sun at the March equinox." aria-label="An astrological age: ~2,150 years. One twelfth of the precession cycle, named for the sign behind the Sun at the March equinox.">
+<rect class="hit" x="0" y="342" width="900" height="23"/>
+<text class="lb" x="296" y="357">An astrological age</text>
+<line class="stem" x1="312" x2="432.0" y1="353" y2="353"/>
+<circle class="dot" cx="432.0" cy="353" r="5"/>
+<text class="vl" x="442.0" y="357">~2,150</text>
+</a>
+<a href="tempered-body.html#greek-chronos" class="sp p-te" data-tip="Cicero’s Great Year — When sun, moon and planets all return to the same places, by Cicero’s reckoning (Tacitus, Dialogue on Orators 16)." aria-label="Cicero’s Great Year: 12,954 years. When sun, moon and planets all return to the same places, by Cicero’s reckoning (Tacitus, Dialogue on Orators 16).">
+<rect class="hit" x="0" y="365" width="900" height="23"/>
+<text class="lb" x="296" y="380">Cicero’s Great Year</text>
+<line class="stem" x1="312" x2="460.0" y1="376" y2="376"/>
+<circle class="dot" cx="460.0" cy="376" r="5"/>
+<text class="vl" x="470.0" y="380">12,954</text>
+</a>
+<a href="astrology.html#tropical-ages" class="sp p-te" data-tip="The Great Year, traditional — 72 years per degree of precession, times 360 degrees. Astrology’s round figure for the twelve ages." aria-label="The Great Year, traditional: 25,920 years. 72 years per degree of precession, times 360 degrees. Astrology’s round figure for the twelve ages.">
+<rect class="hit" x="0" y="388" width="900" height="23"/>
+<text class="lb" x="296" y="403">The Great Year, traditional</text>
+<line class="stem" x1="312" x2="470.9" y1="399" y2="399"/>
+<circle class="dot" cx="470.9" cy="399" r="5"/>
+<text class="vl" x="480.9" y="403">25,920</text>
+</a>
+<a href="astrology.html#tropical-ages" class="sp p-te" data-tip="Precession, by Ptolemy — Ptolemy took precession to be one degree a century, which makes a full circle 36,000 years." aria-label="Precession, by Ptolemy: 36,000 years. Ptolemy took precession to be one degree a century, which makes a full circle 36,000 years.">
+<rect class="hit" x="0" y="411" width="900" height="23"/>
+<text class="lb" x="296" y="426">Precession, by Ptolemy</text>
+<line class="stem" x1="312" x2="476.0" y1="422" y2="422"/>
+<circle class="dot" cx="476.0" cy="422" r="5"/>
+<text class="vl" x="486.0" y="426">36,000</text>
+</a>
+<rect class="sw p-gi" x="0" y="448" width="10" height="10" rx="2"/>
+<text class="ph" x="18" y="458">Given</text>
+<a href="given-body.html#torah-zman" class="sp p-gi" data-tip="Shmita and Jubilee — The land rests every seventh year; after seven sevens, the Jubilee frees slaves and returns land." aria-label="Shmita and Jubilee: 7 and 50 years. The land rests every seventh year; after seven sevens, the Jubilee frees slaves and returns land.">
+<rect class="hit" x="0" y="470" width="900" height="23"/>
+<text class="lb" x="296" y="485">Shmita and Jubilee</text>
+<line class="stem" x1="312" x2="373.2" y1="481" y2="481"/>
+<circle class="dot" cx="373.2" cy="481" r="5"/>
+<text class="vl" x="383.2" y="485">7 and 50</text>
+</a>
+<a href="given-body.html#tawhid-dahr" class="sp p-gi" data-tip="A renewer each century — “Allah will raise for this community at the end of every 100 years the one who will renovate its religion for it” (Abu Dawud)." aria-label="A renewer each century: 100 years. “Allah will raise for this community at the end of every 100 years the one who will renovate its religion for it” (Abu Dawud).">
+<rect class="hit" x="0" y="493" width="900" height="23"/>
+<text class="lb" x="296" y="508">A renewer each century</text>
+<line class="stem" x1="312" x2="384.0" y1="504" y2="504"/>
+<circle class="dot" cx="384.0" cy="504" r="5"/>
+<text class="vl" x="394.0" y="508">100</text>
+</a>
+<a href="astrology.html#persian" class="sp p-gi" data-tip="Great conjunctions (Abu Ma‘shar) — Jupiter meets Saturn every 20 years, changes element every 240, and comes round in about 960. Abu Ma‘shar read history by them." aria-label="Great conjunctions (Abu Ma‘shar): 20 · 240 · 960 years. Jupiter meets Saturn every 20 years, changes element every 240, and comes round in about 960. Abu Ma‘shar read history by them.">
+<rect class="hit" x="0" y="516" width="900" height="23"/>
+<text class="lb" x="296" y="531">Great conjunctions (Abu Ma‘shar)</text>
+<line class="stem" x1="312" x2="419.4" y1="527" y2="527"/>
+<circle class="dot" cx="419.4" cy="527" r="5"/>
+<text class="vl" x="429.4" y="531">20 · 240 · 960</text>
+</a>
+<a href="given-body.html#agape-ages" class="sp p-gi" data-tip="A day with God — “A thousand years in thy sight are but as yesterday” (Psalm 90:4; 2 Peter 3:8; Quran 22:47)." aria-label="A day with God: 1,000 years. “A thousand years in thy sight are but as yesterday” (Psalm 90:4; 2 Peter 3:8; Quran 22:47).">
+<rect class="hit" x="0" y="539" width="900" height="23"/>
+<text class="lb" x="296" y="554">A day with God</text>
+<line class="stem" x1="312" x2="420.0" y1="550" y2="550"/>
+<circle class="dot" cx="420.0" cy="550" r="5"/>
+<text class="vl" x="430.0" y="554">1,000</text>
+</a>
+<a href="given-body.html#torah-zman" class="sp p-gi" data-tip="The six thousand years — Two thousand of chaos, two thousand of Torah, two thousand of the Messiah (Talmud, Sanhedrin 97a)." aria-label="The six thousand years: 6,000 years. Two thousand of chaos, two thousand of Torah, two thousand of the Messiah (Talmud, Sanhedrin 97a).">
+<rect class="hit" x="0" y="562" width="900" height="23"/>
+<text class="lb" x="296" y="577">The six thousand years</text>
+<line class="stem" x1="312" x2="448.0" y1="573" y2="573"/>
+<circle class="dot" cx="448.0" cy="573" r="5"/>
+<text class="vl" x="458.0" y="577">6,000</text>
+</a>
+<a href="given-body.html#tawhid-dahr" class="sp p-gi" data-tip="A day of fifty thousand years — The day in which the angels and the Spirit ascend to God (Quran 70:4)." aria-label="A day of fifty thousand years: 50,000 years. The day in which the angels and the Spirit ascend to God (Quran 70:4).">
+<rect class="hit" x="0" y="585" width="900" height="23"/>
+<text class="lb" x="296" y="600">A day of fifty thousand years</text>
+<line class="stem" x1="312" x2="481.2" y1="596" y2="596"/>
+<circle class="dot" cx="481.2" cy="596" r="5"/>
+<text class="vl" x="491.2" y="600">50,000</text>
+</a>
+<rect class="sw p-me" x="0" y="622" width="10" height="10" rx="2"/>
+<text class="ph" x="18" y="632">Measured</text>
+<a href="measured-body.html#science-time" class="sp p-me" data-tip="Sunspot cycle — The Sun’s magnetic activity rises and falls about every eleven years." aria-label="Sunspot cycle: ~11 years. The Sun’s magnetic activity rises and falls about every eleven years.">
+<rect class="hit" x="0" y="644" width="900" height="23"/>
+<text class="lb" x="296" y="659">Sunspot cycle</text>
+<line class="stem" x1="312" x2="349.5" y1="655" y2="655"/>
+<circle class="dot" cx="349.5" cy="655" r="5"/>
+<text class="vl" x="359.5" y="659">~11</text>
+</a>
+<a href="measured-body.html#capital" class="sp p-me" data-tip="Kondratiev wave (Capital) — Long waves of boom and slump in capitalist economies, proposed in the 1920s. Much disputed." aria-label="Kondratiev wave (Capital): ~50 years. Long waves of boom and slump in capitalist economies, proposed in the 1920s. Much disputed.">
+<rect class="hit" x="0" y="667" width="900" height="23"/>
+<text class="lb" x="296" y="682">Kondratiev wave (Capital)</text>
+<line class="stem" x1="312" x2="373.2" y1="678" y2="678"/>
+<circle class="dot" cx="373.2" cy="678" r="5"/>
+<text class="vl" x="383.2" y="682">~50</text>
+</a>
+<a href="measured-body.html#science-time" class="sp p-me" data-tip="The Holocene, so far — The warm age since the last glaciation ended, in which farming, cities and writing all arose." aria-label="The Holocene, so far: 11,700 years. The warm age since the last glaciation ended, in which farming, cities and writing all arose.">
+<rect class="hit" x="0" y="690" width="900" height="23"/>
+<text class="lb" x="296" y="705">The Holocene, so far</text>
+<line class="stem" x1="312" x2="458.5" y1="701" y2="701"/>
+<circle class="dot" cx="458.5" cy="701" r="5"/>
+<text class="vl" x="468.5" y="705">11,700</text>
+</a>
+<a href="astrology.html#tropical-ages" class="sp p-me" data-tip="Axial precession — The wobble of the earth’s axis, measured. It is the clock behind the astrological ages." aria-label="Axial precession: 25,772 years. The wobble of the earth’s axis, measured. It is the clock behind the astrological ages.">
+<rect class="hit" x="0" y="713" width="900" height="23"/>
+<text class="lb" x="296" y="728">Axial precession</text>
+<line class="stem" x1="312" x2="470.8" y1="724" y2="724"/>
+<circle class="dot" cx="470.8" cy="724" r="5"/>
+<text class="vl" x="480.8" y="728">25,772</text>
+</a>
+<a href="measured-body.html#science-time" class="sp p-me" data-tip="Obliquity cycle (Milankovitch) — The tilt of the earth’s axis rocks between about 22.1° and 24.5°, pacing the ice ages." aria-label="Obliquity cycle (Milankovitch): 41,000 years. The tilt of the earth’s axis rocks between about 22.1° and 24.5°, pacing the ice ages.">
+<rect class="hit" x="0" y="736" width="900" height="23"/>
+<text class="lb" x="296" y="751">Obliquity cycle (Milankovitch)</text>
+<line class="stem" x1="312" x2="478.1" y1="747" y2="747"/>
+<circle class="dot" cx="478.1" cy="747" r="5"/>
+<text class="vl" x="488.1" y="751">41,000</text>
+</a>
+<a href="measured-body.html#science-time" class="sp p-me" data-tip="Eccentricity cycle (Milankovitch) — The earth’s orbit stretches and rounds. For the last million years, the ice ages have kept this beat." aria-label="Eccentricity cycle (Milankovitch): ~100,000 years. The earth’s orbit stretches and rounds. For the last million years, the ice ages have kept this beat.">
+<rect class="hit" x="0" y="759" width="900" height="23"/>
+<text class="lb" x="296" y="774">Eccentricity cycle (Milankovitch)</text>
+<line class="stem" x1="312" x2="492.0" y1="770" y2="770"/>
+<circle class="dot" cx="492.0" cy="770" r="5"/>
+<text class="vl" x="502.0" y="774">~100,000</text>
+</a>
+<a href="measured-body.html#science-time" class="sp p-me" data-tip="Homo sapiens — The oldest known fossils of our species, from Jebel Irhoud in Morocco." aria-label="Homo sapiens: ~300,000 years. The oldest known fossils of our species, from Jebel Irhoud in Morocco.">
+<rect class="hit" x="0" y="782" width="900" height="23"/>
+<text class="lb" x="296" y="797">Homo sapiens</text>
+<line class="stem" x1="312" x2="509.2" y1="793" y2="793"/>
+<circle class="dot" cx="509.2" cy="793" r="5"/>
+<text class="vl" x="519.2" y="797">~300,000</text>
+</a>
+<a href="measured-body.html#science-cosmos" class="sp p-me" data-tip="Galactic year — The time the Sun takes to circle the centre of the Milky Way." aria-label="Galactic year: ~225 million years. The time the Sun takes to circle the centre of the Milky Way.">
+<rect class="hit" x="0" y="805" width="900" height="23"/>
+<text class="lb" x="296" y="820">Galactic year</text>
+<line class="stem" x1="312" x2="612.7" y1="816" y2="816"/>
+<circle class="dot" cx="612.7" cy="816" r="5"/>
+<text class="vl" x="622.7" y="820">~225 million</text>
+</a>
+<a href="measured-body.html#science-cosmos" class="sp p-me" data-tip="Age of the Earth — From the oldest meteorites and rocks, by radiometric dating." aria-label="Age of the Earth: 4.54 billion years. From the oldest meteorites and rocks, by radiometric dating.">
+<rect class="hit" x="0" y="828" width="900" height="23"/>
+<text class="lb" x="296" y="843">Age of the Earth</text>
+<line class="stem" x1="312" x2="659.7" y1="839" y2="839"/>
+<circle class="dot" cx="659.7" cy="839" r="5"/>
+<text class="vl" x="669.7" y="843">4.54 billion</text>
+</a>
+<a href="measured-body.html#science-cosmos" class="sp p-me" data-tip="Age of the universe — Since the Big Bang: 13.787 ± 0.020 billion years (Planck satellite, 2018)." aria-label="Age of the universe: 13.8 billion years. Since the Big Bang: 13.787 ± 0.020 billion years (Planck satellite, 2018).">
+<rect class="hit" x="0" y="851" width="900" height="23"/>
+<text class="lb" x="296" y="866">Age of the universe</text>
+<line class="stem" x1="312" x2="677.0" y1="862" y2="862"/>
+<circle class="dot" cx="677.0" cy="862" r="5"/>
+<text class="vl" x="687.0" y="866">13.8 billion</text>
+</a>
+<a href="measured-body.html#science-cosmos" class="sp p-me" data-tip="The age of stars ends — The end of the age of stars: they form for 1 to 100 trillion years, then the gas runs out and the universe grows dark (Adams and Laughlin, 1997)." aria-label="The age of stars ends: ~100 trillion years. The end of the age of stars: they form for 1 to 100 trillion years, then the gas runs out and the universe grows dark (Adams and Laughlin, 1997).">
+<rect class="hit" x="0" y="874" width="900" height="23"/>
+<text class="lb" x="296" y="889">The age of stars ends</text>
+<line class="stem" x1="312" x2="816.0" y1="885" y2="885"/>
+<circle class="dot" cx="816.0" cy="885" r="5"/>
+<text class="vl" x="806.0" y="889" text-anchor="end">~100 trillion</text>
+</a>
+<a href="measured-body.html#science-cosmos" class="sp p-me" data-tip="Heat death — When even black holes have evaporated, and nothing is left to happen." aria-label="Heat death: 10¹⁰⁰ and on years. When even black holes have evaporated, and nothing is left to happen.">
+<rect class="hit" x="0" y="897" width="900" height="23"/>
+<text class="lb" x="296" y="912">Heat death</text>
+<line class="stem" x1="312" x2="852.0" y1="908" y2="908"/>
+<path class="arw" d="M862 908 l-9 -5 v10 z"/>
+<text class="vl" x="846" y="912" text-anchor="end">10¹⁰⁰ and on</text>
+</a>
+</svg>
+      </div><figcaption>Hover or tap a row for what it is; click it to go to its page. The shaded columns mark where old and new counts land close together.</figcaption></figure>
+      <details class="tdet"><summary>Show as a table</summary>
+<div class="scroll"><table class="spans-tbl"><thead><tr><th>Pillar</th><th>Span</th><th>Years</th><th>What it is</th></tr></thead><tbody>
+<tr><td><span class="sw-i p-fl"></span>Flowing</td><td><a href="flowing-body.html#qi-ages">Sixty-year cycle (China)</a></td><td>60</td><td>Ten stems and twelve branches paired in turn. The current cycle began in 1984.</td></tr>
+<tr><td><span class="sw-i p-fl"></span>Flowing</td><td><a href="flowing-body.html#qi-ages">Three Yuan (feng shui)</a></td><td>180</td><td>Nine periods of twenty years. Period 9 runs 2024 to 2043.</td></tr>
+<tr><td><span class="sw-i p-fl"></span>Flowing</td><td><a href="astrology.html#jyotish-ages">Yukteswar’s cycle of the ages, 1894</a></td><td>24,000</td><td>Sri Yukteswar’s modern reading: the four yugas rise and fall in 24,000 years, tied to precession.</td></tr>
+<tr><td><span class="sw-i p-fl"></span>Flowing</td><td><a href="flowing-body.html#qi-ages">Shao Yong’s cosmic year (yuan)</a></td><td>129,600</td><td>Twelve hui of 10,800 years, scaled up from the day. Eleventh-century China.</td></tr>
+<tr><td><span class="sw-i p-fl"></span>Flowing</td><td><a href="flowing-body.html#prana-ages">Kali Yuga, traditional</a></td><td>432,000</td><td>Our age, the shortest of the four. It began in 3102 BCE by the traditional count.</td></tr>
+<tr><td><span class="sw-i p-fl"></span>Flowing</td><td><a href="flowing-body.html#prana-ages">Mahayuga, the four ages</a></td><td>4.32 million</td><td>Satya, Treta, Dvapara and Kali, in the proportion 4 : 3 : 2 : 1.</td></tr>
+<tr><td><span class="sw-i p-fl"></span>Flowing</td><td><a href="flowing-body.html#prana-ages">Kalpa, one day of Brahma</a></td><td>4.32 billion</td><td>A thousand mahayugas. As long again is Brahma’s night, while the worlds rest.</td></tr>
+<tr><td><span class="sw-i p-fl"></span>Flowing</td><td><a href="flowing-body.html#prana-ages">The life of Brahma</a></td><td>311 trillion</td><td>A hundred years of Brahma’s days and nights. Then the whole begins again.</td></tr>
+<tr><td><span class="sw-i p-fl"></span>Flowing</td><td><a href="flowing-body.html#pali-ages">A kappa (Pali)</a></td><td>beyond counting</td><td>The Buddha gave no number: a mountain of rock stroked with cloth once a century wears away first (Samyutta Nikaya 15.5).</td></tr>
+<tr><td><span class="sw-i p-te"></span>Tempered</td><td><a href="tempered-body.html#rome-saeculum">Saeculum (Rome)</a></td><td>100–110</td><td>The longest human life. Rome held its secular games once in each.</td></tr>
+<tr><td><span class="sw-i p-te"></span>Tempered</td><td><a href="astrology.html#tropical-ages">An astrological age</a></td><td>~2,150</td><td>One twelfth of the precession cycle, named for the sign behind the Sun at the March equinox.</td></tr>
+<tr><td><span class="sw-i p-te"></span>Tempered</td><td><a href="tempered-body.html#greek-chronos">Cicero’s Great Year</a></td><td>12,954</td><td>When sun, moon and planets all return to the same places, by Cicero’s reckoning (Tacitus, Dialogue on Orators 16).</td></tr>
+<tr><td><span class="sw-i p-te"></span>Tempered</td><td><a href="astrology.html#tropical-ages">The Great Year, traditional</a></td><td>25,920</td><td>72 years per degree of precession, times 360 degrees. Astrology’s round figure for the twelve ages.</td></tr>
+<tr><td><span class="sw-i p-te"></span>Tempered</td><td><a href="astrology.html#tropical-ages">Precession, by Ptolemy</a></td><td>36,000</td><td>Ptolemy took precession to be one degree a century, which makes a full circle 36,000 years.</td></tr>
+<tr><td><span class="sw-i p-gi"></span>Given</td><td><a href="given-body.html#torah-zman">Shmita and Jubilee</a></td><td>7 and 50</td><td>The land rests every seventh year; after seven sevens, the Jubilee frees slaves and returns land.</td></tr>
+<tr><td><span class="sw-i p-gi"></span>Given</td><td><a href="given-body.html#tawhid-dahr">A renewer each century</a></td><td>100</td><td>“Allah will raise for this community at the end of every 100 years the one who will renovate its religion for it” (Abu Dawud).</td></tr>
+<tr><td><span class="sw-i p-gi"></span>Given</td><td><a href="astrology.html#persian">Great conjunctions (Abu Ma‘shar)</a></td><td>20 · 240 · 960</td><td>Jupiter meets Saturn every 20 years, changes element every 240, and comes round in about 960. Abu Ma‘shar read history by them.</td></tr>
+<tr><td><span class="sw-i p-gi"></span>Given</td><td><a href="given-body.html#agape-ages">A day with God</a></td><td>1,000</td><td>“A thousand years in thy sight are but as yesterday” (Psalm 90:4; 2 Peter 3:8; Quran 22:47).</td></tr>
+<tr><td><span class="sw-i p-gi"></span>Given</td><td><a href="given-body.html#torah-zman">The six thousand years</a></td><td>6,000</td><td>Two thousand of chaos, two thousand of Torah, two thousand of the Messiah (Talmud, Sanhedrin 97a).</td></tr>
+<tr><td><span class="sw-i p-gi"></span>Given</td><td><a href="given-body.html#tawhid-dahr">A day of fifty thousand years</a></td><td>50,000</td><td>The day in which the angels and the Spirit ascend to God (Quran 70:4).</td></tr>
+<tr><td><span class="sw-i p-me"></span>Measured</td><td><a href="measured-body.html#science-time">Sunspot cycle</a></td><td>~11</td><td>The Sun’s magnetic activity rises and falls about every eleven years.</td></tr>
+<tr><td><span class="sw-i p-me"></span>Measured</td><td><a href="measured-body.html#capital">Kondratiev wave (Capital)</a></td><td>~50</td><td>Long waves of boom and slump in capitalist economies, proposed in the 1920s. Much disputed.</td></tr>
+<tr><td><span class="sw-i p-me"></span>Measured</td><td><a href="measured-body.html#science-time">The Holocene, so far</a></td><td>11,700</td><td>The warm age since the last glaciation ended, in which farming, cities and writing all arose.</td></tr>
+<tr><td><span class="sw-i p-me"></span>Measured</td><td><a href="astrology.html#tropical-ages">Axial precession</a></td><td>25,772</td><td>The wobble of the earth’s axis, measured. It is the clock behind the astrological ages.</td></tr>
+<tr><td><span class="sw-i p-me"></span>Measured</td><td><a href="measured-body.html#science-time">Obliquity cycle (Milankovitch)</a></td><td>41,000</td><td>The tilt of the earth’s axis rocks between about 22.1° and 24.5°, pacing the ice ages.</td></tr>
+<tr><td><span class="sw-i p-me"></span>Measured</td><td><a href="measured-body.html#science-time">Eccentricity cycle (Milankovitch)</a></td><td>~100,000</td><td>The earth’s orbit stretches and rounds. For the last million years, the ice ages have kept this beat.</td></tr>
+<tr><td><span class="sw-i p-me"></span>Measured</td><td><a href="measured-body.html#science-time">Homo sapiens</a></td><td>~300,000</td><td>The oldest known fossils of our species, from Jebel Irhoud in Morocco.</td></tr>
+<tr><td><span class="sw-i p-me"></span>Measured</td><td><a href="measured-body.html#science-cosmos">Galactic year</a></td><td>~225 million</td><td>The time the Sun takes to circle the centre of the Milky Way.</td></tr>
+<tr><td><span class="sw-i p-me"></span>Measured</td><td><a href="measured-body.html#science-cosmos">Age of the Earth</a></td><td>4.54 billion</td><td>From the oldest meteorites and rocks, by radiometric dating.</td></tr>
+<tr><td><span class="sw-i p-me"></span>Measured</td><td><a href="measured-body.html#science-cosmos">Age of the universe</a></td><td>13.8 billion</td><td>Since the Big Bang: 13.787 ± 0.020 billion years (Planck satellite, 2018).</td></tr>
+<tr><td><span class="sw-i p-me"></span>Measured</td><td><a href="measured-body.html#science-cosmos">The age of stars ends</a></td><td>~100 trillion</td><td>The end of the age of stars: they form for 1 to 100 trillion years, then the gas runs out and the universe grows dark (Adams and Laughlin, 1997).</td></tr>
+<tr><td><span class="sw-i p-me"></span>Measured</td><td><a href="measured-body.html#science-cosmos">Heat death</a></td><td>10¹⁰⁰ and on</td><td>When even black holes have evaporated, and nothing is left to happen.</td></tr>
+</tbody></table></div>
+      </details>
+      <div class="together"><h3>Together</h3>
+        <p><b>Where they meet.</b> Every pillar thinks in rhythms longer than a life: the saeculum, the Jubilee, the yuga, the age. India alone counts in billions, and lands, astonishingly, near the age of the Earth.</p>
+        <p><b>Where they differ.</b> The old spans were reckoned from the sky, from scripture and from the number sixty; the new ones are measured, from rocks, starlight and the background glow of the Big Bang. The old ones mostly turn in circles. The measured ones run one way, from a beginning.</p>
+      </div>
+    </section>
+
+    <section class="panel" id="time-ages" role="tabpanel" hidden>
+      <h2 class="part">The great ages</h2>
+      <p class="part-lede">The yugas, old and new, against the astrological ages and the record of the last fifteen thousand years.</p>
+      <figure class="tfig"><div class="tscroll">
+<svg viewBox="0 0 900 372" role="img" aria-labelledby="clk-t clk-d">
+<title id="clk-t">Fifteen thousand years on three clocks</title>
+<desc id="clk-d">From 12,000 BCE to 4400 CE. The traditional yugas put us early in a Kali Yuga that began in 3102 BCE and lasts 432,000 years. Sri Yukteswar’s yugas fall from Satya to Kali by 499 CE and rise again, so that we entered Dvapara in 1699. The astrological ages run backward through the signs, about 2,150 years each, with Pisces giving way to Aquarius about now. Below, dated markers: the end of the last ice age, farming, writing, and the start of the Hebrew and Islamic counts.</desc>
+<line class="grid" x1="176.0" x2="176.0" y1="14" y2="330"/><text class="ax" x="176.0" y="350">12,000 BCE</text>
+<line class="grid" x1="260.6" x2="260.6" y1="14" y2="330"/><text class="ax" x="260.6" y="350">10,000 BCE</text>
+<line class="grid" x1="345.3" x2="345.3" y1="14" y2="330"/><text class="ax" x="345.3" y="350">8,000 BCE</text>
+<line class="grid" x1="429.9" x2="429.9" y1="14" y2="330"/><text class="ax" x="429.9" y="350">6,000 BCE</text>
+<line class="grid" x1="514.5" x2="514.5" y1="14" y2="330"/><text class="ax" x="514.5" y="350">4,000 BCE</text>
+<line class="grid" x1="599.2" x2="599.2" y1="14" y2="330"/><text class="ax" x="599.2" y="350">2,000 BCE</text>
+<line class="grid" x1="683.8" x2="683.8" y1="14" y2="330"/><text class="ax" x="683.8" y="350">year 0</text>
+<line class="grid" x1="768.4" x2="768.4" y1="14" y2="330"/><text class="ax" x="768.4" y="350">2,000 CE</text>
+<line class="grid" x1="853.1" x2="853.1" y1="14" y2="330"/><text class="ax" x="853.1" y="350">4,000 CE</text>
+<text class="rl" x="164" y="48">Yugas, traditional</text>
+<text class="rl" x="164" y="106">Yugas, Yukteswar</text>
+<text class="rl" x="164" y="164">Astrological ages</text>
+<text class="rl" x="164" y="232">Given: the counts</text>
+<text class="rl" x="164" y="288">Measured: the record</text>
+<g class="cseg" tabindex="0" data-tip="Dvapara Yuga, 864,000 years, ending in 3102 BCE by the traditional count."><rect class="yg" x="176.0" y="30" width="376.5" height="28" style="fill-opacity:0.36"/><text class="sl" x="364.3" y="48">Dvapara (864,000 years)</text></g>
+<g class="cseg" tabindex="0" data-tip="Kali Yuga began in 3102 BCE, by the traditional count, and has about 427,000 years still to run."><rect class="yg" x="552.5" y="30" width="317.5" height="28" style="fill-opacity:0.14"/><text class="sl" x="711.3" y="48">Kali Yuga, from 3102 BCE, for 432,000 years</text></g>
+<g class="cseg" tabindex="0" data-tip="Before 11,501 BCE: the end of a rising Satya Yuga, by Yukteswar’s count."><rect class="yg" x="176.0" y="88" width="21.1" height="28" style="fill-opacity:0.85"/></g>
+<g class="cseg" tabindex="0" data-tip="Satya Yuga, falling, 11501 BCE to 6701 BCE (Sri Yukteswar, The Holy Science, 1894)."><rect class="yg" x="197.1" y="88" width="203.1" height="28" style="fill-opacity:0.85"/><text class="sl dk" x="298.7" y="106">Satya</text></g>
+<g class="cseg" tabindex="0" data-tip="Treta Yuga, falling, 6701 BCE to 3101 BCE (Sri Yukteswar, The Holy Science, 1894)."><rect class="yg" x="400.2" y="88" width="152.3" height="28" style="fill-opacity:0.60"/><text class="sl dk" x="476.4" y="106">Treta</text></g>
+<g class="cseg" tabindex="0" data-tip="Dvapara Yuga, falling, 3101 BCE to 701 BCE (Sri Yukteswar, The Holy Science, 1894)."><rect class="yg" x="552.6" y="88" width="101.6" height="28" style="fill-opacity:0.36"/><text class="sl" x="603.4" y="106">Dvapara</text></g>
+<g class="cseg" tabindex="0" data-tip="Kali Yuga, falling, 701 BCE to 499 CE (Sri Yukteswar, The Holy Science, 1894)."><rect class="yg" x="654.1" y="88" width="50.8" height="28" style="fill-opacity:0.14"/><text class="sl" x="679.5" y="106">Kali</text></g>
+<g class="cseg" tabindex="0" data-tip="Kali Yuga, rising, 499 CE to 1699 CE (Sri Yukteswar, The Holy Science, 1894)."><rect class="yg" x="704.9" y="88" width="50.8" height="28" style="fill-opacity:0.14"/><text class="sl" x="730.3" y="106">Kali</text></g>
+<g class="cseg" tabindex="0" data-tip="Dvapara Yuga, rising, 1699 CE to 4099 CE (Sri Yukteswar, The Holy Science, 1894)."><rect class="yg" x="755.7" y="88" width="101.6" height="28" style="fill-opacity:0.36"/><text class="sl" x="806.5" y="106">Dvapara</text></g>
+<g class="cseg" tabindex="0" data-tip="Treta Yuga, rising, 4099 CE to 7699 CE (Sri Yukteswar, The Holy Science, 1894)."><rect class="yg" x="857.3" y="88" width="12.7" height="28" style="fill-opacity:0.60"/></g>
+<g class="cseg" tabindex="0" data-tip="The Age of Virgo, about 15049 BCE to 12899 BCE on one common reckoning. Astrologers disagree by centuries."><rect class="ag0" x="176.0" y="146" width="-38.0" height="28" style="fill-opacity:0.24"/></g>
+<g class="cseg" tabindex="0" data-tip="The Age of Leo, about 12899 BCE to 10749 BCE on one common reckoning. Astrologers disagree by centuries."><rect class="ag1" x="176.0" y="146" width="52.9" height="28" style="fill-opacity:0.42"/><text class="sl" x="202.5" y="164">Leo</text></g>
+<g class="cseg" tabindex="0" data-tip="The Age of Cancer, about 10749 BCE to 8599 BCE on one common reckoning. Astrologers disagree by centuries."><rect class="ag0" x="228.9" y="146" width="91.0" height="28" style="fill-opacity:0.24"/><text class="sl" x="274.4" y="164">Cancer</text></g>
+<g class="cseg" tabindex="0" data-tip="The Age of Gemini, about 8599 BCE to 6449 BCE on one common reckoning. Astrologers disagree by centuries."><rect class="ag1" x="319.9" y="146" width="91.0" height="28" style="fill-opacity:0.42"/><text class="sl" x="365.4" y="164">Gemini</text></g>
+<g class="cseg" tabindex="0" data-tip="The Age of Taurus, about 6449 BCE to 4299 BCE on one common reckoning. Astrologers disagree by centuries."><rect class="ag0" x="410.9" y="146" width="91.0" height="28" style="fill-opacity:0.24"/><text class="sl" x="456.4" y="164">Taurus</text></g>
+<g class="cseg" tabindex="0" data-tip="The Age of Aries, about 4299 BCE to 2149 BCE on one common reckoning. Astrologers disagree by centuries."><rect class="ag1" x="501.9" y="146" width="91.0" height="28" style="fill-opacity:0.42"/><text class="sl" x="547.4" y="164">Aries</text></g>
+<g class="cseg" tabindex="0" data-tip="The Age of Pisces, about 2149 BCE to 1 CE on one common reckoning. Astrologers disagree by centuries."><rect class="ag0" x="592.9" y="146" width="91.0" height="28" style="fill-opacity:0.24"/><text class="sl" x="638.4" y="164">Pisces</text></g>
+<g class="cseg" tabindex="0" data-tip="The Age of Aquarius, about 1 CE to 2151 CE on one common reckoning. Astrologers disagree by centuries."><rect class="ag1" x="683.8" y="146" width="91.0" height="28" style="fill-opacity:0.42"/><text class="sl" x="729.3" y="164">Aquarius</text></g>
+<g class="cseg" tabindex="0" data-tip="The Age of Capricorn, about 2151 CE to 4301 CE on one common reckoning. Astrologers disagree by centuries."><rect class="ag0" x="774.8" y="146" width="91.0" height="28" style="fill-opacity:0.24"/><text class="sl" x="820.3" y="164">Capricorn</text></g>
+<line class="rowline" x1="176" x2="870" y1="232" y2="232"/><line class="rowline" x1="176" x2="870" y1="288" y2="288"/>
+<g class="cmk" tabindex="0" data-tip="Archbishop Ussher’s date for creation, from the Bible’s generations (1650): 4004 BCE."><path class="mk p-gi" d="M514.4 232 l6 -9 h-12 z"/><text class="ml" x="514.4" y="248" text-anchor="end">Ussher’s creation</text></g>
+<g class="cmk" tabindex="0" data-tip="The Hebrew calendar counts from creation: year 1 began in 3761 BCE. September 2026 began 5787."><path class="mk p-gi" d="M524.7 232 l6 -9 h-12 z"/><text class="ml" x="524.7" y="248" text-anchor="start">Year 1 of the Hebrew count</text></g>
+<g class="cmk" tabindex="0" data-tip="The Islamic calendar counts from the Prophet’s emigration to Medina in 622. June 2026 began 1448."><path class="mk p-gi" d="M710.1 232 l6 -9 h-12 z"/><text class="ml" x="710.1" y="248" text-anchor="middle">The Hijra</text></g>
+<g class="cmk" tabindex="0" data-tip="The Hebrew year 6000 falls in 2239–40 CE: the end of the six thousand years of Sanhedrin 97a."><path class="mk p-gi" d="M778.6 232 l6 -9 h-12 z"/><text class="ml" x="778.6" y="248" text-anchor="start">6,000 years complete</text></g>
+<g class="cmk" tabindex="0" data-tip="The Holocene begins, about 11,700 years ago, as the last glaciation ends."><path class="mk p-me" d="M273.3 288 l6 -9 h-12 z"/><text class="ml" x="273.3" y="304" text-anchor="end">Ice age ends</text></g>
+<g class="cmk" tabindex="0" data-tip="Wheat and barley are first farmed in the Fertile Crescent, about 9500 BCE."><path class="mk p-me" d="M281.8 288 l6 -9 h-12 z"/><text class="ml" x="281.8" y="304" text-anchor="start">Farming begins</text></g>
+<g class="cmk" tabindex="0" data-tip="The first writing, in Mesopotamia and Egypt, about 3200 BCE."><path class="mk p-me" d="M548.4 288 l6 -9 h-12 z"/><text class="ml" x="548.4" y="304" text-anchor="middle">Writing</text></g>
+<line class="now" x1="769.5" x2="769.5" y1="18" y2="330"/><text class="nowl" x="769.5" y="12">now</text>
+</svg>
+      </div><figcaption>Brighter is a better age: Satya brightest, Kali darkest. The astrological ages follow one common reckoning, with Pisces beginning near year 0; astrologers disagree by centuries.</figcaption></figure>
+      <div class="cards four">
+        <section class="section pc p-fl"><span class="pl">Flowing</span><h3>Yugas, traditional</h3><span class="who">Manu, the Puranas</span>
+          <p>Four ages in the proportion 4 : 3 : 2 : 1, falling from truth to strife over 4.32 million years. We are early in Kali: 5,127 years in, with about 427,000 to go.</p>
+          <a class="go" href="flowing-body.html#prana-ages">The yugas &rarr;</a></section>
+        <section class="section pc p-fl"><span class="pl">Flowing</span><h3>Yugas, modern</h3><span class="who">Sri Yukteswar, 1894</span>
+          <p>The numbers, he argued, were inflated: the ages take 24,000 years, falling and then rising, tied to precession. The bottom was 499 CE, and in 1699 we rose into Dvapara, an age of energy and electricity.</p>
+          <a class="go" href="astrology.html#jyotish-ages">Yugas in Jyotish &rarr;</a></section>
+        <section class="section pc p-te"><span class="pl">Tempered</span><h3>Astrological ages</h3><span class="who">Precession</span>
+          <p>The equinox slides back through the signs about once in 25,800 years, about 2,150 years to a sign. Astrologers tie Aries to the ram and Moses&rsquo; law, Pisces to the fish and Christ; Aquarius is said to be dawning.</p>
+          <a class="go" href="astrology.html#tropical-ages">The ages &rarr;</a></section>
+        <section class="section pc p-fl"><span class="pl">Flowing</span><h3>Kappas</h3><span class="who">The Buddha</span>
+          <p>No number: an eon is longer than it takes to wear away a mountain with a cloth. It turns through four phases, forming, lasting, dissolving and empty. Ours is the &ldquo;fortunate eon&rdquo;, with five Buddhas, Gotama the fourth.</p>
+          <a class="go" href="flowing-body.html#pali-ages">The kappas &rarr;</a></section>
+      </div>
+      <div class="scroll"><table class=""><thead><tr><th></th><th>The ages</th><th>Direction</th><th>Where we are</th></tr></thead><tbody>
+<tr class="p-fl"><td class="pt"><span class="sw-i p-fl"></span>Yugas, traditional</td><td>Satya, Treta, Dvapara, Kali</td><td>Down, then round again</td><td>Kali Yuga, 5,127 years in</td></tr>
+<tr class="p-fl"><td class="pt"><span class="sw-i p-fl"></span>Yugas, Yukteswar</td><td>The same four, 24,000 years</td><td>Down, then up</td><td>Rising Dvapara, since 1699</td></tr>
+<tr class="p-fl"><td class="pt"><span class="sw-i p-fl"></span>Kappas</td><td>Forming, lasting, dissolving, empty</td><td>Round, without beginning</td><td>A lasting phase of the fortunate eon</td></tr>
+<tr class="p-fl"><td class="pt"><span class="sw-i p-fl"></span>Shao Yong</td><td>Twelve hui of 10,800 years</td><td>Round, like a day</td><td>In the age of people, which began in the third hui</td></tr>
+<tr class="p-te"><td class="pt"><span class="sw-i p-te"></span>Hesiod</td><td>Gold, silver, bronze, heroes, iron</td><td>Down</td><td>Iron</td></tr>
+<tr class="p-te"><td class="pt"><span class="sw-i p-te"></span>Astrological ages</td><td>Twelve signs, backward</td><td>Round</td><td>Pisces into Aquarius</td></tr>
+<tr class="p-gi"><td class="pt"><span class="sw-i p-gi"></span>Daniel 2</td><td>A statue of gold, silver, bronze, and iron mixed with clay</td><td>Down, until God&rsquo;s kingdom breaks in</td><td>Before the stone, in most readings</td></tr>
+<tr class="p-gi"><td class="pt"><span class="sw-i p-gi"></span>Augustine</td><td>Six ages, like the days of creation</td><td>Forward, to a sabbath rest</td><td>The sixth, from Christ to the end</td></tr>
+<tr class="p-gi"><td class="pt"><span class="sw-i p-gi"></span>Sanhedrin 97a</td><td>Chaos, Torah, Messiah</td><td>Forward</td><td>Year 5787 of 6,000</td></tr>
+<tr class="p-me"><td class="pt"><span class="sw-i p-me"></span>The cosmos</td><td>Primordial, Stelliferous, Degenerate, Black Hole, Dark</td><td>Forward, running down</td><td>The Stelliferous, the age of stars</td></tr>
+</tbody></table></div>
+      <div class="together"><h3>Together</h3>
+        <p><b>Where they meet.</b> Hesiod&rsquo;s metals, Daniel&rsquo;s statue and the yugas all tell history as a falling away from a golden beginning, in nearly the same four or five steps. Physics has its own five ages, and they run down too: entropy only grows.</p>
+        <p><b>Where they differ.</b> The yugas, the kappas and the astrological ages come round again; Augustine&rsquo;s ages, the six thousand years and the Big Bang&rsquo;s run one way. Yukteswar and the Age of Aquarius are both modern turns toward hope: after the bottom, the climb.</p>
+      </div>
+    </section>
+
+    <section class="panel" id="time-now" role="tabpanel" hidden>
+      <h2 class="part">Where we stand</h2>
+      <p class="part-lede">The same moment, December 2026, by every clock.</p>
+      <div class="scroll"><table class=""><thead><tr><th></th><th>Count</th><th>Now</th></tr></thead><tbody>
+<tr class="p-fl"><td class="pt"><span class="sw-i p-fl"></span>Yugas</td><td>Kali Yuga, from 3102 BCE</td><td>5,127 years in, of 432,000</td></tr>
+<tr class="p-fl"><td class="pt"><span class="sw-i p-fl"></span>Yugas, in the kalpa</td><td>Brahma&rsquo;s 51st year, seventh Manu, 28th mahayuga</td><td>About 1.97 billion years into this day of Brahma</td></tr>
+<tr class="p-fl"><td class="pt"><span class="sw-i p-fl"></span>The Buddha</td><td>Buddhist Era, from the Buddha&rsquo;s passing</td><td>2569 or 2570, by different counts</td></tr>
+<tr class="p-fl"><td class="pt"><span class="sw-i p-fl"></span>China</td><td>Sixty-year cycle; Three Yuan</td><td>Bing Wu, the Fire Horse; Period 9, 2024&ndash;2043</td></tr>
+<tr class="p-te"><td class="pt"><span class="sw-i p-te"></span>Astrology</td><td>Astrological ages</td><td>The cusp of Pisces and Aquarius</td></tr>
+<tr class="p-gi"><td class="pt"><span class="sw-i p-gi"></span>Torah</td><td>Years from creation</td><td>5787</td></tr>
+<tr class="p-gi"><td class="pt"><span class="sw-i p-gi"></span>Christianity</td><td>Anno Domini</td><td>2026</td></tr>
+<tr class="p-gi"><td class="pt"><span class="sw-i p-gi"></span>Islam</td><td>Years from the Hijra</td><td>1448</td></tr>
+<tr class="p-me"><td class="pt"><span class="sw-i p-me"></span>Earth</td><td>Since the end of the last ice age</td><td>About 11,700 years: the Holocene</td></tr>
+<tr class="p-me"><td class="pt"><span class="sw-i p-me"></span>Cosmos</td><td>Since the Big Bang</td><td>13.787 billion years, early in the age of stars</td></tr>
+</tbody></table></div>
+      <div class="together"><h3>Together</h3>
+        <p><b>Where they meet.</b> Every pillar keeps its own count, and each puts us somewhere late: late in Kali, at the end of an age, near the end of the six thousand years.</p>
+        <p><b>Where they differ.</b> By the measured clock we are early: the universe is a hundredth of a percent of the way through its age of stars, and the Sun has five billion years left.</p>
+      </div>
+    </section>
+
+    <section class="panel" id="time-echoes" role="tabpanel" hidden>
+      <h2 class="part">Numbers that echo</h2>
+      <p class="part-lede">Some of the same numbers turn up in places that never met. Some of the echoes are real, and some come from counting the same way.</p>
+      <div class="cards four">
+        <section class="section pc p-fl"><span class="pl">Flowing</span><h3>432,000</h3><span class="who">India, Babylon, the North</span>
+          <p>The years of the Kali Yuga. The Babylonian priest Berossus gave 432,000 years to the ten kings before the Flood, and the Norse <em>Gr&iacute;mnism&aacute;l</em> gives Valhalla 540 doors, each wide enough for 800 warriors: 432,000.</p></section>
+        <section class="section pc p-te"><span class="pl">Tempered</span><h3>72 and 25,920</h3><span class="who">Precession</span>
+          <p>The equinox moves one degree in about 72 years, and 72 &times; 360 = 25,920, the traditional Great Year. Six thousand of those 72-year steps make 432,000.</p></section>
+        <section class="section pc p-gi"><span class="pl">Given</span><h3>4.32 billion</h3><span class="who">A day of Brahma</span>
+          <p>One kalpa, 4.32 billion years. The Earth is 4.54 billion years old. A day and night of Brahma, 8.64 billion years, is about two thirds of the age of the universe.</p></section>
+        <section class="section pc p-me"><span class="pl">Measured</span><h3>311 trillion</h3><span class="who">The life of Brahma</span>
+          <p>Brahma lives 311 trillion years, and the cycle begins again. Physics expects stars to go on forming for up to 100 trillion years, and then the lights go out.</p></section>
+      </div>
+      <blockquote class="zq"><p>The Hindu religion is the only one of the world&rsquo;s great faiths dedicated to the idea that the cosmos itself undergoes an immense and indeed an infinite number of deaths and rebirths. It is the only religion in which the time scales correspond [&hellip;] to those of modern scientific cosmology.</p><cite>Carl Sagan, Cosmos, 1980</cite></blockquote>
+      <div class="together"><h3>Together</h3>
+        <p><b>Where they meet.</b> Ancient astronomy counted in sixties, as Babylon taught it: 60, 360, 3,600, and their multiples by twelve. So the same numbers come up wherever its sky-reckoning travelled, from Mesopotamia to Greece and India. Precession itself is real, and the old sky-watchers saw it.</p>
+        <p><b>Where they differ.</b> The closeness of a kalpa to the age of the Earth is a coincidence: the kalpa was built from 432,000 by tens and thousands, not measured. But the idea behind it, that the cosmos is vast and old, was reached in India two thousand years before science measured it. Modern cosmology has even revived the Stoic idea of a cycle of fire: the &ldquo;ekpyrotic&rdquo; universe, and Roger Penrose&rsquo;s cosmos of endless aeons.</p>
+      </div>
+    </section>
+
+  </section>
+
+  <section class="fw-extra" id="sources" hidden>
     <h2 class="part">Sources</h2>
     <ul class="refs">
-      <li><a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7719906/" target="_blank" rel="noopener">WHO guidelines on physical activity</a>
-          <span>2020.</span></li>
-      <li><a href="https://www.nccih.nih.gov/health/yoga-effectiveness-and-safety" target="_blank" rel="noopener">Yoga: Effectiveness and Safety</a>
-          <span>NCCIH.</span></li>
-      <li><a href="https://www.nccih.nih.gov/health/qigong-what-you-need-to-know" target="_blank" rel="noopener">Qigong: What You Need To Know</a>
-          <span>NCCIH.</span></li>
-      <li><a href="https://en.wikipedia.org/wiki/Mediterranean_diet" target="_blank" rel="noopener">Mediterranean diet</a>
-          <span>The pattern and the research.</span></li>
-      <li><a href="https://en.wikipedia.org/wiki/Chinese_food_therapy" target="_blank" rel="noopener">Chinese food therapy</a>
-          <span>Season and moderation.</span></li>
-      <li><a href="https://en.wikipedia.org/wiki/Ayurveda" target="_blank" rel="noopener">Ayurveda</a>
-          <span>Diet and constitution.</span></li>
-      <li><a href="https://en.wikipedia.org/wiki/Circadian_rhythm" target="_blank" rel="noopener">Circadian rhythm</a>
-          <span>The body&rsquo;s clocks and their cues.</span></li>
-      <li><a href="https://en.wikipedia.org/wiki/Dinacharya" target="_blank" rel="noopener">Dinacharya</a>
-          <span>The daily routine.</span></li>
-      <li><a href="https://en.wikipedia.org/wiki/Yangsheng_(Daoism)" target="_blank" rel="noopener">Yangsheng</a>
-          <span>Nourishing life.</span></li>
-      <li><a href="https://en.wikipedia.org/wiki/Ashtanga_(eight_limbs_of_yoga)" target="_blank" rel="noopener">The eight limbs</a>
-          <span>From the outer to the inner.</span></li>
-      <li><a href="https://en.wikipedia.org/wiki/Three_Treasures_(traditional_Chinese_medicine)" target="_blank" rel="noopener">The three treasures</a>
-          <span>Jing, qi and shen.</span></li>
-      <li><a href="https://en.wikipedia.org/wiki/Interoception" target="_blank" rel="noopener">Interoception</a>
-          <span>Sensing the body from within.</span></li>
+      <li><a href="https://en.wikipedia.org/wiki/Classical_element" target="_blank" rel="noopener">Classical element</a>
+          <span>The elements across cultures.</span></li>
+      <li><a href="https://en.wikipedia.org/wiki/Mah%C4%81bh%C5%ABta" target="_blank" rel="noopener">Mahabhuta</a>
+          <span>The great elements, in Hindu and Buddhist thought.</span></li>
+      <li><a href="https://en.wikipedia.org/wiki/Wuxing_(Chinese_philosophy)" target="_blank" rel="noopener">Wuxing</a>
+          <span>The five phases.</span></li>
+      <li><a href="https://en.wikipedia.org/wiki/Sefer_Yetzirah" target="_blank" rel="noopener">Sefer Yetzirah</a>
+          <span>The three mothers: air, water and fire.</span></li>
+      <li><a href="https://en.wikipedia.org/wiki/Four_temperaments" target="_blank" rel="noopener">The four temperaments</a>
+          <span>Elements, humors and character.</span></li>
+      <li><a href="https://en.wikipedia.org/wiki/Nadi_(yoga)" target="_blank" rel="noopener">Nadi</a>
+          <span>The channels, and their numbers.</span></li>
+      <li><a href="https://en.wikipedia.org/wiki/Dantian" target="_blank" rel="noopener">Dantian</a>
+          <span>The three fields of elixir.</span></li>
+      <li><a href="https://en.wikipedia.org/wiki/Enteric_nervous_system" target="_blank" rel="noopener">Enteric nervous system</a>
+          <span>The gut&rsquo;s own nerves.</span></li>
+      <li><a href="https://en.wikipedia.org/wiki/Pneuma" target="_blank" rel="noopener">Pneuma</a>
+          <span>Breath and spirit in Greek thought.</span></li>
+      <li><a href="https://en.wikipedia.org/wiki/Ruach" target="_blank" rel="noopener">Ruach</a>
+          <span>Breath and spirit in the Hebrew Bible.</span></li>
+      <li><a href="https://en.wikipedia.org/wiki/Mohism" target="_blank" rel="noopener">Mohism</a>
+          <span>Mozi&rsquo;s impartial care.</span></li>
+      <li><a href="https://en.wikipedia.org/wiki/Hierocles_(Stoic)" target="_blank" rel="noopener">Hierocles</a>
+          <span>The circles of care.</span></li>
+      <li><a href="https://en.wikipedia.org/wiki/Homo_sum,_humani_nihil_a_me_alienum_puto" target="_blank" rel="noopener">Homo sum</a>
+          <span>Terence, 163 BCE.</span></li>
+      <li><a href="https://en.wikipedia.org/wiki/Altruism" target="_blank" rel="noopener">Altruism</a>
+          <span>Comte&rsquo;s word, and biology&rsquo;s explanations.</span></li>
+      <li><a href="https://www.un.org/en/about-us/universal-declaration-of-human-rights" target="_blank" rel="noopener">Universal Declaration of Human Rights</a>
+          <span>United Nations, 1948. Article 1.</span></li>
+      <li><a href="https://www.sefaria.org/Sanhedrin.97a" target="_blank" rel="noopener">Sanhedrin 97a</a>
+          <span>The Talmud on the six thousand years, on Sefaria.</span></li>
+      <li><a href="https://quran.com/55/7-9" target="_blank" rel="noopener">Quran 55:7&ndash;9</a>
+          <span>The balance.</span></li>
+      <li><a href="https://quran.com/49/10" target="_blank" rel="noopener">Quran 49:10</a>
+          <span>&ldquo;The believers are but brothers.&rdquo;</span></li>
+      <li><a href="https://suttacentral.net/sn15.5/en/sujato" target="_blank" rel="noopener">The Mountain (SN 15.5)</a>
+          <span>How long an eon is, tr. Bhikkhu Sujato.</span></li>
+      <li><a href="https://en.wikipedia.org/wiki/Yuga_cycle" target="_blank" rel="noopener">Yuga cycle</a>
+          <span>The traditional numbers, and Yukteswar&rsquo;s.</span></li>
+      <li><a href="https://en.wikipedia.org/wiki/Kali_Yuga" target="_blank" rel="noopener">Kali Yuga</a>
+          <span>Its start in 3102 BCE, and its length.</span></li>
+      <li><a href="https://en.wikipedia.org/wiki/Hindu_units_of_time" target="_blank" rel="noopener">Hindu units of time</a>
+          <span>Kalpas, manvantaras, and where we stand in Brahma&rsquo;s life.</span></li>
+      <li><a href="https://en.wikipedia.org/wiki/Great_year" target="_blank" rel="noopener">Great year</a>
+          <span>Precession, and the older Great Year.</span></li>
+      <li><a href="https://en.wikipedia.org/wiki/Great_conjunction" target="_blank" rel="noopener">Great conjunction</a>
+          <span>The 20, 240 and 960-year cycles.</span></li>
+      <li><a href="https://en.wikipedia.org/wiki/Mujaddid" target="_blank" rel="noopener">Mujaddid</a>
+          <span>The renewer of each century.</span></li>
+      <li><a href="https://en.wikipedia.org/wiki/Daniel_2" target="_blank" rel="noopener">Daniel 2</a>
+          <span>The statue of four metals.</span></li>
+      <li><a href="https://en.wikipedia.org/wiki/Berossus" target="_blank" rel="noopener">Berossus</a>
+          <span>432,000 years of kings before the Flood.</span></li>
+      <li><a href="https://en.wikipedia.org/wiki/Milankovitch_cycles" target="_blank" rel="noopener">Milankovitch cycles</a>
+          <span>The earth&rsquo;s orbit and the ice ages.</span></li>
+      <li><a href="https://en.wikipedia.org/wiki/Galactic_year" target="_blank" rel="noopener">Galactic year</a>
+          <span>The Sun&rsquo;s orbit around the Milky Way.</span></li>
+      <li><a href="https://doi.org/10.1051/0004-6361/201833910" target="_blank" rel="noopener">Planck 2018 results. VI. Cosmological parameters</a>
+          <span>Planck Collaboration, <em>Astronomy &amp; Astrophysics</em>, 2020. The age of the universe.</span></li>
+      <li><a href="https://doi.org/10.1103/RevModPhys.69.337" target="_blank" rel="noopener">A dying universe</a>
+          <span>Fred Adams and Gregory Laughlin, <em>Reviews of Modern Physics</em>, 1997. The ages of the cosmos to come.</span></li>
+      <li><a href="https://doi.org/10.1126/science.194.4270.1121" target="_blank" rel="noopener">Variations in the Earth&rsquo;s orbit: pacemaker of the ice ages</a>
+          <span>Hays, Imbrie and Shackleton, <em>Science</em>, 1976.</span></li>
+      <li><a href="https://en.wikipedia.org/wiki/Ekpyrotic_universe" target="_blank" rel="noopener">Ekpyrotic universe</a>
+          <span>A modern cosmos named for the Stoic fire.</span></li>
+      <li><a href="https://en.wikipedia.org/wiki/Conformal_cyclic_cosmology" target="_blank" rel="noopener">Conformal cyclic cosmology</a>
+          <span>Roger Penrose&rsquo;s endless aeons.</span></li>
     </ul>
-    <h3 class="sub">Further reading</h3>
+  </section>
+
+  <section class="fw-extra" id="further-reading" hidden>
+    <h2 class="part">Further reading</h2>
     <ul class="refs">
-      <li><a href="https://en.wikipedia.org/wiki/Shigehisa_Kuriyama" target="_blank" rel="noopener"><em>The Expressiveness of the Body</em></a>
-          <span>Shigehisa Kuriyama. Greek and Chinese medicine compared.</span></li>
-      <li><a href="https://en.wikipedia.org/wiki/Yasuo_Yuasa" target="_blank" rel="noopener"><em>The Body: Toward an Eastern Mind-Body Theory</em></a>
-          <span>Yasuo Yuasa.</span></li>
-      <li><a href="https://en.wikipedia.org/wiki/Embodied_cognition" target="_blank" rel="noopener"><em>The Embodied Mind</em></a>
-          <span>Francisco Varela, Evan Thompson and Eleanor Rosch.</span></li>
-      <li><a href="https://en.wikipedia.org/wiki/Satchidananda_Panda" target="_blank" rel="noopener"><em>The Circadian Code</em></a>
-          <span>Satchin Panda.</span></li>
-      <li><a href="https://en.wikipedia.org/wiki/Somaesthetics" target="_blank" rel="noopener">Somaesthetics</a>
-          <span>Richard Shusterman&rsquo;s field, joining philosophy and body practice.</span></li>
+      <li><a href="https://openlibrary.org/search?q=The+Expressiveness+of+the+Body+Kuriyama" target="_blank" rel="noopener"><em>The Expressiveness of the Body</em></a>
+          <span>Shigehisa Kuriyama, 1999. Greek and Chinese medicine compared.</span></li>
+      <li><a href="https://openlibrary.org/search?q=Myths+to+Live+By+Campbell" target="_blank" rel="noopener"><em>Myths to Live By</em></a>
+          <span>Joseph Campbell, 1972. Where he set out the 432,000 echoes.</span></li>
+      <li><a href="https://openlibrary.org/search?q=Hamlet%27s+Mill" target="_blank" rel="noopener"><em>Hamlet&rsquo;s Mill</em></a>
+          <span>Giorgio de Santillana and Hertha von Dechend, 1969. Precession in myth; a bold and much-disputed book.</span></li>
+      <li><a href="https://openlibrary.org/search?q=The+Holy+Science+Yukteswar" target="_blank" rel="noopener"><em>The Holy Science</em></a>
+          <span>Sri Yukteswar, 1894. The 24,000-year yugas.</span></li>
+      <li><a href="https://openlibrary.org/search?q=The+Five+Ages+of+the+Universe" target="_blank" rel="noopener"><em>The Five Ages of the Universe</em></a>
+          <span>Fred Adams and Greg Laughlin, 1999. Physics&rsquo; own ages.</span></li>
+      <li><a href="https://openlibrary.org/search?q=Cosmos+Sagan" target="_blank" rel="noopener"><em>Cosmos</em></a>
+          <span>Carl Sagan, 1980.</span></li>
+      <li><a href="https://openlibrary.org/search?q=Philosophy+as+a+Way+of+Life+Hadot" target="_blank" rel="noopener"><em>Philosophy as a Way of Life</em></a>
+          <span>Pierre Hadot. The ancient schools as spiritual exercises.</span></li>
+      <li><a href="https://openlibrary.org/search?q=The+Embodied+Mind+Varela" target="_blank" rel="noopener"><em>The Embodied Mind</em></a>
+          <span>Francisco Varela, Evan Thompson and Eleanor Rosch, 1991.</span></li>
     </ul>
   </section>
   <p class="note">This is educational material, not medical advice. Talk to a qualified practitioner before making changes to your health.</p>
 </main>
 <footer class="wrap"><a href="../index.html" aria-label="Back to home">&larr; <svg class="sun-mark" viewBox="0 0 20 20" width="1em" height="1em" aria-hidden="true" style="width:2.2em;height:2.2em;vertical-align:-.75em;overflow:visible"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="10" cy="10" r="2.6" fill="currentColor"/></svg></a></footer>
-<script src="body/tabs.js"></script>
+<script src="body/fw-tabs.js?v=5"></script>
+<script>
+/* the time charts: a tip for whatever row, age or marker is under the pointer or focused */
+(() => {
+  const tip = document.createElement('div'); tip.className = 'ttip'; tip.hidden = true; document.body.appendChild(tip);
+  const show = (el, x, y) => {
+    tip.textContent = el.dataset.tip; tip.hidden = false;
+    const w = tip.offsetWidth, h = tip.offsetHeight;
+    tip.style.left = Math.max(8, Math.min(innerWidth - w - 8, x - w / 2)) + 'px';
+    tip.style.top = (y - h - 14 < 60 ? y + 18 : y - h - 14) + 'px';
+  };
+  document.querySelectorAll('.tfig [data-tip]').forEach(el => {
+    el.addEventListener('pointermove', ev => show(el, ev.clientX, ev.clientY));
+    el.addEventListener('pointerleave', () => { tip.hidden = true; });
+    el.addEventListener('focus', () => { const r = el.getBoundingClientRect(); show(el, r.left + r.width / 2, r.top); });
+    el.addEventListener('blur', () => { tip.hidden = true; });
+  });
+  addEventListener('scroll', () => { tip.hidden = true; }, {passive: true});
+})();
+</script>
 </body>
 </html>
