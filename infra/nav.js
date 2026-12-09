@@ -18,7 +18,7 @@
       {name: 'Mind', href: 'self-work/mind.html', button: ['Mapping the Mind', 'self-work/mapping-the-mind.html'], items: [['Psychology', 'self-work/psychology.html'], ['Symbolism', 'self-work/symbolism.html'], ['Astrology', 'self-work/astrology.html'],
         ['Syntheses', 'self-work/syntheses.html']]},
       {name: 'Body', href: 'self-work/body.html', button: ['Feeling the Body', 'self-work/feeling-the-body.html'], items: [['Flowing Body', 'self-work/flowing-body.html'], ['Tempered Body', 'self-work/tempered-body.html'], ['Given Body', 'self-work/given-body.html'], ['Measured Body', 'self-work/measured-body.html']]},
-      {name: 'Path', href: 'self-work/path.html', button: ['Charting The Path', 'self-work/charting-the-path.html'], items: [['Breath', 'self-work/breath.html'], ['Retreat', 'self-work/retreat.html'], ['Service', 'self-work/service.html']]}
+      {name: 'Path', href: 'self-work/path.html', button: ['Charting The Path', 'self-work/charting-the-path.html'], items: [['Meditation', 'self-work/meditation.html'], ['Retreat', 'self-work/retreat.html'], ['Service', 'self-work/service.html']]}
     ]},
     {name: 'Ground Work', href: 'ground-work/index.html', accent: '#7c9a6a', wide: ['System Design', 'ground-work/system-design.html'], groups: [
       {name: 'Energy', href: 'ground-work/energy.html', items: [['Power generation', 'ground-work/power-generation.html'], ['Energy storage', 'ground-work/energy-storage.html'], ['Heat', 'ground-work/heat.html']]},
