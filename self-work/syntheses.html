@@ -192,10 +192,14 @@
   :is(#perennial,#golden-dawn,#human-design,#gene-keys) .tbl td.num{font-variant-numeric:tabular-nums}
   :is(#perennial,#golden-dawn,#human-design,#gene-keys) h3.sub{font-family:var(--serif);font-weight:500;color:var(--accent);text-align:center;font-size:1.6rem;margin:56px 0 24px}
   :is(#perennial,#golden-dawn,#human-design,#gene-keys) .cards .section a{color:var(--accent)}
-  /* the line of systems in two groups, each with its label */
+  /* Symbolic or Commentary chosen first, as a row like Ayurveda's; the systems of the one chosen show beneath it */
   .fw-line .fw-mid{flex-direction:column;align-items:center}
-  .fw-group{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline}
-  .fw-glabel{font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;opacity:.5;margin:0 10px 0 0}
+  .grp-pick{display:flex;justify-content:center;gap:0 clamp(18px,5vw,44px);width:100%;border-bottom:1px solid var(--hair);margin:0 0 2px}
+  .fw-tabs .grp-pick button{transition:none;font-family:var(--serif);font-size:clamp(1.05rem,2.4vw,1.3rem);letter-spacing:.02em;padding:4px 4px 10px;margin-bottom:-1px}
+  .fw-tabs .grp-pick button[aria-pressed="true"]{opacity:1;color:var(--accent);border-bottom-color:var(--accent)}
+  .fw-group{display:flex;flex-wrap:wrap;justify-content:center}
+  .fw-group[hidden]{display:none}
+  .fw-group button{font-size:.92em}
 </style>
 </head>
 <body class="self">
@@ -209,12 +213,16 @@
   <div class="fw-tabs fw-line fw-below" aria-label="Syntheses">
     <button type="button" class="fw-side" data-extra="sources" aria-pressed="false">Sources</button>
     <div class="fw-mid" role="tablist" aria-label="Syntheses">
-      <div class="fw-group"><span class="fw-glabel">Symbolic</span>
+      <div class="grp-pick" role="group" aria-label="Symbolic or Commentary">
+        <button type="button" data-grp="symbolic" aria-pressed="true">Symbolic</button>
+        <button type="button" data-grp="commentary" aria-pressed="false">Commentary</button>
+      </div>
+      <div class="fw-group" data-group="symbolic">
         <button type="button" role="tab" data-fw="golden-dawn" aria-controls="golden-dawn">Golden Dawn</button>
         <button type="button" role="tab" data-fw="human-design" aria-controls="human-design">Human Design</button>
         <button type="button" role="tab" data-fw="gene-keys" aria-controls="gene-keys">Gene Keys</button>
       </div>
-      <div class="fw-group"><span class="fw-glabel">Commentary</span>
+      <div class="fw-group" data-group="commentary" hidden>
         <button type="button" role="tab" data-fw="perennial" aria-controls="perennial">Perennial Philosophy</button>
         <button type="button" role="tab" data-fw="leibniz" aria-controls="leibniz">Leibniz</button>
         <button type="button" role="tab" data-fw="blavatsky" aria-controls="blavatsky">Blavatsky</button>
@@ -2319,6 +2327,29 @@
       <span class="gates">Gates ${c.gates.slice().sort((a, b) => a - b).join(', ')}</span></section>`).join('');
   document.getElementById('channelRows').innerHTML = H.CHANNELS.map(([a, b]) =>
     `<tr><td class="num">${a}&ndash;${b}</td><td>${H.CENTERS[H.CENTER_OF[a]].name} &ndash; ${H.CENTERS[H.CENTER_OF[b]].name}</td></tr>`).join('');
+})();
+</script>
+<script>
+/* Symbolic or Commentary: choosing one shows its systems and opens the first; opening a system any other way (a link, the address) chooses its group */
+(() => {
+  const picks = [...document.querySelectorAll('[data-grp]')], groups = [...document.querySelectorAll('.fw-group')];
+  const set = g => {
+    picks.forEach(b => b.setAttribute('aria-pressed', b.dataset.grp === g));
+    groups.forEach(d => { d.hidden = d.dataset.group !== g; });
+  };
+  picks.forEach(b => b.addEventListener('click', () => {
+    set(b.dataset.grp);
+    const first = document.querySelector('.fw-group[data-group="' + b.dataset.grp + '"] [role="tab"]');
+    if (first) first.click();
+  }));
+  // choose the group from the address before anything is drawn, so the wrong one never flashes
+  const target = document.getElementById(decodeURIComponent(location.hash.slice(1))), fw = target && target.closest('.fw');
+  const first = fw && document.querySelector('.fw-group [data-fw="' + fw.id + '"]');
+  if (first) set(first.closest('.fw-group').dataset.group);
+  document.addEventListener('fw:show', e => {
+    const tab = document.querySelector('.fw-group [data-fw="' + e.detail.fw + '"]');
+    if (tab) set(tab.closest('.fw-group').dataset.group);
+  });
 })();
 </script>
 <script src="body/fw-tabs.js?v=5"></script>
