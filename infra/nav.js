@@ -15,8 +15,8 @@
 
   var NAV = [
     {name: 'Self Work', href: 'self-work/index.html', accent: '#d1a24e', groups: [
-      {name: 'Mind', href: 'self-work/mind.html', button: ['Mapping the Mind', 'self-work/mapping-the-mind.html'], items: [['Astrology', 'self-work/astrology.html'], ['Psychology', 'self-work/psychology.html'],
-        ['Syntheses'], ['Symbolic', 'self-work/symbolism.html', 1], ['Commentary', 'self-work/commentaries.html', 1]]},
+      {name: 'Mind', href: 'self-work/mind.html', button: ['Mapping the Mind', 'self-work/mapping-the-mind.html'], items: [['Astrology', 'self-work/astrology.html'], ['Symbolism', 'self-work/symbolism.html'], ['Psychology', 'self-work/psychology.html'],
+        ['Syntheses', 'self-work/syntheses.html'], ['Commentaries', 'self-work/commentaries.html']]},
       {name: 'Body', href: 'self-work/body.html', button: ['Feeling the Body', 'self-work/feeling-the-body.html'], items: [['Flowing Body', 'self-work/flowing-body.html'], ['Tempered Body', 'self-work/tempered-body.html'], ['Given Body', 'self-work/given-body.html'], ['Measured Body', 'self-work/measured-body.html']]},
       {name: 'Path', href: 'self-work/path.html', button: ['Charting The Path', 'self-work/charting-the-path.html'], items: [['Breath', 'self-work/breath.html'], ['Retreat', 'self-work/retreat.html'], ['Service', 'self-work/service.html']]}
     ]},
@@ -75,8 +75,6 @@
 .sn-group.sn-wide .sn-btn,.sn-sheet .sn-group.sn-wide a.sn-btn,.sn-sheet .sn-group.sn-wide a.sn-btn:hover{display:block;width:100%;margin:0;padding:12px 10px;text-align:center;font-size:1.1rem}\
 .sn-group ul{list-style:none;margin:0;padding:0}\
 .sn-group li{margin:0 0 6px}\
-.sn-group li.sn-label{margin:10px 0 6px;font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;opacity:.55}\
-.sn-group li.sn-in{padding-left:12px}\
 .sn-group li a,.sn-all{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;font-size:1rem;opacity:.85;transition:opacity .2s,color .2s}\
 .sn-group li a:hover,.sn-group li a[aria-current]{opacity:1;color:var(--acc)}\
 .sn-all{grid-column:1/-1;font-family:inherit;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--acc);\
@@ -108,9 +106,7 @@ body.has-nav:not(.nav-home){padding-top:56px}\
   function groupHTML(g, acc) {
     return '<div class="sn-group"><h3><a href="' + url(g.href) + '"' + (isHere(g.href) ? ' aria-current="page"' : '') + '>' + esc(g.name) + '</a></h3>' +
       '<ul>' +
-      g.items.map(function (it) {                        // [name] alone is a label over the items after it; a third value of 1 sets an item under it
-        if (!it[1]) return '<li class="sn-label">' + esc(it[0]) + '</li>';
-        return '<li' + (it[2] ? ' class="sn-in"' : '') + '><a href="' + url(it[1]) + '"' + (isHere(it[1]) ? ' aria-current="page"' : '') + '>' + esc(it[0]) + '</a></li>'; }).join('') +
+      g.items.map(function (it) { return '<li><a href="' + url(it[1]) + '"' + (isHere(it[1]) ? ' aria-current="page"' : '') + '>' + esc(it[0]) + '</a></li>'; }).join('') +
       '</ul>' +
       (g.button ? '<a class="sn-btn" href="' + url(g.button[1]) + '"' + (isHere(g.button[1]) ? ' aria-current="page"' : '') + '>' + esc(g.button[0]) + '</a>' : '') + '</div>';
   }
