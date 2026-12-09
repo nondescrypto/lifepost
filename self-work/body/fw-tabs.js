@@ -1,4 +1,4 @@
-/* Two levels of tabs (Eastern and Western Worlds, astrology fundamentals, the Enneagram,
+/* Two levels of tabs (The Flowing and Tempered Body pages, astrology fundamentals, the Enneagram,
    Syntheses): the systems across the top (.fw-tabs), and each one's own tabs
    beneath, shown once it is chosen. #prana opens a system; #prana-ayurveda one of
    its tabs; a link to anything inside a tab opens both and goes there. Each system

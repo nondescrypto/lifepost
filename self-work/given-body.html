@@ -1,0 +1,1470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Given Body</title>
+<link rel="stylesheet" href="../infra/subpage.css?v=6">
+<link rel="stylesheet" href="body/body.css?v=2">
+<link rel="stylesheet" href="body/fw.css?v=10">
+<script src="../infra/nav.js?v=67" defer></script>
+<style>
+  .zq{margin:18px auto 22px;max-width:640px;padding:4px 0 4px 18px;border-left:2px solid var(--accent)}
+  .zq p{margin:0;font-family:var(--serif);font-size:1.15rem;line-height:1.55}
+  .zq cite{display:block;margin-top:8px;font-family:var(--sans);font-style:normal;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;opacity:.6}
+  .qfig{max-width:560px;margin:10px auto 28px}.qfig.wide{max-width:820px}.qfig svg{display:block;width:100%}
+  .qfig figcaption{font-size:.85rem;opacity:.7;text-align:center;margin-top:10px}
+  .qfig text{font-family:var(--serif)}
+  .qfig .nd{fill:var(--panel);stroke:var(--accent);stroke-width:1.4}.qfig .nd.em{stroke-dasharray:4 4}
+  .qfig .cj{fill:var(--accent);font-size:32px;text-anchor:middle}.qfig .cj.sm{font-size:28px}
+  .qfig .nm{fill:var(--accent);font-size:15px;text-anchor:middle}.qfig .nm.sm2{font-size:13px}
+  .qfig .sb{fill:var(--paper);font-family:var(--sans);font-size:11px;text-anchor:middle;opacity:.7}.qfig .it{font-style:italic}
+  .qfig .st{text-anchor:start}.qfig .en{text-anchor:end}
+  .qfig .ar{fill:none;stroke:var(--accent);stroke-width:1.3}
+  .qfig .ret,.qfig .flow{fill:none;stroke:var(--accent);stroke-width:1.2;stroke-dasharray:2 5;stroke-linecap:round}
+  .qfig marker path{fill:var(--accent)}.qfig .yang{fill:var(--accent)}.qfig .yin{fill:var(--panel)}
+  .qfig .yl{stroke:var(--accent);stroke-width:4}.qfig .dot{fill:var(--accent)}.qfig .dot.sm{opacity:.7}
+  .qfig .ring{fill:none;stroke:var(--paper);opacity:.12}.qfig .ke{fill:none;stroke:var(--accent);stroke-width:1;stroke-dasharray:4 4;opacity:.75}
+  .qfig .ring2{fill:none;stroke:var(--accent);stroke-width:1.2}.qfig .tick{stroke:var(--accent);stroke-width:1;opacity:.5}
+  .qfig .ln{stroke:var(--paper);opacity:.35}
+  .qfig .fig{fill:none;stroke:var(--paper);stroke-width:1.4;opacity:.85;stroke-linejoin:round}.qfig .fig.arm{fill:var(--panel)}
+  .qfig .du{fill:none;stroke:var(--accent);stroke-width:1.6}.qfig .ren{fill:none;stroke:var(--accent);stroke-width:1.6;stroke-dasharray:5 4}
+  .qfig .df{fill:var(--accent);fill-opacity:.35;stroke:var(--accent);stroke-width:1.2}
+  .qfig .lead{fill:none;stroke:var(--paper);stroke-width:.8;opacity:.5}.qfig .step{fill:none;stroke:var(--accent);stroke-width:1.4}
+  .part-lede.prana-line{text-align:center;margin-left:auto;margin-right:auto}
+  sup.ct{color:var(--accent);font-weight:700;padding-left:1px}
+  .credit{max-width:62ch;margin:0 auto 22px;padding:14px 18px;border:1px solid var(--accent);font-family:var(--serif);text-align:center;line-height:1.55}   /* the Ayurveda credit, set apart */
+  table .dim{opacity:.65}
+  .wfig .nm{font-size:16px}.wfig .nm.big{font-size:19px}.wfig .sb{font-size:12.5px;opacity:.8}
+  .wfig .br{fill:none;stroke:var(--accent);stroke-width:1.4;opacity:.8}
+  .wfig .ar.dash{stroke-dasharray:4 4;opacity:.6}
+  .wfig .gl{fill:var(--paper);font-size:18px;font-style:italic;text-anchor:middle}.wfig .gl.st{text-anchor:start}
+  .wfig .blk{fill:var(--panel);stroke:var(--accent);stroke-width:1.4}.wfig .blk.h0{fill:var(--panel)}.wfig .blk.h1{fill:#1a1813}
+  .wfig .blk.h2{fill:#2a2418}.wfig .blk.h3{fill:#4a3c24}.wfig .blk.h4{fill:#7a6232}
+  .wfig .opp{stroke:var(--paper);stroke-dasharray:4 6;opacity:.35}
+  .wfig .hubw{fill:var(--panel);stroke:var(--accent);stroke-width:1.2}
+  .wfig .qbox{fill:var(--black,#0a0a0b);stroke:var(--accent);stroke-width:1.2}
+  .wfig .zone{stroke:none;opacity:.5}.wfig .z1{fill:#7a6232}.wfig .z2{fill:#4a3c24}.wfig .z3{fill:#2a2418}
+  .wfig .cut{stroke:var(--accent);stroke-width:1.2;stroke-dasharray:5 4}
+  .wfig .sun{fill:var(--accent)}
+  .wfig .xtr{fill:var(--panel);stroke:var(--paper);stroke-width:1.2;opacity:.6}
+  .wfig .room{stroke:var(--accent);stroke-width:1.3}.wfig .room.t0{fill:#16202a;stroke:#8fb3d0}.wfig .room.t1{fill:var(--panel)}
+  .wfig .room.t2{fill:#1a1813}.wfig .room.t3{fill:#3a2e1c}.wfig .room.t5{fill:#6a3e1e;stroke:#e0904c}
+  .wfig .spk{stroke:var(--accent);stroke-width:1.3}
+  .wfig .ring3{fill:var(--panel);stroke:var(--paper);stroke-width:1;stroke-opacity:.4}.wfig .core{fill:#2a2418;stroke:var(--accent);stroke-width:2}
+  .wfig .orb{fill:none;stroke:var(--accent);stroke-width:1;opacity:.5}.wfig .orb.sun{opacity:.9}.wfig .orb.out{stroke-width:3;opacity:1}
+  .wfig .earth{fill:#2a2418;stroke:var(--accent);stroke-width:1.4}.wfig .sunb{fill:#f2c76a}
+
+  .wfig .dome{fill:none;stroke:var(--accent);stroke-width:2.4}.wfig .sunarc{fill:none;stroke:var(--accent);stroke-width:1.1;stroke-dasharray:3 5;opacity:.75}
+  .wfig .earthd{fill:#2a2418;stroke:var(--accent);stroke-width:1.4}.wfig .mtn{fill:#4a3c24;stroke:var(--accent);stroke-width:1.4}
+  .wfig .ocean{fill:#16202a;stroke:#8fb3d0;stroke-width:1.2}.wfig .hades{fill:#141210;stroke:var(--paper);stroke-width:1;stroke-opacity:.45}
+  .wfig .tart{fill:#000;stroke:var(--accent);stroke-width:1.2;stroke-opacity:.6}.wfig .meas{stroke:var(--paper);stroke-width:1;stroke-dasharray:2 4;opacity:.5}
+  .wfig .grid{stroke:var(--paper);stroke-width:1;opacity:.12}.wfig .life{fill:var(--panel);stroke:var(--accent);stroke-width:1.2}.wfig .life.hi{fill:var(--accent)}
+  .people{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;max-width:900px;margin:20px auto 28px}
+  .person{border:1px solid var(--hair);padding:18px 18px 16px}
+  .person .mono{display:flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50%;border:1.5px solid var(--accent);color:var(--accent);font-family:var(--serif);font-size:1.3rem;margin-bottom:10px}
+  .person h3{margin:0;font-family:var(--serif);font-weight:500;color:var(--accent);font-size:1.25rem}
+  .person .when{display:block;font-family:var(--sans);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;opacity:.6;margin:4px 0 10px}
+  .person p{margin:0;line-height:1.55}
+  .wfig .day{fill:var(--black,#0a0a0b);font-size:15px;text-anchor:middle;font-weight:600}.wfig .day.dk{fill:var(--black,#0a0a0b)}.wfig .sabd{fill:#f2c76a}
+  .wfig .tpath{stroke:var(--accent);stroke-width:1.4;opacity:.55}.wfig .sef{fill:var(--panel);stroke:var(--accent);stroke-width:1.6}.wfig .sef.top{fill:#4a3c24}.wfig .sef.low{fill:#2a2418}
+  .wfig .nm.s14{font-size:14px}
+  .wfig .inf{fill:#2a2418;stroke:var(--accent);stroke-width:1.2}.wfig .void{fill:var(--black,#0a0a0b);stroke:var(--accent);stroke-width:1;stroke-dasharray:3 4}.wfig .void.mend{stroke-dasharray:none;fill:#1a1813}
+  .wfig .beam{stroke:#f2c76a;stroke-width:4;stroke-linecap:round}.wfig .vess{fill:var(--panel);stroke:#f2c76a;stroke-width:1.4}
+  .wfig .shard{fill:none;stroke:var(--paper);stroke-width:1.2;opacity:.7}.wfig .spark{fill:#f2c76a}.wfig .rise{stroke:#f2c76a;stroke-width:1;opacity:.8;fill:none}
+  .wfig .tablet{fill:#2a2418;stroke:var(--accent);stroke-width:1.6}.wfig .num{fill:var(--accent);font-size:17px;font-weight:600;text-anchor:middle}.wfig .num.st{text-anchor:start}
+  .wfig .edge{stroke:var(--accent);stroke-width:2.6}.wfig .lab{fill:var(--black,#0a0a0b);stroke:var(--accent);stroke-width:1}
+  .wfig .node{fill:var(--panel);stroke:var(--accent);stroke-width:2}.wfig .node.hi{fill:var(--accent)}.wfig .nm.dk{fill:var(--black,#0a0a0b)}
+  .wfig .choir{stroke:var(--accent);stroke-width:1.4}.wfig .c0{fill:#f2c76a}.wfig .c1{fill:#7a6232}.wfig .c2{fill:#2a2418}.wfig .gl.en{text-anchor:end}
+  .wfig .room0{fill:#141210;stroke:var(--accent);stroke-opacity:.5}.wfig .room1{fill:#1a1813;stroke:var(--accent);stroke-opacity:.55}.wfig .room2{fill:#221e15;stroke:var(--accent);stroke-opacity:.6}
+  .wfig .room3{fill:#2a2418;stroke:var(--accent);stroke-opacity:.7}.wfig .room4{fill:#3a2e1c;stroke:var(--accent);stroke-opacity:.8}.wfig .room5{fill:#4a3c24;stroke:var(--accent)}.wfig .room6{fill:#7a6232;stroke:var(--accent)}
+  .wfig .tree{fill:#4a3c24;stroke:var(--accent);stroke-width:1.4}.wfig .trunk{fill:none;stroke:var(--accent);stroke-width:3;stroke-linecap:round}
+  .wfig .leaf{fill:#4a3c24;stroke:var(--accent);stroke-width:1.2;fill-opacity:.92}.wfig .hl{fill:var(--paper);font-size:15px;text-anchor:end;opacity:.85}.wfig .hl.st{text-anchor:start}.wfig .hl.mid{text-anchor:middle}
+  .wfig .ascent{fill:none;stroke:var(--accent);stroke-width:1.8;stroke-dasharray:6 5}.wfig .cap{fill:var(--paper);font-size:15px;font-style:italic;text-anchor:middle;opacity:.8}
+  .wfig .heav{stroke:var(--accent);stroke-width:1.1}.wfig .heav.h0{fill:#141210}.wfig .heav.h1{fill:#1a1813}.wfig .heav.h2{fill:#221e15}.wfig .heav.h3{fill:#2a2418}.wfig .heav.h4{fill:#3a2e1c}.wfig .heav.h5{fill:#4a3c24}.wfig .heav.h6{fill:#5e4a28}
+  .wfig .earthb{stroke:var(--accent);stroke-width:2}
+  .wfig .roof{fill:#4a3c24;stroke:var(--accent);stroke-width:1.6}.wfig .pillar{fill:#2a2418;stroke:var(--accent);stroke-width:1.4}.wfig .baseln{stroke:var(--accent);stroke-width:3}
+  .wfig .nm.dk,.wfig .sb.dk{fill:var(--black,#0a0a0b);opacity:1}.wfig .halo{fill:none;stroke:var(--accent);stroke-width:1.4;opacity:.7}.wfig .tk{stroke:var(--accent);stroke-width:1;opacity:.6}.wfig .hz{stroke:var(--paper);stroke-width:1;opacity:.4}.wfig .sky{fill:none;stroke:var(--accent);stroke-width:1.2;stroke-dasharray:3 5;opacity:.7}
+</style>
+</head>
+<body class="self">
+<nav class="wrap crumbs" aria-label="Breadcrumb"><a href="../index.html" class="crumb-home" aria-label="Home"><svg class="sun-mark" viewBox="0 0 20 20" width="1em" height="1em" aria-hidden="true" style="width:2.2em;height:2.2em;vertical-align:-.75em;overflow:visible"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="10" cy="10" r="2.6" fill="currentColor"/></svg></a> <span>/</span> <a href="index.html">Self Work</a> <span>/</span> <a href="body.html">Body</a> <span>/</span> <span style="margin:0;opacity:.9">The Given Body</span></nav>
+<header class="wrap page-head">
+  <h1>The Given Body</h1>
+  <p class="lede">The body as made by God and held in trust. Three traditions that trace their faith to Abraham and his one God: Judaism, Christianity and Islam, each in its own words.</p>
+</header>
+<main class="wrap">
+  <div class="fw-tabs fw-line fw-below" aria-label="Frameworks">
+    <button type="button" class="fw-side" data-extra="sources" aria-pressed="false">Sources</button>
+    <div class="fw-mid" role="tablist" aria-label="Frameworks">
+      <button type="button" role="tab" data-fw="torah" aria-controls="torah">Torah <span>&ndash; Jewish</span></button>
+      <button type="button" role="tab" data-fw="agape" aria-controls="agape">Agape <span>&ndash; Christian</span></button>
+      <button type="button" role="tab" data-fw="tawhid" aria-controls="tawhid">Tawhid <span>&ndash; Islamic</span></button>
+    </div>
+    <button type="button" class="fw-side" data-extra="further-reading" aria-pressed="false">Readings</button>
+  </div>
+
+  <section class="fw" id="torah" role="tabpanel">
+    <p class="fw-lede">Judaism: one God, a covenant with a people, and a teaching for every part of life.</p>
+    <div class="tabs" role="tablist" aria-label="Jewish topics">
+      <button type="button" role="tab" data-view="torah-bereshit" aria-controls="torah-bereshit">Bereshit</button>
+      <button type="button" role="tab" data-view="torah-guf" aria-controls="torah-guf">Guf</button>
+      <button type="button" role="tab" data-view="torah-medicine" aria-controls="torah-medicine">Medicine</button>
+      <button type="button" role="tab" data-view="torah-kabbalah" aria-controls="torah-kabbalah">Kabbalah</button>
+      <button type="button" role="tab" data-view="torah-mitzvot" aria-controls="torah-mitzvot">Mitzvot</button>
+      <button type="button" role="tab" data-view="torah-zman" aria-controls="torah-zman">Zman</button>
+    </div>
+
+    <section class="panel" id="torah-bereshit" role="tabpanel">
+    <h2 class="part" id="torah-bereshit-what">Bereshit</h2>
+    <p class="part-lede">“In the beginning”: the first word of the Torah, and its Hebrew name for Genesis. The Hebrew Bible opens not with a war among gods but with one God, speaking a world into order.</p>
+    <blockquote class="zq"><p>In the beginning God created the heavens and the earth. The earth was formless and empty, darkness lay over the deep, and the breath of God hovered over the waters. And God said, Let there be light; and there was light.</p><cite>Genesis 1:1–3</cite></blockquote>
+    <p class="part-lede after">“Breath” here is <em>ruach</em>: breath, wind and spirit at once.</p>
+    <h2 class="part" id="torah-days">Six days and a seventh</h2>
+    <p class="part-lede">The days fall into two sets of three. First God forms the spaces, then fills them, each day of filling answering a day of forming. The seventh is rest.</p>
+    <figure class="qfig wfig wide">
+      <svg viewBox="0 0 860 420" role="img" aria-labelledby="aja-t">
+        <title id="aja-t">The six days of creation in Genesis as two matching columns. Forming: day one, light; day two, the sky dividing the waters; day three, dry land, seas and plants. Filling: day four, sun, moon and stars; day five, birds and sea creatures; day six, land animals and humans. Beneath both, the seventh day, the Sabbath, when God rests.</title>
+        <defs><marker id="ja-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
+        <text class="gl" x="215" y="26">Forming</text><text class="sb it" x="215" y="44">the spaces</text><text class="gl" x="645" y="26">Filling</text><text class="sb it" x="645" y="44">what lives in them</text>
+        <rect class="blk h1" x="70" y="64" width="290" height="72" rx="6"/>
+        <circle class="dot" cx="100" cy="100" r="15"/><text class="day" x="100" y="105">1</text>
+        <text class="nm st" x="128" y="96">Light</text><text class="sb st" x="128" y="114">day and night</text>
+        <rect class="blk h1" x="500" y="64" width="290" height="72" rx="6"/>
+        <circle class="dot" cx="530" cy="100" r="15"/><text class="day" x="530" y="105">4</text>
+        <text class="nm st" x="558" y="96">Sun, moon and stars</text><text class="sb st" x="558" y="114">to rule day and night</text>
+        <path class="ar" marker-end="url(#ja-a)" d="M368,100 L492,100"/>
+        <rect class="blk h1" x="70" y="156" width="290" height="72" rx="6"/>
+        <circle class="dot" cx="100" cy="192" r="15"/><text class="day" x="100" y="197">2</text>
+        <text class="nm st" x="128" y="188">The sky</text><text class="sb st" x="128" y="206">dividing the waters</text>
+        <rect class="blk h1" x="500" y="156" width="290" height="72" rx="6"/>
+        <circle class="dot" cx="530" cy="192" r="15"/><text class="day" x="530" y="197">5</text>
+        <text class="nm st" x="558" y="188">Birds and sea creatures</text><text class="sb st" x="558" y="206">to fill sky and sea</text>
+        <path class="ar" marker-end="url(#ja-a)" d="M368,192 L492,192"/>
+        <rect class="blk h2" x="70" y="248" width="290" height="72" rx="6"/>
+        <circle class="dot" cx="100" cy="284" r="15"/><text class="day" x="100" y="289">3</text>
+        <text class="nm st" x="128" y="280">Dry land and seas</text><text class="sb st" x="128" y="298">and plants</text>
+        <rect class="blk h2" x="500" y="248" width="290" height="72" rx="6"/>
+        <circle class="dot" cx="530" cy="284" r="15"/><text class="day" x="530" y="289">6</text>
+        <text class="nm st" x="558" y="280">Land animals, and humans</text><text class="sb st" x="558" y="298">in God’s image</text>
+        <path class="ar" marker-end="url(#ja-a)" d="M368,284 L492,284"/>
+        <rect class="blk h4" x="70" y="346" width="720" height="58" rx="6"/>
+        <circle class="sabd" cx="100" cy="375" r="15"/><text class="day dk" x="100" y="380">7</text><text class="nm big st" x="130" y="372">The Sabbath</text><text class="sb st" x="130" y="390">God rests, and blesses the seventh day</text>
+      </svg>
+    </figure>
+    <p class="part-lede after">God rested on the seventh day, blessed it and made it holy (Genesis 2:2–3). The Sabbath is built into creation itself.</p>
+    <h2 class="part" id="torah-adam">The first humans</h2>
+    <p class="part-lede">Genesis tells it twice. In the first telling, humans are made male and female in God’s image (1:27). In the second, God shapes the human, <em>adam</em>, from the dust of the ground, <em>adamah</em>, and breathes into its nostrils the breath of life (2:7).</p>
+    <div class="cards">
+      <section class="section"><h3>The garden</h3><span class="who">Eden</span>
+        <p>Two trees stand at its center: the tree of life, and the tree of the knowledge of good and evil, whose fruit is forbidden.</p></section>
+      <section class="section"><h3>The exile</h3><span class="who">Genesis 3</span>
+        <p>Tempted by the serpent, the first couple eat. They are sent out of the garden, into toil and childbirth, “for dust you are, and to dust you shall return.”</p></section>
+      <section class="section"><h3>The flood and the rainbow</h3><span class="who">Genesis 6–9</span>
+        <p>When the earth fills with violence, a flood undoes creation; Noah’s family and the animals are saved. God sets the rainbow as a sign never to destroy the world again. The rabbis drew from this covenant seven laws for all humankind.</p></section>
+    </div>
+    <h2 class="part" id="torah-god">The God of Israel</h2>
+    <p class="part-lede">One God, without image or body, beyond the world yet speaking within it.</p>
+    <blockquote class="zq"><p>Hear, O Israel: the Lord is our God, the Lord is one. And you shall love the Lord your God with all your heart, with all your soul, and with all your might.</p><cite>Deuteronomy 6:4–5, the Shema, said morning and evening</cite></blockquote>
+    <div class="cards">
+      <section class="section"><h3>The Name</h3><span class="who">YHWH</span>
+        <p>God’s personal name, four Hebrew letters, is never spoken aloud in Jewish practice. It is read as <em>Adonai</em>, “my Lord,” or called <em>HaShem</em>, “the Name.”</p></section>
+      <section class="section"><h3>I will be what I will be</h3><span class="who">Exodus 3:14</span>
+        <p>Asked his name at the burning bush, God answers Moses: <em>Ehyeh asher ehyeh</em>, a name that is also a refusal to be pinned down.</p></section>
+      <section class="section"><h3>No image</h3><span class="who">Exodus 20:4</span>
+        <p>God may not be pictured. Nothing made can stand for the one who made it.</p></section>
+      <section class="section"><h3>Only what God is not</h3><span class="who">Maimonides, Guide for the Perplexed I.58</span>
+        <p>Any positive thing we say of God falls short. We come nearer the truth by saying what God is not.</p></section>
+    </div>
+    <h2 class="part" id="torah-covenant">The covenant</h2>
+    <p class="part-lede">The Torah’s story is of God binding himself to a people by covenant, <em>brit</em>.</p>
+    <div class="cards">
+      <section class="section"><h3>Abraham</h3><span class="who">Genesis 12–25</span>
+        <p>Told to leave his father’s house for a land God would show him, and promised descendants as many as the stars. The covenant passes to Isaac, then to Jacob, renamed Israel, and his twelve sons.</p></section>
+      <section class="section"><h3>Moses and the Exodus</h3><span class="who">Exodus 1–15</span>
+        <p>Israel’s descendants, enslaved in Egypt, are led out by Moses through the sea. Passover remembers it every spring.</p></section>
+      <section class="section"><h3>Sinai</h3><span class="who">Exodus 19–24</span>
+        <p>At the mountain, God gives the Torah, the teaching, and the people answer: we will do, and we will understand.</p></section>
+      <section class="section"><h3>Exile and return</h3><span class="who">586 BCE onward</span>
+        <p>Jerusalem’s Temple is destroyed by Babylon and rebuilt; destroyed again by Rome in 70 CE. Afterward the rabbis carry Judaism in study, prayer and law, wherever Jews live.</p></section>
+    </div>
+    <h2 class="part" id="torah-lives">The teachers, in order</h2>
+    <figure class="qfig wfig wide">
+      <svg viewBox="0 0 900 392" role="img" aria-labelledby="ajg-t">
+        <title id="ajg-t">The lives of Jewish teachers, from Hillel around the turn of the era, through Akiva, Judah the Prince, Saadia, Rashi, Maimonides, Nahmanides and Moses de León, to Joseph Karo, Isaac Luria, the Baal Shem Tov and Nachman of Breslov around 1800.</title>
+        <path class="grid" d="M200.0,32.0 L200.0,376.0"/><text class="sb" x="200" y="24">100 BCE</text>
+        <path class="grid" d="M286.2,32.0 L286.2,376.0"/><text class="sb" x="286.2" y="24">200 CE</text>
+        <path class="grid" d="M372.3,32.0 L372.3,376.0"/><text class="sb" x="372.3" y="24">500</text>
+        <path class="grid" d="M458.5,32.0 L458.5,376.0"/><text class="sb" x="458.5" y="24">800</text>
+        <path class="grid" d="M544.6,32.0 L544.6,376.0"/><text class="sb" x="544.6" y="24">1100</text>
+        <path class="grid" d="M630.8,32.0 L630.8,376.0"/><text class="sb" x="630.8" y="24">1400</text>
+        <path class="grid" d="M716.9,32.0 L716.9,376.0"/><text class="sb" x="716.9" y="24">1700</text>
+        <text class="nm en big" x="186" y="55">Hillel</text>
+        <rect class="life hi" x="197.1" y="44" width="34.5" height="12" rx="6"/>
+        <text class="sb st" x="241.6" y="54">the sage</text>
+        <text class="nm en" x="186" y="83">Akiva</text>
+        <rect class="life" x="243.1" y="72" width="24.4" height="12" rx="6"/>
+        <text class="sb st" x="277.5" y="82">sage, martyr</text>
+        <text class="nm en" x="186" y="111">Judah the Prince</text>
+        <rect class="life" x="267.5" y="100" width="23.5" height="12" rx="6"/>
+        <text class="sb st" x="301" y="110">the Mishnah</text>
+        <text class="nm en" x="186" y="139">Saadia Gaon</text>
+        <rect class="life" x="482.0" y="128" width="17.2" height="12" rx="6"/>
+        <text class="sb st" x="509.2" y="138">philosopher</text>
+        <text class="nm en" x="186" y="167">Rashi</text>
+        <rect class="life" x="527.4" y="156" width="18.7" height="12" rx="6"/>
+        <text class="sb st" x="556.1" y="166">commentator</text>
+        <text class="nm en big" x="186" y="195">Maimonides</text>
+        <rect class="life hi" x="555.5" y="184" width="19.0" height="12" rx="6"/>
+        <text class="sb st" x="584.5" y="194">law, philosophy, medicine</text>
+        <text class="nm en" x="186" y="223">Nahmanides</text>
+        <rect class="life" x="571.6" y="212" width="21.8" height="12" rx="6"/>
+        <text class="sb st" x="603.4" y="222">commentator, Kabbalist</text>
+        <text class="nm en" x="186" y="251">Moses de León</text>
+        <rect class="life" x="584.8" y="240" width="18.7" height="12" rx="6"/>
+        <text class="sb st" x="613.5" y="250">the Zohar</text>
+        <text class="nm en" x="186" y="279">Joseph Karo</text>
+        <rect class="life" x="656.0" y="268" width="25.0" height="12" rx="6"/>
+        <text class="sb st" x="691" y="278">the Shulchan Aruch</text>
+        <text class="nm en big" x="186" y="307">Isaac Luria</text>
+        <rect class="life hi" x="669.3" y="296" width="10.9" height="12" rx="6"/>
+        <text class="sb st" x="690.2" y="306">Lurianic Kabbalah</text>
+        <text class="nm en" x="186" y="335">Baal Shem Tov</text>
+        <rect class="life" x="716.3" y="324" width="17.8" height="12" rx="6"/>
+        <text class="sb st" x="744.2" y="334">Hasidism</text>
+        <text class="nm en" x="186" y="363">Nachman of Breslov</text>
+        <rect class="life" x="737.6" y="352" width="10.9" height="12" rx="6"/>
+        <text class="sb st" x="758.5" y="362">Hasidic master</text>
+      </svg>
+    </figure>
+</section>
+
+    <section class="panel" id="torah-guf" role="tabpanel" hidden>
+    <h2 class="part" id="torah-guf-what">Guf</h2>
+    <p class="part-lede">The body. In Jewish teaching the body is not a prison for the soul but a gift to be cared for. A person is one being, dust and breath together.</p>
+    <blockquote class="zq"><p>My God, the soul you placed in me is pure. You created it, you formed it, you breathed it into me, and you keep it within me.</p><cite>The morning blessings, from the Talmud, Berakhot 60b</cite></blockquote>
+    <h2 class="part" id="torah-soul">The levels of the soul</h2>
+    <p class="part-lede">The Hebrew Bible uses three words for what animates a person, all tied to breath. The sages counted five names in all (Genesis Rabbah 14:9), and the Kabbalists made them a ladder.</p>
+    <figure class="qfig wfig wide">
+      <svg viewBox="0 0 880 420" role="img" aria-labelledby="ajd-t">
+        <title id="ajd-t">The five levels of the soul, from the highest: yechidah, the single one, in union with God; chayah, the living one; neshamah, breath, the mind and higher soul; ruach, wind or spirit, feeling and character; nefesh, life, the body’s life in the blood.</title>
+        <rect class="blk h4" x="250" y="30" width="160" height="58" rx="6"/>
+        <text class="nm big" x="330" y="57">Yechidah</text><text class="sb it" x="330" y="75">the single one</text>
+        <path class="lead" d="M416.0,59.0 L640.0,59.0"/><text class="sb st" x="650" y="63">union with God</text>
+        <rect class="blk h3" x="205" y="100" width="250" height="58" rx="6"/>
+        <text class="nm big" x="330" y="127">Chayah</text><text class="sb it" x="330" y="145">the living one</text>
+        <path class="lead" d="M461.0,129.0 L640.0,129.0"/><text class="sb st" x="650" y="133">beyond the self</text>
+        <rect class="blk h2" x="160" y="170" width="340" height="58" rx="6"/>
+        <text class="nm big" x="330" y="197">Neshamah</text><text class="sb it" x="330" y="215">breath</text>
+        <path class="lead" d="M506.0,199.0 L640.0,199.0"/><text class="sb st" x="650" y="203">mind; the higher soul</text>
+        <rect class="blk h1" x="115" y="240" width="430" height="58" rx="6"/>
+        <text class="nm big" x="330" y="267">Ruach</text><text class="sb it" x="330" y="285">wind, spirit</text>
+        <path class="lead" d="M551.0,269.0 L640.0,269.0"/><text class="sb st" x="650" y="273">feeling and character</text>
+        <rect class="blk h1" x="70" y="310" width="520" height="58" rx="6"/>
+        <text class="nm big" x="330" y="337">Nefesh</text><text class="sb it" x="330" y="355">life</text>
+        <path class="lead" d="M596.0,339.0 L640.0,339.0"/><text class="sb st" x="650" y="343">the body’s life, in the blood</text>
+        <text class="sb it" x="330" y="400">the three lower are named in the Bible; the rabbis and Kabbalists added the two above</text>
+      </svg>
+    </figure>
+    <h2 class="part" id="torah-blessing">A blessing for the body</h2>
+    <p class="part-lede">Said each morning, and after every visit to the bathroom.</p>
+    <blockquote class="zq"><p>Blessed are you, who formed the human with wisdom and made in us openings and hollows. It is clear before you that if one of them were opened, or one closed, we could not live and stand before you for even an hour.</p><cite>Asher yatzar, Talmud, Berakhot 60b</cite></blockquote>
+    <h2 class="part" id="torah-shabbat">Rest</h2>
+    <p class="part-lede">From sunset on Friday to nightfall on Saturday, the Sabbath stops the week. The rabbis counted thirty-nine kinds of creative work that cease (Mishnah Shabbat 7:2): plowing, baking, writing, kindling fire and more.</p>
+    <h2 class="part" id="torah-food">Food</h2>
+    <p class="part-lede">The laws of <em>kashrut</em> shape every meal.</p>
+    <div class="cards">
+      <section class="section"><h3>What may be eaten</h3><span class="who">Leviticus 11</span>
+        <p>Land animals that chew the cud and have split hooves; fish with fins and scales; most birds, but not birds of prey.</p></section>
+      <section class="section"><h3>No blood</h3><span class="who">Leviticus 17:11</span>
+        <p>“The life of the flesh is in the blood.” Meat is salted to draw it out.</p></section>
+      <section class="section"><h3>Meat and milk apart</h3><span class="who">Exodus 23:19</span>
+        <p>From “do not boil a kid in its mother’s milk,” said three times, comes the separation of meat and dairy, down to separate dishes.</p></section>
+      <section class="section"><h3>Why</h3><span class="who">The reasons</span>
+        <p>The Torah gives none. Maimonides saw health and self-control in them (Guide III.48); others see holiness, a people set apart at every table.</p></section>
+    </div>
+    <div class="cards">
+      <section class="section"><h3>Immersion</h3><span class="who">Mikveh</span>
+        <p>A pool of living water, for purity: by women each month, by converts, and by some before the Sabbath and holy days.</p></section>
+    </div>
+</section>
+
+    <section class="panel" id="torah-medicine" role="tabpanel" hidden>
+    <h2 class="part" id="torah-medicine-what">Medicine</h2>
+    <p class="part-lede">“I am the Lord your healer” (Exodus 15:26). Yet the sages read the line “he shall surely cause him to be healed” (Exodus 21:19) as permission for physicians to heal (Talmud, Bava Kamma 85a).</p>
+    <div class="cards">
+      <section class="section"><h3>Saving a life</h3><span class="who">Pikuach nefesh</span>
+        <p>Saving a life overrides nearly every commandment, the Sabbath included (Talmud, Yoma 85a–b). Whoever saves one life, it is as if they saved a whole world (Mishnah Sanhedrin 4:5).</p></section>
+      <section class="section"><h3>Visiting the sick</h3><span class="who">Bikur cholim</span>
+        <p>A visitor, the Talmud says, takes away a sixtieth of the illness (Nedarim 39b).</p></section>
+      <section class="section"><h3>A city with a doctor</h3><span class="who">Sanhedrin 17b</span>
+        <p>A scholar should not live in a town without a physician.</p></section>
+    </div>
+    <div class="people">
+      <section class="person"><span class="mono" aria-hidden="true">מ</span><h3>Maimonides</h3><span class="when">1138–1204 · Córdoba, then Cairo</span>
+        <p>Rabbi, philosopher and court physician to Saladin’s vizier. He wrote the great code of Jewish law, the <em>Mishneh Torah</em>, the <em>Guide for the Perplexed</em>, and ten books of medicine in the Greek tradition. A saying grew up: from Moses to Moses, there arose none like Moses.</p></section>
+    </div>
+    <blockquote class="zq"><p>Keeping the body healthy and whole is part of the way of God, for one cannot understand or know anything of the Creator while ill. So a person must keep away from what harms the body.</p><cite>Maimonides, Mishneh Torah, De’ot 4:1</cite></blockquote>
+    <h2 class="part" id="torah-regimen">Maimonides’ regimen</h2>
+    <p class="part-lede">Following Galen, he taught that most illness comes from bad habits, and a sound way of life prevents it (De’ot 4).</p>
+    <div class="cards">
+      <section class="section"><h3>Hunger and thirst</h3><span class="who">Eat when hungry</span>
+        <p>Eat only when hungry and drink only when thirsty; stop eating while still a quarter short of full.</p></section>
+      <section class="section"><h3>Exercise</h3><span class="who">Before meals</span>
+        <p>Work the body until it warms before eating, and rest a little after.</p></section>
+      <section class="section"><h3>Sleep</h3><span class="who">A third of the day</span>
+        <p>About eight hours, at night.</p></section>
+      <section class="section"><h3>The body’s needs</h3><span class="who">Do not hold back</span>
+        <p>Never delay the need to relieve yourself.</p></section>
+      <section class="section"><h3>The passions</h3><span class="who">Regimen of Health</span>
+        <p>Anger, fear and grief upset the body; music and good company restore it.</p></section>
+    </div>
+    <p class="part-lede after">He wrote for his own century. This is history, not advice.</p>
+</section>
+
+    <section class="panel" id="torah-kabbalah" role="tabpanel" hidden>
+    <h2 class="part" id="torah-kabbalah-what">Kabbalah</h2>
+    <p class="part-lede">Receiving: the mystical tradition within Judaism. It took shape in Provence and Spain in the 1100s and 1200s and was reshaped in Safed, in the Galilee, in the 1500s. Traditionally it was guarded, studied only by the already learned.</p>
+    <div class="people">
+      <section class="person"><span class="mono" aria-hidden="true">מ</span><h3>Moses de León</h3><span class="when">About 1240–1305 · Castile</span>
+        <p>Wrote most of the <em>Zohar</em>, “Radiance,” a mystical commentary on the Torah set in the second century and attributed to the sage Shimon bar Yochai.</p></section>
+      <section class="person"><span class="mono" aria-hidden="true">י</span><h3>Isaac Luria</h3><span class="when">1534–1572 · Jerusalem, then Safed</span>
+        <p>Called the Ari, the Lion. He taught for barely two years before he died, and wrote almost nothing; his students set down a new story of creation that reshaped Kabbalah.</p></section>
+      <section class="person"><span class="mono" aria-hidden="true">י</span><h3>The Baal Shem Tov</h3><span class="when">About 1698–1760 · Podolia</span>
+        <p>Israel ben Eliezer, “Master of the Good Name,” founder of Hasidism. He brought Kabbalah’s devotion to ordinary people: God is served in joy, in prayer, in everyday things.</p></section>
+    </div>
+    <h2 class="part" id="torah-ein-sof">Ein Sof</h2>
+    <p class="part-lede">Without end: God as utterly infinite, beyond any name or quality. Of Ein Sof itself nothing can be said. What can be known is how it shows itself.</p>
+    <blockquote class="zq"><p>With thirty-two wondrous paths of wisdom he engraved and created his world: ten sefirot of nothingness, and twenty-two letters of foundation.</p><cite>Sefer Yetzirah 1:1–2, the Book of Formation</cite></blockquote>
+    <h2 class="part" id="torah-sefirot">The ten sefirot</h2>
+    <p class="part-lede">Ten qualities through which the infinite flows into the world, drawn as the Tree of Life: mercy on the right, severity on the left, balance in the middle, joined by twenty-two paths, one for each Hebrew letter.</p>
+    <figure class="qfig wfig">
+      <svg viewBox="-300 -80 640 790" role="img" aria-labelledby="ajb-t">
+        <title id="ajb-t">The Tree of Life: the ten sefirot in three columns joined by twenty-two paths. Severity on the left: understanding, judgment, splendor. Mercy on the right: wisdom, love, endurance. Down the middle: crown, beauty, foundation and kingship, also called the Shekhinah. Above the tree, Ein Sof, the infinite.</title>
+        <path class="tpath" d="M0.0,60.0 L140.0,132.0"/>
+        <path class="tpath" d="M0.0,60.0 L-140.0,132.0"/>
+        <path class="tpath" d="M0.0,60.0 L0.0,324.0"/>
+        <path class="tpath" d="M140.0,132.0 L-140.0,132.0"/>
+        <path class="tpath" d="M140.0,132.0 L0.0,324.0"/>
+        <path class="tpath" d="M140.0,132.0 L140.0,261.6"/>
+        <path class="tpath" d="M-140.0,132.0 L0.0,324.0"/>
+        <path class="tpath" d="M-140.0,132.0 L-140.0,261.6"/>
+        <path class="tpath" d="M140.0,261.6 L-140.0,261.6"/>
+        <path class="tpath" d="M140.0,261.6 L0.0,324.0"/>
+        <path class="tpath" d="M140.0,261.6 L140.0,434.4"/>
+        <path class="tpath" d="M-140.0,261.6 L0.0,324.0"/>
+        <path class="tpath" d="M-140.0,261.6 L-140.0,434.4"/>
+        <path class="tpath" d="M0.0,324.0 L140.0,434.4"/>
+        <path class="tpath" d="M0.0,324.0 L0.0,501.6"/>
+        <path class="tpath" d="M0.0,324.0 L-140.0,434.4"/>
+        <path class="tpath" d="M140.0,434.4 L-140.0,434.4"/>
+        <path class="tpath" d="M140.0,434.4 L0.0,501.6"/>
+        <path class="tpath" d="M140.0,434.4 L0.0,616.8"/>
+        <path class="tpath" d="M-140.0,434.4 L0.0,501.6"/>
+        <path class="tpath" d="M-140.0,434.4 L0.0,616.8"/>
+        <path class="tpath" d="M0.0,501.6 L0.0,616.8"/>
+        <circle class="sef top" cx="0" cy="60" r="50"/>
+        <text class="nm s14" x="0" y="62">Keter</text><text class="sb" x="0" y="78">crown</text>
+        <circle class="sef" cx="140" cy="132" r="50"/>
+        <text class="nm s14" x="140" y="134">Chokhmah</text><text class="sb" x="140" y="150">wisdom</text>
+        <circle class="sef" cx="-140" cy="132" r="50"/>
+        <text class="nm s14" x="-140" y="134">Binah</text><text class="sb" x="-140" y="150">understanding</text>
+        <circle class="sef" cx="140" cy="261.6" r="50"/>
+        <text class="nm s14" x="140" y="263.6">Chesed</text><text class="sb" x="140" y="279.6">love</text>
+        <circle class="sef" cx="-140" cy="261.6" r="50"/>
+        <text class="nm s14" x="-140" y="263.6">Gevurah</text><text class="sb" x="-140" y="279.6">judgment</text>
+        <circle class="sef" cx="0" cy="324" r="50"/>
+        <text class="nm s14" x="0" y="326">Tiferet</text><text class="sb" x="0" y="342">beauty</text>
+        <circle class="sef" cx="140" cy="434.4" r="50"/>
+        <text class="nm s14" x="140" y="436.4">Netzach</text><text class="sb" x="140" y="452.4">endurance</text>
+        <circle class="sef" cx="-140" cy="434.4" r="50"/>
+        <text class="nm s14" x="-140" y="436.4">Hod</text><text class="sb" x="-140" y="452.4">splendor</text>
+        <circle class="sef" cx="0" cy="501.6" r="50"/>
+        <text class="nm s14" x="0" y="503.6">Yesod</text><text class="sb" x="0" y="519.6">foundation</text>
+        <circle class="sef low" cx="0" cy="616.8" r="50"/>
+        <text class="nm s14" x="0" y="618.8">Malkhut</text><text class="sb" x="0" y="634.8">kingship</text>
+        <text class="gl" x="-140" y="30">severity</text><text class="gl" x="140" y="30">mercy</text>
+        <text class="sb it" x="0" y="-54">Ein Sof, without end, beyond the tree</text>
+        <text class="sb it st" x="64" y="620.8">also Shekhinah, God’s presence in the world</text>
+      </svg>
+    </figure>
+    <p class="part-lede after">The tree is read three ways at once: in God, in the cosmos, and in the human body. In some teachings it is the body of the first, heavenly human, Adam Kadmon: the crown at the head, love and judgment the right and left arms, beauty the heart, endurance and splendor the legs, foundation the organ of generation, and kingship the mouth or the feet.</p>
+    <h2 class="part" id="torah-luria">Luria’s creation</h2>
+    <p class="part-lede">How can an infinite God make room for a world? Luria answered in four movements.</p>
+    <figure class="qfig wfig wide">
+      <svg viewBox="0 20 880 280" role="img" aria-labelledby="ajc-t">
+        <title id="ajc-t">Isaac Luria’s story of creation in four panels. Tzimtzum: the infinite withdraws, leaving an empty space. The light: a line of light pours into ten vessels. Shevirah: the vessels shatter and sparks fall into matter. Tikkun: each good deed lifts a spark back up.</title>
+        <defs><marker id="jc-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
+        <circle class="inf" cx="110" cy="130" r="80"/>
+        <circle class="void" cx="110" cy="130" r="44"/>
+        <text class="nm big" x="110" y="246">Tzimtzum</text><text class="sb" x="110" y="266">God withdraws, leaving</text><text class="sb" x="110" y="282">an empty space</text>
+        <circle class="inf" cx="330" cy="130" r="80"/>
+        <circle class="void" cx="330" cy="130" r="44"/><path class="beam" d="M330.0,50.0 L330.0,160.0"/>
+        <circle class="vess" cx="330" cy="96" r="3.2"/>
+        <circle class="vess" cx="330" cy="103" r="3.2"/>
+        <circle class="vess" cx="330" cy="110" r="3.2"/>
+        <circle class="vess" cx="330" cy="118" r="3.2"/>
+        <circle class="vess" cx="330" cy="125" r="3.2"/>
+        <circle class="vess" cx="330" cy="133" r="3.2"/>
+        <circle class="vess" cx="330" cy="140" r="3.2"/>
+        <circle class="vess" cx="330" cy="147" r="3.2"/>
+        <circle class="vess" cx="330" cy="155" r="3.2"/>
+        <circle class="vess" cx="330" cy="162" r="3.2"/>
+        <text class="nm big" x="330" y="246">The light</text><text class="sb" x="330" y="266">a line of light pours</text><text class="sb" x="330" y="282">into ten vessels</text>
+        <path class="ar" marker-end="url(#jc-a)" d="M202,130 L238,130" />
+        <circle class="inf" cx="550" cy="130" r="80"/>
+        <circle class="void" cx="550" cy="130" r="44"/><path class="beam" d="M550.0,50.0 L550.0,90.0"/>
+        <path class="shard" d="M532,124 l8,-4 l3,9 z" transform="rotate(20 532 124)"/>
+        <path class="shard" d="M564,132 l8,-4 l3,9 z" transform="rotate(-30 564 132)"/>
+        <path class="shard" d="M544,148 l8,-4 l3,9 z" transform="rotate(60 544 148)"/>
+        <path class="shard" d="M570,152 l8,-4 l3,9 z" transform="rotate(10 570 152)"/>
+        <path class="shard" d="M526,156 l8,-4 l3,9 z" transform="rotate(-40 526 156)"/>
+        <circle class="spark" cx="520" cy="164" r="2.6"/>
+        <circle class="spark" cx="558" cy="166" r="2.6"/>
+        <circle class="spark" cx="578" cy="140" r="2.6"/>
+        <circle class="spark" cx="514" cy="134" r="2.6"/>
+        <circle class="spark" cx="550" cy="130" r="2.6"/>
+        <text class="nm big" x="550" y="246">Shevirah</text><text class="sb" x="550" y="266">the vessels shatter;</text><text class="sb" x="550" y="282">sparks fall into matter</text>
+        <path class="ar" marker-end="url(#jc-a)" d="M422,130 L458,130" />
+        <circle class="inf" cx="770" cy="130" r="80"/>
+        <circle class="void mend" cx="770" cy="130" r="44"/>
+        <circle class="spark" cx="750" cy="150" r="2.6"/><path class="rise" marker-end="url(#jc-a)" d="M750,144 L758,110"/>
+        <circle class="spark" cx="776" cy="160" r="2.6"/><path class="rise" marker-end="url(#jc-a)" d="M776,154 L773,120"/>
+        <circle class="spark" cx="794" cy="138" r="2.6"/><path class="rise" marker-end="url(#jc-a)" d="M794,132 L784,98"/>
+        <circle class="spark" cx="760" cy="122" r="2.6"/><path class="rise" marker-end="url(#jc-a)" d="M760,116 L764,82"/>
+        <text class="nm big" x="770" y="246">Tikkun</text><text class="sb" x="770" y="266">each good deed lifts</text><text class="sb" x="770" y="282">a spark back up</text>
+        <path class="ar" marker-end="url(#jc-a)" d="M642,130 L678,130" />
+      </svg>
+    </figure>
+    <p class="part-lede after">In this picture, human action helps mend God’s own wholeness. Each commandment kept with intention gathers a spark.</p>
+    <h2 class="part" id="torah-devekut">Devekut</h2>
+    <p class="part-lede">Cleaving to God: the Kabbalist’s goal, kept up in the midst of ordinary life. Most teachers describe it as closeness, not the self dissolved.</p>
+    <blockquote class="zq"><p>You who cleave to the Lord your God are alive, every one of you, this day.</p><cite>Deuteronomy 4:4</cite></blockquote>
+    <div class="cards">
+      <section class="section"><h3>Kavanah</h3><span class="who">Intention</span>
+        <p>Praying and keeping each commandment with the mind turned toward its inner meaning.</p></section>
+      <section class="section"><h3>The names</h3><span class="who">Meditation</span>
+        <p>Contemplating the letters of God’s names, their shapes and combinations.</p></section>
+      <section class="section"><h3>Hitbodedut</h3><span class="who">Being alone</span>
+        <p>Nachman of Breslov taught an hour a day of speaking to God in your own words, in a field if you can.</p></section>
+    </div>
+</section>
+
+    <section class="panel" id="torah-mitzvot" role="tabpanel" hidden>
+    <h2 class="part" id="torah-mitzvot-what">Mitzvot</h2>
+    <p class="part-lede">Commandments. By the rabbis’ count the Torah holds 613: 248 to do, one for each part of the body, and 365 not to do, one for each day of the year (Talmud, Makkot 23b).</p>
+    <h2 class="part" id="torah-ten">The Ten Commandments</h2>
+    <p class="part-lede">Given at Sinai on two tablets of stone (Exodus 20, Deuteronomy 5).</p>
+    <figure class="qfig wfig wide">
+      <svg viewBox="0 0 840 430" role="img" aria-labelledby="aje-t">
+        <title id="aje-t">The Ten Commandments on two tablets, as Jewish tradition numbers them. The first five, between people and God: I am the Lord your God; no other gods and no images; do not take God’s name in vain; keep the Sabbath; honor your father and mother. The second five, between people: do not murder, commit adultery, steal, bear false witness or covet.</title>
+        <path class="tablet" d="M70,380 L70,90 A150,70 0 0 1 390,90 L390,380 Z"/>
+        <text class="num" x="110" y="145">1</text><text class="nm st" x="136" y="145">I am the Lord your God</text>
+        <text class="num" x="110" y="195">2</text><text class="nm st" x="136" y="195">No other gods, and no images</text>
+        <text class="num" x="110" y="245">3</text><text class="nm st" x="136" y="245">Do not take God’s name in vain</text>
+        <text class="num" x="110" y="295">4</text><text class="nm st" x="136" y="295">Keep the Sabbath</text>
+        <text class="num" x="110" y="345">5</text><text class="nm st" x="136" y="345">Honor your father and mother</text>
+        <path class="tablet" d="M450,380 L450,90 A150,70 0 0 1 770,90 L770,380 Z"/>
+        <text class="num" x="490" y="145">6</text><text class="nm st" x="516" y="145">Do not murder</text>
+        <text class="num" x="490" y="195">7</text><text class="nm st" x="516" y="195">Do not commit adultery</text>
+        <text class="num" x="490" y="245">8</text><text class="nm st" x="516" y="245">Do not steal</text>
+        <text class="num" x="490" y="295">9</text><text class="nm st" x="516" y="295">Do not bear false witness</text>
+        <text class="num" x="490" y="345">10</text><text class="nm st" x="516" y="345">Do not covet</text>
+        <text class="gl" x="230" y="412">between people and God</text><text class="gl" x="610" y="412">between people</text>
+      </svg>
+    </figure>
+    <h2 class="part" id="torah-hillel">The whole Torah on one foot</h2>
+    <p class="part-lede">A man asked Hillel to teach him the whole Torah while standing on one foot.</p>
+    <div class="people">
+      <section class="person"><span class="mono" aria-hidden="true">ה</span><h3>Hillel</h3><span class="when">About 110 BCE–10 CE · Babylon, then Jerusalem</span>
+        <p>A poor woodcutter who became the great sage of his age, remembered for patience and gentleness; his school’s rulings became the law.</p></section>
+    </div>
+    <blockquote class="zq"><p>What is hateful to you, do not do to your neighbor. That is the whole Torah; the rest is commentary. Go and learn it.</p><cite>Talmud, Shabbat 31a</cite></blockquote>
+    <h2 class="part" id="torah-avot">Ethics of the Fathers</h2>
+    <p class="part-lede">A small book of the Mishnah, <em>Pirkei Avot</em>, gathers the sages’ sayings on how to live.</p>
+    <div class="cards">
+      <section class="section"><h3>Three pillars</h3><span class="who">Avot 1:2</span>
+        <p>The world stands on three things: on the Torah, on worship, and on acts of loving-kindness.</p></section>
+      <section class="section"><h3>Hillel</h3><span class="who">Avot 1:14</span>
+        <p>If I am not for myself, who will be for me? If I am only for myself, what am I? And if not now, when?</p></section>
+      <section class="section"><h3>Rabbi Tarfon</h3><span class="who">Avot 2:16</span>
+        <p>It is not yours to finish the work, but neither are you free to stand aside from it.</p></section>
+      <section class="section"><h3>Ben Zoma</h3><span class="who">Avot 4:1</span>
+        <p>Who is wise? One who learns from everyone. Who is strong? One who masters their impulse. Who is rich? One content with their portion. Who is honored? One who honors others.</p></section>
+    </div>
+    <h2 class="part" id="torah-tzedakah">Tzedakah</h2>
+    <p class="part-lede">Giving to the poor is not charity but justice, <em>tzedek</em>, owed. Maimonides ranked the ways of giving in eight levels (Gifts to the Poor 10:7–14).</p>
+    <figure class="qfig wfig wide">
+      <svg viewBox="0 0 900 410" role="img" aria-labelledby="ajf-t">
+        <title id="ajf-t">Maimonides’ eight levels of giving, from the highest: helping someone stand on their own with a loan, a partnership or work; giving where neither knows the other; where the giver knows but the receiver does not; where the receiver knows but the giver does not; giving before being asked; after being asked; less than one should but kindly; and grudgingly.</title>
+        <rect class="blk h4" x="40" y="30" width="360" height="32" rx="4"/>
+        <text class="num" x="58" y="51">1</text><text class="nm st" x="416" y="51">Help them stand on their own</text><text class="sb st it" x="668" y="51">a loan, a partnership, work</text>
+        <rect class="blk h4" x="40" y="74" width="320" height="32" rx="4"/>
+        <text class="num" x="58" y="95">2</text><text class="nm st" x="376" y="95">Neither knows the other</text>
+        <rect class="blk h3" x="40" y="118" width="280" height="32" rx="4"/>
+        <text class="num" x="58" y="139">3</text><text class="nm st" x="336" y="139">The giver knows; the receiver does not</text>
+        <rect class="blk h3" x="40" y="162" width="240" height="32" rx="4"/>
+        <text class="num" x="58" y="183">4</text><text class="nm st" x="296" y="183">The receiver knows; the giver does not</text>
+        <rect class="blk h2" x="40" y="206" width="200" height="32" rx="4"/>
+        <text class="num" x="58" y="227">5</text><text class="nm st" x="256" y="227">Give before being asked</text>
+        <rect class="blk h2" x="40" y="250" width="160" height="32" rx="4"/>
+        <text class="num" x="58" y="271">6</text><text class="nm st" x="216" y="271">Give after being asked</text>
+        <rect class="blk h1" x="40" y="294" width="120" height="32" rx="4"/>
+        <text class="num" x="58" y="315">7</text><text class="nm st" x="176" y="315">Give less than you should, but kindly</text>
+        <rect class="blk h1" x="40" y="338" width="80" height="32" rx="4"/>
+        <text class="num" x="58" y="359">8</text><text class="nm st" x="136" y="359">Give grudgingly</text>
+        <text class="sb it st" x="40" y="392">the highest at the top: the best gift is the one that ends the need for gifts</text>
+      </svg>
+    </figure>
+    <div class="cards">
+      <section class="section"><h3>Tikkun olam</h3><span class="who">Repairing the world</span>
+        <p>A phrase from the rabbis and from Luria, now used for every kind of work for justice.</p></section>
+    </div>
+</section>
+
+    <section class="panel" id="torah-zman" role="tabpanel" hidden>
+    <h2 class="part" id="torah-zman-what">Zman</h2>
+    <p class="part-lede">The Hebrew Bible tells time as a story with a direction: from creation, through the covenant, toward a promised end. Yet the year still turns, and the same feasts come round again.</p>
+    <div class="cards">
+      <section class="section"><h3>Remember</h3><span class="who">Zakhor</span>
+        <p>Israel is told again and again to remember: the Sabbath, the going out from Egypt, Amalek. The festivals make the past present: at Passover each generation is to see itself as if it had come out of Egypt (Mishnah Pesachim 10:5).</p></section>
+      <section class="section"><h3>Holiness in time</h3><span class="who">The first holy thing</span>
+        <p>The first thing the Bible calls holy is not a place but a day (Genesis 2:3). Abraham Joshua Heschel called the Sabbath “a palace in time”, built not of stone but of hours (<em>The Sabbath</em>, 1951).</p></section>
+      <section class="section"><h3>The calendar</h3><span class="who">Moon and sun</span>
+        <p>Months follow the moon; the year is kept in step with the sun by adding a thirteenth month seven times in every nineteen years. Hillel II set the rules in 359 CE. Years are counted from creation: Rosh Hashanah in September 2026 began the year 5787.</p></section>
+    </div>
+    <h2 class="part" id="torah-sevens">Sevens</h2>
+    <p class="part-lede">Time is ordered in sevens: days, years, and sevens of years.</p>
+    <div class="cards">
+      <section class="section"><h3>Shabbat</h3><span class="who">The seventh day</span>
+        <p>Six days of work, and on the seventh, rest for everyone: children, servants, strangers and animals (Exodus 20:8–11).</p></section>
+      <section class="section"><h3>Shmita</h3><span class="who">The seventh year</span>
+        <p>The land lies fallow, what grows of itself is free to all, and debts are released (Leviticus 25:1–7; Deuteronomy 15:1–2).</p></section>
+      <section class="section"><h3>Yovel</h3><span class="who">The fiftieth year</span>
+        <p>After seven sevens, the Jubilee: land returns to its first families, and slaves go free. “Proclaim liberty throughout the land to all its inhabitants” (Leviticus 25:10), the words on the Liberty Bell.</p></section>
+    </div>
+    <h2 class="part" id="torah-millennia">Six thousand years</h2>
+    <p class="part-lede">The Talmud reads the six days of creation as six thousand years of history, with a seventh of rest.</p>
+    <figure class="qfig wfig wide">
+      <svg viewBox="0 0 920 280" role="img" aria-labelledby="tzm-t">
+        <title id="tzm-t">The world’s seven thousand years after the Talmud, Sanhedrin 97a: two thousand years of chaos, from creation; two thousand of the Torah, from Abraham; two thousand of the days of the Messiah, from about 240 CE to 2240 CE; and a seventh millennium of rest, a cosmic Sabbath. We are here, in the year 5787, which began in the autumn of 2026, near the end of the sixth millennium.</title>
+        <rect class="blk h1" x="62.0" y="110" width="224.6" height="64" rx="4"/><text class="nm big" x="174.3" y="140">Tohu</text><text class="sb" x="174.3" y="160">the age of chaos</text>
+        <rect class="blk h2" x="290.6" y="110" width="224.6" height="64" rx="4"/><text class="nm big" x="402.9" y="140">Torah</text><text class="sb" x="402.9" y="160">the age of Torah</text>
+        <rect class="blk h3" x="519.1" y="110" width="224.6" height="64" rx="4"/><text class="nm big" x="631.4" y="140">Mashiach</text><text class="sb" x="631.4" y="160">the days of the Messiah</text>
+        <rect class="blk h4" x="747.7" y="110" width="110.3" height="64" rx="4"/><text class="nm big dk" x="802.9" y="140">Shabbat</text><text class="sb dk" x="802.9" y="160">the seventh</text>
+        <path class="tk" d="M60.0,180 L60.0,192"/><text class="sb" x="60.0" y="210">year 1</text><text class="sb it" x="60.0" y="226">creation</text>
+        <path class="tk" d="M288.6,180 L288.6,192"/><text class="sb" x="288.6" y="210">2000</text><text class="sb it" x="288.6" y="226">Abraham begins to teach</text>
+        <path class="tk" d="M517.1,180 L517.1,192"/><text class="sb" x="517.1" y="210">4000</text><text class="sb it" x="517.1" y="226">about 240 CE</text>
+        <path class="tk" d="M745.7,180 L745.7,192"/><text class="sb" x="745.7" y="210">6000</text><text class="sb it" x="745.7" y="226">2240 CE</text>
+        <path class="tk" d="M860.0,180 L860.0,192"/><text class="sb" x="860.0" y="210">7000</text><text class="sb it" x="860.0" y="226"></text>
+        <circle class="halo" cx="721.4" cy="110.0" r="14"/><circle class="dot" cx="721.4" cy="110.0" r="7"/>
+        <path class="ar" d="M721.4,62 L721.4,92"/><text class="nm big" x="721.4" y="34">we are here</text><text class="sb" x="721.4" y="52">5787, from autumn 2026</text>
+        <text class="sb it" x="460" y="262">after Talmud, Sanhedrin 97a; the years are counted from creation, Anno Mundi</text>
+      </svg>
+    </figure>
+    <blockquote class="zq"><p>The world will exist for six thousand years: two thousand of chaos, two thousand of Torah, and two thousand of the days of the Messiah.</p><cite>Talmud, Sanhedrin 97a</cite></blockquote>
+    <div class="cards">
+      <section class="section"><h3>A day as a thousand years</h3><span class="who">Psalm 90:4</span>
+        <p>“A thousand years in your sight are like yesterday when it is past.” From this verse the rabbis read each day of creation as a thousand years.</p></section>
+      <section class="section"><h3>Cosmic sabbaticals</h3><span class="who">Shemitot</span>
+        <p>Some medieval kabbalists, in the <em>Sefer HaTemunah</em>, saw our world as one of seven cosmic cycles of seven thousand years, each ruled by one of the lower sefirot, ending in a great Jubilee.</p></section>
+      <section class="section"><h3>Do not calculate</h3><span class="who">Sanhedrin 97b</span>
+        <p>The same Talmud warns against it: “Blast the bones of those who calculate the end,” for when the date passes, people despair.</p></section>
+    </div>
+    <h2 class="part" id="torah-end">The end of days</h2>
+    <p class="part-lede"><em>Acharit hayamim</em>: the prophets look to a time when the world is mended.</p>
+    <blockquote class="zq"><p>They shall beat their swords into plowshares, and their spears into pruning hooks. Nation shall not lift up sword against nation, nor learn war any more.</p><cite>Isaiah 2:4</cite></blockquote>
+    <div class="cards">
+      <section class="section"><h3>The Messiah</h3><span class="who">The anointed king</span>
+        <p>A king of David’s line will gather the exiles, rebuild the Temple, and bring peace. It is the twelfth of Maimonides’ thirteen principles.</p></section>
+      <section class="section"><h3>This world, mended</h3><span class="who">Maimonides, Kings 12:1</span>
+        <p>“Do not think that in the days of the Messiah anything of the world’s order will cease. The world goes on in its way.” What changes is that people are free to study and to know God.</p></section>
+      <section class="section"><h3>The dead will rise</h3><span class="who">Daniel 12:2</span>
+        <p>“Many of those who sleep in the dust of the earth shall wake.” Resurrection became a central hope of the rabbis, recited daily in the Amidah.</p></section>
+    </div>
+</section>
+
+    <p class="credit">The passages from the Hebrew Bible, the Talmud and later teachers are our own short renderings, cited by book and section. The drawings are original.</p>
+    <p class="note">This is educational material, not medical or religious advice. Talk to a qualified practitioner before making changes to your health.</p>
+  </section>
+
+  <section class="fw" id="agape" role="tabpanel" hidden>
+    <p class="fw-lede">Christianity: God made flesh, love as the law, and the soul’s ascent to union.</p>
+    <div class="tabs" role="tablist" aria-label="Christian topics">
+      <button type="button" role="tab" data-view="agape-word" aria-controls="agape-word">The Word</button>
+      <button type="button" role="tab" data-view="agape-temple" aria-controls="agape-temple">The Temple</button>
+      <button type="button" role="tab" data-view="agape-medicine" aria-controls="agape-medicine">Medicine</button>
+      <button type="button" role="tab" data-view="agape-theosis" aria-controls="agape-theosis">Theosis</button>
+      <button type="button" role="tab" data-view="agape-virtues" aria-controls="agape-virtues">The Virtues</button>
+      <button type="button" role="tab" data-view="agape-ages" aria-controls="agape-ages">The Ages</button>
+    </div>
+
+    <section class="panel" id="agape-word" role="tabpanel">
+    <h2 class="part" id="agape-word-what">The Word</h2>
+    <p class="part-lede">Christianity inherits Genesis, and reads it through the Gospel of John, which opens by echoing it.</p>
+    <blockquote class="zq"><p>In the beginning was the Word, and the Word was with God, and the Word was God. All things came into being through him. And the Word became flesh and lived among us.</p><cite>John 1:1–3, 14</cite></blockquote>
+    <p class="part-lede after">“Word” is <em>logos</em>, the Greek philosophers’ name for the order running through the world (see <a href="tempered-body.html#greek-arche">Greek thought</a>). For Christians, that order is a person: Jesus of Nazareth.</p>
+    <h2 class="part" id="agape-trinity">One God in three</h2>
+    <p class="part-lede">Christians kept the one God of Israel, but came to speak of God as three persons, Father, Son and Holy Spirit, sharing one being. The councils of Nicaea (325) and Constantinople (381) set it down in the creed.</p>
+    <figure class="qfig wfig">
+      <svg viewBox="-260 -190 520 450" role="img" aria-labelledby="aca-t">
+        <title id="aca-t">The Shield of the Trinity, a medieval diagram: Father, Son and Holy Spirit at three corners, God at the center. Each is joined to the center by “is”, and to the others by “is not”: the Father is God, the Son is God, the Spirit is God, but the Father is not the Son, the Son is not the Spirit, the Spirit is not the Father.</title>
+        <path class="edge" d="M-170.0,-110.0 L170.0,-110.0"/>
+        <rect class="lab" x="-30" y="-124" width="60" height="22" rx="11"/><text class="sb it" x="0" y="-108">is not</text>
+        <path class="edge" d="M170.0,-110.0 L0.0,185.0"/>
+        <rect class="lab" x="55" y="23.5" width="60" height="22" rx="11"/><text class="sb it" x="85" y="39.5">is not</text>
+        <path class="edge" d="M0.0,185.0 L-170.0,-110.0"/>
+        <rect class="lab" x="-115" y="23.5" width="60" height="22" rx="11"/><text class="sb it" x="-85" y="39.5">is not</text>
+        <path class="spk" d="M-51.0,-33.0 L-132.6,-85.8"/>
+        <rect class="lab" x="-110.5" y="-74.5" width="34" height="22" rx="11"/><text class="sb it" x="-93.5" y="-58.5">is</text>
+        <circle class="node" cx="-170" cy="-110" r="46"/><text class="nm" x="-170" y="-105">Father</text>
+        <path class="spk" d="M51.0,-33.0 L132.6,-85.8"/>
+        <rect class="lab" x="76.5" y="-74.5" width="34" height="22" rx="11"/><text class="sb it" x="93.5" y="-58.5">is</text>
+        <circle class="node" cx="170" cy="-110" r="46"/><text class="nm" x="170" y="-105">Son</text>
+        <path class="spk" d="M0.0,55.5 L0.0,144.3"/>
+        <rect class="lab" x="-17" y="87.75" width="34" height="22" rx="11"/><text class="sb it" x="0" y="103.8">is</text>
+        <circle class="node" cx="0" cy="185" r="46"/><text class="nm" x="0" y="190">Holy Spirit</text>
+        <circle class="node hi" r="50"/><text class="nm big dk" x="0" y="7">God</text>
+      </svg>
+    </figure>
+    <p class="part-lede after">A medieval drawing, the Shield of the Trinity, put it in one figure: each person is God, and no person is another.</p>
+    <h2 class="part" id="agape-story">The story at the center</h2>
+    <p class="part-lede">The Christian year follows it.</p>
+    <div class="cards">
+      <section class="section"><h3>Incarnation</h3><span class="who">Christmas</span>
+        <p>God takes a human body, born to Mary in Bethlehem.</p></section>
+      <section class="section"><h3>Cross and resurrection</h3><span class="who">Easter</span>
+        <p>Jesus is crucified under Pontius Pilate, around 30 CE, and on the third day, his followers proclaim, is raised from the dead.</p></section>
+      <section class="section"><h3>The Spirit</h3><span class="who">Pentecost</span>
+        <p>The Holy Spirit comes on the disciples as wind and fire. Spirit here is <em>pneuma</em>: breath.</p></section>
+    </div>
+    <h2 class="part" id="agape-nothing">Out of nothing</h2>
+    <p class="part-lede">God made the world not from any matter already there, but from nothing, and made time along with it.</p>
+    <blockquote class="zq"><p>What was God doing before he made heaven and earth? There was no “before,” for there was no time until he made it.</p><cite>Augustine, Confessions 11.13</cite></blockquote>
+    <h2 class="part" id="agape-angels">The order of heaven</h2>
+    <p class="part-lede">Around 500, a Syrian monk writing under the name of Dionysius, Paul’s Athenian convert, set the angels in nine choirs, three by three, passing God’s light down to the world.</p>
+    <figure class="qfig wfig wide">
+      <svg viewBox="0 0 900 430" role="img" aria-labelledby="acb-t">
+        <title id="acb-t">The nine choirs of angels in Pseudo-Dionysius, three by three. Nearest God: seraphim, cherubim, thrones. The governors: dominions, virtues, powers. The messengers: principalities, archangels, angels. God’s light passes down through them, and the soul rises back up.</title>
+        <defs><marker id="cb-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
+        <circle class="sunb" cx="450" cy="34" r="16"/><text class="sb it" x="450" y="72">God</text>
+        <text class="gl en" x="196" y="126">Nearest God</text>
+        <circle class="choir c0" cx="320" cy="120" r="26"/><text class="nm" x="320" y="168">Seraphim</text>
+        <circle class="choir c0" cx="450" cy="120" r="26"/><text class="nm" x="450" y="168">Cherubim</text>
+        <circle class="choir c0" cx="580" cy="120" r="26"/><text class="nm" x="580" y="168">Thrones</text>
+        <text class="gl en" x="196" y="226">The governors</text>
+        <circle class="choir c1" cx="320" cy="220" r="26"/><text class="nm" x="320" y="268">Dominions</text>
+        <circle class="choir c1" cx="450" cy="220" r="26"/><text class="nm" x="450" y="268">Virtues</text>
+        <circle class="choir c1" cx="580" cy="220" r="26"/><text class="nm" x="580" y="268">Powers</text>
+        <text class="gl en" x="196" y="326">The messengers</text>
+        <circle class="choir c2" cx="320" cy="320" r="26"/><text class="nm" x="320" y="368">Principalities</text>
+        <circle class="choir c2" cx="450" cy="320" r="26"/><text class="nm" x="450" y="368">Archangels</text>
+        <circle class="choir c2" cx="580" cy="320" r="26"/><text class="nm" x="580" y="368">Angels</text>
+        <path class="ar" marker-end="url(#cb-a)" d="M760,70 L760,380"/><text class="sb st it" x="772" y="220">light passes</text><text class="sb st it" x="772" y="236">down</text>
+        <path class="ar" marker-end="url(#cb-a)" d="M150,392 L150,90" style="display:none"/>
+        <text class="sb it" x="450" y="418">and the soul rises back up, through purification, illumination and union</text>
+      </svg>
+    </figure>
+    <h2 class="part" id="agape-lives">The teachers, in order</h2>
+    <figure class="qfig wfig wide">
+      <svg viewBox="0 0 900 476" role="img" aria-labelledby="acd-t">
+        <title id="acd-t">The lives of Christian teachers, from Paul in the first century, through Origen, Antony, Basil, Augustine, Pseudo-Dionysius and Benedict, to Hildegard, Francis, Aquinas, Eckhart, Gregory Palamas, Julian of Norwich, Teresa of Ávila and John of the Cross in the 1500s.</title>
+        <path class="grid" d="M200.0,32.0 L200.0,460.0"/><text class="sb" x="200" y="24">0 CE</text>
+        <path class="grid" d="M270.0,32.0 L270.0,460.0"/><text class="sb" x="270" y="24">200 CE</text>
+        <path class="grid" d="M340.0,32.0 L340.0,460.0"/><text class="sb" x="340" y="24">400</text>
+        <path class="grid" d="M410.0,32.0 L410.0,460.0"/><text class="sb" x="410" y="24">600</text>
+        <path class="grid" d="M480.0,32.0 L480.0,460.0"/><text class="sb" x="480" y="24">800</text>
+        <path class="grid" d="M550.0,32.0 L550.0,460.0"/><text class="sb" x="550" y="24">1000</text>
+        <path class="grid" d="M620.0,32.0 L620.0,460.0"/><text class="sb" x="620" y="24">1200</text>
+        <path class="grid" d="M690.0,32.0 L690.0,460.0"/><text class="sb" x="690" y="24">1400</text>
+        <path class="grid" d="M760.0,32.0 L760.0,460.0"/><text class="sb" x="760" y="24">1600</text>
+        <text class="nm en big" x="186" y="55">Paul</text>
+        <rect class="life hi" x="201.8" y="44" width="20.7" height="12" rx="6"/>
+        <text class="sb st" x="232.4" y="54">apostle</text>
+        <text class="nm en" x="186" y="83">Origen</text>
+        <rect class="life" x="264.8" y="72" width="23.8" height="12" rx="6"/>
+        <text class="sb st" x="298.6" y="82">theologian</text>
+        <text class="nm en" x="186" y="111">Antony</text>
+        <rect class="life" x="287.9" y="100" width="36.8" height="12" rx="6"/>
+        <text class="sb st" x="334.6" y="110">desert father</text>
+        <text class="nm en" x="186" y="139">Basil</text>
+        <rect class="life" x="315.5" y="128" width="17.1" height="12" rx="6"/>
+        <text class="sb st" x="342.6" y="138">the first hospital</text>
+        <text class="nm en big" x="186" y="167">Augustine</text>
+        <rect class="life hi" x="323.9" y="156" width="26.6" height="12" rx="6"/>
+        <text class="sb st" x="360.5" y="166">Confessions</text>
+        <text class="nm en" x="186" y="195">Pseudo-Dionysius</text>
+        <circle class="dot" cx="375.0" cy="190" r="6"/>
+        <text class="sb st" x="385" y="194">the hierarchies</text>
+        <text class="nm en" x="186" y="223">Benedict</text>
+        <rect class="life" x="368.0" y="212" width="23.4" height="12" rx="6"/>
+        <text class="sb st" x="401.4" y="222">the Rule</text>
+        <text class="nm en big" x="186" y="251">Hildegard</text>
+        <rect class="life hi" x="584.3" y="240" width="28.4" height="12" rx="6"/>
+        <text class="sb st" x="622.6" y="250">abbess, healer</text>
+        <text class="nm en" x="186" y="279">Francis</text>
+        <rect class="life" x="613.4" y="268" width="15.7" height="12" rx="6"/>
+        <text class="sb st" x="639.1" y="278">poverty, joy</text>
+        <text class="nm en" x="186" y="307">Aquinas</text>
+        <rect class="life" x="628.8" y="296" width="17.2" height="12" rx="6"/>
+        <text class="sb st" x="655.9" y="306">theologian</text>
+        <text class="nm en" x="186" y="335">Eckhart</text>
+        <rect class="life" x="641.0" y="324" width="23.8" height="12" rx="6"/>
+        <text class="sb st" x="674.8" y="334">mystic</text>
+        <text class="nm en" x="186" y="363">Gregory Palamas</text>
+        <rect class="life" x="653.6" y="352" width="22.0" height="12" rx="6"/>
+        <text class="sb st" x="685.6" y="362">hesychast</text>
+        <text class="nm en" x="186" y="391">Julian of Norwich</text>
+        <rect class="life" x="670.0" y="380" width="25.6" height="12" rx="6"/>
+        <text class="sb st" x="705.6" y="390">anchoress</text>
+        <text class="nm en big" x="186" y="419">Teresa of Ávila</text>
+        <rect class="life hi" x="730.2" y="408" width="23.5" height="12" rx="6"/>
+        <text class="sb st" x="763.7" y="418">the castle</text>
+        <text class="nm en" x="186" y="447">John of the Cross</text>
+        <rect class="life" x="739.7" y="436" width="17.1" height="12" rx="6"/>
+        <text class="sb st" x="766.9" y="446">the dark night</text>
+      </svg>
+    </figure>
+</section>
+
+    <section class="panel" id="agape-temple" role="tabpanel" hidden>
+    <h2 class="part" id="agape-temple-what">The Temple</h2>
+    <p class="part-lede">Christianity holds that God took a human body, and that the body will rise again. The body is not to be escaped but honored, disciplined and, in the end, raised.</p>
+    <blockquote class="zq"><p>Do you not know that your body is a temple of the Holy Spirit within you, which you have from God? You are not your own.</p><cite>1 Corinthians 6:19</cite></blockquote>
+    <h2 class="part" id="agape-three">Body, soul and spirit</h2>
+    <p class="part-lede">Paul prays for all three (1 Thessalonians 5:23). Many theologians count only two, body and soul; Aquinas, following Aristotle, called the soul the form of the body.</p>
+    <div class="cards">
+      <section class="section"><h3>Body</h3><span class="who">Soma</span>
+        <p>Made by God and called good; the place where God is met and served.</p></section>
+      <section class="section"><h3>Soul</h3><span class="who">Psyche</span>
+        <p>Life itself: mind, will and feeling.</p></section>
+      <section class="section"><h3>Spirit</h3><span class="who">Pneuma</span>
+        <p>The part of a person open to God.</p></section>
+    </div>
+    <blockquote class="zq"><p>It is sown perishable; it is raised imperishable. It is sown a natural body; it is raised a spiritual body.</p><cite>1 Corinthians 15:42–44</cite></blockquote>
+    <h2 class="part" id="agape-discipline">Fasting and discipline</h2>
+    <p class="part-lede">From the start, Christians fasted on Wednesdays and Fridays (Didache 8), and for the forty days of Lent before Easter.</p>
+    <div class="cards">
+      <section class="section"><h3>The desert</h3><span class="who">Fourth century</span>
+        <p>Monks and nuns went into the Egyptian desert to fight their passions with fasting, vigils and work.</p></section>
+      <section class="section"><h3>Brother Ass</h3><span class="who">Francis of Assisi</span>
+        <p>Francis called his body Brother Ass, worked it hard, and asked its pardon before he died.</p></section>
+    </div>
+</section>
+
+    <section class="panel" id="agape-medicine" role="tabpanel" hidden>
+    <h2 class="part" id="agape-medicine-what">Medicine</h2>
+    <p class="part-lede">The Gospels are full of healings: the blind, the lame, lepers, a woman bleeding for twelve years. Christians took up care of the sick as a duty.</p>
+    <blockquote class="zq"><p>I was hungry and you gave me food, I was a stranger and you welcomed me, I was sick and you took care of me.</p><cite>Matthew 25:35–36</cite></blockquote>
+    <h2 class="part" id="agape-hospitals">The first hospitals</h2>
+    <p class="part-lede">Around 370, Basil of Caesarea built the Basileias, a town for the sick, the poor and travelers, staffed by monks and doctors. It is often called the first hospital.</p>
+    <blockquote class="zq"><p>Care of the sick must come before and above all else, so that they are served as Christ himself.</p><cite>The Rule of Benedict 36</cite></blockquote>
+    <div class="cards">
+      <section class="section"><h3>The infirmary garden</h3><span class="who">The plan of St Gall, about 820</span>
+        <p>Monastery plans set an infirmary beside a garden of healing herbs. Monks copied the Greek medical books and kept them alive.</p></section>
+      <section class="section"><h3>Anointing</h3><span class="who">James 5:14</span>
+        <p>Is anyone sick? Let them call the elders, who will pray over them and anoint them with oil.</p></section>
+    </div>
+    <div class="people">
+      <section class="person"><span class="mono" aria-hidden="true">H</span><h3>Hildegard of Bingen</h3><span class="when">1098–1179 · the Rhineland</span>
+        <p>Abbess, visionary, composer and healer. She wrote <em>Physica</em>, on the healing powers of plants, stones and animals, and <em>Causes and Cures</em>, on the body and its illnesses.</p></section>
+    </div>
+    <h2 class="part" id="agape-hildegard">Hildegard’s medicine</h2>
+    <p class="part-lede">She joined the Greek humors to the monastery garden and to a vision of creation alive with <em>viriditas</em>, “greenness,” the life force of God in all that grows.</p>
+    <div class="scroll"><table>
+      <thead><tr><th>Remedy</th><th>What she said of it</th><th>In Physica</th></tr></thead>
+      <tbody>
+        <tr><td>Spelt</td><td>The best of grains: warming, strengthening, and good for a cheerful mind</td><td>Book 1, plants</td></tr>
+        <tr><td>Fennel</td><td>Eaten daily, it makes a person glad and helps digestion</td><td>Book 1</td></tr>
+        <tr><td>Galangal</td><td>For pain in the heart</td><td>Book 1</td></tr>
+      </tbody></table></div>
+    <p class="part-lede after">She wrote for her century. This is history, not advice.</p>
+</section>
+
+    <section class="panel" id="agape-theosis" role="tabpanel" hidden>
+    <h2 class="part" id="agape-theosis-what">Theosis</h2>
+    <p class="part-lede">Becoming one with God. The East calls it theosis; the West, mystical union. Athanasius put it at its boldest.</p>
+    <blockquote class="zq"><p>God became human so that we might become god.</p><cite>Athanasius, On the Incarnation 54</cite></blockquote>
+    <h2 class="part" id="agape-ways">The three ways</h2>
+    <p class="part-lede">From Dionysius on, the path was described in three stages.</p>
+    <div class="cards">
+      <section class="section"><h3>Purgation</h3><span class="who">Cleansing</span>
+        <p>Turning from sin and taming the passions.</p></section>
+      <section class="section"><h3>Illumination</h3><span class="who">Light</span>
+        <p>The mind lit by God; virtue and prayer grow.</p></section>
+      <section class="section"><h3>Union</h3><span class="who">Oneness</span>
+        <p>The soul joined to God in love.</p></section>
+    </div>
+    <h2 class="part" id="agape-desert">The desert</h2>
+    <p class="part-lede">The first monks sought God in solitude.</p>
+    <div class="people">
+      <section class="person"><span class="mono" aria-hidden="true">Α</span><h3>Antony</h3><span class="when">251–356 · Egypt</span>
+        <p>Heard the gospel “sell what you own and give to the poor,” did so, and lived for decades alone in the desert. Others followed, and monasticism began.</p></section>
+    </div>
+    <blockquote class="zq"><p>Go and sit in your cell, and your cell will teach you everything.</p><cite>Abba Moses, Sayings of the Desert Fathers</cite></blockquote>
+    <h2 class="part" id="agape-hesychasm">Stillness</h2>
+    <p class="part-lede">In the East, <em>hesychia</em>, stillness, became a practice of its own.</p>
+    <div class="cards">
+      <section class="section"><h3>The Jesus Prayer</h3><span class="who">The Philokalia</span>
+        <p>“Lord Jesus Christ, Son of God, have mercy on me,” repeated with the breath, the head bowed, the mind brought down into the heart.</p></section>
+    </div>
+    <div class="people">
+      <section class="person"><span class="mono" aria-hidden="true">Γ</span><h3>Gregory Palamas</h3><span class="when">1296–1359 · Mount Athos, then Thessalonica</span>
+        <p>Defended the praying monks of Athos. God’s essence cannot be known, he taught, but God’s energies can be shared: the uncreated light the saints see, the light of the Transfiguration.</p></section>
+    </div>
+    <h2 class="part" id="agape-unknowing">The cloud of unknowing</h2>
+    <p class="part-lede">The negative way: God is beyond every thought, reached by love, not by knowledge.</p>
+    <blockquote class="zq"><p>By love he may be gotten and held; by thought, never.</p><cite>The Cloud of Unknowing 6, an English book of the 1300s</cite></blockquote>
+    <div class="people">
+      <section class="person"><span class="mono" aria-hidden="true">E</span><h3>Meister Eckhart</h3><span class="when">About 1260–1328 · Thuringia</span>
+        <p>Dominican preacher of the Godhead beyond God and the birth of God in the soul. Tried for heresy; some of his teachings were condemned after his death.</p></section>
+      <section class="person"><span class="mono" aria-hidden="true">J</span><h3>Julian of Norwich</h3><span class="when">1343–about 1416 · Norwich</span>
+        <p>An anchoress walled into a cell beside a church, who wrote down sixteen visions: the first book in English known to be by a woman.</p></section>
+    </div>
+    <blockquote class="zq"><p>All shall be well, and all shall be well, and all manner of thing shall be well.</p><cite>Julian of Norwich, Revelations of Divine Love 27</cite></blockquote>
+    <h2 class="part" id="agape-castle">The interior castle</h2>
+    <p class="part-lede">Teresa of Ávila pictured the soul as a castle of clear crystal, with God at its center, and the way to him as a journey inward through seven dwelling places.</p>
+    <figure class="qfig wfig wide">
+      <svg viewBox="-260 -260 980 550" role="img" aria-labelledby="acc-t">
+        <title id="acc-t">Teresa of Ávila’s interior castle: seven dwelling places, one inside the next, with God at the center. From the outside in: humility and prayer begun; the struggle to keep praying; a well-ordered good life; the prayer of quiet; union, where the silkworm becomes a butterfly; betrothal, with raptures and trials; and spiritual marriage, rest in God.</title>
+        <circle class="room0" r="240"/>
+        <circle class="room1" r="208"/>
+        <circle class="room2" r="176"/>
+        <circle class="room3" r="144"/>
+        <circle class="room4" r="112"/>
+        <circle class="room5" r="80"/>
+        <circle class="room6" r="48"/>
+        <circle class="sunb" r="18"/>
+        <path class="lead" d="M134.4,-179.2 L270,-195"/>
+        <text class="num st" x="280" y="-190">1</text><text class="nm st" x="300" y="-190">humility; prayer begun</text>
+        <path class="lead" d="M158.7,-108.0 L270,-135"/>
+        <text class="num st" x="280" y="-130">2</text><text class="nm st" x="300" y="-130">the struggle to keep praying</text>
+        <path class="lead" d="M152.0,-50.0 L270,-75"/>
+        <text class="num st" x="280" y="-70">3</text><text class="nm st" x="300" y="-70">a well-ordered good life</text>
+        <path class="lead" d="M127.7,-8.0 L270,-15"/>
+        <text class="num st" x="280" y="-10">4</text><text class="nm st" x="300" y="-10">the prayer of quiet: God begins to act</text>
+        <path class="lead" d="M94.3,18.0 L270,45"/>
+        <text class="num st" x="280" y="50">5</text><text class="nm st" x="300" y="50">union: the silkworm becomes a butterfly</text>
+        <path class="lead" d="M57.5,28.0 L270,105"/>
+        <text class="num st" x="280" y="110">6</text><text class="nm st" x="300" y="110">betrothal: raptures and trials</text>
+        <path class="lead" d="M23.2,22.0 L270,165"/>
+        <text class="num st" x="280" y="170">7</text><text class="nm st" x="300" y="170">spiritual marriage: rest in God</text>
+        <text class="sb it" x="0" y="274">the King dwells at the center; the soul journeys inward</text>
+      </svg>
+    </figure>
+    <div class="people">
+      <section class="person"><span class="mono" aria-hidden="true">T</span><h3>Teresa of Ávila</h3><span class="when">1515–1582 · Castile</span>
+        <p>Carmelite nun, reformer of her order, writer of <em>The Interior Castle</em>. Practical, funny and tireless, she founded seventeen convents.</p></section>
+      <section class="person"><span class="mono" aria-hidden="true">J</span><h3>John of the Cross</h3><span class="when">1542–1591 · Castile</span>
+        <p>Teresa’s friend and fellow reformer, imprisoned by his own order, where he wrote his poems. He named the dark night: the senses and then the soul stripped of every comfort, before union.</p></section>
+    </div>
+</section>
+
+    <section class="panel" id="agape-virtues" role="tabpanel" hidden>
+    <h2 class="part" id="agape-virtues-what">The Virtues</h2>
+    <p class="part-lede">Asked for the greatest commandment, Jesus answered with two, both from the Torah: love God with all your heart, soul and mind; and love your neighbor as yourself (Matthew 22:37–40).</p>
+    <h2 class="part" id="agape-sermon">The Sermon on the Mount</h2>
+    <p class="part-lede">Matthew 5–7: the center of Jesus’s teaching on how to live.</p>
+    <div class="scroll"><table>
+      <thead><tr><th>Blessed are</th><th>For they</th></tr></thead>
+      <tbody>
+        <tr><td>The poor in spirit</td><td>shall have the kingdom of heaven</td></tr>
+        <tr><td>Those who mourn</td><td>shall be comforted</td></tr>
+        <tr><td>The meek</td><td>shall inherit the earth</td></tr>
+        <tr><td>Those who hunger and thirst for justice</td><td>shall be filled</td></tr>
+        <tr><td>The merciful</td><td>shall receive mercy</td></tr>
+        <tr><td>The pure in heart</td><td>shall see God</td></tr>
+        <tr><td>The peacemakers</td><td>shall be called children of God</td></tr>
+        <tr><td>Those persecuted for justice</td><td>shall have the kingdom of heaven</td></tr>
+      </tbody></table></div>
+    <blockquote class="zq"><p>Love your enemies, and pray for those who persecute you.</p><cite>Matthew 5:44</cite></blockquote>
+    <blockquote class="zq"><p>In everything, do to others as you would have them do to you.</p><cite>Matthew 7:12</cite></blockquote>
+    <h2 class="part" id="agape-love">Agape</h2>
+    <p class="part-lede">Love that gives without return: the word Paul chose for the love of God.</p>
+    <blockquote class="zq"><p>Love is patient, love is kind. It does not envy, does not boast, is not proud. It keeps no record of wrongs. It bears all things, believes all things, hopes all things, endures all things. Faith, hope and love remain, these three; and the greatest of these is love.</p><cite>1 Corinthians 13:4–7, 13</cite></blockquote>
+    <h2 class="part" id="agape-seven">Seven virtues, seven sins</h2>
+    <p class="part-lede">The four virtues of the Greeks, joined to Paul’s three, made seven. Against them, the desert monk Evagrius listed eight bad thoughts; Gregory the Great trimmed them to seven.</p>
+    <div class="scroll"><table>
+      <thead><tr><th>The virtues</th><th>The deadly sins</th></tr></thead>
+      <tbody>
+        <tr><td>Prudence</td><td>Pride</td></tr>
+        <tr><td>Justice</td><td>Greed</td></tr>
+        <tr><td>Courage</td><td>Envy</td></tr>
+        <tr><td>Temperance</td><td>Wrath</td></tr>
+        <tr><td>Faith</td><td>Lust</td></tr>
+        <tr><td>Hope</td><td>Gluttony</td></tr>
+        <tr><td>Love</td><td>Sloth</td></tr>
+      </tbody></table></div>
+    <h2 class="part" id="agape-mercy">The works of mercy</h2>
+    <p class="part-lede">From Matthew 25: feed the hungry, give drink to the thirsty, welcome the stranger, clothe the naked, care for the sick, visit the prisoner; and, from the book of Tobit, bury the dead.</p>
+</section>
+
+    <section class="panel" id="agape-ages" role="tabpanel" hidden>
+    <h2 class="part" id="agape-ages-what">The Ages</h2>
+    <p class="part-lede">Christianity puts all of history on a single line, with Christ at its centre: the years themselves are counted before him and after.</p>
+    <div class="cards">
+      <section class="section"><h3>Kairos</h3><span class="who">The fullness of time</span>
+        <p>“The time is fulfilled, and the kingdom of God has come near” (Mark 1:15). “When the fullness of time had come, God sent his Son” (Galatians 4:4). Not time measured, but time ripe.</p></section>
+      <section class="section"><h3>Anno Domini</h3><span class="who">The year of the Lord</span>
+        <p>In 525 the monk Dionysius Exiguus counted the years from the incarnation, and Bede made the custom spread. He likely missed by a few years: Herod, who sought the child, died in 4 BCE.</p></section>
+      <section class="section"><h3>A day with the Lord</h3><span class="who">2 Peter 3:8</span>
+        <p>“With the Lord one day is as a thousand years, and a thousand years as one day.” God is not slow; he is patient.</p></section>
+    </div>
+    <h2 class="part" id="agape-augustine">Augustine on time</h2>
+    <p class="part-lede">In Book 11 of the <em>Confessions</em>, Augustine asks what time is, and finds it in the soul. The past lives on as memory, the future as expectation, and the present as attention: time is the stretching of the mind, <em>distentio animi</em>. God made the world not in time but with time, and lives in an eternal present.</p>
+    <blockquote class="zq"><p>What then is time? If no one asks me, I know. If I want to explain it to someone who asks, I do not know.</p><cite>Augustine, Confessions 11.14</cite></blockquote>
+    <h2 class="part" id="agape-six-ages">The ages of the world</h2>
+    <p class="part-lede">Augustine laid history out as six ages, like the six days of creation and the six stages of a life. The Middle Ages knew no other scheme.</p>
+    <figure class="qfig wfig wide">
+      <svg viewBox="0 0 920 250" role="img" aria-labelledby="aga-t">
+        <title id="aga-t">Augustine’s ages of the world as eight blocks. Six ages of history, matching the six days of creation and the six stages of a human life: Adam to the Flood, infancy; to Abraham, childhood; to David, youth; to the Exile in Babylon, young adulthood; to Christ, maturity; and from Christ to the end, old age. Then the seventh, the Sabbath rest, and the eighth day, eternity, beyond time. We are here, in the sixth age, the old age of the world.</title>
+        <rect class="blk h1" x="24" y="100" width="104" height="96" rx="4"/><text class="nm big" x="76.0" y="132">1</text><text class="sb" x="76.0" y="160">to the Flood</text><text class="sb it" x="76.0" y="178">infancy</text>
+        <rect class="blk h1" x="134" y="100" width="104" height="96" rx="4"/><text class="nm big" x="186.0" y="132">2</text><text class="sb" x="186.0" y="160">to Abraham</text><text class="sb it" x="186.0" y="178">childhood</text>
+        <rect class="blk h1" x="244" y="100" width="104" height="96" rx="4"/><text class="nm big" x="296.0" y="132">3</text><text class="sb" x="296.0" y="160">to David</text><text class="sb it" x="296.0" y="178">youth</text>
+        <rect class="blk h2" x="354" y="100" width="104" height="96" rx="4"/><text class="nm big" x="406.0" y="132">4</text><text class="sb" x="406.0" y="160">to the Exile</text><text class="sb it" x="406.0" y="178">young adulthood</text>
+        <rect class="blk h2" x="464" y="100" width="104" height="96" rx="4"/><text class="nm big" x="516.0" y="132">5</text><text class="sb" x="516.0" y="160">to Christ</text><text class="sb it" x="516.0" y="178">maturity</text>
+        <rect class="blk h3" x="574" y="100" width="104" height="96" rx="4"/><text class="nm big" x="626.0" y="132">6</text><text class="sb" x="626.0" y="160">from Christ</text><text class="sb it" x="626.0" y="178">old age</text>
+        <rect class="blk h4" style="stroke-dasharray:5 4" x="684" y="100" width="104" height="96" rx="4"/><text class="nm big dk" x="736.0" y="132">7</text><text class="sb dk" x="736.0" y="160">the Sabbath</text><text class="sb it dk" x="736.0" y="178">rest</text>
+        <rect class="blk h4" style="stroke-dasharray:5 4" x="794" y="100" width="104" height="96" rx="4"/><text class="nm big dk" x="846.0" y="132">8</text><text class="sb dk" x="846.0" y="160">the eighth day</text><text class="sb it dk" x="846.0" y="178">eternity</text>
+        <path class="cut" d="M681,88 L681,208"/><text class="sb it" x="788" y="226">beyond time</text>
+        <circle class="halo" cx="666.0" cy="100.0" r="14"/><circle class="dot" cx="666.0" cy="100.0" r="7"/>
+        <path class="ar" d="M666.0,62 L666.0,84"/><text class="nm big" x="666.0" y="34">we are here</text><text class="sb" x="666.0" y="52">the old age of the world</text>
+        <text class="sb it" x="333" y="226">six ages of history, as the six days of creation and the six ages of a life</text>
+      </svg>
+    </figure>
+    <h2 class="part" id="agape-year">The Christian year</h2>
+    <p class="part-lede">The line of history is lived as a circle of feasts, and the day as a round of prayer.</p>
+    <div class="cards">
+      <section class="section"><h3>The liturgical year</h3><span class="who">From Advent</span>
+        <p>Advent waits, Christmas and Epiphany reveal, Lent fasts, Easter rises, Pentecost sends the Spirit, and Ordinary Time grows. Easter moves: the first Sunday after the first full moon after the spring equinox, as fixed after Nicaea in 325.</p></section>
+      <section class="section"><h3>The hours</h3><span class="who">Seven times a day</span>
+        <p>“Seven times a day I praise you” (Psalm 119:164). Benedict’s monks rose in the night and prayed at set hours through the day, from Lauds at dawn to Compline at nightfall.</p></section>
+      <section class="section"><h3>The clock</h3><span class="who">From the monastery</span>
+        <p>Bells called the hours, and to ring them on time monasteries built the first mechanical clocks, in the late thirteenth century. The clock left the cloister for the town tower, and ordered the working day.</p></section>
+    </div>
+    <h2 class="part" id="agape-end">The end</h2>
+    <p class="part-lede">History ends not in a return but in a new creation.</p>
+    <div class="cards">
+      <section class="section"><h3>The millennium</h3><span class="who">Revelation 20</span>
+        <p>Satan bound for a thousand years while the saints reign with Christ. Augustine read it as the age of the Church, now; others have waited for it as a future kingdom on earth.</p></section>
+      <section class="section"><h3>All things new</h3><span class="who">Revelation 21</span>
+        <p>“I saw a new heaven and a new earth.” God will wipe away every tear, and there will be no more death, mourning or pain.</p></section>
+      <section class="section"><h3>The age of the Spirit</h3><span class="who">Joachim of Fiore, 12th c.</span>
+        <p>Three ages: of the Father, under the law; of the Son, under grace; and a coming age of the Spirit, of freedom and contemplation, which his followers expected around 1260. Some see in it the root of the modern idea of progress.</p></section>
+    </div>
+</section>
+
+    <p class="credit">The passages from the Bible and the Christian writers are our own short renderings, cited by book and section. The drawings are original.</p>
+    <p class="note">This is educational material, not medical or religious advice. Talk to a qualified practitioner before making changes to your health.</p>
+  </section>
+
+  <section class="fw" id="tawhid" role="tabpanel" hidden>
+    <p class="fw-lede">Islam: submission to the one God, a revealed book, and a path for the whole of life.</p>
+    <div class="tabs" role="tablist" aria-label="Islamic topics">
+      <button type="button" role="tab" data-view="tawhid-khalq" aria-controls="tawhid-khalq">Khalq</button>
+      <button type="button" role="tab" data-view="tawhid-fitra" aria-controls="tawhid-fitra">Fitra</button>
+      <button type="button" role="tab" data-view="tawhid-medicine" aria-controls="tawhid-medicine">Medicine</button>
+      <button type="button" role="tab" data-view="tawhid-tasawwuf" aria-controls="tawhid-tasawwuf">Tasawwuf</button>
+      <button type="button" role="tab" data-view="tawhid-sharia" aria-controls="tawhid-sharia">Sharia</button>
+      <button type="button" role="tab" data-view="tawhid-dahr" aria-controls="tawhid-dahr">Dahr</button>
+    </div>
+
+    <section class="panel" id="tawhid-khalq" role="tabpanel">
+    <h2 class="part" id="tawhid-khalq-what">Khalq</h2>
+    <p class="part-lede">Creation. Islam means submission, to the one God, <em>Allah</em>, which is simply the Arabic for God: the God of Abraham, Moses and Jesus. The Quran, which Muslims hold to be God’s own speech revealed to Muhammad between 610 and 632, tells of creation in verses spread through the book rather than in one story.</p>
+    <blockquote class="zq"><p>Originator of the heavens and the earth: when he decrees a thing, he only says to it, “Be,” and it is.</p><cite>Quran 2:117</cite></blockquote>
+    <h2 class="part" id="tawhid-oneness">Tawhid</h2>
+    <p class="part-lede">Oneness, the heart of Islam. God has no partner, no image and no equal. To set anything beside God, <em>shirk</em>, is the gravest sin.</p>
+    <blockquote class="zq"><p>Say: he is God, the One; God, the Everlasting Refuge. He does not beget, nor was he begotten, and there is none like him.</p><cite>Quran 112</cite></blockquote>
+    <div class="cards">
+      <section class="section"><h3>The beautiful names</h3><span class="who">Ninety-nine</span>
+        <p>God is known by his names: the Merciful, the Compassionate, the Peace, the Light, the Near. Every chapter of the Quran but one opens “In the name of God, the Merciful, the Compassionate.”</p></section>
+      <section class="section"><h3>Beyond</h3><span class="who">Quran 6:103</span>
+        <p>Eyes do not reach him, but he reaches all eyes.</p></section>
+      <section class="section"><h3>Near</h3><span class="who">Quran 50:16</span>
+        <p>We are nearer to the human being than the vein in their neck.</p></section>
+    </div>
+    <h2 class="part" id="tawhid-making">The making of the world</h2>
+    <div class="cards">
+      <section class="section"><h3>Six days</h3><span class="who">Quran 7:54</span>
+        <p>God created the heavens and the earth in six days, then established himself on the throne.</p></section>
+      <section class="section"><h3>Joined, then parted</h3><span class="who">Quran 21:30</span>
+        <p>The heavens and the earth were one mass, and God split them apart.</p></section>
+      <section class="section"><h3>From water</h3><span class="who">Quran 21:30</span>
+        <p>From water God made every living thing.</p></section>
+      <section class="section"><h3>Seven heavens</h3><span class="who">Quran 67:3</span>
+        <p>Seven heavens, one above the other, and no flaw to be seen in them.</p></section>
+    </div>
+    <h2 class="part" id="tawhid-beings">Angels, jinn and humans</h2>
+    <div class="cards">
+      <section class="section"><h3>Angels</h3><span class="who">Made of light</span>
+        <p>They do God’s will without fail. Gabriel, Jibril, brought the Quran to the Prophet.</p></section>
+      <section class="section"><h3>Jinn</h3><span class="who">Smokeless fire</span>
+        <p>Unseen beings with free will, some believing and some not (Quran 55:15).</p></section>
+      <section class="section"><h3>Humans</h3><span class="who">Clay</span>
+        <p>Adam was made from clay and taught the names of all things. God told the angels to bow to him; all did but Iblis, who said: I am better than he; you made me of fire and him of clay (7:12).</p></section>
+      <section class="section"><h3>The trust</h3><span class="who">Quran 33:72</span>
+        <p>God offered the trust, the <em>amana</em>, to the heavens, the earth and the mountains. They refused it; the human being took it on.</p></section>
+    </div>
+    <p class="part-lede after">The human is God’s <em>khalifa</em>, his steward on earth (Quran 2:30).</p>
+    <h2 class="part" id="tawhid-miraj">The Night Journey</h2>
+    <p class="part-lede">In a single night, the tradition holds, the Prophet was carried from Mecca to Jerusalem (Quran 17:1), then up through the seven heavens to the Lote Tree of the Utmost Boundary (53:14). There the daily prayers were given: fifty at first, then, on Moses’s urging, five.</p>
+    <figure class="qfig wfig">
+      <svg viewBox="110 -70 750 760" role="img" aria-labelledby="aia-t">
+        <title id="aia-t">The Night Journey: by night from Mecca to Jerusalem, then up through seven heavens, a prophet in each. First, Adam; second, John and Jesus; third, Joseph; fourth, Idris; fifth, Aaron; sixth, Moses; seventh, Abraham. Above them, the Lote Tree of the Utmost Boundary.</title>
+        <defs><marker id="ia-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
+        <rect class="heav h0" x="260" y="458" width="380" height="44" rx="22"/>
+        <text class="hl" x="438" y="486">First heaven</text><text class="nm big st" x="462" y="487">Adam</text>
+        <rect class="heav h1" x="272" y="406" width="356" height="44" rx="22"/>
+        <text class="hl" x="438" y="434">Second</text><text class="nm big st" x="462" y="435">John and Jesus</text>
+        <rect class="heav h2" x="284" y="354" width="332" height="44" rx="22"/>
+        <text class="hl" x="438" y="382">Third</text><text class="nm big st" x="462" y="383">Joseph</text>
+        <rect class="heav h3" x="296" y="302" width="308" height="44" rx="22"/>
+        <text class="hl" x="438" y="330">Fourth</text><text class="nm big st" x="462" y="331">Idris</text>
+        <rect class="heav h4" x="308" y="250" width="284" height="44" rx="22"/>
+        <text class="hl" x="438" y="278">Fifth</text><text class="nm big st" x="462" y="279">Aaron</text>
+        <rect class="heav h5" x="320" y="198" width="260" height="44" rx="22"/>
+        <text class="hl" x="438" y="226">Sixth</text><text class="nm big st" x="462" y="227">Moses</text>
+        <rect class="heav h6" x="332" y="146" width="236" height="44" rx="22"/>
+        <text class="hl" x="438" y="174">Seventh</text><text class="nm big st" x="462" y="175">Abraham</text>
+        <path class="trunk" d="M444,78 C446,60 440,46 432,36 M450,78 L450,30 M456,78 C454,60 462,46 470,38"/>
+        <circle class="leaf" cx="450" cy="4" r="34"/>
+        <circle class="leaf" cx="414" cy="18" r="26"/>
+        <circle class="leaf" cx="486" cy="18" r="26"/>
+        <circle class="leaf" cx="428" cy="-14" r="24"/>
+        <circle class="leaf" cx="472" cy="-14" r="24"/>
+        <circle class="leaf" cx="450" cy="-30" r="22"/>
+        <circle class="leaf" cx="396" cy="-2" r="18"/>
+        <circle class="leaf" cx="504" cy="-2" r="18"/>
+        <text class="nm big en" x="376" y="-4">The Lote Tree</text><text class="hl" x="376" y="16">of the Utmost Boundary</text>
+        <path class="earthb" d="M150,600 L760,600"/>
+        <circle class="dot" cx="210" cy="600" r="7"/><circle class="dot" cx="450" cy="600" r="7"/>
+        <text class="nm big" x="210" y="630">Mecca</text><text class="nm big" x="450" y="630">Jerusalem</text>
+        <path class="ar dash" marker-end="url(#ia-a)" d="M222,590 C300,566 360,566 436,588"/>
+        <text class="hl it mid" x="330" y="556">by night</text>
+        <path class="ascent" marker-end="url(#ia-a)" d="M450,590 A257.5,257.5 0 0 0 450,75"/>
+        <text class="nm big st" x="726" y="330">The ascent</text><text class="hl it st" x="726" y="350">the Mi’raj</text>
+        <text class="cap" x="450" y="672">up through the seven heavens; a prophet greets him in each</text>
+      </svg>
+    </figure>
+    <h2 class="part" id="tawhid-lives">The figures, in order</h2>
+    <figure class="qfig wfig wide">
+      <svg viewBox="0 0 900 420" role="img" aria-labelledby="aie-t">
+        <title id="aie-t">The lives of Muslim figures, from the Prophet Muhammad, 570 to 632, through Hasan al-Basri, Rabia, al-Junayd, al-Razi and al-Hallaj, to Ibn Sina, al-Ghazali, Ibn Rushd, Ibn Arabi, Rumi, Ibn al-Nafis and Ibn Khaldun in the 1300s.</title>
+        <path class="grid" d="M200.0,32.0 L200.0,404.0"/><text class="sb" x="200" y="24">550</text>
+        <path class="grid" d="M293.3,32.0 L293.3,404.0"/><text class="sb" x="293.3" y="24">700</text>
+        <path class="grid" d="M386.7,32.0 L386.7,404.0"/><text class="sb" x="386.7" y="24">850</text>
+        <path class="grid" d="M480.0,32.0 L480.0,404.0"/><text class="sb" x="480" y="24">1000</text>
+        <path class="grid" d="M573.3,32.0 L573.3,404.0"/><text class="sb" x="573.3" y="24">1150</text>
+        <path class="grid" d="M666.7,32.0 L666.7,404.0"/><text class="sb" x="666.7" y="24">1300</text>
+        <path class="grid" d="M760.0,32.0 L760.0,404.0"/><text class="sb" x="760" y="24">1450</text>
+        <text class="nm en big" x="186" y="55">Muhammad</text>
+        <rect class="life hi" x="212.4" y="44" width="38.6" height="12" rx="6"/>
+        <text class="sb st" x="261" y="54">the Prophet</text>
+        <text class="nm en" x="186" y="83">Hasan al-Basri</text>
+        <rect class="life" x="257.2" y="72" width="53.5" height="12" rx="6"/>
+        <text class="sb st" x="320.8" y="82">ascetic</text>
+        <text class="nm en" x="186" y="111">Rabia</text>
+        <rect class="life" x="302.0" y="100" width="54.1" height="12" rx="6"/>
+        <text class="sb st" x="366.2" y="110">Sufi</text>
+        <text class="nm en" x="186" y="139">al-Junayd</text>
+        <rect class="life" x="374.2" y="128" width="49.8" height="12" rx="6"/>
+        <text class="sb st" x="434" y="138">Sufi</text>
+        <text class="nm en" x="186" y="167">al-Razi</text>
+        <rect class="life" x="389.2" y="156" width="44.2" height="12" rx="6"/>
+        <text class="sb st" x="443.3" y="166">physician</text>
+        <text class="nm en" x="186" y="195">al-Hallaj</text>
+        <rect class="life" x="391.6" y="184" width="39.8" height="12" rx="6"/>
+        <text class="sb st" x="441.5" y="194">Sufi, martyr</text>
+        <text class="nm en big" x="186" y="223">Ibn Sina</text>
+        <rect class="life hi" x="467.6" y="212" width="35.5" height="12" rx="6"/>
+        <text class="sb st" x="513" y="222">the Canon</text>
+        <text class="nm en big" x="186" y="251">al-Ghazali</text>
+        <rect class="life hi" x="516.1" y="240" width="33.0" height="12" rx="6"/>
+        <text class="sb st" x="559.1" y="250">theologian, Sufi</text>
+        <text class="nm en" x="186" y="279">Ibn Rushd</text>
+        <rect class="life" x="558.4" y="268" width="44.8" height="12" rx="6"/>
+        <text class="sb st" x="613.2" y="278">philosopher, judge</text>
+        <text class="nm en" x="186" y="307">Ibn Arabi</text>
+        <rect class="life" x="582.7" y="296" width="46.7" height="12" rx="6"/>
+        <text class="sb st" x="639.3" y="306">Sufi</text>
+        <text class="nm en big" x="186" y="335">Rumi</text>
+        <rect class="life hi" x="608.8" y="324" width="41.1" height="12" rx="6"/>
+        <text class="sb st" x="659.9" y="334">the Masnavi</text>
+        <text class="nm en" x="186" y="363">Ibn al-Nafis</text>
+        <rect class="life" x="612.5" y="352" width="46.7" height="12" rx="6"/>
+        <text class="sb st" x="669.2" y="362">physician</text>
+        <text class="nm en" x="186" y="391">Ibn Khaldun</text>
+        <rect class="life" x="686.6" y="380" width="46.0" height="12" rx="6"/>
+        <text class="sb st" x="742.6" y="390">historian</text>
+      </svg>
+    </figure>
+</section>
+
+    <section class="panel" id="tawhid-fitra" role="tabpanel" hidden>
+    <h2 class="part" id="tawhid-fitra-what">Fitra</h2>
+    <p class="part-lede">The original nature. Every child, the Prophet said, is born in the <em>fitra</em>, a nature turned toward God (Bukhari 1385). The body is a trust from God, to be kept clean and well, and returned.</p>
+    <h2 class="part" id="tawhid-soul">Self, spirit and heart</h2>
+    <div class="scroll"><table>
+      <thead><tr><th>Word</th><th>What it is</th></tr></thead>
+      <tbody>
+        <tr><td><em>Nafs</em></td><td>The self: the ego and its appetites, which can be trained.</td></tr>
+        <tr><td><em>Ruh</em></td><td>The spirit God breathed into Adam (15:29). “They ask you about the spirit. Say: the spirit is of my Lord’s command, and you have been given only a little knowledge” (17:85).</td></tr>
+        <tr><td><em>Qalb</em></td><td>The heart, where faith and understanding live.</td></tr>
+        <tr><td><em>‘Aql</em></td><td>The intellect, which knows and weighs.</td></tr>
+      </tbody></table></div>
+    <blockquote class="zq"><p>In the body there is a piece of flesh: if it is sound, the whole body is sound, and if it is corrupt, the whole body is corrupt. It is the heart.</p><cite>Bukhari 52</cite></blockquote>
+    <h2 class="part" id="tawhid-nafs">Three states of the self</h2>
+    <p class="part-lede">The Quran names three, which the Sufis read as stages of a journey.</p>
+    <figure class="qfig wfig wide">
+      <svg viewBox="0 0 880 340" role="img" aria-labelledby="aib-t">
+        <title id="aib-t">The three states of the self in the Quran, as rising steps: the commanding self, which urges toward wrong (12:53); the blaming self, the conscience (75:2); and the self at peace, which returns to its Lord content (89:27–28).</title>
+        <rect class="blk h2" x="40" y="220" width="250" height="80" rx="4"/>
+        <text class="nm big" x="165" y="170">The commanding self</text><text class="sb it" x="165" y="188">al-nafs al-ammara</text><text class="sb" x="165" y="206">urges toward wrong</text><text class="sb it" x="165" y="324">Quran 12:53</text>
+        <rect class="blk h3" x="320" y="160" width="250" height="140" rx="4"/>
+        <text class="nm big" x="445" y="110">The blaming self</text><text class="sb it" x="445" y="128">al-nafs al-lawwama</text><text class="sb" x="445" y="146">conscience: it reproaches</text><text class="sb it" x="445" y="324">Quran 75:2</text>
+        <rect class="blk h4" x="600" y="100" width="250" height="200" rx="4"/>
+        <text class="nm big" x="725" y="50">The self at peace</text><text class="sb it" x="725" y="68">al-nafs al-mutma’inna</text><text class="sb" x="725" y="86">returns to its Lord, content</text><text class="sb it" x="725" y="324">Quran 89:27–28</text>
+      </svg>
+    </figure>
+    <blockquote class="zq"><p>O soul at peace, return to your Lord, well pleased and well pleasing.</p><cite>Quran 89:27–28</cite></blockquote>
+    <h2 class="part" id="tawhid-purity">Purity</h2>
+    <p class="part-lede">“Purity is half of faith” (Muslim 223). Before prayer comes washing, <em>wudu</em>: the face, the arms to the elbows, a wipe of the head, the feet to the ankles (Quran 5:6).</p>
+    <h2 class="part" id="tawhid-salat">Prayer in the body</h2>
+    <p class="part-lede">Five times a day, at dawn, noon, afternoon, sunset and night, facing Mecca. Each cycle of prayer moves through the body: standing, bowing, rising, prostrating with the forehead on the ground, and sitting.</p>
+    <h2 class="part" id="tawhid-sawm">Fasting</h2>
+    <p class="part-lede">Through the month of Ramadan, no food, drink or intimacy from dawn to sunset; the fast is broken together at dusk (Quran 2:183–187).</p>
+</section>
+
+    <section class="panel" id="tawhid-medicine" role="tabpanel" hidden>
+    <h2 class="part" id="tawhid-medicine-what">Medicine</h2>
+    <p class="part-lede">God has not sent down a disease without sending down a cure for it, the Prophet said (Bukhari 5678). Two streams grew from that: the Prophet’s own medicine, from his sayings, and the great hospital medicine of the Islamic world, built on the Greeks.</p>
+    <h2 class="part" id="tawhid-prophetic">The Prophet’s medicine</h2>
+    <div class="cards">
+      <section class="section"><h3>Honey</h3><span class="who">Quran 16:69</span>
+        <p>From the bellies of bees comes a drink of many colors, in which there is healing for people.</p></section>
+      <section class="section"><h3>Black seed</h3><span class="who">Bukhari 5688</span>
+        <p>Nigella seed, a cure for every disease but death.</p></section>
+      <section class="section"><h3>Cupping</h3><span class="who">Bukhari 5696</span>
+        <p>Drawing blood with cups, <em>hijama</em>: among the best of treatments.</p></section>
+      <section class="section"><h3>The measure in eating</h3><span class="who">Tirmidhi 2380</span>
+        <p>A third of the stomach for food, a third for drink, and a third for breath.</p></section>
+      <section class="section"><h3>Plague</h3><span class="who">Bukhari 5728</span>
+        <p>If you hear of plague in a land, do not go there; if it breaks out where you are, do not leave.</p></section>
+    </div>
+    <h2 class="part" id="tawhid-bimaristan">The hospitals</h2>
+    <p class="part-lede">The <em>bimaristan</em> took in all comers, free, with wards for each kind of illness, pharmacies and libraries. The al-Mansuri hospital in Cairo, opened in 1284, could hold thousands. Some soothed the sick with music and the sound of water.</p>
+    <div class="people">
+      <section class="person"><span class="mono" aria-hidden="true">ر</span><h3>al-Razi</h3><span class="when">854–925 · Rayy, then Baghdad</span>
+        <p>Ran the hospitals of Rayy and Baghdad, and was the first to tell smallpox from measles. The story goes that he chose a hospital site by hanging meat around the city to see where it spoiled slowest.</p></section>
+      <section class="person"><span class="mono" aria-hidden="true">ا</span><h3>Ibn Sina</h3><span class="when">980–1037 · Bukhara, then Persia</span>
+        <p>Knew the Quran by heart at ten and was practicing medicine in his teens. His <em>Canon of Medicine</em> ordered all Greek and Arabic medicine, and was taught in Europe for five hundred years.</p></section>
+      <section class="person"><span class="mono" aria-hidden="true">ن</span><h3>Ibn al-Nafis</h3><span class="when">1213–1288 · Damascus, then Cairo</span>
+        <p>Saw that blood passes from the heart through the lungs and back, correcting Galen, three centuries before Europe found the same.</p></section>
+    </div>
+    <p class="part-lede after">Greek medicine in Arabic is still practiced in South Asia as Unani, from <em>Yunan</em>, Greece. For its roots, see <a href="tempered-body.html#greek-humors">the four humors</a>.</p>
+    <p class="part-lede after">These remedies are history, not advice.</p>
+</section>
+
+    <section class="panel" id="tawhid-tasawwuf" role="tabpanel" hidden>
+    <h2 class="part" id="tawhid-tasawwuf-what">Tasawwuf</h2>
+    <p class="part-lede">Sufism, the inner path of Islam. The name may come from <em>suf</em>, the plain wool its first ascetics wore. Its goal is to know God directly, through love and remembrance, within the law and not instead of it.</p>
+    <blockquote class="zq"><p>Excellence is to worship God as though you see him; and if you do not see him, he sees you.</p><cite>Muslim 8, the angel Gabriel’s questions to the Prophet</cite></blockquote>
+    <h2 class="part" id="tawhid-dhikr">Remembrance</h2>
+    <p class="part-lede"><em>Dhikr</em>: repeating God’s names, or “there is no god but God,” often with the breath and the body, alone or in a circle. Some orders add listening to music, <em>sama</em>; Rumi’s followers turn in a slow whirling dance.</p>
+    <blockquote class="zq"><p>Surely in the remembrance of God do hearts find rest.</p><cite>Quran 13:28</cite></blockquote>
+    <h2 class="part" id="tawhid-stations">The path</h2>
+    <p class="part-lede">The early Sufi al-Sarraj listed seven stations on the way. Each is earned; between them come states, given by God.</p>
+    <figure class="qfig wfig wide">
+      <svg viewBox="0 0 1010 380" role="img" aria-labelledby="aic-t">
+        <title id="aic-t">The seven stations of the Sufi path in al-Sarraj’s list, as rising steps: repentance, wariness, renunciation, poverty, patience, trust in God and contentment; beyond them, fana, the passing away of the self, and baqa, abiding in God.</title>
+        <defs><marker id="ic-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
+        <rect class="blk h1" x="30" y="290" width="96" height="40" rx="3"/>
+        <text class="nm" x="78" y="266">Repentance</text><text class="sb it" x="78" y="282">tawba</text>
+        <rect class="blk h1" x="136" y="260" width="96" height="70" rx="3"/>
+        <text class="nm" x="184" y="236">Wariness</text><text class="sb it" x="184" y="252">wara’</text>
+        <rect class="blk h2" x="242" y="230" width="96" height="100" rx="3"/>
+        <text class="nm" x="290" y="206">Renunciation</text><text class="sb it" x="290" y="222">zuhd</text>
+        <rect class="blk h2" x="348" y="200" width="96" height="130" rx="3"/>
+        <text class="nm" x="396" y="176">Poverty</text><text class="sb it" x="396" y="192">faqr</text>
+        <rect class="blk h3" x="454" y="170" width="96" height="160" rx="3"/>
+        <text class="nm" x="502" y="146">Patience</text><text class="sb it" x="502" y="162">sabr</text>
+        <rect class="blk h3" x="560" y="140" width="96" height="190" rx="3"/>
+        <text class="nm" x="608" y="116">Trust</text><text class="sb it" x="608" y="132">tawakkul</text>
+        <rect class="blk h4" x="666" y="110" width="96" height="220" rx="3"/>
+        <text class="nm" x="714" y="86">Contentment</text><text class="sb it" x="714" y="102">rida</text>
+        <path class="ar dash" marker-end="url(#ic-a)" d="M796,104 L836,104"/><path class="ar dash" marker-end="url(#ic-a)" d="M850,92 L850,62"/>
+        <text class="nm big st" x="844" y="110">Fana</text><text class="sb st" x="844" y="128">the self passes away</text><text class="nm big st" x="844" y="40">Baqa</text><text class="sb st" x="844" y="58">abiding in God</text>
+        <text class="sb it st" x="30" y="360">stations, maqamat, are earned by effort; states, ahwal, come as gifts along the way</text>
+      </svg>
+    </figure>
+    <blockquote class="zq"><p>My servant draws near to me until I love him; and when I love him, I become the hearing with which he hears, the sight with which he sees, the hand with which he grasps, and the foot with which he walks.</p><cite>A saying of God through the Prophet, Bukhari 6502</cite></blockquote>
+    <h2 class="part" id="tawhid-sufis">The Sufis</h2>
+    <div class="people">
+      <section class="person"><span class="mono" aria-hidden="true">ر</span><h3>Rabia</h3><span class="when">About 714–801 · Basra</span>
+        <p>A freed slave who became the great teacher of love for God alone. She was seen carrying a torch and a bucket: to burn paradise and put out hell, so that God would be loved for himself.</p></section>
+      <section class="person"><span class="mono" aria-hidden="true">ح</span><h3>al-Hallaj</h3><span class="when">858–922 · Baghdad</span>
+        <p>Cried out “I am the Truth,” one of God’s names, in ecstasy, and was executed for it. Later Sufis honored him as a martyr of love.</p></section>
+      <section class="person"><span class="mono" aria-hidden="true">غ</span><h3>al-Ghazali</h3><span class="when">1058–1111 · Tus, then Baghdad</span>
+        <p>The most famous scholar of his day. In a crisis of doubt he left his chair and wandered for years as a Sufi, then wrote <em>The Revival of the Religious Sciences</em>, joining the inner path to the law.</p></section>
+      <section class="person"><span class="mono" aria-hidden="true">ع</span><h3>Ibn Arabi</h3><span class="when">1165–1240 · Murcia, then Damascus</span>
+        <p>Called the Greatest Master. His vast writings see all things as mirrors of God’s names, an idea later called the unity of being.</p></section>
+      <section class="person"><span class="mono" aria-hidden="true">ر</span><h3>Rumi</h3><span class="when">1207–1273 · Balkh, then Konya</span>
+        <p>A scholar transformed by his friendship with the wandering dervish Shams of Tabriz. His <em>Masnavi</em> is called the Quran in Persian.</p></section>
+    </div>
+    <blockquote class="zq"><p>Listen to the reed, how it tells a tale, complaining of separation: since I was cut from the reed bed, my cry has made men and women weep.</p><cite>Rumi, Masnavi 1.1–2</cite></blockquote>
+</section>
+
+    <section class="panel" id="tawhid-sharia" role="tabpanel" hidden>
+    <h2 class="part" id="tawhid-sharia-what">Sharia</h2>
+    <p class="part-lede">The path, literally the way to a watering place: God’s guidance for the whole of life, worship and dealings with others alike. Scholars work out its rulings from the Quran and the Prophet’s example, the <em>Sunna</em>, and the schools differ.</p>
+    <h2 class="part" id="tawhid-pillars">The five pillars</h2>
+    <figure class="qfig wfig wide">
+      <svg viewBox="0 0 860 390" role="img" aria-labelledby="aid-t">
+        <title id="aid-t">The five pillars of Islam holding up a roof: shahada, the witness of faith; salat, prayer; zakat, alms; sawm, fasting; and hajj, pilgrimage.</title>
+        <path class="roof" d="M60,100 L430,20 L800,100 Z"/><text class="nm big" x="430" y="82">Islam</text>
+        <rect class="pillar" x="100" y="110" width="60" height="190"/>
+        <text class="nm" x="130" y="326">Shahada</text><text class="sb" x="130" y="344">witness</text>
+        <rect class="pillar" x="250" y="110" width="60" height="190"/>
+        <text class="nm" x="280" y="326">Salat</text><text class="sb" x="280" y="344">prayer</text>
+        <rect class="pillar" x="400" y="110" width="60" height="190"/>
+        <text class="nm" x="430" y="326">Zakat</text><text class="sb" x="430" y="344">alms</text>
+        <rect class="pillar" x="550" y="110" width="60" height="190"/>
+        <text class="nm" x="580" y="326">Sawm</text><text class="sb" x="580" y="344">fasting</text>
+        <rect class="pillar" x="700" y="110" width="60" height="190"/>
+        <text class="nm" x="730" y="326">Hajj</text><text class="sb" x="730" y="344">pilgrimage</text>
+        <rect class="base" x="60" y="300" width="740" height="0.1"/><path class="baseln" d="M60.0,300.0 L800.0,300.0"/>
+        <text class="sb it" x="430" y="376">Islam is built on five, the Prophet said (Bukhari 8)</text>
+      </svg>
+    </figure>
+    <div class="scroll"><table>
+      <thead><tr><th>Pillar</th><th>What it asks</th></tr></thead>
+      <tbody>
+        <tr><td>Shahada</td><td>To bear witness: there is no god but God, and Muhammad is the messenger of God.</td></tr>
+        <tr><td>Salat</td><td>Prayer five times a day, facing Mecca.</td></tr>
+        <tr><td>Zakat</td><td>A fixed share of wealth, usually a fortieth of savings held a year, given to the poor.</td></tr>
+        <tr><td>Sawm</td><td>Fasting in Ramadan, dawn to sunset.</td></tr>
+        <tr><td>Hajj</td><td>Pilgrimage to Mecca, once in a lifetime, for those able.</td></tr>
+      </tbody></table></div>
+    <p class="part-lede after">Faith, <em>iman</em>, rests on six beliefs: in God, his angels, his books, his messengers, the Last Day, and his decree (Muslim 8).</p>
+    <h2 class="part" id="tawhid-akhlaq">Character</h2>
+    <p class="part-lede"><em>Akhlaq</em>: “I was sent to perfect good character,” the Prophet said.</p>
+    <blockquote class="zq"><p>None of you truly believes until he loves for his brother what he loves for himself.</p><cite>Bukhari 13</cite></blockquote>
+    <blockquote class="zq"><p>We made you peoples and tribes so that you might know one another. The noblest of you in God’s sight is the most mindful of him.</p><cite>Quran 49:13</cite></blockquote>
+    <div class="cards">
+      <section class="section"><h3>Justice</h3><span class="who">Quran 4:135</span>
+        <p>Stand firm for justice, as witnesses for God, even against yourselves, your parents or your kin.</p></section>
+      <section class="section"><h3>Parents</h3><span class="who">Quran 17:23–24</span>
+        <p>Do not say even “uff” to them; lower to them the wing of humility, out of mercy.</p></section>
+      <section class="section"><h3>Neighbors</h3><span class="who">Bukhari 6014</span>
+        <p>Gabriel kept urging me to treat my neighbor well, until I thought he would make him my heir.</p></section>
+      <section class="section"><h3>The orphan and the beggar</h3><span class="who">Quran 93:9–10</span>
+        <p>Do not oppress the orphan, and do not turn away one who asks.</p></section>
+      <section class="section"><h3>No compulsion</h3><span class="who">Quran 2:256</span>
+        <p>There is no compulsion in religion.</p></section>
+    </div>
+</section>
+
+    <section class="panel" id="tawhid-dahr" role="tabpanel" hidden>
+    <h2 class="part" id="tawhid-dahr-what">Dahr</h2>
+    <p class="part-lede">The Quran has many words for time: <em>dahr</em>, the long span; <em>waqt</em>, the appointed moment; <em>asr</em>, the passing afternoon; <em>al-sa‘a</em>, the Hour. It swears by time itself.</p>
+    <blockquote class="zq"><p>By time: surely humankind is in loss, except those who believe and do good, and urge one another to the truth, and urge one another to patience.</p><cite>Quran 103, al-Asr</cite></blockquote>
+    <div class="cards">
+      <section class="section"><h3>I am time</h3><span class="who">Hadith qudsi</span>
+        <p>“The son of Adam wrongs me: he curses time, and I am time. In my hand is the command; I turn the night and the day” (Bukhari 4826; Muslim 2246). Time is not a blind power, as the old Arabs feared, but God’s working.</p></section>
+      <section class="section"><h3>Only time destroys us</h3><span class="who">Quran 45:24</span>
+        <p>The deniers say: “There is nothing but our life in this world; we die and we live, and nothing destroys us but time.” The Quran answers that they speak without knowledge.</p></section>
+      <section class="section"><h3>A day with your Lord</h3><span class="who">Quran 22:47; 70:4</span>
+        <p>A day with God is like a thousand years of your counting; the angels and the Spirit ascend in a day whose length is fifty thousand years.</p></section>
+    </div>
+    <h2 class="part" id="tawhid-prayers">The day of prayer</h2>
+    <p class="part-lede">The day is ordered by the sun. Five prayers fall at its turning points, and the call to each sounds from the mosque.</p>
+    <figure class="qfig wfig wide">
+      <svg viewBox="0 0 920 340" role="img" aria-labelledby="tpd-t">
+        <title id="tpd-t">The day of the five prayers, set by the sun. Fajr at dawn, before sunrise; no prayer at the moment of sunrise itself; Dhuhr just after noon; Asr in the afternoon, when a shadow is as long as the thing that casts it; Maghrib just after sunset; and Isha at night, when the last light has gone.</title>
+        <path class="sky" d="M120,230 A340,170 0 0 1 800,230"/>
+        <path class="hz" d="M40,230 L880,230"/>
+        <text class="sb it st" x="44" y="222">east</text><text class="sb it en" x="876" y="222">west</text>
+        <circle class="dot" cx="150.0" cy="274.0" r="8"/>
+        <text class="nm big st" x="166.0" y="280.0">Fajr</text><text class="sb st" x="166.0" y="298.0">dawn, before sunrise</text>
+        <circle class="dot" cx="448.1" cy="60.1" r="8"/>
+        <text class="nm big" x="448.1" y="26.1">Dhuhr</text><text class="sb" x="448.1" y="44.1">just after noon</text>
+        <circle class="dot" cx="720.5" cy="120.7" r="8"/>
+        <text class="nm big st" x="736.5" y="100.7">Asr</text><text class="sb st" x="736.5" y="118.7">afternoon: a shadow as long</text><text class="sb st" x="736.5" y="134.7">as the thing that casts it</text>
+        <circle class="dot" cx="800" cy="236" r="8"/>
+        <text class="nm big st" x="814" y="266">Maghrib</text><text class="sb st" x="814" y="284">just after sunset</text>
+        <circle class="dot" cx="700" cy="300" r="8"/>
+        <text class="nm big en" x="684" y="306">Isha</text><text class="sb en" x="684" y="324">night, when the light has gone</text>
+        <circle class="halo" cx="120.0" cy="230.0" r="8"/><text class="sb it st" x="134.0" y="222.0">sunrise: no prayer at the moment itself</text>
+      </svg>
+    </figure>
+    <h2 class="part" id="tawhid-hijri">The Hijri calendar</h2>
+    <p class="part-lede">Islam keeps a purely lunar year, counted from the Hijra.</p>
+    <div class="cards">
+      <section class="section"><h3>Twelve moons</h3><span class="who">Quran 9:36–37</span>
+        <p>“The number of months with God is twelve.” The Quran forbade the old practice of adding a month to keep the year in step with the seasons, so the lunar year of 354 or 355 days runs free.</p></section>
+      <section class="section"><h3>From the Hijra</h3><span class="who">622 CE</span>
+        <p>Caliph Umar fixed the count from the year the Prophet left Mecca for Medina. 1 Muharram 1448 fell in June 2026.</p></section>
+      <section class="section"><h3>Through the seasons</h3><span class="who">A cycle of 33 years</span>
+        <p>Because the year is eleven days shorter than the sun’s, Ramadan moves through every season, from the long fasts of summer to the short ones of winter, in about thirty-three years.</p></section>
+    </div>
+    <h2 class="part" id="tawhid-hour">The Hour</h2>
+    <p class="part-lede">History runs toward the Day of Resurrection, <em>Yawm al-Qiyama</em>, and its time is known to God alone (Quran 7:187).</p>
+    <div class="cards">
+      <section class="section"><h3>Barzakh</h3><span class="who">The barrier</span>
+        <p>Between death and resurrection the dead wait in an in-between, the <em>barzakh</em> (Quran 23:100), in the grave which is “a garden of paradise or a pit of fire”.</p></section>
+      <section class="section"><h3>The signs</h3><span class="who">Hadith of Gabriel</span>
+        <p>Asked of the Hour, the Prophet gave its signs: that the slave-woman gives birth to her mistress, and that barefoot, naked shepherds compete in building tall buildings (Muslim 8).</p></section>
+      <section class="section"><h3>The Day</h3><span class="who">The weighing</span>
+        <p>The trumpet sounds, the dead rise, and every deed, “an atom’s weight of good, or an atom’s weight of evil” (Quran 99:7–8), is weighed.</p></section>
+    </div>
+    <h2 class="part" id="tawhid-moment">The cycle and the moment</h2>
+    <p class="part-lede">Two Muslim thinkers on how time turns for nations and for the soul.</p>
+    <div class="cards">
+      <section class="section"><h3>Three generations</h3><span class="who">Ibn Khaldun, 1377</span>
+        <p>In the <em>Muqaddimah</em>, a dynasty rises from the hard desert on <em>asabiyya</em>, group feeling, grows soft in the cities, and decays, usually within three generations, about 120 years. Then a new tribe comes.</p></section>
+      <section class="section"><h3>The son of the moment</h3><span class="who">Ibn al-waqt</span>
+        <p>The Sufi is called “the son of the moment”: not living in the past or the future, but giving each moment what it asks. The moment, it was said, is a sword: if you do not cut with it, it cuts you.</p></section>
+    </div>
+</section>
+
+    <p class="credit">The passages from the Quran and the hadith are our own short renderings, cited by chapter and verse or by collection and number. The drawings are original, and show no person.</p>
+    <p class="note">This is educational material, not medical or religious advice. Talk to a qualified practitioner before making changes to your health.</p>
+  </section>
+
+  <!-- opened by Sources and Readings at either end of the line of frameworks -->
+  <section class="fw-extra" id="sources" hidden>
+    <h2 class="part">Sources</h2>
+    <h3 class="sub">Torah &ndash; Jewish</h3>
+    <ul class="refs">
+    <li><a href="https://www.sefaria.org/" target="_blank" rel="noopener">Sefaria</a>
+      <span>The Hebrew Bible, Talmud, Mishneh Torah and Zohar, with translations.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Kabbalah" target="_blank" rel="noopener">Kabbalah</a>
+      <span>Its history and ideas.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Sefirot" target="_blank" rel="noopener">Sefirot</a>
+      <span>The ten.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Tzimtzum" target="_blank" rel="noopener">Tzimtzum</a>
+      <span>Luria’s withdrawal.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Maimonides" target="_blank" rel="noopener">Maimonides</a>
+      <span>His life and works.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Tzedakah" target="_blank" rel="noopener">Tzedakah</a>
+      <span>And the eight levels.</span></li>
+    </ul>
+    <h3 class="sub">Agape &ndash; Christian</h3>
+    <ul class="refs">
+    <li><a href="https://en.wikipedia.org/wiki/Shield_of_the_Trinity" target="_blank" rel="noopener">Shield of the Trinity</a>
+      <span>The diagram.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Christian_angelology" target="_blank" rel="noopener">Christian angelology</a>
+      <span>The nine choirs.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Theosis_(Eastern_Christian_theology)" target="_blank" rel="noopener">Theosis</a>
+      <span>In Eastern Christianity.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Hesychasm" target="_blank" rel="noopener">Hesychasm</a>
+      <span>Stillness and the Jesus Prayer.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Interior_Castle" target="_blank" rel="noopener">Interior Castle</a>
+      <span>Teresa’s seven dwelling places.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Hildegard_of_Bingen" target="_blank" rel="noopener">Hildegard of Bingen</a>
+      <span>Her life and medicine.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Seven_deadly_sins" target="_blank" rel="noopener">Seven deadly sins</a>
+      <span>From Evagrius to Gregory.</span></li>
+    </ul>
+    <h3 class="sub">Tawhid &ndash; Islamic</h3>
+    <ul class="refs">
+    <li><a href="https://quran.com/" target="_blank" rel="noopener">Quran.com</a>
+      <span>The Arabic text with translations.</span></li>
+    <li><a href="https://sunnah.com/" target="_blank" rel="noopener">Sunnah.com</a>
+      <span>The hadith collections, by number.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Isra%27_and_Mi%27raj" target="_blank" rel="noopener">Isra and Mi’raj</a>
+      <span>The Night Journey.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Nafs" target="_blank" rel="noopener">Nafs</a>
+      <span>The self and its states.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Bimaristan" target="_blank" rel="noopener">Bimaristan</a>
+      <span>The hospitals.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Prophetic_medicine" target="_blank" rel="noopener">Prophetic medicine</a>
+      <span>Its sources.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Sufism" target="_blank" rel="noopener">Sufism</a>
+      <span>Its history and practice.</span></li>
+    </ul>
+  </section>
+  <section class="fw-extra" id="further-reading" hidden>
+    <h2 class="part">Readings</h2>
+    <h3 class="sub">Torah &ndash; Jewish</h3>
+    <h4 class="rd">The holy books</h4>
+    <ul class="refs">
+    <li><em>The Jewish Study Bible</em>
+      <span>Edited by Adele Berlin and Marc Zvi Brettler, 2nd ed., 2014. The Tanakh in the JPS translation, with notes.</span></li>
+    <li><em>The Mishnah</em>
+      <span>Herbert Danby, 1933. Including the Ethics of the Fathers.</span></li>
+    <li><em>The Koren Talmud Bavli</em>
+      <span>Adin Steinsaltz, 2012 on. The Babylonian Talmud, with translation and commentary.</span></li>
+    <li><em>The Guide of the Perplexed</em>
+      <span>Maimonides, translated by Shlomo Pines, 1963.</span></li>
+    <li><em>The Zohar</em>
+      <span>The Pritzker Edition, translated by Daniel C. Matt and others, 2004–2017.</span></li>
+    </ul>
+    <h4 class="rd">Top sources</h4>
+    <ul class="refs">
+    <li><em>The Essential Talmud</em>
+      <span>Adin Steinsaltz, 1976.</span></li>
+    <li><em>Major Trends in Jewish Mysticism</em>
+      <span>Gershom Scholem, 1941. The classic history of Kabbalah.</span></li>
+    <li><em>The Sabbath</em>
+      <span>Abraham Joshua Heschel, 1951.</span></li>
+    </ul>
+    <h3 class="sub">Agape &ndash; Christian</h3>
+    <h4 class="rd">The holy books</h4>
+    <ul class="refs">
+    <li><em>The New Oxford Annotated Bible</em>
+      <span>NRSV, 5th ed., 2018. The Old and New Testaments, with notes.</span></li>
+    <li><em>Confessions</em>
+      <span>Augustine, translated by Henry Chadwick, 1991.</span></li>
+    <li><em>The Sayings of the Desert Fathers</em>
+      <span>Translated by Benedicta Ward, 1975.</span></li>
+    <li><em>The Philokalia</em>
+      <span>G. E. H. Palmer, Philip Sherrard and Kallistos Ware, 1979–95. The Eastern writings on stillness and prayer.</span></li>
+    <li><em>The Cloud of Unknowing</em>
+      <span>Translated by A. C. Spearing, 2001.</span></li>
+    <li><em>Revelations of Divine Love</em>
+      <span>Julian of Norwich, translated by Elizabeth Spearing, 1998.</span></li>
+    <li><em>The Interior Castle</em>
+      <span>Teresa of Ávila, translated by Kieran Kavanaugh and Otilio Rodríguez, 1980.</span></li>
+    <li><em>Physica</em>
+      <span>Hildegard of Bingen, translated by Priscilla Throop, 1998.</span></li>
+    </ul>
+    <h4 class="rd">Top sources</h4>
+    <ul class="refs">
+    <li><em>Christianity: The First Three Thousand Years</em>
+      <span>Diarmaid MacCulloch, 2009.</span></li>
+    <li><em>The Origins of the Christian Mystical Tradition</em>
+      <span>Andrew Louth, 1981. From Plato to Dionysius.</span></li>
+    <li><em>The Foundations of Mysticism</em>
+      <span>Bernard McGinn, 1991. The first volume of his history of Western Christian mysticism.</span></li>
+    </ul>
+    <h3 class="sub">Tawhid &ndash; Islamic</h3>
+    <h4 class="rd">The holy books</h4>
+    <ul class="refs">
+    <li><em>The Qur’an</em>
+      <span>M. A. S. Abdel Haleem, 2004. A clear modern translation.</span></li>
+    <li><em>The Study Quran</em>
+      <span>Edited by Seyyed Hossein Nasr and others, 2015. A translation with commentary.</span></li>
+    <li><em>An-Nawawi’s Forty Hadith</em>
+      <span>Translated by Ezzeddin Ibrahim and Denys Johnson-Davies, 1976. The best-known short collection.</span></li>
+    <li><em>Deliverance from Error</em>
+      <span>al-Ghazali, translated by Richard J. McCarthy, 1980. His own account of his crisis and turn to Sufism.</span></li>
+    <li><em>The Masnavi</em>
+      <span>Rumi, translated by Jawid Mojaddedi, 2004 on.</span></li>
+    </ul>
+    <h4 class="rd">Top sources</h4>
+    <ul class="refs">
+    <li><em>The Vision of Islam</em>
+      <span>Sachiko Murata and William Chittick, 1994.</span></li>
+    <li><em>Muhammad: His Life Based on the Earliest Sources</em>
+      <span>Martin Lings, 1983.</span></li>
+    <li><em>Mystical Dimensions of Islam</em>
+      <span>Annemarie Schimmel, 1975.</span></li>
+    </ul>
+  </section>
+</main>
+<footer class="wrap"><a href="../index.html" aria-label="Back to home">&larr; <svg class="sun-mark" viewBox="0 0 20 20" width="1em" height="1em" aria-hidden="true" style="width:2.2em;height:2.2em;vertical-align:-.75em;overflow:visible"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="10" cy="10" r="2.6" fill="currentColor"/></svg></a></footer>
+<script src="body/fw-tabs.js?v=5"></script>
+</body>
+</html>

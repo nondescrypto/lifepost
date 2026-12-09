@@ -1,0 +1,1189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Measured Body</title>
+<link rel="stylesheet" href="../infra/subpage.css?v=6">
+<link rel="stylesheet" href="body/body.css?v=2">
+<link rel="stylesheet" href="body/fw.css?v=10">
+<script src="../infra/nav.js?v=67" defer></script>
+<style>
+  .zq{margin:18px auto 22px;max-width:640px;padding:4px 0 4px 18px;border-left:2px solid var(--accent)}
+  .zq p{margin:0;font-family:var(--serif);font-size:1.15rem;line-height:1.55}
+  .zq cite{display:block;margin-top:8px;font-family:var(--sans);font-style:normal;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;opacity:.6}
+  .qfig{max-width:560px;margin:10px auto 28px}.qfig.wide{max-width:820px}.qfig svg{display:block;width:100%}
+  .qfig figcaption{font-size:.85rem;opacity:.7;text-align:center;margin-top:10px}
+  .qfig text{font-family:var(--serif)}
+  .qfig .nd{fill:var(--panel);stroke:var(--accent);stroke-width:1.4}.qfig .nd.em{stroke-dasharray:4 4}
+  .qfig .cj{fill:var(--accent);font-size:32px;text-anchor:middle}.qfig .cj.sm{font-size:28px}
+  .qfig .nm{fill:var(--accent);font-size:15px;text-anchor:middle}.qfig .nm.sm2{font-size:13px}
+  .qfig .sb{fill:var(--paper);font-family:var(--sans);font-size:11px;text-anchor:middle;opacity:.7}.qfig .it{font-style:italic}
+  .qfig .st{text-anchor:start}.qfig .en{text-anchor:end}
+  .qfig .ar{fill:none;stroke:var(--accent);stroke-width:1.3}
+  .qfig .ret,.qfig .flow{fill:none;stroke:var(--accent);stroke-width:1.2;stroke-dasharray:2 5;stroke-linecap:round}
+  .qfig marker path{fill:var(--accent)}.qfig .yang{fill:var(--accent)}.qfig .yin{fill:var(--panel)}
+  .qfig .yl{stroke:var(--accent);stroke-width:4}.qfig .dot{fill:var(--accent)}.qfig .dot.sm{opacity:.7}
+  .qfig .ring{fill:none;stroke:var(--paper);opacity:.12}.qfig .ke{fill:none;stroke:var(--accent);stroke-width:1;stroke-dasharray:4 4;opacity:.75}
+  .qfig .ring2{fill:none;stroke:var(--accent);stroke-width:1.2}.qfig .tick{stroke:var(--accent);stroke-width:1;opacity:.5}
+  .qfig .ln{stroke:var(--paper);opacity:.35}
+  .qfig .fig{fill:none;stroke:var(--paper);stroke-width:1.4;opacity:.85;stroke-linejoin:round}.qfig .fig.arm{fill:var(--panel)}
+  .qfig .du{fill:none;stroke:var(--accent);stroke-width:1.6}.qfig .ren{fill:none;stroke:var(--accent);stroke-width:1.6;stroke-dasharray:5 4}
+  .qfig .df{fill:var(--accent);fill-opacity:.35;stroke:var(--accent);stroke-width:1.2}
+  .qfig .lead{fill:none;stroke:var(--paper);stroke-width:.8;opacity:.5}.qfig .step{fill:none;stroke:var(--accent);stroke-width:1.4}
+  .part-lede.prana-line{text-align:center;margin-left:auto;margin-right:auto}
+  sup.ct{color:var(--accent);font-weight:700;padding-left:1px}
+  .credit{max-width:62ch;margin:0 auto 22px;padding:14px 18px;border:1px solid var(--accent);font-family:var(--serif);text-align:center;line-height:1.55}   /* the Ayurveda credit, set apart */
+  table .dim{opacity:.65}
+  .wfig .nm{font-size:16px}.wfig .nm.big{font-size:19px}.wfig .sb{font-size:12.5px;opacity:.8}
+  .wfig .br{fill:none;stroke:var(--accent);stroke-width:1.4;opacity:.8}
+  .wfig .ar.dash{stroke-dasharray:4 4;opacity:.6}
+  .wfig .gl{fill:var(--paper);font-size:18px;font-style:italic;text-anchor:middle}.wfig .gl.st{text-anchor:start}
+  .wfig .blk{fill:var(--panel);stroke:var(--accent);stroke-width:1.4}.wfig .blk.h0{fill:var(--panel)}.wfig .blk.h1{fill:#1a1813}
+  .wfig .blk.h2{fill:#2a2418}.wfig .blk.h3{fill:#4a3c24}.wfig .blk.h4{fill:#7a6232}
+  .wfig .opp{stroke:var(--paper);stroke-dasharray:4 6;opacity:.35}
+  .wfig .hubw{fill:var(--panel);stroke:var(--accent);stroke-width:1.2}
+  .wfig .qbox{fill:var(--black,#0a0a0b);stroke:var(--accent);stroke-width:1.2}
+  .wfig .zone{stroke:none;opacity:.5}.wfig .z1{fill:#7a6232}.wfig .z2{fill:#4a3c24}.wfig .z3{fill:#2a2418}
+  .wfig .cut{stroke:var(--accent);stroke-width:1.2;stroke-dasharray:5 4}
+  .wfig .sun{fill:var(--accent)}
+  .wfig .xtr{fill:var(--panel);stroke:var(--paper);stroke-width:1.2;opacity:.6}
+  .wfig .room{stroke:var(--accent);stroke-width:1.3}.wfig .room.t0{fill:#16202a;stroke:#8fb3d0}.wfig .room.t1{fill:var(--panel)}
+  .wfig .room.t2{fill:#1a1813}.wfig .room.t3{fill:#3a2e1c}.wfig .room.t5{fill:#6a3e1e;stroke:#e0904c}
+  .wfig .spk{stroke:var(--accent);stroke-width:1.3}
+  .wfig .ring3{fill:var(--panel);stroke:var(--paper);stroke-width:1;stroke-opacity:.4}.wfig .core{fill:#2a2418;stroke:var(--accent);stroke-width:2}
+  .wfig .orb{fill:none;stroke:var(--accent);stroke-width:1;opacity:.5}.wfig .orb.sun{opacity:.9}.wfig .orb.out{stroke-width:3;opacity:1}
+  .wfig .earth{fill:#2a2418;stroke:var(--accent);stroke-width:1.4}.wfig .sunb{fill:#f2c76a}
+
+  .wfig .dome{fill:none;stroke:var(--accent);stroke-width:2.4}.wfig .sunarc{fill:none;stroke:var(--accent);stroke-width:1.1;stroke-dasharray:3 5;opacity:.75}
+  .wfig .earthd{fill:#2a2418;stroke:var(--accent);stroke-width:1.4}.wfig .mtn{fill:#4a3c24;stroke:var(--accent);stroke-width:1.4}
+  .wfig .ocean{fill:#16202a;stroke:#8fb3d0;stroke-width:1.2}.wfig .hades{fill:#141210;stroke:var(--paper);stroke-width:1;stroke-opacity:.45}
+  .wfig .tart{fill:#000;stroke:var(--accent);stroke-width:1.2;stroke-opacity:.6}.wfig .meas{stroke:var(--paper);stroke-width:1;stroke-dasharray:2 4;opacity:.5}
+  .wfig .grid{stroke:var(--paper);stroke-width:1;opacity:.12}.wfig .life{fill:var(--panel);stroke:var(--accent);stroke-width:1.2}.wfig .life.hi{fill:var(--accent)}
+  .people{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;max-width:900px;margin:20px auto 28px}
+  .person{border:1px solid var(--hair);padding:18px 18px 16px}
+  .person .mono{display:flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50%;border:1.5px solid var(--accent);color:var(--accent);font-family:var(--serif);font-size:1.3rem;margin-bottom:10px}
+  .person h3{margin:0;font-family:var(--serif);font-weight:500;color:var(--accent);font-size:1.25rem}
+  .person .when{display:block;font-family:var(--sans);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;opacity:.6;margin:4px 0 10px}
+  .person p{margin:0;line-height:1.55}
+
+  .wfig .day{fill:var(--black,#0a0a0b);font-size:15px;text-anchor:middle;font-weight:600}.wfig .day.dk{fill:var(--black,#0a0a0b)}.wfig .sabd{fill:#f2c76a}
+  .wfig .tpath{stroke:var(--accent);stroke-width:1.4;opacity:.55}.wfig .sef{fill:var(--panel);stroke:var(--accent);stroke-width:1.6}.wfig .sef.top{fill:#4a3c24}.wfig .sef.low{fill:#2a2418}
+  .wfig .nm.s14{font-size:14px}
+  .wfig .inf{fill:#2a2418;stroke:var(--accent);stroke-width:1.2}.wfig .void{fill:var(--black,#0a0a0b);stroke:var(--accent);stroke-width:1;stroke-dasharray:3 4}.wfig .void.mend{stroke-dasharray:none;fill:#1a1813}
+  .wfig .beam{stroke:#f2c76a;stroke-width:4;stroke-linecap:round}.wfig .vess{fill:var(--panel);stroke:#f2c76a;stroke-width:1.4}
+  .wfig .shard{fill:none;stroke:var(--paper);stroke-width:1.2;opacity:.7}.wfig .spark{fill:#f2c76a}.wfig .rise{stroke:#f2c76a;stroke-width:1;opacity:.8;fill:none}
+  .wfig .tablet{fill:#2a2418;stroke:var(--accent);stroke-width:1.6}.wfig .num{fill:var(--accent);font-size:17px;font-weight:600;text-anchor:middle}.wfig .num.st{text-anchor:start}
+  .wfig .edge{stroke:var(--accent);stroke-width:2.6}.wfig .lab{fill:var(--black,#0a0a0b);stroke:var(--accent);stroke-width:1}
+  .wfig .node{fill:var(--panel);stroke:var(--accent);stroke-width:2}.wfig .node.hi{fill:var(--accent)}.wfig .nm.dk{fill:var(--black,#0a0a0b)}
+  .wfig .choir{stroke:var(--accent);stroke-width:1.4}.wfig .c0{fill:#f2c76a}.wfig .c1{fill:#7a6232}.wfig .c2{fill:#2a2418}.wfig .gl.en{text-anchor:end}
+  .wfig .room0{fill:#141210;stroke:var(--accent);stroke-opacity:.5}.wfig .room1{fill:#1a1813;stroke:var(--accent);stroke-opacity:.55}.wfig .room2{fill:#221e15;stroke:var(--accent);stroke-opacity:.6}
+  .wfig .room3{fill:#2a2418;stroke:var(--accent);stroke-opacity:.7}.wfig .room4{fill:#3a2e1c;stroke:var(--accent);stroke-opacity:.8}.wfig .room5{fill:#4a3c24;stroke:var(--accent)}.wfig .room6{fill:#7a6232;stroke:var(--accent)}
+  .wfig .tree{fill:#4a3c24;stroke:var(--accent);stroke-width:1.4}.wfig .trunk{fill:none;stroke:var(--accent);stroke-width:3;stroke-linecap:round}
+  .wfig .leaf{fill:#4a3c24;stroke:var(--accent);stroke-width:1.2;fill-opacity:.92}.wfig .hl{fill:var(--paper);font-size:15px;text-anchor:end;opacity:.85}.wfig .hl.st{text-anchor:start}.wfig .hl.mid{text-anchor:middle}
+  .wfig .ascent{fill:none;stroke:var(--accent);stroke-width:1.8;stroke-dasharray:6 5}.wfig .cap{fill:var(--paper);font-size:15px;font-style:italic;text-anchor:middle;opacity:.8}
+  .wfig .heav{stroke:var(--accent);stroke-width:1.1}.wfig .heav.h0{fill:#141210}.wfig .heav.h1{fill:#1a1813}.wfig .heav.h2{fill:#221e15}.wfig .heav.h3{fill:#2a2418}.wfig .heav.h4{fill:#3a2e1c}.wfig .heav.h5{fill:#4a3c24}.wfig .heav.h6{fill:#5e4a28}
+  .wfig .earthb{stroke:var(--accent);stroke-width:2}
+  .wfig .roof{fill:#4a3c24;stroke:var(--accent);stroke-width:1.6}.wfig .pillar{fill:#2a2418;stroke:var(--accent);stroke-width:1.4}.wfig .baseln{stroke:var(--accent);stroke-width:3}
+
+  .wfig .yang{fill:var(--accent)}.wfig .yang.chg{fill:#f2c76a}.wfig .yang.sm{opacity:.85}.wfig .chgm.y{fill:#f2c76a;font-size:20px}.wfig .chgm{fill:var(--black,#0a0a0b);font-size:14px;font-weight:700;text-anchor:middle}
+  .wfig .tjc{fill:#2a2418;stroke:var(--accent);stroke-width:1.4}.wfig .tjy{fill:var(--accent)}.wfig .tjc2{fill:#2a2418}
+  .wfig .cj{fill:var(--paper);font-size:22px;text-anchor:middle;opacity:.9}.wfig .cj.sm{font-size:18px}.wfig .cj.lg{font-size:32px}.wfig .nm.xl{font-size:26px}.wfig .sb.lg{font-size:18px}
+  .wfig .kcell{fill:var(--panel);stroke:var(--accent);stroke-opacity:.35}.wfig .kcell.d{fill:#3a2e1c;stroke-opacity:.8}.wfig .kn{fill:var(--paper);font-size:18px;text-anchor:middle}
+  .wfig .pil{stroke:none}.wfig .pil.blk{fill:#141210}.wfig .pil.wht{fill:#2c2a26}.wfig .pil.mid{fill:#1e1a14}
+  .wfig .flash{fill:none;stroke:#f2c76a;stroke-width:3;stroke-linejoin:round;opacity:.55}
+  .wfig .nm.s15{font-size:15px}.wfig .sb.pl{fill:var(--accent);opacity:.95;font-style:italic}
+  .wfig .daath{fill:none;stroke:var(--accent);stroke-width:1.2;stroke-dasharray:4 4;opacity:.7}
+  .wfig .veil{fill:var(--paper);font-size:15px;font-style:italic;text-anchor:middle;opacity:.75}.wfig .veilarc{fill:none;stroke:var(--accent);stroke-width:1;opacity:.5}
+  .wfig .plab{fill:var(--black,#0a0a0b);stroke:var(--accent);stroke-width:1}.wfig .pn{fill:var(--paper);font-size:13px;text-anchor:middle}.wfig .ph{fill:var(--accent);font-size:17px;text-anchor:middle}
+  .wfig .qh{fill:var(--accent);font-size:30px;text-anchor:middle}
+  .wfig .psy{fill:var(--panel);stroke:var(--accent);stroke-width:2}.wfig .pz0{fill:#4a3c24}.wfig .pz1{fill:#2a2418}.wfig .pz2{fill:#141210}
+  .wfig .persona{fill:none;stroke:var(--accent);stroke-width:3;stroke-linecap:round}.wfig .self{fill:#f2c76a;stroke:var(--accent)}
+  .wfig .axis{stroke:var(--accent);stroke-width:1.6}
+  .wfig .bin{fill:var(--accent);font-size:20px;text-anchor:middle;font-family:monospace;letter-spacing:.1em}
+
+  .wfig .kno{fill:var(--accent);font-size:13px;text-anchor:middle;font-weight:600}.wfig .kno2{fill:var(--accent);font-size:15px;font-weight:600;text-anchor:middle}.wfig .ar.thick{stroke-width:2}.wfig .gl.lg{font-size:24px}.wfig .flowline{fill:none;stroke:var(--accent);stroke-width:3;stroke-linejoin:round}.wfig .ar.dash2{stroke-dasharray:6 5;opacity:.75}
+  .wfig .nm.dk,.wfig .sb.dk{fill:var(--black,#0a0a0b);opacity:1}.wfig .halo{fill:none;stroke:var(--accent);stroke-width:1.4;opacity:.7}.wfig .tk{stroke:var(--accent);stroke-width:1;opacity:.6}.wfig .hz{stroke:var(--paper);stroke-width:1;opacity:.4}.wfig .sky{fill:none;stroke:var(--accent);stroke-width:1.2;stroke-dasharray:3 5;opacity:.7}
+</style>
+</head>
+<body class="self">
+<nav class="wrap crumbs" aria-label="Breadcrumb"><a href="../index.html" class="crumb-home" aria-label="Home"><svg class="sun-mark" viewBox="0 0 20 20" width="1em" height="1em" aria-hidden="true" style="width:2.2em;height:2.2em;vertical-align:-.75em;overflow:visible"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="10" cy="10" r="2.6" fill="currentColor"/></svg></a> <span>/</span> <a href="index.html">Self Work</a> <span>/</span> <a href="body.html">Body</a> <span>/</span> <span style="margin:0;opacity:.9">The Measured Body</span></nav>
+<header class="wrap page-head">
+  <h1>The Measured Body</h1>
+  <p class="lede">The body as something counted, tested and timed. The world remade since the 1500s by three ideas: reason tested by experiment, capital invested for profit, and the liberty of the individual. Each in its own words.</p>
+</header>
+<main class="wrap">
+  <div class="fw-tabs fw-line fw-below" aria-label="Frameworks">
+    <button type="button" class="fw-side" data-extra="sources" aria-pressed="false">Sources</button>
+    <div class="fw-mid" role="tablist" aria-label="Frameworks">
+      <button type="button" role="tab" data-fw="science" aria-controls="science">Reason <span>&ndash; Science</span></button>
+      <button type="button" role="tab" data-fw="capital" aria-controls="capital">Capital <span>&ndash; Capitalism</span></button>
+      <button type="button" role="tab" data-fw="liberty" aria-controls="liberty">Liberty <span>&ndash; Liberalism</span></button>
+    </div>
+    <button type="button" class="fw-side" data-extra="further-reading" aria-pressed="false">Readings</button>
+  </div>
+
+  <section class="fw" id="science" role="tabpanel">
+    <p class="fw-lede">Reason tested against the world: the universe and life as evidence shows them, the body in levels, and a method for knowing.</p>
+    <div class="tabs" role="tablist" aria-label="Science topics">
+      <button type="button" role="tab" data-view="science-cosmos" aria-controls="science-cosmos">Cosmos</button>
+      <button type="button" role="tab" data-view="science-body" aria-controls="science-body">The Body</button>
+      <button type="button" role="tab" data-view="science-medicine" aria-controls="science-medicine">Medicine</button>
+      <button type="button" role="tab" data-view="science-mind" aria-controls="science-mind">The Mind</button>
+      <button type="button" role="tab" data-view="science-method" aria-controls="science-method">The Method</button>
+      <button type="button" role="tab" data-view="science-time" aria-controls="science-time">Time</button>
+    </div>
+
+    <section class="panel" id="science-cosmos" role="tabpanel">
+    <h2 class="part" id="science-cosmos-what">Cosmos</h2>
+    <p class="part-lede">Modern science tells a creation story too, pieced together from evidence rather than revealed: a universe that began 13.8 billion years ago, and life that grew, by evolution, out of chemistry.</p>
+    <div class="cards">
+      <section class="section"><h3>The Earth moves</h3><span class="who">Copernicus, 1543</span>
+        <p><em>On the Revolutions of the Heavenly Spheres</em> put the Sun, not the Earth, at the center.</p></section>
+      <section class="section"><h3>One law for heaven and earth</h3><span class="who">Newton, 1687</span>
+        <p>In the <em>Principia</em> the same gravity that drops an apple holds the Moon in its orbit.</p></section>
+      <section class="section"><h3>Space and time</h3><span class="who">Einstein, 1905 and 1915</span>
+        <p>Relativity joined space and time, and made gravity the bending of both.</p></section>
+      <section class="section"><h3>The expanding universe</h3><span class="who">Lemaître, 1927; Hubble, 1929</span>
+        <p>The galaxies are rushing apart. Run the film backward and everything began in a single hot, dense state: the Big Bang. Its afterglow was found in 1965.</p></section>
+    </div>
+    <h2 class="part" id="science-calendar">The cosmic calendar</h2>
+    <p class="part-lede">Carl Sagan’s way of feeling the scale: squeeze all 13.8 billion years into a single year.</p>
+    <figure class="qfig wfig wide">
+      <svg viewBox="20 20 920 470" role="img" aria-labelledby="ama-t">
+        <title id="ama-t">The cosmic calendar: the 13.8 billion years since the Big Bang squeezed into one year. The Big Bang on January 1; the first stars in early January; the Sun and Earth on September 1; the first life in late September; oxygen in the air in late October; complex cells in November; the boom of animals on December 17; the dinosaurs gone on December 30. On the last day, our species appears at 23:48. Farming, writing and all of recorded history fit in the final minute.</title>
+        <rect class="blk h1" x="60" y="107" width="840" height="26" rx="4"/>
+        <path class="tick" d="M60.0,107.0 L60.0,133.0"/><text class="sb" x="95.7" y="125">Jan</text>
+        <path class="tick" d="M131.3,107.0 L131.3,133.0"/><text class="sb" x="163.6" y="125">Feb</text>
+        <path class="tick" d="M195.8,107.0 L195.8,133.0"/><text class="sb" x="231.5" y="125">Mar</text>
+        <path class="tick" d="M267.1,107.0 L267.1,133.0"/><text class="sb" x="301.6" y="125">Apr</text>
+        <path class="tick" d="M336.2,107.0 L336.2,133.0"/><text class="sb" x="371.8" y="125">May</text>
+        <path class="tick" d="M407.5,107.0 L407.5,133.0"/><text class="sb" x="442" y="125">Jun</text>
+        <path class="tick" d="M476.5,107.0 L476.5,133.0"/><text class="sb" x="512.2" y="125">Jul</text>
+        <path class="tick" d="M547.9,107.0 L547.9,133.0"/><text class="sb" x="583.6" y="125">Aug</text>
+        <path class="tick" d="M619.2,107.0 L619.2,133.0"/><text class="sb" x="653.8" y="125">Sep</text>
+        <path class="tick" d="M688.3,107.0 L688.3,133.0"/><text class="sb" x="723.9" y="125">Oct</text>
+        <path class="tick" d="M759.6,107.0 L759.6,133.0"/><text class="sb" x="794.1" y="125">Nov</text>
+        <path class="tick" d="M828.7,107.0 L828.7,133.0"/><text class="sb" x="864.3" y="125">Dec</text>
+        <path class="lead" d="M60.0,107.0 L60.0,96.0"/><circle class="node" cx="60.0" cy="86" r="10"/><text class="kno" x="60" y="90.5">1</text>
+        <text class="kno2" x="80" y="164">1</text><text class="nm st" x="100" y="164">Big Bang</text><text class="sb st" x="270" y="164">Jan 1 · 13.8 billion years ago</text>
+        <path class="lead" d="M72.2,107.0 L72.2,70.0"/><circle class="node" cx="72.2" cy="60" r="10"/><text class="kno" x="72.2" y="64.5">2</text>
+        <text class="kno2" x="80" y="188">2</text><text class="nm st" x="100" y="188">The first stars</text><text class="sb st" x="270" y="188">early January · 13.6 billion years ago</text>
+        <path class="lead" d="M621.8,107.0 L621.8,96.0"/><circle class="node" cx="621.8" cy="86" r="10"/><text class="kno" x="621.8" y="90.5">3</text>
+        <text class="kno2" x="80" y="212">3</text><text class="nm st" x="100" y="212">The Sun and Earth</text><text class="sb st" x="270" y="212">September 1 · 4.6 billion years ago</text>
+        <path class="lead" d="M674.8,107.0 L674.8,96.0"/><circle class="node" cx="674.8" cy="86" r="10"/><text class="kno" x="674.8" y="90.5">4</text>
+        <text class="kno2" x="80" y="236">4</text><text class="nm st" x="100" y="236">The first life</text><text class="sb st" x="270" y="236">late September · 3.7 billion years ago</text>
+        <path class="lead" d="M753.9,107.0 L753.9,96.0"/><circle class="node" cx="753.9" cy="86" r="10"/><text class="kno" x="753.9" y="90.5">5</text>
+        <text class="kno2" x="510" y="164">5</text><text class="nm st" x="530" y="164">Oxygen fills the air</text><text class="sb st" x="700" y="164">late October · 2.4 billion years ago</text>
+        <path class="lead" d="M778.3,107.0 L778.3,70.0"/><circle class="node" cx="778.3" cy="60" r="10"/><text class="kno" x="778.3" y="64.5">6</text>
+        <text class="kno2" x="510" y="188">6</text><text class="nm st" x="530" y="188">Complex cells</text><text class="sb st" x="700" y="188">November · 2 billion years ago</text>
+        <path class="lead" d="M867.1,107.0 L867.1,96.0"/><circle class="node" cx="867.1" cy="86" r="10"/><text class="kno" x="867.1" y="90.5">7</text>
+        <text class="kno2" x="510" y="212">7</text><text class="nm st" x="530" y="212">Animals boom</text><text class="sb st" x="700" y="212">December 17 · 540 million years ago</text>
+        <path class="lead" d="M896.0,107.0 L896.0,70.0"/><circle class="node" cx="896.0" cy="60" r="10"/><text class="kno" x="896" y="64.5">8</text>
+        <text class="kno2" x="510" y="236">8</text><text class="nm st" x="530" y="236">The dinosaurs gone</text><text class="sb st" x="700" y="236">December 30 · 66 million years ago</text>
+        <text class="gl" x="480" y="324">the last hour of December 31</text>
+        <rect class="blk h2" x="60" y="357" width="840" height="26" rx="4"/>
+        <path class="tick" d="M60.0,357.0 L60.0,383.0"/><text class="sb" x="60" y="404">23:00</text>
+        <path class="tick" d="M200.0,357.0 L200.0,383.0"/><text class="sb" x="200" y="404">23:10</text>
+        <path class="tick" d="M340.0,357.0 L340.0,383.0"/><text class="sb" x="340" y="404">23:20</text>
+        <path class="tick" d="M480.0,357.0 L480.0,383.0"/><text class="sb" x="480" y="404">23:30</text>
+        <path class="tick" d="M620.0,357.0 L620.0,383.0"/><text class="sb" x="620" y="404">23:40</text>
+        <path class="tick" d="M760.0,357.0 L760.0,383.0"/><text class="sb" x="760" y="404">23:50</text>
+        <path class="tick" d="M900.0,357.0 L900.0,383.0"/><text class="sb" x="900" y="404">midnight</text>
+        <circle class="dot" cx="740.4" cy="370" r="6"/><text class="nm" x="740.4" y="348">our species, 23:48</text>
+        <rect class="blk h4" x="886.0" y="357" width="14.0" height="26"/>
+        <path class="lead" d="M893.0,383 L833.0,432"/>
+        <text class="sb en" x="829" y="434">the last minute: farming at 23:59:32,</text><text class="sb en" x="829" y="450">writing at 23:59:49, the telescope in the final second</text>
+      </svg>
+    </figure>
+    <h2 class="part" id="science-life">Life</h2>
+    <p class="part-lede">Every living thing descends from common ancestors, changed over billions of years by natural selection: those that fit their surroundings best leave the most offspring.</p>
+    <blockquote class="zq"><p>There is grandeur in this view of life: from so simple a beginning, endless forms most beautiful and most wonderful have been, and are being, evolved.</p><cite>Darwin, On the Origin of Species, 1859, the closing lines</cite></blockquote>
+    <div class="cards">
+      <section class="section"><h3>The tree of life</h3><span class="who">Common descent</span>
+        <p>Humans and chimpanzees share an ancestor who lived six or seven million years ago.</p></section>
+      <section class="section"><h3>Our species</h3><span class="who">About 300,000 years</span>
+        <p><em>Homo sapiens</em> arose in Africa and spread across the world in the last hundred thousand years.</p></section>
+      <section class="section"><h3>Made of stars</h3><span class="who">Stellar chemistry</span>
+        <p>The carbon, oxygen and iron in the body were forged in stars that lived and died before the Sun.</p></section>
+    </div>
+    <blockquote class="zq"><p>We are a way for the universe to know itself.</p><cite>After Carl Sagan, Cosmos, 1980</cite></blockquote>
+    <h2 class="part" id="science-lives">The scientists, in order</h2>
+    <figure class="qfig wfig wide">
+      <svg viewBox="0 0 900 308" role="img" aria-labelledby="aml1-t">
+        <title id="aml1-t">A timeline of the scientists: Copernicus, Galileo, Newton, Lavoisier, Darwin, Pasteur, Einstein, Lemaître and Rosalind Franklin, from 1473 to 1966.</title>
+        <path class="grid" d="M200.0,32.0 L200.0,292.0"/><text class="sb" x="200" y="24">1450</text>
+        <path class="grid" d="M280.0,32.0 L280.0,292.0"/><text class="sb" x="280" y="24">1525</text>
+        <path class="grid" d="M360.0,32.0 L360.0,292.0"/><text class="sb" x="360" y="24">1600</text>
+        <path class="grid" d="M440.0,32.0 L440.0,292.0"/><text class="sb" x="440" y="24">1675</text>
+        <path class="grid" d="M520.0,32.0 L520.0,292.0"/><text class="sb" x="520" y="24">1750</text>
+        <path class="grid" d="M600.0,32.0 L600.0,292.0"/><text class="sb" x="600" y="24">1825</text>
+        <path class="grid" d="M680.0,32.0 L680.0,292.0"/><text class="sb" x="680" y="24">1900</text>
+        <path class="grid" d="M760.0,32.0 L760.0,292.0"/><text class="sb" x="760" y="24">1975</text>
+        <text class="nm en big" x="186" y="55">Copernicus</text>
+        <rect class="life hi" x="224.5" y="44" width="74.7" height="12" rx="6"/>
+        <text class="sb st" x="309.2" y="54">the Earth moves</text>
+        <text class="nm en" x="186" y="83">Galileo</text>
+        <rect class="life" x="321.6" y="72" width="83.2" height="12" rx="6"/>
+        <text class="sb st" x="414.8" y="82">the telescope</text>
+        <text class="nm en big" x="186" y="111">Newton</text>
+        <rect class="life hi" x="405.9" y="100" width="89.6" height="12" rx="6"/>
+        <text class="sb st" x="505.5" y="110">gravity, the laws of motion</text>
+        <text class="nm en" x="186" y="139">Lavoisier</text>
+        <rect class="life" x="512.5" y="128" width="54.4" height="12" rx="6"/>
+        <text class="sb st" x="576.9" y="138">oxygen; modern chemistry</text>
+        <text class="nm en big" x="186" y="167">Darwin</text>
+        <rect class="life hi" x="582.9" y="156" width="77.9" height="12" rx="6"/>
+        <text class="sb st" x="670.8" y="166">evolution by natural selection</text>
+        <text class="nm en" x="186" y="195">Pasteur</text>
+        <rect class="life" x="596.8" y="184" width="77.9" height="12" rx="6"/>
+        <text class="sb st" x="684.7" y="194">germs and vaccines</text>
+        <text class="nm en big" x="186" y="223">Einstein</text>
+        <rect class="life hi" x="657.6" y="212" width="81.1" height="12" rx="6"/>
+        <text class="sb st" x="748.7" y="222">relativity</text>
+        <text class="nm en" x="186" y="251">Lemaître</text>
+        <rect class="life" x="673.6" y="240" width="76.8" height="12" rx="6"/>
+        <text class="sb st" x="760.4" y="250">the Big Bang</text>
+        <text class="nm en" x="186" y="279">Rosalind Franklin</text>
+        <rect class="life" x="701.3" y="268" width="40.5" height="12" rx="6"/>
+        <text class="sb st" x="751.9" y="278">the shape of DNA</text>
+      </svg>
+    </figure>
+</section>
+
+    <section class="panel" id="science-body" role="tabpanel" hidden>
+    <h2 class="part" id="science-body-what">The Body</h2>
+    <p class="part-lede">The modern body is built in levels, from atoms up, and held steady by feedback. The question “what is a person made of?” now has a measurable answer.</p>
+    <figure class="qfig wfig wide">
+      <svg viewBox="20 0 900 430" role="img" aria-labelledby="amb-t">
+        <title id="amb-t">The body in levels, each made of the one before: atoms, mostly hydrogen, oxygen, carbon and nitrogen; molecules such as water, proteins, fats and DNA; cells, some 37 trillion of more than 200 kinds; tissues; organs; eleven organ systems; and the whole organism.</title>
+        <defs><marker id="mb-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
+        <rect class="blk h0" x="40" y="270" width="112" height="60" rx="4"/>
+        <text class="nm" x="96" y="296">Atoms</text>
+        <text class="sb" x="96" y="360">mostly hydrogen,</text>
+        <text class="sb" x="96" y="375">oxygen, carbon,</text>
+        <text class="sb" x="96" y="390">nitrogen</text>
+        <rect class="blk h0" x="162" y="236" width="112" height="94" rx="4"/>
+        <text class="nm" x="218" y="262">Molecules</text>
+        <text class="sb" x="218" y="360">water, proteins,</text>
+        <text class="sb" x="218" y="375">fats, DNA</text>
+        <rect class="blk h1" x="284" y="202" width="112" height="128" rx="4"/>
+        <text class="nm" x="340" y="228">Cells</text>
+        <text class="sb" x="340" y="360">some 37 trillion,</text>
+        <text class="sb" x="340" y="375">of 200-odd kinds</text>
+        <rect class="blk h2" x="406" y="168" width="112" height="162" rx="4"/>
+        <text class="nm" x="462" y="194">Tissues</text>
+        <text class="sb" x="462" y="360">muscle, nerve,</text>
+        <text class="sb" x="462" y="375">epithelium,</text>
+        <text class="sb" x="462" y="390">connective</text>
+        <rect class="blk h2" x="528" y="134" width="112" height="196" rx="4"/>
+        <text class="nm" x="584" y="160">Organs</text>
+        <text class="sb" x="584" y="360">heart, lungs,</text>
+        <text class="sb" x="584" y="375">liver, brain,</text>
+        <text class="sb" x="584" y="390">skin</text>
+        <rect class="blk h3" x="650" y="100" width="112" height="230" rx="4"/>
+        <text class="nm" x="706" y="126">Systems</text>
+        <text class="sb" x="706" y="360">eleven, from</text>
+        <text class="sb" x="706" y="375">nerves to</text>
+        <text class="sb" x="706" y="390">digestion</text>
+        <rect class="blk h4" x="772" y="66" width="112" height="264" rx="4"/>
+        <text class="nm" x="828" y="92">Organism</text>
+        <text class="sb" x="828" y="360">one person,</text>
+        <text class="sb" x="828" y="375">holding steady</text>
+        <path class="ar" marker-end="url(#mb-a)" d="M40,40 L890,40"/><text class="gl" x="465" y="28">each level made of the one before</text>
+      </svg>
+    </figure>
+    <div class="cards">
+      <section class="section"><h3>The cell</h3><span class="who">Virchow, 1858</span>
+        <p>Every cell comes from another cell. Disease lives in cells, not in humors.</p></section>
+      <section class="section"><h3>The double helix</h3><span class="who">1953</span>
+        <p>James Watson and Francis Crick, working from Rosalind Franklin’s X-ray images, showed DNA’s shape: a code of four letters, three billion of them in each cell, some twenty thousand genes.</p></section>
+      <section class="section"><h3>Homeostasis</h3><span class="who">Bernard and Cannon</span>
+        <p>Claude Bernard saw that the body keeps its inner world steady whatever happens outside; Walter Cannon named it homeostasis in 1926.</p></section>
+      <section class="section"><h3>Stress</h3><span class="who">Hans Selye, 1936</span>
+        <p>The same alarm response, whatever the threat: useful in bursts, harmful when it never ends.</p></section>
+      <section class="section"><h3>The microbiome</h3><span class="who">The last two decades</span>
+        <p>Roughly as many bacterial cells live in and on us as human cells, most of them in the gut.</p></section>
+    </div>
+</section>
+
+    <section class="panel" id="science-medicine" role="tabpanel" hidden>
+    <h2 class="part" id="science-medicine-top">Medicine</h2>
+    <p class="part-lede">How the body is healed, moved and fed, as science now understands it.</p>
+    <div class="subtabs" role="tablist" aria-label="Medicine">
+      <button type="button" role="tab" data-sub="science-med" aria-controls="science-med">Medicine</button>
+      <button type="button" role="tab" data-sub="science-ex" aria-controls="science-ex">Exercise</button>
+      <button type="button" role="tab" data-sub="science-nut" aria-controls="science-nut">Nutrition</button>
+    </div>
+    <section class="subpanel" id="science-med" role="tabpanel">
+    <h2 class="part" id="science-medicine-what">From humors to cells</h2>
+    <p class="part-lede">The humors lasted some two thousand years. They were not refined into modern medicine so much as replaced by it.</p>
+    <div class="cards">
+      <section class="section"><h3>Vesalius</h3><span class="who">1543</span>
+        <p>Dissected human bodies and corrected Galen.</p></section>
+      <section class="section"><h3>Harvey</h3><span class="who">1628</span>
+        <p>Showed that the heart pumps blood in a circuit.</p></section>
+      <section class="section"><h3>Jenner</h3><span class="who">1796</span>
+        <p>Protected against smallpox with cowpox: the first vaccine.</p></section>
+      <section class="section"><h3>Anesthesia</h3><span class="who">1846</span>
+        <p>Surgery under ether, without pain.</p></section>
+      <section class="section"><h3>Virchow</h3><span class="who">1858</span>
+        <p>Placed disease in the cell, not the fluids.</p></section>
+      <section class="section"><h3>Germs</h3><span class="who">1860s–1880s</span>
+        <p>Pasteur and Koch tied particular microbes to particular diseases; Lister cleaned wounds and instruments, and surgical deaths fell.</p></section>
+      <section class="section"><h3>Penicillin</h3><span class="who">1928; 1940s</span>
+        <p>Fleming saw a mold kill bacteria; Florey and Chain made it a medicine.</p></section>
+      <section class="section"><h3>Imaging</h3><span class="who">1895 on</span>
+        <p>X-rays, then ultrasound, CT and MRI: the living body seen from inside without a cut.</p></section>
+    </div>
+    <p class="part-lede after">Across the world, life expectancy has risen from about 32 years in 1900 to over 70 today.</p>
+    <h2 class="part" id="science-evidence">Evidence</h2>
+    <p class="part-lede">Modern medicine asks of every treatment: how do we know it works? The answer is ranked.</p>
+    <figure class="qfig wfig wide">
+      <svg viewBox="40 20 880 410" role="img" aria-labelledby="amc-t">
+        <title id="amc-t">The pyramid of evidence in medicine, from strongest to weakest: systematic reviews and meta-analyses, which weigh many trials together; randomized controlled trials, where chance decides who is treated; cohort studies, which follow groups over time; case-control studies, which compare the sick with the well; case reports; and, at the base, expert opinion.</title>
+        <defs><marker id="mc-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
+        <path class="blk h4" d="M410,40 L490,40 L545,98 L355,98 z"/>
+        <text class="nm dk" x="450" y="76">Reviews</text>
+        <path class="blk h3" d="M355,102 L545,102 L600,160 L300,160 z"/>
+        <text class="nm" x="450" y="130">Randomized trials</text><text class="sb" x="450" y="148">chance decides who is treated</text>
+        <path class="blk h2" d="M300,164 L600,164 L655,222 L245,222 z"/>
+        <text class="nm" x="450" y="192">Cohort studies</text><text class="sb" x="450" y="210">groups followed over time</text>
+        <path class="blk h1" d="M245,226 L655,226 L710,284 L190,284 z"/>
+        <text class="nm" x="450" y="254">Case-control studies</text><text class="sb" x="450" y="272">the sick compared with the well</text>
+        <path class="blk h0" d="M190,288 L710,288 L765,346 L135,346 z"/>
+        <text class="nm" x="450" y="316">Case reports</text><text class="sb" x="450" y="334">one patient, carefully told</text>
+        <path class="blk h0" d="M135,350 L765,350 L820,408 L80,408 z"/>
+        <text class="nm" x="450" y="378">Expert opinion</text><text class="sb" x="450" y="396">experience, untested</text>
+        <text class="sb st" x="548" y="60">systematic reviews and meta-analyses:</text><text class="sb st" x="548" y="76">many trials, weighed together</text>
+        <path class="ar" marker-end="url(#mc-a)" d="M90,400 L90,50"/><text class="gl" transform="translate(70,225) rotate(-90)">stronger evidence</text>
+      </svg>
+    </figure>
+    <div class="cards">
+      <section class="section"><h3>The first modern trial</h3><span class="who">1948</span>
+        <p>Britain’s Medical Research Council tested streptomycin against tuberculosis, letting chance decide who received it.</p></section>
+      <section class="section"><h3>Gathering the trials</h3><span class="who">Cochrane, 1993</span>
+        <p>A network formed to review all the trials on each question, not just the famous ones.</p></section>
+      <section class="section"><h3>Prevention</h3><span class="who">Today</span>
+        <p>Vaccines, screening, and treating blood pressure and cholesterol save more lives than most cures.</p></section>
+    </div>
+    </section>
+    <section class="subpanel" id="science-ex" role="tabpanel">
+    <h2 class="part" id="science-exercise">Exercise science</h2>
+    <p class="part-lede">What moving does to the body, now measured.</p>
+    <div class="cards">
+      <section class="section"><h3>A. V. Hill</h3><span class="who">Nobel Prize, 1922</span>
+        <p>Showed how muscles produce heat and work, and measured the most oxygen a body can use.</p></section>
+      <section class="section"><h3>Jerry Morris</h3><span class="who">From 1949</span>
+        <p>Found that London bus conductors, who climbed stairs all day, had less heart disease than the drivers who sat.</p></section>
+      <section class="section"><h3>Per-Olof Åstrand</h3><span class="who">20th century</span>
+        <p>A founder of modern exercise physiology.</p></section>
+      <section class="section"><h3>Kenneth Cooper</h3><span class="who">1968</span>
+        <p>His book <em>Aerobics</em> brought endurance exercise to the public.</p></section>
+    </div>
+    <h2 class="part" id="science-exercise-does">What it does</h2>
+    <p class="part-lede">Regular activity lowers the risk of heart disease, stroke, type 2 diabetes, several cancers, depression and early death, and keeps muscle, bone and balance into old age.</p>
+    <h2 class="part" id="science-exercise-today">What it suggests today</h2>
+    <p class="part-lede">For adults, from the World Health Organization.</p>
+    <div class="cards">
+      <section class="section"><h3>Move</h3><span class="who">Each week</span>
+        <p>150 to 300 minutes of moderate activity, or 75 to 150 of vigorous.</p></section>
+      <section class="section"><h3>Strengthen</h3><span class="who">Two or more days</span>
+        <p>Work all the major muscle groups.</p></section>
+      <section class="section"><h3>Sit less</h3><span class="who">Every day</span>
+        <p>Any movement in place of sitting helps.</p></section>
+      <section class="section"><h3>Balance</h3><span class="who">Over 65</span>
+        <p>Add balance and strength work three days a week, to prevent falls.</p></section>
+    </div>
+    </section>
+    <section class="subpanel" id="science-nut" role="tabpanel">
+    <h2 class="part" id="science-nutrition">From qualities to nutrients</h2>
+    <p class="part-lede">Food was once judged as hot, cold, wet or dry. Chemistry changed the question.</p>
+    <div class="cards">
+      <section class="section"><h3>Lavoisier</h3><span class="who">18th century</span>
+        <p>Named oxygen, and compared breathing to a slow burning.</p></section>
+      <section class="section"><h3>James Lind</h3><span class="who">1747</span>
+        <p>Tested citrus against scurvy in one of the first clinical trials.</p></section>
+      <section class="section"><h3>The calorie</h3><span class="who">Wilbur Atwater, 1890s</span>
+        <p>Measured the energy in food: four calories to a gram of protein or carbohydrate, nine to a gram of fat.</p></section>
+      <section class="section"><h3>Casimir Funk</h3><span class="who">1912</span>
+        <p>Coined “vitamine” and tied deficiencies to disease.</p></section>
+      <section class="section"><h3>Ancel and Margaret Keys</h3><span class="who">1958 on</span>
+        <p>The Seven Countries Study, and later the Mediterranean diet, turned attention from single nutrients to whole patterns.</p></section>
+    </div>
+    <h2 class="part" id="science-plate">What it suggests today</h2>
+    <p class="part-lede">The best-researched pattern is a simple one.</p>
+    <div class="cards">
+      <section class="section"><h3>Mostly</h3><span class="who">Plants</span>
+        <p>Vegetables, fruit, legumes, nuts and whole grains.</p></section>
+      <section class="section"><h3>Some</h3><span class="who">Fish and dairy</span>
+        <p>In moderation.</p></section>
+      <section class="section"><h3>Little</h3><span class="who">Red meat, refined grains, sugar</span>
+        <p>Now and then.</p></section>
+      <section class="section"><h3>Least</h3><span class="who">Ultra-processed food</span>
+        <p>See <a href="#capital-food">food as industry</a>.</p></section>
+    </div>
+    </section>
+</section>
+
+    <section class="panel" id="science-mind" role="tabpanel" hidden>
+    <h2 class="part" id="science-mind-what">The Mind</h2>
+    <p class="part-lede">Where older traditions spoke of soul and spirit, science studies mind and brain: first by introspection, then by behavior, then by scanning the living brain.</p>
+    <div class="cards">
+      <section class="section"><h3>The first laboratory</h3><span class="who">Wundt, Leipzig, 1879</span>
+        <p>Psychology became an experimental science.</p></section>
+      <section class="section"><h3>The neuron</h3><span class="who">Cajal, Nobel Prize 1906</span>
+        <p>The brain is made of separate cells, some eighty-six billion, talking across tiny gaps.</p></section>
+      <section class="section"><h3>Behavior</h3><span class="who">Watson and Skinner</span>
+        <p>Study only what can be seen: how reward and punishment shape what we do.</p></section>
+      <section class="section"><h3>Cognition</h3><span class="who">From the 1950s</span>
+        <p>The mind as a processor of information: memory, attention, language.</p></section>
+      <section class="section"><h3>Plasticity</h3><span class="who">Late 20th century</span>
+        <p>The adult brain keeps rewiring itself with use.</p></section>
+    </div>
+    <blockquote class="zq"><p>My experience is what I agree to attend to.</p><cite>William James, The Principles of Psychology, 1890</cite></blockquote>
+    <h2 class="part" id="science-meditation">Meditation in the laboratory</h2>
+    <p class="part-lede">Contemplative practice, studied with modern tools.</p>
+    <div class="cards">
+      <section class="section"><h3>The relaxation response</h3><span class="who">Herbert Benson, 1975</span>
+        <p>A Harvard cardiologist measured meditators and found the stress response reversed.</p></section>
+      <section class="section"><h3>Mindfulness-Based Stress Reduction</h3><span class="who">Jon Kabat-Zinn, 1979</span>
+        <p>Buddhist mindfulness, taught without its religious frame, in an eight-week hospital course. See <a href="flowing-body.html#pali">Dhamma</a> for where it came from.</p></section>
+      <section class="section"><h3>Flow</h3><span class="who">Mihaly Csikszentmihalyi, 1990</span>
+        <p>The absorbed state where challenge meets skill and time disappears.</p></section>
+      <section class="section"><h3>Positive psychology</h3><span class="who">Martin Seligman, 1998</span>
+        <p>The science of what goes right: strengths, meaning, well-being.</p></section>
+    </div>
+    <p class="part-lede after">Modern science offers no enlightenment of its own. What it offers is a way to test what the traditions claim.</p>
+</section>
+
+    <section class="panel" id="science-method" role="tabpanel" hidden>
+    <h2 class="part" id="science-method-what">The Method</h2>
+    <p class="part-lede">Science’s code of conduct: trust nothing on authority, test everything against the world, and let others check your work.</p>
+    <blockquote class="zq"><p>Take nobody’s word for it.</p><cite>Nullius in verba, motto of the Royal Society, founded 1660</cite></blockquote>
+    <figure class="qfig wfig wide">
+      <svg viewBox="-480 -320 960 640" role="img" aria-labelledby="amd-t">
+        <title id="amd-t">The scientific method as a cycle: observe something; ask a question; guess an answer, a hypothesis; predict what must follow if it is true; test it, trying to prove it wrong; share the results so others can check. Then round again.</title>
+        <defs><marker id="md-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
+        <circle class="node" cx="0.0" cy="-200.0" r="62"/><text class="nm xl" x="0" y="-191">Observe</text>
+        <text class="sb lg" x="0" y="-282">notice something</text>
+        <path class="ar thick" marker-end="url(#md-a)" d="M68.4,-187.9 A200,200 0 0 1 128.6,-153.2"/>
+        <circle class="node" cx="173.2" cy="-100.0" r="62"/><text class="nm xl" x="173.2" y="-91">Ask</text>
+        <text class="sb lg st" x="251.2" y="-93">frame a question</text>
+        <path class="ar thick" marker-end="url(#md-a)" d="M197.0,-34.7 A200,200 0 0 1 197.0,34.7"/>
+        <circle class="node" cx="173.2" cy="100.0" r="62"/><text class="nm xl" x="173.2" y="109">Guess</text>
+        <text class="sb lg st" x="251.2" y="107">a hypothesis</text>
+        <path class="ar thick" marker-end="url(#md-a)" d="M128.6,153.2 A200,200 0 0 1 68.4,187.9"/>
+        <circle class="node" cx="0.0" cy="200.0" r="62"/><text class="nm xl" x="0" y="209">Predict</text>
+        <text class="sb lg" x="0" y="300">what must follow</text>
+        <path class="ar thick" marker-end="url(#md-a)" d="M-68.4,187.9 A200,200 0 0 1 -128.6,153.2"/>
+        <circle class="node" cx="-173.2" cy="100.0" r="62"/><text class="nm xl" x="-173.2" y="109">Test</text>
+        <text class="sb lg en" x="-251.2" y="107">try to prove it wrong</text>
+        <path class="ar thick" marker-end="url(#md-a)" d="M-197.0,34.7 A200,200 0 0 1 -197.0,-34.7"/>
+        <circle class="node" cx="-173.2" cy="-100.0" r="62"/><text class="nm xl" x="-173.2" y="-91">Share</text>
+        <text class="sb lg en" x="-251.2" y="-93">publish; let others check</text>
+        <path class="ar thick" marker-end="url(#md-a)" d="M-128.6,-153.2 A200,200 0 0 1 -68.4,-187.9"/>
+        <text class="gl lg" x="0" y="-6">and round</text><text class="gl lg" x="0" y="26">again</text>
+      </svg>
+    </figure>
+    <div class="cards">
+      <section class="section"><h3>Induction</h3><span class="who">Francis Bacon, 1620</span>
+        <p>In the <em>Novum Organum</em>: gather observations, then reason from them, not from old books.</p></section>
+      <section class="section"><h3>Falsifiability</h3><span class="who">Karl Popper, 1934</span>
+        <p>A theory is scientific only if some observation could prove it wrong.</p></section>
+      <section class="section"><h3>Paradigms</h3><span class="who">Thomas Kuhn, 1962</span>
+        <p>Science moves in long stretches of normal work broken by revolutions, when one picture of the world gives way to another.</p></section>
+      <section class="section"><h3>The norms</h3><span class="who">Robert Merton, 1942</span>
+        <p>Share results; judge claims by evidence, not by who makes them; work for truth, not gain; doubt in an organized way.</p></section>
+    </div>
+    <blockquote class="zq"><p>The first principle is that you must not fool yourself, and you are the easiest person to fool.</p><cite>After Richard Feynman, Cargo Cult Science, 1974</cite></blockquote>
+    <h2 class="part" id="science-ethics">The ethics of research</h2>
+    <p class="part-lede">Written after science’s failures.</p>
+    <div class="cards">
+      <section class="section"><h3>The Nuremberg Code</h3><span class="who">1947</span>
+        <p>After the Nazi doctors’ trial: no experiment on people without their voluntary consent.</p></section>
+      <section class="section"><h3>Helsinki and Belmont</h3><span class="who">1964; 1979</span>
+        <p>Respect for persons, doing good and avoiding harm, and fairness in who bears the risks.</p></section>
+      <section class="section"><h3>The replication crisis</h3><span class="who">2010s</span>
+        <p>Many famous findings failed when repeated. The answer has been to share data and register studies in advance.</p></section>
+    </div>
+</section>
+
+    <section class="panel" id="science-time" role="tabpanel" hidden>
+    <h2 class="part" id="science-time-what">Time</h2>
+    <p class="part-lede">Science has changed what time is more than once: from a cosmic clock, to something that stretches, to a count of atomic vibrations.</p>
+    <blockquote class="zq"><p>Absolute, true and mathematical time, of itself and from its own nature, flows equably without relation to anything external.</p><cite>Newton, Principia, 1687</cite></blockquote>
+    <div class="cards">
+      <section class="section"><h3>Absolute time</h3><span class="who">Newton</span>
+        <p>One clock for the whole universe, ticking the same everywhere, whether anything happens or not.</p></section>
+      <section class="section"><h3>Relative time</h3><span class="who">Einstein, 1905 and 1915</span>
+        <p>Moving clocks run slow, and clocks low in gravity run slow. GPS satellites’ clocks gain about 38 microseconds a day on ours and are corrected for it; without that, positions would drift by kilometres a day. There is no single “now” across the universe.</p></section>
+      <section class="section"><h3>The arrow</h3><span class="who">Entropy</span>
+        <p>The laws of motion run just as well backward. What gives time a direction is disorder, entropy, which only grows: eggs break and do not unbreak. Eddington named it “time’s arrow” in 1927.</p></section>
+    </div>
+    <blockquote class="zq"><p>For us believing physicists, the distinction between past, present and future is only a stubbornly persistent illusion.</p><cite>Einstein, on the death of his friend Michele Besso, 1955</cite></blockquote>
+    <h2 class="part" id="science-clock">Setting the clock</h2>
+    <p class="part-lede">How the world came to share one time.</p>
+    <div class="cards">
+      <section class="section"><h3>From sun to pendulum</h3><span class="who">1656</span>
+        <p>Days were told by the sun, and hours by bells. Huygens’ pendulum clock cut the error from a quarter of an hour a day to under a minute; Harrison’s sea clocks, in the 1760s, let sailors find their longitude.</p></section>
+      <section class="section"><h3>Railway time</h3><span class="who">1847 to 1884</span>
+        <p>Every town kept its own noon until the railways needed timetables. Britain took Greenwich time on its railways in 1847; in 1884 the Prime Meridian Conference set Greenwich as the zero for the world, and time zones followed.</p></section>
+      <section class="section"><h3>The atomic second</h3><span class="who">1967</span>
+        <p>The second is now 9,192,631,770 vibrations of a caesium atom. World time, UTC, is kept by hundreds of atomic clocks, with leap seconds added to keep in step with the Earth&rsquo;s turning, until 2035 (see <a href="#science-slowing">The slowing Earth</a>).</p></section>
+    </div>
+    <h2 class="part" id="science-slowing">The slowing Earth</h2>
+    <p class="part-lede">The day is getting longer. From eclipses recorded since 720 BC, astronomers find that &ldquo;the change in the length of the mean solar day (lod) increases at an average rate of +1.8 ms per century&rdquo; (Stephenson, Morrison and Hohenkerk, 2016).</p>
+    <div class="cards">
+      <section class="section"><h3>The Moon&rsquo;s brake</h3><span class="who">Tidal friction</span>
+        <p>The Moon raises tides, and the Earth turns beneath them; the drag slows the spin, and the Moon drifts outward. Laser light bounced off reflectors left by the Apollo crews shows that &ldquo;the Earth and Moon are slowly drifting apart at the rate that fingernails grow, or 1.5 inches (3.8 centimeters) per year&rdquo; (NASA, 2020). Tides alone would lengthen the day faster: the measured rate &ldquo;is significantly less than the rate predicted on the basis of tidal friction, which is +2.3 ms per century,&rdquo; the difference made up by the land still rising since the ice age, and by the core.</p></section>
+      <section class="section"><h3>Coral clocks</h3><span class="who">John Wells, 1963</span>
+        <p>Corals lay down a fine growth-line each day and a band each year. Counting them in Middle Devonian corals from New York and Ontario, some 385 million years old, Wells found that &ldquo;in every instance there are more than 365 growth-lines per annum, usually about 400, ranging between extremes of 385 and 410.&rdquo; A year of about 400 days means a day of about 22 hours.</p></section>
+      <section class="section"><h3>Leap seconds</h3><span class="who">Keeping clocks with the Earth</span>
+        <p>Atomic time does not slow, so &ldquo;occasionally, 1 s is added to the UTC time scale,&rdquo; to keep it &ldquo;within &plusmn;0.9 s of the UT1 astronomical time scale, which changes slightly due to variations in the rotation of the Earth&rdquo; (NIST). Twenty-seven have been added, from 30 June 1972 to 31 December 2016. In 2022 the world&rsquo;s metrologists decided that the allowed gap &ldquo;will be increased in, or before, 2035&rdquo;, ending leap seconds as we know them.</p></section>
+      <section class="section"><h3>A recent surprise</h3><span class="who">Agnew, 2024</span>
+        <p>Lately &ldquo;Earth&rsquo;s rotation appears to be speeding up&rdquo;, probably from &ldquo;interactions deep within the Earth&rdquo;, and a negative leap second, taking a second away, was in sight. But &ldquo;the increased melting of ice in Greenland and Antarctica is decreasing the Earth&rsquo;s angular velocity&rdquo;, as a spinning skater slows by putting out their arms. Duncan Agnew &ldquo;reckons that this will postpone the need for a negative leap second by three years&rdquo;, to about 2029 (Physics World, on Agnew&rsquo;s paper in <em>Nature</em>).</p></section>
+    </div>
+    <h2 class="part" id="science-deep-time">Deep time</h2>
+    <p class="part-lede">Geology opened a past far longer than anyone had imagined.</p>
+    <div class="cards">
+      <section class="section"><h3>No beginning</h3><span class="who">James Hutton, 1788</span>
+        <p>Reading the slow work of rain and rivers in the rocks, Hutton found “no vestige of a beginning, no prospect of an end”.</p></section>
+      <section class="section"><h3>The age of the Earth</h3><span class="who">4.54 billion years</span>
+        <p>Clair Patterson fixed it in 1956 from lead in meteorites. The universe is 13.8 billion years old.</p></section>
+      <section class="section"><h3>Our epoch</h3><span class="who">The Holocene</span>
+        <p>We live in the Holocene, the warm span since the last ice age, about 11,700 years. The Anthropocene, an age of human making, was proposed, and in 2024 rejected as a formal epoch.</p></section>
+    </div>
+    <h2 class="part" id="science-sun">The life of the Sun</h2>
+    <p class="part-lede">Our own place in time: about halfway through the life of our star.</p>
+    <figure class="qfig wfig wide">
+      <svg viewBox="0 0 920 285" role="img" aria-labelledby="stl-t">
+        <title id="stl-t">The life of the Sun, as a bar of twelve and a half billion years. The Sun and Earth form; first life after about 0.8 billion years; oxygen fills the air after about 2.2 billion; animals after about 4.1 billion. We are here, 4.6 billion years in. In about another billion years the Sun will be bright enough to boil away the oceans. At about 10 billion years it swells into a red giant, and ends as a white dwarf.</title>
+        <rect class="blk h2" x="50.0" y="130" width="656.0" height="34" rx="4"/><text class="sb" x="548.6" y="152">the Sun burns hydrogen steadily</text>
+        <rect class="blk h4" x="706.0" y="130" width="144.3" height="34" rx="4"/><text class="sb dk" x="778.2" y="152">red giant</text>
+        <circle class="dot sm" cx="863.4" cy="147" r="4"/><text class="sb" x="856.9" y="186">white dwarf</text>
+        <path class="tk" d="M50.0,118 L50.0,128"/><text class="sb" x="50.0" y="92">the Sun</text><text class="sb it" x="50.0" y="108">and Earth form</text>
+        <path class="tk" d="M102.5,166 L102.5,176"/><text class="sb" x="102.5" y="194">first life</text><text class="sb it" x="102.5" y="210"></text>
+        <path class="tk" d="M194.3,118 L194.3,128"/><text class="sb" x="194.3" y="92">oxygen</text><text class="sb it" x="194.3" y="108">fills the air</text>
+        <path class="tk" d="M316.3,166 L316.3,176"/><text class="sb" x="316.3" y="194">animals</text><text class="sb it" x="316.3" y="210"></text>
+        <path class="tk" d="M417.4,166 L417.4,176"/><text class="sb" x="417.4" y="194">oceans</text><text class="sb it" x="417.4" y="210">boil away</text>
+        <path class="tk" d="M706.0,118 L706.0,128"/><text class="sb" x="706.0" y="92">the Sun</text><text class="sb it" x="706.0" y="108">swells</text>
+        <circle class="halo" cx="351.8" cy="147.0" r="14"/><circle class="dot" cx="351.8" cy="147.0" r="7"/>
+        <path class="ar" d="M351.8,52 L351.8,128"/><text class="nm big" x="351.8" y="24">we are here</text><text class="sb" x="351.8" y="42">4.6 billion years in</text>
+        <text class="sb it" x="50.0" y="250">0</text>
+        <text class="sb it" x="181.2" y="250">2</text>
+        <text class="sb it" x="312.4" y="250">4</text>
+        <text class="sb it" x="443.6" y="250">6</text>
+        <text class="sb it" x="574.8" y="250">8</text>
+        <text class="sb it" x="706.0" y="250">10</text>
+        <text class="sb it" x="837.2" y="250">12</text>
+        <text class="sb it" x="460.0" y="272">billions of years since the Sun formed</text>
+      </svg>
+    </figure>
+    <h2 class="part" id="science-end">How it ends</h2>
+    <p class="part-lede">The universe is expanding, and since 1998 we have known the expansion is speeding up. Stars will burn out, galaxies drift beyond sight of each other, and in an unimaginably distant future the universe will run down to a cold, even, empty state: the heat death, where nothing more happens, and time has nothing left to measure.</p>
+    <h2 class="part" id="science-body-time">Time in the body</h2>
+    <p class="part-lede">We keep time inside us too.</p>
+    <div class="cards">
+      <section class="section"><h3>The body clock</h3><span class="who">Circadian rhythm</span>
+        <p>A master clock in the brain, set each day by light, times sleep, hormones and temperature through roughly 24 hours. Work on the genes that run it won the Nobel Prize in 2017.</p></section>
+      <section class="section"><h3>Felt time</h3><span class="who">The stretching minute</span>
+        <p>Fear slows time; absorption speeds it. Years seem to pass faster with age, perhaps because fewer new memories mark them.</p></section>
+      <section class="section"><h3>The present moment</h3><span class="who">About three seconds</span>
+        <p>The felt “now” spans a few seconds: the length of a spoken line of verse, of a handshake, of a musical phrase.</p></section>
+    </div>
+</section>
+
+    <p class="credit">The passages are our own short renderings, cited by work and year. The drawings are original.</p>
+    <p class="note">This is educational material, not medical, financial or legal advice. Talk to a qualified practitioner before making changes to your health.</p>
+  </section>
+
+  <section class="fw" id="capital" role="tabpanel" hidden>
+    <p class="fw-lede">Capital invested for profit: how markets and machines remade work, food, health and the idea of a good life.</p>
+    <div class="tabs" role="tablist" aria-label="Capitalism topics">
+      <button type="button" role="tab" data-view="capital-making" aria-controls="capital-making">The Making</button>
+      <button type="button" role="tab" data-view="capital-labor" aria-controls="capital-labor">Labor</button>
+      <button type="button" role="tab" data-view="capital-health" aria-controls="capital-health">Health</button>
+      <button type="button" role="tab" data-view="capital-happiness" aria-controls="capital-happiness">Happiness</button>
+      <button type="button" role="tab" data-view="capital-ethic" aria-controls="capital-ethic">The Ethic</button>
+    </div>
+
+    <section class="panel" id="capital-making" role="tabpanel">
+    <h2 class="part" id="capital-making-what">The Making</h2>
+    <p class="part-lede">Capitalism: an economy where the means of production are privately owned, prices are set in markets, people work for wages, and capital is invested to earn more capital. It built the modern world, and has been argued over ever since.</p>
+    <div class="cards">
+      <section class="section"><h3>Double-entry bookkeeping</h3><span class="who">Pacioli, 1494</span>
+        <p>Italian merchants kept accounts in which every debit had its credit: capital could be counted.</p></section>
+      <section class="section"><h3>The joint-stock company</h3><span class="who">Amsterdam, 1602</span>
+        <p>The Dutch East India Company sold shares to the public, traded on the first stock exchange.</p></section>
+      <section class="section"><h3>The bank</h3><span class="who">Bank of England, 1694</span>
+        <p>Lent to the state and issued notes; credit became an institution.</p></section>
+      <section class="section"><h3>The Industrial Revolution</h3><span class="who">Britain, about 1760–1840</span>
+        <p>Coal, steam and machines moved work from the cottage to the factory.</p></section>
+      <section class="section"><h3>The Wealth of Nations</h3><span class="who">Adam Smith, 1776</span>
+        <p>Ten workers, each doing one step, could make 48,000 pins a day, where alone they could barely make twenty. The division of labor, and markets to join it up, made nations rich.</p></section>
+    </div>
+    <blockquote class="zq"><p>It is not from the benevolence of the butcher, the brewer or the baker that we expect our dinner, but from their regard to their own interest.</p><cite>Adam Smith, The Wealth of Nations, 1776, Book I, chapter 2</cite></blockquote>
+    <h2 class="part" id="capital-growth">The great rise</h2>
+    <p class="part-lede">For most of history, average income barely moved. Then, from about 1800, it took off.</p>
+    <figure class="qfig wfig wide">
+      <svg viewBox="40 30 860 370" role="img" aria-labelledby="ame-t">
+        <title id="ame-t">World income per person over two thousand years, in 1990 dollars after the economic historian Angus Maddison: about 467 dollars in the year 1, 450 in 1000, 566 in 1500, 667 in 1820. Then it rises steeply: 873 in 1870, 1,526 in 1913, 2,113 in 1950, 4,091 in 1973 and 6,516 in 2003.</title>
+        <path class="grid" d="M120.0,360.0 L860.0,360.0"/><text class="sb en" x="110" y="364">$0</text>
+        <path class="grid" d="M120.0,317.1 L860.0,317.1"/><text class="sb en" x="110" y="321.1">$1,000</text>
+        <path class="grid" d="M120.0,274.3 L860.0,274.3"/><text class="sb en" x="110" y="278.3">$2,000</text>
+        <path class="grid" d="M120.0,231.4 L860.0,231.4"/><text class="sb en" x="110" y="235.4">$3,000</text>
+        <path class="grid" d="M120.0,188.6 L860.0,188.6"/><text class="sb en" x="110" y="192.6">$4,000</text>
+        <path class="grid" d="M120.0,145.7 L860.0,145.7"/><text class="sb en" x="110" y="149.7">$5,000</text>
+        <path class="grid" d="M120.0,102.9 L860.0,102.9"/><text class="sb en" x="110" y="106.9">$6,000</text>
+        <path class="grid" d="M120.0,60.0 L860.0,60.0"/><text class="sb en" x="110" y="64">$7,000</text>
+        <text class="sb" x="120.4" y="384">1 CE</text>
+        <text class="sb" x="304.1" y="384">500</text>
+        <text class="sb" x="488.2" y="384">1000</text>
+        <text class="sb" x="672.2" y="384">1500</text>
+        <text class="sb" x="856.3" y="384">2000</text>
+        <path class="flowline" d="M120.4,340.0 L488.2,340.7 L672.2,335.7 L709.1,334.5 L745.9,333.6 L790.0,331.4 L808.5,322.6 L824.3,294.6 L837.9,269.4 L846.4,184.7 L857.4,80.7"/>
+        <circle class="dot" cx="808.5" cy="322.6" r="4"/>
+        <circle class="dot" cx="824.3" cy="294.6" r="4"/>
+        <circle class="dot" cx="837.9" cy="269.4" r="4"/>
+        <circle class="dot" cx="846.4" cy="184.7" r="4"/>
+        <circle class="dot" cx="857.4" cy="80.7" r="4"/>
+        <text class="sb st" x="460" y="301.4">for eighteen centuries, almost flat</text><text class="sb en" x="843.4" y="84.7">2003: $6,516</text>
+        <text class="sb en" x="782" y="359.4">1820: $667</text>
+        <text class="gl st" x="140" y="60">world income per person</text>
+        <text class="sb st" x="140" y="80">in 1990 dollars, after Angus Maddison</text>
+      </svg>
+    </figure>
+    <h2 class="part" id="capital-flow">How a market economy circles</h2>
+    <p class="part-lede">Households and firms trade work for wages and money for goods; prices carry the signals between them.</p>
+    <figure class="qfig wfig wide">
+      <svg viewBox="20 20 820 390" role="img" aria-labelledby="amf-t">
+        <title id="amf-t">The circular flow of a market economy. Households supply work, land and savings to firms, and receive wages, rent, interest and profits. Firms supply goods and services to households, and receive their spending. Things and work flow one way around the circle; money flows the other.</title>
+        <defs><marker id="mf-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
+        <rect class="node" x="40" y="150" width="200" height="90" rx="8"/><text class="nm big" x="140" y="202">Households</text>
+        <rect class="node" x="620" y="150" width="200" height="90" rx="8"/><text class="nm big" x="720" y="202">Firms</text>
+        <path class="ar" marker-end="url(#mf-a)" d="M140,145 C200,30 660,30 720,145"/><text class="nm" x="430" y="44">work, land and savings</text>
+        <path class="ar dash2" marker-end="url(#mf-a)" d="M705,145 C650,90 210,90 155,145"/><text class="nm" x="430" y="132">wages, rent, interest, profits</text>
+        <path class="ar" marker-end="url(#mf-a)" d="M720,245 C660,360 200,360 140,245"/><text class="nm" x="430" y="368">goods and services</text><text class="sb" x="430" y="386">what firms supply</text>
+        <path class="ar dash2" marker-end="url(#mf-a)" d="M155,245 C210,300 650,300 705,245"/><text class="nm" x="430" y="272">spending</text>
+        <text class="sb it" x="430" y="192">solid: things and work</text><text class="sb it" x="430" y="210">dashed: money, flowing the other way</text>
+      </svg>
+    </figure>
+    <div class="cards">
+      <section class="section"><h3>Rival systems</h3><span class="who">1917–1991</span>
+        <p>The Soviet Union replaced markets with central planning. It industrialized fast, then stagnated, and fell.</p></section>
+      <section class="section"><h3>Mixed economies</h3><span class="who">After 1945</span>
+        <p>Most rich countries settled on markets plus welfare states, public services and regulation.</p></section>
+      <section class="section"><h3>Globalization</h3><span class="who">From the 1980s</span>
+        <p>Trade, capital and supply chains spread worldwide; extreme poverty fell from most of humanity in 1820 to under a tenth today.</p></section>
+    </div>
+    <h2 class="part" id="capital-lives">The economists, in order</h2>
+    <figure class="qfig wfig wide">
+      <svg viewBox="0 0 900 280" role="img" aria-labelledby="aml2-t">
+        <title id="aml2-t">A timeline of the economists: Adam Smith, David Ricardo, Karl Marx, Max Weber, John Maynard Keynes, Karl Polanyi, Friedrich Hayek and Milton Friedman, from 1723 to 2006.</title>
+        <path class="grid" d="M200.0,32.0 L200.0,264.0"/><text class="sb" x="200" y="24">1700</text>
+        <path class="grid" d="M290.3,32.0 L290.3,264.0"/><text class="sb" x="290.3" y="24">1750</text>
+        <path class="grid" d="M380.6,32.0 L380.6,264.0"/><text class="sb" x="380.6" y="24">1800</text>
+        <path class="grid" d="M471.0,32.0 L471.0,264.0"/><text class="sb" x="471" y="24">1850</text>
+        <path class="grid" d="M561.3,32.0 L561.3,264.0"/><text class="sb" x="561.3" y="24">1900</text>
+        <path class="grid" d="M651.6,32.0 L651.6,264.0"/><text class="sb" x="651.6" y="24">1950</text>
+        <path class="grid" d="M741.9,32.0 L741.9,264.0"/><text class="sb" x="741.9" y="24">2000</text>
+        <text class="nm en big" x="186" y="55">Adam Smith</text>
+        <rect class="life hi" x="241.5" y="44" width="121.0" height="12" rx="6"/>
+        <text class="sb st" x="372.6" y="54">the division of labor; markets</text>
+        <text class="nm en" x="186" y="83">David Ricardo</text>
+        <rect class="life" x="330.1" y="72" width="92.1" height="12" rx="6"/>
+        <text class="sb st" x="432.2" y="82">trade and comparative advantage</text>
+        <text class="nm en big" x="186" y="111">Karl Marx</text>
+        <rect class="life hi" x="413.2" y="100" width="117.4" height="12" rx="6"/>
+        <text class="sb st" x="540.6" y="110">capital and its critique</text>
+        <text class="nm en" x="186" y="139">Max Weber</text>
+        <rect class="life" x="496.3" y="128" width="101.2" height="12" rx="6"/>
+        <text class="sb st" x="607.4" y="138">the Protestant ethic</text>
+        <text class="nm en big" x="186" y="167">J. M. Keynes</text>
+        <rect class="life hi" x="530.6" y="156" width="113.8" height="12" rx="6"/>
+        <text class="sb st" x="654.4" y="166">demand, and the state’s role</text>
+        <text class="nm en" x="186" y="195">Karl Polanyi</text>
+        <rect class="life" x="536.0" y="184" width="140.9" height="12" rx="6"/>
+        <text class="sb st" x="686.9" y="194">markets embedded in society</text>
+        <text class="nm en" x="186" y="223">F. A. Hayek</text>
+        <rect class="life" x="559.5" y="212" width="168.0" height="12" rx="6"/>
+        <text class="sb st" x="737.5" y="222">prices as knowledge</text>
+        <text class="nm en" x="186" y="251">Milton Friedman</text>
+        <rect class="life" x="583.0" y="240" width="169.8" height="12" rx="6"/>
+        <text class="sb st" x="762.8" y="250">free markets</text>
+      </svg>
+    </figure>
+</section>
+
+    <section class="panel" id="capital-labor" role="tabpanel" hidden>
+    <h2 class="part" id="capital-labor-what">Labor</h2>
+    <p class="part-lede">Capitalism remade the working body: from the rhythm of the seasons to the clock, from the field to the factory and the desk.</p>
+    <div class="cards">
+      <section class="section"><h3>Clock time</h3><span class="who">The factory</span>
+        <p>Bells, whistles and fines taught workers to sell their hours rather than their tasks.</p></section>
+      <section class="section"><h3>The division of labor</h3><span class="who">Smith and Taylor</span>
+        <p>Smith praised it; Frederick Taylor’s <em>Principles of Scientific Management</em> (1911) timed every motion with a stopwatch.</p></section>
+      <section class="section"><h3>Alienation</h3><span class="who">Marx, 1844</span>
+        <p>Workers who own neither their tools nor what they make, Marx argued, become strangers to their work, to each other and to themselves.</p></section>
+    </div>
+    <h2 class="part" id="capital-day">The working day</h2>
+    <p class="part-lede">Early mills ran twelve to fourteen hours a day, six days a week, children included. The shorter day was won law by law.</p>
+    <figure class="qfig wfig">
+      <svg viewBox="-200 -190 400 420" role="img" aria-labelledby="amg-t">
+        <title id="amg-t">Robert Owen’s three eights, from 1817: the day divided into eight hours of labor, eight of recreation and eight of rest.</title>
+        <path class="blk h3" d="M0,0 L0.0,-170.0 A170,170 0 0 1 147.2,85.0 z"/>
+        <text class="nm big" x="82.3" y="-47.5">Labor</text><text class="sb" x="82.3" y="-27.5">eight hours</text>
+        <path class="blk h2" d="M0,0 L147.2,85.0 A170,170 0 0 1 -147.2,85.0 z"/>
+        <text class="nm big" x="0" y="95">Recreation</text><text class="sb" x="0" y="115">eight hours</text>
+        <path class="blk h1" d="M0,0 L-147.2,85.0 A170,170 0 0 1 -0.0,-170.0 z"/>
+        <text class="nm big" x="-82.3" y="-47.5">Rest</text><text class="sb" x="-82.3" y="-27.5">eight hours</text>
+        <text class="gl" x="0" y="214">Robert Owen’s demand, 1817</text>
+      </svg>
+    </figure>
+    <div class="cards">
+      <section class="section"><h3>The Ten Hours Act</h3><span class="who">Britain, 1847</span>
+        <p>Limited the work of women and children in textile mills.</p></section>
+      <section class="section"><h3>Forty-eight hours</h3><span class="who">International Labour Organization, 1919</span>
+        <p>Its first convention: an eight-hour day, a forty-eight-hour week.</p></section>
+      <section class="section"><h3>The weekend</h3><span class="who">Ford, 1926</span>
+        <p>Five days, forty hours; time off created customers too.</p></section>
+      <section class="section"><h3>Forty hours</h3><span class="who">United States, 1938</span>
+        <p>The Fair Labor Standards Act.</p></section>
+    </div>
+    <h2 class="part" id="capital-desk">The desk body</h2>
+    <p class="part-lede">Machines took over most heavy work. The modern hazard is the opposite: sitting, screens and stress.</p>
+    <p class="part-lede after">In 2019 the World Health Organization recognized burnout, from chronic workplace stress, as an occupational phenomenon.</p>
+</section>
+
+    <section class="panel" id="capital-health" role="tabpanel" hidden>
+    <h2 class="part" id="capital-health-what">Health</h2>
+    <p class="part-lede">Markets brought medicine its factories and its research budgets, and raised the question of who pays.</p>
+    <div class="cards">
+      <section class="section"><h3>The drug industry</h3><span class="who">From 1899</span>
+        <p>Bayer’s aspirin was among the first mass-produced medicines. Patents now fund research, and set prices.</p></section>
+      <section class="section"><h3>Health insurance</h3><span class="who">Germany, 1883</span>
+        <p>Bismarck’s sickness insurance for workers: the first national scheme.</p></section>
+      <section class="section"><h3>Health as a right</h3><span class="who">Britain, 1948</span>
+        <p>The National Health Service, free at the point of use, paid for by taxes. Most rich countries now cover everyone, in one way or another.</p></section>
+    </div>
+    <h2 class="part" id="capital-food">Food as industry</h2>
+    <p class="part-lede">Cheap calories ended famine in most of the world, and brought new problems.</p>
+    <div class="cards">
+      <section class="section"><h3>Plenty</h3><span class="who">The twentieth century</span>
+        <p>Fertilizers, machines and supply chains made food cheaper than ever before.</p></section>
+      <section class="section"><h3>Ultra-processed food</h3><span class="who">Carlos Monteiro, 2009</span>
+        <p>A classification by how much food is processed, now linked in many studies to poorer health.</p></section>
+      <section class="section"><h3>Tobacco</h3><span class="who">Doll and Hill, 1950</span>
+        <p>Showed that smoking causes lung cancer; the industry spent decades disputing it.</p></section>
+    </div>
+</section>
+
+    <section class="panel" id="capital-happiness" role="tabpanel" hidden>
+    <h2 class="part" id="capital-happiness-what">Happiness</h2>
+    <p class="part-lede">Capitalism’s own answer to the good life is choice and plenty. Its own critics and its own data ask whether more makes us happier.</p>
+    <div class="cards">
+      <section class="section"><h3>Conspicuous consumption</h3><span class="who">Thorstein Veblen, 1899</span>
+        <p>Buying things to display status, not to use them.</p></section>
+      <section class="section"><h3>Public relations</h3><span class="who">Edward Bernays, 1928</span>
+        <p>Freud’s nephew applied his uncle’s ideas to selling: desire could be engineered.</p></section>
+      <section class="section"><h3>The self-made man</h3><span class="who">Frederick Douglass, 1859 on</span>
+        <p>His famous lecture: what a person becomes through their own work.</p></section>
+    </div>
+    <blockquote class="zq"><p>For the first time since creation, people will face their real problem: how to use their freedom from pressing economic cares, and fill their leisure wisely.</p><cite>After J. M. Keynes, Economic Possibilities for Our Grandchildren, 1930, who foresaw a fifteen-hour week</cite></blockquote>
+    <h2 class="part" id="capital-treadmill">The treadmill</h2>
+    <p class="part-lede">What the research finds.</p>
+    <div class="cards">
+      <section class="section"><h3>The Easterlin paradox</h3><span class="who">Richard Easterlin, 1974</span>
+        <p>Within a country, richer people are happier; but as whole countries grew richer over time, happiness barely rose.</p></section>
+      <section class="section"><h3>The hedonic treadmill</h3><span class="who">Brickman and Campbell, 1971</span>
+        <p>We adapt to gains, and want the next one.</p></section>
+      <section class="section"><h3>Money and well-being</h3><span class="who">Recent studies</span>
+        <p>More income does lift well-being, especially out of poverty; time, health and relationships matter as much.</p></section>
+    </div>
+</section>
+
+    <section class="panel" id="capital-ethic" role="tabpanel" hidden>
+    <h2 class="part" id="capital-ethic-what">The Ethic</h2>
+    <p class="part-lede">Every economy carries a moral code. Capitalism’s has been praised, explained and attacked from the start.</p>
+    <div class="people">
+      <section class="person"><span class="mono" aria-hidden="true">W</span><h3>Max Weber</h3><span class="when">1864–1920 · Erfurt, then Heidelberg and Munich</span>
+        <p>In <em>The Protestant Ethic and the Spirit of Capitalism</em> (1905) he argued that Calvinists, seeking signs of salvation, treated work as a calling and saved rather than spent. The habit outlived the faith, leaving an “iron cage” of rational work.</p></section>
+    </div>
+    <blockquote class="zq"><p>Remember that time is money.</p><cite>Benjamin Franklin, Advice to a Young Tradesman, 1748</cite></blockquote>
+    <h2 class="part" id="capital-schools">The schools</h2>
+    <p class="part-lede">How the main traditions see the market.</p>
+    <div class="scroll"><table>
+      <thead><tr><th>School</th><th>Key figures</th><th>What it holds</th></tr></thead>
+      <tbody>
+        <tr><td>Classical</td><td>Smith, Ricardo</td><td>Free exchange and the division of labor create wealth; Smith also wrote <em>The Theory of Moral Sentiments</em> (1759), on sympathy as the root of morals.</td></tr>
+        <tr><td>Marxist</td><td>Marx, Engels</td><td>Profit comes from labor unpaid; capitalism concentrates wealth and lurches from crisis to crisis, and will give way to common ownership.</td></tr>
+        <tr><td>Keynesian</td><td>Keynes</td><td>Markets can stall with people out of work; then the state should spend to restore demand.</td></tr>
+        <tr><td>Austrian and Chicago</td><td>Hayek, Friedman</td><td>Prices carry knowledge no planner could gather; freedom to trade protects other freedoms.</td></tr>
+        <tr><td>Embedded</td><td>Polanyi</td><td>Markets are always set in society; when land, labor and money are treated as mere goods, society pushes back.</td></tr>
+      </tbody></table></div>
+    <blockquote class="zq"><p>The social responsibility of business is to increase its profits.</p><cite>Milton Friedman, the title of his essay in the New York Times Magazine, 1970</cite></blockquote>
+    <p class="part-lede after">The answer from the other side is stakeholder capitalism: firms owe something to workers, customers, communities and the planet as well as owners. The argument goes on.</p>
+</section>
+
+    <p class="credit">The passages are our own short renderings, cited by work and year. Income figures follow Angus Maddison. The drawings are original.</p>
+  </section>
+
+  <section class="fw" id="liberty" role="tabpanel" hidden>
+    <p class="fw-lede">The liberty of the individual: the social contract, rights over one’s own body, and a self that must find its own meaning.</p>
+    <div class="tabs" role="tablist" aria-label="Liberalism topics">
+      <button type="button" role="tab" data-view="liberty-contract" aria-controls="liberty-contract">The Contract</button>
+      <button type="button" role="tab" data-view="liberty-body" aria-controls="liberty-body">Autonomy</button>
+      <button type="button" role="tab" data-view="liberty-public" aria-controls="liberty-public">Public Health</button>
+      <button type="button" role="tab" data-view="liberty-self" aria-controls="liberty-self">The Self</button>
+      <button type="button" role="tab" data-view="liberty-rights" aria-controls="liberty-rights">Rights</button>
+    </div>
+
+    <section class="panel" id="liberty-contract" role="tabpanel">
+    <h2 class="part" id="liberty-contract-what">The Contract</h2>
+    <p class="part-lede">Liberalism, in its old and broad sense: the idea that power comes from the people it governs, who are born free and equal. Its creation story is the social contract.</p>
+    <blockquote class="zq"><p>In the state of nature, the life of man is solitary, poor, nasty, brutish and short.</p><cite>Thomas Hobbes, Leviathan, 1651, chapter 13</cite></blockquote>
+    <div class="cards">
+      <section class="section"><h3>Hobbes</h3><span class="who">Leviathan, 1651</span>
+        <p>People give up their liberty to a sovereign in exchange for peace.</p></section>
+      <section class="section"><h3>Locke</h3><span class="who">Two Treatises of Government, 1689</span>
+        <p>Government exists to protect life, liberty and property; when it fails, the people may replace it.</p></section>
+      <section class="section"><h3>Rousseau</h3><span class="who">The Social Contract, 1762</span>
+        <p>Only laws that express the general will of the people can make them free.</p></section>
+      <section class="section"><h3>Montesquieu</h3><span class="who">The Spirit of the Laws, 1748</span>
+        <p>Liberty is safe only where power is divided.</p></section>
+    </div>
+    <blockquote class="zq"><p>Man is born free, and everywhere he is in chains.</p><cite>Rousseau, The Social Contract, 1762, opening</cite></blockquote>
+    <figure class="qfig wfig">
+      <svg viewBox="-330 -240 660 480" role="img" aria-labelledby="amh-t">
+        <title id="amh-t">Montesquieu’s separation of powers: the legislature makes the laws, the executive carries them out, the judiciary judges by them. Each checks the others: the legislature can remove officials and the executive can veto laws; the executive appoints judges; the courts can strike down laws.</title>
+        <path class="edge" d="M0.0,-150.0 L-200.0,140.0"/>
+        <text class="sb it" x="-218" y="-19">can remove; can veto</text>
+        <path class="edge" d="M-200.0,140.0 L200.0,140.0"/>
+        <text class="sb it" x="0" y="174">appoints; can overrule</text>
+        <path class="edge" d="M200.0,140.0 L0.0,-150.0"/>
+        <text class="sb it" x="218" y="-19">can strike down laws</text>
+        <circle class="node" cx="0" cy="-150" r="62"/><text class="nm big" x="0" y="-148">Legislature</text><text class="sb" x="0" y="-130">makes the laws</text>
+        <circle class="node" cx="-200" cy="140" r="62"/><text class="nm big" x="-200" y="142">Executive</text><text class="sb" x="-200" y="160">carries them out</text>
+        <circle class="node" cx="200" cy="140" r="62"/><text class="nm big" x="200" y="142">Judiciary</text><text class="sb" x="200" y="160">judges by them</text>
+        <text class="gl" x="0" y="30">each checks</text><text class="gl" x="0" y="54">the others</text>
+      </svg>
+    </figure>
+    <h2 class="part" id="liberty-revolutions">The revolutions</h2>
+    <div class="cards">
+      <section class="section"><h3>America</h3><span class="who">1776</span>
+        <p>All men are created equal, endowed with rights to life, liberty and the pursuit of happiness.</p></section>
+      <section class="section"><h3>France</h3><span class="who">1789</span>
+        <p>The Declaration of the Rights of Man and of the Citizen: liberty, equality, fraternity.</p></section>
+      <section class="section"><h3>Enlightenment</h3><span class="who">Kant, 1784</span>
+        <p>Enlightenment is leaving the immaturity we impose on ourselves. Its motto: <em>sapere aude</em>, dare to know.</p></section>
+    </div>
+    <h2 class="part" id="liberty-lives">The thinkers, in order</h2>
+    <figure class="qfig wfig wide">
+      <svg viewBox="0 0 900 308" role="img" aria-labelledby="aml3-t">
+        <title id="aml3-t">A timeline of the thinkers of liberty: Hobbes, Locke, Montesquieu, Rousseau, Kant, Mary Wollstonecraft, John Stuart Mill, Nietzsche and Sartre, from 1588 to 1980.</title>
+        <path class="grid" d="M200.0,32.0 L200.0,292.0"/><text class="sb" x="200" y="24">1580</text>
+        <path class="grid" d="M268.3,32.0 L268.3,292.0"/><text class="sb" x="268.3" y="24">1630</text>
+        <path class="grid" d="M336.6,32.0 L336.6,292.0"/><text class="sb" x="336.6" y="24">1680</text>
+        <path class="grid" d="M404.9,32.0 L404.9,292.0"/><text class="sb" x="404.9" y="24">1730</text>
+        <path class="grid" d="M473.2,32.0 L473.2,292.0"/><text class="sb" x="473.2" y="24">1780</text>
+        <path class="grid" d="M541.5,32.0 L541.5,292.0"/><text class="sb" x="541.5" y="24">1830</text>
+        <path class="grid" d="M609.8,32.0 L609.8,292.0"/><text class="sb" x="609.8" y="24">1880</text>
+        <path class="grid" d="M678.0,32.0 L678.0,292.0"/><text class="sb" x="678" y="24">1930</text>
+        <path class="grid" d="M746.3,32.0 L746.3,292.0"/><text class="sb" x="746.3" y="24">1980</text>
+        <text class="nm en" x="186" y="55">Thomas Hobbes</text>
+        <rect class="life" x="210.9" y="44" width="124.3" height="12" rx="6"/>
+        <text class="sb st" x="345.2" y="54">the social contract</text>
+        <text class="nm en big" x="186" y="83">John Locke</text>
+        <rect class="life hi" x="271.0" y="72" width="98.3" height="12" rx="6"/>
+        <text class="sb st" x="379.4" y="82">life, liberty and property</text>
+        <text class="nm en" x="186" y="111">Montesquieu</text>
+        <rect class="life" x="348.9" y="100" width="90.1" height="12" rx="6"/>
+        <text class="sb st" x="449" y="110">the separation of powers</text>
+        <text class="nm en" x="186" y="139">Rousseau</text>
+        <rect class="life" x="380.3" y="128" width="90.1" height="12" rx="6"/>
+        <text class="sb st" x="480.4" y="138">the general will</text>
+        <text class="nm en big" x="186" y="167">Immanuel Kant</text>
+        <rect class="life hi" x="396.7" y="156" width="109.3" height="12" rx="6"/>
+        <text class="sb st" x="516" y="166">dare to know</text>
+        <text class="nm en" x="186" y="195">Mary Wollstonecraft</text>
+        <rect class="life" x="444.5" y="184" width="51.9" height="12" rx="6"/>
+        <text class="sb st" x="506.4" y="194">the rights of woman</text>
+        <text class="nm en big" x="186" y="223">John Stuart Mill</text>
+        <rect class="life hi" x="508.7" y="212" width="91.5" height="12" rx="6"/>
+        <text class="sb st" x="610.2" y="222">on liberty</text>
+        <text class="nm en" x="186" y="251">Friedrich Nietzsche</text>
+        <rect class="life" x="560.6" y="240" width="76.5" height="12" rx="6"/>
+        <text class="sb st" x="647.1" y="250">after God</text>
+        <text class="nm en" x="186" y="279">Jean-Paul Sartre</text>
+        <rect class="life" x="643.9" y="268" width="102.4" height="12" rx="6"/>
+        <text class="sb st" x="756.3" y="278">existence first</text>
+      </svg>
+    </figure>
+</section>
+
+    <section class="panel" id="liberty-body" role="tabpanel" hidden>
+    <h2 class="part" id="liberty-body-what">Autonomy</h2>
+    <p class="part-lede">The body as one’s own: not the king’s, not the master’s, not the state’s.</p>
+    <blockquote class="zq"><p>Over himself, over his own body and mind, the individual is sovereign.</p><cite>John Stuart Mill, On Liberty, 1859, chapter 1</cite></blockquote>
+    <div class="cards">
+      <section class="section"><h3>Habeas corpus</h3><span class="who">England, 1679</span>
+        <p>No one may be held without being brought before a judge.</p></section>
+      <section class="section"><h3>Abolition</h3><span class="who">1833; 1865</span>
+        <p>Britain freed the enslaved in its colonies; the United States, by its Thirteenth Amendment.</p></section>
+      <section class="section"><h3>The rights of woman</h3><span class="who">Mary Wollstonecraft, 1792</span>
+        <p>Women are not by nature inferior, only denied education.</p></section>
+      <section class="section"><h3>The vote</h3><span class="who">New Zealand, 1893</span>
+        <p>The first country where women won the vote in national elections.</p></section>
+      <section class="section"><h3>Consent</h3><span class="who">Nuremberg, 1947</span>
+        <p>No one may be experimented on without their free consent.</p></section>
+      <section class="section"><h3>Universal rights</h3><span class="who">United Nations, 1948</span>
+        <p>Everyone has the right to life, liberty and security of person: Article 3 of the Universal Declaration of Human Rights.</p></section>
+    </div>
+</section>
+
+    <section class="panel" id="liberty-public" role="tabpanel" hidden>
+    <h2 class="part" id="liberty-public-what">Public Health</h2>
+    <p class="part-lede">If people are equal, their health is a common concern. Modern states took on sewers, clean water and, in time, medical care for all.</p>
+    <div class="cards">
+      <section class="section"><h3>The sanitary report</h3><span class="who">Edwin Chadwick, 1842</span>
+        <p>Showed that the poor in Britain’s cities died young from filth; the Public Health Act followed in 1848.</p></section>
+      <section class="section"><h3>The Broad Street pump</h3><span class="who">John Snow, 1854</span>
+        <p>Mapped cholera deaths in London to one water pump, and had its handle removed.</p></section>
+      <section class="section"><h3>The World Health Organization</h3><span class="who">1948</span>
+        <p>Its constitution defines health as complete physical, mental and social well-being, not merely the absence of disease.</p></section>
+      <section class="section"><h3>Smallpox</h3><span class="who">1980</span>
+        <p>Eradicated worldwide by a vaccination campaign: the only human disease so far ended.</p></section>
+      <section class="section"><h3>Health for all</h3><span class="who">Alma-Ata, 1978</span>
+        <p>A world declaration that basic health care is a human right.</p></section>
+    </div>
+</section>
+
+    <section class="panel" id="liberty-self" role="tabpanel" hidden>
+    <h2 class="part" id="liberty-self-what">The Self</h2>
+    <p class="part-lede">Once the individual is free, the question becomes: free for what? Modern thinkers answered without appealing to God.</p>
+    <div class="cards">
+      <section class="section"><h3>After God</h3><span class="who">Nietzsche, 1882</span>
+        <p>The madman announces “God is dead”: the old foundations gone, people must create their own values and “become who you are.”</p></section>
+      <section class="section"><h3>Existence first</h3><span class="who">Sartre, 1946</span>
+        <p>There is no fixed human nature; we are what we make of ourselves, condemned to be free.</p></section>
+      <section class="section"><h3>The absurd</h3><span class="who">Camus, 1942</span>
+        <p>Life has no given meaning, and we go on anyway: one must imagine Sisyphus happy.</p></section>
+      <section class="section"><h3>Meaning</h3><span class="who">Viktor Frankl, 1946</span>
+        <p>A survivor of Auschwitz, he wrote that the last freedom is to choose one’s attitude.</p></section>
+    </div>
+    <h2 class="part" id="liberty-needs">Humanistic psychology</h2>
+    <p class="part-lede">Abraham Maslow (1943) and Carl Rogers turned psychology toward growth: what healthy people can become.</p>
+    <figure class="qfig wfig wide">
+      <svg viewBox="30 20 840 380" role="img" aria-labelledby="ami-t">
+        <title id="ami-t">Abraham Maslow’s hierarchy of needs, drawn as the pyramid others later made of it. From the base: the body’s needs, food, water, sleep and warmth; safety; love and belonging; esteem; and at the top, self-actualization, becoming what one can be.</title>
+        <path class="blk h4" d="M420,30 L480,30 L555,96 L345,96 z"/>
+        <text class="nm dk" x="450" y="82">Self</text><text class="nm st" x="560" y="60">Self-actualization</text><text class="sb st" x="560" y="78">becoming what one can be</text><path class="lead" d="M470,74 L552,66"/>
+        <path class="blk h3" d="M345,100 L555,100 L630,166 L270,166 z"/>
+        <text class="nm dk" x="450" y="132">Esteem</text><text class="sb" x="450" y="150">respect, achievement</text>
+        <path class="blk h2" d="M270,170 L630,170 L705,236 L195,236 z"/>
+        <text class="nm" x="450" y="202">Love and belonging</text><text class="sb" x="450" y="220">friends, family, intimacy</text>
+        <path class="blk h1" d="M195,240 L705,240 L780,306 L120,306 z"/>
+        <text class="nm" x="450" y="272">Safety</text><text class="sb" x="450" y="290">security, shelter, order</text>
+        <path class="blk h0" d="M120,310 L780,310 L855,376 L45,376 z"/>
+        <text class="nm" x="450" y="342">Body</text><text class="sb" x="450" y="360">food, water, sleep, warmth</text>
+      </svg>
+    </figure>
+    <p class="part-lede after">Maslow himself never drew a pyramid; it was added by later writers.</p>
+</section>
+
+    <section class="panel" id="liberty-rights" role="tabpanel" hidden>
+    <h2 class="part" id="liberty-rights-what">Rights</h2>
+    <p class="part-lede">Liberal ethics, without a revealed law, rests on reason: what could every person agree to?</p>
+    <blockquote class="zq"><p>Act only on the rule you could will to become a universal law.</p><cite>Kant, Groundwork of the Metaphysics of Morals, 1785</cite></blockquote>
+    <blockquote class="zq"><p>Treat humanity, in yourself and in others, always as an end and never merely as a means.</p><cite>Kant, Groundwork, 1785</cite></blockquote>
+    <div class="cards">
+      <section class="section"><h3>Utility</h3><span class="who">Bentham and Mill</span>
+        <p>The right act brings the greatest happiness to the greatest number.</p></section>
+      <section class="section"><h3>The harm principle</h3><span class="who">Mill, 1859</span>
+        <p>The only reason to restrain anyone’s liberty is to prevent harm to others.</p></section>
+      <section class="section"><h3>Toleration</h3><span class="who">Locke, 1689</span>
+        <p>The state has no business forcing belief.</p></section>
+      <section class="section"><h3>The veil of ignorance</h3><span class="who">John Rawls, 1971</span>
+        <p>Choose the rules of society without knowing who you will be in it.</p></section>
+    </div>
+    <div class="scroll"><table>
+      <thead><tr><th>The Universal Declaration of Human Rights, 1948</th><th></th></tr></thead>
+      <tbody>
+        <tr><td>Articles 1–2</td><td>All are born free and equal in dignity and rights, without distinction.</td></tr>
+        <tr><td>Articles 3–11</td><td>Life, liberty, no slavery or torture, equality before the law.</td></tr>
+        <tr><td>Articles 12–21</td><td>Privacy, movement, asylum, marriage, property, thought, religion, expression, assembly, the vote.</td></tr>
+        <tr><td>Articles 22–27</td><td>Social security, work and fair pay, rest, health, education, culture.</td></tr>
+        <tr><td>Articles 28–30</td><td>An order in which these can be realized, and duties to the community.</td></tr>
+      </tbody></table></div>
+</section>
+
+    <p class="credit">The passages are our own short renderings, cited by work and year. The drawings are original.</p>
+  </section>
+
+  <!-- opened by Sources and Readings at either end of the line of frameworks -->
+  <section class="fw-extra" id="sources" hidden>
+    <h2 class="part">Sources</h2>
+    <h3 class="sub">Reason &ndash; Science</h3>
+    <ul class="refs">
+    <li><a href="https://en.wikipedia.org/wiki/Big_Bang" target="_blank" rel="noopener">Big Bang</a>
+      <span>The evidence and its history.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Cosmic_Calendar" target="_blank" rel="noopener">Cosmic Calendar</a>
+      <span>Sagan’s year.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Evolution" target="_blank" rel="noopener">Evolution</a>
+      <span>Common descent and natural selection.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Humorism" target="_blank" rel="noopener">Humorism</a>
+      <span>The theory, its spread and its end.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Andreas_Vesalius" target="_blank" rel="noopener">Andreas Vesalius</a>
+      <span>Founder of modern anatomy.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/William_Harvey" target="_blank" rel="noopener">William Harvey</a>
+      <span>The circulation of the blood.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Rudolf_Virchow" target="_blank" rel="noopener">Rudolf Virchow</a>
+      <span>Father of modern pathology.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Archibald_Hill" target="_blank" rel="noopener">A. V. Hill</a>
+      <span>Muscle physiology.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Jerry_Morris" target="_blank" rel="noopener">Jerry Morris</a>
+      <span>The London bus study.</span></li>
+    <li><a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7719906/" target="_blank" rel="noopener">WHO guidelines on physical activity and sedentary behaviour</a>
+      <span>2020.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Antoine_Lavoisier" target="_blank" rel="noopener">Antoine Lavoisier</a>
+      <span>Oxygen and respiration.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/James_Lind" target="_blank" rel="noopener">James Lind</a>
+      <span>Scurvy and citrus.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Casimir_Funk" target="_blank" rel="noopener">Casimir Funk</a>
+      <span>Vitamins.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Mediterranean_diet" target="_blank" rel="noopener">Mediterranean diet</a>
+      <span>The pattern and the research.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Evidence-based_medicine" target="_blank" rel="noopener">Evidence-based medicine</a>
+      <span>And the pyramid.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Scientific_method" target="_blank" rel="noopener">Scientific method</a>
+      <span>Its history.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Mindfulness-based_stress_reduction" target="_blank" rel="noopener">MBSR</a>
+      <span>Kabat-Zinn’s course.</span></li>
+    <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5247521/" target="_blank" rel="noopener">Stephenson, Morrison and Hohenkerk, Measurement of the Earth&rsquo;s rotation: 720 BC to AD 2015</a>
+      <span>Proceedings of the Royal Society A, 2016. The lengthening day, from ancient eclipses.</span></li>
+    <li><a href="https://www.nasa.gov/missions/lro/laser-beams-reflected-between-earth-and-moon-boost-science/" target="_blank" rel="noopener">NASA, Laser Beams Reflected Between Earth and Moon Boost Science</a>
+      <span>2020. The Moon&rsquo;s drift, measured off the Apollo reflectors.</span></li>
+    <li><a href="https://doi.org/10.1038/197948a0" target="_blank" rel="noopener">J. W. Wells, Coral Growth and Geochronometry</a>
+      <span>Nature 197, 948&ndash;950, 1963. About 400 days in the Devonian year.</span></li>
+    <li><a href="https://www.nist.gov/pml/time-and-frequency-division/time-realization/leap-seconds" target="_blank" rel="noopener">NIST, Leap second and UT1-UTC information</a>
+      <span>Why leap seconds are added, and the list since 1972.</span></li>
+    <li><a href="https://www.bipm.org/en/cgpm-2022/resolution-4" target="_blank" rel="noopener">BIPM, Resolution 4 of the 27th CGPM (2022)</a>
+      <span>On the use and future development of UTC: the end of leap seconds by 2035.</span></li>
+    <li><a href="https://physicsworld.com/a/climate-change-will-affect-how-time-is-corrected-using-negative-leap-seconds/" target="_blank" rel="noopener">Physics World, Climate change will affect how time is corrected using &lsquo;negative leap seconds&rsquo;</a>
+      <span>2024, on D. C. Agnew, <a href="https://doi.org/10.1038/s41586-024-07170-0" target="_blank" rel="noopener">Nature 628, 333&ndash;336</a>.</span></li>
+    </ul>
+    <h3 class="sub">Capital &ndash; Capitalism</h3>
+    <ul class="refs">
+    <li><a href="https://en.wikipedia.org/wiki/Capitalism" target="_blank" rel="noopener">Capitalism</a>
+      <span>Its definition, history and critics.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Industrial_Revolution" target="_blank" rel="noopener">Industrial Revolution</a>
+      <span>Coal, steam and factories.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/The_Wealth_of_Nations" target="_blank" rel="noopener">The Wealth of Nations</a>
+      <span>Smith’s book.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Maddison_Project" target="_blank" rel="noopener">Maddison Project</a>
+      <span>Historical income estimates.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Eight-hour_day" target="_blank" rel="noopener">Eight-hour day</a>
+      <span>Owen to the ILO.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/The_Protestant_Ethic_and_the_Spirit_of_Capitalism" target="_blank" rel="noopener">The Protestant Ethic</a>
+      <span>Weber’s thesis.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Easterlin_paradox" target="_blank" rel="noopener">Easterlin paradox</a>
+      <span>Income and happiness.</span></li>
+    </ul>
+    <h3 class="sub">Liberty &ndash; Liberalism</h3>
+    <ul class="refs">
+    <li><a href="https://en.wikipedia.org/wiki/Social_contract" target="_blank" rel="noopener">Social contract</a>
+      <span>Hobbes, Locke, Rousseau.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Separation_of_powers" target="_blank" rel="noopener">Separation of powers</a>
+      <span>Montesquieu.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Age_of_Enlightenment" target="_blank" rel="noopener">Age of Enlightenment</a>
+      <span>The movement.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Universal_Declaration_of_Human_Rights" target="_blank" rel="noopener">Universal Declaration of Human Rights</a>
+      <span>The thirty articles.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Public_health" target="_blank" rel="noopener">Public health</a>
+      <span>Its history.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Existentialism" target="_blank" rel="noopener">Existentialism</a>
+      <span>Freedom and meaning.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Maslow%27s_hierarchy_of_needs" target="_blank" rel="noopener">Maslow’s hierarchy of needs</a>
+      <span>And the pyramid.</span></li>
+    </ul>
+  </section>
+  <section class="fw-extra" id="further-reading" hidden>
+    <h2 class="part">Readings</h2>
+    <h3 class="sub">Reason &ndash; Science</h3>
+    <h4 class="rd">The classic texts</h4>
+    <ul class="refs">
+    <li><em>Principia</em>
+      <span>Isaac Newton, 1687.</span></li>
+    <li><em>On the Origin of Species</em>
+      <span>Charles Darwin, 1859.</span></li>
+    <li><em>The Principles of Psychology</em>
+      <span>William James, 1890.</span></li>
+    <li><em>The Structure of Scientific Revolutions</em>
+      <span>Thomas Kuhn, 1962.</span></li>
+    </ul>
+    <h4 class="rd">Top sources</h4>
+    <ul class="refs">
+    <li><em>Cosmos</em>
+      <span>Carl Sagan, 1980.</span></li>
+    <li><em>The Greatest Benefit to Mankind</em>
+      <span>Roy Porter, 1997. A history of medicine, from antiquity to the present.</span></li>
+    <li><em>Exercised</em>
+      <span>Daniel E. Lieberman, 2020. Why we evolved to move, and why we often don’t.</span></li>
+    <li><em>In Defense of Food</em>
+      <span>Michael Pollan, 2008. “Eat food. Not too much. Mostly plants.”</span></li>
+    </ul>
+    <h3 class="sub">Capital &ndash; Capitalism</h3>
+    <h4 class="rd">The classic texts</h4>
+    <ul class="refs">
+    <li><em>The Wealth of Nations</em>
+      <span>Adam Smith, 1776.</span></li>
+    <li><em>Capital, volume I</em>
+      <span>Karl Marx, 1867.</span></li>
+    <li><em>The Protestant Ethic and the Spirit of Capitalism</em>
+      <span>Max Weber, 1905.</span></li>
+    <li><em>The General Theory of Employment, Interest and Money</em>
+      <span>J. M. Keynes, 1936.</span></li>
+    <li><em>The Great Transformation</em>
+      <span>Karl Polanyi, 1944.</span></li>
+    <li><em>The Road to Serfdom</em>
+      <span>F. A. Hayek, 1944.</span></li>
+    </ul>
+    <h4 class="rd">Top sources</h4>
+    <ul class="refs">
+    <li><em>The Worldly Philosophers</em>
+      <span>Robert Heilbroner, 1953. The great economists, told as lives.</span></li>
+    <li><em>Capitalism: A Short History</em>
+      <span>Jürgen Kocka, 2016.</span></li>
+    </ul>
+    <h3 class="sub">Liberty &ndash; Liberalism</h3>
+    <h4 class="rd">The classic texts</h4>
+    <ul class="refs">
+    <li><em>Leviathan</em>
+      <span>Thomas Hobbes, 1651.</span></li>
+    <li><em>Second Treatise of Government</em>
+      <span>John Locke, 1689.</span></li>
+    <li><em>The Social Contract</em>
+      <span>Jean-Jacques Rousseau, 1762.</span></li>
+    <li><em>Groundwork of the Metaphysics of Morals</em>
+      <span>Immanuel Kant, 1785.</span></li>
+    <li><em>A Vindication of the Rights of Woman</em>
+      <span>Mary Wollstonecraft, 1792.</span></li>
+    <li><em>On Liberty</em>
+      <span>John Stuart Mill, 1859.</span></li>
+    <li><em>Man’s Search for Meaning</em>
+      <span>Viktor Frankl, 1946.</span></li>
+    </ul>
+    <h4 class="rd">Top sources</h4>
+    <ul class="refs">
+    <li><em>Liberalism: The Life of an Idea</em>
+      <span>Edmund Fawcett, 2014.</span></li>
+    <li><em>The Enlightenment</em>
+      <span>Ritchie Robertson, 2020.</span></li>
+    </ul>
+  </section>
+</main>
+<footer class="wrap"><a href="../index.html" aria-label="Back to home">&larr; <svg class="sun-mark" viewBox="0 0 20 20" width="1em" height="1em" aria-hidden="true" style="width:2.2em;height:2.2em;vertical-align:-.75em;overflow:visible"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="10" cy="10" r="2.6" fill="currentColor"/></svg></a></footer>
+<script src="body/fw-tabs.js?v=5"></script>
+</body>
+</html>

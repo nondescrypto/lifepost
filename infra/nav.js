@@ -17,7 +17,7 @@
     {name: 'Self Work', href: 'self-work/index.html', accent: '#d1a24e', groups: [
       {name: 'Mind', href: 'self-work/mind.html', button: ['Mapping the Mind', 'self-work/mapping-the-mind.html'], items: [['Astrology', 'self-work/astrology.html'], ['Symbolism', 'self-work/symbolism.html'],
         ['Syntheses', 'self-work/syntheses.html'], ['Commentaries', 'self-work/commentaries.html']]},
-      {name: 'Body', href: 'self-work/body.html', button: ['Feeling the Body', 'self-work/feeling-the-body.html'], items: [['Eastern Worlds', 'self-work/ancient-frameworks.html'], ['Western Worlds', 'self-work/western-worlds.html'], ['Abrahamic Worlds', 'self-work/abrahamic-worlds.html'], ['Modernity', 'self-work/modernity.html']]},
+      {name: 'Body', href: 'self-work/body.html', button: ['Feeling the Body', 'self-work/feeling-the-body.html'], items: [['The Flowing Body', 'self-work/flowing-body.html'], ['The Tempered Body', 'self-work/tempered-body.html'], ['The Given Body', 'self-work/given-body.html'], ['The Measured Body', 'self-work/measured-body.html']]},
       {name: 'Path', href: 'self-work/path.html', button: ['Charting The Path', 'self-work/charting-the-path.html'], items: [['Meditation', 'self-work/meditation.html'], ['Journaling', 'self-work/journaling.html']]}
     ]},
     {name: 'Ground Work', href: 'ground-work/index.html', accent: '#7c9a6a', wide: ['System Design', 'ground-work/system-design.html'], groups: [
