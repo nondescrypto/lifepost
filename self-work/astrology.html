@@ -190,14 +190,10 @@
   <div class="tabs" role="tablist" aria-label="Tropical topics">
     <button type="button" role="tab" data-view="tropical-overview" aria-controls="tropical-overview">Overview</button>
     <button type="button" role="tab" data-view="tropical-history" aria-controls="tropical-history">History</button>
-    <button type="button" role="tab" data-view="tropical-elements" aria-controls="tropical-elements">Elements</button>
-    <button type="button" role="tab" data-view="tropical-modes" aria-controls="tropical-modes">Modes</button>
     <button type="button" role="tab" data-view="tropical-planets" aria-controls="tropical-planets">Planets &amp; houses</button>
     <button type="button" role="tab" data-view="tropical-dignities" aria-controls="tropical-dignities">Dignities</button>
     <button type="button" role="tab" data-view="tropical-aspects" aria-controls="tropical-aspects">Aspects</button>
-    <button type="button" role="tab" data-view="tropical-signs" aria-controls="tropical-signs">Signs</button>
-    <button type="button" role="tab" data-view="tropical-degrees" aria-controls="tropical-degrees">Degrees</button>
-    <button type="button" role="tab" data-view="tropical-cycles" aria-controls="tropical-cycles">Cycles of a life</button>
+    <button type="button" role="tab" data-view="tropical-cycles" aria-controls="tropical-cycles">Returns</button>
     <button type="button" role="tab" data-view="tropical-ages" aria-controls="tropical-ages">Ages</button>
   </div>
   <section class="panel" id="tropical-overview" role="tabpanel">
@@ -211,9 +207,54 @@
       <article class="card"><h3>Reading a chart</h3><p class="meta">An order of work</p>
         <p>Start with the Sun, Moon and Ascendant, the core of the person. Then the ruler of the Ascendant, the planets on the angles, the tight aspects, and the houses that are full or empty. Patterns matter more than single placements.</p></article>
       <article class="card"><h3>Timing</h3><p class="meta">Charts that move</p>
-        <p>A birth chart is fixed, but the sky goes on: transits, progressions and returns show when its promises come due. See <a href="#tropical-cycles">Cycles of a life</a>.</p></article>
+        <p>A birth chart is fixed, but the sky goes on: transits, progressions and returns show when its promises come due. See <a href="#tropical-cycles">Returns</a>.</p></article>
     </div>
-  </section>
+  
+    <div id="tropical-elements">
+    <h2 class="part" id="elements">The four elements</h2>
+    <p class="part-lede">Each sign belongs to an element, a basic temperament. A chart heavy in one element leans on its strengths, and a missing element is often a place of effort or fascination.</p>
+    <!-- the elements turn in a cycle: fire to earth, earth to air, air to water, water back to fire -->
+    <div class="el-cycle">
+      <svg class="ec-ring" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><ellipse cx="50" cy="50" rx="33.3" ry="34"/></svg>
+      <article class="card ec-fire"><h3 class="fire">Fire</h3><p class="meta">Aries · Leo · Sagittarius</p>
+        <p>Spirit, will and enthusiasm. Fire acts, inspires and believes before it has proof. It brings courage, warmth and vision. Too much burns out or runs over others, and too little lacks spark and confidence.</p></article>
+      <span class="ec-arrow ne" aria-hidden="true"><svg viewBox="0 0 24 24" style="transform:rotate(45deg)"><path d="M3,12 H19 M13,6 L19,12 L13,18"/></svg></span>
+      <article class="card ec-earth"><h3 class="earth">Earth</h3><p class="meta">Taurus · Virgo · Capricorn</p>
+        <p>The body, matter and the practical. Earth builds, maintains and makes things real. It brings patience, reliability and skill. Too much becomes rigid or materialistic, and too little struggles to ground ideas.</p></article>
+      <span class="ec-arrow se" aria-hidden="true"><svg viewBox="0 0 24 24" style="transform:rotate(135deg)"><path d="M3,12 H19 M13,6 L19,12 L13,18"/></svg></span>
+      <article class="card ec-air"><h3 class="air">Air</h3><p class="meta">Gemini · Libra · Aquarius</p>
+        <p>Mind, language and connection. Air thinks, communicates and sees patterns and relationships. It brings perspective, fairness and ideas. Too much is detached from feeling, and too little finds it hard to step back and reflect.</p></article>
+      <span class="ec-arrow sw" aria-hidden="true"><svg viewBox="0 0 24 24" style="transform:rotate(225deg)"><path d="M3,12 H19 M13,6 L19,12 L13,18"/></svg></span>
+      <article class="card ec-water"><h3 class="water">Water</h3><p class="meta">Cancer · Scorpio · Pisces</p>
+        <p>Feeling, intuition and bonding. Water senses what is unspoken and merges with others. It brings empathy, depth and imagination. Too much is overwhelmed by moods, and too little is guarded or out of touch with emotion.</p></article>
+      <span class="ec-arrow nw" aria-hidden="true"><svg viewBox="0 0 24 24" style="transform:rotate(315deg)"><path d="M3,12 H19 M13,6 L19,12 L13,18"/></svg></span>
+      <p class="ec-mid">Fire becomes earth,<br>earth becomes air,<br>air becomes water,<br>water returns to fire.</p>
+    </div>
+      </div>
+
+    <div id="tropical-modes">
+    <h2 class="part" id="modes">The three modes</h2>
+    <p class="part-lede">Each element appears once in every mode, which describes how energy moves. The modes follow the seasons:
+      each season starts with a cardinal sign, peaks in a fixed sign and dissolves into a mutable one.</p>
+    <div class="cards">
+      <article class="card"><h3>Cardinal</h3><p class="meta">Aries · Cancer · Libra · Capricorn</p>
+        <p>The initiators. They open the seasons at the equinoxes and solstices, so they start things, take the lead and set direction.
+          They are good at beginnings and less at follow-through.</p></article>
+      <article class="card"><h3>Fixed</h3><p class="meta">Taurus · Leo · Scorpio · Aquarius</p>
+        <p>The sustainers. They hold the middle of each season, so they stabilise, persist and deepen. They are loyal and determined,
+          and can resist change long after it is due.</p></article>
+      <article class="card"><h3>Mutable</h3><p class="meta">Gemini · Virgo · Sagittarius · Pisces</p>
+        <p>The adapters. They close each season and prepare the next, so they adjust, learn and connect. They are flexible and versatile,
+          and can scatter or lose their own shape.</p></article>
+    </div>
+      </div>
+
+    <div id="tropical-signs">
+    <h2 class="part" id="signs">The twelve signs</h2>
+    <p class="part-lede">Each sign combines an element with a mode. Every element meets every mode once, which gives twelve distinct temperaments.</p>
+    <div class="cards" id="signList"></div>
+      </div>
+    </section>
   <section class="panel" id="tropical-history" role="tabpanel" hidden>
     <h2 class="part" id="tropical-history-what">Where it came from</h2>
     <p class="part-lede">Western astrology is a river with many sources: Babylonian omens, Egyptian star clocks, Greek geometry, Arabic learning, and a modern turn toward psychology.</p>
@@ -235,43 +276,8 @@
         <p>An old idea, revived: in a day chart the Sun, Jupiter and Saturn are at home; in a night chart the Moon, Venus and Mars. Saturn is gentler by day, Mars by night.</p></article>
     </div>
   </section>
-  <section class="panel" id="tropical-elements" role="tabpanel" hidden>
-    <h2 class="part" id="elements">The four elements</h2>
-    <p class="part-lede">Each sign belongs to an element, a basic temperament. A chart heavy in one element leans on its strengths, and a missing element is often a place of effort or fascination.</p>
-    <!-- the elements turn in a cycle: fire to earth, earth to air, air to water, water back to fire -->
-    <div class="el-cycle">
-      <svg class="ec-ring" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><ellipse cx="50" cy="50" rx="33.3" ry="34"/></svg>
-      <article class="card ec-fire"><h3 class="fire">Fire</h3><p class="meta">Aries · Leo · Sagittarius</p>
-        <p>Spirit, will and enthusiasm. Fire acts, inspires and believes before it has proof. It brings courage, warmth and vision. Too much burns out or runs over others, and too little lacks spark and confidence.</p></article>
-      <span class="ec-arrow ne" aria-hidden="true"><svg viewBox="0 0 24 24" style="transform:rotate(45deg)"><path d="M3,12 H19 M13,6 L19,12 L13,18"/></svg></span>
-      <article class="card ec-earth"><h3 class="earth">Earth</h3><p class="meta">Taurus · Virgo · Capricorn</p>
-        <p>The body, matter and the practical. Earth builds, maintains and makes things real. It brings patience, reliability and skill. Too much becomes rigid or materialistic, and too little struggles to ground ideas.</p></article>
-      <span class="ec-arrow se" aria-hidden="true"><svg viewBox="0 0 24 24" style="transform:rotate(135deg)"><path d="M3,12 H19 M13,6 L19,12 L13,18"/></svg></span>
-      <article class="card ec-air"><h3 class="air">Air</h3><p class="meta">Gemini · Libra · Aquarius</p>
-        <p>Mind, language and connection. Air thinks, communicates and sees patterns and relationships. It brings perspective, fairness and ideas. Too much is detached from feeling, and too little finds it hard to step back and reflect.</p></article>
-      <span class="ec-arrow sw" aria-hidden="true"><svg viewBox="0 0 24 24" style="transform:rotate(225deg)"><path d="M3,12 H19 M13,6 L19,12 L13,18"/></svg></span>
-      <article class="card ec-water"><h3 class="water">Water</h3><p class="meta">Cancer · Scorpio · Pisces</p>
-        <p>Feeling, intuition and bonding. Water senses what is unspoken and merges with others. It brings empathy, depth and imagination. Too much is overwhelmed by moods, and too little is guarded or out of touch with emotion.</p></article>
-      <span class="ec-arrow nw" aria-hidden="true"><svg viewBox="0 0 24 24" style="transform:rotate(315deg)"><path d="M3,12 H19 M13,6 L19,12 L13,18"/></svg></span>
-      <p class="ec-mid">Fire becomes earth,<br>earth becomes air,<br>air becomes water,<br>water returns to fire.</p>
-    </div>
-  </section>
-  <section class="panel" id="tropical-modes" role="tabpanel" hidden>
-    <h2 class="part" id="modes">The three modes</h2>
-    <p class="part-lede">Each element appears once in every mode, which describes how energy moves. The modes follow the seasons:
-      each season starts with a cardinal sign, peaks in a fixed sign and dissolves into a mutable one.</p>
-    <div class="cards">
-      <article class="card"><h3>Cardinal</h3><p class="meta">Aries · Cancer · Libra · Capricorn</p>
-        <p>The initiators. They open the seasons at the equinoxes and solstices, so they start things, take the lead and set direction.
-          They are good at beginnings and less at follow-through.</p></article>
-      <article class="card"><h3>Fixed</h3><p class="meta">Taurus · Leo · Scorpio · Aquarius</p>
-        <p>The sustainers. They hold the middle of each season, so they stabilise, persist and deepen. They are loyal and determined,
-          and can resist change long after it is due.</p></article>
-      <article class="card"><h3>Mutable</h3><p class="meta">Gemini · Virgo · Sagittarius · Pisces</p>
-        <p>The adapters. They close each season and prepare the next, so they adjust, learn and connect. They are flexible and versatile,
-          and can scatter or lose their own shape.</p></article>
-    </div>
-  </section>
+  
+  
   <section class="panel" id="tropical-planets" role="tabpanel" hidden>
     <h2 class="part" id="planets">Planets, angles &amp; houses</h2>
     <div class="cards">
@@ -353,13 +359,8 @@
         <tr><td><span class="g" style="color:#a678e0">⚻︎</span> Quincunx</td><td>150°</td><td>2°15′</td><td>Adjustment</td><td>Two planets with nothing in common. An awkward fit that asks for ongoing fine-tuning.</td></tr>
       </tbody></table>
       <p class="kw" style="margin:10px 0 4px">These are the birth chart&rsquo;s starting orbs. They widen by 1°30′ for the Sun and Moon and narrow by 2°15′ for the angles, node, Lilith and Chiron. The dial in Charting The Path makes them all tighter or wider.</p></div>
-  </section>
-  <section class="panel" id="tropical-signs" role="tabpanel" hidden>
-    <h2 class="part" id="signs">The twelve signs</h2>
-    <p class="part-lede">Each sign combines an element with a mode. Every element meets every mode once, which gives twelve distinct temperaments.</p>
-    <div class="cards" id="signList"></div>
-  </section>
-  <section class="panel" id="tropical-degrees" role="tabpanel" hidden>
+  
+    <div id="tropical-degrees">
     <h2 class="part" id="degrees">Degree theory</h2>
     <p class="part-lede">Each sign spans 30 degrees, from 0° to 29°. Degree theory asks whether the degree itself adds something to a placement.
       Only the whole number counts: 12°58′ is read as 12°.</p>
@@ -392,9 +393,12 @@
         <tr><td><span class="g water">♓︎</span> Pisces</td><td>12°, 24°</td></tr>
       </tbody></table></div>
     <p class="part-lede" style="margin-top:24px">Stojanović&rsquo;s system is recent, first published in 2002, and not every astrologer uses it. Read the planet, sign, house and aspects first.</p>
-  </section>
+      </div>
+    </section>
+  
+  
   <section class="panel" id="tropical-cycles" role="tabpanel" hidden>
-    <h2 class="part" id="tropical-cycles-what">Cycles of a life</h2>
+    <h2 class="part" id="tropical-cycles-what">Returns</h2>
     <p class="part-lede">The slower planets come back to where they stood at birth, or turn to face it, at ages most people share. Astrologers read these as the chapters of a life.</p>
     <figure class="qfig wfig wide">
       <svg viewBox="0 0 900 350" role="img" aria-labelledby="aal-t">
