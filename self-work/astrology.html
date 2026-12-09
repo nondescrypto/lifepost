@@ -107,6 +107,8 @@
   .wfig .zone{stroke:none;opacity:.5}.wfig .z1{fill:#7a6232}.wfig .z2{fill:#4a3c24}.wfig .z3{fill:#2a2418}
   .wfig .cut{stroke:var(--accent);stroke-width:1.2;stroke-dasharray:5 4}
   .wfig .sun{fill:var(--accent)}
+  .wfig .cusp{fill:var(--accent);fill-opacity:.3;stroke:var(--accent);stroke-width:1.2}.wfig .cuspline{stroke:var(--paper);stroke-width:1.4;stroke-dasharray:3 4;opacity:.9}
+  .wfig .halo{fill:none;stroke:var(--accent);stroke-width:1.4;opacity:.7}
   .wfig .xtr{fill:var(--panel);stroke:var(--paper);stroke-width:1.2;opacity:.6}
   .wfig .room{stroke:var(--accent);stroke-width:1.3}.wfig .room.t0{fill:#16202a;stroke:#8fb3d0}.wfig .room.t1{fill:var(--panel)}
   .wfig .room.t2{fill:#1a1813}.wfig .room.t3{fill:#3a2e1c}.wfig .room.t5{fill:#6a3e1e;stroke:#e0904c}
@@ -448,18 +450,22 @@
   </section>
   <section class="panel" id="tropical-ages" role="tabpanel" hidden>
     <h2 class="part" id="tropical-ages-what">The ages</h2>
-    <p class="part-lede">The Age of Aquarius comes from one slow motion of the earth: the wobble of its axis, called precession.</p>
+    <p class="part-lede">Astrology reads history in great ages of about 2,150 years, each coloured by a sign. They come from one slow motion of the earth: the wobble of its axis, called precession.</p>
     <div class="cards">
       <article class="card"><h3>Precession</h3><p class="meta">What moves</p>
         <p>The earth spins like a top, and its axis slowly circles, once in about 25,800 years. As it does, the point where the Sun stands at the March equinox slides backward against the stars, about one degree in 72 years. The Greek astronomer Hipparchus noticed it around 130 BCE.</p></article>
       <article class="card"><h3>An age</h3><p class="meta">About 2,150 years</p>
-        <p>An age is named for the constellation behind the Sun at the March equinox. For about two thousand years that has been Pisces. Because the point slides backward, the next is not Aries but Aquarius.</p></article>
+        <p>An age is named for the constellation behind the Sun at the March equinox. Because that point slides backward, the ages run against the order of the signs: Taurus gave way to Aries, Aries to Pisces, and Pisces gives way to Aquarius.</p></article>
       <article class="card"><h3>A full cycle</h3><p class="meta">The Great Year</p>
         <p>Twelve ages make one full circle, a Great Year or Platonic Year, of about 25,772 years by modern measure; the traditional round figure is 25,920, which is 72 years times 360 degrees.</p></article>
+      <article class="card"><h3>Cusps</h3><p class="meta">Between two ages</p>
+        <p>No line in the sky marks where one age ends. The change is read as gradual: for a century or more around each boundary, both signs colour the time, the old one fading as the new one rises.</p></article>
+      <article class="card"><h3>Polarity</h3><p class="meta">The opposite sign</p>
+        <p>Each age is often read together with the sign across the circle, which is where the Sun stands at the September equinox. Pisces is paired with Virgo, the fish with the virgin; Aquarius with Leo, the many with the one.</p></article>
     </div>
     <figure class="qfig wfig wide">
       <svg viewBox="-400 -330 800 680" role="img" aria-labelledby="aag-t">
-        <title id="aag-t">The Great Year: the twelve astrological ages arranged around a circle. The point of the March equinox slides backward through the constellations, about one degree in 72 years, so the ages run in reverse order: Taurus from about 4300 BCE, Aries from about 2150 BCE, Pisces from about 1 CE, then Aquarius, from around 2150 CE on one common reckoning. A full circle takes about 25,800 years.</title>
+        <title id="aag-t">The Great Year: the twelve astrological ages arranged around a circle. The point of the March equinox slides backward through the constellations, about one degree in 72 years, so the ages run in reverse order: Taurus from about 4300 BCE, Aries from about 2150 BCE, Pisces from about 1 CE, then Aquarius, from around 2150 CE on one common reckoning. A full circle takes about 25,800 years. A highlighted band straddles the line between Pisces and Aquarius: the cusp, where we are now, in 2026.</title>
         <defs><marker id="ag-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
         <path class="blk h4" d="M0.0,-232.0 A232,232 0 0 1 116.0,-200.9 L75.0,-129.9 A150,150 0 0 0 0.0,-150.0 Z"/>
         <text class="nm s14 dk" x="49.4" y="-179.5">Aquarius</text>
@@ -497,24 +503,44 @@
         <path class="blk h3" d="M-116.0,-200.9 A232,232 0 0 1 -0.0,-232.0 L-0.0,-150.0 A150,150 0 0 0 -75.0,-129.9 Z"/>
         <text class="nm s14" x="-49.4" y="-179.5">Pisces</text>
         <text class="sb en" x="-67.8" y="-249.1">~1 CE</text>
-        <circle class="dot" cx="0" cy="-232" r="7"/><text class="nm big" x="0" y="-300">we are here</text><text class="sb" x="0" y="-282">the cusp of Pisces and Aquarius</text>
+        <path class="cusp" d="M-20.2,-231.1 A232,232 0 0 1 20.2,-231.1 L13.1,-149.4 A150,150 0 0 0 -13.1,-149.4 Z"/>
+        <path class="cusp" d="M-41.7,-236.4 A240,240 0 0 1 41.7,-236.4 L44.5,-252.1 A256,256 0 0 0 -44.5,-252.1 Z"/>
+        <line class="cuspline" x1="0" y1="-150" x2="0" y2="-262"/>
+        <circle class="halo" cx="-6.9" cy="-231.9" r="14"/><circle class="dot" cx="-6.9" cy="-231.9" r="7"/>
+        <text class="nm big" x="0" y="-300">we are here</text><text class="sb" x="0" y="-280">2026, on the cusp of Pisces and Aquarius</text>
         <path class="ar" marker-end="url(#ag-a)" d="M-110.9,-64.0 A128,128 0 0 1 98.1,-82.3"/>
         <text class="sb it" x="0" y="-74">the equinox point slides back,</text><text class="sb it" x="0" y="-58">1° in about 72 years</text>
         <text class="gl" x="0" y="4">one Great Year</text><text class="nm big" x="0" y="34">about 25,800 years</text><text class="sb" x="0" y="58">twelve ages of about 2,150 years each</text>
         <text class="sb it" x="0" y="330">dates on one common reckoning, starting Pisces at 1 CE; astrologers disagree by centuries</text>
       </svg>
     </figure>
-    <h2 class="part" id="tropical-aquarius">Pisces to Aquarius</h2>
-    <p class="part-lede">What astrologers say the change means.</p>
+    <h2 class="part" id="tropical-ages-history">The ages through history</h2>
+    <p class="part-lede">As astrologers read them, each age leaves its sign on the beliefs and images of its time. The dates are rough, and the readings are after the fact.</p>
     <div class="cards">
-      <article class="card"><h3>The Age of Pisces</h3><p class="meta">Mutable water · the two fish</p>
+      <article class="card"><h3>Leo</h3><p class="meta">~10,800 to 8650 BCE · fixed fire</p>
+        <p>The ice retreats and the Sun returns its warmth. Read as an age of the Sun and of the hunter, of fire at the centre of the camp.</p></article>
+      <article class="card"><h3>Cancer</h3><p class="meta">~8650 to 6500 BCE · cardinal water</p>
+        <p>The first settled villages, grain stored, the home walled. Read as an age of the mother and the hearth, of figures of the great goddess.</p></article>
+      <article class="card"><h3>Gemini</h3><p class="meta">~6500 to 4300 BCE · mutable air</p>
+        <p>Trade between settlements, the first marks and tokens that lead toward writing. Read as an age of exchange, language and twin gods.</p></article>
+      <article class="card"><h3>Taurus</h3><p class="meta">~4300 to 2150 BCE · fixed earth</p>
+        <p>The plough, the city and the pyramid. The bull of Apis in Egypt and the bull-leapers of Crete: an age of building, of earth worked and held.</p></article>
+      <article class="card"><h3>Aries</h3><p class="meta">~2150 BCE to 1 CE · cardinal fire</p>
+        <p>Iron, empire and the warrior. The ram of Amun, the ram in place of Isaac, the ram's horn of the shofar: an age of law-givers and conquest.</p></article>
+      <article class="card"><h3>Pisces</h3><p class="meta">~1 to 2150 CE · mutable water</p>
         <p>Faith and belief, devotion and sacrifice, the savior and the church, and their shadow: dogma, guilt and illusion. The fish was an early sign of Christianity, which grew up with this age.</p></article>
-      <article class="card"><h3>The Age of Aquarius</h3><p class="meta">Fixed air · the water-bearer</p>
-        <p>The water-bearer pours out water for everyone: knowledge shared rather than revealed, science, networks, equality, the individual within humanity. Its shadow is coldness: the crowd, the machine, the system.</p></article>
-      <article class="card"><h3>The ages before</h3><p class="meta">As astrologers read them</p>
-        <p>Taurus, about 4300 to 2150 BCE: the bull of Apis in Egypt and the bull-leapers of Crete. Aries, about 2150 BCE to the turn of the era: the ram of Amun, and the ram in place of Isaac.</p></article>
     </div>
-    <h2 class="part" id="tropical-when">When does it begin?</h2>
+    <h2 class="part" id="tropical-aquarius">We are here: the cusp of Pisces and Aquarius</h2>
+    <p class="part-lede">On almost every reckoning, we live in the overlap. One age is not yet over, and the next has not quite begun.</p>
+    <div class="cards">
+      <article class="card"><h3>Pisces, waning</h3><p class="meta">Mutable water · the two fish</p>
+        <p>What fades: belief taken on authority, the single savior, the hierarchy of the faithful. Its waters do not dry up at once; they mix with what comes next.</p></article>
+      <article class="card"><h3>Aquarius, dawning</h3><p class="meta">Fixed air · the water-bearer</p>
+        <p>The water-bearer pours out water for everyone: knowledge shared rather than revealed, science, networks, equality, the individual within humanity. Its shadow is coldness: the crowd, the machine, the system.</p></article>
+      <article class="card"><h3>Living on a cusp</h3><p class="meta">Both at once</p>
+        <p>Astrologers read the confusion of a cusp as its mark: old forms and new ones side by side, faith and data, church and network, each pulling at the time. The Leo pole adds the single self, finding its place among the many.</p></article>
+    </div>
+    <h2 class="part" id="tropical-when">When does Aquarius begin?</h2>
     <p class="part-lede">No one agrees, and there is no single answer to find.</p>
     <div class="cards">
       <article class="card"><h3>Unequal stars</h3><p class="meta">Where to draw the lines</p>
