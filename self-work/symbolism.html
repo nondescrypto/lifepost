@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../infra/subpage.css?v=6">
 <link rel="stylesheet" href="body/body.css?v=3">
 <link rel="stylesheet" href="body/fw.css?v=10">
-<script src="../infra/nav.js?v=74" defer></script>
+<script src="../infra/nav.js?v=75" defer></script>
 <style>
   .zq{margin:18px auto 22px;max-width:640px;padding:4px 0 4px 18px;border-left:2px solid var(--accent)}
   .zq p{margin:0;font-family:var(--serif);font-size:1.15rem;line-height:1.55}
@@ -1625,11 +1625,11 @@
   // the instinct sorter: questions 1 and 2 point to the leading instinct, 3 to the weakest
   const INST = {sp: 'Self-preservation', so: 'Social', sx: 'Sexual'};
   const iOut = document.getElementById('instinctResult');
-  const take = k => `<a href="mapping-the-mind.html?view=enneagram&amp;e=${k}${sortedType ? '+' + sortedType : ''}#chart">${INST[k]}${sortedType ? ' ' + sortedType : ''}</a>`;
+  const take = k => `<a href="charting-pathways.html?view=enneagram&amp;e=${k}${sortedType ? '+' + sortedType : ''}#chart">${INST[k]}${sortedType ? ' ' + sortedType : ''}</a>`;
   function sortInstinct(){
     const [a, b, low] = ['i1', 'i2', 'i3'].map(q => (document.querySelector(`input[name="${q}"]:checked`) || {}).value);
     if (!a || !b || !low) return;
-    const carry = '<p class="dim">Follow the link to take it to Mapping the Mind.</p>';
+    const carry = '<p class="dim">Follow the link to take it to Charting Pathways.</p>';
     if (a === b && low === a){
       iOut.innerHTML = `<p class="t">Not clear yet</p><p>You lead with the ${INST[a].toLowerCase()} instinct in two answers and neglect it in the third.
         It may be on your mind because it is hard for you, or the third answer may need another look.</p>`;

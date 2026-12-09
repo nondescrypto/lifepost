@@ -15,10 +15,10 @@
 
   var NAV = [
     {name: 'Self Work', href: 'self-work/index.html', accent: '#d1a24e', groups: [
-      {name: 'Mind', href: 'self-work/mind.html', button: ['Mapping the Mind', 'self-work/mapping-the-mind.html'], items: [['Psychology', 'self-work/psychology.html'], ['Symbolism', 'self-work/symbolism.html'], ['Astrology', 'self-work/astrology.html'],
+      {name: 'Mind', href: 'self-work/mind.html', button: ['Charting Pathways', 'self-work/charting-pathways.html'], items: [['Psychology', 'self-work/psychology.html'], ['Symbolism', 'self-work/symbolism.html'], ['Astrology', 'self-work/astrology.html'],
         ['Syntheses', 'self-work/syntheses.html']]},
-      {name: 'Body', href: 'self-work/body.html', button: ['Feeling the Body', 'self-work/feeling-the-body.html'], items: [['Flowing Body', 'self-work/flowing-body.html'], ['Tempered Body', 'self-work/tempered-body.html'], ['Given Body', 'self-work/given-body.html'], ['Measured Body', 'self-work/measured-body.html']]},
-      {name: 'Path', href: 'self-work/path.html', button: ['Charting The Path', 'self-work/charting-the-path.html'], items: [['Meditation', 'self-work/meditation.html'], ['Retreat', 'self-work/retreat.html'], ['Service', 'self-work/service.html']]}
+      {name: 'Body', href: 'self-work/body.html', button: ['Common Ground', 'self-work/common-ground.html'], items: [['Flowing Body', 'self-work/flowing-body.html'], ['Tempered Body', 'self-work/tempered-body.html'], ['Given Body', 'self-work/given-body.html'], ['Measured Body', 'self-work/measured-body.html']]},
+      {name: 'Path', href: 'self-work/path.html', button: ['Keeping Time', 'self-work/keeping-time.html'], items: [['Meditation', 'self-work/meditation.html'], ['Retreat', 'self-work/retreat.html'], ['Service', 'self-work/service.html']]}
     ]},
     {name: 'Ground Work', href: 'ground-work/index.html', accent: '#7c9a6a', wide: ['System Design', 'ground-work/system-design.html'], groups: [
       {name: 'Energy', href: 'ground-work/energy.html', items: [['Power generation', 'ground-work/power-generation.html'], ['Energy storage', 'ground-work/energy-storage.html'], ['Heat', 'ground-work/heat.html']]},
@@ -240,11 +240,11 @@ body.has-nav:not(.nav-home){padding-top:56px}\
     };
     var age = 'About ' + Math.round(e / 360 * 29.53) + ' days since the new moon';
     // the bar: the mark alone; its name is there for a hover and for screen readers
-    // both Moons lead to Mapping the Mind, the birth chart
-    var path = url('self-work/mapping-the-mind.html'), onPath = isHere('self-work/mapping-the-mind.html');
+    // both Moons lead to Charting Pathways, the birth chart
+    var path = url('self-work/charting-pathways.html'), onPath = isHere('self-work/charting-pathways.html');
     var top = document.createElement('a');
     top.className = 'sn-moon-top'; top.href = path; if (onPath) top.setAttribute('aria-current', 'page');
-    top.setAttribute('aria-label', 'The Moon: ' + name + '. Mapping the Mind'); top.title = name + '. ' + age + '. Mapping the Mind';
+    top.setAttribute('aria-label', 'The Moon: ' + name + '. Charting Pathways'); top.title = name + '. ' + age + '. Charting Pathways';
     top.innerHTML = svg('30', 1.2);                         // about the size of the bar mark's sun and first ring (27px across), with a lighter line so it doesn't read heavier
     bar.appendChild(top);
     var css = document.createElement('style');
@@ -273,7 +273,7 @@ body.has-nav:not(.nav-home){padding-top:56px}\
     document.head.appendChild(css);
     if (!foot) return;
     var el = document.createElement('a');
-    el.className = 'sn-moon'; el.href = path; el.title = age + '. Mapping the Mind';
+    el.className = 'sn-moon'; el.href = path; el.title = age + '. Charting Pathways';
     el.innerHTML = '<span>' + name + ' &middot; ' + Math.round(lit * 100) + '% lit</span>' + svg('2.2em');
     if (!foot.classList.contains('site-foot')) foot.classList.add('sn-has-moon');
     (foot.querySelector('.foot-row') || foot).appendChild(el);     // the home page keeps a row for it, beside the Sun

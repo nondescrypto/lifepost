@@ -1,4 +1,4 @@
-/* The Enneagram view of the Mapping the Mind calculator: shows the type chosen in the
+/* The Enneagram view of the Charting Pathways calculator: shows the type chosen in the
    form. Wings and instincts are shown; their descriptions are still to be written.
    A choice is {type, wing, instinct}, kept in links as text such as "so 7w8". */
 (function (global) {
