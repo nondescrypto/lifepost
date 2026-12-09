@@ -195,7 +195,7 @@
   .learn a{font-family:var(--serif);font-size:1.25rem;color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(209,162,78,.4);padding-bottom:2px}
   .learn a:hover{border-color:var(--accent)}
 </style>
-<script src="../infra/nav.js?v=70" defer></script>
+<script src="../infra/nav.js?v=72" defer></script>
 </head>
 <body class="self">
 <nav class="wrap crumbs" aria-label="Breadcrumb"><a href="../index.html" class="crumb-home" aria-label="Home"><svg class="sun-mark" viewBox="0 0 20 20" width="1em" height="1em" aria-hidden="true" style="width:2.2em;height:2.2em;vertical-align:-.75em;overflow:visible"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="10" cy="10" r="2.6" fill="currentColor"/></svg></a> <span>/</span> <a href="index.html">Self Work</a> <span>/</span> <a href="mind.html">Mind</a> <span>/</span> <span style="margin:0;opacity:.9">Mapping the Mind</span></nav>
@@ -371,12 +371,12 @@
     <div class="view" id="view-goldendawn" role="tabpanel" hidden>
       <div class="pending"><h3>Golden Dawn: coming soon</h3>
         <p class="dim">Your chart through the order&rsquo;s correspondences: its signs and planets as cards, letters and paths. It is not built yet.
-          <a href="syntheses.html#golden-dawn">Read about the Golden Dawn &rarr;</a></p></div>
+          <a href="symbolism.html#golden-dawn">Read about the Golden Dawn &rarr;</a></p></div>
     </div>
     <div class="view" id="view-genekeys" role="tabpanel" hidden>
       <div class="pending"><h3>Gene Keys: coming soon</h3>
         <p class="dim">Your Hologenetic Profile, read from the same birth data as Human Design. It is not built yet.
-          <a href="syntheses.html#gene-keys">Read about the Gene Keys &rarr;</a></p></div>
+          <a href="symbolism.html#gene-keys">Read about the Gene Keys &rarr;</a></p></div>
     </div>
   </section>
 
@@ -611,7 +611,7 @@
     const r = window.HumanDesign.compute(state.utc);
     const when = r.design.toLocaleString('en-GB', {day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit', timeZone: 'UTC'});
     el.innerHTML = `<p class="view-note">Design moment, when the Sun was 88° earlier: ${when} UTC</p><div class="hd-view"></div>
-      <p class="note"><a href="syntheses.html#human-design">Learn the fundamentals of Human Design</a></p>`;
+      <p class="note"><a href="symbolism.html#human-design">Learn the fundamentals of Human Design</a></p>`;
     window.HumanDesignView.render(el.querySelector('.hd-view'), r);
   }
   function renderBazi(){
