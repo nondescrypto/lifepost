@@ -164,6 +164,9 @@
   .wfig .opp{stroke:var(--paper);stroke-dasharray:4 6;opacity:.35}
   .panel .qfig + .cards,.panel .cards + .qfig,.panel .cards + .tbl,.panel .tbl + .cards,.panel .tbl + .tbl{margin-top:28px}
   .panel h2.part{margin-top:44px}
+  /* Jyotish: the English name small above each Sanskrit one, as on the Body pages */
+  .tabs button .slot{display:block;font-size:.56rem;letter-spacing:.2em;opacity:.5;margin:0 0 4px}
+  .tabs button[aria-selected="true"] .slot{opacity:.75}
 </style>
 <script src="../infra/nav.js?v=73" defer></script>
 </head>
@@ -572,15 +575,15 @@
   <div class="tabs" role="tablist" aria-label="Jyotish topics">
     <button type="button" role="tab" data-view="jyotish-overview" aria-controls="jyotish-overview">Overview</button>
     <button type="button" role="tab" data-view="jyotish-history" aria-controls="jyotish-history">History</button>
-    <button type="button" role="tab" data-view="jyotish-rashis" aria-controls="jyotish-rashis">Rashis</button>
-    <button type="button" role="tab" data-view="jyotish-grahas" aria-controls="jyotish-grahas">Grahas</button>
+    <button type="button" role="tab" data-view="jyotish-rashis" aria-controls="jyotish-rashis"><span class="slot">Signs</span>Rashis</button>
+    <button type="button" role="tab" data-view="jyotish-grahas" aria-controls="jyotish-grahas"><span class="slot">Planets</span>Grahas</button>
     <button type="button" role="tab" data-view="jyotish-dignity" aria-controls="jyotish-dignity">Dignity</button>
-    <button type="button" role="tab" data-view="jyotish-bhavas" aria-controls="jyotish-bhavas">Bhavas</button>
-    <button type="button" role="tab" data-view="jyotish-nakshatras" aria-controls="jyotish-nakshatras">Nakshatras</button>
-    <button type="button" role="tab" data-view="jyotish-dashas" aria-controls="jyotish-dashas">Dashas &amp; transits</button>
-    <button type="button" role="tab" data-view="jyotish-yogas" aria-controls="jyotish-yogas">Yogas</button>
-    <button type="button" role="tab" data-view="jyotish-timing" aria-controls="jyotish-timing">Timing &amp; remedies</button>
-    <button type="button" role="tab" data-view="jyotish-ages" aria-controls="jyotish-ages">Yugas</button>
+    <button type="button" role="tab" data-view="jyotish-bhavas" aria-controls="jyotish-bhavas"><span class="slot">Houses</span>Bhavas</button>
+    <button type="button" role="tab" data-view="jyotish-nakshatras" aria-controls="jyotish-nakshatras"><span class="slot">Lunar mansions</span>Nakshatras</button>
+    <button type="button" role="tab" data-view="jyotish-dashas" aria-controls="jyotish-dashas"><span class="slot">Periods &amp; transits</span>Dashas &amp; Gochara</button>
+    <button type="button" role="tab" data-view="jyotish-yogas" aria-controls="jyotish-yogas"><span class="slot">Combinations</span>Yogas</button>
+    <button type="button" role="tab" data-view="jyotish-timing" aria-controls="jyotish-timing"><span class="slot">Timing &amp; remedies</span>Muhurta &amp; Upaya</button>
+    <button type="button" role="tab" data-view="jyotish-ages" aria-controls="jyotish-ages"><span class="slot">Ages</span>Yugas</button>
   </div>
   <section class="panel" id="jyotish-overview" role="tabpanel">
     <h2 class="part">Jyotish</h2>
