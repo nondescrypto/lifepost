@@ -44,3 +44,6 @@ h2.part + .cards,h2.part + .scroll{margin-top:24px}
 .refs a:hover{text-decoration:underline}
 .refs span{display:block;font-size:.88rem;opacity:.75;margin-top:3px}
 .note{text-align:center;font-size:.82rem;opacity:.55;margin:64px 0 0}
+/* The six slots every worldview on the Body pages is laid out in (World, Body, Healing, Inner way, Conduct, Time), shown small above each tab's own name */
+.tabs button .slot{display:block;font-size:.56rem;letter-spacing:.2em;opacity:.5;margin:0 0 4px}
+.tabs button[aria-selected="true"] .slot{opacity:.75}
