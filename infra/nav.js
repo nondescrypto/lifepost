@@ -15,7 +15,7 @@
 
   var NAV = [
     {name: 'Self Work', href: 'self-work/index.html', accent: '#d1a24e', groups: [
-      {name: 'Mind', href: 'self-work/mind.html', button: ['Mapping the Mind', 'self-work/mapping-the-mind.html'], items: [['Astrology', 'self-work/astrology.html'], ['Symbolism', 'self-work/symbolism.html'], ['Psychology', 'self-work/psychology.html'],
+      {name: 'Mind', href: 'self-work/mind.html', button: ['Mapping the Mind', 'self-work/mapping-the-mind.html'], items: [['Psychology', 'self-work/psychology.html'], ['Symbolism', 'self-work/symbolism.html'], ['Astrology', 'self-work/astrology.html'],
         ['Syntheses', 'self-work/syntheses.html']]},
       {name: 'Body', href: 'self-work/body.html', button: ['Feeling the Body', 'self-work/feeling-the-body.html'], items: [['Flowing Body', 'self-work/flowing-body.html'], ['Tempered Body', 'self-work/tempered-body.html'], ['Given Body', 'self-work/given-body.html'], ['Measured Body', 'self-work/measured-body.html']]},
       {name: 'Path', href: 'self-work/path.html', button: ['Charting The Path', 'self-work/charting-the-path.html'], items: [['Breath', 'self-work/breath.html'], ['Retreat', 'self-work/retreat.html'], ['Service', 'self-work/service.html']]}
