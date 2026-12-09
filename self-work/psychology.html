@@ -13,6 +13,200 @@
   .zq p{margin:0;font-family:var(--serif);font-size:1.15rem;line-height:1.55}
   .zq cite{display:block;margin-top:8px;font-family:var(--sans);font-style:normal;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;opacity:.6}
   .go{display:inline-block;margin-top:6px;font-size:.78rem;letter-spacing:.08em;opacity:.75}
+  /* drawings and people, as on Syntheses, for Jung */
+  .qfig{max-width:560px;margin:10px auto 28px}
+  .qfig.wide{max-width:820px}
+  .qfig svg{display:block;width:100%}
+  .qfig figcaption{font-size:.85rem;opacity:.7;text-align:center;margin-top:10px}
+  .qfig text{font-family:var(--serif)}
+  .qfig .nd{fill:var(--panel);stroke:var(--accent);stroke-width:1.4}
+  .qfig .nd.em{stroke-dasharray:4 4}
+  .qfig .cj{fill:var(--accent);font-size:32px;text-anchor:middle}
+  .qfig .cj.sm{font-size:28px}
+  .qfig .nm{fill:var(--accent);font-size:15px;text-anchor:middle}
+  .qfig .nm.sm2{font-size:13px}
+  .qfig .sb{fill:var(--paper);font-family:var(--sans);font-size:11px;text-anchor:middle;opacity:.7}
+  .qfig .it{font-style:italic}
+  .qfig .st{text-anchor:start}
+  .qfig .en{text-anchor:end}
+  .qfig .ar{fill:none;stroke:var(--accent);stroke-width:1.3}
+  .qfig .ret,.qfig .flow{fill:none;stroke:var(--accent);stroke-width:1.2;stroke-dasharray:2 5;stroke-linecap:round}
+  .qfig marker path{fill:var(--accent)}
+  .qfig .yang{fill:var(--accent)}
+  .qfig .yin{fill:var(--panel)}
+  .qfig .yl{stroke:var(--accent);stroke-width:4}
+  .qfig .dot{fill:var(--accent)}
+  .qfig .dot.sm{opacity:.7}
+  .qfig .ring{fill:none;stroke:var(--paper);opacity:.12}
+  .qfig .ke{fill:none;stroke:var(--accent);stroke-width:1;stroke-dasharray:4 4;opacity:.75}
+  .qfig .ring2{fill:none;stroke:var(--accent);stroke-width:1.2}
+  .qfig .tick{stroke:var(--accent);stroke-width:1;opacity:.5}
+  .qfig .ln{stroke:var(--paper);opacity:.35}
+  .qfig .fig{fill:none;stroke:var(--paper);stroke-width:1.4;opacity:.85;stroke-linejoin:round}
+  .qfig .fig.arm{fill:var(--panel)}
+  .qfig .du{fill:none;stroke:var(--accent);stroke-width:1.6}
+  .qfig .ren{fill:none;stroke:var(--accent);stroke-width:1.6;stroke-dasharray:5 4}
+  .qfig .df{fill:var(--accent);fill-opacity:.35;stroke:var(--accent);stroke-width:1.2}
+  .qfig .lead{fill:none;stroke:var(--paper);stroke-width:.8;opacity:.5}
+  .qfig .step{fill:none;stroke:var(--accent);stroke-width:1.4}
+  .credit{max-width:62ch;margin:0 auto 22px;padding:14px 18px;border:1px solid var(--accent);font-family:var(--serif);text-align:center;line-height:1.55}
+  .wfig .nm{font-size:16px}
+  .wfig .nm.big{font-size:19px}
+  .wfig .sb{font-size:12.5px;opacity:.8}
+  .wfig .br{fill:none;stroke:var(--accent);stroke-width:1.4;opacity:.8}
+  .wfig .ar.dash{stroke-dasharray:4 4;opacity:.6}
+  .wfig .gl{fill:var(--paper);font-size:18px;font-style:italic;text-anchor:middle}
+  .wfig .gl.st{text-anchor:start}
+  .wfig .blk{fill:var(--panel);stroke:var(--accent);stroke-width:1.4}
+  .wfig .blk.h0{fill:var(--panel)}
+  .wfig .blk.h1{fill:#1a1813}
+  .wfig .blk.h2{fill:#2a2418}
+  .wfig .blk.h3{fill:#4a3c24}
+  .wfig .blk.h4{fill:#7a6232}
+  .wfig .opp{stroke:var(--paper);stroke-dasharray:4 6;opacity:.35}
+  .wfig .hubw{fill:var(--panel);stroke:var(--accent);stroke-width:1.2}
+  .wfig .qbox{fill:var(--black,#0a0a0b);stroke:var(--accent);stroke-width:1.2}
+  .wfig .zone{stroke:none;opacity:.5}
+  .wfig .z1{fill:#7a6232}
+  .wfig .z2{fill:#4a3c24}
+  .wfig .z3{fill:#2a2418}
+  .wfig .cut{stroke:var(--accent);stroke-width:1.2;stroke-dasharray:5 4}
+  .wfig .sun{fill:var(--accent)}
+  .wfig .xtr{fill:var(--panel);stroke:var(--paper);stroke-width:1.2;opacity:.6}
+  .wfig .room{stroke:var(--accent);stroke-width:1.3}
+  .wfig .room.t0{fill:#16202a;stroke:#8fb3d0}
+  .wfig .room.t1{fill:var(--panel)}
+  .wfig .room.t2{fill:#1a1813}
+  .wfig .room.t3{fill:#3a2e1c}
+  .wfig .room.t5{fill:#6a3e1e;stroke:#e0904c}
+  .wfig .spk{stroke:var(--accent);stroke-width:1.3}
+  .wfig .ring3{fill:var(--panel);stroke:var(--paper);stroke-width:1;stroke-opacity:.4}
+  .wfig .core{fill:#2a2418;stroke:var(--accent);stroke-width:2}
+  .wfig .orb{fill:none;stroke:var(--accent);stroke-width:1;opacity:.5}
+  .wfig .orb.sun{opacity:.9}
+  .wfig .orb.out{stroke-width:3;opacity:1}
+  .wfig .earth{fill:#2a2418;stroke:var(--accent);stroke-width:1.4}
+  .wfig .sunb{fill:#f2c76a}
+  .wfig .dome{fill:none;stroke:var(--accent);stroke-width:2.4}
+  .wfig .sunarc{fill:none;stroke:var(--accent);stroke-width:1.1;stroke-dasharray:3 5;opacity:.75}
+  .wfig .earthd{fill:#2a2418;stroke:var(--accent);stroke-width:1.4}
+  .wfig .mtn{fill:#4a3c24;stroke:var(--accent);stroke-width:1.4}
+  .wfig .ocean{fill:#16202a;stroke:#8fb3d0;stroke-width:1.2}
+  .wfig .hades{fill:#141210;stroke:var(--paper);stroke-width:1;stroke-opacity:.45}
+  .wfig .tart{fill:#000;stroke:var(--accent);stroke-width:1.2;stroke-opacity:.6}
+  .wfig .meas{stroke:var(--paper);stroke-width:1;stroke-dasharray:2 4;opacity:.5}
+  .wfig .grid{stroke:var(--paper);stroke-width:1;opacity:.12}
+  .wfig .life{fill:var(--panel);stroke:var(--accent);stroke-width:1.2}
+  .wfig .life.hi{fill:var(--accent)}
+  .people{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;max-width:900px;margin:20px auto 28px}
+  .person{border:1px solid var(--hair);padding:18px 18px 16px}
+  .person .mono{display:flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50%;border:1.5px solid var(--accent);color:var(--accent);font-family:var(--serif);font-size:1.3rem;margin-bottom:10px}
+  .person h3{margin:0;font-family:var(--serif);font-weight:500;color:var(--accent);font-size:1.25rem}
+  .person .when{display:block;font-family:var(--sans);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;opacity:.6;margin:4px 0 10px}
+  .person p{margin:0;line-height:1.55}
+  .wfig .day{fill:var(--black,#0a0a0b);font-size:15px;text-anchor:middle;font-weight:600}
+  .wfig .day.dk{fill:var(--black,#0a0a0b)}
+  .wfig .sabd{fill:#f2c76a}
+  .wfig .tpath{stroke:var(--accent);stroke-width:1.4;opacity:.55}
+  .wfig .sef{fill:var(--panel);stroke:var(--accent);stroke-width:1.6}
+  .wfig .sef.top{fill:#4a3c24}
+  .wfig .sef.low{fill:#2a2418}
+  .wfig .nm.s14{font-size:14px}
+  .wfig .inf{fill:#2a2418;stroke:var(--accent);stroke-width:1.2}
+  .wfig .void{fill:var(--black,#0a0a0b);stroke:var(--accent);stroke-width:1;stroke-dasharray:3 4}
+  .wfig .void.mend{stroke-dasharray:none;fill:#1a1813}
+  .wfig .beam{stroke:#f2c76a;stroke-width:4;stroke-linecap:round}
+  .wfig .vess{fill:var(--panel);stroke:#f2c76a;stroke-width:1.4}
+  .wfig .shard{fill:none;stroke:var(--paper);stroke-width:1.2;opacity:.7}
+  .wfig .spark{fill:#f2c76a}
+  .wfig .rise{stroke:#f2c76a;stroke-width:1;opacity:.8;fill:none}
+  .wfig .tablet{fill:#2a2418;stroke:var(--accent);stroke-width:1.6}
+  .wfig .num{fill:var(--accent);font-size:17px;font-weight:600;text-anchor:middle}
+  .wfig .num.st{text-anchor:start}
+  .wfig .edge{stroke:var(--accent);stroke-width:2.6}
+  .wfig .lab{fill:var(--black,#0a0a0b);stroke:var(--accent);stroke-width:1}
+  .wfig .node{fill:var(--panel);stroke:var(--accent);stroke-width:2}
+  .wfig .node.hi{fill:var(--accent)}
+  .wfig .nm.dk{fill:var(--black,#0a0a0b)}
+  .wfig .choir{stroke:var(--accent);stroke-width:1.4}
+  .wfig .c0{fill:#f2c76a}
+  .wfig .c1{fill:#7a6232}
+  .wfig .c2{fill:#2a2418}
+  .wfig .gl.en{text-anchor:end}
+  .wfig .room0{fill:#141210;stroke:var(--accent);stroke-opacity:.5}
+  .wfig .room1{fill:#1a1813;stroke:var(--accent);stroke-opacity:.55}
+  .wfig .room2{fill:#221e15;stroke:var(--accent);stroke-opacity:.6}
+  .wfig .room3{fill:#2a2418;stroke:var(--accent);stroke-opacity:.7}
+  .wfig .room4{fill:#3a2e1c;stroke:var(--accent);stroke-opacity:.8}
+  .wfig .room5{fill:#4a3c24;stroke:var(--accent)}
+  .wfig .room6{fill:#7a6232;stroke:var(--accent)}
+  .wfig .tree{fill:#4a3c24;stroke:var(--accent);stroke-width:1.4}
+  .wfig .trunk{fill:none;stroke:var(--accent);stroke-width:3;stroke-linecap:round}
+  .wfig .leaf{fill:#4a3c24;stroke:var(--accent);stroke-width:1.2;fill-opacity:.92}
+  .wfig .hl{fill:var(--paper);font-size:15px;text-anchor:end;opacity:.85}
+  .wfig .hl.st{text-anchor:start}
+  .wfig .hl.mid{text-anchor:middle}
+  .wfig .ascent{fill:none;stroke:var(--accent);stroke-width:1.8;stroke-dasharray:6 5}
+  .wfig .cap{fill:var(--paper);font-size:15px;font-style:italic;text-anchor:middle;opacity:.8}
+  .wfig .heav{stroke:var(--accent);stroke-width:1.1}
+  .wfig .heav.h0{fill:#141210}
+  .wfig .heav.h1{fill:#1a1813}
+  .wfig .heav.h2{fill:#221e15}
+  .wfig .heav.h3{fill:#2a2418}
+  .wfig .heav.h4{fill:#3a2e1c}
+  .wfig .heav.h5{fill:#4a3c24}
+  .wfig .heav.h6{fill:#5e4a28}
+  .wfig .earthb{stroke:var(--accent);stroke-width:2}
+  .wfig .roof{fill:#4a3c24;stroke:var(--accent);stroke-width:1.6}
+  .wfig .pillar{fill:#2a2418;stroke:var(--accent);stroke-width:1.4}
+  .wfig .baseln{stroke:var(--accent);stroke-width:3}
+  .wfig .yang{fill:var(--accent)}
+  .wfig .yang.chg{fill:#f2c76a}
+  .wfig .yang.sm{opacity:.85}
+  .wfig .chgm.y{fill:#f2c76a;font-size:20px}
+  .wfig .chgm{fill:var(--black,#0a0a0b);font-size:14px;font-weight:700;text-anchor:middle}
+  .wfig .tjc{fill:#2a2418;stroke:var(--accent);stroke-width:1.4}
+  .wfig .tjy{fill:var(--accent)}
+  .wfig .tjc2{fill:#2a2418}
+  .wfig .cj{fill:var(--paper);font-size:22px;text-anchor:middle;opacity:.9}
+  .wfig .cj.sm{font-size:18px}
+  .wfig .cj.lg{font-size:32px}
+  .wfig .nm.xl{font-size:26px}
+  .wfig .sb.lg{font-size:18px}
+  .wfig .kcell{fill:var(--panel);stroke:var(--accent);stroke-opacity:.35}
+  .wfig .kcell.d{fill:#3a2e1c;stroke-opacity:.8}
+  .wfig .kn{fill:var(--paper);font-size:18px;text-anchor:middle}
+  .wfig .pil{stroke:none}
+  .wfig .pil.blk{fill:#141210}
+  .wfig .pil.wht{fill:#2c2a26}
+  .wfig .pil.mid{fill:#1e1a14}
+  .wfig .flash{fill:none;stroke:#f2c76a;stroke-width:3;stroke-linejoin:round;opacity:.55}
+  .wfig .nm.s15{font-size:15px}
+  .wfig .sb.pl{fill:var(--accent);opacity:.95;font-style:italic}
+  .wfig .daath{fill:none;stroke:var(--accent);stroke-width:1.2;stroke-dasharray:4 4;opacity:.7}
+  .wfig .veil{fill:var(--paper);font-size:15px;font-style:italic;text-anchor:middle;opacity:.75}
+  .wfig .veilarc{fill:none;stroke:var(--accent);stroke-width:1;opacity:.5}
+  .wfig .plab{fill:var(--black,#0a0a0b);stroke:var(--accent);stroke-width:1}
+  .wfig .pn{fill:var(--paper);font-size:13px;text-anchor:middle}
+  .wfig .ph{fill:var(--accent);font-size:17px;text-anchor:middle}
+  .wfig .qh{fill:var(--accent);font-size:30px;text-anchor:middle}
+  .wfig .psy{fill:var(--panel);stroke:var(--accent);stroke-width:2}
+  .wfig .pz0{fill:#4a3c24}
+  .wfig .pz1{fill:#2a2418}
+  .wfig .pz2{fill:#141210}
+  .wfig .persona{fill:none;stroke:var(--accent);stroke-width:3;stroke-linecap:round}
+  .wfig .self{fill:#f2c76a;stroke:var(--accent)}
+  .wfig .axis{stroke:var(--accent);stroke-width:1.6}
+  .wfig .bin{fill:var(--accent);font-size:20px;text-anchor:middle;font-family:monospace;letter-spacing:.1em}
+  .wfig .kno{fill:var(--accent);font-size:13px;text-anchor:middle;font-weight:600}
+  .wfig .kno2{fill:var(--accent);font-size:15px;font-weight:600;text-anchor:middle}
+  .wfig .ar.thick{stroke-width:2}
+  .wfig .gl.lg{font-size:24px}
+  .wfig .flowline{fill:none;stroke:var(--accent);stroke-width:3;stroke-linejoin:round}
+  .wfig .ar.dash2{stroke-dasharray:6 5;opacity:.75}
+  .wfig .disk{fill:#e9e3d6;fill-opacity:.08;stroke:var(--accent);stroke-width:2}
+  .wfig .sb.dk2{fill:var(--black,#0a0a0b);opacity:.85}
+  .wfig .node.fut{stroke-dasharray:5 5;opacity:.75}
 </style>
 </head>
 <body class="self">
@@ -36,51 +230,277 @@
   <!-- Depth -->
   <section class="fw" id="depth" role="tabpanel">
     <p class="fw-lede">Freud and Jung, from 1900: most of the mind is out of sight, and it shapes what we do.</p>
-    <div class="tabs" role="tablist" aria-label="Depth topics">
-      <button type="button" role="tab" data-view="depth-map" aria-controls="depth-map">Map</button>
-      <button type="button" role="tab" data-view="depth-healing" aria-controls="depth-healing">Healing</button>
-      <button type="button" role="tab" data-view="depth-evidence" aria-controls="depth-evidence">Evidence</button>
+    <div class="tabs" role="tablist" aria-label="Depth">
+      <button type="button" role="tab" data-view="freud" aria-controls="freud">Freud</button>
+      <button type="button" role="tab" data-view="jung" aria-controls="jung">Jung</button>
     </div>
-    <section class="panel" id="depth-map" role="tabpanel">
-      <h2 class="part" id="depth-freud">Freud&rsquo;s map</h2>
-      <p class="part-lede">In <em>The Ego and the Id</em> (1923), Freud divided the mind into three parts that pull against each other.</p>
-      <div class="cards">
-        <section class="section"><h3>Id</h3><span class="who">&ldquo;It&rdquo;</span>
-          <p>Drives and wishes, wanting now. Entirely unconscious.</p></section>
-        <section class="section"><h3>Ego</h3><span class="who">&ldquo;I&rdquo;</span>
-          <p>The part that deals with the world, and bargains between wishes and limits.</p></section>
-        <section class="section"><h3>Superego</h3><span class="who">&ldquo;Over-I&rdquo;</span>
-          <p>Conscience and ideals, taken in from parents and culture.</p></section>
+    <section class="panel" id="freud" role="tabpanel">
+      <div class="subtabs" role="tablist" aria-label="Freud">
+        <button type="button" role="tab" data-sub="freud-life" aria-controls="freud-life">Life</button>
+        <button type="button" role="tab" data-sub="freud-map" aria-controls="freud-map">Map</button>
+        <button type="button" role="tab" data-sub="freud-development" aria-controls="freud-development">Development</button>
+        <button type="button" role="tab" data-sub="freud-healing" aria-controls="freud-healing">Healing</button>
+        <button type="button" role="tab" data-sub="freud-evidence" aria-controls="freud-evidence">Evidence</button>
       </div>
-      <blockquote class="zq"><p>Where id was, there ego shall be.</p><cite>Freud, New Introductory Lectures, 1933</cite></blockquote>
-      <h2 class="part" id="depth-jung">Jung&rsquo;s map</h2>
-      <p class="part-lede">Beneath the personal unconscious, Jung found a layer shared by everyone: the collective unconscious and its archetypes. The goal is individuation, becoming whole. Jung&rsquo;s map is set out in full in Syntheses.</p>
-      <p class="part-lede"><a class="go" href="syntheses.html#jung-psyche">Jung in Syntheses &rarr;</a></p>
-    </section>
-    <section class="panel" id="depth-healing" role="tabpanel" hidden>
-      <h2 class="part" id="depth-cure">The talking cure</h2>
-      <p class="part-lede">Bring what is unconscious into the light, and it loses its hold.</p>
-      <div class="cards">
-        <section class="section"><h3>Free association</h3><span class="who">Freud</span>
-          <p>Say whatever comes, without sorting it. The gaps and slips show the way.</p></section>
-        <section class="section"><h3>Dreams</h3><span class="who">Freud and Jung</span>
-          <p>For Freud, disguised wishes. For Jung, the psyche speaking in images, and often compensating for the conscious attitude.</p></section>
-        <section class="section"><h3>Transference</h3><span class="who">The relationship</span>
-          <p>Old feelings about parents get lived out with the therapist, where they can be seen.</p></section>
-        <section class="section"><h3>Active imagination</h3><span class="who">Jung</span>
-          <p>Meeting the figures of the unconscious while awake, by writing, painting or dialogue.</p></section>
+      <div class="subpanel" id="freud-life" role="tabpanel">
+    <h2 class="part" id="freud-life-what">Sigmund Freud</h2>
+    <p class="part-lede">1856&ndash;1939. A Viennese neurologist who came to believe that much of our suffering comes from what we keep from ourselves.</p>
+    <div class="cards">
+      <section class="section"><h3>Vienna</h3><span class="who">1856&ndash;1938</span>
+        <p>Born in Moravia, raised in Vienna, and trained as a neurologist. He spent almost his whole life in the city.</p></section>
+      <section class="section"><h3>Charcot</h3><span class="who">Paris, 1885&ndash;86</span>
+        <p>Watching Jean-Martin Charcot treat hysteria with hypnosis, he saw that ideas could make the body ill.</p></section>
+      <section class="section"><h3>The talking cure</h3><span class="who">With Breuer, 1895</span>
+        <p><em>Studies on Hysteria</em>, written with Josef Breuer. Their patient &ldquo;Anna O.&rdquo; named the method herself: the talking cure.</p></section>
+      <section class="section"><h3>Dreams</h3><span class="who">1900</span>
+        <p><em>The Interpretation of Dreams</em>, the book he thought his greatest, drawn largely from his own dreams.</p></section>
+      <section class="section"><h3>The circle</h3><span class="who">From 1902</span>
+        <p>A Wednesday evening group in his flat became the psychoanalytic movement. Jung joined in 1907 and broke away in 1913.</p></section>
+      <section class="section"><h3>London</h3><span class="who">1938&ndash;39</span>
+        <p>After the Nazis took Austria, he fled to London with his daughter Anna, and died there the next year.</p></section>
+    </div>
       </div>
-      <blockquote class="zq"><p>The interpretation of dreams is the royal road to a knowledge of the unconscious activities of the mind.</p><cite>Freud, The Interpretation of Dreams, 1900</cite></blockquote>
+      <div class="subpanel" id="freud-map" role="tabpanel" hidden>
+    <h2 class="part" id="freud-topography">Three depths</h2>
+    <p class="part-lede">His first map, from 1900: the mind as layers, most of it below the surface.</p>
+    <div class="cards">
+      <section class="section"><h3>Conscious</h3><span class="who">Now</span>
+        <p>What you are aware of at this moment.</p></section>
+      <section class="section"><h3>Preconscious</h3><span class="who">Within reach</span>
+        <p>What you can call up when you need it: a name, a memory.</p></section>
+      <section class="section"><h3>Unconscious</h3><span class="who">Kept out</span>
+        <p>Wishes and memories pushed out of awareness, still at work.</p></section>
+    </div>
+    <h2 class="part" id="depth-freud">Three agencies</h2>
+    <p class="part-lede">In <em>The Ego and the Id</em> (1923), Freud divided the mind into three parts that pull against each other.</p>
+    <div class="cards">
+      <section class="section"><h3>Id</h3><span class="who">&ldquo;It&rdquo;</span>
+        <p>Drives and wishes, wanting now. Entirely unconscious.</p></section>
+      <section class="section"><h3>Ego</h3><span class="who">&ldquo;I&rdquo;</span>
+        <p>The part that deals with the world, and bargains between wishes and limits.</p></section>
+      <section class="section"><h3>Superego</h3><span class="who">&ldquo;Over-I&rdquo;</span>
+        <p>Conscience and ideals, taken in from parents and culture.</p></section>
+    </div>
+    <blockquote class="zq"><p>Where id was, there ego shall be.</p><cite>Freud, New Introductory Lectures, 1933</cite></blockquote>
+    <h2 class="part" id="freud-defenses">The defenses</h2>
+    <p class="part-lede">How the ego keeps what is painful out of sight. His daughter Anna set them out in <em>The Ego and the Mechanisms of Defence</em> (1936).</p>
+    <div class="cards">
+      <section class="section"><h3>Repression</h3><span class="who">Forgetting</span><p>Pushing a thought or memory out of awareness.</p></section>
+      <section class="section"><h3>Projection</h3><span class="who">Elsewhere</span><p>Seeing in others what we will not see in ourselves.</p></section>
+      <section class="section"><h3>Denial</h3><span class="who">Refusal</span><p>Refusing to accept what is plainly so.</p></section>
+      <section class="section"><h3>Displacement</h3><span class="who">Redirecting</span><p>Turning a feeling onto a safer target.</p></section>
+      <section class="section"><h3>Sublimation</h3><span class="who">Transforming</span><p>Channeling a drive into work, art or care.</p></section>
+    </div>
+      </div>
+      <div class="subpanel" id="freud-development" role="tabpanel" hidden>
+    <h2 class="part" id="freud-stages">The stages</h2>
+    <p class="part-lede">Freud held that a child passes through stages, each centered on one part of the body. Trouble at a stage can leave a person &ldquo;fixed&rdquo; there.</p>
+    <div class="cards">
+      <section class="section"><h3>Oral</h3><span class="who">To about 1</span><p>The mouth: feeding, sucking, trust.</p></section>
+      <section class="section"><h3>Anal</h3><span class="who">1 to 3</span><p>Control: holding on and letting go.</p></section>
+      <section class="section"><h3>Phallic</h3><span class="who">3 to 6</span><p>The Oedipus complex: rivalry with one parent for the other.</p></section>
+      <section class="section"><h3>Latency</h3><span class="who">6 to puberty</span><p>Drives go quiet; school, friends and skills.</p></section>
+      <section class="section"><h3>Genital</h3><span class="who">From puberty</span><p>Mature love and work.</p></section>
+    </div>
+    <p class="part-lede">Few psychologists hold to the stages today. What lasted is the idea behind them: that early relationships shape the adult, which attachment research went on to study.</p>
+      </div>
+      <div class="subpanel" id="freud-healing" role="tabpanel" hidden>
+    <h2 class="part" id="depth-cure">The talking cure</h2>
+    <p class="part-lede">Bring what is unconscious into the light, and it loses its hold.</p>
+    <div class="cards">
+      <section class="section"><h3>Free association</h3><span class="who">The method</span>
+        <p>Lying on the couch, say whatever comes, without sorting it. The gaps and slips show the way.</p></section>
+      <section class="section"><h3>Dreams</h3><span class="who">Wishes in disguise</span>
+        <p>The dream as remembered hides a wish beneath it, changed by condensing and shifting until it gets past the censor.</p></section>
+      <section class="section"><h3>Transference</h3><span class="who">The relationship</span>
+        <p>Old feelings about parents get lived out with the analyst, where they can be seen.</p></section>
+      <section class="section"><h3>Resistance</h3><span class="who">Working through</span>
+        <p>Where the patient balks is where the work is. Insight takes repetition to hold.</p></section>
+    </div>
+    <blockquote class="zq"><p>The interpretation of dreams is the royal road to a knowledge of the unconscious activities of the mind.</p><cite>Freud, The Interpretation of Dreams, 1900</cite></blockquote>
+      </div>
+      <div class="subpanel" id="freud-evidence" role="tabpanel" hidden>
+    <h2 class="part" id="depth-holds">What holds up</h2>
+    <div class="cards">
+      <section class="section"><h3>Supported</h3><span class="who">Psychodynamic therapy</span>
+        <p>Modern psychodynamic therapy works about as well as other tested therapies, and its benefits tend to last after it ends (Shedler, 2010).</p></section>
+      <section class="section"><h3>Supported</h3><span class="who">The unconscious</span>
+        <p>Much of the mind&rsquo;s work does go on outside awareness, though not in the form Freud described.</p></section>
+      <section class="section"><h3>Not supported</h3><span class="who">Specific theories</span>
+        <p>Many of his particular claims, such as the Oedipus complex and the stages, have not held up.</p></section>
+    </div>
+      </div>
     </section>
-    <section class="panel" id="depth-evidence" role="tabpanel" hidden>
-      <h2 class="part" id="depth-holds">What holds up</h2>
-      <div class="cards">
-        <section class="section"><h3>Supported</h3><span class="who">Psychodynamic therapy</span>
-          <p>Modern psychodynamic therapy works about as well as other tested therapies, and its benefits tend to last after it ends (Shedler, 2010).</p></section>
-        <section class="section"><h3>Supported</h3><span class="who">The unconscious</span>
-          <p>Much of the mind&rsquo;s work does go on outside awareness, though not in the form Freud described.</p></section>
-        <section class="section"><h3>Not supported</h3><span class="who">Specific theories</span>
-          <p>Many of Freud&rsquo;s particular claims, such as the Oedipus complex, have not held up. Archetypes are hard to test at all.</p></section>
+    <section class="panel" id="jung" role="tabpanel" hidden>
+      <div class="subtabs" role="tablist" aria-label="Jung">
+        <button type="button" role="tab" data-sub="jung-life" aria-controls="jung-life">Life</button>
+        <button type="button" role="tab" data-sub="jung-psyche" aria-controls="jung-psyche">Map</button>
+        <button type="button" role="tab" data-sub="jung-individuation" aria-controls="jung-individuation">Development</button>
+        <button type="button" role="tab" data-sub="jung-healing" aria-controls="jung-healing">Healing</button>
+        <button type="button" role="tab" data-sub="jung-evidence" aria-controls="jung-evidence">Evidence</button>
+      </div>
+      <div class="subpanel" id="jung-life" role="tabpanel">
+    <h2 class="part" id="jung-life-what">Carl Gustav Jung</h2>
+    <p class="part-lede">A Swiss psychiatrist who began as Freud’s heir and spent the rest of his life mapping the depths of the psyche through dreams, myths, religions, alchemy, astrology and the <em>I Ching</em>, looking for what they all have in common.</p>
+    <div class="people">
+      <section class="person"><span class="mono" aria-hidden="true">J</span><h3>C. G. Jung</h3><span class="when">1875–1961 · Kesswil, then Küsnacht, near Zurich</span>
+        <p>A pastor’s son who trained in medicine and worked at the Burghölzli asylum in Zurich. He founded analytical psychology, and treated the symbols of every culture as evidence about the human mind.</p></section>
+    </div>
+    <div class="cards">
+      <section class="section"><h3>Freud</h3><span class="who">1907–1913</span>
+        <p>They met in Vienna and talked for thirteen hours. Freud named him his successor; they broke over Jung’s <em>Symbols of Transformation</em>, which refused to reduce all energy of the psyche to sex.</p></section>
+      <section class="section"><h3>The Red Book</h3><span class="who">1913–1930</span>
+        <p>After the break, Jung let fantasies and visions rise and painted them in a great illuminated book. He called those years the source of all his later work. It was published only in 2009.</p></section>
+      <section class="section"><h3>Bollingen</h3><span class="who">From 1923</span>
+        <p>A stone tower he built with his own hands on the shore of Lake Zurich, without electricity, where he carved, cooked and wrote.</p></section>
+      <section class="section"><h3>The journeys</h3><span class="who">1920s–1938</span>
+        <p>To the Pueblo people of New Mexico, to Mount Elgon in Kenya, and to India, to see the psyche of other peoples at first hand.</p></section>
+      <section class="section"><h3>Late work</h3><span class="who">1944–1961</span>
+        <p>Alchemy, the God-image in <em>Answer to Job</em>, synchronicity with the physicist Wolfgang Pauli, and the memoir <em>Memories, Dreams, Reflections</em>, written with Aniela Jaffé.</p></section>
+    </div>
+    <blockquote class="zq"><p>My life has been the story of the unconscious realizing itself.</p><cite>Memories, Dreams, Reflections, Prologue</cite></blockquote>
+    <div class="people">
+      <section class="person"><span class="mono" aria-hidden="true">F</span><h3>Sigmund Freud</h3><span class="when">1856–1939 · Vienna, then London</span>
+        <p>Founder of psychoanalysis; the unconscious as the store of what is repressed.</p></section>
+      <section class="person"><span class="mono" aria-hidden="true">P</span><h3>Wolfgang Pauli</h3><span class="when">1900–1958 · Vienna, then Zurich</span>
+        <p>Nobel physicist and Jung’s patient, then collaborator: together they asked whether mind and matter are two sides of one reality.</p></section>
+      <section class="person"><span class="mono" aria-hidden="true">V</span><h3>Marie-Louise von Franz</h3><span class="when">1915–1998 · Munich, then Küsnacht</span>
+        <p>His closest colleague, who carried on his work on fairy tales, alchemy and number.</p></section>
+    </div>
+      </div>
+      <div class="subpanel" id="jung-psyche" role="tabpanel" hidden>
+    <h2 class="part" id="jung-psyche-what">The psyche</h2>
+    <p class="part-lede">Freud found a personal unconscious of forgotten and repressed things. Jung found beneath it another layer, shared by all people: the collective unconscious, whose patterns he called archetypes.</p>
+    <figure class="qfig wfig">
+      <svg viewBox="-280 -345 760 615" role="img" aria-labelledby="aga-t">
+        <title id="aga-t">Jung’s map of the psyche as a circle. At the top, consciousness, with the ego at its center, and above it the persona, the mask turned to the world. Below, the personal unconscious, with the shadow and the complexes. Deepest and widest, the collective unconscious, home of the archetypes. The Self is both the center and the whole circle.</title>
+        <circle class="psy" cx="0" cy="0" r="230"/>
+        <path class="pz2" d="M-230,0 A230,230 0 0 0 230,0 L230,0 z"/>
+        <path class="pz1" d="M-196,-120 A230,230 0 0 1 196,-120 L196,-120 z"/><path class="pz0" d="M-120,-196 A230,230 0 0 1 120,-196 z"/>
+        <path class="persona" d="M-140,-250 Q0,-300 140,-250"/><text class="nm big" x="0" y="-318">Persona</text><text class="sb" x="0" y="-300">the mask turned to the world</text>
+        <circle class="dot" cx="0" cy="-206" r="7"/><text class="nm" x="0" y="-176">Ego</text><text class="sb" x="0" y="-160">center of consciousness</text>
+        <text class="gl" x="0" y="-60">personal unconscious</text><text class="sb" x="0" y="-38">the shadow · complexes · the forgotten and repressed</text>
+        <text class="gl" x="0" y="92">collective unconscious</text><text class="sb" x="0" y="116">the archetypes: anima and animus, the mother,</text><text class="sb" x="0" y="134">the wise old man, the child, the trickster, the hero</text>
+        <circle class="self" cx="0" cy="18" r="16"/><text class="nm st" x="26" y="24">Self</text>
+        <path class="lead" d="M232,40 L300,40"/><text class="sb st" x="306" y="36">the Self: the center</text><text class="sb st" x="306" y="52">and the whole circle</text>
+        <path class="lead" d="M150,-176 L250,-176"/><text class="sb st" x="256" y="-172">consciousness</text>
+      </svg>
+    </figure>
+    <div class="cards">
+      <section class="section"><h3>The ego</h3><span class="who">Who I think I am</span>
+        <p>The center of consciousness: a small island in a large sea.</p></section>
+      <section class="section"><h3>The persona</h3><span class="who">The mask</span>
+        <p>The face we show the world, made for fitting in. Useful, until we mistake it for ourselves.</p></section>
+      <section class="section"><h3>The shadow</h3><span class="who">What I would rather not be</span>
+        <p>Everything in us we have disowned, good as well as bad. We meet it first in others, as what most annoys us.</p></section>
+      <section class="section"><h3>Anima and animus</h3><span class="who">The inner other</span>
+        <p>The image of the other sex within: a bridge to the unconscious, seen first in whom we fall for.</p></section>
+      <section class="section"><h3>The Self</h3><span class="who">The whole</span>
+        <p>The center and circumference of the psyche at once, the archetype of wholeness, which Jung found pictured in mandalas and in images of God.</p></section>
+    </div>
+    <blockquote class="zq"><p>The shadow is everything a person would rather not be.</p><cite>After Jung, The Psychology of the Transference, 1946</cite></blockquote>
+    <h2 class="part" id="jung-archetypes">Archetypes</h2>
+    <p class="part-lede">Not images themselves, but inborn tendencies to form certain images, as birds are born to build nests. They show up in dreams, myths and religions of every place and time.</p>
+    <div class="scroll"><table>
+      <thead><tr><th>Archetype</th><th>Where it appears</th></tr></thead>
+      <tbody>
+        <tr><td>The Great Mother</td><td>Goddesses, the earth, the sea, the witch</td></tr>
+        <tr><td>The Wise Old Man</td><td>Prophets, magicians, the hermit of the tarot</td></tr>
+        <tr><td>The Child</td><td>The divine infant; new beginnings</td></tr>
+        <tr><td>The Hero</td><td>The quest, the dragon fight, the return</td></tr>
+        <tr><td>The Trickster</td><td>Hermes, Coyote, the fool</td></tr>
+        <tr><td>The Self</td><td>The mandala, the circle, the philosopher’s stone</td></tr>
+      </tbody></table></div>
+      </div>
+      <div class="subpanel" id="jung-individuation" role="tabpanel" hidden>
+    <h2 class="part" id="jung-individuation-what">Individuation</h2>
+    <p class="part-lede">Becoming who one is: a lifelong work of bringing the unconscious into consciousness, until the ego serves the Self instead of standing in its place.</p>
+    <div class="cards">
+      <section class="section"><h3>Meeting the shadow</h3><span class="who">The first task</span>
+        <p>Owning what we projected onto others.</p></section>
+      <section class="section"><h3>Meeting anima or animus</h3><span class="who">The second</span>
+        <p>Taking back the inner image from the people who carried it.</p></section>
+      <section class="section"><h3>The Self</h3><span class="who">The goal</span>
+        <p>Not perfection, but wholeness: the opposites held together.</p></section>
+    </div>
+    <blockquote class="zq"><p>Who looks outside dreams; who looks inside awakes.</p><cite>Jung, letter to Fanny Bowditch, 22 October 1916</cite></blockquote>
+
+    <div id="jung-types">
+
+    <h2 class="part" id="jung-types-what">Psychological types</h2>
+    <p class="part-lede">In <em>Psychological Types</em> (1921) Jung sorted people by where their energy flows and how they meet the world.</p>
+    <div class="cards">
+      <section class="section"><h3>Introversion</h3><span class="who">Energy inward</span>
+        <p>Turns first to the inner world of thoughts and images.</p></section>
+      <section class="section"><h3>Extraversion</h3><span class="who">Energy outward</span>
+        <p>Turns first to people and things.</p></section>
+    </div>
+    <h2 class="part" id="jung-functions">The four functions</h2>
+    <p class="part-lede">Two ways of perceiving and two of judging. One leads; its opposite lags behind, half wild, and often carries the shadow.</p>
+    <figure class="qfig wfig">
+      <svg viewBox="-420 -250 840 520" role="img" aria-labelledby="agb-t">
+        <title id="agb-t">Jung’s four functions on two axes. Up and down, the judging pair: thinking, which says what a thing is, and feeling, which says what it is worth. Across, the perceiving pair: sensation, which says that it is, and intuition, which sees where it is going. One function leads and its opposite lags. Each can be turned inward, introverted, or outward, extraverted.</title>
+        <path class="axis" d="M0.0,-190.0 L0.0,190.0"/><path class="axis" d="M-260.0,0.0 L260.0,0.0"/><circle class="ring2" cx="0" cy="0" r="150"/>
+        <text class="nm big" x="0" y="-210">Thinking</text><text class="sb" x="0" y="-190">what it is, by logic</text>
+        <text class="nm big" x="0" y="232">Feeling</text><text class="sb" x="0" y="252">what it is worth</text>
+        <text class="nm big en" x="-280" y="6">Sensation</text><text class="sb en" x="-280" y="26">that it is</text>
+        <text class="nm big st" x="280" y="6">Intuition</text><text class="sb st" x="280" y="26">where it is going</text>
+        <text class="sb it" x="64" y="-100">judging</text><text class="sb it" x="64" y="112">judging</text><text class="sb it" x="-205" y="-12">perceiving</text><text class="sb it" x="205" y="-12">perceiving</text>
+        <text class="gl" x="0" y="-6">introvert</text>
+        <text class="gl" x="0" y="22">or extravert</text>
+      </svg>
+    </figure>
+    <p class="part-lede after">Later, Katharine Briggs and her daughter Isabel Briggs Myers built a questionnaire on Jung’s types: the Myers–Briggs Type Indicator, first published in 1962.</p>
+
+    </div>
+      </div>
+      <div class="subpanel" id="jung-healing" role="tabpanel" hidden>
+    <h2 class="part" id="jung-methods">The methods</h2>
+    <div class="cards">
+      <section class="section"><h3>Dreams</h3><span class="who">The unconscious speaking</span>
+        <p>Dreams compensate for one-sided waking life. Read them as a series, not one by one.</p></section>
+      <section class="section"><h3>Active imagination</h3><span class="who">Waking dreams</span>
+        <p>Letting an inner image move and speak while staying awake to it, then drawing, painting or writing it.</p></section>
+      <section class="section"><h3>Mandalas</h3><span class="who">Circles of the Self</span>
+        <p>In 1918 and 1919 he drew a small circular drawing each morning, and saw his inner state change in them. He came to see the mandala as the Self’s own picture.</p></section>
+      <section class="section"><h3>Alchemy</h3><span class="who">An old mirror</span>
+        <p>He read the alchemists’ work of turning lead to gold as a picture, projected into matter, of the soul’s own transformation. His study of <em>The Secret of the Golden Flower</em>, with Wilhelm, came first, in 1929.</p></section>
+    </div>
+    <blockquote class="zq"><p>Whoever looks outward, dreams; whoever looks inward, wakes.</p><cite>After Jung, letter to Fanny Bowditch, 1916</cite></blockquote>
+      </div>
+      <div class="subpanel" id="jung-evidence" role="tabpanel" hidden>
+    <h2 class="part" id="jung-holds">What holds up</h2>
+    <div class="cards">
+      <section class="section"><h3>Supported</h3><span class="who">Introversion and extraversion</span>
+        <p>His most lasting idea. It lives on as a trait in the Big Five, measured as a scale, not as two types.</p>
+        <a class="go" href="#traits">Traits &rarr;</a></section>
+      <section class="section"><h3>Weak</h3><span class="who">Type tests</span>
+        <p>Tests built on his types, like the Myers&ndash;Briggs, often give people a different type on retest, and most people fall in the middle.</p></section>
+      <section class="section"><h3>Hard to test</h3><span class="who">Archetypes</span>
+        <p>The collective unconscious and its archetypes are rich for reading myth and dreams, but hard to put to any test.</p></section>
+      <section class="section"><h3>Not supported</h3><span class="who">Synchronicity</span>
+        <p>Science explains meaningful coincidences by chance and by our habit of noticing what fits. Jung&rsquo;s own case is below.</p></section>
+    </div>
+
+    <div id="jung-synchronicity">
+
+    <h2 class="part" id="jung-synchronicity-what">Synchronicity</h2>
+    <p class="part-lede">A meaningful coincidence: an inner event and an outer one that match in meaning, with no cause linking them. Jung called it an acausal connecting principle.</p>
+    <div class="cards">
+      <section class="section"><h3>The scarab</h3><span class="who">Zurich, 1920s</span>
+        <p>A patient was telling him a dream of a golden scarab when a beetle tapped at the window. He caught it, a rose chafer, the nearest thing to a scarab in Switzerland, and handed it to her. Her stuck analysis began to move.</p></section>
+      <section class="section"><h3>With Pauli</h3><span class="who">1952</span>
+        <p>His essay on synchronicity was published with Pauli’s on Kepler, in one volume: a psychologist and a physicist, asking how mind and matter meet.</p></section>
+    </div>
+    <h2 class="part" id="jung-iching">Jung and the I Ching</h2>
+    <p class="part-lede">He used the <em>I Ching</em> for thirty years and saw in it synchronicity at work: the moment’s fall of coins matching the moment’s situation.</p>
+    <blockquote class="zq"><p>Asked what it thought of being brought to the West, the book answered with the Caldron, a vessel holding nourishment for others.</p><cite>After Jung’s foreword to the Wilhelm–Baynes I Ching, 1949: hexagram 50, changing to 35, Progress</cite></blockquote>
+    <p class="part-lede after">See <a href="symbolism.html#iching">the I Ching</a> on Symbolism.</p>
+    <h2 class="part" id="jung-astrology">Jung and astrology</h2>
+    <p class="part-lede">He drew up horoscopes of patients and, for the synchronicity essay, compared the charts of hundreds of married couples. The results matched what the researchers hoped for, and he read that as synchronicity rather than proof that the planets cause anything.</p>
+    <p class="part-lede after">See <a href="astrology.html">Astrology</a>, and your own chart in <a href="mapping-the-mind.html">Mapping the Mind</a>.</p>
+
+    </div>
       </div>
     </section>
   </section>
@@ -257,6 +677,10 @@
         <span>The five-factor model.</span></li>
       <li><a href="https://www.gutenberg.org/ebooks/45109" target="_blank" rel="noopener">The Enchiridion</a>
         <span>Epictetus, tr. Thomas Wentworth Higginson, section 5.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Carl_Jung" target="_blank" rel="noopener">Carl Jung</a>
+      <span>His life and work.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/The_Red_Book_(Jung)" target="_blank" rel="noopener">The Red Book</a>
+      <span>Liber Novus.</span></li>
     </ul>
   </section>
 </main>

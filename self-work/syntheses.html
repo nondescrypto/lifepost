@@ -223,12 +223,11 @@
         <button type="button" role="tab" data-fw="gene-keys" aria-controls="gene-keys">Gene Keys</button>
       </div>
       <div class="fw-group" data-group="commentary" hidden>
-        <button type="button" role="tab" data-fw="perennial" aria-controls="perennial">Perennial Philosophy</button>
+        <button type="button" role="tab" data-fw="perennial" aria-controls="perennial">The Idea</button>
         <button type="button" role="tab" data-fw="leibniz" aria-controls="leibniz">Leibniz</button>
         <button type="button" role="tab" data-fw="blavatsky" aria-controls="blavatsky">Blavatsky</button>
         <button type="button" role="tab" data-fw="steiner" aria-controls="steiner">Steiner</button>
         <button type="button" role="tab" data-fw="gurdjieff" aria-controls="gurdjieff">Gurdjieff</button>
-        <button type="button" role="tab" data-fw="jung" aria-controls="jung">Jung</button>
         <button type="button" role="tab" data-fw="krishnamurti" aria-controls="krishnamurti">Krishnamurti</button>
       </div>
     </div>
@@ -618,13 +617,13 @@
     <p class="fw-lede">The philosopher who found binary in the I Ching, pictured the world as mirrors, and looked for one philosophy running through all.</p>
     <div class="tabs" role="tablist" aria-label="Leibniz topics">
       <button type="button" role="tab" data-view="leibniz-life" aria-controls="leibniz-life">Life</button>
-      <button type="button" role="tab" data-view="leibniz-monads" aria-controls="leibniz-monads">Monads</button>
-      <button type="button" role="tab" data-view="leibniz-binary" aria-controls="leibniz-binary">Binary</button>
-      <button type="button" role="tab" data-view="leibniz-china" aria-controls="leibniz-china">China</button>
-      <button type="button" role="tab" data-view="leibniz-perennial" aria-controls="leibniz-perennial">One philosophy</button>
+      <button type="button" role="tab" data-view="leibniz-perennial" aria-controls="leibniz-perennial">Synthesis</button>
+      <button type="button" role="tab" data-view="leibniz-monads" aria-controls="leibniz-monads">Human Being</button>
+      <button type="button" role="tab" data-view="leibniz-binary" aria-controls="leibniz-binary">Cosmos &amp; Symbols</button>
+      <button type="button" role="tab" data-view="leibniz-opinions" aria-controls="leibniz-opinions">Opinions</button>
     </div>
 
-    <section class="panel" id="leibniz-life" role="tabpanel">
+        <section class="panel" id="leibniz-life" role="tabpanel">
     <h2 class="part" id="leibniz-life-what">Gottfried Wilhelm Leibniz</h2>
     <p class="part-lede">The last person, it is often said, who knew everything: lawyer, diplomat, mathematician, philosopher, engineer, historian and librarian, who wanted to reconcile every science and every faith in one system.</p>
     <div class="people">
@@ -641,7 +640,17 @@
       <section class="section"><h3>The end</h3><span class="who">1716</span>
         <p>He died in Hanover out of favor; only his secretary followed the coffin.</p></section>
     </div>
-</section>
+    </section>
+
+    <section class="panel" id="leibniz-perennial" role="tabpanel" hidden>
+    <h2 class="part" id="leibniz-perennial-what">A perennial philosophy</h2>
+    <p class="part-lede">Leibniz believed every school held part of the truth, and that gathering the parts would show one philosophy running through them all.</p>
+    <blockquote class="zq"><p>The truth is more widespread than people think; a kind of perennial philosophy runs through all the schools.</p><cite>After Leibniz, letter to Nicolas Remond, 1714</cite></blockquote>
+    <p class="part-lede after">The phrase passed to Aldous Huxley, whose <em>The Perennial Philosophy</em> (1945) gathered the mystics of every faith. See <a href="#perennial">Perennial Philosophy</a> in Syntheses.</p>
+    <h2 class="part" id="leibniz-characteristic">An alphabet of thought</h2>
+    <p class="part-lede">His lifelong dream: a universal language of symbols for every simple idea, and a calculus to combine them, so that arguments could be settled like sums.</p>
+    <blockquote class="zq"><p>Let us calculate.</p><cite>Leibniz, on how disputes would be settled in his universal characteristic</cite></blockquote>
+    </section>
 
     <section class="panel" id="leibniz-monads" role="tabpanel" hidden>
     <h2 class="part" id="leibniz-monads-what">Monads</h2>
@@ -656,7 +665,7 @@
       <section class="section"><h3>The best of all possible worlds</h3><span class="who">Theodicy, 1710</span>
         <p>God, choosing among all possible worlds, chose the best: evil included, as the price of the greatest whole. Voltaire mocked the idea in <em>Candide</em>.</p></section>
     </div>
-</section>
+    </section>
 
     <section class="panel" id="leibniz-binary" role="tabpanel" hidden>
     <h2 class="part" id="leibniz-binary-what">Binary and the I Ching</h2>
@@ -693,9 +702,13 @@
         <p>A French Jesuit at the court of the Kangxi emperor, who taught him mathematics and believed the <em>I Ching</em> held traces of the oldest revelation.</p></section>
     </div>
     <p class="part-lede after">Every computer now runs on the arithmetic of 0 and 1. For the hexagrams themselves, see <a href="symbolism.html#iching-64">the sixty-four</a>.</p>
-</section>
+    </section>
 
-    <section class="panel" id="leibniz-china" role="tabpanel" hidden>
+    <section class="panel" id="leibniz-opinions" role="tabpanel" hidden>
+      <div class="subtabs" role="tablist" aria-label="Opinions">
+        <button type="button" role="tab" data-sub="leibniz-china" aria-controls="leibniz-china">China</button>
+      </div>
+      <div class="subpanel" id="leibniz-china" role="tabpanel">
     <h2 class="part" id="leibniz-china-what">China</h2>
     <p class="part-lede">Leibniz followed China more closely than almost anyone in Europe, through letters with the Jesuit missionaries.</p>
     <div class="cards">
@@ -706,17 +719,8 @@
       <section class="section"><h3>The rites</h3><span class="who">The controversy</span>
         <p>He sided with the Jesuits, who let Chinese converts keep honoring Confucius and their ancestors, against those in Rome who forbade it.</p></section>
     </div>
-</section>
-
-    <section class="panel" id="leibniz-perennial" role="tabpanel" hidden>
-    <h2 class="part" id="leibniz-perennial-what">A perennial philosophy</h2>
-    <p class="part-lede">Leibniz believed every school held part of the truth, and that gathering the parts would show one philosophy running through them all.</p>
-    <blockquote class="zq"><p>The truth is more widespread than people think; a kind of perennial philosophy runs through all the schools.</p><cite>After Leibniz, letter to Nicolas Remond, 1714</cite></blockquote>
-    <p class="part-lede after">The phrase passed to Aldous Huxley, whose <em>The Perennial Philosophy</em> (1945) gathered the mystics of every faith. See <a href="#perennial">Perennial Philosophy</a> in Syntheses.</p>
-    <h2 class="part" id="leibniz-characteristic">An alphabet of thought</h2>
-    <p class="part-lede">His lifelong dream: a universal language of symbols for every simple idea, and a calculus to combine them, so that arguments could be settled like sums.</p>
-    <blockquote class="zq"><p>Let us calculate.</p><cite>Leibniz, on how disputes would be settled in his universal characteristic</cite></blockquote>
-</section>
+      </div>
+    </section>
 
     <p class="credit">The passages are our own short renderings of Leibniz’s writings, cited by work and section. The drawings are original.</p>
   </section>
@@ -725,15 +729,15 @@
     <p class="fw-lede">Theosophy: one ancient wisdom behind every religion, gathered again from East and West.</p>
     <div class="tabs" role="tablist" aria-label="Blavatsky topics">
       <button type="button" role="tab" data-view="blavatsky-life" aria-controls="blavatsky-life">Life</button>
-      <button type="button" role="tab" data-view="blavatsky-synthesis" aria-controls="blavatsky-synthesis">The Synthesis</button>
-      <button type="button" role="tab" data-view="blavatsky-human" aria-controls="blavatsky-human">The Human Being</button>
-      <button type="button" role="tab" data-view="blavatsky-symbols" aria-controls="blavatsky-symbols">Astrology &amp; Symbols</button>
-      <button type="button" role="tab" data-view="blavatsky-path" aria-controls="blavatsky-path">The Path</button>
-      <button type="button" role="tab" data-view="blavatsky-food" aria-controls="blavatsky-food">Food</button>
-      <button type="button" role="tab" data-view="blavatsky-after" aria-controls="blavatsky-after">What It Became</button>
+      <button type="button" role="tab" data-view="blavatsky-synthesis" aria-controls="blavatsky-synthesis">Synthesis</button>
+      <button type="button" role="tab" data-view="blavatsky-human" aria-controls="blavatsky-human">Human Being</button>
+      <button type="button" role="tab" data-view="blavatsky-symbols" aria-controls="blavatsky-symbols">Cosmos &amp; Symbols</button>
+      <button type="button" role="tab" data-view="blavatsky-path" aria-controls="blavatsky-path">Practice</button>
+      <button type="button" role="tab" data-view="blavatsky-opinions" aria-controls="blavatsky-opinions">Opinions</button>
+      <button type="button" role="tab" data-view="blavatsky-after" aria-controls="blavatsky-after">Legacy</button>
     </div>
 
-    <section class="panel" id="blavatsky-life" role="tabpanel">
+        <section class="panel" id="blavatsky-life" role="tabpanel">
     <h2 class="part" id="blavatsky-life-what">Helena Petrovna Blavatsky</h2>
     <p class="part-lede">A Russian aristocrat who wandered the world for twenty years, then founded the movement that brought Hindu and Buddhist ideas into Western spirituality, and gave it much of its language: karma, reincarnation, masters, the astral.</p>
     <div class="people">
@@ -753,7 +757,7 @@
         <p>Critics showed that her books drew heavily, without credit, on other writers. Her influence, on the spread of Eastern ideas in the West and on the movements after her, is not in doubt.</p></section>
     </div>
     <blockquote class="zq"><p>There is no religion higher than truth.</p><cite>The motto of the Theosophical Society, from the Sanskrit satyat nasti paro dharmah</cite></blockquote>
-</section>
+    </section>
 
     <section class="panel" id="blavatsky-synthesis" role="tabpanel" hidden>
     <h2 class="part" id="blavatsky-synthesis-what">The Synthesis</h2>
@@ -787,7 +791,7 @@
       <section class="section"><h3>Hidden powers</h3><span class="who">The third</span>
         <p>The investigation of unexplained laws of nature and the powers latent in the human being.</p></section>
     </div>
-</section>
+    </section>
 
     <section class="panel" id="blavatsky-human" role="tabpanel" hidden>
     <h2 class="part" id="blavatsky-human-what">The Human Being</h2>
@@ -838,7 +842,7 @@
     </div>
     <div class="together"><h3>Mind is the hinge</h3>
       <p>The work, in this picture, is in manas. Turned toward kama it serves the personality; turned toward buddhi it joins the lasting self. Compare Gurdjieff&rsquo;s <a href="#gurdjieff-cabby">cabby</a>, waking up on the box.</p></div>
-</section>
+    </section>
 
     <section class="panel" id="blavatsky-symbols" role="tabpanel" hidden>
     <h2 class="part" id="blavatsky-symbols-what">Astrology &amp; Symbols</h2>
@@ -877,7 +881,7 @@
         <p>A later Theosophist whose <em>Esoteric Astrology</em> (1951) read the signs and planets as stages of the soul’s path.</p></section>
     </div>
     <p class="part-lede after">Much of today’s psychological astrology descends from them. See <a href="astrology.html">Astrology</a>.</p>
-</section>
+    </section>
 
     <section class="panel" id="blavatsky-path" role="tabpanel" hidden>
     <h2 class="part" id="blavatsky-path-what">The Path</h2>
@@ -891,9 +895,13 @@
       <section class="section"><h3>The Masters</h3><span class="who">Morya and Koot Hoomi</span>
         <p>Adepts said to guide humanity from hiding; their letters to A. P. Sinnett are still debated.</p></section>
     </div>
-</section>
+    </section>
 
-    <section class="panel" id="blavatsky-food" role="tabpanel" hidden>
+    <section class="panel" id="blavatsky-opinions" role="tabpanel" hidden>
+      <div class="subtabs" role="tablist" aria-label="Opinions">
+        <button type="button" role="tab" data-sub="blavatsky-food" aria-controls="blavatsky-food">Food</button>
+      </div>
+      <div class="subpanel" id="blavatsky-food" role="tabpanel">
     <h2 class="part" id="blavatsky-food-what">Food</h2>
     <p class="part-lede">In <em>The Key to Theosophy</em> (1889), Section XIII, Blavatsky answers questions on meat, drink and drugs. She urged a vegetarian diet on those who sought training in occultism, but made no rule of it for anyone else, and was not strictly vegetarian herself.</p>
     <blockquote class="zq"><p>Every kind of animal tissue, however you may cook it, still retains certain marked characteristics &hellip;</p><cite>Blavatsky, The Key to Theosophy, Section XIII</cite></blockquote>
@@ -907,7 +915,8 @@
       <section class="section"><h3>Worse than meat</h3><span class="who">Drink and drugs</span>
         <p>In the same section she ranks the dangers: alcohol does more harm than meat, and drugs more harm than alcohol.</p></section>
     </div>
-</section>
+      </div>
+    </section>
 
     <section class="panel" id="blavatsky-after" role="tabpanel" hidden>
     <h2 class="part" id="blavatsky-after-what">What It Became</h2>
@@ -965,7 +974,7 @@
       <section class="section"><h3>The critics</h3><span class="who">Guénon and others</span>
         <p>René Guénon called it a pseudo-religion (1921); scholars still argue over her sources, her Masters and her honesty.</p></section>
     </div>
-</section>
+    </section>
 
     <p class="credit">The passages are our own short renderings, cited by work and year; The Voice of the Silence is quoted as she wrote it. The drawings are original.</p>
   </section>
@@ -974,14 +983,14 @@
     <p class="fw-lede">Anthroposophy: a spiritual science joining Theosophy, Goethe and Christianity, which grew into schools, farms and medicine.</p>
     <div class="tabs" role="tablist" aria-label="Steiner topics">
       <button type="button" role="tab" data-view="steiner-life" aria-controls="steiner-life">Life</button>
-      <button type="button" role="tab" data-view="steiner-synthesis" aria-controls="steiner-synthesis">Anthroposophy</button>
-      <button type="button" role="tab" data-view="steiner-cosmos" aria-controls="steiner-cosmos">Cosmos &amp; Astrology</button>
-      <button type="button" role="tab" data-view="steiner-inner" aria-controls="steiner-inner">Inner Work</button>
-      <button type="button" role="tab" data-view="steiner-food" aria-controls="steiner-food">Food</button>
-      <button type="button" role="tab" data-view="steiner-after" aria-controls="steiner-after">What It Became</button>
+      <button type="button" role="tab" data-view="steiner-synthesis" aria-controls="steiner-synthesis">Synthesis</button>
+      <button type="button" role="tab" data-view="steiner-cosmos" aria-controls="steiner-cosmos">Cosmos &amp; Symbols</button>
+      <button type="button" role="tab" data-view="steiner-inner" aria-controls="steiner-inner">Practice</button>
+      <button type="button" role="tab" data-view="steiner-opinions" aria-controls="steiner-opinions">Opinions</button>
+      <button type="button" role="tab" data-view="steiner-after" aria-controls="steiner-after">Legacy</button>
     </div>
 
-    <section class="panel" id="steiner-life" role="tabpanel">
+        <section class="panel" id="steiner-life" role="tabpanel">
     <h2 class="part" id="steiner-life-what">Rudolf Steiner</h2>
     <p class="part-lede">An Austrian philosopher and Goethe scholar who joined the Theosophists, broke away, and built a spiritual science of his own: Anthroposophy. Its practical fruits are better known than its ideas: Waldorf schools, biodynamic farms, eurythmy.</p>
     <div class="people">
@@ -997,7 +1006,7 @@
         <p>He spoke on everything from bees to the Gospels, and wrote some thirty books.</p></section>
     </div>
     <blockquote class="zq"><p>Anthroposophy is a path of knowledge, to guide the spiritual in the human being to the spiritual in the universe.</p><cite>Steiner, Anthroposophical Leading Thoughts, 1924, the first</cite></blockquote>
-</section>
+    </section>
 
     <section class="panel" id="steiner-synthesis" role="tabpanel" hidden>
     <h2 class="part" id="steiner-synthesis-what">Anthroposophy</h2>
@@ -1040,7 +1049,7 @@
       <section class="section"><h3>Willing</h3><span class="who">Metabolism and limbs</span>
         <p>Digestion and movement: asleep, yet always doing.</p></section>
     </div>
-</section>
+    </section>
 
     <section class="panel" id="steiner-cosmos" role="tabpanel" hidden>
     <h2 class="part" id="steiner-cosmos-what">Cosmos &amp; Astrology</h2>
@@ -1100,7 +1109,7 @@
       <section class="section"><h3>Twelve Moods</h3><span class="who">1915</span>
         <p>A poem with one verse for each sign of the zodiac, spoken in eurythmy.</p></section>
     </div>
-</section>
+    </section>
 
     <section class="panel" id="steiner-inner" role="tabpanel" hidden>
     <h2 class="part" id="steiner-inner-what">Inner Work</h2>
@@ -1123,9 +1132,13 @@
         <p>Practice all five together.</p></section>
     </div>
     <blockquote class="zq"><p>To live in love of the deed, and let others live in understanding of their will: this is the basic maxim of free human beings.</p><cite>Steiner, The Philosophy of Freedom, 1894, chapter 9</cite></blockquote>
-</section>
+    </section>
 
-    <section class="panel" id="steiner-food" role="tabpanel" hidden>
+    <section class="panel" id="steiner-opinions" role="tabpanel" hidden>
+      <div class="subtabs" role="tablist" aria-label="Opinions">
+        <button type="button" role="tab" data-sub="steiner-food" aria-controls="steiner-food">Food</button>
+      </div>
+      <div class="subpanel" id="steiner-food" role="tabpanel">
     <h2 class="part" id="steiner-food-what">Food</h2>
     <p class="part-lede">Steiner was a vegetarian and did not drink, but he would not preach either. In a lecture on <em>Problems of Nutrition</em> (Munich, 8 January 1909) he looked at what each food asks of the body.</p>
     <blockquote class="zq"><p>We are not agitating in favor of particular tendencies, nor are we trying to be reformative.</p><cite>Steiner, Problems of Nutrition, 1909</cite></blockquote>
@@ -1137,7 +1150,8 @@
       <section class="section"><h3>Not a cure-all</h3><span class="who">Knowledge, not propaganda</span>
         <p>&ldquo;A person, of course, can adopt either diet as a panacea if he wishes to propagandize rather than to act out of knowledge.&rdquo;</p></section>
     </div>
-</section>
+      </div>
+    </section>
 
     <section class="panel" id="steiner-after" role="tabpanel" hidden>
     <h2 class="part" id="steiner-after-what">What It Became</h2>
@@ -1156,7 +1170,7 @@
       <section class="section"><h3>The criticism</h3><span class="who">Race and science</span>
         <p>Some of his lectures contain racial ideas now rightly rejected, and much of his science is not accepted. Anthroposophical bodies have formally distanced themselves from the racial passages.</p></section>
     </div>
-</section>
+    </section>
 
     <p class="credit">The passages are our own short renderings of Steiner’s writings, cited by work and year. The drawings are original.</p>
   </section>
@@ -1165,16 +1179,15 @@
     <p class="fw-lede">The Fourth Way: waking up in ordinary life, under the laws of three and seven.</p>
     <div class="tabs" role="tablist" aria-label="Gurdjieff topics">
       <button type="button" role="tab" data-view="gurdjieff-life" aria-controls="gurdjieff-life">Life</button>
-      <button type="button" role="tab" data-view="gurdjieff-way" aria-controls="gurdjieff-way">The Fourth Way</button>
-      <button type="button" role="tab" data-view="gurdjieff-laws" aria-controls="gurdjieff-laws">Laws &amp; Enneagram</button>
-      <button type="button" role="tab" data-view="gurdjieff-astro" aria-controls="gurdjieff-astro">Astrology</button>
-      <button type="button" role="tab" data-view="gurdjieff-cabby" aria-controls="gurdjieff-cabby">The Cabby</button>
+      <button type="button" role="tab" data-view="gurdjieff-way" aria-controls="gurdjieff-way">Synthesis</button>
+      <button type="button" role="tab" data-view="gurdjieff-cabby" aria-controls="gurdjieff-cabby">Human Being</button>
+      <button type="button" role="tab" data-view="gurdjieff-laws" aria-controls="gurdjieff-laws">Cosmos &amp; Symbols</button>
       <button type="button" role="tab" data-view="gurdjieff-practice" aria-controls="gurdjieff-practice">Practice</button>
-      <button type="button" role="tab" data-view="gurdjieff-food" aria-controls="gurdjieff-food">Food</button>
-      <button type="button" role="tab" data-view="gurdjieff-after" aria-controls="gurdjieff-after">What It Became</button>
+      <button type="button" role="tab" data-view="gurdjieff-opinions" aria-controls="gurdjieff-opinions">Opinions</button>
+      <button type="button" role="tab" data-view="gurdjieff-after" aria-controls="gurdjieff-after">Legacy</button>
     </div>
 
-    <section class="panel" id="gurdjieff-life" role="tabpanel">
+        <section class="panel" id="gurdjieff-life" role="tabpanel">
     <h2 class="part" id="gurdjieff-life-what">George Ivanovich Gurdjieff</h2>
     <p class="part-lede">A teacher from the Caucasus who said he had spent years searching the monasteries and brotherhoods of Central Asia for real knowledge, and brought back a teaching of awakening: the Fourth Way.</p>
     <div class="people">
@@ -1193,7 +1206,7 @@
       <section class="person"><span class="mono" aria-hidden="true">O</span><h3>P. D. Ouspensky</h3><span class="when">1878–1947 · Moscow, then London</span>
         <p>A Russian writer on the fourth dimension who studied with Gurdjieff from 1915, recorded his teaching in <em>In Search of the Miraculous</em> (1949), and later taught it on his own.</p></section>
     </div>
-</section>
+    </section>
 
     <section class="panel" id="gurdjieff-way" role="tabpanel" hidden>
     <h2 class="part" id="gurdjieff-way-what">The Fourth Way</h2>
@@ -1221,69 +1234,7 @@
         <p>Essence is what we are born with; personality is what we have acquired. The work feeds essence.</p></section>
     </div>
     <p class="part-lede after">Behind it lay a synthesis he never fully named: Eastern Christian monasticism, Sufi dances and teaching stories, Central Asian music, and his own cosmology.</p>
-</section>
-
-    <section class="panel" id="gurdjieff-laws" role="tabpanel" hidden>
-    <h2 class="part" id="gurdjieff-laws-what">Laws &amp; the Enneagram</h2>
-    <p class="part-lede">Two laws, he taught, govern everything that happens.</p>
-    <div class="cards">
-      <section class="section"><h3>The Law of Three</h3><span class="who">Three forces</span>
-        <p>Every event needs an active force, a passive force and a neutralizing one; we usually see only two.</p></section>
-      <section class="section"><h3>The Law of Seven</h3><span class="who">The octave</span>
-        <p>Every process unfolds like a musical scale, with two places where it slows and needs a shock from outside to go on.</p></section>
-    </div>
-    <h2 class="part" id="gurdjieff-ray">The Ray of Creation</h2>
-    <p class="part-lede">The Law of Seven written across the cosmos: an octave descending from the Absolute to the Moon.</p>
-    <figure class="qfig wfig wide">
-      <svg viewBox="60 0 840 520" role="img" aria-labelledby="agr-t">
-        <title id="agr-t">Gurdjieff’s Ray of Creation, an octave descending from the Absolute: do, the Absolute, under one law; si, all worlds, under three; la, all suns, six; sol, the Sun, twelve; fa, all planets, twenty-four; mi, the Earth, forty-eight; re, the Moon, ninety-six. Organic life on earth fills the interval between fa and mi, as a shock that lets the octave continue.</title>
-        <defs><marker id="gr-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
-        <circle class="node hi" cx="300" cy="40" r="26"/><text class="nm big dk" x="300" y="47">do</text>
-        <text class="nm big st" x="350" y="42">The Absolute</text><text class="sb st" x="350" y="60">under one law</text>
-        <circle class="node" cx="300" cy="104" r="26"/><text class="nm big" x="300" y="111">si</text>
-        <text class="nm big st" x="350" y="106">All worlds</text><text class="sb st" x="350" y="124">under three laws</text>
-        <path class="tick" d="M300.0,66.0 L300.0,78.0"/>
-        <circle class="node" cx="300" cy="168" r="26"/><text class="nm big" x="300" y="175">la</text>
-        <text class="nm big st" x="350" y="170">All suns</text><text class="sb st" x="350" y="188">under six laws</text>
-        <path class="tick" d="M300.0,130.0 L300.0,142.0"/>
-        <circle class="node" cx="300" cy="232" r="26"/><text class="nm big" x="300" y="239">sol</text>
-        <text class="nm big st" x="350" y="234">The Sun</text><text class="sb st" x="350" y="252">under twelve laws</text>
-        <path class="tick" d="M300.0,194.0 L300.0,206.0"/>
-        <circle class="node" cx="300" cy="296" r="26"/><text class="nm big" x="300" y="303">fa</text>
-        <text class="nm big st" x="350" y="298">All planets</text><text class="sb st" x="350" y="316">under twenty-four laws</text>
-        <path class="tick" d="M300.0,258.0 L300.0,270.0"/>
-        <circle class="node" cx="300" cy="400" r="26"/><text class="nm big" x="300" y="407">mi</text>
-        <text class="nm big st" x="350" y="402">The Earth</text><text class="sb st" x="350" y="420">under forty-eight laws</text>
-        <path class="tick" d="M300.0,322.0 L300.0,374.0"/>
-        <circle class="node" cx="300" cy="464" r="26"/><text class="nm big" x="300" y="471">re</text>
-        <text class="nm big st" x="350" y="466">The Moon</text><text class="sb st" x="350" y="484">under ninety-six laws</text>
-        <path class="tick" d="M300.0,426.0 L300.0,438.0"/>
-        <rect class="blk h3" x="190" y="326" width="380" height="40" rx="20"/><text class="nm" x="380" y="352">organic life on earth</text>
-        <text class="sb it en" x="170" y="350">the shock that fills</text><text class="sb it en" x="170" y="366">the interval fa–mi</text>
-        <path class="ar" marker-end="url(#gr-a)" d="M600,30 L600,464"/><text class="sb it st" x="612" y="250">the octave descends;</text><text class="sb it st" x="612" y="266">each step more mechanical</text>
-      </svg>
-    </figure>
-    <h2 class="part" id="gurdjieff-enneagram">The Enneagram</h2>
-    <p class="part-lede">The two laws joined in one figure: a circle, the triangle of the three forces, and the six-sided figure of the octave.</p>
-    <blockquote class="zq"><p>All knowledge can be put into the enneagram, and with its help it can be understood.</p><cite>Gurdjieff, in Ouspensky, In Search of the Miraculous</cite></blockquote>
-    <blockquote class="zq"><p>A man alone in the desert could trace the enneagram in the sand, and read in it the eternal laws of the universe.</p><cite>Gurdjieff, in Ouspensky, In Search of the Miraculous</cite></blockquote>
-    <p class="part-lede after">For the symbol, its laws and its octave in full, see <a href="symbolism.html#enneagram-symbol">the Enneagram</a> on Symbolism. The nine personality types were added later, by Oscar Ichazo and Claudio Naranjo, not by Gurdjieff.</p>
-</section>
-
-    <section class="panel" id="gurdjieff-astro" role="tabpanel" hidden>
-    <h2 class="part" id="gurdjieff-astro-what">Astrology</h2>
-    <p class="part-lede">Gurdjieff took planetary influence seriously, but not the way horoscopes do. For him the planets act on the whole mass of mechanical humanity, which is why people can be moved by them at all.</p>
-    <blockquote class="zq"><p>Two or three planets come too close to each other; a tension results, and people start killing one another for years, and think it is their own idea.</p><cite>Gurdjieff on war, in Ouspensky, In Search of the Miraculous</cite></blockquote>
-    <div class="cards">
-      <section class="section"><h3>Influence</h3><span class="who">On the asleep</span>
-        <p>The more mechanical a person is, the more they live under planetary influence. Waking up means coming under fewer laws.</p></section>
-      <section class="section"><h3>Food for the Moon</h3><span class="who">A strange cosmology</span>
-        <p>Everything living on the earth, he said, is food for the Moon: at death, its energy feeds the Moon’s growth.</p></section>
-      <section class="section"><h3>Organic life</h3><span class="who">A transmitter</span>
-        <p>Life on earth is a thin sensitive film that receives planetary influences and passes them on: the shock between all planets and the Earth.</p></section>
-    </div>
-    <p class="part-lede after">So his astrology is cosmic rather than personal. It says that we are moved, not what will happen to us; the work is to be moved less.</p>
-</section>
+    </section>
 
     <section class="panel" id="gurdjieff-cabby" role="tabpanel" hidden>
     <h2 class="part" id="gurdjieff-cabby-what">The Cabby</h2>
@@ -1353,7 +1304,69 @@
       <p>Here it will not be superfluous to point out that the Institute for the Harmonious Development of Man has among its fundamental tasks the aim, on the one hand, of educating in its pupils each of the independent personalities I spoke of, first separately and then in their reciprocal relationships, according to the needs of their subjective life in the future, and on the other hand, of begetting and fostering in each of its pupils what every bearer of the name of &ldquo;man without quotation marks&rdquo; should have&mdash;his own &ldquo;I.&rdquo;</p>
     </div>
       </section>
-</section>
+    </section>
+
+    <section class="panel" id="gurdjieff-laws" role="tabpanel" hidden>
+    <h2 class="part" id="gurdjieff-laws-what">Laws &amp; the Enneagram</h2>
+    <p class="part-lede">Two laws, he taught, govern everything that happens.</p>
+    <div class="cards">
+      <section class="section"><h3>The Law of Three</h3><span class="who">Three forces</span>
+        <p>Every event needs an active force, a passive force and a neutralizing one; we usually see only two.</p></section>
+      <section class="section"><h3>The Law of Seven</h3><span class="who">The octave</span>
+        <p>Every process unfolds like a musical scale, with two places where it slows and needs a shock from outside to go on.</p></section>
+    </div>
+    <h2 class="part" id="gurdjieff-ray">The Ray of Creation</h2>
+    <p class="part-lede">The Law of Seven written across the cosmos: an octave descending from the Absolute to the Moon.</p>
+    <figure class="qfig wfig wide">
+      <svg viewBox="60 0 840 520" role="img" aria-labelledby="agr-t">
+        <title id="agr-t">Gurdjieff’s Ray of Creation, an octave descending from the Absolute: do, the Absolute, under one law; si, all worlds, under three; la, all suns, six; sol, the Sun, twelve; fa, all planets, twenty-four; mi, the Earth, forty-eight; re, the Moon, ninety-six. Organic life on earth fills the interval between fa and mi, as a shock that lets the octave continue.</title>
+        <defs><marker id="gr-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
+        <circle class="node hi" cx="300" cy="40" r="26"/><text class="nm big dk" x="300" y="47">do</text>
+        <text class="nm big st" x="350" y="42">The Absolute</text><text class="sb st" x="350" y="60">under one law</text>
+        <circle class="node" cx="300" cy="104" r="26"/><text class="nm big" x="300" y="111">si</text>
+        <text class="nm big st" x="350" y="106">All worlds</text><text class="sb st" x="350" y="124">under three laws</text>
+        <path class="tick" d="M300.0,66.0 L300.0,78.0"/>
+        <circle class="node" cx="300" cy="168" r="26"/><text class="nm big" x="300" y="175">la</text>
+        <text class="nm big st" x="350" y="170">All suns</text><text class="sb st" x="350" y="188">under six laws</text>
+        <path class="tick" d="M300.0,130.0 L300.0,142.0"/>
+        <circle class="node" cx="300" cy="232" r="26"/><text class="nm big" x="300" y="239">sol</text>
+        <text class="nm big st" x="350" y="234">The Sun</text><text class="sb st" x="350" y="252">under twelve laws</text>
+        <path class="tick" d="M300.0,194.0 L300.0,206.0"/>
+        <circle class="node" cx="300" cy="296" r="26"/><text class="nm big" x="300" y="303">fa</text>
+        <text class="nm big st" x="350" y="298">All planets</text><text class="sb st" x="350" y="316">under twenty-four laws</text>
+        <path class="tick" d="M300.0,258.0 L300.0,270.0"/>
+        <circle class="node" cx="300" cy="400" r="26"/><text class="nm big" x="300" y="407">mi</text>
+        <text class="nm big st" x="350" y="402">The Earth</text><text class="sb st" x="350" y="420">under forty-eight laws</text>
+        <path class="tick" d="M300.0,322.0 L300.0,374.0"/>
+        <circle class="node" cx="300" cy="464" r="26"/><text class="nm big" x="300" y="471">re</text>
+        <text class="nm big st" x="350" y="466">The Moon</text><text class="sb st" x="350" y="484">under ninety-six laws</text>
+        <path class="tick" d="M300.0,426.0 L300.0,438.0"/>
+        <rect class="blk h3" x="190" y="326" width="380" height="40" rx="20"/><text class="nm" x="380" y="352">organic life on earth</text>
+        <text class="sb it en" x="170" y="350">the shock that fills</text><text class="sb it en" x="170" y="366">the interval fa–mi</text>
+        <path class="ar" marker-end="url(#gr-a)" d="M600,30 L600,464"/><text class="sb it st" x="612" y="250">the octave descends;</text><text class="sb it st" x="612" y="266">each step more mechanical</text>
+      </svg>
+    </figure>
+    <h2 class="part" id="gurdjieff-enneagram">The Enneagram</h2>
+    <p class="part-lede">The two laws joined in one figure: a circle, the triangle of the three forces, and the six-sided figure of the octave.</p>
+    <blockquote class="zq"><p>All knowledge can be put into the enneagram, and with its help it can be understood.</p><cite>Gurdjieff, in Ouspensky, In Search of the Miraculous</cite></blockquote>
+    <blockquote class="zq"><p>A man alone in the desert could trace the enneagram in the sand, and read in it the eternal laws of the universe.</p><cite>Gurdjieff, in Ouspensky, In Search of the Miraculous</cite></blockquote>
+    <p class="part-lede after">For the symbol, its laws and its octave in full, see <a href="symbolism.html#enneagram-symbol">the Enneagram</a> on Symbolism. The nine personality types were added later, by Oscar Ichazo and Claudio Naranjo, not by Gurdjieff.</p>
+
+    <div id="gurdjieff-astro">
+    <h2 class="part" id="gurdjieff-astro-what">Astrology</h2>
+    <p class="part-lede">Gurdjieff took planetary influence seriously, but not the way horoscopes do. For him the planets act on the whole mass of mechanical humanity, which is why people can be moved by them at all.</p>
+    <blockquote class="zq"><p>Two or three planets come too close to each other; a tension results, and people start killing one another for years, and think it is their own idea.</p><cite>Gurdjieff on war, in Ouspensky, In Search of the Miraculous</cite></blockquote>
+    <div class="cards">
+      <section class="section"><h3>Influence</h3><span class="who">On the asleep</span>
+        <p>The more mechanical a person is, the more they live under planetary influence. Waking up means coming under fewer laws.</p></section>
+      <section class="section"><h3>Food for the Moon</h3><span class="who">A strange cosmology</span>
+        <p>Everything living on the earth, he said, is food for the Moon: at death, its energy feeds the Moon’s growth.</p></section>
+      <section class="section"><h3>Organic life</h3><span class="who">A transmitter</span>
+        <p>Life on earth is a thin sensitive film that receives planetary influences and passes them on: the shock between all planets and the Earth.</p></section>
+    </div>
+    <p class="part-lede after">So his astrology is cosmic rather than personal. It says that we are moved, not what will happen to us; the work is to be moved less.</p>
+    </div>
+    </section>
 
     <section class="panel" id="gurdjieff-practice" role="tabpanel" hidden>
     <h2 class="part" id="gurdjieff-practice-what">Practice</h2>
@@ -1374,9 +1387,13 @@
     <blockquote class="zq"><p>By teaching others you will learn yourself.</p><cite>Gurdjieff, aphorism, Views from the Real World</cite></blockquote>
     <blockquote class="zq"><p>Like what “it” does not like.</p><cite>Gurdjieff, aphorism, Views from the Real World</cite></blockquote>
     <blockquote class="zq"><p>The highest that a man can attain is to be able to do.</p><cite>Gurdjieff, aphorism, Views from the Real World</cite></blockquote>
-</section>
+    </section>
 
-    <section class="panel" id="gurdjieff-food" role="tabpanel" hidden>
+    <section class="panel" id="gurdjieff-opinions" role="tabpanel" hidden>
+      <div class="subtabs" role="tablist" aria-label="Opinions">
+        <button type="button" role="tab" data-sub="gurdjieff-food" aria-controls="gurdjieff-food">Food</button>
+      </div>
+      <div class="subpanel" id="gurdjieff-food" role="tabpanel">
     <h2 class="part" id="gurdjieff-foods">Three foods</h2>
     <p class="part-lede">The body as a factory that takes in three kinds of food.</p>
     <figure class="qfig wfig wide">
@@ -1407,7 +1424,8 @@
       <section class="section"><h3>Teaching stories</h3><span class="who">Told of him</span>
         <p>Later teachers, Osho among them, said he made vegetarian pupils eat meat and meat-eaters go without, to break the attachment either way. These stories are secondhand.</p></section>
     </div>
-</section>
+      </div>
+    </section>
 
     <section class="panel" id="gurdjieff-after" role="tabpanel" hidden>
     <h2 class="part" id="gurdjieff-after-what">What It Became</h2>
@@ -1424,183 +1442,25 @@
       <section class="section"><h3>Beelzebub’s Tales</h3><span class="who">1950</span>
         <p>His own great book: a cosmic epic of a being from another world explaining human folly, written so that it must be worked for.</p></section>
     </div>
-</section>
+    </section>
 
     <p class="credit">Most of Gurdjieff’s spoken teaching survives through Ouspensky’s record. The passages are our own short renderings, cited by source; the aphorisms are given as they are usually translated. The drawings are original.</p>
   </section>
 
-  <section class="fw" id="jung" role="tabpanel" hidden>
-    <p class="fw-lede">Analytical psychology: the collective unconscious, the archetypes, and synchronicity, read across myth, religion, alchemy and the oracles.</p>
-    <div class="tabs" role="tablist" aria-label="Jung topics">
-      <button type="button" role="tab" data-view="jung-life" aria-controls="jung-life">Life</button>
-      <button type="button" role="tab" data-view="jung-psyche" aria-controls="jung-psyche">The psyche</button>
-      <button type="button" role="tab" data-view="jung-types" aria-controls="jung-types">Types</button>
-      <button type="button" role="tab" data-view="jung-synchronicity" aria-controls="jung-synchronicity">Synchronicity</button>
-      <button type="button" role="tab" data-view="jung-individuation" aria-controls="jung-individuation">Individuation</button>
-    </div>
-
-    <section class="panel" id="jung-life" role="tabpanel">
-    <h2 class="part" id="jung-life-what">Carl Gustav Jung</h2>
-    <p class="part-lede">A Swiss psychiatrist who began as Freud’s heir and spent the rest of his life mapping the depths of the psyche through dreams, myths, religions, alchemy, astrology and the <em>I Ching</em>, looking for what they all have in common.</p>
-    <div class="people">
-      <section class="person"><span class="mono" aria-hidden="true">J</span><h3>C. G. Jung</h3><span class="when">1875–1961 · Kesswil, then Küsnacht, near Zurich</span>
-        <p>A pastor’s son who trained in medicine and worked at the Burghölzli asylum in Zurich. He founded analytical psychology, and treated the symbols of every culture as evidence about the human mind.</p></section>
-    </div>
-    <div class="cards">
-      <section class="section"><h3>Freud</h3><span class="who">1907–1913</span>
-        <p>They met in Vienna and talked for thirteen hours. Freud named him his successor; they broke over Jung’s <em>Symbols of Transformation</em>, which refused to reduce all energy of the psyche to sex.</p></section>
-      <section class="section"><h3>The Red Book</h3><span class="who">1913–1930</span>
-        <p>After the break, Jung let fantasies and visions rise and painted them in a great illuminated book. He called those years the source of all his later work. It was published only in 2009.</p></section>
-      <section class="section"><h3>Bollingen</h3><span class="who">From 1923</span>
-        <p>A stone tower he built with his own hands on the shore of Lake Zurich, without electricity, where he carved, cooked and wrote.</p></section>
-      <section class="section"><h3>The journeys</h3><span class="who">1920s–1938</span>
-        <p>To the Pueblo people of New Mexico, to Mount Elgon in Kenya, and to India, to see the psyche of other peoples at first hand.</p></section>
-      <section class="section"><h3>Late work</h3><span class="who">1944–1961</span>
-        <p>Alchemy, the God-image in <em>Answer to Job</em>, synchronicity with the physicist Wolfgang Pauli, and the memoir <em>Memories, Dreams, Reflections</em>, written with Aniela Jaffé.</p></section>
-    </div>
-    <blockquote class="zq"><p>My life has been the story of the unconscious realizing itself.</p><cite>Memories, Dreams, Reflections, Prologue</cite></blockquote>
-    <div class="people">
-      <section class="person"><span class="mono" aria-hidden="true">F</span><h3>Sigmund Freud</h3><span class="when">1856–1939 · Vienna, then London</span>
-        <p>Founder of psychoanalysis; the unconscious as the store of what is repressed.</p></section>
-      <section class="person"><span class="mono" aria-hidden="true">P</span><h3>Wolfgang Pauli</h3><span class="when">1900–1958 · Vienna, then Zurich</span>
-        <p>Nobel physicist and Jung’s patient, then collaborator: together they asked whether mind and matter are two sides of one reality.</p></section>
-      <section class="person"><span class="mono" aria-hidden="true">V</span><h3>Marie-Louise von Franz</h3><span class="when">1915–1998 · Munich, then Küsnacht</span>
-        <p>His closest colleague, who carried on his work on fairy tales, alchemy and number.</p></section>
-    </div>
-</section>
-
-    <section class="panel" id="jung-psyche" role="tabpanel" hidden>
-    <h2 class="part" id="jung-psyche-what">The psyche</h2>
-    <p class="part-lede">Freud found a personal unconscious of forgotten and repressed things. Jung found beneath it another layer, shared by all people: the collective unconscious, whose patterns he called archetypes.</p>
-    <figure class="qfig wfig">
-      <svg viewBox="-280 -345 760 615" role="img" aria-labelledby="aga-t">
-        <title id="aga-t">Jung’s map of the psyche as a circle. At the top, consciousness, with the ego at its center, and above it the persona, the mask turned to the world. Below, the personal unconscious, with the shadow and the complexes. Deepest and widest, the collective unconscious, home of the archetypes. The Self is both the center and the whole circle.</title>
-        <circle class="psy" cx="0" cy="0" r="230"/>
-        <path class="pz2" d="M-230,0 A230,230 0 0 0 230,0 L230,0 z"/>
-        <path class="pz1" d="M-196,-120 A230,230 0 0 1 196,-120 L196,-120 z"/><path class="pz0" d="M-120,-196 A230,230 0 0 1 120,-196 z"/>
-        <path class="persona" d="M-140,-250 Q0,-300 140,-250"/><text class="nm big" x="0" y="-318">Persona</text><text class="sb" x="0" y="-300">the mask turned to the world</text>
-        <circle class="dot" cx="0" cy="-206" r="7"/><text class="nm" x="0" y="-176">Ego</text><text class="sb" x="0" y="-160">center of consciousness</text>
-        <text class="gl" x="0" y="-60">personal unconscious</text><text class="sb" x="0" y="-38">the shadow · complexes · the forgotten and repressed</text>
-        <text class="gl" x="0" y="92">collective unconscious</text><text class="sb" x="0" y="116">the archetypes: anima and animus, the mother,</text><text class="sb" x="0" y="134">the wise old man, the child, the trickster, the hero</text>
-        <circle class="self" cx="0" cy="18" r="16"/><text class="nm st" x="26" y="24">Self</text>
-        <path class="lead" d="M232,40 L300,40"/><text class="sb st" x="306" y="36">the Self: the center</text><text class="sb st" x="306" y="52">and the whole circle</text>
-        <path class="lead" d="M150,-176 L250,-176"/><text class="sb st" x="256" y="-172">consciousness</text>
-      </svg>
-    </figure>
-    <div class="cards">
-      <section class="section"><h3>The ego</h3><span class="who">Who I think I am</span>
-        <p>The center of consciousness: a small island in a large sea.</p></section>
-      <section class="section"><h3>The persona</h3><span class="who">The mask</span>
-        <p>The face we show the world, made for fitting in. Useful, until we mistake it for ourselves.</p></section>
-      <section class="section"><h3>The shadow</h3><span class="who">What I would rather not be</span>
-        <p>Everything in us we have disowned, good as well as bad. We meet it first in others, as what most annoys us.</p></section>
-      <section class="section"><h3>Anima and animus</h3><span class="who">The inner other</span>
-        <p>The image of the other sex within: a bridge to the unconscious, seen first in whom we fall for.</p></section>
-      <section class="section"><h3>The Self</h3><span class="who">The whole</span>
-        <p>The center and circumference of the psyche at once, the archetype of wholeness, which Jung found pictured in mandalas and in images of God.</p></section>
-    </div>
-    <blockquote class="zq"><p>The shadow is everything a person would rather not be.</p><cite>After Jung, The Psychology of the Transference, 1946</cite></blockquote>
-    <h2 class="part" id="jung-archetypes">Archetypes</h2>
-    <p class="part-lede">Not images themselves, but inborn tendencies to form certain images, as birds are born to build nests. They show up in dreams, myths and religions of every place and time.</p>
-    <div class="scroll"><table>
-      <thead><tr><th>Archetype</th><th>Where it appears</th></tr></thead>
-      <tbody>
-        <tr><td>The Great Mother</td><td>Goddesses, the earth, the sea, the witch</td></tr>
-        <tr><td>The Wise Old Man</td><td>Prophets, magicians, the hermit of the tarot</td></tr>
-        <tr><td>The Child</td><td>The divine infant; new beginnings</td></tr>
-        <tr><td>The Hero</td><td>The quest, the dragon fight, the return</td></tr>
-        <tr><td>The Trickster</td><td>Hermes, Coyote, the fool</td></tr>
-        <tr><td>The Self</td><td>The mandala, the circle, the philosopher’s stone</td></tr>
-      </tbody></table></div>
-</section>
-
-    <section class="panel" id="jung-types" role="tabpanel" hidden>
-    <h2 class="part" id="jung-types-what">Psychological types</h2>
-    <p class="part-lede">In <em>Psychological Types</em> (1921) Jung sorted people by where their energy flows and how they meet the world.</p>
-    <div class="cards">
-      <section class="section"><h3>Introversion</h3><span class="who">Energy inward</span>
-        <p>Turns first to the inner world of thoughts and images.</p></section>
-      <section class="section"><h3>Extraversion</h3><span class="who">Energy outward</span>
-        <p>Turns first to people and things.</p></section>
-    </div>
-    <h2 class="part" id="jung-functions">The four functions</h2>
-    <p class="part-lede">Two ways of perceiving and two of judging. One leads; its opposite lags behind, half wild, and often carries the shadow.</p>
-    <figure class="qfig wfig">
-      <svg viewBox="-420 -250 840 520" role="img" aria-labelledby="agb-t">
-        <title id="agb-t">Jung’s four functions on two axes. Up and down, the judging pair: thinking, which says what a thing is, and feeling, which says what it is worth. Across, the perceiving pair: sensation, which says that it is, and intuition, which sees where it is going. One function leads and its opposite lags. Each can be turned inward, introverted, or outward, extraverted.</title>
-        <path class="axis" d="M0.0,-190.0 L0.0,190.0"/><path class="axis" d="M-260.0,0.0 L260.0,0.0"/><circle class="ring2" cx="0" cy="0" r="150"/>
-        <text class="nm big" x="0" y="-210">Thinking</text><text class="sb" x="0" y="-190">what it is, by logic</text>
-        <text class="nm big" x="0" y="232">Feeling</text><text class="sb" x="0" y="252">what it is worth</text>
-        <text class="nm big en" x="-280" y="6">Sensation</text><text class="sb en" x="-280" y="26">that it is</text>
-        <text class="nm big st" x="280" y="6">Intuition</text><text class="sb st" x="280" y="26">where it is going</text>
-        <text class="sb it" x="64" y="-100">judging</text><text class="sb it" x="64" y="112">judging</text><text class="sb it" x="-205" y="-12">perceiving</text><text class="sb it" x="205" y="-12">perceiving</text>
-        <text class="gl" x="0" y="-6">introvert</text>
-        <text class="gl" x="0" y="22">or extravert</text>
-      </svg>
-    </figure>
-    <p class="part-lede after">Later, Katharine Briggs and her daughter Isabel Briggs Myers built a questionnaire on Jung’s types: the Myers–Briggs Type Indicator, first published in 1962.</p>
-</section>
-
-    <section class="panel" id="jung-synchronicity" role="tabpanel" hidden>
-    <h2 class="part" id="jung-synchronicity-what">Synchronicity</h2>
-    <p class="part-lede">A meaningful coincidence: an inner event and an outer one that match in meaning, with no cause linking them. Jung called it an acausal connecting principle.</p>
-    <div class="cards">
-      <section class="section"><h3>The scarab</h3><span class="who">Zurich, 1920s</span>
-        <p>A patient was telling him a dream of a golden scarab when a beetle tapped at the window. He caught it, a rose chafer, the nearest thing to a scarab in Switzerland, and handed it to her. Her stuck analysis began to move.</p></section>
-      <section class="section"><h3>With Pauli</h3><span class="who">1952</span>
-        <p>His essay on synchronicity was published with Pauli’s on Kepler, in one volume: a psychologist and a physicist, asking how mind and matter meet.</p></section>
-    </div>
-    <h2 class="part" id="jung-iching">Jung and the I Ching</h2>
-    <p class="part-lede">He used the <em>I Ching</em> for thirty years and saw in it synchronicity at work: the moment’s fall of coins matching the moment’s situation.</p>
-    <blockquote class="zq"><p>Asked what it thought of being brought to the West, the book answered with the Caldron, a vessel holding nourishment for others.</p><cite>After Jung’s foreword to the Wilhelm–Baynes I Ching, 1949: hexagram 50, changing to 35, Progress</cite></blockquote>
-    <p class="part-lede after">See <a href="symbolism.html#iching">the I Ching</a> on Symbolism.</p>
-    <h2 class="part" id="jung-astrology">Jung and astrology</h2>
-    <p class="part-lede">He drew up horoscopes of patients and, for the synchronicity essay, compared the charts of hundreds of married couples. The results matched what the researchers hoped for, and he read that as synchronicity rather than proof that the planets cause anything.</p>
-    <p class="part-lede after">See <a href="astrology.html">Astrology</a>, and your own chart in <a href="mapping-the-mind.html">Mapping the Mind</a>.</p>
-</section>
-
-    <section class="panel" id="jung-individuation" role="tabpanel" hidden>
-    <h2 class="part" id="jung-individuation-what">Individuation</h2>
-    <p class="part-lede">Becoming who one is: a lifelong work of bringing the unconscious into consciousness, until the ego serves the Self instead of standing in its place.</p>
-    <div class="cards">
-      <section class="section"><h3>Meeting the shadow</h3><span class="who">The first task</span>
-        <p>Owning what we projected onto others.</p></section>
-      <section class="section"><h3>Meeting anima or animus</h3><span class="who">The second</span>
-        <p>Taking back the inner image from the people who carried it.</p></section>
-      <section class="section"><h3>The Self</h3><span class="who">The goal</span>
-        <p>Not perfection, but wholeness: the opposites held together.</p></section>
-    </div>
-    <blockquote class="zq"><p>Who looks outside dreams; who looks inside awakes.</p><cite>Jung, letter to Fanny Bowditch, 22 October 1916</cite></blockquote>
-    <h2 class="part" id="jung-methods">The methods</h2>
-    <div class="cards">
-      <section class="section"><h3>Dreams</h3><span class="who">The unconscious speaking</span>
-        <p>Dreams compensate for one-sided waking life. Read them as a series, not one by one.</p></section>
-      <section class="section"><h3>Active imagination</h3><span class="who">Waking dreams</span>
-        <p>Letting an inner image move and speak while staying awake to it, then drawing, painting or writing it.</p></section>
-      <section class="section"><h3>Mandalas</h3><span class="who">Circles of the Self</span>
-        <p>In 1918 and 1919 he drew a small circular drawing each morning, and saw his inner state change in them. He came to see the mandala as the Self’s own picture.</p></section>
-      <section class="section"><h3>Alchemy</h3><span class="who">An old mirror</span>
-        <p>He read the alchemists’ work of turning lead to gold as a picture, projected into matter, of the soul’s own transformation. His study of <em>The Secret of the Golden Flower</em>, with Wilhelm, came first, in 1929.</p></section>
-    </div>
-    <blockquote class="zq"><p>Whoever looks outward, dreams; whoever looks inward, wakes.</p><cite>After Jung, letter to Fanny Bowditch, 1916</cite></blockquote>
-</section>
-
-    <p class="credit">The passages are our own short renderings of Jung’s writings, cited by work. The drawings are original.</p>
-  </section>
+  
 
   <section class="fw" id="krishnamurti" role="tabpanel" hidden>
     <p class="fw-lede">A pathless land: the World Teacher who refused the role, and every system, method and authority.</p>
     <div class="tabs" role="tablist" aria-label="Krishnamurti topics">
       <button type="button" role="tab" data-view="krishnamurti-life" aria-controls="krishnamurti-life">Life</button>
-      <button type="button" role="tab" data-view="krishnamurti-feet" aria-controls="krishnamurti-feet">At the Feet of the Master</button>
-      <button type="button" role="tab" data-view="krishnamurti-break" aria-controls="krishnamurti-break">The Break</button>
-      <button type="button" role="tab" data-view="krishnamurti-views" aria-controls="krishnamurti-views">Astrology &amp; Symbols</button>
-      <button type="button" role="tab" data-view="krishnamurti-meditation" aria-controls="krishnamurti-meditation">Meditation</button>
-      <button type="button" role="tab" data-view="krishnamurti-food" aria-controls="krishnamurti-food">Food</button>
-      <button type="button" role="tab" data-view="krishnamurti-after" aria-controls="krishnamurti-after">What It Became</button>
+      <button type="button" role="tab" data-view="krishnamurti-feet" aria-controls="krishnamurti-feet">Synthesis</button>
+      <button type="button" role="tab" data-view="krishnamurti-views" aria-controls="krishnamurti-views">Cosmos &amp; Symbols</button>
+      <button type="button" role="tab" data-view="krishnamurti-meditation" aria-controls="krishnamurti-meditation">Practice</button>
+      <button type="button" role="tab" data-view="krishnamurti-opinions" aria-controls="krishnamurti-opinions">Opinions</button>
+      <button type="button" role="tab" data-view="krishnamurti-after" aria-controls="krishnamurti-after">Legacy</button>
     </div>
 
-    <section class="panel" id="krishnamurti-life" role="tabpanel">
+        <section class="panel" id="krishnamurti-life" role="tabpanel">
     <h2 class="part" id="krishnamurti-life-what">Jiddu Krishnamurti</h2>
     <p class="part-lede">Raised from boyhood by the Theosophists to be the World Teacher, he grew up, refused the role, and spent sixty years telling audiences that no teacher, method or tradition could free them.</p>
     <div class="people">
@@ -1617,7 +1477,23 @@
       <section class="section"><h3>Talking</h3><span class="who">1930–1986</span>
         <p>He spoke all over the world, held dialogues with the physicist David Bohm, and founded schools in India, England and California.</p></section>
     </div>
-</section>
+
+    <div id="krishnamurti-break">
+    <h2 class="part" id="krishnamurti-break-what">The Break</h2>
+    <p class="part-lede">In 1929, before thousands of members at Ommen in the Netherlands, he dissolved the Order built to follow him.</p>
+    <blockquote class="zq"><p>I maintain that Truth is a pathless land, and you cannot approach it by any path whatsoever, by any religion, by any sect.</p><cite>Krishnamurti, dissolving the Order of the Star, Ommen, 3 August 1929</cite></blockquote>
+    <blockquote class="zq"><p>I do not want followers, and I mean this.</p><cite>The same speech</cite></blockquote>
+    <p class="part-lede after">It was the end of his place in Theosophy, and the beginning of his own teaching: not a new synthesis but a refusal of every system, including the one that had raised him.</p>
+    <div class="cards">
+      <section class="section"><h3>No authority</h3><span class="who">Spiritual or otherwise</span>
+        <p>Not the guru, the priest, the book or the tradition. Following anyone makes you second-hand.</p></section>
+      <section class="section"><h3>Conditioning</h3><span class="who">The real bondage</span>
+        <p>We are shaped by culture, religion, nation and memory, and think through that shaping.</p></section>
+      <section class="section"><h3>You are the world</h3><span class="who">Not apart</span>
+        <p>The violence and fear out there are the same as in each of us; change starts there.</p></section>
+    </div>
+    </div>
+    </section>
 
     <section class="panel" id="krishnamurti-feet" role="tabpanel" hidden>
     <h2 class="part" id="krishnamurti-feet-what">At the Feet of the Master</h2>
@@ -1723,23 +1599,7 @@
       </div>
   
         </section>
-</section>
-
-    <section class="panel" id="krishnamurti-break" role="tabpanel" hidden>
-    <h2 class="part" id="krishnamurti-break-what">The Break</h2>
-    <p class="part-lede">In 1929, before thousands of members at Ommen in the Netherlands, he dissolved the Order built to follow him.</p>
-    <blockquote class="zq"><p>I maintain that Truth is a pathless land, and you cannot approach it by any path whatsoever, by any religion, by any sect.</p><cite>Krishnamurti, dissolving the Order of the Star, Ommen, 3 August 1929</cite></blockquote>
-    <blockquote class="zq"><p>I do not want followers, and I mean this.</p><cite>The same speech</cite></blockquote>
-    <p class="part-lede after">It was the end of his place in Theosophy, and the beginning of his own teaching: not a new synthesis but a refusal of every system, including the one that had raised him.</p>
-    <div class="cards">
-      <section class="section"><h3>No authority</h3><span class="who">Spiritual or otherwise</span>
-        <p>Not the guru, the priest, the book or the tradition. Following anyone makes you second-hand.</p></section>
-      <section class="section"><h3>Conditioning</h3><span class="who">The real bondage</span>
-        <p>We are shaped by culture, religion, nation and memory, and think through that shaping.</p></section>
-      <section class="section"><h3>You are the world</h3><span class="who">Not apart</span>
-        <p>The violence and fear out there are the same as in each of us; change starts there.</p></section>
-    </div>
-</section>
+    </section>
 
     <section class="panel" id="krishnamurti-views" role="tabpanel" hidden>
     <h2 class="part" id="krishnamurti-views-what">Astrology &amp; Symbols</h2>
@@ -1754,7 +1614,7 @@
     </div>
     <blockquote class="zq"><p>The word is not the thing; the description is not the described.</p><cite>A phrase that runs through his talks</cite></blockquote>
     <p class="part-lede after">He read no theology and no psychology, he said, and asked his listeners not to accept anything he said either.</p>
-</section>
+    </section>
 
     <section class="panel" id="krishnamurti-meditation" role="tabpanel" hidden>
     <h2 class="part" id="krishnamurti-meditation-what">Meditation</h2>
@@ -1770,9 +1630,13 @@
       <section class="section"><h3>The first step is the last step</h3><span class="who">No path</span>
         <p>Seeing truly, once, is complete in itself.</p></section>
     </div>
-</section>
+    </section>
 
-    <section class="panel" id="krishnamurti-food" role="tabpanel" hidden>
+    <section class="panel" id="krishnamurti-opinions" role="tabpanel" hidden>
+      <div class="subtabs" role="tablist" aria-label="Opinions">
+        <button type="button" role="tab" data-sub="krishnamurti-food" aria-controls="krishnamurti-food">Food</button>
+      </div>
+      <div class="subpanel" id="krishnamurti-food" role="tabpanel">
     <h2 class="part" id="krishnamurti-food-what">Food</h2>
     <p class="part-lede">Born into a strict Brahmin family, Krishnamurti never ate meat. The young Krishnamurti, writing for the Theosophists, condemned it; the older one turned the question back on the one who asked.</p>
     <blockquote class="zq"><p>Think of the awful slaughter produced by the superstition that animals should be sacrificed, and by the still more cruel superstition that man needs flesh for food.</p><cite>Alcyone, At the Feet of the Master, IV, 1911</cite></blockquote>
@@ -1787,7 +1651,8 @@
       <section class="section"><h3>What comes out</h3><span class="who">Not what goes in</span>
         <p>&ldquo;Surely, intelligence is the important thing &ndash; not what goes into your mouth, but what comes out of it.&rdquo; Settle the deeper question, he said, and whether to be vegetarian settles itself.</p></section>
     </div>
-</section>
+      </div>
+    </section>
 
     <section class="panel" id="krishnamurti-after" role="tabpanel" hidden>
     <h2 class="part" id="krishnamurti-after-what">What It Became</h2>
@@ -1803,7 +1668,7 @@
         <p>Wrote the foreword to his <em>The First and Last Freedom</em> (1954). See <a href="#perennial">Perennial Philosophy</a> in Syntheses.</p></section>
     </div>
     <p class="part-lede after">For the book of his youth, see <a href="#krishnamurti-feet">At the Feet of the Master</a>.</p>
-</section>
+    </section>
 
     <p class="credit">The passages are our own short renderings, cited by talk or work and year.</p>
   </section>
@@ -1974,16 +1839,12 @@
     <h2 class="part">Sources</h2>
     <h3 class="sub">Jung</h3>
     <ul class="refs">
-    <li><a href="https://en.wikipedia.org/wiki/Carl_Jung" target="_blank" rel="noopener">Carl Jung</a>
-      <span>His life and work.</span></li>
     <li><a href="https://en.wikipedia.org/wiki/Collective_unconscious" target="_blank" rel="noopener">Collective unconscious</a>
       <span>And the archetypes.</span></li>
     <li><a href="https://en.wikipedia.org/wiki/Synchronicity" target="_blank" rel="noopener">Synchronicity</a>
       <span>The idea and its history.</span></li>
     <li><a href="https://en.wikipedia.org/wiki/Psychological_Types" target="_blank" rel="noopener">Psychological Types</a>
       <span>The four functions.</span></li>
-    <li><a href="https://en.wikipedia.org/wiki/The_Red_Book_(Jung)" target="_blank" rel="noopener">The Red Book</a>
-      <span>Liber Novus.</span></li>
 
       <li><a href="https://en.wikipedia.org/wiki/Perennial_philosophy" target="_blank" rel="noopener">Perennial philosophy</a>
           <span>History and criticism.</span></li>
@@ -2352,6 +2213,7 @@
   });
 })();
 </script>
+<script>/* Jung moved to Psychology: old links to his tabs go there */ if (/^#jung/.test(location.hash)) location.replace('psychology.html' + location.hash);</script>
 <script src="body/fw-tabs.js?v=5"></script>
 </body>
 </html>
