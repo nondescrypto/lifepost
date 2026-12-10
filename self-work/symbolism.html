@@ -1886,6 +1886,8 @@
 </script>
 <script src="enneagram/types.js?v=2"></script>
 <script src="enneagram/types-deep.js?v=2"></script>
+<link rel="stylesheet" href="enneagram/enneagram-view.css?v=1">
+<script src="enneagram/enneagram-view.js?v=5"></script>
 <script>
 (() => {
   const {TYPES, STRESS, GROWTH, CENTER_NAME, wings} = window.Enneagram;
@@ -2006,38 +2008,20 @@
     const t = TYPES[n], d = DEEP[n], g = d.path, [wa, wb] = wings(n), W = WORD[n];
     const head = `<header class="thead"><span class="n ${t.center}">${n}</span><div><h2>${t.name}</h2>
       <p class="meta">${CENTER_NAME[t.center]} · Wings ${n}w${wa} / ${n}w${wb} · ${g.vice} to ${g.virtue}</p></div></header>`;
-    document.getElementById('type-' + n + '-desc').innerHTML = head + `
-      <p class="part-lede">${t.text}</p>
-      <div class="tfacts"><div><b>Core fear</b><span>${t.fear}</span></div><div><b>Core desire</b><span>${t.desire}</span></div>
-        <div><b>Passion</b><span>${d.passion[0]}</span></div><div><b>Defense</b><span>${d.defense[0]}</span></div></div>
-      <div class="cq-lede">${q(d.intro)}</div>
-      ${cards([['Personality structure', '', q(d.structure)], ['The early coping strategy', '', q(d.roots)], ['Focus of attention', '', q(d.focus)]])}
-      ${cards2([['The passion: ' + d.passion[0], '', q(d.passion[1])], ['The defense mechanism', d.defense[0], q(d.defense[1])],
-        ['The cognitive mistake', d.fixation[0], q(d.fixation[1])], ['The trap', d.trap[0], q(d.trap[1])]])}
-      <h3 class="tsub">Key traits</h3>
-      ${cards(d.traits.map(([h, p]) => [h, '', q(p)]))}
-      <div class="together"><h3>The ${W} shadow</h3>${q(d.shadow)}</div>
-      <h3 class="tsub">The three kinds of ${W === 'Six' ? 'Sixes' : W + 's'}</h3>
-      ${cards(['sp', 'so', 'sx'].map(k => [`${INAME[k]} ${W}: &ldquo;${d.subtypes[k][0]}&rdquo;`, d.subtypes[k][1] ? 'Countertype' : '', q(d.subtypes[k][2])]))}
-      <h3 class="tsub">In Homer&rsquo;s <em>Odyssey</em></h3>
-      ${cards([[d.odyssey[0], '', q(d.odyssey[1])]])}
-      ${credit}`;
-    document.getElementById('type-' + n + '-growth').innerHTML = head + `
-      <div class="lines2">
-        <section class="line-card grow"><b>Growth</b><h3>Go to ${link(GROWTH[n])}</h3>
-          <span class="who">Chestnut&rsquo;s &ldquo;child&ndash;heart&rdquo; point, against the arrow: what to reclaim</span>${q(g.growth)}</section>
-        <section class="line-card strain"><b>Stress</b><h3>Go to ${link(STRESS[n])}</h3>
-          <span class="who">Chestnut&rsquo;s &ldquo;stress&ndash;growth&rdquo; point, along the arrow: the challenge ahead</span>${q(g.stress)}</section>
-      </div>
-      <p class="note-c">Under stress a ${W} falls into the low side of ${STRESS[n]}; Chestnut asks them to take on its high side consciously, so that the stress point becomes a second path of growth. See <a href="#personality-lines">Lines</a>.</p>
-      <h3 class="tsub">The three main patterns, and what to do</h3>
-      ${cards(g.patterns.map(([p, acts], i) => ['Pattern ' + (i + 1), p, `<ul class="todo">${acts.map(a => `<li>${a}</li>`).join('')}</ul>`]))}
-      <div class="tvirtue"><span>${g.vice}</span><i aria-hidden="true">&rarr;</i><span>${g.virtue}</span></div>
-      ${cards([['The vice', '', q(g.viceText)], ['The virtue', '', q(g.virtueText)]])}
-      <h3 class="tsub">Specific work for the three subtypes</h3>
-      ${cards(['sp', 'so', 'sx'].map(k => [`${INAME[k]} ${W}`, d.subtypes[k][0], q(g.subtypes[k])]))}
-      <p class="tgo"><a href="charting-pathways.html?view=enneagram&amp;e=${n}#chart">Take type ${n} to Charting Pathways</a></p>
-      ${credit}`;
+    // the same layout as the Enneagram view in Charting Pathways, with no wing or instinct chosen
+    const box = (h, sub, html, cls = '') => `<div class="tbl enn-box ${cls}"><h4>${h}</h4>${sub ? `<p class="enn-q">${sub}</p>` : ''}${html}</div>`;
+    const cq = x => `<p class="enn-cq">${x}</p>`;
+    const extra = `
+      <h3 class="enn-sub small">How the ${W} is built</h3>
+      <div class="tables three">${box('Personality structure', '', cq(d.structure))}${box('The early coping strategy', '', cq(d.roots))}${box('Focus of attention', '', cq(d.focus))}</div>
+      <h3 class="enn-sub small">Key traits</h3>
+      <div class="tables">${d.traits.map(([h, x]) => box(h, '', cq(x))).join('')}</div>
+      <div class="tables one">${box(`The ${W} shadow`, '', cq(d.shadow), 'wide')}</div>
+      <div class="tables one">${box(`In Homer&rsquo;s <em>Odyssey</em>: ${d.odyssey[0]}`, '', cq(d.odyssey[1]), 'wide')}</div>`;
+    window.EnneagramView.render(document.getElementById('type-' + n + '-desc'), {type: n, wing: null, instinct: null},
+      {page: 'desc', head, extra, foot: credit});
+    window.EnneagramView.render(document.getElementById('type-' + n + '-growth'), {type: n, wing: null, instinct: null},
+      {page: 'growth', head, foot: `<p class="tgo"><a href="charting-pathways.html?view=enneagram&amp;e=${n}#chart">Take type ${n} to Charting Pathways</a></p>`});
   }
 
   // the nine-paragraph finder: our own portraits, in the manner of Daniels and Price's Essential Enneagram

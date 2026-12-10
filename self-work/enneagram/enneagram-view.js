@@ -39,7 +39,10 @@
     return `<svg class="enn-sym" viewBox="0 0 240 240" role="img" aria-label="Type ${n} on the Enneagram, with its wings ${wings(n).join(' and ')}, growth toward ${GROWTH[n]} and stress toward ${STRESS[n]}">${s}</svg>`;
   }
 
-  function render(el, r) {
+  // opts.page: 'desc' or 'growth' renders one half for a type page in Symbolism, with no chosen wing or
+  // instinct, no form hints and same-page links; opts.extra is added after the description tiers
+  function render(el, r, opts = {}) {
+    const page = opts.page, base = page ? '' : 'symbolism.html';
     if (!r) {
       el.innerHTML = `<div class="pending"><h3>Add your type</h3>
         <p class="dim">Choose your Enneagram type in the form above.</p>
@@ -47,7 +50,7 @@
       return;
     }
     const label = (r.instinct ? INSTINCTS[r.instinct] + ' ' : '') + r.type + (r.wing ? 'w' + r.wing : '');
-    const t = TYPES[r.type], link = k => `<a href="symbolism.html#type-${k}">${k} ${TYPES[k].name}</a>`;
+    const t = TYPES[r.type], link = k => `<a href="${base}#type-${k}">${k} ${TYPES[k].name}</a>`;
     const box = (title, sub, html, cls = '') => `<div class="tbl enn-box ${cls}"><h4>${title}</h4>${sub ? `<p class="enn-q">${sub}</p>` : ''}${html}</div>`;
     const gd = global.EnneagramDeep || {}, d = gd[r.type], g = d && d.path;
     const IN = {sp: 'Self-Preservation', so: 'Social', sx: 'Sexual'};
@@ -119,7 +122,7 @@
           <span class="enn-wnum" style="color:${COL[t.center]}">${n}</span></div>
         <div class="enn-wrow">${wingCard(left)}${wingCard(right)}</div>
       </div>
-      <p class="note">${r.wing ? '' : 'Choose a wing in the form to mark yours. '}The wing names are Riso and Hudson&rsquo;s; the notes on each are ours.</p>`;
+      <p class="note">${r.wing || page ? '' : 'Choose a wing in the form to mark yours. '}The wing names are Riso and Hudson&rsquo;s; the notes on each are ours.</p>`;
 
     // type description: passion on top, mistake and defence side by side, the trap beneath
     const descPart = !d ? '' : `
@@ -142,7 +145,7 @@
     const instPart = !d ? '' : `
       <h3 class="enn-sub">${r.instinct ? 'Your instinct' : 'The three instincts'}</h3>
       <p class="enn-text">${r.instinct ? `Alongside the type, one instinct tends to lead. Joined with the ${W[n]}&rsquo;s ${vice(n)}, it gives your subtype.`
-        : `Alongside the type, one of three instincts tends to lead, and each gives the ${W[n]}&rsquo;s ${vice(n)} a different shape. Choose an instinct in the form to mark yours.`}</p>
+        : `Alongside the type, one of three instincts tends to lead, and each gives the ${W[n]}&rsquo;s ${vice(n)} a different shape.${page ? '' : ' Choose an instinct in the form to mark yours.'}`}</p>
       ${(r.instinct ? [r.instinct] : ['sp', 'so', 'sx']).map(instCard).join('')}`;
 
     const linesPart = `
@@ -158,7 +161,7 @@
           q('The lines connecting points 1 - 4 - 2 - 8 - 5 - 7 - 1 likewise indicate psychodynamic relations and that each passion may be understood as grounded in the previous one.')
           + `<p>Read this way, the ${W[n]}&rsquo;s ${vice(n)} grows out of the ${W[GROWTH[n]]}&rsquo;s ${vice(GROWTH[n])}: the ${GROWTH[n]} is covertly present in the ${n}.</p>`)}
         ${box('Both lines as growth', 'Chestnut&rsquo;s Inner Flow', `<p>Chestnut treats the stress point as the next challenge, to be taken on consciously at its high side, and the growth point as the qualities set aside in childhood, to be reclaimed. Her words for this ${W[n]} follow below.</p>`)}</div>
-      <p class="note"><a href="symbolism.html#personality-lines">The lines, in Ichazo, Naranjo, Riso and Hudson, and Chestnut</a></p>`;
+      <p class="note"><a href="${base}#personality-lines">The lines, in Ichazo, Naranjo, Riso and Hudson, and Chestnut</a></p>`;
 
     const growthPart = !d ? '' : `
       <h3 class="enn-sub">Growth Path</h3>
@@ -175,7 +178,9 @@
         box(`${IN[k]} ${W[n]}`, '&ldquo;' + d.subtypes[k][0] + '&rdquo;', q(g.subtypes[k]), r.instinct ? 'wide' : '')).join('')}</div>
       <p class="note">The passages set off with a gold rule in the description, instinct and growth path are quoted from Beatrice Chestnut, <em>The Complete Enneagram</em> (2013).</p>`;
 
-    el.innerHTML = `<div class="enn-head"><b>${label}</b><h3>${t.name}</h3></div>
+    if (page === 'desc') { el.innerHTML = `<div class="enn-view">${opts.head || ''}<p class="enn-text">${t.text}</p>${heroPart}${descPart}${opts.extra || ''}${wingsPart}${instPart}${linesPart}${opts.foot || ''}</div>`; return; }
+    if (page === 'growth') { el.innerHTML = `<div class="enn-view">${opts.head || ''}${growthPart}${opts.foot || ''}</div>`; return; }
+    el.innerHTML = `<div class="enn-view"><div class="enn-head"><b>${label}</b><h3>${t.name}</h3></div>
       <p class="enn-text">${t.text}</p>
       ${heroPart}
       ${wingsPart}
@@ -183,7 +188,7 @@
       ${instPart}
       ${linesPart}
       ${growthPart}
-      <p class="note"><a href="symbolism.html#type-${n}">Type ${n} in full</a> · <a href="symbolism.html#enneagram-personality">The Enneagram of Personality</a></p>`;
+      <p class="note"><a href="symbolism.html#type-${n}">Type ${n} in full</a> · <a href="symbolism.html#enneagram-personality">The Enneagram of Personality</a></p></div>`;
   }
 
   global.EnneagramView = {parse, format, render, INSTINCTS};
