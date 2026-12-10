@@ -32,6 +32,15 @@
   .stack .closed{text-align:right;opacity:.7}
   .stack .top > div{font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;padding:10px 16px}
   .stack .top .name{font-family:var(--sans);font-size:.68rem;color:var(--paper)}
+  .bt td.alts{line-height:1.9;white-space:nowrap}
+  .bt td:first-child{white-space:nowrap;font-family:var(--serif);font-size:1rem}
+  .bt td:last-child{font-size:.85rem;opacity:.8}
+  .k{font-style:normal;font-family:var(--sans);font-size:.62rem;letter-spacing:.08em;text-transform:uppercase;border:1px solid currentColor;padding:0 5px;margin-left:3px;vertical-align:1px;white-space:nowrap;opacity:.9}
+  .k-o{color:#8fc07a}.k-s{color:#8193d0}.k-h{color:#c9b98a}.k-c{color:#d97b5a}.k-p{color:#a9a39a}
+  .bt-key{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;font-size:.82rem;opacity:.85;margin:18px 0 0}
+  .bt-key .k{margin:0 4px 0 0}
+  tr.grp th{text-align:left;font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);padding-top:18px}
+  @media (max-width:600px){.bt td:first-child{white-space:normal}}
   @media (max-width:600px){.stack .lay{grid-template-columns:1fr 1fr}.stack .name{grid-column:1/-1;border:0;border-bottom:1px solid var(--hair);padding:10px}.stack .closed{text-align:left}.stack .top .name{display:none}}
 </style>
 </head>
@@ -166,6 +175,7 @@
   <section class="fw" id="your-stack" role="tabpanel" hidden>
     <div class="tabs" role="tablist" aria-label="Your Stack">
       <button type="button" role="tab" data-view="stack" aria-controls="stack">Overview</button>
+      <button type="button" role="tab" data-view="big-tech" aria-controls="big-tech">Leaving Big Tech</button>
       <button type="button" role="tab" data-view="linux" aria-controls="linux">Linux</button>
       <button type="button" role="tab" data-view="phones" aria-controls="phones">Phones</button>
       <button type="button" role="tab" data-view="apps" aria-controls="apps">Everyday Apps</button>
@@ -185,6 +195,113 @@
       </div>
       <div class="together"><h3>Start at the top</h3>
         <p>Apps and services are the easiest to change and hold most of your data. The operating system is the big step. Firmware and hardware are the hardest, and the least open today.</p></div>
+    </section>
+    <section class="panel" id="big-tech" role="tabpanel" hidden>
+      <h2 class="part" id="bt-big">Leaving Big Tech</h2>
+      <p class="part-lede">Google, Microsoft and Apple each offer a whole world, joined together so that leaving one part pulls on the rest. Here is what can replace each part, one piece at a time.</p>
+      <ul class="jump"><li><a href="#bt-google">Google</a></li><li><a href="#bt-microsoft">Microsoft</a></li><li><a href="#bt-apple">Apple</a></li><li><a href="#bt-others">Meta, Amazon and others</a></li><li><a href="#bt-move">Moving out</a></li><li><a href="#bt-honest">An honest look</a></li></ul>
+      <p class="bt-key"><span><i class="k k-o">open</i> Open source</span><span><i class="k k-s">self-host</i> You can run it yourself</span><span><i class="k k-h">hosted</i> A service run by a company or group</span><span><i class="k k-c">closed</i> Closed source, but private by design</span><span><i class="k k-p">paid</i> Costs money, often with a free tier</span></p>
+      <h2 class="part" id="bt-google">Google</h2>
+      <p class="part-lede">Search, mail, files, maps and the phone itself. The most to move, and the most to gain.</p>
+      <div class="scroll"><table class="bt"><thead><tr><th>Theirs</th><th>Instead</th><th>Note</th></tr></thead><tbody>
+        <tr><td>Search</td><td class="alts">SearXNG <i class="k k-o" title="Open source">open</i> <i class="k k-s" title="You can run it yourself">self-host</i><br>DuckDuckGo <i class="k k-c" title="Closed source, but private by design">closed</i> <i class="k k-h" title="A service run by a company or group">hosted</i><br>Brave Search <i class="k k-c" title="Closed source, but private by design">closed</i> <i class="k k-h" title="A service run by a company or group">hosted</i><br>Mojeek <i class="k k-c" title="Closed source, but private by design">closed</i> <i class="k k-h" title="A service run by a company or group">hosted</i><br>Kagi <i class="k k-c" title="Closed source, but private by design">closed</i> <i class="k k-h" title="A service run by a company or group">hosted</i> <i class="k k-p" title="Costs money, often with a free tier">paid</i></td><td>Kagi and Mojeek are among the few with their own index; SearXNG gathers results from many engines</td></tr>
+        <tr><td>Chrome</td><td class="alts">Firefox <i class="k k-o" title="Open source">open</i><br>LibreWolf <i class="k k-o" title="Open source">open</i><br>Ungoogled Chromium <i class="k k-o" title="Open source">open</i></td><td>LibreWolf is Firefox with tracking and telemetry stripped out</td></tr>
+        <tr><td>Gmail</td><td class="alts">Proton Mail <i class="k k-o" title="Open source">open</i> <i class="k k-h" title="A service run by a company or group">hosted</i> <i class="k k-p" title="Costs money, often with a free tier">paid</i><br>Tuta <i class="k k-o" title="Open source">open</i> <i class="k k-h" title="A service run by a company or group">hosted</i> <i class="k k-p" title="Costs money, often with a free tier">paid</i><br>Posteo, mailbox.org <i class="k k-h" title="A service run by a company or group">hosted</i> <i class="k k-p" title="Costs money, often with a free tier">paid</i></td><td>Proton and Tuta encrypt mail at rest; their apps are open, their servers are theirs</td></tr>
+        <tr><td>Calendar, Contacts</td><td class="alts">Proton Calendar, Tuta <i class="k k-o" title="Open source">open</i> <i class="k k-h" title="A service run by a company or group">hosted</i> <i class="k k-p" title="Costs money, often with a free tier">paid</i><br>Nextcloud <i class="k k-o" title="Open source">open</i> <i class="k k-s" title="You can run it yourself">self-host</i><br>DAVx⁵ <i class="k k-o" title="Open source">open</i></td><td>DAVx⁵ syncs any open calendar to Android</td></tr>
+        <tr><td>Drive</td><td class="alts">Nextcloud <i class="k k-o" title="Open source">open</i> <i class="k k-s" title="You can run it yourself">self-host</i><br>Syncthing <i class="k k-o" title="Open source">open</i> <i class="k k-s" title="You can run it yourself">self-host</i><br>Proton Drive <i class="k k-o" title="Open source">open</i> <i class="k k-h" title="A service run by a company or group">hosted</i> <i class="k k-p" title="Costs money, often with a free tier">paid</i><br>Seafile <i class="k k-o" title="Open source">open</i> <i class="k k-s" title="You can run it yourself">self-host</i></td><td>Syncthing copies folders between your own devices, with no cloud at all</td></tr>
+        <tr><td>Docs, Sheets, Slides</td><td class="alts">CryptPad <i class="k k-o" title="Open source">open</i> <i class="k k-s" title="You can run it yourself">self-host</i> <i class="k k-h" title="A service run by a company or group">hosted</i><br>OnlyOffice, Collabora Online <i class="k k-o" title="Open source">open</i> <i class="k k-s" title="You can run it yourself">self-host</i><br>LibreOffice <i class="k k-o" title="Open source">open</i></td><td>CryptPad edits together in the browser, end-to-end encrypted</td></tr>
+        <tr><td>Forms</td><td class="alts">CryptPad Form <i class="k k-o" title="Open source">open</i> <i class="k k-s" title="You can run it yourself">self-host</i> <i class="k k-h" title="A service run by a company or group">hosted</i><br>LimeSurvey <i class="k k-o" title="Open source">open</i> <i class="k k-s" title="You can run it yourself">self-host</i></td><td></td></tr>
+        <tr><td>Photos</td><td class="alts">Immich <i class="k k-o" title="Open source">open</i> <i class="k k-s" title="You can run it yourself">self-host</i><br>Ente <i class="k k-o" title="Open source">open</i> <i class="k k-s" title="You can run it yourself">self-host</i> <i class="k k-h" title="A service run by a company or group">hosted</i> <i class="k k-p" title="Costs money, often with a free tier">paid</i></td><td>Immich is the closest match; Ente is encrypted and hosted, or run it yourself</td></tr>
+        <tr><td>Keep</td><td class="alts">Joplin <i class="k k-o" title="Open source">open</i> <i class="k k-s" title="You can run it yourself">self-host</i><br>Standard Notes <i class="k k-o" title="Open source">open</i> <i class="k k-h" title="A service run by a company or group">hosted</i> <i class="k k-p" title="Costs money, often with a free tier">paid</i><br>Logseq <i class="k k-o" title="Open source">open</i></td><td></td></tr>
+        <tr><td>Maps</td><td class="alts">Organic Maps, CoMaps <i class="k k-o" title="Open source">open</i><br>OsmAnd <i class="k k-o" title="Open source">open</i></td><td>All built on OpenStreetMap, and they work offline</td></tr>
+        <tr><td>YouTube</td><td class="alts">PeerTube <i class="k k-o" title="Open source">open</i> <i class="k k-s" title="You can run it yourself">self-host</i><br>NewPipe, FreeTube <i class="k k-o" title="Open source">open</i></td><td>NewPipe and FreeTube watch YouTube without an account or tracking</td></tr>
+        <tr><td>Meet</td><td class="alts">Jitsi Meet <i class="k k-o" title="Open source">open</i> <i class="k k-s" title="You can run it yourself">self-host</i> <i class="k k-h" title="A service run by a company or group">hosted</i><br>BigBlueButton <i class="k k-o" title="Open source">open</i> <i class="k k-s" title="You can run it yourself">self-host</i></td><td>Jitsi works in the browser with no sign-up</td></tr>
+        <tr><td>Translate</td><td class="alts">Firefox Translations <i class="k k-o" title="Open source">open</i><br>LibreTranslate <i class="k k-o" title="Open source">open</i> <i class="k k-s" title="You can run it yourself">self-host</i></td><td>Firefox translates on your own machine; nothing is sent away</td></tr>
+        <tr><td>Gemini, Assistant</td><td class="alts">Ollama, Jan, llama.cpp <i class="k k-o" title="Open source">open</i></td><td>Open-weight models run on your own computer. See <a href="ai.html">Artificial intelligence</a></td></tr>
+        <tr><td>Android, Play Store</td><td class="alts">GrapheneOS, LineageOS, /e/OS <i class="k k-o" title="Open source">open</i><br>F-Droid, Accrescent <i class="k k-o" title="Open source">open</i></td><td>See <a href="#phones">Phones</a></td></tr>
+        <tr><td>Gboard</td><td class="alts">HeliBoard <i class="k k-o" title="Open source">open</i></td><td>An open keyboard that never goes online</td></tr>
+        <tr><td>Authenticator</td><td class="alts">Aegis <i class="k k-o" title="Open source">open</i><br>Ente Auth <i class="k k-o" title="Open source">open</i></td><td>Back up the codes; losing the phone should not lock you out</td></tr>
+        <tr><td>Analytics</td><td class="alts">Plausible, Umami, Matomo <i class="k k-o" title="Open source">open</i> <i class="k k-s" title="You can run it yourself">self-host</i> <i class="k k-h" title="A service run by a company or group">hosted</i></td><td>For your own website: counts visits without following people</td></tr>
+        <tr><td>Public DNS (8.8.8.8)</td><td class="alts">Quad9 <i class="k k-h" title="A service run by a company or group">hosted</i><br>Pi-hole, AdGuard Home <i class="k k-o" title="Open source">open</i> <i class="k k-s" title="You can run it yourself">self-host</i></td><td>Quad9 is a Swiss non-profit; Pi-hole also blocks ads for the whole house</td></tr>
+        <tr><td>Nest, Google Home</td><td class="alts">Home Assistant <i class="k k-o" title="Open source">open</i> <i class="k k-s" title="You can run it yourself">self-host</i></td><td>Runs at home, works when the internet is down</td></tr>
+      </tbody></table></div>
+      <h2 class="part" id="bt-microsoft">Microsoft</h2>
+      <p class="part-lede">The desktop and the office. The work tools are the hard part, since others send you their files.</p>
+      <div class="scroll"><table class="bt"><thead><tr><th>Theirs</th><th>Instead</th><th>Note</th></tr></thead><tbody>
+        <tr><td>Windows</td><td class="alts">Linux Mint, Fedora, Ubuntu <i class="k k-o" title="Open source">open</i></td><td>See <a href="#linux">Linux</a></td></tr>
+        <tr><td>Office, Microsoft 365</td><td class="alts">LibreOffice <i class="k k-o" title="Open source">open</i><br>OnlyOffice, Collabora Online <i class="k k-o" title="Open source">open</i> <i class="k k-s" title="You can run it yourself">self-host</i><br>CryptPad <i class="k k-o" title="Open source">open</i> <i class="k k-s" title="You can run it yourself">self-host</i> <i class="k k-h" title="A service run by a company or group">hosted</i></td><td>Opens and saves Word, Excel and PowerPoint files; complex macros may not carry over</td></tr>
+        <tr><td>Outlook</td><td class="alts">Thunderbird <i class="k k-o" title="Open source">open</i><br>Proton Mail, Tuta <i class="k k-o" title="Open source">open</i> <i class="k k-h" title="A service run by a company or group">hosted</i> <i class="k k-p" title="Costs money, often with a free tier">paid</i></td><td>Thunderbird handles mail, calendar and contacts together</td></tr>
+        <tr><td>OneDrive</td><td class="alts">Nextcloud <i class="k k-o" title="Open source">open</i> <i class="k k-s" title="You can run it yourself">self-host</i><br>Syncthing <i class="k k-o" title="Open source">open</i> <i class="k k-s" title="You can run it yourself">self-host</i><br>Proton Drive <i class="k k-o" title="Open source">open</i> <i class="k k-h" title="A service run by a company or group">hosted</i> <i class="k k-p" title="Costs money, often with a free tier">paid</i></td><td></td></tr>
+        <tr><td>Teams, Skype</td><td class="alts">Element (Matrix) <i class="k k-o" title="Open source">open</i> <i class="k k-s" title="You can run it yourself">self-host</i> <i class="k k-h" title="A service run by a company or group">hosted</i><br>Zulip, Mattermost <i class="k k-o" title="Open source">open</i> <i class="k k-s" title="You can run it yourself">self-host</i><br>Jitsi Meet <i class="k k-o" title="Open source">open</i> <i class="k k-s" title="You can run it yourself">self-host</i> <i class="k k-h" title="A service run by a company or group">hosted</i></td><td>Skype closed in 2025</td></tr>
+        <tr><td>OneNote</td><td class="alts">Joplin <i class="k k-o" title="Open source">open</i> <i class="k k-s" title="You can run it yourself">self-host</i><br>Xournal++ <i class="k k-o" title="Open source">open</i></td><td>Xournal++ for handwriting and a pen</td></tr>
+        <tr><td>To Do</td><td class="alts">Tasks.org <i class="k k-o" title="Open source">open</i><br>Vikunja <i class="k k-o" title="Open source">open</i> <i class="k k-s" title="You can run it yourself">self-host</i></td><td></td></tr>
+        <tr><td>Edge, Bing</td><td class="alts">Firefox <i class="k k-o" title="Open source">open</i><br>SearXNG, DuckDuckGo <i class="k k-o" title="Open source">open</i> <i class="k k-s" title="You can run it yourself">self-host</i> <i class="k k-c" title="Closed source, but private by design">closed</i> <i class="k k-h" title="A service run by a company or group">hosted</i></td><td></td></tr>
+        <tr><td>Visio</td><td class="alts">draw.io <i class="k k-o" title="Open source">open</i><br>Excalidraw <i class="k k-o" title="Open source">open</i></td><td></td></tr>
+        <tr><td>Paint, Photos</td><td class="alts">Krita, Pinta <i class="k k-o" title="Open source">open</i><br>digiKam <i class="k k-o" title="Open source">open</i></td><td></td></tr>
+        <tr><td>Clipchamp</td><td class="alts">Kdenlive, Shotcut <i class="k k-o" title="Open source">open</i></td><td></td></tr>
+        <tr><td>Media Player</td><td class="alts">VLC, mpv <i class="k k-o" title="Open source">open</i></td><td>Plays almost anything</td></tr>
+        <tr><td>BitLocker</td><td class="alts">LUKS <i class="k k-o" title="Open source">open</i><br>VeraCrypt <i class="k k-o" title="Open source">open</i></td><td>Linux encrypts the whole disk at install with LUKS</td></tr>
+        <tr><td>GitHub</td><td class="alts">Codeberg <i class="k k-o" title="Open source">open</i> <i class="k k-h" title="A service run by a company or group">hosted</i><br>Forgejo <i class="k k-o" title="Open source">open</i> <i class="k k-s" title="You can run it yourself">self-host</i><br>GitLab <i class="k k-o" title="Open source">open</i> <i class="k k-s" title="You can run it yourself">self-host</i></td><td>Codeberg is a non-profit running Forgejo</td></tr>
+        <tr><td>VS Code</td><td class="alts">VSCodium <i class="k k-o" title="Open source">open</i><br>Zed, Neovim, Kate <i class="k k-o" title="Open source">open</i></td><td>VSCodium is VS Code without Microsoft&rsquo;s telemetry</td></tr>
+        <tr><td>Copilot</td><td class="alts">Ollama, Jan, llama.cpp <i class="k k-o" title="Open source">open</i></td><td>Local models; see <a href="ai.html">Artificial intelligence</a></td></tr>
+        <tr><td>Authenticator</td><td class="alts">Aegis <i class="k k-o" title="Open source">open</i><br>Ente Auth <i class="k k-o" title="Open source">open</i></td><td></td></tr>
+        <tr><td>Xbox, Windows gaming</td><td class="alts">Steam on Linux <i class="k k-c" title="Closed source, but private by design">closed</i><br>Bazzite <i class="k k-o" title="Open source">open</i></td><td>Steam is closed, but its Proton layer runs most Windows games on Linux</td></tr>
+      </tbody></table></div>
+      <h2 class="part" id="bt-apple">Apple</h2>
+      <p class="part-lede">Private by Apple&rsquo;s own standard, but closed, and built to keep you inside. The hardware is the biggest step.</p>
+      <div class="scroll"><table class="bt"><thead><tr><th>Theirs</th><th>Instead</th><th>Note</th></tr></thead><tbody>
+        <tr><td>macOS</td><td class="alts">Linux <i class="k k-o" title="Open source">open</i><br>Asahi Linux <i class="k k-o" title="Open source">open</i></td><td>Asahi runs on M1 and M2 Macs; older Intel Macs take any distribution</td></tr>
+        <tr><td>iPhone, iOS</td><td class="alts">GrapheneOS on a Pixel <i class="k k-o" title="Open source">open</i><br>Fairphone with /e/OS <i class="k k-o" title="Open source">open</i></td><td>There is no open system for the iPhone itself; this means a new phone</td></tr>
+        <tr><td>iCloud Drive</td><td class="alts">Nextcloud <i class="k k-o" title="Open source">open</i> <i class="k k-s" title="You can run it yourself">self-host</i><br>Syncthing <i class="k k-o" title="Open source">open</i> <i class="k k-s" title="You can run it yourself">self-host</i><br>Proton Drive <i class="k k-o" title="Open source">open</i> <i class="k k-h" title="A service run by a company or group">hosted</i> <i class="k k-p" title="Costs money, often with a free tier">paid</i></td><td></td></tr>
+        <tr><td>iCloud Photos</td><td class="alts">Immich <i class="k k-o" title="Open source">open</i> <i class="k k-s" title="You can run it yourself">self-host</i><br>Ente <i class="k k-o" title="Open source">open</i> <i class="k k-s" title="You can run it yourself">self-host</i> <i class="k k-h" title="A service run by a company or group">hosted</i> <i class="k k-p" title="Costs money, often with a free tier">paid</i></td><td></td></tr>
+        <tr><td>iCloud Mail</td><td class="alts">Proton Mail, Tuta <i class="k k-o" title="Open source">open</i> <i class="k k-h" title="A service run by a company or group">hosted</i> <i class="k k-p" title="Costs money, often with a free tier">paid</i></td><td></td></tr>
+        <tr><td>iMessage, FaceTime</td><td class="alts">Signal <i class="k k-o" title="Open source">open</i> <i class="k k-h" title="A service run by a company or group">hosted</i></td><td>Messages, voice and video, end-to-end encrypted; only as useful as the people who join you</td></tr>
+        <tr><td>Safari</td><td class="alts">Firefox <i class="k k-o" title="Open source">open</i></td><td>On iPhone every browser runs on Apple&rsquo;s engine, outside the EU</td></tr>
+        <tr><td>Passwords, Keychain</td><td class="alts">Bitwarden <i class="k k-o" title="Open source">open</i> <i class="k k-h" title="A service run by a company or group">hosted</i> <i class="k k-s" title="You can run it yourself">self-host</i> <i class="k k-p" title="Costs money, often with a free tier">paid</i><br>KeePassXC <i class="k k-o" title="Open source">open</i><br>KeePassium, Strongbox <i class="k k-o" title="Open source">open</i> <i class="k k-p" title="Costs money, often with a free tier">paid</i></td><td>KeePassium and Strongbox open KeePass files on iPhone and Mac</td></tr>
+        <tr><td>Maps</td><td class="alts">Organic Maps, CoMaps <i class="k k-o" title="Open source">open</i><br>OsmAnd <i class="k k-o" title="Open source">open</i></td><td></td></tr>
+        <tr><td>Pages, Numbers, Keynote</td><td class="alts">LibreOffice <i class="k k-o" title="Open source">open</i></td><td></td></tr>
+        <tr><td>Notes, Reminders</td><td class="alts">Joplin <i class="k k-o" title="Open source">open</i> <i class="k k-s" title="You can run it yourself">self-host</i><br>Tasks.org <i class="k k-o" title="Open source">open</i><br>Vikunja <i class="k k-o" title="Open source">open</i> <i class="k k-s" title="You can run it yourself">self-host</i></td><td></td></tr>
+        <tr><td>AirDrop</td><td class="alts">LocalSend <i class="k k-o" title="Open source">open</i></td><td>Sends files across your local network between any devices</td></tr>
+        <tr><td>Time Machine</td><td class="alts">Déjà Dup, Pika Backup <i class="k k-o" title="Open source">open</i><br>Restic, Borg <i class="k k-o" title="Open source">open</i></td><td></td></tr>
+        <tr><td>Music, the library you own</td><td class="alts">Navidrome <i class="k k-o" title="Open source">open</i> <i class="k k-s" title="You can run it yourself">self-host</i><br>Jellyfin <i class="k k-o" title="Open source">open</i> <i class="k k-s" title="You can run it yourself">self-host</i></td><td>Stream your own collection to your phone</td></tr>
+        <tr><td>iMovie, Final Cut</td><td class="alts">Kdenlive, Shotcut <i class="k k-o" title="Open source">open</i></td><td></td></tr>
+        <tr><td>GarageBand, Logic</td><td class="alts">Ardour <i class="k k-o" title="Open source">open</i> <i class="k k-p" title="Costs money, often with a free tier">paid</i><br>LMMS <i class="k k-o" title="Open source">open</i></td><td>Ardour asks a small fee for ready builds; the source is free</td></tr>
+        <tr><td>App Store</td><td class="alts">AltStore PAL <i class="k k-o" title="Open source">open</i> <i class="k k-h" title="A service run by a company or group">hosted</i></td><td>Only in the EU, under the Digital Markets Act</td></tr>
+        <tr><td>Find My</td><td class="alts"></td><td>No open match with Apple&rsquo;s reach. GrapheneOS and others can locate a phone through your own setup</td></tr>
+      </tbody></table></div>
+      <h2 class="part" id="bt-others">Meta, Amazon and others</h2>
+      <p class="part-lede">Social media, shopping and the cloud behind much of the web.</p>
+      <div class="scroll"><table class="bt"><thead><tr><th>Theirs</th><th>Instead</th><th>Note</th></tr></thead><tbody>
+        <tr><td>WhatsApp, Messenger</td><td class="alts">Signal <i class="k k-o" title="Open source">open</i> <i class="k k-h" title="A service run by a company or group">hosted</i></td><td>Meta</td></tr>
+        <tr><td>Facebook, X</td><td class="alts">Mastodon <i class="k k-o" title="Open source">open</i> <i class="k k-s" title="You can run it yourself">self-host</i><br>Friendica <i class="k k-o" title="Open source">open</i> <i class="k k-s" title="You can run it yourself">self-host</i></td><td>Meta, X. Part of the Fediverse: servers that talk to each other</td></tr>
+        <tr><td>Instagram</td><td class="alts">Pixelfed <i class="k k-o" title="Open source">open</i> <i class="k k-s" title="You can run it yourself">self-host</i></td><td>Meta</td></tr>
+        <tr><td>Reddit</td><td class="alts">Lemmy <i class="k k-o" title="Open source">open</i> <i class="k k-s" title="You can run it yourself">self-host</i></td><td></td></tr>
+        <tr><td>Kindle</td><td class="alts">Kobo with KOReader <i class="k k-o" title="Open source">open</i><br>Calibre <i class="k k-o" title="Open source">open</i></td><td>Amazon. Calibre keeps your library; buy books without DRM where you can</td></tr>
+        <tr><td>Alexa</td><td class="alts">Home Assistant Voice <i class="k k-o" title="Open source">open</i> <i class="k k-s" title="You can run it yourself">self-host</i></td><td>Amazon. Listens at home, answers at home</td></tr>
+        <tr><td>Prime Video, Netflix</td><td class="alts">Jellyfin <i class="k k-o" title="Open source">open</i> <i class="k k-s" title="You can run it yourself">self-host</i></td><td>For films you own</td></tr>
+        <tr><td>AWS</td><td class="alts">Small hosts, or your own machine <i class="k k-s" title="You can run it yourself">self-host</i></td><td>Amazon. A village server can hold what a small group needs</td></tr>
+      </tbody></table></div>
+      <h2 class="part" id="bt-move">Moving out</h2>
+      <div class="flow"><div class="node"><b>Export</b>Download a copy of everything first</div><i></i><div class="node"><b>One at a time</b>Start with the browser and passwords, then mail, then files</div><i></i><div class="node"><b>Overlap</b>Keep the old account a few months, forwarding mail</div><i></i><div class="node"><b>Tell people</b>Share your new address and how to reach you</div><i></i><div class="node"><b>Close</b>Delete what is left once nothing arrives</div></div>
+      <div class="cards">
+        <section class="section"><h3>Google Takeout</h3><span class="who">Google</span>
+          <p>Every Google service in one download. <a href="https://takeout.google.com" target="_blank" rel="noopener">takeout.google.com</a></p></section>
+        <section class="section"><h3>Data and privacy</h3><span class="who">Apple</span>
+          <p>Ask for a copy of your data, or move photos straight to another service. <a href="https://privacy.apple.com" target="_blank" rel="noopener">privacy.apple.com</a></p></section>
+        <section class="section"><h3>Privacy dashboard</h3><span class="who">Microsoft</span>
+          <p>Download your data; OneDrive and Outlook export on their own. <a href="https://account.microsoft.com/privacy" target="_blank" rel="noopener">account.microsoft.com/privacy</a></p></section>
+      </div>
+      <h2 class="part" id="bt-honest">An honest look</h2>
+      <div class="cards">
+        <section class="section"><h3>People, not apps</h3><span class="who">The network</span>
+          <p>A messenger is only as good as who is on it. The hardest move is often your family group chat.</p></section>
+        <section class="section"><h3>Some gaps remain</h3><span class="who">Not everything</span>
+          <p>Find My, the depth of Excel, banking apps and work tools chosen by an employer have no full match.</p></section>
+        <section class="section"><h3>Hosted is trust</h3><span class="who">Proton, Tuta, Signal</span>
+          <p>Open apps on someone else&rsquo;s server still mean trusting them. Encryption limits what they can see.</p></section>
+        <section class="section"><h3>Pay for it</h3><span class="who">What keeps it alive</span>
+          <p>&ldquo;Free&rdquo; services are paid for with your attention. Paying or giving to open projects is how they last.</p></section>
+      </div>
     </section>
     <section class="panel" id="linux" role="tabpanel" hidden>
       <h2 class="part" id="linux-big">Linux</h2>
@@ -230,19 +347,40 @@
     </section>
     <section class="panel" id="apps" role="tabpanel" hidden>
       <h2 class="part" id="apps-big">Everyday apps</h2>
-      <p class="part-lede">Change one at a time. Most work on Windows and Mac too.</p>
+      <p class="part-lede">Change one at a time. Most work on Windows and Mac too. To go company by company, see <a href="#big-tech">Leaving Big Tech</a>.</p>
       <div class="scroll"><table><thead><tr><th>Instead of</th><th>Try</th></tr></thead><tbody>
-        <tr><td>Chrome</td><td>Firefox</td></tr>
-        <tr><td>Microsoft Office</td><td>LibreOffice</td></tr>
-        <tr><td>WhatsApp</td><td>Signal</td></tr>
-        <tr><td>Slack, Discord</td><td>Element (Matrix)</td></tr>
-        <tr><td>Outlook</td><td>Thunderbird</td></tr>
-        <tr><td>LastPass, 1Password</td><td>Bitwarden, KeePassXC</td></tr>
-        <tr><td>Google Maps</td><td>OsmAnd and other OpenStreetMap apps</td></tr>
+        <tr class="grp"><th colspan="2">Browsing and search</th></tr>
+        <tr><td>Chrome, Edge, Safari</td><td>Firefox, LibreWolf</td></tr>
+        <tr><td>Google, Bing</td><td>SearXNG, DuckDuckGo, Brave Search, Kagi</td></tr>
+        <tr class="grp"><th colspan="2">Mail and calendar</th></tr>
+        <tr><td>Gmail, Outlook, iCloud Mail</td><td>Proton Mail, Tuta, Thunderbird</td></tr>
+        <tr><td>Google Calendar, Outlook</td><td>Proton Calendar, Nextcloud, Thunderbird</td></tr>
+        <tr class="grp"><th colspan="2">Messages and calls</th></tr>
+        <tr><td>WhatsApp, iMessage, Messenger</td><td>Signal</td></tr>
+        <tr><td>Slack, Discord, Teams</td><td>Element (Matrix), Zulip</td></tr>
+        <tr><td>Zoom, Meet, FaceTime</td><td>Jitsi Meet, Signal calls</td></tr>
+        <tr class="grp"><th colspan="2">Files and photos</th></tr>
+        <tr><td>Google Drive, OneDrive, iCloud</td><td>Nextcloud, Syncthing, Proton Drive</td></tr>
+        <tr><td>Google Photos, iCloud Photos</td><td>Immich, Ente</td></tr>
+        <tr><td>AirDrop</td><td>LocalSend</td></tr>
+        <tr class="grp"><th colspan="2">Office and notes</th></tr>
+        <tr><td>Microsoft Office, Google Docs</td><td>LibreOffice, OnlyOffice, CryptPad</td></tr>
+        <tr><td>Notion, Evernote, OneNote</td><td>Joplin, Logseq, Standard Notes</td></tr>
+        <tr class="grp"><th colspan="2">Security</th></tr>
+        <tr><td>LastPass, 1Password, Keychain</td><td>Bitwarden, KeePassXC</td></tr>
+        <tr><td>Google or Microsoft Authenticator</td><td>Aegis, Ente Auth</td></tr>
+        <tr class="grp"><th colspan="2">Creative</th></tr>
         <tr><td>Photoshop, Illustrator</td><td>Krita, GIMP, Inkscape</td></tr>
-        <tr><td>Premiere, After Effects</td><td>Kdenlive, Blender</td></tr>
-        <tr><td>Notion, Evernote</td><td>Joplin, Logseq</td></tr>
-        <tr><td>X, Instagram</td><td>Mastodon, Pixelfed</td></tr>
+        <tr><td>Lightroom</td><td>darktable, RawTherapee</td></tr>
+        <tr><td>Premiere, Final Cut</td><td>Kdenlive, Shotcut, Blender</td></tr>
+        <tr><td>Logic, GarageBand</td><td>Ardour, LMMS</td></tr>
+        <tr class="grp"><th colspan="2">Maps and travel</th></tr>
+        <tr><td>Google Maps, Apple Maps</td><td>Organic Maps, CoMaps, OsmAnd</td></tr>
+        <tr class="grp"><th colspan="2">Social</th></tr>
+        <tr><td>X, Facebook</td><td>Mastodon, Friendica</td></tr>
+        <tr><td>Instagram</td><td>Pixelfed</td></tr>
+        <tr><td>YouTube</td><td>PeerTube, NewPipe, FreeTube</td></tr>
+        <tr><td>Reddit</td><td>Lemmy</td></tr>
       </tbody></table></div>
     </section>
     <section class="panel" id="self" role="tabpanel" hidden>
@@ -324,6 +462,17 @@
       <span>Community Android.</span></li>
     <li><a href="https://f-droid.org/" target="_blank" rel="noopener">F-Droid</a>
       <span>Open source apps.</span></li>
+    </ul>
+    <h3 class="sub">Leaving Big Tech</h3>
+    <ul class="refs">
+    <li><a href="https://www.privacyguides.org/" target="_blank" rel="noopener">Privacy Guides</a>
+      <span>A non-profit&rsquo;s tested recommendations, kept up to date.</span></li>
+    <li><a href="https://european-alternatives.eu/" target="_blank" rel="noopener">European Alternatives</a>
+      <span>Services based in Europe, by category.</span></li>
+    <li><a href="https://alternativeto.net/" target="_blank" rel="noopener">AlternativeTo</a>
+      <span>Alternatives to any app, filterable by open source.</span></li>
+    <li><a href="https://switching.software/" target="_blank" rel="noopener">switching.software</a>
+      <span>Ethical, easy-to-use alternatives, by product.</span></li>
     </ul>
     <h3 class="sub">Self-Hosting</h3>
     <ul class="refs">
