@@ -315,6 +315,12 @@
   .cq{border-left:2px solid var(--accent);padding:2px 0 2px 14px;margin:0 0 12px;font-family:var(--serif);font-size:1rem;line-height:1.6;opacity:.92}
   .cq-lede{max-width:64ch;margin:0 auto 26px}.cq-lede .cq{font-size:1.12rem}
   .iq{font-family:var(--serif);font-style:italic}
+  .wing-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:22px 0 6px}
+  .wing-card{border:1px solid var(--hair);background:var(--panel);padding:14px 16px}
+  .wing-card>b{font-family:var(--serif);font-size:1.5rem;font-weight:500}
+  .wing-card h3{font-family:var(--serif);font-weight:500;font-size:1.1rem;margin:2px 0 6px}
+  .wing-card p{font-size:.9rem;margin:0 0 8px}
+  .wing-card .who{display:block;font-size:.78rem;opacity:.7;text-transform:none;letter-spacing:0;color:var(--paper)}.wing-card .who a{color:inherit;text-decoration:none}.wing-card .who a:hover{color:var(--accent)}
   .tbl-wrap{overflow-x:auto;margin:22px auto 6px;max-width:720px}
   .lines-tbl{width:100%;border-collapse:collapse;font-size:.92rem}
   .lines-tbl th{font-weight:500;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;opacity:.6;text-align:left;padding:6px 8px;border-bottom:1px solid var(--hair)}
@@ -331,6 +337,7 @@
   .line-card .who{display:block;font-size:.74rem;letter-spacing:.06em;opacity:.75;margin:0 0 12px}
   .note-c{text-align:center;font-size:.86rem;opacity:.72;max-width:66ch;margin:6px auto 0}.note-c a{color:var(--accent)}
   .todo{margin:4px 0 0;padding-left:18px;font-size:.93rem}.todo li{margin:0 0 6px}
+  .small-note{font-size:.84rem;opacity:.7}
   .tcredit{max-width:62ch;margin:30px auto 0;text-align:center;font-size:.82rem;opacity:.6}
   /* finding your type */
   .guide{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
@@ -1451,11 +1458,33 @@
     <div class="sorter-result" id="instinctResult" aria-live="polite"><p class="dim">Choose an answer to each question.</p></div>
   </div>
 
+  <h3 class="sub" id="essential">The paragraph method: <em>The Essential Enneagram</em></h3>
+  <p class="part-lede">David Daniels, a Stanford psychiatrist, and the psychologist Virginia Price built the best-studied Enneagram test on a simple idea:
+    instead of answering questions, you read nine short portraits and recognise yourself.</p>
+  <div class="guide">
+    <section class="section"><h3>Nine paragraphs, no questions</h3>
+      <p>Each paragraph sketches one type&rsquo;s worldview, where its attention goes, its typical biases and preoccupations, and its strengths. You choose the three that fit you best and rank them.</p></section>
+    <section class="section"><h3>Written by the types themselves</h3>
+      <p>People already confirmed as each type reviewed and rewrote their own paragraph until it matched their experience. The authors then edited all nine to be &ldquo;equally socially desirable&rdquo;, so that no type reads as more flattering than another.</p></section>
+    <section class="section"><h3>Checked against interviews</h3>
+      <p>970 people new to the Enneagram took it. Their choices were compared with a typing interview by a teacher who had not seen their answer, and with their own judgement after a ten-week course. The two gave similar results.</p></section>
+    <section class="section"><h3>About two in three</h3>
+      <p>Of those who picked the Type One paragraph, 66% were confirmed as Ones; the rest turned out to be Fours (8%), Sixes (8%), Twos (7%), Nines (5%) and others (6%). Overall agreement was a kappa of 0.53, moderate by common standards, and 0.59 when retaken four weeks later.</p></section>
+    <section class="section"><h3>Then you decide</h3>
+      <p>The book gives the odds that your top choice is right and which types it is most often confused with, then walks you through the &ldquo;key discriminators&rdquo; between look-alikes. The last word is yours, which is the point.</p></section>
+    <section class="section"><h3>Look-alikes they flag</h3>
+      <p>1 and 4, 1 and 6, 2 and 4, 2 and 9, 3 and 7, 4 and 5, 5 and 9, and the counterphobic 6 with the 8. If your top two are one of these pairs, read both types&rsquo; motives side by side.</p></section>
+  </div>
+  <p class="part-lede small-note">First published as the <em>Stanford Enneagram Discovery Inventory and Guide</em> (Mind Garden, 1998), then as <em>The Essential Enneagram</em> (HarperCollins, 2000; revised 2009).
+    The figures are the authors&rsquo; own; we have not found an independent replication.</p>
+
   <h3 class="sub" id="tests">Going deeper</h3>
-  <p class="part-lede">For a fuller picture, these established tests ask many more questions. The first two are paid; the others are free.</p>
+  <p class="part-lede">For a fuller picture, these established tests go further. The first three are paid; the others are free.</p>
   <ul class="refs">
     <li><a href="https://www.enneagraminstitute.com/rheti" target="_blank" rel="noopener">The Enneagram Institute: RHETI</a>
       <span>Riso and Hudson&rsquo;s test, the best known, from the authors of the type names used here.</span></li>
+    <li><a href="https://drdaviddaniels.com/enneagram-test/" target="_blank" rel="noopener">The Essential Enneagram test</a>
+      <span>Daniels and Price&rsquo;s nine-paragraph test, as a book or online, with the odds that your choice is right.</span></li>
     <li><a href="https://www.integrative9.com/" target="_blank" rel="noopener">Integrative9: iEQ9</a>
       <span>A detailed assessment with a full report on type, wings, instincts and centres.</span></li>
     <li><a href="https://www.truity.com/test/enneagram-personality-test" target="_blank" rel="noopener">Truity: Enneagram personality test</a>
@@ -1545,6 +1574,13 @@
     <li><a href="https://www.beatricechestnut.com/" target="_blank" rel="noopener">Beatrice Chestnut</a>
       <span>Author of <em>The Complete Enneagram</em>, on the 27 subtypes.</span>
       <span class="book"><a href="https://openlibrary.org/works/OL19974252W" target="_blank" rel="noopener">The Complete Enneagram</a>, She Writes Press, 2013</span></li>
+    <li><a href="https://drdaviddaniels.com/" target="_blank" rel="noopener">David Daniels and Virginia Price</a>
+      <span>Stanford psychiatrist and psychologist; their nine-paragraph test and its validation study.</span>
+      <span class="book"><a href="https://drdaviddaniels.com/stanford-enneagram-test-and-guide/" target="_blank" rel="noopener">The Essential Enneagram</a>, HarperCollins, 2000; revised 2009</span></li>
+    <li><a href="https://www.enneagraminstitute.com/how-the-enneagram-system-works" target="_blank" rel="noopener">How the Enneagram System Works</a>
+      <span>The Enneagram Institute. Riso and Hudson on the centres, wings, lines and instincts, quoted on the Personality tabs.</span></li>
+    <li><a href="https://www.claudionaranjo.net/pdf_files/personality/character_neurosis_intro_english.pdf" target="_blank" rel="noopener">Character and Neurosis, introduction</a>
+      <span>Naranjo&rsquo;s own text on the lines, neighbours and centres, quoted on the Personality tabs.</span></li>
     </ul>
   </section>
   <section class="fw-extra" id="further-reading" hidden>
@@ -1598,6 +1634,10 @@
     <ul class="refs">
       <li><a href="https://openlibrary.org/works/OL15842632W" target="_blank" rel="noopener"><em>The Enneagram</em></a>
         <span>Helen Palmer, 1988. The nine types through the oral tradition: people describing their own type.</span></li>
+      <li><a href="https://openlibrary.org/works/OL19974252W" target="_blank" rel="noopener"><em>The Complete Enneagram</em></a>
+        <span>Beatrice Chestnut, 2013. The nine types and twenty-seven subtypes, with a growth path for each; the source of the type pages here.</span></li>
+      <li><a href="https://drdaviddaniels.com/stanford-enneagram-test-and-guide/" target="_blank" rel="noopener"><em>The Essential Enneagram</em></a>
+        <span>David Daniels and Virginia Price, 2000, revised 2009. The nine-paragraph test, with the odds for each choice and how to tell look-alikes apart.</span></li>
     </ul>
   </section>
 </main>
@@ -1803,8 +1843,8 @@
   show(SET_KEYS.includes(h) ? h : 'major', false);
   document.addEventListener('fw:show', e => { if (e.detail.fw === 'tarot') requestAnimationFrame(updateCount); });
 </script>
-<script src="enneagram/types.js"></script>
-<script src="enneagram/types-deep.js"></script>
+<script src="enneagram/types.js?v=2"></script>
+<script src="enneagram/types-deep.js?v=2"></script>
 <script>
 (() => {
   const {TYPES, STRESS, GROWTH, CENTER_NAME, wings} = window.Enneagram;
@@ -1906,8 +1946,11 @@
     svg.querySelectorAll('a').forEach(el => el.querySelector('.pt').classList.toggle('wing', +el.dataset.n === a || +el.dataset.n === b));
     return `<b>${n} · ${TYPES[n].name}</b>: wings ${a} and ${b}, so ${n}w${a} or ${n}w${b}.`;
   }});
-  document.getElementById('wingsTable').innerHTML = '<tr><th>Type</th><th>Wing</th><th>Wing</th></tr>'
-    + [1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => { const [a, b] = wings(n); return `<tr><td>${link(n)}</td><td>${n}w${a} · ${link(a)}</td><td>${n}w${b} · ${link(b)}</td></tr>`; }).join('');
+  const WINGS = window.Enneagram.WINGS;
+  document.getElementById('wingsTable').outerHTML = '<div class="wing-grid">' + [1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => wings(n).map(w => {
+    const [name, text] = WINGS[n + 'w' + w];
+    return `<section class="wing-card"><b class="${TYPES[n].center}">${n}w${w}</b><h3>${name}</h3><p>${text}</p><span class="who">${link(n)} with a ${link(w)} wing</span></section>`;
+  }).join('')).join('') + '</div><p class="gnote" style="text-align:center;margin-top:10px">The names are Riso and Hudson&rsquo;s; the notes on each are ours.</p>';
 
   // the nine type pages, from Chestnut
   const DEEP = window.EnneagramDeep, INAME = {sp: 'Self-Preservation', so: 'Social', sx: 'Sexual'}, WORD = ['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine'];

@@ -195,6 +195,12 @@
   .enn-head b{font-family:var(--serif);font-weight:500;font-size:2.2rem;line-height:1.2}
   .enn-head h3{font-family:var(--serif);font-weight:500;font-size:1.5rem;color:var(--accent);margin:4px 0 0}
   .enn-sub{font-family:var(--serif);font-weight:500;font-size:1.5rem;text-align:center;color:var(--accent);margin:44px 0 0}
+  .enn-lines{display:grid;grid-template-columns:240px 1fr;gap:28px;align-items:center;max-width:760px;margin:18px auto 10px}
+  .enn-lines .enn-text{margin:0 0 10px;text-align:left}
+  .enn-sym{width:240px;height:auto;display:block}
+  .enn-key{font-size:.82rem;opacity:.8}.enn-g{color:#7fb069}.enn-s{color:#f08a24}.enn-w{color:#d9a441}
+  @media (max-width:600px){.enn-lines{grid-template-columns:1fr;justify-items:center}}
+  .enn-box p.dim{opacity:.7;font-size:.86rem}
   .enn-cq{border-left:2px solid var(--accent);padding:2px 0 2px 12px;font-family:var(--serif);font-size:.98rem!important;line-height:1.55}
   .enn-lede{max-width:64ch;margin:14px auto 0}.enn-lede .enn-cq{font-size:1.08rem!important}
   .enn-box ul{margin:0;padding-left:18px;font-size:.9rem}.enn-box li{margin:0 0 4px;white-space:normal}
@@ -409,9 +415,9 @@
 <script src="astrology/tarot-view.js"></script>
 <script src="human-design/hd.js?v=2"></script>
 <script src="human-design/hd-view.js"></script>
-<script src="enneagram/types.js"></script>
-<script src="enneagram/types-deep.js"></script>
-<script src="enneagram/enneagram-view.js"></script>
+<script src="enneagram/types.js?v=2"></script>
+<script src="enneagram/types-deep.js?v=2"></script>
+<script src="enneagram/enneagram-view.js?v=2"></script>
 <script>
 (() => {
   const C = window.AstroChart;

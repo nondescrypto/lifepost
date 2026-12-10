@@ -25,5 +25,26 @@ window.Enneagram = (() => {
   const GROWTH = {1:7, 2:4, 3:6, 4:1, 5:8, 6:9, 7:5, 8:2, 9:3};
   const CENTER_NAME = {gut:'Body centre', heart:'Heart centre', head:'Head centre'};
   const wings = n => [n === 1 ? 9 : n - 1, n === 9 ? 1 : n + 1];
-  return {TYPES, STRESS, GROWTH, CENTER_NAME, wings};
+  // the eighteen wings: Riso and Hudson's names, with our own short note on what each wing adds
+  const WINGS = {
+    '1w9': ['The Idealist', 'Cooler, calmer and more detached. Reforms from a distance, through principle and example rather than pressure; more introverted, and more at ease alone.'],
+    '1w2': ['The Advocate', 'Warmer and more involved with people. Reforms by helping and teaching; more active and persuasive, and more ready to correct others.'],
+    '2w1': ['The Servant', 'More principled and dutiful. Gives as service, with a conscience about doing it right; more restrained, private and self-critical.'],
+    '2w3': ['The Host or Hostess', 'More outgoing, charming and ambitious. Gives through hospitality and presence; more social and more aware of image.'],
+    '3w2': ['The Charmer', 'Warmer and more people-centred. Succeeds by being liked, by encouragement and charm; more sociable and more sensitive to others.'],
+    '3w4': ['The Professional', 'More inward and work-focused. Seeks success through craft and distinction; more serious, private and concerned with depth.'],
+    '4w3': ['The Aristocrat', 'More expressive, ambitious and aware of image. Wants to be seen as distinctive and to make something of their gifts; more outgoing.'],
+    '4w5': ['The Bohemian', 'More withdrawn, intellectual and unconventional. Lives in a rich inner world; more private, original and detached from convention.'],
+    '5w4': ['The Iconoclast', 'More creative, emotional and idiosyncratic. The artist-thinker, drawn to the imaginative and the strange; more sensitive and solitary.'],
+    '5w6': ['The Problem Solver', 'More practical, sceptical and systematic. Applies knowledge to real problems; more cooperative and loyal, and more anxious.'],
+    '6w5': ['The Defender', 'More independent, serious and guarded. Finds security in expertise and preparation; more intellectual and more self-reliant.'],
+    '6w7': ['The Buddy', 'More outgoing, playful and sociable. Finds security in people and good times; warmer, more spontaneous, more scattered.'],
+    '7w6': ['The Entertainer', 'More loyal, responsible and connected. Playful and funny, with an eye on the group; more anxious and more committed.'],
+    '7w8': ['The Realist', 'More assertive, driven and practical. Pursues experience with force and confidence; more materialistic and more blunt.'],
+    '8w7': ['The Maverick', 'More expansive, adventurous and impulsive. Big energy, big plans and big appetites; more sociable and more restless.'],
+    '8w9': ['The Bear', 'Calmer, steadier and more protective. Quiet strength, slow to anger and immovable once roused; more patient and more private.'],
+    '9w8': ['The Referee', 'More grounded, earthy and assertive. Easygoing but able to push back; more physical, stubborn and outspoken.'],
+    '9w1': ['The Dreamer', 'More orderly, idealistic and self-contained. Peace through principle and routine; more restrained, and more critical inwardly.']
+  };
+  return {TYPES, STRESS, GROWTH, CENTER_NAME, wings, WINGS};
 })();
