@@ -50,6 +50,9 @@
   .tfig .mk{fill:var(--pc)}.tfig .ml{font-size:11px;opacity:.85}
   .tfig .now{stroke:var(--paper);stroke-width:1.2;stroke-dasharray:3 3;opacity:.7}.tfig .nowl{font-size:11px;text-anchor:middle;opacity:.8}
   .tfig .cseg:focus,.tfig .cmk:focus{outline:none}.tfig .cseg:focus rect,.tfig .cseg:hover rect{stroke:var(--paper)}
+  .tfig .gh{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;fill:var(--pc);opacity:.95}
+  .tfig .grule{stroke:var(--pc);stroke-width:1;opacity:.25}.tfig .gbar{fill:var(--pc);opacity:.6}
+  .tfig .hs{stroke:var(--black);stroke-width:2}.tfig .hs.ud{stroke-width:1.2;stroke-dasharray:4 3}
   .tdet{margin:8px 0 0}.tdet summary{cursor:pointer;text-align:center;font-size:.85rem;opacity:.75;margin-bottom:10px}
   .spans-tbl td a{color:var(--paper)}
   .ttip{position:fixed;z-index:50;max-width:300px;background:var(--black);color:var(--paper);border:1px solid var(--accent);padding:8px 11px;font-size:.82rem;line-height:1.4;pointer-events:none}
@@ -384,6 +387,7 @@
     <div class="tabs" role="tablist" aria-label="Time topics">
       <button type="button" role="tab" data-view="time-spans" aria-controls="time-spans">Spans</button>
       <button type="button" role="tab" data-view="time-ages" aria-controls="time-ages">The great ages</button>
+      <button type="button" role="tab" data-view="time-history" aria-controls="time-history">Ages of history</button>
       <button type="button" role="tab" data-view="time-now" aria-controls="time-now">Where we stand</button>
       <button type="button" role="tab" data-view="time-echoes" aria-controls="time-echoes">Echoes</button>
     </div>
@@ -393,310 +397,349 @@
       <p class="part-lede">Every pillar&rsquo;s great spans, on one scale. Each step to the right is ten times longer than the last.</p>
       <p class="pillars"><span><i class="sw-i p-fl"></i><a href="flowing-body.html">Flowing</a> India, the Buddha, China</span><span><i class="sw-i p-te"></i><a href="tempered-body.html">Tempered</a> Greece, Rome</span><span><i class="sw-i p-gi"></i><a href="given-body.html">Given</a> Judaism, Christianity, Islam</span><span><i class="sw-i p-me"></i><a href="measured-body.html">Measured</a> Science, Capital, Liberty</span></p>
       <figure class="tfig"><div class="tscroll">
-<svg viewBox="0 0 900 952" role="img" aria-labelledby="spans-title spans-desc">
+<svg viewBox="0 0 900 1296" role="img" aria-labelledby="spans-title spans-desc">
 <title id="spans-title">Spans of time across the four pillars, on one scale</title>
-<desc id="spans-desc">Each row is one span, from eleven years to beyond counting, placed on a scale where each step to the right is ten times longer. The same spans are listed in the table below.</desc>
-<rect class="band" x="468.9" y="36" width="8.0" height="890"><title>precession</title></rect>
-<rect class="band" x="655.3" y="36" width="8.0" height="890"><title>a day of Brahma, the age of the Earth</title></rect>
-<rect class="band" x="816.0" y="36" width="17.7" height="890"><title>the life of Brahma, the last stars</title></rect>
-<line class="grid maj" x1="312.0" x2="312.0" y1="36" y2="922"/>
+<desc id="spans-desc">Rows are grouped by pillar, then by tradition or source. Each row is one span, from eleven years to beyond counting, placed on a scale where each step to the right is ten times longer. The same spans are listed in the table below.</desc>
+<rect class="band" x="468.9" y="36" width="8.0" height="1230"><title>precession</title></rect>
+<rect class="band" x="655.3" y="36" width="8.0" height="1230"><title>a day of Brahma, the age of the Earth</title></rect>
+<rect class="band" x="816.0" y="36" width="17.7" height="1230"><title>the life of Brahma, the last stars</title></rect>
+<line class="grid maj" x1="312.0" x2="312.0" y1="36" y2="1266"/>
 <text class="ax" x="312.0" y="28">1 year</text>
-<text class="ax" x="312.0" y="940">1 year</text>
-<line class="grid" x1="348.0" x2="348.0" y1="36" y2="922"/>
-<line class="grid maj" x1="384.0" x2="384.0" y1="36" y2="922"/>
+<text class="ax" x="312.0" y="1284">1 year</text>
+<line class="grid" x1="348.0" x2="348.0" y1="36" y2="1266"/>
+<line class="grid maj" x1="384.0" x2="384.0" y1="36" y2="1266"/>
 <text class="ax" x="384.0" y="28">100</text>
-<text class="ax" x="384.0" y="940">100</text>
-<line class="grid" x1="420.0" x2="420.0" y1="36" y2="922"/>
-<line class="grid maj" x1="456.0" x2="456.0" y1="36" y2="922"/>
+<text class="ax" x="384.0" y="1284">100</text>
+<line class="grid" x1="420.0" x2="420.0" y1="36" y2="1266"/>
+<line class="grid maj" x1="456.0" x2="456.0" y1="36" y2="1266"/>
 <text class="ax" x="456.0" y="28">10,000</text>
-<text class="ax" x="456.0" y="940">10,000</text>
-<line class="grid" x1="492.0" x2="492.0" y1="36" y2="922"/>
-<line class="grid maj" x1="528.0" x2="528.0" y1="36" y2="922"/>
+<text class="ax" x="456.0" y="1284">10,000</text>
+<line class="grid" x1="492.0" x2="492.0" y1="36" y2="1266"/>
+<line class="grid maj" x1="528.0" x2="528.0" y1="36" y2="1266"/>
 <text class="ax" x="528.0" y="28">1 million</text>
-<text class="ax" x="528.0" y="940">1 million</text>
-<line class="grid" x1="564.0" x2="564.0" y1="36" y2="922"/>
-<line class="grid" x1="600.0" x2="600.0" y1="36" y2="922"/>
-<line class="grid maj" x1="636.0" x2="636.0" y1="36" y2="922"/>
+<text class="ax" x="528.0" y="1284">1 million</text>
+<line class="grid" x1="564.0" x2="564.0" y1="36" y2="1266"/>
+<line class="grid" x1="600.0" x2="600.0" y1="36" y2="1266"/>
+<line class="grid maj" x1="636.0" x2="636.0" y1="36" y2="1266"/>
 <text class="ax" x="636.0" y="28">1 billion</text>
-<text class="ax" x="636.0" y="940">1 billion</text>
-<line class="grid" x1="672.0" x2="672.0" y1="36" y2="922"/>
-<line class="grid" x1="708.0" x2="708.0" y1="36" y2="922"/>
-<line class="grid maj" x1="744.0" x2="744.0" y1="36" y2="922"/>
+<text class="ax" x="636.0" y="1284">1 billion</text>
+<line class="grid" x1="672.0" x2="672.0" y1="36" y2="1266"/>
+<line class="grid" x1="708.0" x2="708.0" y1="36" y2="1266"/>
+<line class="grid maj" x1="744.0" x2="744.0" y1="36" y2="1266"/>
 <text class="ax" x="744.0" y="28">1 trillion</text>
-<text class="ax" x="744.0" y="940">1 trillion</text>
-<line class="grid" x1="780.0" x2="780.0" y1="36" y2="922"/>
-<line class="grid" x1="816.0" x2="816.0" y1="36" y2="922"/>
-<line class="grid maj" x1="852.0" x2="852.0" y1="36" y2="922"/>
+<text class="ax" x="744.0" y="1284">1 trillion</text>
+<line class="grid" x1="780.0" x2="780.0" y1="36" y2="1266"/>
+<line class="grid" x1="816.0" x2="816.0" y1="36" y2="1266"/>
+<line class="grid maj" x1="852.0" x2="852.0" y1="36" y2="1266"/>
 <text class="ax" x="852.0" y="28">1,000 trillion</text>
-<text class="ax" x="852.0" y="940">1,000 trillion</text>
-<rect class="sw p-fl" x="0" y="54" width="10" height="10" rx="2"/>
-<text class="ph" x="18" y="64">Flowing</text>
+<text class="ax" x="852.0" y="1284">1,000 trillion</text>
+<rect class="sw p-fl" x="0" y="46" width="10" height="10" rx="2"/>
+<text class="ph" x="18" y="56">Flowing</text>
+<text class="gh p-fl" x="28" y="78">China · the calendar, feng shui and the I Ching</text>
+<line class="grule p-fl" x1="28" x2="870" y1="83" y2="83"/>
 <a href="flowing-body.html#qi-ages" class="sp p-fl" data-tip="Sixty-year cycle (China) — Ten stems and twelve branches paired in turn. The current cycle began in 1984." aria-label="Sixty-year cycle (China): 60 years. Ten stems and twelve branches paired in turn. The current cycle began in 1984.">
-<rect class="hit" x="0" y="76" width="900" height="23"/>
-<text class="lb" x="296" y="91">Sixty-year cycle (China)</text>
-<line class="stem" x1="312" x2="376.0" y1="87" y2="87"/>
-<circle class="dot" cx="376.0" cy="87" r="5"/>
-<text class="vl" x="386.0" y="91">60</text>
+<rect class="hit" x="0" y="87" width="900" height="23"/>
+<text class="lb" x="296" y="102">Sixty-year cycle (China)</text>
+<line class="stem" x1="312" x2="376.0" y1="98" y2="98"/>
+<circle class="dot" cx="376.0" cy="98" r="5"/>
+<text class="vl" x="386.0" y="102">60</text>
 </a>
 <a href="flowing-body.html#qi-ages" class="sp p-fl" data-tip="Three Yuan (feng shui) — Nine periods of twenty years. Period 9 runs 2024 to 2043." aria-label="Three Yuan (feng shui): 180 years. Nine periods of twenty years. Period 9 runs 2024 to 2043.">
-<rect class="hit" x="0" y="99" width="900" height="23"/>
-<text class="lb" x="296" y="114">Three Yuan (feng shui)</text>
-<line class="stem" x1="312" x2="393.2" y1="110" y2="110"/>
-<circle class="dot" cx="393.2" cy="110" r="5"/>
-<text class="vl" x="403.2" y="114">180</text>
-</a>
-<a href="astrology.html#jyotish-ages" class="sp p-fl" data-tip="Yukteswar’s cycle of the ages, 1894 — Sri Yukteswar’s modern reading: the four yugas rise and fall in 24,000 years, tied to precession." aria-label="Yukteswar’s cycle of the ages, 1894: 24,000 years. Sri Yukteswar’s modern reading: the four yugas rise and fall in 24,000 years, tied to precession.">
-<rect class="hit" x="0" y="122" width="900" height="23"/>
-<text class="lb" x="296" y="137">Yukteswar’s cycle of the ages, 1894</text>
-<line class="stem" x1="312" x2="469.7" y1="133" y2="133"/>
-<circle class="dot" cx="469.7" cy="133" r="5"/>
-<text class="vl" x="479.7" y="137">24,000</text>
+<rect class="hit" x="0" y="110" width="900" height="23"/>
+<text class="lb" x="296" y="125">Three Yuan (feng shui)</text>
+<line class="stem" x1="312" x2="393.2" y1="121" y2="121"/>
+<circle class="dot" cx="393.2" cy="121" r="5"/>
+<text class="vl" x="403.2" y="125">180</text>
 </a>
 <a href="flowing-body.html#qi-ages" class="sp p-fl" data-tip="Shao Yong’s cosmic year (yuan) — Twelve hui of 10,800 years, scaled up from the day. Eleventh-century China." aria-label="Shao Yong’s cosmic year (yuan): 129,600 years. Twelve hui of 10,800 years, scaled up from the day. Eleventh-century China.">
-<rect class="hit" x="0" y="145" width="900" height="23"/>
-<text class="lb" x="296" y="160">Shao Yong’s cosmic year (yuan)</text>
-<line class="stem" x1="312" x2="496.1" y1="156" y2="156"/>
-<circle class="dot" cx="496.1" cy="156" r="5"/>
-<text class="vl" x="506.1" y="160">129,600</text>
+<rect class="hit" x="0" y="133" width="900" height="23"/>
+<text class="lb" x="296" y="148">Shao Yong’s cosmic year (yuan)</text>
+<line class="stem" x1="312" x2="496.1" y1="144" y2="144"/>
+<circle class="dot" cx="496.1" cy="144" r="5"/>
+<text class="vl" x="506.1" y="148">129,600</text>
+</a>
+<rect class="gbar p-fl" x="20" y="86" width="3" height="69"/>
+<text class="gh p-fl" x="28" y="175">India · the yugas of Manu and the Puranas</text>
+<line class="grule p-fl" x1="28" x2="870" y1="180" y2="180"/>
+<a href="astrology.html#jyotish-ages" class="sp p-fl" data-tip="Yukteswar’s cycle of the ages, 1894 — Sri Yukteswar’s modern reading: the four yugas rise and fall in 24,000 years, tied to precession." aria-label="Yukteswar’s cycle of the ages, 1894: 24,000 years. Sri Yukteswar’s modern reading: the four yugas rise and fall in 24,000 years, tied to precession.">
+<rect class="hit" x="0" y="184" width="900" height="23"/>
+<text class="lb" x="296" y="199">Yukteswar’s cycle of the ages, 1894</text>
+<line class="stem" x1="312" x2="469.7" y1="195" y2="195"/>
+<circle class="dot" cx="469.7" cy="195" r="5"/>
+<text class="vl" x="479.7" y="199">24,000</text>
 </a>
 <a href="flowing-body.html#prana-ages" class="sp p-fl" data-tip="Kali Yuga, traditional — Our age, the shortest of the four. It began in 3102 BCE by the traditional count." aria-label="Kali Yuga, traditional: 432,000 years. Our age, the shortest of the four. It began in 3102 BCE by the traditional count.">
-<rect class="hit" x="0" y="168" width="900" height="23"/>
-<text class="lb" x="296" y="183">Kali Yuga, traditional</text>
-<line class="stem" x1="312" x2="514.9" y1="179" y2="179"/>
-<circle class="dot" cx="514.9" cy="179" r="5"/>
-<text class="vl" x="524.9" y="183">432,000</text>
+<rect class="hit" x="0" y="207" width="900" height="23"/>
+<text class="lb" x="296" y="222">Kali Yuga, traditional</text>
+<line class="stem" x1="312" x2="514.9" y1="218" y2="218"/>
+<circle class="dot" cx="514.9" cy="218" r="5"/>
+<text class="vl" x="524.9" y="222">432,000</text>
 </a>
 <a href="flowing-body.html#prana-ages" class="sp p-fl" data-tip="Mahayuga, the four ages — Satya, Treta, Dvapara and Kali, in the proportion 4 : 3 : 2 : 1." aria-label="Mahayuga, the four ages: 4.32 million years. Satya, Treta, Dvapara and Kali, in the proportion 4 : 3 : 2 : 1.">
-<rect class="hit" x="0" y="191" width="900" height="23"/>
-<text class="lb" x="296" y="206">Mahayuga, the four ages</text>
-<line class="stem" x1="312" x2="550.9" y1="202" y2="202"/>
-<circle class="dot" cx="550.9" cy="202" r="5"/>
-<text class="vl" x="560.9" y="206">4.32 million</text>
+<rect class="hit" x="0" y="230" width="900" height="23"/>
+<text class="lb" x="296" y="245">Mahayuga, the four ages</text>
+<line class="stem" x1="312" x2="550.9" y1="241" y2="241"/>
+<circle class="dot" cx="550.9" cy="241" r="5"/>
+<text class="vl" x="560.9" y="245">4.32 million</text>
 </a>
 <a href="flowing-body.html#prana-ages" class="sp p-fl" data-tip="Kalpa, one day of Brahma — A thousand mahayugas. As long again is Brahma’s night, while the worlds rest." aria-label="Kalpa, one day of Brahma: 4.32 billion years. A thousand mahayugas. As long again is Brahma’s night, while the worlds rest.">
-<rect class="hit" x="0" y="214" width="900" height="23"/>
-<text class="lb" x="296" y="229">Kalpa, one day of Brahma</text>
-<line class="stem" x1="312" x2="658.9" y1="225" y2="225"/>
-<circle class="dot" cx="658.9" cy="225" r="5"/>
-<text class="vl" x="668.9" y="229">4.32 billion</text>
+<rect class="hit" x="0" y="253" width="900" height="23"/>
+<text class="lb" x="296" y="268">Kalpa, one day of Brahma</text>
+<line class="stem" x1="312" x2="658.9" y1="264" y2="264"/>
+<circle class="dot" cx="658.9" cy="264" r="5"/>
+<text class="vl" x="668.9" y="268">4.32 billion</text>
 </a>
 <a href="flowing-body.html#prana-ages" class="sp p-fl" data-tip="The life of Brahma — A hundred years of Brahma’s days and nights. Then the whole begins again." aria-label="The life of Brahma: 311 trillion years. A hundred years of Brahma’s days and nights. Then the whole begins again.">
-<rect class="hit" x="0" y="237" width="900" height="23"/>
-<text class="lb" x="296" y="252">The life of Brahma</text>
-<line class="stem" x1="312" x2="833.7" y1="248" y2="248"/>
-<circle class="dot" cx="833.7" cy="248" r="5"/>
-<text class="vl" x="823.7" y="252" text-anchor="end">311 trillion</text>
+<rect class="hit" x="0" y="276" width="900" height="23"/>
+<text class="lb" x="296" y="291">The life of Brahma</text>
+<line class="stem" x1="312" x2="833.7" y1="287" y2="287"/>
+<circle class="dot" cx="833.7" cy="287" r="5"/>
+<text class="vl" x="823.7" y="291" text-anchor="end">311 trillion</text>
 </a>
+<rect class="gbar p-fl" x="20" y="183" width="3" height="115"/>
+<text class="gh p-fl" x="28" y="318">Pali Canon · the Buddha</text>
+<line class="grule p-fl" x1="28" x2="870" y1="323" y2="323"/>
 <a href="flowing-body.html#pali-ages" class="sp p-fl" data-tip="A kappa (Pali) — The Buddha gave no number: a mountain of rock stroked with cloth once a century wears away first (Samyutta Nikaya 15.5)." aria-label="A kappa (Pali): beyond counting years. The Buddha gave no number: a mountain of rock stroked with cloth once a century wears away first (Samyutta Nikaya 15.5).">
-<rect class="hit" x="0" y="260" width="900" height="23"/>
-<text class="lb" x="296" y="275">A kappa (Pali)</text>
-<line class="stem" x1="312" x2="852.0" y1="271" y2="271"/>
-<path class="arw" d="M862 271 l-9 -5 v10 z"/>
-<text class="vl" x="846" y="275" text-anchor="end">beyond counting</text>
+<rect class="hit" x="0" y="327" width="900" height="23"/>
+<text class="lb" x="296" y="342">A kappa (Pali)</text>
+<line class="stem" x1="312" x2="852.0" y1="338" y2="338"/>
+<path class="arw" d="M862 338 l-9 -5 v10 z"/>
+<text class="vl" x="846" y="342" text-anchor="end">beyond counting</text>
 </a>
-<rect class="sw p-te" x="0" y="297" width="10" height="10" rx="2"/>
-<text class="ph" x="18" y="307">Tempered</text>
+<rect class="gbar p-fl" x="20" y="326" width="3" height="23"/>
+<rect class="sw p-te" x="0" y="367" width="10" height="10" rx="2"/>
+<text class="ph" x="18" y="377">Tempered</text>
+<text class="gh p-te" x="28" y="399">Rome</text>
+<line class="grule p-te" x1="28" x2="870" y1="404" y2="404"/>
 <a href="tempered-body.html#rome-saeculum" class="sp p-te" data-tip="Saeculum (Rome) — The longest human life. Rome held its secular games once in each." aria-label="Saeculum (Rome): 100–110 years. The longest human life. Rome held its secular games once in each.">
-<rect class="hit" x="0" y="319" width="900" height="23"/>
-<text class="lb" x="296" y="334">Saeculum (Rome)</text>
-<line class="stem" x1="312" x2="385.5" y1="330" y2="330"/>
-<circle class="dot" cx="385.5" cy="330" r="5"/>
-<text class="vl" x="395.5" y="334">100–110</text>
-</a>
-<a href="astrology.html#tropical-ages" class="sp p-te" data-tip="An astrological age — One twelfth of the precession cycle, named for the sign behind the Sun at the March equinox." aria-label="An astrological age: ~2,150 years. One twelfth of the precession cycle, named for the sign behind the Sun at the March equinox.">
-<rect class="hit" x="0" y="342" width="900" height="23"/>
-<text class="lb" x="296" y="357">An astrological age</text>
-<line class="stem" x1="312" x2="432.0" y1="353" y2="353"/>
-<circle class="dot" cx="432.0" cy="353" r="5"/>
-<text class="vl" x="442.0" y="357">~2,150</text>
+<rect class="hit" x="0" y="408" width="900" height="23"/>
+<text class="lb" x="296" y="423">Saeculum (Rome)</text>
+<line class="stem" x1="312" x2="385.5" y1="419" y2="419"/>
+<circle class="dot" cx="385.5" cy="419" r="5"/>
+<text class="vl" x="395.5" y="423">100–110</text>
 </a>
 <a href="tempered-body.html#greek-chronos" class="sp p-te" data-tip="Cicero’s Great Year — When sun, moon and planets all return to the same places, by Cicero’s reckoning (Tacitus, Dialogue on Orators 16)." aria-label="Cicero’s Great Year: 12,954 years. When sun, moon and planets all return to the same places, by Cicero’s reckoning (Tacitus, Dialogue on Orators 16).">
-<rect class="hit" x="0" y="365" width="900" height="23"/>
-<text class="lb" x="296" y="380">Cicero’s Great Year</text>
-<line class="stem" x1="312" x2="460.0" y1="376" y2="376"/>
-<circle class="dot" cx="460.0" cy="376" r="5"/>
-<text class="vl" x="470.0" y="380">12,954</text>
+<rect class="hit" x="0" y="431" width="900" height="23"/>
+<text class="lb" x="296" y="446">Cicero’s Great Year</text>
+<line class="stem" x1="312" x2="460.0" y1="442" y2="442"/>
+<circle class="dot" cx="460.0" cy="442" r="5"/>
+<text class="vl" x="470.0" y="446">12,954</text>
+</a>
+<rect class="gbar p-te" x="20" y="407" width="3" height="46"/>
+<text class="gh p-te" x="28" y="473">Greek astronomy and astrology</text>
+<line class="grule p-te" x1="28" x2="870" y1="478" y2="478"/>
+<a href="astrology.html#tropical-ages" class="sp p-te" data-tip="An astrological age — One twelfth of the precession cycle, named for the sign behind the Sun at the March equinox." aria-label="An astrological age: ~2,150 years. One twelfth of the precession cycle, named for the sign behind the Sun at the March equinox.">
+<rect class="hit" x="0" y="482" width="900" height="23"/>
+<text class="lb" x="296" y="497">An astrological age</text>
+<line class="stem" x1="312" x2="432.0" y1="493" y2="493"/>
+<circle class="dot" cx="432.0" cy="493" r="5"/>
+<text class="vl" x="442.0" y="497">~2,150</text>
 </a>
 <a href="astrology.html#tropical-ages" class="sp p-te" data-tip="The Great Year, traditional — 72 years per degree of precession, times 360 degrees. Astrology’s round figure for the twelve ages." aria-label="The Great Year, traditional: 25,920 years. 72 years per degree of precession, times 360 degrees. Astrology’s round figure for the twelve ages.">
-<rect class="hit" x="0" y="388" width="900" height="23"/>
-<text class="lb" x="296" y="403">The Great Year, traditional</text>
-<line class="stem" x1="312" x2="470.9" y1="399" y2="399"/>
-<circle class="dot" cx="470.9" cy="399" r="5"/>
-<text class="vl" x="480.9" y="403">25,920</text>
+<rect class="hit" x="0" y="505" width="900" height="23"/>
+<text class="lb" x="296" y="520">The Great Year, traditional</text>
+<line class="stem" x1="312" x2="470.9" y1="516" y2="516"/>
+<circle class="dot" cx="470.9" cy="516" r="5"/>
+<text class="vl" x="480.9" y="520">25,920</text>
 </a>
 <a href="astrology.html#tropical-ages" class="sp p-te" data-tip="Precession, by Ptolemy — Ptolemy took precession to be one degree a century, which makes a full circle 36,000 years." aria-label="Precession, by Ptolemy: 36,000 years. Ptolemy took precession to be one degree a century, which makes a full circle 36,000 years.">
-<rect class="hit" x="0" y="411" width="900" height="23"/>
-<text class="lb" x="296" y="426">Precession, by Ptolemy</text>
-<line class="stem" x1="312" x2="476.0" y1="422" y2="422"/>
-<circle class="dot" cx="476.0" cy="422" r="5"/>
-<text class="vl" x="486.0" y="426">36,000</text>
+<rect class="hit" x="0" y="528" width="900" height="23"/>
+<text class="lb" x="296" y="543">Precession, by Ptolemy</text>
+<line class="stem" x1="312" x2="476.0" y1="539" y2="539"/>
+<circle class="dot" cx="476.0" cy="539" r="5"/>
+<text class="vl" x="486.0" y="543">36,000</text>
 </a>
-<rect class="sw p-gi" x="0" y="448" width="10" height="10" rx="2"/>
-<text class="ph" x="18" y="458">Given</text>
+<rect class="gbar p-te" x="20" y="481" width="3" height="69"/>
+<rect class="sw p-gi" x="0" y="568" width="10" height="10" rx="2"/>
+<text class="ph" x="18" y="578">Given</text>
+<text class="gh p-gi" x="28" y="600">Torah and Talmud</text>
+<line class="grule p-gi" x1="28" x2="870" y1="605" y2="605"/>
 <a href="given-body.html#torah-zman" class="sp p-gi" data-tip="Shmita and Jubilee — The land rests every seventh year; after seven sevens, the Jubilee frees slaves and returns land." aria-label="Shmita and Jubilee: 7 and 50 years. The land rests every seventh year; after seven sevens, the Jubilee frees slaves and returns land.">
-<rect class="hit" x="0" y="470" width="900" height="23"/>
-<text class="lb" x="296" y="485">Shmita and Jubilee</text>
-<line class="stem" x1="312" x2="373.2" y1="481" y2="481"/>
-<circle class="dot" cx="373.2" cy="481" r="5"/>
-<text class="vl" x="383.2" y="485">7 and 50</text>
-</a>
-<a href="given-body.html#tawhid-dahr" class="sp p-gi" data-tip="A renewer each century — “Allah will raise for this community at the end of every 100 years the one who will renovate its religion for it” (Abu Dawud)." aria-label="A renewer each century: 100 years. “Allah will raise for this community at the end of every 100 years the one who will renovate its religion for it” (Abu Dawud).">
-<rect class="hit" x="0" y="493" width="900" height="23"/>
-<text class="lb" x="296" y="508">A renewer each century</text>
-<line class="stem" x1="312" x2="384.0" y1="504" y2="504"/>
-<circle class="dot" cx="384.0" cy="504" r="5"/>
-<text class="vl" x="394.0" y="508">100</text>
-</a>
-<a href="astrology.html#persian" class="sp p-gi" data-tip="Great conjunctions (Abu Ma‘shar) — Jupiter meets Saturn every 20 years, changes element every 240, and comes round in about 960. Abu Ma‘shar read history by them." aria-label="Great conjunctions (Abu Ma‘shar): 20 · 240 · 960 years. Jupiter meets Saturn every 20 years, changes element every 240, and comes round in about 960. Abu Ma‘shar read history by them.">
-<rect class="hit" x="0" y="516" width="900" height="23"/>
-<text class="lb" x="296" y="531">Great conjunctions (Abu Ma‘shar)</text>
-<line class="stem" x1="312" x2="419.4" y1="527" y2="527"/>
-<circle class="dot" cx="419.4" cy="527" r="5"/>
-<text class="vl" x="429.4" y="531">20 · 240 · 960</text>
-</a>
-<a href="given-body.html#agape-ages" class="sp p-gi" data-tip="A day with God — “A thousand years in thy sight are but as yesterday” (Psalm 90:4; 2 Peter 3:8; Quran 22:47)." aria-label="A day with God: 1,000 years. “A thousand years in thy sight are but as yesterday” (Psalm 90:4; 2 Peter 3:8; Quran 22:47).">
-<rect class="hit" x="0" y="539" width="900" height="23"/>
-<text class="lb" x="296" y="554">A day with God</text>
-<line class="stem" x1="312" x2="420.0" y1="550" y2="550"/>
-<circle class="dot" cx="420.0" cy="550" r="5"/>
-<text class="vl" x="430.0" y="554">1,000</text>
+<rect class="hit" x="0" y="609" width="900" height="23"/>
+<text class="lb" x="296" y="624">Shmita and Jubilee</text>
+<line class="stem" x1="312" x2="373.2" y1="620" y2="620"/>
+<circle class="dot" cx="373.2" cy="620" r="5"/>
+<text class="vl" x="383.2" y="624">7 and 50</text>
 </a>
 <a href="given-body.html#torah-zman" class="sp p-gi" data-tip="The six thousand years — Two thousand of chaos, two thousand of Torah, two thousand of the Messiah (Talmud, Sanhedrin 97a)." aria-label="The six thousand years: 6,000 years. Two thousand of chaos, two thousand of Torah, two thousand of the Messiah (Talmud, Sanhedrin 97a).">
-<rect class="hit" x="0" y="562" width="900" height="23"/>
-<text class="lb" x="296" y="577">The six thousand years</text>
-<line class="stem" x1="312" x2="448.0" y1="573" y2="573"/>
-<circle class="dot" cx="448.0" cy="573" r="5"/>
-<text class="vl" x="458.0" y="577">6,000</text>
+<rect class="hit" x="0" y="632" width="900" height="23"/>
+<text class="lb" x="296" y="647">The six thousand years</text>
+<line class="stem" x1="312" x2="448.0" y1="643" y2="643"/>
+<circle class="dot" cx="448.0" cy="643" r="5"/>
+<text class="vl" x="458.0" y="647">6,000</text>
+</a>
+<rect class="gbar p-gi" x="20" y="608" width="3" height="46"/>
+<text class="gh p-gi" x="28" y="674">Psalms, Peter and the Quran, together</text>
+<line class="grule p-gi" x1="28" x2="870" y1="679" y2="679"/>
+<a href="given-body.html#agape-ages" class="sp p-gi" data-tip="A day with God — “A thousand years in thy sight are but as yesterday” (Psalm 90:4; 2 Peter 3:8; Quran 22:47)." aria-label="A day with God: 1,000 years. “A thousand years in thy sight are but as yesterday” (Psalm 90:4; 2 Peter 3:8; Quran 22:47).">
+<rect class="hit" x="0" y="683" width="900" height="23"/>
+<text class="lb" x="296" y="698">A day with God</text>
+<line class="stem" x1="312" x2="420.0" y1="694" y2="694"/>
+<circle class="dot" cx="420.0" cy="694" r="5"/>
+<text class="vl" x="430.0" y="698">1,000</text>
+</a>
+<rect class="gbar p-gi" x="20" y="682" width="3" height="23"/>
+<text class="gh p-gi" x="28" y="725">Quran and Hadith</text>
+<line class="grule p-gi" x1="28" x2="870" y1="730" y2="730"/>
+<a href="given-body.html#tawhid-dahr" class="sp p-gi" data-tip="A renewer each century — “Allah will raise for this community at the end of every 100 years the one who will renovate its religion for it” (Abu Dawud)." aria-label="A renewer each century: 100 years. “Allah will raise for this community at the end of every 100 years the one who will renovate its religion for it” (Abu Dawud).">
+<rect class="hit" x="0" y="734" width="900" height="23"/>
+<text class="lb" x="296" y="749">A renewer each century</text>
+<line class="stem" x1="312" x2="384.0" y1="745" y2="745"/>
+<circle class="dot" cx="384.0" cy="745" r="5"/>
+<text class="vl" x="394.0" y="749">100</text>
 </a>
 <a href="given-body.html#tawhid-dahr" class="sp p-gi" data-tip="A day of fifty thousand years — The day in which the angels and the Spirit ascend to God (Quran 70:4)." aria-label="A day of fifty thousand years: 50,000 years. The day in which the angels and the Spirit ascend to God (Quran 70:4).">
-<rect class="hit" x="0" y="585" width="900" height="23"/>
-<text class="lb" x="296" y="600">A day of fifty thousand years</text>
-<line class="stem" x1="312" x2="481.2" y1="596" y2="596"/>
-<circle class="dot" cx="481.2" cy="596" r="5"/>
-<text class="vl" x="491.2" y="600">50,000</text>
+<rect class="hit" x="0" y="757" width="900" height="23"/>
+<text class="lb" x="296" y="772">A day of fifty thousand years</text>
+<line class="stem" x1="312" x2="481.2" y1="768" y2="768"/>
+<circle class="dot" cx="481.2" cy="768" r="5"/>
+<text class="vl" x="491.2" y="772">50,000</text>
 </a>
-<rect class="sw p-me" x="0" y="622" width="10" height="10" rx="2"/>
-<text class="ph" x="18" y="632">Measured</text>
+<rect class="gbar p-gi" x="20" y="733" width="3" height="46"/>
+<text class="gh p-gi" x="28" y="799">Islamic astrology</text>
+<line class="grule p-gi" x1="28" x2="870" y1="804" y2="804"/>
+<a href="astrology.html#persian" class="sp p-gi" data-tip="Great conjunctions (Abu Ma‘shar) — Jupiter meets Saturn every 20 years, changes element every 240, and comes round in about 960. Abu Ma‘shar read history by them." aria-label="Great conjunctions (Abu Ma‘shar): 20 · 240 · 960 years. Jupiter meets Saturn every 20 years, changes element every 240, and comes round in about 960. Abu Ma‘shar read history by them.">
+<rect class="hit" x="0" y="808" width="900" height="23"/>
+<text class="lb" x="296" y="823">Great conjunctions (Abu Ma‘shar)</text>
+<line class="stem" x1="312" x2="419.4" y1="819" y2="819"/>
+<circle class="dot" cx="419.4" cy="819" r="5"/>
+<text class="vl" x="429.4" y="823">20 · 240 · 960</text>
+</a>
+<rect class="gbar p-gi" x="20" y="807" width="3" height="23"/>
+<rect class="sw p-me" x="0" y="848" width="10" height="10" rx="2"/>
+<text class="ph" x="18" y="858">Measured</text>
+<text class="gh p-me" x="28" y="880">The Sun and the Earth</text>
+<line class="grule p-me" x1="28" x2="870" y1="885" y2="885"/>
 <a href="measured-body.html#science-time" class="sp p-me" data-tip="Sunspot cycle — The Sun’s magnetic activity rises and falls about every eleven years." aria-label="Sunspot cycle: ~11 years. The Sun’s magnetic activity rises and falls about every eleven years.">
-<rect class="hit" x="0" y="644" width="900" height="23"/>
-<text class="lb" x="296" y="659">Sunspot cycle</text>
-<line class="stem" x1="312" x2="349.5" y1="655" y2="655"/>
-<circle class="dot" cx="349.5" cy="655" r="5"/>
-<text class="vl" x="359.5" y="659">~11</text>
-</a>
-<a href="measured-body.html#capital" class="sp p-me" data-tip="Kondratiev wave (Capital) — Long waves of boom and slump in capitalist economies, proposed in the 1920s. Much disputed." aria-label="Kondratiev wave (Capital): ~50 years. Long waves of boom and slump in capitalist economies, proposed in the 1920s. Much disputed.">
-<rect class="hit" x="0" y="667" width="900" height="23"/>
-<text class="lb" x="296" y="682">Kondratiev wave (Capital)</text>
-<line class="stem" x1="312" x2="373.2" y1="678" y2="678"/>
-<circle class="dot" cx="373.2" cy="678" r="5"/>
-<text class="vl" x="383.2" y="682">~50</text>
+<rect class="hit" x="0" y="889" width="900" height="23"/>
+<text class="lb" x="296" y="904">Sunspot cycle</text>
+<line class="stem" x1="312" x2="349.5" y1="900" y2="900"/>
+<circle class="dot" cx="349.5" cy="900" r="5"/>
+<text class="vl" x="359.5" y="904">~11</text>
 </a>
 <a href="measured-body.html#science-time" class="sp p-me" data-tip="The Holocene, so far — The warm age since the last glaciation ended, in which farming, cities and writing all arose." aria-label="The Holocene, so far: 11,700 years. The warm age since the last glaciation ended, in which farming, cities and writing all arose.">
-<rect class="hit" x="0" y="690" width="900" height="23"/>
-<text class="lb" x="296" y="705">The Holocene, so far</text>
-<line class="stem" x1="312" x2="458.5" y1="701" y2="701"/>
-<circle class="dot" cx="458.5" cy="701" r="5"/>
-<text class="vl" x="468.5" y="705">11,700</text>
+<rect class="hit" x="0" y="912" width="900" height="23"/>
+<text class="lb" x="296" y="927">The Holocene, so far</text>
+<line class="stem" x1="312" x2="458.5" y1="923" y2="923"/>
+<circle class="dot" cx="458.5" cy="923" r="5"/>
+<text class="vl" x="468.5" y="927">11,700</text>
 </a>
 <a href="astrology.html#tropical-ages" class="sp p-me" data-tip="Axial precession — The wobble of the earth’s axis, measured. It is the clock behind the astrological ages." aria-label="Axial precession: 25,772 years. The wobble of the earth’s axis, measured. It is the clock behind the astrological ages.">
-<rect class="hit" x="0" y="713" width="900" height="23"/>
-<text class="lb" x="296" y="728">Axial precession</text>
-<line class="stem" x1="312" x2="470.8" y1="724" y2="724"/>
-<circle class="dot" cx="470.8" cy="724" r="5"/>
-<text class="vl" x="480.8" y="728">25,772</text>
+<rect class="hit" x="0" y="935" width="900" height="23"/>
+<text class="lb" x="296" y="950">Axial precession</text>
+<line class="stem" x1="312" x2="470.8" y1="946" y2="946"/>
+<circle class="dot" cx="470.8" cy="946" r="5"/>
+<text class="vl" x="480.8" y="950">25,772</text>
 </a>
 <a href="measured-body.html#science-time" class="sp p-me" data-tip="Obliquity cycle (Milankovitch) — The tilt of the earth’s axis rocks between about 22.1° and 24.5°, pacing the ice ages." aria-label="Obliquity cycle (Milankovitch): 41,000 years. The tilt of the earth’s axis rocks between about 22.1° and 24.5°, pacing the ice ages.">
-<rect class="hit" x="0" y="736" width="900" height="23"/>
-<text class="lb" x="296" y="751">Obliquity cycle (Milankovitch)</text>
-<line class="stem" x1="312" x2="478.1" y1="747" y2="747"/>
-<circle class="dot" cx="478.1" cy="747" r="5"/>
-<text class="vl" x="488.1" y="751">41,000</text>
+<rect class="hit" x="0" y="958" width="900" height="23"/>
+<text class="lb" x="296" y="973">Obliquity cycle (Milankovitch)</text>
+<line class="stem" x1="312" x2="478.1" y1="969" y2="969"/>
+<circle class="dot" cx="478.1" cy="969" r="5"/>
+<text class="vl" x="488.1" y="973">41,000</text>
 </a>
 <a href="measured-body.html#science-time" class="sp p-me" data-tip="Eccentricity cycle (Milankovitch) — The earth’s orbit stretches and rounds. For the last million years, the ice ages have kept this beat." aria-label="Eccentricity cycle (Milankovitch): ~100,000 years. The earth’s orbit stretches and rounds. For the last million years, the ice ages have kept this beat.">
-<rect class="hit" x="0" y="759" width="900" height="23"/>
-<text class="lb" x="296" y="774">Eccentricity cycle (Milankovitch)</text>
-<line class="stem" x1="312" x2="492.0" y1="770" y2="770"/>
-<circle class="dot" cx="492.0" cy="770" r="5"/>
-<text class="vl" x="502.0" y="774">~100,000</text>
+<rect class="hit" x="0" y="981" width="900" height="23"/>
+<text class="lb" x="296" y="996">Eccentricity cycle (Milankovitch)</text>
+<line class="stem" x1="312" x2="492.0" y1="992" y2="992"/>
+<circle class="dot" cx="492.0" cy="992" r="5"/>
+<text class="vl" x="502.0" y="996">~100,000</text>
 </a>
+<rect class="gbar p-me" x="20" y="888" width="3" height="115"/>
+<text class="gh p-me" x="28" y="1023">Capital</text>
+<line class="grule p-me" x1="28" x2="870" y1="1028" y2="1028"/>
+<a href="measured-body.html#capital" class="sp p-me" data-tip="Kondratiev wave (Capital) — Long waves of boom and slump in capitalist economies, proposed in the 1920s. Much disputed." aria-label="Kondratiev wave (Capital): ~50 years. Long waves of boom and slump in capitalist economies, proposed in the 1920s. Much disputed.">
+<rect class="hit" x="0" y="1032" width="900" height="23"/>
+<text class="lb" x="296" y="1047">Kondratiev wave (Capital)</text>
+<line class="stem" x1="312" x2="373.2" y1="1043" y2="1043"/>
+<circle class="dot" cx="373.2" cy="1043" r="5"/>
+<text class="vl" x="383.2" y="1047">~50</text>
+</a>
+<rect class="gbar p-me" x="20" y="1031" width="3" height="23"/>
+<text class="gh p-me" x="28" y="1074">Life</text>
+<line class="grule p-me" x1="28" x2="870" y1="1079" y2="1079"/>
 <a href="measured-body.html#science-time" class="sp p-me" data-tip="Homo sapiens — The oldest known fossils of our species, from Jebel Irhoud in Morocco." aria-label="Homo sapiens: ~300,000 years. The oldest known fossils of our species, from Jebel Irhoud in Morocco.">
-<rect class="hit" x="0" y="782" width="900" height="23"/>
-<text class="lb" x="296" y="797">Homo sapiens</text>
-<line class="stem" x1="312" x2="509.2" y1="793" y2="793"/>
-<circle class="dot" cx="509.2" cy="793" r="5"/>
-<text class="vl" x="519.2" y="797">~300,000</text>
+<rect class="hit" x="0" y="1083" width="900" height="23"/>
+<text class="lb" x="296" y="1098">Homo sapiens</text>
+<line class="stem" x1="312" x2="509.2" y1="1094" y2="1094"/>
+<circle class="dot" cx="509.2" cy="1094" r="5"/>
+<text class="vl" x="519.2" y="1098">~300,000</text>
 </a>
+<rect class="gbar p-me" x="20" y="1082" width="3" height="23"/>
+<text class="gh p-me" x="28" y="1125">The cosmos</text>
+<line class="grule p-me" x1="28" x2="870" y1="1130" y2="1130"/>
 <a href="measured-body.html#science-cosmos" class="sp p-me" data-tip="Galactic year — The time the Sun takes to circle the centre of the Milky Way." aria-label="Galactic year: ~225 million years. The time the Sun takes to circle the centre of the Milky Way.">
-<rect class="hit" x="0" y="805" width="900" height="23"/>
-<text class="lb" x="296" y="820">Galactic year</text>
-<line class="stem" x1="312" x2="612.7" y1="816" y2="816"/>
-<circle class="dot" cx="612.7" cy="816" r="5"/>
-<text class="vl" x="622.7" y="820">~225 million</text>
+<rect class="hit" x="0" y="1134" width="900" height="23"/>
+<text class="lb" x="296" y="1149">Galactic year</text>
+<line class="stem" x1="312" x2="612.7" y1="1145" y2="1145"/>
+<circle class="dot" cx="612.7" cy="1145" r="5"/>
+<text class="vl" x="622.7" y="1149">~225 million</text>
 </a>
 <a href="measured-body.html#science-cosmos" class="sp p-me" data-tip="Age of the Earth — From the oldest meteorites and rocks, by radiometric dating." aria-label="Age of the Earth: 4.54 billion years. From the oldest meteorites and rocks, by radiometric dating.">
-<rect class="hit" x="0" y="828" width="900" height="23"/>
-<text class="lb" x="296" y="843">Age of the Earth</text>
-<line class="stem" x1="312" x2="659.7" y1="839" y2="839"/>
-<circle class="dot" cx="659.7" cy="839" r="5"/>
-<text class="vl" x="669.7" y="843">4.54 billion</text>
+<rect class="hit" x="0" y="1157" width="900" height="23"/>
+<text class="lb" x="296" y="1172">Age of the Earth</text>
+<line class="stem" x1="312" x2="659.7" y1="1168" y2="1168"/>
+<circle class="dot" cx="659.7" cy="1168" r="5"/>
+<text class="vl" x="669.7" y="1172">4.54 billion</text>
 </a>
 <a href="measured-body.html#science-cosmos" class="sp p-me" data-tip="Age of the universe — Since the Big Bang: 13.787 ± 0.020 billion years (Planck satellite, 2018)." aria-label="Age of the universe: 13.8 billion years. Since the Big Bang: 13.787 ± 0.020 billion years (Planck satellite, 2018).">
-<rect class="hit" x="0" y="851" width="900" height="23"/>
-<text class="lb" x="296" y="866">Age of the universe</text>
-<line class="stem" x1="312" x2="677.0" y1="862" y2="862"/>
-<circle class="dot" cx="677.0" cy="862" r="5"/>
-<text class="vl" x="687.0" y="866">13.8 billion</text>
+<rect class="hit" x="0" y="1180" width="900" height="23"/>
+<text class="lb" x="296" y="1195">Age of the universe</text>
+<line class="stem" x1="312" x2="677.0" y1="1191" y2="1191"/>
+<circle class="dot" cx="677.0" cy="1191" r="5"/>
+<text class="vl" x="687.0" y="1195">13.8 billion</text>
 </a>
 <a href="measured-body.html#science-cosmos" class="sp p-me" data-tip="The age of stars ends — The end of the age of stars: they form for 1 to 100 trillion years, then the gas runs out and the universe grows dark (Adams and Laughlin, 1997)." aria-label="The age of stars ends: ~100 trillion years. The end of the age of stars: they form for 1 to 100 trillion years, then the gas runs out and the universe grows dark (Adams and Laughlin, 1997).">
-<rect class="hit" x="0" y="874" width="900" height="23"/>
-<text class="lb" x="296" y="889">The age of stars ends</text>
-<line class="stem" x1="312" x2="816.0" y1="885" y2="885"/>
-<circle class="dot" cx="816.0" cy="885" r="5"/>
-<text class="vl" x="806.0" y="889" text-anchor="end">~100 trillion</text>
+<rect class="hit" x="0" y="1203" width="900" height="23"/>
+<text class="lb" x="296" y="1218">The age of stars ends</text>
+<line class="stem" x1="312" x2="816.0" y1="1214" y2="1214"/>
+<circle class="dot" cx="816.0" cy="1214" r="5"/>
+<text class="vl" x="806.0" y="1218" text-anchor="end">~100 trillion</text>
 </a>
 <a href="measured-body.html#science-cosmos" class="sp p-me" data-tip="Heat death — When even black holes have evaporated, and nothing is left to happen." aria-label="Heat death: 10¹⁰⁰ and on years. When even black holes have evaporated, and nothing is left to happen.">
-<rect class="hit" x="0" y="897" width="900" height="23"/>
-<text class="lb" x="296" y="912">Heat death</text>
-<line class="stem" x1="312" x2="852.0" y1="908" y2="908"/>
-<path class="arw" d="M862 908 l-9 -5 v10 z"/>
-<text class="vl" x="846" y="912" text-anchor="end">10¹⁰⁰ and on</text>
+<rect class="hit" x="0" y="1226" width="900" height="23"/>
+<text class="lb" x="296" y="1241">Heat death</text>
+<line class="stem" x1="312" x2="852.0" y1="1237" y2="1237"/>
+<path class="arw" d="M862 1237 l-9 -5 v10 z"/>
+<text class="vl" x="846" y="1241" text-anchor="end">10¹⁰⁰ and on</text>
 </a>
+<rect class="gbar p-me" x="20" y="1133" width="3" height="115"/>
 </svg>
       </div><figcaption>Hover or tap a row for what it is; click it to go to its page. The shaded columns mark where old and new counts land close together.</figcaption></figure>
       <details class="tdet"><summary>Show as a table</summary>
-<div class="scroll"><table class="spans-tbl"><thead><tr><th>Pillar</th><th>Span</th><th>Years</th><th>What it is</th></tr></thead><tbody>
-<tr><td><span class="sw-i p-fl"></span>Flowing</td><td><a href="flowing-body.html#qi-ages">Sixty-year cycle (China)</a></td><td>60</td><td>Ten stems and twelve branches paired in turn. The current cycle began in 1984.</td></tr>
-<tr><td><span class="sw-i p-fl"></span>Flowing</td><td><a href="flowing-body.html#qi-ages">Three Yuan (feng shui)</a></td><td>180</td><td>Nine periods of twenty years. Period 9 runs 2024 to 2043.</td></tr>
-<tr><td><span class="sw-i p-fl"></span>Flowing</td><td><a href="astrology.html#jyotish-ages">Yukteswar’s cycle of the ages, 1894</a></td><td>24,000</td><td>Sri Yukteswar’s modern reading: the four yugas rise and fall in 24,000 years, tied to precession.</td></tr>
-<tr><td><span class="sw-i p-fl"></span>Flowing</td><td><a href="flowing-body.html#qi-ages">Shao Yong’s cosmic year (yuan)</a></td><td>129,600</td><td>Twelve hui of 10,800 years, scaled up from the day. Eleventh-century China.</td></tr>
-<tr><td><span class="sw-i p-fl"></span>Flowing</td><td><a href="flowing-body.html#prana-ages">Kali Yuga, traditional</a></td><td>432,000</td><td>Our age, the shortest of the four. It began in 3102 BCE by the traditional count.</td></tr>
-<tr><td><span class="sw-i p-fl"></span>Flowing</td><td><a href="flowing-body.html#prana-ages">Mahayuga, the four ages</a></td><td>4.32 million</td><td>Satya, Treta, Dvapara and Kali, in the proportion 4 : 3 : 2 : 1.</td></tr>
-<tr><td><span class="sw-i p-fl"></span>Flowing</td><td><a href="flowing-body.html#prana-ages">Kalpa, one day of Brahma</a></td><td>4.32 billion</td><td>A thousand mahayugas. As long again is Brahma’s night, while the worlds rest.</td></tr>
-<tr><td><span class="sw-i p-fl"></span>Flowing</td><td><a href="flowing-body.html#prana-ages">The life of Brahma</a></td><td>311 trillion</td><td>A hundred years of Brahma’s days and nights. Then the whole begins again.</td></tr>
-<tr><td><span class="sw-i p-fl"></span>Flowing</td><td><a href="flowing-body.html#pali-ages">A kappa (Pali)</a></td><td>beyond counting</td><td>The Buddha gave no number: a mountain of rock stroked with cloth once a century wears away first (Samyutta Nikaya 15.5).</td></tr>
-<tr><td><span class="sw-i p-te"></span>Tempered</td><td><a href="tempered-body.html#rome-saeculum">Saeculum (Rome)</a></td><td>100–110</td><td>The longest human life. Rome held its secular games once in each.</td></tr>
-<tr><td><span class="sw-i p-te"></span>Tempered</td><td><a href="astrology.html#tropical-ages">An astrological age</a></td><td>~2,150</td><td>One twelfth of the precession cycle, named for the sign behind the Sun at the March equinox.</td></tr>
-<tr><td><span class="sw-i p-te"></span>Tempered</td><td><a href="tempered-body.html#greek-chronos">Cicero’s Great Year</a></td><td>12,954</td><td>When sun, moon and planets all return to the same places, by Cicero’s reckoning (Tacitus, Dialogue on Orators 16).</td></tr>
-<tr><td><span class="sw-i p-te"></span>Tempered</td><td><a href="astrology.html#tropical-ages">The Great Year, traditional</a></td><td>25,920</td><td>72 years per degree of precession, times 360 degrees. Astrology’s round figure for the twelve ages.</td></tr>
-<tr><td><span class="sw-i p-te"></span>Tempered</td><td><a href="astrology.html#tropical-ages">Precession, by Ptolemy</a></td><td>36,000</td><td>Ptolemy took precession to be one degree a century, which makes a full circle 36,000 years.</td></tr>
-<tr><td><span class="sw-i p-gi"></span>Given</td><td><a href="given-body.html#torah-zman">Shmita and Jubilee</a></td><td>7 and 50</td><td>The land rests every seventh year; after seven sevens, the Jubilee frees slaves and returns land.</td></tr>
-<tr><td><span class="sw-i p-gi"></span>Given</td><td><a href="given-body.html#tawhid-dahr">A renewer each century</a></td><td>100</td><td>“Allah will raise for this community at the end of every 100 years the one who will renovate its religion for it” (Abu Dawud).</td></tr>
-<tr><td><span class="sw-i p-gi"></span>Given</td><td><a href="astrology.html#persian">Great conjunctions (Abu Ma‘shar)</a></td><td>20 · 240 · 960</td><td>Jupiter meets Saturn every 20 years, changes element every 240, and comes round in about 960. Abu Ma‘shar read history by them.</td></tr>
-<tr><td><span class="sw-i p-gi"></span>Given</td><td><a href="given-body.html#agape-ages">A day with God</a></td><td>1,000</td><td>“A thousand years in thy sight are but as yesterday” (Psalm 90:4; 2 Peter 3:8; Quran 22:47).</td></tr>
-<tr><td><span class="sw-i p-gi"></span>Given</td><td><a href="given-body.html#torah-zman">The six thousand years</a></td><td>6,000</td><td>Two thousand of chaos, two thousand of Torah, two thousand of the Messiah (Talmud, Sanhedrin 97a).</td></tr>
-<tr><td><span class="sw-i p-gi"></span>Given</td><td><a href="given-body.html#tawhid-dahr">A day of fifty thousand years</a></td><td>50,000</td><td>The day in which the angels and the Spirit ascend to God (Quran 70:4).</td></tr>
-<tr><td><span class="sw-i p-me"></span>Measured</td><td><a href="measured-body.html#science-time">Sunspot cycle</a></td><td>~11</td><td>The Sun’s magnetic activity rises and falls about every eleven years.</td></tr>
-<tr><td><span class="sw-i p-me"></span>Measured</td><td><a href="measured-body.html#capital">Kondratiev wave (Capital)</a></td><td>~50</td><td>Long waves of boom and slump in capitalist economies, proposed in the 1920s. Much disputed.</td></tr>
-<tr><td><span class="sw-i p-me"></span>Measured</td><td><a href="measured-body.html#science-time">The Holocene, so far</a></td><td>11,700</td><td>The warm age since the last glaciation ended, in which farming, cities and writing all arose.</td></tr>
-<tr><td><span class="sw-i p-me"></span>Measured</td><td><a href="astrology.html#tropical-ages">Axial precession</a></td><td>25,772</td><td>The wobble of the earth’s axis, measured. It is the clock behind the astrological ages.</td></tr>
-<tr><td><span class="sw-i p-me"></span>Measured</td><td><a href="measured-body.html#science-time">Obliquity cycle (Milankovitch)</a></td><td>41,000</td><td>The tilt of the earth’s axis rocks between about 22.1° and 24.5°, pacing the ice ages.</td></tr>
-<tr><td><span class="sw-i p-me"></span>Measured</td><td><a href="measured-body.html#science-time">Eccentricity cycle (Milankovitch)</a></td><td>~100,000</td><td>The earth’s orbit stretches and rounds. For the last million years, the ice ages have kept this beat.</td></tr>
-<tr><td><span class="sw-i p-me"></span>Measured</td><td><a href="measured-body.html#science-time">Homo sapiens</a></td><td>~300,000</td><td>The oldest known fossils of our species, from Jebel Irhoud in Morocco.</td></tr>
-<tr><td><span class="sw-i p-me"></span>Measured</td><td><a href="measured-body.html#science-cosmos">Galactic year</a></td><td>~225 million</td><td>The time the Sun takes to circle the centre of the Milky Way.</td></tr>
-<tr><td><span class="sw-i p-me"></span>Measured</td><td><a href="measured-body.html#science-cosmos">Age of the Earth</a></td><td>4.54 billion</td><td>From the oldest meteorites and rocks, by radiometric dating.</td></tr>
-<tr><td><span class="sw-i p-me"></span>Measured</td><td><a href="measured-body.html#science-cosmos">Age of the universe</a></td><td>13.8 billion</td><td>Since the Big Bang: 13.787 ± 0.020 billion years (Planck satellite, 2018).</td></tr>
-<tr><td><span class="sw-i p-me"></span>Measured</td><td><a href="measured-body.html#science-cosmos">The age of stars ends</a></td><td>~100 trillion</td><td>The end of the age of stars: they form for 1 to 100 trillion years, then the gas runs out and the universe grows dark (Adams and Laughlin, 1997).</td></tr>
-<tr><td><span class="sw-i p-me"></span>Measured</td><td><a href="measured-body.html#science-cosmos">Heat death</a></td><td>10¹⁰⁰ and on</td><td>When even black holes have evaporated, and nothing is left to happen.</td></tr>
+<div class="scroll"><table class="spans-tbl"><thead><tr><th>Pillar</th><th>Tradition</th><th>Span</th><th>Years</th><th>What it is</th></tr></thead><tbody>
+<tr><td><span class="sw-i p-fl"></span>Flowing</td><td>China · the calendar, feng shui and the I Ching</td><td><a href="flowing-body.html#qi-ages">Sixty-year cycle (China)</a></td><td>60</td><td>Ten stems and twelve branches paired in turn. The current cycle began in 1984.</td></tr>
+<tr><td><span class="sw-i p-fl"></span>Flowing</td><td>China · the calendar, feng shui and the I Ching</td><td><a href="flowing-body.html#qi-ages">Three Yuan (feng shui)</a></td><td>180</td><td>Nine periods of twenty years. Period 9 runs 2024 to 2043.</td></tr>
+<tr><td><span class="sw-i p-fl"></span>Flowing</td><td>China · the calendar, feng shui and the I Ching</td><td><a href="flowing-body.html#qi-ages">Shao Yong’s cosmic year (yuan)</a></td><td>129,600</td><td>Twelve hui of 10,800 years, scaled up from the day. Eleventh-century China.</td></tr>
+<tr><td><span class="sw-i p-fl"></span>Flowing</td><td>India · the yugas of Manu and the Puranas</td><td><a href="astrology.html#jyotish-ages">Yukteswar’s cycle of the ages, 1894</a></td><td>24,000</td><td>Sri Yukteswar’s modern reading: the four yugas rise and fall in 24,000 years, tied to precession.</td></tr>
+<tr><td><span class="sw-i p-fl"></span>Flowing</td><td>India · the yugas of Manu and the Puranas</td><td><a href="flowing-body.html#prana-ages">Kali Yuga, traditional</a></td><td>432,000</td><td>Our age, the shortest of the four. It began in 3102 BCE by the traditional count.</td></tr>
+<tr><td><span class="sw-i p-fl"></span>Flowing</td><td>India · the yugas of Manu and the Puranas</td><td><a href="flowing-body.html#prana-ages">Mahayuga, the four ages</a></td><td>4.32 million</td><td>Satya, Treta, Dvapara and Kali, in the proportion 4 : 3 : 2 : 1.</td></tr>
+<tr><td><span class="sw-i p-fl"></span>Flowing</td><td>India · the yugas of Manu and the Puranas</td><td><a href="flowing-body.html#prana-ages">Kalpa, one day of Brahma</a></td><td>4.32 billion</td><td>A thousand mahayugas. As long again is Brahma’s night, while the worlds rest.</td></tr>
+<tr><td><span class="sw-i p-fl"></span>Flowing</td><td>India · the yugas of Manu and the Puranas</td><td><a href="flowing-body.html#prana-ages">The life of Brahma</a></td><td>311 trillion</td><td>A hundred years of Brahma’s days and nights. Then the whole begins again.</td></tr>
+<tr><td><span class="sw-i p-fl"></span>Flowing</td><td>Pali Canon · the Buddha</td><td><a href="flowing-body.html#pali-ages">A kappa (Pali)</a></td><td>beyond counting</td><td>The Buddha gave no number: a mountain of rock stroked with cloth once a century wears away first (Samyutta Nikaya 15.5).</td></tr>
+<tr><td><span class="sw-i p-te"></span>Tempered</td><td>Rome</td><td><a href="tempered-body.html#rome-saeculum">Saeculum (Rome)</a></td><td>100–110</td><td>The longest human life. Rome held its secular games once in each.</td></tr>
+<tr><td><span class="sw-i p-te"></span>Tempered</td><td>Rome</td><td><a href="tempered-body.html#greek-chronos">Cicero’s Great Year</a></td><td>12,954</td><td>When sun, moon and planets all return to the same places, by Cicero’s reckoning (Tacitus, Dialogue on Orators 16).</td></tr>
+<tr><td><span class="sw-i p-te"></span>Tempered</td><td>Greek astronomy and astrology</td><td><a href="astrology.html#tropical-ages">An astrological age</a></td><td>~2,150</td><td>One twelfth of the precession cycle, named for the sign behind the Sun at the March equinox.</td></tr>
+<tr><td><span class="sw-i p-te"></span>Tempered</td><td>Greek astronomy and astrology</td><td><a href="astrology.html#tropical-ages">The Great Year, traditional</a></td><td>25,920</td><td>72 years per degree of precession, times 360 degrees. Astrology’s round figure for the twelve ages.</td></tr>
+<tr><td><span class="sw-i p-te"></span>Tempered</td><td>Greek astronomy and astrology</td><td><a href="astrology.html#tropical-ages">Precession, by Ptolemy</a></td><td>36,000</td><td>Ptolemy took precession to be one degree a century, which makes a full circle 36,000 years.</td></tr>
+<tr><td><span class="sw-i p-gi"></span>Given</td><td>Torah and Talmud</td><td><a href="given-body.html#torah-zman">Shmita and Jubilee</a></td><td>7 and 50</td><td>The land rests every seventh year; after seven sevens, the Jubilee frees slaves and returns land.</td></tr>
+<tr><td><span class="sw-i p-gi"></span>Given</td><td>Torah and Talmud</td><td><a href="given-body.html#torah-zman">The six thousand years</a></td><td>6,000</td><td>Two thousand of chaos, two thousand of Torah, two thousand of the Messiah (Talmud, Sanhedrin 97a).</td></tr>
+<tr><td><span class="sw-i p-gi"></span>Given</td><td>Psalms, Peter and the Quran, together</td><td><a href="given-body.html#agape-ages">A day with God</a></td><td>1,000</td><td>“A thousand years in thy sight are but as yesterday” (Psalm 90:4; 2 Peter 3:8; Quran 22:47).</td></tr>
+<tr><td><span class="sw-i p-gi"></span>Given</td><td>Quran and Hadith</td><td><a href="given-body.html#tawhid-dahr">A renewer each century</a></td><td>100</td><td>“Allah will raise for this community at the end of every 100 years the one who will renovate its religion for it” (Abu Dawud).</td></tr>
+<tr><td><span class="sw-i p-gi"></span>Given</td><td>Quran and Hadith</td><td><a href="given-body.html#tawhid-dahr">A day of fifty thousand years</a></td><td>50,000</td><td>The day in which the angels and the Spirit ascend to God (Quran 70:4).</td></tr>
+<tr><td><span class="sw-i p-gi"></span>Given</td><td>Islamic astrology</td><td><a href="astrology.html#persian">Great conjunctions (Abu Ma‘shar)</a></td><td>20 · 240 · 960</td><td>Jupiter meets Saturn every 20 years, changes element every 240, and comes round in about 960. Abu Ma‘shar read history by them.</td></tr>
+<tr><td><span class="sw-i p-me"></span>Measured</td><td>The Sun and the Earth</td><td><a href="measured-body.html#science-time">Sunspot cycle</a></td><td>~11</td><td>The Sun’s magnetic activity rises and falls about every eleven years.</td></tr>
+<tr><td><span class="sw-i p-me"></span>Measured</td><td>The Sun and the Earth</td><td><a href="measured-body.html#science-time">The Holocene, so far</a></td><td>11,700</td><td>The warm age since the last glaciation ended, in which farming, cities and writing all arose.</td></tr>
+<tr><td><span class="sw-i p-me"></span>Measured</td><td>The Sun and the Earth</td><td><a href="astrology.html#tropical-ages">Axial precession</a></td><td>25,772</td><td>The wobble of the earth’s axis, measured. It is the clock behind the astrological ages.</td></tr>
+<tr><td><span class="sw-i p-me"></span>Measured</td><td>The Sun and the Earth</td><td><a href="measured-body.html#science-time">Obliquity cycle (Milankovitch)</a></td><td>41,000</td><td>The tilt of the earth’s axis rocks between about 22.1° and 24.5°, pacing the ice ages.</td></tr>
+<tr><td><span class="sw-i p-me"></span>Measured</td><td>The Sun and the Earth</td><td><a href="measured-body.html#science-time">Eccentricity cycle (Milankovitch)</a></td><td>~100,000</td><td>The earth’s orbit stretches and rounds. For the last million years, the ice ages have kept this beat.</td></tr>
+<tr><td><span class="sw-i p-me"></span>Measured</td><td>Capital</td><td><a href="measured-body.html#capital">Kondratiev wave (Capital)</a></td><td>~50</td><td>Long waves of boom and slump in capitalist economies, proposed in the 1920s. Much disputed.</td></tr>
+<tr><td><span class="sw-i p-me"></span>Measured</td><td>Life</td><td><a href="measured-body.html#science-time">Homo sapiens</a></td><td>~300,000</td><td>The oldest known fossils of our species, from Jebel Irhoud in Morocco.</td></tr>
+<tr><td><span class="sw-i p-me"></span>Measured</td><td>The cosmos</td><td><a href="measured-body.html#science-cosmos">Galactic year</a></td><td>~225 million</td><td>The time the Sun takes to circle the centre of the Milky Way.</td></tr>
+<tr><td><span class="sw-i p-me"></span>Measured</td><td>The cosmos</td><td><a href="measured-body.html#science-cosmos">Age of the Earth</a></td><td>4.54 billion</td><td>From the oldest meteorites and rocks, by radiometric dating.</td></tr>
+<tr><td><span class="sw-i p-me"></span>Measured</td><td>The cosmos</td><td><a href="measured-body.html#science-cosmos">Age of the universe</a></td><td>13.8 billion</td><td>Since the Big Bang: 13.787 ± 0.020 billion years (Planck satellite, 2018).</td></tr>
+<tr><td><span class="sw-i p-me"></span>Measured</td><td>The cosmos</td><td><a href="measured-body.html#science-cosmos">The age of stars ends</a></td><td>~100 trillion</td><td>The end of the age of stars: they form for 1 to 100 trillion years, then the gas runs out and the universe grows dark (Adams and Laughlin, 1997).</td></tr>
+<tr><td><span class="sw-i p-me"></span>Measured</td><td>The cosmos</td><td><a href="measured-body.html#science-cosmos">Heat death</a></td><td>10¹⁰⁰ and on</td><td>When even black holes have evaporated, and nothing is left to happen.</td></tr>
 </tbody></table></div>
       </details>
       <div class="together"><h3>Together</h3>
@@ -709,23 +752,23 @@
       <h2 class="part">The great ages</h2>
       <p class="part-lede">The yugas, old and new, against the astrological ages and the record of the last fifteen thousand years.</p>
       <figure class="tfig"><div class="tscroll">
-<svg viewBox="0 0 900 372" role="img" aria-labelledby="clk-t clk-d">
+<svg viewBox="0 0 900 488" role="img" aria-labelledby="clk-t clk-d">
 <title id="clk-t">Fifteen thousand years on three clocks</title>
-<desc id="clk-d">From 12,000 BCE to 4400 CE. The traditional yugas put us early in a Kali Yuga that began in 3102 BCE and lasts 432,000 years. Sri Yukteswar’s yugas fall from Satya to Kali by 499 CE and rise again, so that we entered Dvapara in 1699. The astrological ages run backward through the signs, about 2,150 years each, with Pisces giving way to Aquarius about now. Below, dated markers: the end of the last ice age, farming, writing, and the start of the Hebrew and Islamic counts.</desc>
-<line class="grid" x1="176.0" x2="176.0" y1="14" y2="330"/><text class="ax" x="176.0" y="350">12,000 BCE</text>
-<line class="grid" x1="260.6" x2="260.6" y1="14" y2="330"/><text class="ax" x="260.6" y="350">10,000 BCE</text>
-<line class="grid" x1="345.3" x2="345.3" y1="14" y2="330"/><text class="ax" x="345.3" y="350">8,000 BCE</text>
-<line class="grid" x1="429.9" x2="429.9" y1="14" y2="330"/><text class="ax" x="429.9" y="350">6,000 BCE</text>
-<line class="grid" x1="514.5" x2="514.5" y1="14" y2="330"/><text class="ax" x="514.5" y="350">4,000 BCE</text>
-<line class="grid" x1="599.2" x2="599.2" y1="14" y2="330"/><text class="ax" x="599.2" y="350">2,000 BCE</text>
-<line class="grid" x1="683.8" x2="683.8" y1="14" y2="330"/><text class="ax" x="683.8" y="350">year 0</text>
-<line class="grid" x1="768.4" x2="768.4" y1="14" y2="330"/><text class="ax" x="768.4" y="350">2,000 CE</text>
-<line class="grid" x1="853.1" x2="853.1" y1="14" y2="330"/><text class="ax" x="853.1" y="350">4,000 CE</text>
+<desc id="clk-d">From 12,000 BCE to 4400 CE. Hesiod&rsquo;s five ages of gold, silver, bronze, heroes and iron, the first three undated, and the ages of stone, copper, bronze and iron as archaeology dates them in the Near East, are drawn beneath the astrological ages. The traditional yugas put us early in a Kali Yuga that began in 3102 BCE and lasts 432,000 years. Sri Yukteswar’s yugas fall from Satya to Kali by 499 CE and rise again, so that we entered Dvapara in 1699. The astrological ages run backward through the signs, about 2,150 years each, with Pisces giving way to Aquarius about now. Below, dated markers: the end of the last ice age, farming, writing, and the start of the Hebrew and Islamic counts.</desc>
+<line class="grid" x1="176.0" x2="176.0" y1="14" y2="446"/><text class="ax" x="176.0" y="466">12,000 BCE</text>
+<line class="grid" x1="260.6" x2="260.6" y1="14" y2="446"/><text class="ax" x="260.6" y="466">10,000 BCE</text>
+<line class="grid" x1="345.3" x2="345.3" y1="14" y2="446"/><text class="ax" x="345.3" y="466">8,000 BCE</text>
+<line class="grid" x1="429.9" x2="429.9" y1="14" y2="446"/><text class="ax" x="429.9" y="466">6,000 BCE</text>
+<line class="grid" x1="514.5" x2="514.5" y1="14" y2="446"/><text class="ax" x="514.5" y="466">4,000 BCE</text>
+<line class="grid" x1="599.2" x2="599.2" y1="14" y2="446"/><text class="ax" x="599.2" y="466">2,000 BCE</text>
+<line class="grid" x1="683.8" x2="683.8" y1="14" y2="446"/><text class="ax" x="683.8" y="466">year 0</text>
+<line class="grid" x1="768.4" x2="768.4" y1="14" y2="446"/><text class="ax" x="768.4" y="466">2,000 CE</text>
+<line class="grid" x1="853.1" x2="853.1" y1="14" y2="446"/><text class="ax" x="853.1" y="466">4,000 CE</text>
 <text class="rl" x="164" y="48">Yugas, traditional</text>
 <text class="rl" x="164" y="106">Yugas, Yukteswar</text>
 <text class="rl" x="164" y="164">Astrological ages</text>
-<text class="rl" x="164" y="232">Given: the counts</text>
-<text class="rl" x="164" y="288">Measured: the record</text>
+<text class="rl" x="164" y="348">Given: the counts</text>
+<text class="rl" x="164" y="404">Measured: the record</text>
 <g class="cseg" tabindex="0" data-tip="Dvapara Yuga, 864,000 years, ending in 3102 BCE by the traditional count."><rect class="yg" x="176.0" y="30" width="376.5" height="28" style="fill-opacity:0.36"/><text class="sl" x="364.3" y="48">Dvapara (864,000 years)</text></g>
 <g class="cseg" tabindex="0" data-tip="Kali Yuga began in 3102 BCE, by the traditional count, and has about 427,000 years still to run."><rect class="yg" x="552.5" y="30" width="317.5" height="28" style="fill-opacity:0.14"/><text class="sl" x="711.3" y="48">Kali Yuga, from 3102 BCE, for 432,000 years</text></g>
 <g class="cseg" tabindex="0" data-tip="Before 11,501 BCE: the end of a rising Satya Yuga, by Yukteswar’s count."><rect class="yg" x="176.0" y="88" width="21.1" height="28" style="fill-opacity:0.85"/></g>
@@ -745,17 +788,30 @@
 <g class="cseg" tabindex="0" data-tip="The Age of Pisces, about 1 CE to 2151 CE on one common reckoning. Astrologers disagree by centuries."><rect class="ag0" x="683.8" y="146" width="91.0" height="28" style="fill-opacity:0.24"/><text class="sl" x="729.3" y="164">Pisces</text></g>
 <g class="cseg" tabindex="0" data-tip="The Age of Aquarius, about 2151 CE to 4301 CE on one common reckoning. Astrologers disagree by centuries."><rect class="ag1" x="774.8" y="146" width="91.0" height="28" style="fill-opacity:0.42"/><text class="sl" x="820.3" y="164">Aquarius</text></g>
 <g class="cseg" tabindex="0" data-tip="The Age of Capricorn, about 4301 CE to 6451 CE on one common reckoning. Astrologers disagree by centuries."><rect class="ag0" x="865.8" y="146" width="4.2" height="28" style="fill-opacity:0.24"/></g>
-<line class="rowline" x1="176" x2="870" y1="232" y2="232"/><line class="rowline" x1="176" x2="870" y1="288" y2="288"/>
-<g class="cmk" tabindex="0" data-tip="Archbishop Ussher’s date for creation, from the Bible’s generations (1650): 4004 BCE."><path class="mk p-gi" d="M514.4 232 l6 -9 h-12 z"/><text class="ml" x="514.4" y="248" text-anchor="end">Ussher’s creation</text></g>
-<g class="cmk" tabindex="0" data-tip="The Hebrew calendar counts from creation: year 1 began in 3761 BCE. September 2026 began 5787."><path class="mk p-gi" d="M524.7 232 l6 -9 h-12 z"/><text class="ml" x="524.7" y="248" text-anchor="start">Year 1 of the Hebrew count</text></g>
-<g class="cmk" tabindex="0" data-tip="The Islamic calendar counts from the Prophet’s emigration to Medina in 622. June 2026 began 1448."><path class="mk p-gi" d="M710.1 232 l6 -9 h-12 z"/><text class="ml" x="710.1" y="248" text-anchor="middle">The Hijra</text></g>
-<g class="cmk" tabindex="0" data-tip="The Hebrew year 6000 falls in 2239–40 CE: the end of the six thousand years of Sanhedrin 97a."><path class="mk p-gi" d="M778.6 232 l6 -9 h-12 z"/><text class="ml" x="778.6" y="248" text-anchor="start">6,000 years complete</text></g>
-<g class="cmk" tabindex="0" data-tip="The Holocene begins, about 11,700 years ago, as the last glaciation ends."><path class="mk p-me" d="M273.3 288 l6 -9 h-12 z"/><text class="ml" x="273.3" y="304" text-anchor="end">Ice age ends</text></g>
-<g class="cmk" tabindex="0" data-tip="Wheat and barley are first farmed in the Fertile Crescent, about 9500 BCE."><path class="mk p-me" d="M281.8 288 l6 -9 h-12 z"/><text class="ml" x="281.8" y="304" text-anchor="start">Farming begins</text></g>
-<g class="cmk" tabindex="0" data-tip="The first writing, in Mesopotamia and Egypt, about 3200 BCE."><path class="mk p-me" d="M548.4 288 l6 -9 h-12 z"/><text class="ml" x="548.4" y="304" text-anchor="middle">Writing</text></g>
-<line class="now" x1="769.5" x2="769.5" y1="18" y2="330"/><text class="nowl" x="769.5" y="12">now</text>
+<text class="rl" x="164" y="212">Hesiod’s ages (myth)</text>
+<text class="rl" x="164" y="270">Stone and metal</text>
+<g class="cseg" tabindex="0" data-tip="The golden race, under Kronos: no toil, no age, death like sleep. Hesiod gives no dates; these three ages are before memory."><rect class="hs ud" x="176.0" y="194" width="146.7" height="28" style="fill:#d9b44a;fill-opacity:.28;stroke:#d9b44a"/><text class="sl" x="249.3" y="212">Gold · undated</text></g>
+<g class="cseg" tabindex="0" data-tip="The silver race: a hundred years of childhood, then a short, foolish life. Undated."><rect class="hs ud" x="322.7" y="194" width="146.7" height="28" style="fill:#c3c6cc;fill-opacity:.28;stroke:#c3c6cc"/><text class="sl" x="396.0" y="212">Silver · undated</text></g>
+<g class="cseg" tabindex="0" data-tip="The bronze race: men of war, with bronze weapons and bronze houses, who destroyed each other. Undated."><rect class="hs ud" x="469.4" y="194" width="146.7" height="28" style="fill:#c27c3e;fill-opacity:.28;stroke:#c27c3e"/><text class="sl" x="542.7" y="212">Bronze · undated</text></g>
+<g class="cseg" tabindex="0" data-tip="The race of heroes, demigods who fought at Thebes and Troy. The Greeks dated the fall of Troy to 1184 BCE, the end of the Bronze Age by archaeology."><rect class="hs" x="616.1" y="194" width="21.2" height="28" style="fill:#9a8fe0;fill-opacity:0.85"/></g>
+<g class="cseg" tabindex="0" data-tip="The iron race: toil and sorrow by day and night. Hesiod, writing about 700 BCE, lived in it, and said Zeus would destroy it when children are born grey at the temples. Ovid and Daniel tell a similar fall through the metals."><rect class="hs" x="637.3" y="194" width="232.7" height="28" style="fill:#8d939c;fill-opacity:0.55"/><text class="sl dk" x="753.6" y="212">Iron, his own</text></g>
+<g class="cseg" tabindex="0" data-tip="The Old Stone Age, the Palaeolithic, from the first stone tools 3.3 million years ago until about 9600 BCE."><rect class="hs" x="176.0" y="252" width="101.6" height="28" style="fill:#8a7f70;fill-opacity:0.75"/><text class="sl dk" x="226.8" y="270">Old Stone Age</text></g>
+<g class="cseg" tabindex="0" data-tip="The New Stone Age, the Neolithic: farming, villages and polished stone, from about 9600 BCE in the Near East."><rect class="hs" x="277.6" y="252" width="215.8" height="28" style="fill:#8a7f70;fill-opacity:0.5"/><text class="sl" x="385.5" y="270">New Stone Age</text></g>
+<g class="cseg" tabindex="0" data-tip="The Copper Age, the Chalcolithic: copper smelted alongside stone, about 4500 to 3300 BCE in the Near East."><rect class="hs" x="493.4" y="252" width="50.8" height="28" style="fill:#b8693a;fill-opacity:0.85"/><text class="sl dk" x="518.8" y="270">Copper</text></g>
+<g class="cseg" tabindex="0" data-tip="The Bronze Age, about 3300 to 1200 BCE in the Near East: cities, writing and the first empires. It ended in the collapse around 1200 BCE."><rect class="hs" x="544.2" y="252" width="88.9" height="28" style="fill:#c27c3e;fill-opacity:0.85"/><text class="sl dk" x="588.6" y="270">Bronze</text></g>
+<g class="cseg" tabindex="0" data-tip="The Iron Age, from about 1200 BCE in the Near East, to about 550 BCE; in northern Europe it lasted into the first millennium CE."><rect class="hs" x="633.0" y="252" width="27.5" height="28" style="fill:#8d939c;fill-opacity:0.85"/></g>
+<g class="cseg" tabindex="0" data-tip="After the Iron Age, historians stop naming ages for metals: classical, medieval and modern follow. See Ages of history."><rect class="hs" x="660.5" y="252" width="109.0" height="28" style="fill:#6e6a62;fill-opacity:0.3"/><text class="sl" x="715.0" y="270">History</text></g>
+<line class="rowline" x1="176" x2="870" y1="348" y2="348"/><line class="rowline" x1="176" x2="870" y1="404" y2="404"/>
+<g class="cmk" tabindex="0" data-tip="Archbishop Ussher’s date for creation, from the Bible’s generations (1650): 4004 BCE."><path class="mk p-gi" d="M514.4 348 l6 -9 h-12 z"/><text class="ml" x="514.4" y="364" text-anchor="end">Ussher’s creation</text></g>
+<g class="cmk" tabindex="0" data-tip="The Hebrew calendar counts from creation: year 1 began in 3761 BCE. September 2026 began 5787."><path class="mk p-gi" d="M524.7 348 l6 -9 h-12 z"/><text class="ml" x="524.7" y="364" text-anchor="start">Year 1 of the Hebrew count</text></g>
+<g class="cmk" tabindex="0" data-tip="The Islamic calendar counts from the Prophet’s emigration to Medina in 622. June 2026 began 1448."><path class="mk p-gi" d="M710.1 348 l6 -9 h-12 z"/><text class="ml" x="710.1" y="364" text-anchor="middle">The Hijra</text></g>
+<g class="cmk" tabindex="0" data-tip="The Hebrew year 6000 falls in 2239–40 CE: the end of the six thousand years of Sanhedrin 97a."><path class="mk p-gi" d="M778.6 348 l6 -9 h-12 z"/><text class="ml" x="778.6" y="364" text-anchor="start">6,000 years complete</text></g>
+<g class="cmk" tabindex="0" data-tip="The Holocene begins, about 11,700 years ago, as the last glaciation ends."><path class="mk p-me" d="M273.3 404 l6 -9 h-12 z"/><text class="ml" x="273.3" y="420" text-anchor="end">Ice age ends</text></g>
+<g class="cmk" tabindex="0" data-tip="Wheat and barley are first farmed in the Fertile Crescent, about 9500 BCE."><path class="mk p-me" d="M281.8 404 l6 -9 h-12 z"/><text class="ml" x="281.8" y="420" text-anchor="start">Farming begins</text></g>
+<g class="cmk" tabindex="0" data-tip="The first writing, in Mesopotamia and Egypt, about 3200 BCE."><path class="mk p-me" d="M548.4 404 l6 -9 h-12 z"/><text class="ml" x="548.4" y="420" text-anchor="middle">Writing</text></g>
+<line class="now" x1="769.5" x2="769.5" y1="18" y2="446"/><text class="nowl" x="769.5" y="12">now</text>
 </svg>
-      </div><figcaption>Brighter is a better age: Satya brightest, Kali darkest. The astrological ages follow one common reckoning, with Pisces beginning near year 0; astrologers disagree by centuries.</figcaption></figure>
+      </div><figcaption>Brighter is a better age: Satya brightest, Kali darkest. Hesiod gave no dates for his first three ages, so they are drawn dashed. The ages of stone and metal are dated for the Near East; they began later elsewhere. The astrological ages follow one common reckoning, with Pisces beginning near year 0; astrologers disagree by centuries.</figcaption></figure>
       <div class="cards four">
         <section class="section pc p-fl"><span class="pl">Flowing</span><h3>Yugas, traditional</h3><span class="who">Manu, the Puranas</span>
           <p>Four ages in the proportion 4 : 3 : 2 : 1, falling from truth to strife over 4.32 million years. We are early in Kali: 5,127 years in, with about 427,000 to go.</p>
@@ -775,16 +831,150 @@
 <tr class="p-fl"><td class="pt"><span class="sw-i p-fl"></span>Yugas, Yukteswar</td><td>The same four, 24,000 years</td><td>Down, then up</td><td>Rising Dvapara, since 1699</td></tr>
 <tr class="p-fl"><td class="pt"><span class="sw-i p-fl"></span>Kappas</td><td>Forming, lasting, dissolving, empty</td><td>Round, without beginning</td><td>A lasting phase of the fortunate eon</td></tr>
 <tr class="p-fl"><td class="pt"><span class="sw-i p-fl"></span>Shao Yong</td><td>Twelve hui of 10,800 years</td><td>Round, like a day</td><td>In the age of people, which began in the third hui</td></tr>
-<tr class="p-te"><td class="pt"><span class="sw-i p-te"></span>Hesiod</td><td>Gold, silver, bronze, heroes, iron</td><td>Down</td><td>Iron</td></tr>
+<tr class="p-te"><td class="pt"><span class="sw-i p-te"></span>Hesiod</td><td>Gold, silver, bronze, heroes, iron</td><td>Down</td><td>Iron, which began after Troy, about 1100 BCE</td></tr>
 <tr class="p-te"><td class="pt"><span class="sw-i p-te"></span>Astrological ages</td><td>Twelve signs, backward</td><td>Round</td><td>Pisces into Aquarius</td></tr>
 <tr class="p-gi"><td class="pt"><span class="sw-i p-gi"></span>Daniel 2</td><td>A statue of gold, silver, bronze, and iron mixed with clay</td><td>Down, until God&rsquo;s kingdom breaks in</td><td>Before the stone, in most readings</td></tr>
 <tr class="p-gi"><td class="pt"><span class="sw-i p-gi"></span>Augustine</td><td>Six ages, like the days of creation</td><td>Forward, to a sabbath rest</td><td>The sixth, from Christ to the end</td></tr>
 <tr class="p-gi"><td class="pt"><span class="sw-i p-gi"></span>Sanhedrin 97a</td><td>Chaos, Torah, Messiah</td><td>Forward</td><td>Year 5787 of 6,000</td></tr>
+<tr class="p-gi"><td class="pt"><span class="sw-i p-gi"></span>Hudhayfa&rsquo;s hadith</td><td>Prophethood, caliphate, biting kingship, coercive kingship, caliphate again</td><td>Down, then restored</td><td>Coercive kingship, in a common modern reading</td></tr>
+<tr class="p-me"><td class="pt"><span class="sw-i p-me"></span>Archaeology</td><td>Stone, copper, bronze, iron</td><td>Forward, by tools</td><td>Past the metals: the ages of oil and of information</td></tr>
 <tr class="p-me"><td class="pt"><span class="sw-i p-me"></span>The cosmos</td><td>Primordial, Stelliferous, Degenerate, Black Hole, Dark</td><td>Forward, running down</td><td>The Stelliferous, the age of stars</td></tr>
 </tbody></table></div>
       <div class="together"><h3>Together</h3>
         <p><b>Where they meet.</b> Hesiod&rsquo;s metals, Daniel&rsquo;s statue and the yugas all tell history as a falling away from a golden beginning, in nearly the same four or five steps. Physics has its own five ages, and they run down too: entropy only grows.</p>
         <p><b>Where they differ.</b> The yugas, the kappas and the astrological ages come round again; Augustine&rsquo;s ages, the six thousand years and the Big Bang&rsquo;s run one way. Yukteswar and the Age of Aquarius are both modern turns toward hope: after the bottom, the climb.</p>
+      </div>
+    </section>
+
+    <section class="panel" id="time-history" role="tabpanel" hidden>
+      <h2 class="part">Ages of history</h2>
+      <p class="part-lede">The ages people name, from bronze and iron to oil and the digital: the metals of myth and of archaeology, the ages of Islam, and the ages we say we are living in now.</p>
+      <figure class="tfig"><div class="tscroll">
+<svg viewBox="0 0 900 440" role="img" aria-labelledby="hist-t hist-d">
+<title id="hist-t">Fifty-seven centuries of named ages</title>
+<desc id="hist-d">From 3500 BCE to 2200 CE, six ways of naming the ages, one to a row: Sri Yukteswar&rsquo;s yugas; the astrological ages; the ages of bronze and iron, then classical, medieval, early modern and industrial; Hesiod&rsquo;s heroes and iron; the four metals of Daniel&rsquo;s statue as Babylon, Persia, Greece and Rome in the traditional reading; and the five stages of the hadith of Hudhayfa, with the golden age of Islam beneath.</desc>
+<line class="grid" x1="249.6" x2="249.6" y1="14" y2="380"/><text class="ax" x="249.6" y="400">3,000 BCE</text>
+<line class="grid" x1="368.9" x2="368.9" y1="14" y2="380"/><text class="ax" x="368.9" y="400">2,000 BCE</text>
+<line class="grid" x1="488.2" x2="488.2" y1="14" y2="380"/><text class="ax" x="488.2" y="400">1,000 BCE</text>
+<line class="grid" x1="607.5" x2="607.5" y1="14" y2="380"/><text class="ax" x="607.5" y="400">year 0</text>
+<line class="grid" x1="726.8" x2="726.8" y1="14" y2="380"/><text class="ax" x="726.8" y="400">1,000 CE</text>
+<line class="grid" x1="846.1" x2="846.1" y1="14" y2="380"/><text class="ax" x="846.1" y="400">2,000 CE</text>
+<text class="rl" x="178" y="48">Yugas, Yukteswar</text>
+<text class="rl" x="178" y="106">Astrological ages</text>
+<text class="rl" x="178" y="164">Stone, metal, history</text>
+<text class="rl" x="178" y="222">Hesiod’s ages</text>
+<text class="rl" x="178" y="280">Daniel’s statue</text>
+<text class="rl" x="178" y="338">Islam: Hudhayfa’s hadith</text>
+<g class="cseg" tabindex="0" data-tip="Treta Yuga, falling, to 3101 BCE (Yukteswar)."><rect class="hs" x="190.0" y="30" width="47.6" height="28" style="fill:var(--accent);fill-opacity:0.6"/></g>
+<g class="cseg" tabindex="0" data-tip="Dvapara Yuga, falling, 3101 to 701 BCE (Sri Yukteswar, The Holy Science, 1894)."><rect class="hs" x="237.6" y="30" width="286.3" height="28" style="fill:var(--accent);fill-opacity:0.36"/><text class="sl" x="380.8" y="48">Dvapara, falling</text></g>
+<g class="cseg" tabindex="0" data-tip="Kali Yuga, falling, 701 BCE to 499 CE: the low point."><rect class="hs" x="523.9" y="30" width="143.2" height="28" style="fill:var(--accent);fill-opacity:0.14"/><text class="sl" x="595.5" y="48">Kali</text></g>
+<g class="cseg" tabindex="0" data-tip="Kali Yuga, rising, 499 to 1699 CE."><rect class="hs" x="667.1" y="30" width="143.2" height="28" style="fill:var(--accent);fill-opacity:0.14"/><text class="sl" x="738.7" y="48">Kali, rising</text></g>
+<g class="cseg" tabindex="0" data-tip="Dvapara Yuga, rising, from 1699: in Yukteswar&rsquo;s words an age of fine matter and electricity."><rect class="hs" x="810.2" y="30" width="59.8" height="28" style="fill:var(--accent);fill-opacity:0.36"/><text class="sl" x="840.1" y="48">Dvapara</text></g>
+<g class="cseg" tabindex="0" data-tip="The Age of Taurus, about 4299 BCE to 2149 BCE on one common reckoning. Astrologers disagree by centuries."><rect class="hs" x="190.0" y="88" width="161.2" height="28" style="fill:#3f9f95;fill-opacity:0.24"/><text class="sl" x="270.6" y="106">Taurus</text></g>
+<g class="cseg" tabindex="0" data-tip="The Age of Aries, about 2149 BCE to 1 CE on one common reckoning. Astrologers disagree by centuries."><rect class="hs" x="351.2" y="88" width="256.5" height="28" style="fill:#3f9f95;fill-opacity:0.42"/><text class="sl" x="479.4" y="106">Aries</text></g>
+<g class="cseg" tabindex="0" data-tip="The Age of Pisces, about 1 CE to 2151 CE on one common reckoning. Astrologers disagree by centuries."><rect class="hs" x="607.7" y="88" width="256.5" height="28" style="fill:#3f9f95;fill-opacity:0.24"/><text class="sl" x="735.9" y="106">Pisces</text></g>
+<g class="cseg" tabindex="0" data-tip="The Age of Aquarius, about 2151 CE to 4301 CE on one common reckoning. Astrologers disagree by centuries."><rect class="hs" x="864.2" y="88" width="5.8" height="28" style="fill:#3f9f95;fill-opacity:0.42"/></g>
+<g class="cseg" tabindex="0" data-tip="The Copper Age, to about 3300 BCE in the Near East."><rect class="hs" x="190.0" y="146" width="23.9" height="28" style="fill:#b8693a;fill-opacity:0.85"/></g>
+<g class="cseg" tabindex="0" data-tip="The Bronze Age, about 3300 to 1200 BCE: writing, cities, Egypt&rsquo;s pyramids, Babylon, the palaces of Crete and Mycenae."><rect class="hs" x="213.9" y="146" width="250.5" height="28" style="fill:#c27c3e;fill-opacity:0.85"/><text class="sl dk" x="339.1" y="164">Bronze Age</text></g>
+<g class="cseg" tabindex="0" data-tip="The Iron Age, from the collapse around 1200 BCE to about 550 BCE in the Near East; much longer in northern Europe."><rect class="hs" x="464.4" y="146" width="77.5" height="28" style="fill:#8d939c;fill-opacity:0.85"/><text class="sl dk" x="503.2" y="164">Iron</text></g>
+<g class="cseg" tabindex="0" data-tip="Classical antiquity, Greece and Rome, to the end of the Western Roman Empire in 476. (Europe&rsquo;s periods; other regions count differently.)"><rect class="hs" x="541.9" y="146" width="122.4" height="28" style="fill:#d9b44a;fill-opacity:0.55"/><text class="sl dk" x="603.1" y="164">Classical</text></g>
+<g class="cseg" tabindex="0" data-tip="The Middle Ages, 476 to 1453, the fall of Constantinople, or to about 1500."><rect class="hs" x="664.3" y="146" width="116.6" height="28" style="fill:#6e6a62;fill-opacity:0.6"/><text class="sl dk" x="722.6" y="164">Middle Ages</text></g>
+<g class="cseg" tabindex="0" data-tip="The early modern age: printing, the voyages, the scientific revolution, 1453 to about 1760."><rect class="hs" x="780.9" y="146" width="36.6" height="28" style="fill:#c3c6cc;fill-opacity:0.6"/></g>
+<g class="cseg" tabindex="0" data-tip="The industrial age, from about 1760: coal and steam, then oil, then electronics. See the next chart."><rect class="hs" x="817.5" y="146" width="52.5" height="28" style="fill:#8d939c;fill-opacity:0.9"/></g>
+<g class="cseg" tabindex="0" data-tip="Hesiod&rsquo;s race of heroes, who fought at Thebes and Troy. The Greeks dated Troy&rsquo;s fall to 1184 BCE."><rect class="hs" x="416.7" y="204" width="59.6" height="28" style="fill:#9a8fe0;fill-opacity:0.85"/><text class="sl dk" x="446.5" y="222">Heroes</text></g>
+<g class="cseg" tabindex="0" data-tip="Hesiod&rsquo;s iron race, his own. He wrote about 700 BCE, in the middle of it."><rect class="hs" x="476.3" y="204" width="393.7" height="28" style="fill:#8d939c;fill-opacity:0.5"/><text class="sl dk" x="673.2" y="222">Iron: “toil and sorrow by day”, with no end given</text></g>
+<g class="cseg" tabindex="0" data-tip="Gold, silver and bronze come before the heroes, and Hesiod gives them no dates."><rect class="hs ud" x="190" y="204" width="226.7" height="28" style="fill:#d9b44a;fill-opacity:.12;stroke:#d9b44a"/><text class="sl" x="303.3" y="222">gold, silver, bronze: undated</text></g>
+<g class="cseg" tabindex="0" data-tip="The head of gold: Babylon, under Nebuchadnezzar, 605 to 539 BCE (Daniel 2:38)."><rect class="hs" x="535.4" y="262" width="7.9" height="28" style="fill:#d9b44a;fill-opacity:0.8"/></g>
+<g class="cseg" tabindex="0" data-tip="The chest and arms of silver: the Medes and Persians, 539 to 331 BCE, in the traditional reading."><rect class="hs" x="543.2" y="262" width="24.8" height="28" style="fill:#c3c6cc;fill-opacity:0.8"/></g>
+<g class="cseg" tabindex="0" data-tip="The belly and thighs of bronze: Alexander and the Greek kingdoms, 331 to 63 BCE."><rect class="hs" x="568.1" y="262" width="32.0" height="28" style="fill:#c27c3e;fill-opacity:0.8"/></g>
+<g class="cseg" tabindex="0" data-tip="The legs of iron: Rome, from 63 BCE, when it took Judea, to 476 in the west (1453 in the east), in the reading of Jerome and most Christian tradition. Modern scholars mostly read the four as Babylon, Media, Persia and the Greeks, written about 165 BCE."><rect class="hs" x="600.0" y="262" width="64.3" height="28" style="fill:#8d939c;fill-opacity:0.8"/><text class="sl dk" x="632.2" y="280">Iron</text></g>
+<g class="cseg" tabindex="0" data-tip="The feet of iron mixed with clay: the divided kingdoms after Rome, until a stone not cut by hands strikes the statue and becomes a mountain filling the earth (Daniel 2:34&ndash;35, 44). In most traditional readings, still to come."><rect class="hs" x="664.3" y="262" width="205.7" height="28" style="fill:#6e6a62;fill-opacity:0.8"/><text class="sl dk" x="767.2" y="280">Iron and clay</text></g>
+<g class="cmk" tabindex="0" data-tip="The head of gold, Babylon, 605 to 539 BCE: too short to draw wide at this scale."><path class="mk p-gi" d="M535.4 304 l6 -9 h-12 z"/><text class="ml" x="535.4" y="316" text-anchor="middle">gold</text></g>
+<g class="cseg" tabindex="0" data-tip="The Jahiliyya, the age of ignorance in Arabia before the revelation. It has no set beginning."><rect class="hs" x="655.3" y="320" width="25.1" height="28" style="fill:#6e6a62;fill-opacity:0.25"/></g>
+<g class="cseg" tabindex="0" data-tip="Prophethood, 610 to 632: the revelation of the Quran to Muhammad. The first stage of the hadith of Hudhayfa (Musnad Ahmad)."><rect class="hs" x="680.3" y="320" width="2.6" height="28" style="fill:#3f9f95;fill-opacity:0.95"/></g>
+<g class="cseg" tabindex="0" data-tip="Caliphate on the way of prophethood, 632 to 661: the four rightly guided caliphs. Another hadith gives the caliphate thirty years (Abu Dawud)."><rect class="hs" x="682.9" y="320" width="3.5" height="28" style="fill:#3f9f95;fill-opacity:0.7"/></g>
+<g class="cseg" tabindex="0" data-tip="Mulk &lsquo;adud, biting or hereditary kingship: the Umayyads, Abbasids and Ottomans, 661 to 1924, in a common reading."><rect class="hs" x="686.4" y="320" width="150.7" height="28" style="fill:#3f9f95;fill-opacity:0.42"/><text class="sl" x="761.7" y="338">Biting kingship</text></g>
+<g class="cseg" tabindex="0" data-tip="Mulk jabriyya, coercive kingship: since the end of the Ottoman caliphate in 1924, in a common modern reading. Readings differ."><rect class="hs" x="837.1" y="320" width="12.2" height="28" style="fill:#3f9f95;fill-opacity:0.25"/></g>
+<g class="cseg" tabindex="0" data-tip="Then caliphate on the way of prophethood again: the last stage of the hadith, with no date given."><rect class="hs ud" x="849.2" y="320" width="20.8" height="28" style="fill:#3f9f95;fill-opacity:.1;stroke:#3f9f95"/></g>
+<g class="cseg" tabindex="0" data-tip="The golden age of Islam, from Harun al-Rashid and Baghdad&rsquo;s House of Wisdom, 786, to the Mongol sack of Baghdad in 1258: algebra, optics, medicine, and the translation of Greek, Persian and Indian learning."><rect class="hs" x="701.3" y="352" width="56.3" height="6" style="fill:#d9b44a;fill-opacity:.9"/><text class="ml" x="701.3" y="370" text-anchor="start">golden age of Islam, 786–1258</text></g>
+<g class="cmk" tabindex="0" data-tip="Prophethood 610&ndash;632, then the rightly guided caliphs 632&ndash;661."><path class="mk p-gi" d="M680.3 362 l6 -9 h-12 z"/><text class="ml" x="680.3" y="374" text-anchor="end">610</text></g>
+<line class="now" x1="849.2" x2="849.2" y1="18" y2="380"/><text class="nowl" x="849.2" y="12">now</text>
+</svg>
+      </div><figcaption>Fifty-seven centuries. Dashed spans have no dates in their own telling. The periods after the Iron Age are Europe&rsquo;s; other regions count differently.</figcaption></figure>
+      <figure class="tfig"><div class="tscroll">
+<svg viewBox="0 0 900 384" role="img" aria-labelledby="mod-t mod-d">
+<title id="mod-t">The last four centuries: coal, oil and the digital age</title>
+<desc id="mod-d">From 1700 to 2100. The world&rsquo;s main fuel was wood until about 1900, coal until about 1965, and oil since. The four industrial revolutions; Carlota Perez&rsquo;s five great surges of technology; the named ages of steam, electricity, the atom, space, the microchip, the web and artificial intelligence; and the old clocks that fall in this window: Yukteswar&rsquo;s rising Dvapara from 1699 and the coercive kingship of the hadith of Hudhayfa from 1924.</desc>
+<line class="grid" x1="190.0" x2="190.0" y1="14" y2="324"/><text class="ax" x="190.0" y="344">1700</text>
+<line class="grid" x1="275.0" x2="275.0" y1="14" y2="324"/><text class="ax" x="275.0" y="344">1750</text>
+<line class="grid" x1="360.0" x2="360.0" y1="14" y2="324"/><text class="ax" x="360.0" y="344">1800</text>
+<line class="grid" x1="445.0" x2="445.0" y1="14" y2="324"/><text class="ax" x="445.0" y="344">1850</text>
+<line class="grid" x1="530.0" x2="530.0" y1="14" y2="324"/><text class="ax" x="530.0" y="344">1900</text>
+<line class="grid" x1="615.0" x2="615.0" y1="14" y2="324"/><text class="ax" x="615.0" y="344">1950</text>
+<line class="grid" x1="700.0" x2="700.0" y1="14" y2="324"/><text class="ax" x="700.0" y="344">2000</text>
+<line class="grid" x1="785.0" x2="785.0" y1="14" y2="324"/><text class="ax" x="785.0" y="344">2050</text>
+<line class="grid" x1="870.0" x2="870.0" y1="14" y2="324"/><text class="ax" x="870.0" y="344">2100</text>
+<text class="rl" x="178" y="48">The main fuel</text>
+<text class="rl" x="178" y="102">Industrial revolutions</text>
+<text class="rl" x="178" y="156">Great surges (Perez)</text>
+<text class="rl" x="178" y="210">Named ages</text>
+<text class="rl" x="178" y="288">Old clocks, now</text>
+<g class="cseg" tabindex="0" data-tip="Until about 1900, the world drew more energy from wood, straw and dung than from coal; work was done by muscle, wind and water."><rect class="hs" x="190.0" y="30" width="340.0" height="28" style="fill:#7c9a6a;fill-opacity:0.7"/><text class="sl dk" x="360.0" y="48">Wood, muscle, wind and water</text></g>
+<g class="cseg" tabindex="0" data-tip="Coal: the world&rsquo;s largest source of energy from about 1900 to the mid-1960s. Britain had made the switch by about 1800."><rect class="hs" x="530.0" y="30" width="110.5" height="28" style="fill:#8a7f70;fill-opacity:0.85"/><text class="sl dk" x="585.2" y="48">Coal</text></g>
+<g class="cseg" tabindex="0" data-tip="Oil: the largest source since the mid-1960s, and still about a third of the world&rsquo;s energy. The oil age began with Drake&rsquo;s well in Pennsylvania, 1859."><rect class="hs" x="640.5" y="30" width="103.7" height="28" style="fill:#d0603f;fill-opacity:0.85"/><text class="sl dk" x="692.4" y="48">Oil</text></g>
+<g class="cseg" tabindex="0" data-tip="What comes next is open: wind, sun and batteries are the fastest-growing sources, but none has yet displaced oil."><rect class="hs ud" x="744.2" y="30" width="125.8" height="28" style="fill:#d0603f;fill-opacity:.1;stroke:#d0603f"/><text class="sl" x="807.1" y="48">next?</text></g>
+<g class="cmk" tabindex="0" data-tip="The first commercial oil well, Titusville, Pennsylvania, 1859: the usual start of the age of oil."><path class="mk p-me" d="M460.3 70 l6 -9 h-12 z"/><text class="ml" x="469.3" y="69" text-anchor="start">Drake’s well, 1859</text></g>
+<g class="cseg" tabindex="0" data-tip="The first industrial revolution, about 1760 to 1840: steam, coal, iron and cotton mills, in Britain."><rect class="hs" x="292.0" y="84" width="136.0" height="28" style="fill:#8a7f70;fill-opacity:0.85"/><text class="sl dk" x="360.0" y="102">First</text></g>
+<g class="cseg" tabindex="0" data-tip="The second, about 1870 to 1914: electricity, steel, oil, chemicals and the assembly line."><rect class="hs" x="479.0" y="84" width="74.8" height="28" style="fill:#d0603f;fill-opacity:0.7"/><text class="sl dk" x="516.4" y="102">Second</text></g>
+<g class="cseg" tabindex="0" data-tip="The third, from the 1960s: electronics, computers and the internet. The digital revolution."><rect class="hs" x="632.0" y="84" width="85.0" height="28" style="fill:#c3c6cc;fill-opacity:0.8"/><text class="sl dk" x="674.5" y="102">Third</text></g>
+<g class="cseg" tabindex="0" data-tip="The fourth, as Klaus Schwab named it in 2016: artificial intelligence, robotics and biotechnology, blurring the physical, digital and biological."><rect class="hs" x="717.0" y="84" width="153.0" height="28" style="fill:#d9b44a;fill-opacity:0.6"/><text class="sl dk" x="793.5" y="102">Fourth: AI, biotech</text></g>
+<g class="cseg" tabindex="0" data-tip="The industrial revolution, from Arkwright&rsquo;s mill, 1771: cotton, iron and water power. (Carlota Perez, Technological Revolutions and Financial Capital, 2002: the long waves Kondratiev saw, named by their technology.)"><rect class="hs" x="310.7" y="138" width="98.6" height="28" style="fill:#8193d0;fill-opacity:0.45"/><text class="sl" x="360.0" y="156">Mills</text></g>
+<g class="cseg" tabindex="0" data-tip="The age of steam and railways, from the Rocket, 1829. (Carlota Perez, Technological Revolutions and Financial Capital, 2002: the long waves Kondratiev saw, named by their technology.)"><rect class="hs" x="409.3" y="138" width="78.2" height="28" style="fill:#8193d0;fill-opacity:0.75"/></g>
+<g class="cseg" tabindex="0" data-tip="The age of steel, electricity and heavy engineering, from Carnegie&rsquo;s Bessemer steel works, 1875. (Carlota Perez, Technological Revolutions and Financial Capital, 2002: the long waves Kondratiev saw, named by their technology.)"><rect class="hs" x="487.5" y="138" width="56.1" height="28" style="fill:#8193d0;fill-opacity:0.45"/></g>
+<g class="cseg" tabindex="0" data-tip="The age of oil, the automobile and mass production, from the first Model T, 1908. (Carlota Perez, Technological Revolutions and Financial Capital, 2002: the long waves Kondratiev saw, named by their technology.)"><rect class="hs" x="543.6" y="138" width="107.1" height="28" style="fill:#8193d0;fill-opacity:0.75"/></g>
+<g class="cseg" tabindex="0" data-tip="The age of information and telecommunications, from Intel&rsquo;s microprocessor, 1971. (Carlota Perez, Technological Revolutions and Financial Capital, 2002: the long waves Kondratiev saw, named by their technology.)"><rect class="hs" x="650.7" y="138" width="93.5" height="28" style="fill:#8193d0;fill-opacity:0.45"/><text class="sl" x="697.5" y="156">Information</text></g>
+<g class="cmk" tabindex="0" data-tip="James Watt&rsquo;s steam engine patent, 1769."><path class="mk p-me" d="M307.3 206 l6 -9 h-12 z"/><text class="ml" x="307.3" y="222" text-anchor="middle">Steam</text></g>
+<g class="cmk" tabindex="0" data-tip="Edison&rsquo;s Pearl Street power station, New York, 1882."><path class="mk p-me" d="M499.4 206 l6 -9 h-12 z"/><text class="ml" x="499.4" y="236" text-anchor="middle">Electricity</text></g>
+<g class="cmk" tabindex="0" data-tip="The first atomic bomb, July 1945: the atomic age."><path class="mk p-me" d="M606.5 206 l6 -9 h-12 z"/><text class="ml" x="606.5" y="250" text-anchor="middle">Atomic</text></g>
+<g class="cmk" tabindex="0" data-tip="Sputnik, October 1957: the space age."><path class="mk p-me" d="M626.9 206 l6 -9 h-12 z"/><text class="ml" x="626.9" y="222" text-anchor="middle">Space</text></g>
+<g class="cmk" tabindex="0" data-tip="The microprocessor, 1971: the information or digital age."><path class="mk p-me" d="M650.7 206 l6 -9 h-12 z"/><text class="ml" x="650.7" y="236" text-anchor="middle">Microchip</text></g>
+<g class="cmk" tabindex="0" data-tip="The World Wide Web goes public, 1991."><path class="mk p-me" d="M684.7 206 l6 -9 h-12 z"/><text class="ml" x="684.7" y="250" text-anchor="middle">Web</text></g>
+<g class="cmk" tabindex="0" data-tip="Large language models reach the public, 2022: talk of an age of AI."><path class="mk p-me" d="M737.4 206 l6 -9 h-12 z"/><text class="ml" x="737.4" y="222" text-anchor="middle">AI</text></g>
+<g class="cseg" tabindex="0" data-tip="Sri Yukteswar&rsquo;s rising Dvapara, from 1699. He wrote in 1894 that the age would bring knowledge of fine matter and electricity."><rect class="hs" x="190.0" y="270" width="680.0" height="13" style="fill:var(--accent);fill-opacity:0.36"/></g>
+<text class="ml" x="194.0" y="280">Yukteswar: Dvapara rising, from 1699</text>
+<g class="cseg" tabindex="0" data-tip="Coercive kingship, from 1924, in a common modern reading of the hadith of Hudhayfa."><rect class="hs" x="570.8" y="286" width="173.4" height="13" style="fill:#3f9f95;fill-opacity:0.6"/></g>
+<text class="ml" x="566.8" y="296" text-anchor="end">Hudhayfa: coercive kingship, from 1924</text>
+<g class="cmk" tabindex="0" data-tip="The Anthropocene: a proposed epoch of human impact, from about 1950. Geologists voted in 2024 not to make it a formal epoch; it remains in wide informal use."><path class="mk p-me" d="M615.0 316 l6 -9 h-12 z"/><text class="ml" x="615.0" y="328" text-anchor="middle">Anthropocene?</text></g>
+<line class="now" x1="744.2" x2="744.2" y1="18" y2="324"/><text class="nowl" x="744.2" y="12">now</text>
+</svg>
+      </div><figcaption>The last four centuries, closer. The ages overlap: each names the newest thing, not the only one.</figcaption></figure>
+      <div class="cards four">
+        <section class="section pc p-te"><span class="pl">Tempered</span><h3>Hesiod&rsquo;s metals</h3><span class="who">Works and Days, c. 700 BCE</span>
+          <p>Gold, silver, bronze, the heroes, iron: each race worse than the one before. Only the heroes and his own iron age can be dated, and the iron one has no end.</p>
+          <a class="go" href="tempered-body.html#greek">Greek thought &rarr;</a></section>
+        <section class="section pc p-gi"><span class="pl">Given</span><h3>Daniel&rsquo;s statue</h3><span class="who">Daniel 2</span>
+          <p>A head of gold, chest of silver, belly of bronze, legs of iron and feet of iron and clay: four kingdoms, then a stone that becomes a mountain. Read for centuries as Babylon, Persia, Greece and Rome.</p>
+          <a class="go" href="given-body.html">The Given Body &rarr;</a></section>
+        <section class="section pc p-gi"><span class="pl">Given</span><h3>Hudhayfa&rsquo;s five stages</h3><span class="who">Musnad Ahmad</span>
+          <p>Prophethood; caliphate on its way; biting kingship; coercive kingship; then caliphate on the way of prophethood again. With the age of ignorance before, and the golden age of Baghdad between.</p>
+          <a class="go" href="given-body.html#tawhid-dahr">Time in Islam &rarr;</a></section>
+        <section class="section pc p-me"><span class="pl">Measured</span><h3>Tools and fuels</h3><span class="who">Archaeology, energy history</span>
+          <p>Stone, copper, bronze and iron, named in 1836 by Christian Thomsen for a museum&rsquo;s shelves. Then coal, oil and information: the ages now named for what powers us and what we make.</p>
+          <a class="go" href="measured-body.html">The Measured Body &rarr;</a></section>
+      </div>
+      <div class="scroll"><table class=""><thead><tr><th></th><th>The ages</th><th>When</th><th>Where we are</th></tr></thead><tbody>
+<tr class="p-te"><td class="pt"><span class="sw-i p-te"></span>Hesiod</td><td>Gold, silver, bronze, heroes, iron</td><td>The first three undated; heroes to about 1100 BCE</td><td>Iron, still</td></tr>
+<tr class="p-te"><td class="pt"><span class="sw-i p-te"></span>Ovid</td><td>Gold, silver, bronze, iron</td><td>Undated (Metamorphoses I, 8 CE)</td><td>Iron</td></tr>
+<tr class="p-gi"><td class="pt"><span class="sw-i p-gi"></span>Daniel 2</td><td>Gold, silver, bronze, iron, iron and clay</td><td>605 BCE to the fall of Rome, in the traditional reading</td><td>The feet of iron and clay</td></tr>
+<tr class="p-gi"><td class="pt"><span class="sw-i p-gi"></span>Hudhayfa</td><td>Prophethood, caliphate, biting kingship, coercive kingship, caliphate</td><td>610, 632, 661, 1924, then undated</td><td>Coercive kingship, in a common reading</td></tr>
+<tr class="p-gi"><td class="pt"><span class="sw-i p-gi"></span>Islamic history</td><td>Jahiliyya; the golden age</td><td>Before 610; 786&ndash;1258</td><td>After both</td></tr>
+<tr class="p-me"><td class="pt"><span class="sw-i p-me"></span>Archaeology</td><td>Old Stone, New Stone, Copper, Bronze, Iron</td><td>To 9600, 4500, 3300, 1200, 550 BCE (Near East)</td><td>Past them</td></tr>
+<tr class="p-me"><td class="pt"><span class="sw-i p-me"></span>Energy</td><td>Wood, coal, oil</td><td>Coal led from about 1900, oil from about 1965</td><td>Oil, with renewables rising</td></tr>
+<tr class="p-me"><td class="pt"><span class="sw-i p-me"></span>Technology</td><td>Steam, electricity, atomic, space, digital, AI</td><td>1769, 1882, 1945, 1957, 1971, 2022</td><td>The digital age, and the start of an age of AI</td></tr>
+</tbody></table></div>
+      <div class="together"><h3>Together</h3>
+        <p><b>Where they meet.</b> Myth and archaeology use the same metals, and almost the same order: Hesiod&rsquo;s heroes fought at Troy at the very end of the real Bronze Age, and his own iron age began just when the archaeologists&rsquo; does. Hesiod, Daniel and Hudhayfa all tell history as a fall, and Daniel and Hudhayfa, like Yukteswar, promise a turn at the end.</p>
+        <p><b>Where they differ.</b> The old ages are named for what we have lost: virtue, justice, the nearness of God. The new ones are named for what we have gained: bronze, coal, oil, the chip. Neither kind says much about whether people are better or worse.</p>
       </div>
     </section>
 
@@ -800,6 +990,9 @@
 <tr class="p-gi"><td class="pt"><span class="sw-i p-gi"></span>Torah</td><td>Years from creation</td><td>5787</td></tr>
 <tr class="p-gi"><td class="pt"><span class="sw-i p-gi"></span>Christianity</td><td>Anno Domini</td><td>2026</td></tr>
 <tr class="p-gi"><td class="pt"><span class="sw-i p-gi"></span>Islam</td><td>Years from the Hijra</td><td>1448</td></tr>
+<tr class="p-gi"><td class="pt"><span class="sw-i p-gi"></span>Hudhayfa</td><td>The five stages</td><td>Coercive kingship, since 1924, in a common reading</td></tr>
+<tr class="p-me"><td class="pt"><span class="sw-i p-me"></span>Energy</td><td>The main fuel</td><td>The age of oil, since about 1965</td></tr>
+<tr class="p-me"><td class="pt"><span class="sw-i p-me"></span>Technology</td><td>The industrial revolutions</td><td>The digital age, and a fourth revolution named in 2016</td></tr>
 <tr class="p-me"><td class="pt"><span class="sw-i p-me"></span>Earth</td><td>Since the end of the last ice age</td><td>About 11,700 years: the Holocene</td></tr>
 <tr class="p-me"><td class="pt"><span class="sw-i p-me"></span>Cosmos</td><td>Since the Big Bang</td><td>13.787 billion years, early in the age of stars</td></tr>
 </tbody></table></div>
