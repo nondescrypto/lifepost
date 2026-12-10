@@ -1,5 +1,6 @@
 /* The Enneagram view of the Charting Pathways calculator: shows the type chosen in the
-   form. Wings and instincts are shown; their descriptions are still to be written.
+   form, with its full description and growth path, and the subtype when an instinct is chosen.
+   Wing descriptions are still to be written.
    A choice is {type, wing, instinct}, kept in links as text such as "so 7w8". */
 (function (global) {
   'use strict';
@@ -28,11 +29,27 @@
     const facts = [['Centre', CENTER_NAME[t.center]], ['Core fear', t.fear], ['Core desire', t.desire],
       ['Growth', link(GROWTH[r.type])], ['Stress', link(STRESS[r.type])]];
     const soon = (title, name) => `<div class="tbl"><h4>${title}</h4><p>${name}</p><span class="soon">Coming soon</span></div>`;
+    const box = (title, sub, text) => `<div class="tbl enn-box"><h4>${title}</h4>${sub ? `<p class="enn-q">${sub}</p>` : ''}<p>${text}</p></div>`;
+    const d = global.EnneagramDeep && global.EnneagramDeep[r.type], g = d && d.path;
+    const st = d && r.instinct ? d.subtypes[r.instinct] : null;
+    const deep = !d ? '' : `
+      <h3 class="enn-sub">Type Description</h3>
+      <p class="enn-text">${d.essence}</p>
+      <div class="tables">${box('The passion: ' + d.passion[0], '', d.passion[1])}${box('The mistake', d.fixation[0], d.fixation[1])}
+        ${box('The defence: ' + d.defense[0], '', d.defense[1])}${box('The trap', d.trap[0], d.trap[1])}</div>
+      ${st ? `<div class="tables">${box('Your subtype: ' + INSTINCTS[r.instinct] + ' ' + r.type, st[0] + (st[1] ? ' · the countertype' : ''), st[2])}</div>` : ''}
+      <h3 class="enn-sub">Growth Path</h3>
+      <p class="enn-text">${g.intro}</p>
+      <div class="tables">${g.patterns.map(([h, p]) => box(h, '', p)).join('')}</div>
+      <div class="tables">${box('Growth: toward ' + link(g.growth[0]), '', g.growth[1])}${box('Stress: toward ' + link(g.stress[0]), '', g.stress[1])}</div>
+      <div class="tables">${box(g.vice + ' to ' + g.virtue, 'From vice to virtue', g.virtueText)}${st ? box('For the ' + INSTINCTS[r.instinct].toLowerCase() + ' ' + r.type, st[0], g.subtypes[r.instinct]) : ''}</div>
+      <p class="note">After Beatrice Chestnut, <em>The Complete Enneagram</em> (2013), in our own words.</p>`;
     el.innerHTML = `<div class="enn-head"><b>${label}</b><h3>${t.name}</h3></div>
       <p class="enn-text">${t.text}</p>
       <div class="facts">${facts.map(([k, v]) => `<div><b>${k}</b><span>${v}</span></div>`).join('')}</div>
-      ${r.wing || r.instinct ? `<div class="tables">${r.wing ? soon('Wing', link(r.wing)) : ''}${r.instinct ? soon('Instinct', INSTINCTS[r.instinct]) : ''}</div>` : ''}
-      <p class="note"><a href="symbolism.html#enneagram-personality">The Enneagram of Personality</a></p>`;
+      ${r.wing || (r.instinct && !st) ? `<div class="tables">${r.wing ? soon('Wing', link(r.wing)) : ''}${r.instinct && !st ? soon('Instinct', INSTINCTS[r.instinct]) : ''}</div>` : ''}
+      ${deep}
+      <p class="note"><a href="symbolism.html#type-${r.type}">Type ${r.type} in full</a> · <a href="symbolism.html#enneagram-personality">The Enneagram of Personality</a></p>`;
   }
 
   global.EnneagramView = {parse, format, render, INSTINCTS};

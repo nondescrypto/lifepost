@@ -270,6 +270,28 @@
   .type dd{margin:0;opacity:.85}
   .type dd a{text-decoration:none;border-bottom:1px solid var(--hair)}
   .type dd a:hover{border-color:var(--accent)}
+  .type h3 a{color:inherit;text-decoration:none}.type h3 a:hover{color:var(--accent)}
+  .type .more{margin:14px 0 0;font-size:.85rem}.type .more a{color:var(--accent);text-decoration:none}
+  /* the nine type pages */
+  .thead{display:flex;gap:18px;align-items:center;justify-content:center;margin:8px 0 18px}
+  .thead .n{font-family:var(--serif);font-size:3.4rem;line-height:1}
+  .thead h2{font-family:var(--serif);font-weight:500;font-size:2rem;margin:0}
+  .thead .meta{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;opacity:.6;margin:6px 0 0}
+  .tfacts{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:0 0 28px}
+  .tfacts div{border:1px solid var(--hair);background:var(--panel);padding:14px 16px}
+  .tfacts b{display:block;font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;opacity:.6;font-weight:500;margin-bottom:4px}
+  .tfacts span{font-family:var(--serif);font-size:1.05rem}
+  .tsub{font-family:var(--serif);font-weight:500;font-size:1.45rem;text-align:center;color:var(--accent);margin:34px 0 14px}
+  .tcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+  .tcards .section h3{font-family:var(--serif);font-weight:500;font-size:1.2rem;margin:0 0 6px}
+  .tcards .section h3 a{color:var(--accent);text-decoration:none}
+  .tcards .who{display:block;font-size:.72rem;letter-spacing:.1em;color:var(--accent);margin:0 0 8px}
+  .tcards .section p{font-size:.94rem}
+  .tvirtue{display:flex;justify-content:center;align-items:center;gap:18px;font-family:var(--serif);font-size:1.8rem;margin:36px 0 4px}
+  .tvirtue span:last-child{color:var(--accent)}.tvirtue i{font-style:normal;opacity:.5}
+  .tgo{text-align:center;margin:34px 0 0}.tgo a{display:inline-block;font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;border:1px solid var(--accent);color:var(--accent);padding:12px 24px}
+  .tgo a:hover{background:var(--accent);color:var(--black)}
+  .tcredit{max-width:62ch;margin:30px auto 0;text-align:center;font-size:.82rem;opacity:.6}
   /* finding your type */
   .guide{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
   .guide .section h3{font-family:var(--serif);font-weight:500;font-size:1.15rem;margin:0 0 6px}
@@ -1069,7 +1091,15 @@
   <div class="subtabs" role="tablist" aria-label="Personality topics">
     <button type="button" role="tab" data-sub="personality-overview" aria-controls="personality-overview">Overview</button>
     <button type="button" role="tab" data-sub="personality-about" aria-controls="personality-about">Reading the types</button>
-    <button type="button" role="tab" data-sub="personality-types" aria-controls="personality-types">Nine types</button>
+    <button type="button" role="tab" data-sub="type-1" aria-controls="type-1">1 Reformer</button>
+    <button type="button" role="tab" data-sub="type-2" aria-controls="type-2">2 Helper</button>
+    <button type="button" role="tab" data-sub="type-3" aria-controls="type-3">3 Achiever</button>
+    <button type="button" role="tab" data-sub="type-4" aria-controls="type-4">4 Individualist</button>
+    <button type="button" role="tab" data-sub="type-5" aria-controls="type-5">5 Investigator</button>
+    <button type="button" role="tab" data-sub="type-6" aria-controls="type-6">6 Loyalist</button>
+    <button type="button" role="tab" data-sub="type-7" aria-controls="type-7">7 Enthusiast</button>
+    <button type="button" role="tab" data-sub="type-8" aria-controls="type-8">8 Challenger</button>
+    <button type="button" role="tab" data-sub="type-9" aria-controls="type-9">9 Peacemaker</button>
     <button type="button" role="tab" data-sub="personality-finding" aria-controls="personality-finding">Finding your type</button>
   </div>
   <section class="subpanel" id="personality-overview" role="tabpanel">
@@ -1088,6 +1118,9 @@
       <span><s></s>Growth</span><span><s class="st"></s>Stress</span>
     </div>
   </div>
+  <h2 class="part" id="types">The nine types</h2>
+  <p class="part-lede">Read each one and notice which you recognise from the inside, by its motivation, not just its behaviour. Choose a type for its full description and growth path.</p>
+  <div class="types" id="typeList"></div>
   </section>
   <section class="subpanel" id="personality-about" role="tabpanel">
   <h2 class="part" id="about">Reading the types</h2>
@@ -1112,10 +1145,77 @@
     </ul></section>
   </div>
   </section>
-  <section class="subpanel" id="personality-types" role="tabpanel">
-  <h2 class="part" id="types">The nine types</h2>
-  <p class="part-lede">Read each description and notice which one you recognise from the inside, by its motivation, not just its behaviour.</p>
-  <div class="types" id="typeList"></div>
+  <section class="subpanel tpage" id="type-1" role="tabpanel">
+  <div class="subtabs" role="tablist" aria-label="Type 1">
+    <button type="button" role="tab" data-sub="type-1-desc" aria-controls="type-1-desc">Type Description</button>
+    <button type="button" role="tab" data-sub="type-1-growth" aria-controls="type-1-growth">Growth Path</button>
+  </div>
+  <section class="subpanel" id="type-1-desc" role="tabpanel"></section>
+  <section class="subpanel" id="type-1-growth" role="tabpanel"></section>
+  </section>
+  <section class="subpanel tpage" id="type-2" role="tabpanel">
+  <div class="subtabs" role="tablist" aria-label="Type 2">
+    <button type="button" role="tab" data-sub="type-2-desc" aria-controls="type-2-desc">Type Description</button>
+    <button type="button" role="tab" data-sub="type-2-growth" aria-controls="type-2-growth">Growth Path</button>
+  </div>
+  <section class="subpanel" id="type-2-desc" role="tabpanel"></section>
+  <section class="subpanel" id="type-2-growth" role="tabpanel"></section>
+  </section>
+  <section class="subpanel tpage" id="type-3" role="tabpanel">
+  <div class="subtabs" role="tablist" aria-label="Type 3">
+    <button type="button" role="tab" data-sub="type-3-desc" aria-controls="type-3-desc">Type Description</button>
+    <button type="button" role="tab" data-sub="type-3-growth" aria-controls="type-3-growth">Growth Path</button>
+  </div>
+  <section class="subpanel" id="type-3-desc" role="tabpanel"></section>
+  <section class="subpanel" id="type-3-growth" role="tabpanel"></section>
+  </section>
+  <section class="subpanel tpage" id="type-4" role="tabpanel">
+  <div class="subtabs" role="tablist" aria-label="Type 4">
+    <button type="button" role="tab" data-sub="type-4-desc" aria-controls="type-4-desc">Type Description</button>
+    <button type="button" role="tab" data-sub="type-4-growth" aria-controls="type-4-growth">Growth Path</button>
+  </div>
+  <section class="subpanel" id="type-4-desc" role="tabpanel"></section>
+  <section class="subpanel" id="type-4-growth" role="tabpanel"></section>
+  </section>
+  <section class="subpanel tpage" id="type-5" role="tabpanel">
+  <div class="subtabs" role="tablist" aria-label="Type 5">
+    <button type="button" role="tab" data-sub="type-5-desc" aria-controls="type-5-desc">Type Description</button>
+    <button type="button" role="tab" data-sub="type-5-growth" aria-controls="type-5-growth">Growth Path</button>
+  </div>
+  <section class="subpanel" id="type-5-desc" role="tabpanel"></section>
+  <section class="subpanel" id="type-5-growth" role="tabpanel"></section>
+  </section>
+  <section class="subpanel tpage" id="type-6" role="tabpanel">
+  <div class="subtabs" role="tablist" aria-label="Type 6">
+    <button type="button" role="tab" data-sub="type-6-desc" aria-controls="type-6-desc">Type Description</button>
+    <button type="button" role="tab" data-sub="type-6-growth" aria-controls="type-6-growth">Growth Path</button>
+  </div>
+  <section class="subpanel" id="type-6-desc" role="tabpanel"></section>
+  <section class="subpanel" id="type-6-growth" role="tabpanel"></section>
+  </section>
+  <section class="subpanel tpage" id="type-7" role="tabpanel">
+  <div class="subtabs" role="tablist" aria-label="Type 7">
+    <button type="button" role="tab" data-sub="type-7-desc" aria-controls="type-7-desc">Type Description</button>
+    <button type="button" role="tab" data-sub="type-7-growth" aria-controls="type-7-growth">Growth Path</button>
+  </div>
+  <section class="subpanel" id="type-7-desc" role="tabpanel"></section>
+  <section class="subpanel" id="type-7-growth" role="tabpanel"></section>
+  </section>
+  <section class="subpanel tpage" id="type-8" role="tabpanel">
+  <div class="subtabs" role="tablist" aria-label="Type 8">
+    <button type="button" role="tab" data-sub="type-8-desc" aria-controls="type-8-desc">Type Description</button>
+    <button type="button" role="tab" data-sub="type-8-growth" aria-controls="type-8-growth">Growth Path</button>
+  </div>
+  <section class="subpanel" id="type-8-desc" role="tabpanel"></section>
+  <section class="subpanel" id="type-8-growth" role="tabpanel"></section>
+  </section>
+  <section class="subpanel tpage" id="type-9" role="tabpanel">
+  <div class="subtabs" role="tablist" aria-label="Type 9">
+    <button type="button" role="tab" data-sub="type-9-desc" aria-controls="type-9-desc">Type Description</button>
+    <button type="button" role="tab" data-sub="type-9-growth" aria-controls="type-9-growth">Growth Path</button>
+  </div>
+  <section class="subpanel" id="type-9-desc" role="tabpanel"></section>
+  <section class="subpanel" id="type-9-growth" role="tabpanel"></section>
   </section>
   <section class="subpanel" id="personality-finding" role="tabpanel">
   <h2 class="part" id="finding">Finding your type</h2>
@@ -1531,6 +1631,7 @@
   document.addEventListener('fw:show', e => { if (e.detail.fw === 'tarot') requestAnimationFrame(updateCount); });
 </script>
 <script src="enneagram/types.js"></script>
+<script src="enneagram/types-deep.js"></script>
 <script>
 (() => {
   const {TYPES, STRESS, GROWTH, CENTER_NAME, wings} = window.Enneagram;
@@ -1569,7 +1670,7 @@
   }
   function highlight(n){
     document.querySelectorAll('.symbol a').forEach(a => a.querySelector('.pt').setAttribute('r', +a.dataset.n === n ? 13 : 9));
-    document.querySelectorAll('.type').forEach(t => t.classList.toggle('on', t.id === 'type-' + n));
+    document.querySelectorAll('.type').forEach(t => t.classList.toggle('on', +t.dataset.n === n));
     if (!n){ flows.innerHTML = ''; caption.innerHTML = defaultCaption; return; }
     flows.innerHTML = arrow(n, GROWTH[n], 'growth', 'ah-g') + arrow(n, STRESS[n], 'stress', 'ah-s');
     caption.innerHTML = `<b>${n} · ${TYPES[n].name}</b>: in growth moves toward <span class="g">${GROWTH[n]} (${TYPES[GROWTH[n]].name})</span>,
@@ -1587,18 +1688,56 @@
   const link = n => `<a href="#type-${n}">${n} ${TYPES[n].name}</a>`;
   document.getElementById('typeList').innerHTML = Object.entries(TYPES).map(([n, t]) => {
     n = +n; const [wa, wb] = wings(n);
-    return `<article class="type" id="type-${n}" data-n="${n}">
-      <header><span class="n ${t.center}">${n}</span><h3>${t.name}</h3></header>
+    return `<article class="type" id="card-${n}" data-n="${n}">
+      <header><span class="n ${t.center}">${n}</span><h3><a href="#type-${n}">${t.name}</a></h3></header>
       <p class="meta">${CENTER_NAME[t.center]} · Wings ${n}w${wa} / ${n}w${wb}</p>
       <p>${t.text}</p>
       <dl><dt>Core fear</dt><dd>${t.fear}</dd><dt>Core desire</dt><dd>${t.desire}</dd>
         <dt>Growth</dt><dd>${link(GROWTH[n])}</dd><dt>Stress</dt><dd>${link(STRESS[n])}</dd></dl>
+      <p class="more"><a href="#type-${n}">Type description and growth path &rarr;</a></p>
     </article>`;
   }).join('');
   document.querySelectorAll('.type').forEach(t => {
     t.addEventListener('mouseenter', () => highlight(+t.dataset.n));
     t.addEventListener('mouseleave', () => highlight(0));
   });
+  // the nine type pages: a Type Description and a Growth Path, after Chestnut
+  const DEEP = window.EnneagramDeep, INAME = {sp: 'Self-preservation', so: 'Social', sx: 'Sexual'};
+  const credit = '<p class="tcredit">After Beatrice Chestnut, <em>The Complete Enneagram</em> (2013), in our own words; the phrases in quotation marks are hers.</p>';
+  const cards = list => `<div class="tcards">${list.map(([h, w, p]) => `<section class="section"><h3>${h}</h3>${w ? `<span class="who">${w}</span>` : ''}<p>${p}</p></section>`).join('')}</div>`;
+  for (let n = 1; n <= 9; n++){
+    const t = TYPES[n], d = DEEP[n], g = d.path, [wa, wb] = wings(n);
+    const head = `<header class="thead"><span class="n ${t.center}">${n}</span><div><h2>${t.name}</h2>
+      <p class="meta">${CENTER_NAME[t.center]} · Wings ${n}w${wa} / ${n}w${wb} · ${g.vice} to ${g.virtue}</p></div></header>`;
+    document.getElementById('type-' + n + '-desc').innerHTML = head + `
+      <p class="part-lede">${d.essence}</p>
+      <div class="tfacts"><div><b>Core fear</b><span>${t.fear}</span></div><div><b>Core desire</b><span>${t.desire}</span></div>
+        <div><b>Passion</b><span>${d.passion[0]}</span></div><div><b>Defence</b><span>${d.defense[0]}</span></div></div>
+      <h3 class="tsub">How it works</h3>
+      ${cards([['Where it begins', '', d.roots], ['The passion: ' + d.passion[0], '', d.passion[1]], ['The mistake', d.fixation[0], d.fixation[1]],
+        ['The defence: ' + d.defense[0], '', d.defense[1]], ['Where attention goes', '', d.focus], ['The trap', d.trap[0], d.trap[1]]])}
+      <h3 class="tsub">Key traits</h3>
+      ${cards(d.traits.map(([h, p]) => [h, '', p]))}
+      <div class="together"><h3>The shadow</h3><p>${d.shadow}</p></div>
+      <h3 class="tsub">The three subtypes</h3>
+      ${cards(['sp', 'so', 'sx'].map(k => [d.subtypes[k][0], INAME[k] + (d.subtypes[k][1] ? ' · countertype' : ''), d.subtypes[k][2]]))}
+      <h3 class="tsub">In the Odyssey</h3>
+      ${cards([[d.odyssey[0], 'Homer', d.odyssey[1]]])}
+      ${credit}`;
+    document.getElementById('type-' + n + '-growth').innerHTML = head + `
+      <p class="part-lede">${g.intro}</p>
+      <h3 class="tsub">Three patterns, and what to do</h3>
+      ${cards(g.patterns.map(([h, p], i) => ['Pattern ' + (i + 1), h, p]))}
+      <h3 class="tsub">The lines</h3>
+      ${cards([['Growth: toward ' + link(g.growth[0]), '', g.growth[1]], ['Stress: toward ' + link(g.stress[0]), '', g.stress[1]]])}
+      <div class="tvirtue"><span>${g.vice}</span><i aria-hidden="true">&rarr;</i><span>${g.virtue}</span></div>
+      <p class="part-lede">${g.virtueText}</p>
+      <h3 class="tsub">For each subtype</h3>
+      ${cards(['sp', 'so', 'sx'].map(k => [INAME[k] + ' ' + n, d.subtypes[k][0], g.subtypes[k]]))}
+      <p class="tgo"><a href="charting-pathways.html?view=enneagram&amp;e=${n}#chart">Take type ${n} to Charting Pathways</a></p>
+      ${credit}`;
+  }
+
   // the sorter: each type is where one group from each question meets
   const GROUPS = {
     assertive: [3, 7, 8], compliant: [1, 2, 6], withdrawn: [4, 5, 9],
