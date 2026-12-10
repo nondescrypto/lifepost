@@ -70,6 +70,21 @@
   .form[hidden]{display:none}
   .chart-bar{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:8px 0 32px}
   .chart-bar[hidden]{display:none}
+  .saved{max-width:760px;margin:0 auto 28px;text-align:center}
+  .saved[hidden]{display:none}
+  .saved-h{font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;opacity:.75;margin:0 0 10px}
+  .saved-h span{display:block;letter-spacing:.04em;text-transform:none;font-size:.78rem;opacity:.75;margin-top:2px}
+  .saved-list{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+  .saved-item{display:inline-flex;align-items:stretch;border:1px solid var(--hair);background:var(--panel)}
+  .saved-item.on{border-color:var(--accent)}
+  .saved-item button{font:inherit;background:none;border:0;color:var(--paper);cursor:pointer}
+  .saved-load{padding:8px 12px;text-align:left}
+  .saved-load b{display:block;font-family:var(--serif);font-weight:500;font-size:1rem}
+  .saved-load small{font-size:.74rem;opacity:.65}
+  .saved-item.on .saved-load b{color:var(--accent)}
+  .saved-load:hover b{color:var(--accent)}
+  .saved-del{padding:0 10px;border-left:1px solid var(--hair)!important;opacity:.5;font-size:1.1rem}
+  .saved-del:hover{opacity:1;color:var(--accent)}
   .tr-dir{display:block;font-size:.75rem;line-height:1.2;opacity:.6}
 
   .orb{display:flex;justify-content:center;align-items:center;gap:12px;margin:4px 0 10px;font-size:.85rem}
@@ -272,6 +287,11 @@
   <div class="chart-bar" id="chartBar" hidden>
     <button class="btn" type="button" id="remake">Make a chart</button>
     <button class="btn ghost" type="button" id="copyLink">Copy link to chart</button>
+    <button class="btn ghost" type="button" id="saveChart">Save chart</button>
+  </div>
+  <div class="saved" id="saved" hidden>
+    <p class="saved-h">Saved charts <span>kept only in this browser; nothing is sent anywhere</span></p>
+    <div class="saved-list" id="savedList"></div>
   </div>
   <p class="part-lede" id="chartIntro">Enter your date, time and place of birth. The chart is calculated in your browser.
     Planet positions come from an astronomical ephemeris, and houses default to the Placidus system.</p>
@@ -383,6 +403,7 @@
       <div class="chart-bar" id="s-bar" hidden><button class="btn" type="button" id="s-change">Change Synastry</button></div>
       <p class="view-note" id="s-intro">Two birth charts, one laid over the other. Enter the second person&rsquo;s details; yours stay as they are above.</p>
       <form class="form" id="s-form" autocomplete="off" novalidate aria-label="Second person">
+        <label class="field wide" id="s-savedWrap" hidden><span>From saved charts</span><select id="s-saved"><option value="">Choose a saved chart…</option></select></label>
         <label class="field"><span>Name (optional)</span><input id="s-name" type="text" maxlength="60"></label>
         <label class="field"><span>Date of birth</span><input id="s-date" type="date" min="1800-01-01" max="2199-12-31" required></label>
         <div class="field"><label for="s-time" class="lbl">Time of birth</label>
@@ -488,6 +509,7 @@
     e.preventDefault();
     if (!state.chart) state.view = state.view === 'transits' ? 'tropical' : state.view;   // coming from the sky alone, show the birth chart
     if (calculate(true)) fold(true);
+    renderSaved();
   });
   // the birth form folds into "Make a chart" once a chart is made; the button opens it again, details kept
   function fold(on){
@@ -892,6 +914,61 @@
     svg.innerHTML = s;
   }
 
+  /* ---------- saved charts: kept in this browser's localStorage, never sent anywhere ----------
+     Only the birth details are kept (name, date, time, place, house system, Enneagram choice), never
+     results: opening a saved chart recalculates it, so later changes to the calculations apply. */
+  const SAVE_KEY = 'lifepost-charts';
+  const loadSaved = () => { try { const v = JSON.parse(localStorage.getItem(SAVE_KEY)); return Array.isArray(v) ? v : []; } catch { return []; } };
+  const storeSaved = list => { try { localStorage.setItem(SAVE_KEY, JSON.stringify(list)); return true; } catch { return false; } };
+  const sameBirth = (a, b) => a.d === b.d && a.t === b.t && a.lat === b.lat && a.lon === b.lon;
+  function currentEntry(){
+    const inp = state.inp; if (!inp) return null;
+    const f = {d: inp.date, t: inp.timeKnown ? inp.time : 'unknown', lat: String(inp.lat), lon: String(inp.lon), tz: inp.tz, p: inp.label, hs: inp.hs};
+    if (inp.name) f.n = inp.name;
+    if (enneagram()) f.e = EV.format(enneagram());
+    return f;
+  }
+  const fmtDate = d => { const [y, m, dd] = d.split('-').map(Number); return new Date(Date.UTC(y, m - 1, dd)).toLocaleDateString(undefined, {year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC'}); };
+  function renderSaved(){
+    const list = loadSaved(), cur = currentEntry();
+    $('saved').hidden = !list.length;
+    $('savedList').innerHTML = list.map(c => `<span class="saved-item${cur && sameBirth(c.f, cur) ? ' on' : ''}">
+      <button type="button" class="saved-load" data-id="${c.id}"><b>${esc(c.f.n || 'Unnamed chart')}</b><small>${fmtDate(c.f.d)}${c.f.t !== 'unknown' ? ', ' + c.f.t : ''} · ${esc((c.f.p || '').split(',')[0])}${c.f.e ? ' · ' + esc(c.f.e) : ''}</small></button>
+      <button type="button" class="saved-del" data-id="${c.id}" aria-label="Remove ${esc(c.f.n || 'this chart')} from this browser">&times;</button></span>`).join('');
+    $('s-savedWrap').hidden = !list.length;
+    $('s-saved').innerHTML = '<option value="">Choose a saved chart…</option>' + list.map(c => `<option value="${c.id}">${esc(c.f.n || 'Unnamed chart')} · ${fmtDate(c.f.d)}</option>`).join('');
+  }
+  $('saveChart').addEventListener('click', () => {
+    const f = currentEntry(); if (!f) return;
+    const list = loadSaved(), i = list.findIndex(c => sameBirth(c.f, f));
+    if (i >= 0) list[i].f = f; else list.unshift({id: Date.now().toString(36), f});
+    const ok = storeSaved(list);
+    $('saveChart').textContent = ok ? (i >= 0 ? 'Updated' : 'Saved') : 'This browser won’t save';
+    setTimeout(() => { $('saveChart').textContent = 'Save chart'; }, 2000);
+    renderSaved();
+  });
+  $('savedList').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    const list = loadSaved(), c = list.find(x => x.id === b.dataset.id); if (!c) return;
+    if (b.classList.contains('saved-del')){
+      if (confirm(`Remove ${c.f.n || 'this chart'} from this browser?`)){ storeSaved(list.filter(x => x !== c)); renderSaved(); }
+      return;
+    }
+    const q = new URLSearchParams(c.f);
+    if (state.view && state.view !== 'tropical') q.set('view', state.view);
+    location.href = '?' + q + '#chart';
+  });
+  $('s-saved').addEventListener('change', e => {
+    const c = loadSaved().find(x => x.id === e.target.value); if (!c) return;
+    const f = c.f;
+    $('s-date').value = f.d; $('s-name').value = f.n || '';
+    const unknown = f.t === 'unknown';
+    $('s-noTime').checked = unknown; $('s-time').disabled = unknown; if (!unknown) $('s-time').value = f.t;
+    setOtherPlace({label: f.p, lat: parseFloat(f.lat), lon: parseFloat(f.lon), tz: f.tz});
+    e.target.value = '';
+  });
+  window.addEventListener('storage', e => { if (e.key === SAVE_KEY) renderSaved(); });   // another tab saved one
+
   /* ---------- restore a shared chart from the URL ---------- */
   const q = new URLSearchParams(location.search);
   if (q.get('view')) state.view = q.get('view');        // a link can choose the tab without carrying a chart
@@ -923,6 +1000,7 @@
     if (calculate(false)) fold(true);
     if (state.other === true) state.other = null;         // the second person's details couldn't be read
   } else if (state.view === 'transits') openSky();
+  renderSaved();
 })();
 </script>
 </body>
