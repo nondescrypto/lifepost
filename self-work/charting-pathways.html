@@ -89,6 +89,11 @@
   .subtabs[hidden]{display:none}
   .subtabs button{border-color:transparent;border-bottom-color:var(--hair);padding:7px 14px;font-size:.7rem}
   .subtabs button:hover,.subtabs button[aria-selected="true"]{border-color:transparent;border-bottom-color:var(--accent)}
+  .chart-tabs{background:var(--black);margin:0 0 24px;padding:6px 0 2px;border-bottom:1px solid var(--hair)}
+  .chart-tabs:not(:has(.tabs:not([hidden]))){display:none}
+  .chart-tabs .tabs{margin:8px 0 10px}
+  .chart-tabs .subtabs{position:static;margin:0 0 4px;border-bottom:0}
+  @media (min-width:601px){ .chart-tabs{position:sticky;top:56px;z-index:5} }
   .view-note{text-align:center;font-size:.85rem;opacity:.7;margin:0 0 20px}
   .dim{opacity:.6} .small{font-size:.85rem}
   .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:0 0 28px}
@@ -270,6 +275,7 @@
       <button type="button" role="tab" data-group="enneagram">Enneagram</button>
       <button type="button" role="tab" data-group="syntheses">Syntheses</button>
     </div>
+    <div class="chart-tabs">   <!-- the system row and the Western row, held at the top together on one black band -->
     <div class="tabs" data-group="astrology" role="tablist" aria-label="Astrological system">
       <button type="button" role="tab" data-view="tropical" aria-controls="view-tropical">Tropical</button>
       <button type="button" role="tab" data-view="jyotish" aria-controls="view-jyotish">Jyotish</button>
@@ -286,6 +292,7 @@
       <button type="button" role="tab" data-view="tropical" aria-controls="view-tropical">Birth chart</button>
       <button type="button" role="tab" data-view="transits" aria-controls="view-transits">Transits</button>
       <button type="button" role="tab" data-view="synastry" aria-controls="view-synastry">Synastry</button>
+    </div>
     </div>
     <div class="view" id="view-tropical" role="tabpanel">
     <div class="big3" id="big3"></div>
