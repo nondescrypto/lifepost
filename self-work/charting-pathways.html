@@ -70,6 +70,11 @@
   .form[hidden]{display:none}
   .chart-bar{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:8px 0 32px}
   .chart-bar[hidden]{display:none}
+  .s-pick{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px 14px;margin:0 auto 22px;max-width:640px}
+  .s-pick label{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;opacity:.8}
+  .s-pick select{min-width:260px;font:inherit;font-size:.95rem;background:var(--panel);color:var(--paper);border:1px solid var(--hair);padding:9px 10px;color-scheme:dark}
+  .s-pick select[hidden],.s-pick p[hidden]{display:none}
+  .s-pick p{margin:0;font-size:.85rem;flex-basis:100%;text-align:center}
   .saved{max-width:760px;margin:0 auto 28px;text-align:center}
   .saved[hidden]{display:none}
   .saved-h{font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;opacity:.75;margin:0 0 10px}
@@ -400,10 +405,12 @@
       </div>
     </div>
     <div class="view" id="view-synastry" role="tabpanel" hidden>
+      <div class="s-pick"><label for="s-saved">Compare with a saved chart</label>
+        <select id="s-saved"><option value="">Choose a saved chart…</option></select>
+        <p class="dim" id="s-savedNone">Save a chart with <b>Save chart</b> above, and it can be chosen here.</p></div>
       <div class="chart-bar" id="s-bar" hidden><button class="btn" type="button" id="s-change">Change Synastry</button></div>
       <p class="view-note" id="s-intro">Two birth charts, one laid over the other. Enter the second person&rsquo;s details; yours stay as they are above.</p>
       <form class="form" id="s-form" autocomplete="off" novalidate aria-label="Second person">
-        <label class="field wide" id="s-savedWrap" hidden><span>From saved charts</span><select id="s-saved"><option value="">Choose a saved chart…</option></select></label>
         <label class="field"><span>Name (optional)</span><input id="s-name" type="text" maxlength="60"></label>
         <label class="field"><span>Date of birth</span><input id="s-date" type="date" min="1800-01-01" max="2199-12-31" required></label>
         <div class="field"><label for="s-time" class="lbl">Time of birth</label>
@@ -935,8 +942,11 @@
     $('savedList').innerHTML = list.map(c => `<span class="saved-item${cur && sameBirth(c.f, cur) ? ' on' : ''}">
       <button type="button" class="saved-load" data-id="${c.id}"><b>${esc(c.f.n || 'Unnamed chart')}</b><small>${fmtDate(c.f.d)}${c.f.t !== 'unknown' ? ', ' + c.f.t : ''} · ${esc((c.f.p || '').split(',')[0])}${c.f.e ? ' · ' + esc(c.f.e) : ''}</small></button>
       <button type="button" class="saved-del" data-id="${c.id}" aria-label="Remove ${esc(c.f.n || 'this chart')} from this browser">&times;</button></span>`).join('');
-    $('s-savedWrap').hidden = !list.length;
-    $('s-saved').innerHTML = '<option value="">Choose a saved chart…</option>' + list.map(c => `<option value="${c.id}">${esc(c.f.n || 'Unnamed chart')} · ${fmtDate(c.f.d)}</option>`).join('');
+    const others = list.filter(c => !(cur && sameBirth(c.f, cur)));          // not the chart already on screen
+    $('s-saved').hidden = !others.length; $('s-savedNone').hidden = !!others.length;
+    $('s-savedNone').innerHTML = list.length ? 'Your only saved chart is the one on screen. Save another to choose it here.' : 'Save a chart with <b>Save chart</b> above, and it can be chosen here.';
+    const o = state.other;
+    $('s-saved').innerHTML = '<option value="">Choose a saved chart…</option>' + others.map(c => `<option value="${c.id}"${o && o.date === c.f.d && String(o.lat) === c.f.lat && String(o.lon) === c.f.lon ? ' selected' : ''}>${esc(c.f.n || 'Unnamed chart')} · ${fmtDate(c.f.d)}${c.f.p ? ' · ' + esc(c.f.p.split(',')[0]) : ''}</option>`).join('');
   }
   $('saveChart').addEventListener('click', () => {
     const f = currentEntry(); if (!f) return;
@@ -965,7 +975,7 @@
     const unknown = f.t === 'unknown';
     $('s-noTime').checked = unknown; $('s-time').disabled = unknown; if (!unknown) $('s-time').value = f.t;
     setOtherPlace({label: f.p, lat: parseFloat(f.lat), lon: parseFloat(f.lon), tz: f.tz});
-    e.target.value = '';
+    if (compare()) saveUrl();                        // recalculated from the saved details, then compared
   });
   window.addEventListener('storage', e => { if (e.key === SAVE_KEY) renderSaved(); });   // another tab saved one
 
