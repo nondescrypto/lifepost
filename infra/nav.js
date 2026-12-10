@@ -17,7 +17,7 @@
     {name: 'Self Work', href: 'self-work/index.html', accent: '#d1a24e', groups: [
       {name: 'Mind', href: 'self-work/mind.html', button: ['Charting Pathways', 'self-work/charting-pathways.html'], items: [['Psychology', 'self-work/psychology.html'], ['Symbolism', 'self-work/symbolism.html'], ['Astrology', 'self-work/astrology.html'],
         ['Syntheses', 'self-work/syntheses.html']]},
-      {name: 'Body', href: 'self-work/body.html', button: ['Common Ground', 'self-work/common-ground.html'], items: [['Flowing Body', 'self-work/flowing-body.html'], ['Tempered Body', 'self-work/tempered-body.html'], ['Given Body', 'self-work/given-body.html'], ['Measured Body', 'self-work/measured-body.html']]},
+      {name: 'Body', href: 'self-work/body.html', button: ['Finding Commons', 'self-work/finding-commons.html'], items: [['Flowing Body', 'self-work/flowing-body.html'], ['Tempered Body', 'self-work/tempered-body.html'], ['Given Body', 'self-work/given-body.html'], ['Measured Body', 'self-work/measured-body.html']]},
       {name: 'Path', href: 'self-work/path.html', button: ['Keeping Time', 'self-work/keeping-time.html'], items: [['Meditation', 'self-work/meditation.html'], ['Retreat', 'self-work/retreat.html'], ['Service', 'self-work/service.html']]}
     ]},
     {name: 'Ground Work', href: 'ground-work/index.html', accent: '#7c9a6a', wide: ['System Design', 'ground-work/system-design.html'], groups: [
