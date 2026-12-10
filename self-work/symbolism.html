@@ -291,6 +291,46 @@
   .tvirtue span:last-child{color:var(--accent)}.tvirtue i{font-style:normal;opacity:.5}
   .tgo{text-align:center;margin:34px 0 0}.tgo a{display:inline-block;font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;border:1px solid var(--accent);color:var(--accent);padding:12px 24px}
   .tgo a:hover{background:var(--accent);color:var(--black)}
+  /* the Personality tabs */
+  #enneagram-personality .symbol.wide{width:min(560px,100%)}
+  #enneagram-personality .symbol .sector{stroke:none;opacity:.13}
+  #enneagram-personality .symbol .sector.gut{fill:var(--gut)} #enneagram-personality .symbol .sector.heart{fill:var(--heart)} #enneagram-personality .symbol .sector.head{fill:var(--head)}
+  #enneagram-personality .symbol .clbl{font-family:var(--serif);font-size:24px;text-anchor:middle;dominant-baseline:central}
+  #enneagram-personality .symbol .clbl2{font-family:var(--sans);font-size:11px;letter-spacing:.2em;text-transform:uppercase;fill:rgba(242,239,233,.6);text-anchor:middle;dominant-baseline:central}
+  #enneagram-personality .symbol .pt.wing{stroke:var(--accent);stroke-width:4}
+  :root{--g1:#d9a441;--g2:#5fa8a0;--g3:#b0709c}
+  .g1{fill:var(--g1);color:var(--g1)} .g2{fill:var(--g2);color:var(--g2)} .g3{fill:var(--g3);color:var(--g3)}
+  .groupings{display:grid;gap:22px}
+  .grouping{display:grid;grid-template-columns:1fr 200px;gap:24px;align-items:center;border:1px solid var(--hair);background:var(--panel);padding:20px 22px}
+  .grouping h3{font-family:var(--serif);font-weight:500;font-size:1.3rem;margin:0 0 6px}
+  .grouping ul{list-style:none;padding:0;margin:12px 0 0}.grouping li{margin:0 0 10px;font-size:.93rem}
+  .grouping li b{display:block;font-weight:500;font-family:var(--serif);font-size:1.05rem}.grouping li b span{font-family:var(--sans);font-size:.8rem;opacity:.75;margin-left:6px}
+  .gnote{font-size:.86rem;opacity:.7;margin:0}
+  #enneagram-personality .symbol.mini{width:200px}
+  #enneagram-personality .symbol.mini .num{font-size:28px}
+  @media (max-width:620px){.grouping{grid-template-columns:1fr}#enneagram-personality .symbol.mini{margin:0 auto}}
+  .tcards.two{grid-template-columns:repeat(auto-fit,minmax(340px,1fr))}
+  .tcards.three{grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-top:10px}
+  .tcards h3.gut,.tcards h3.heart,.tcards h3.head{font-size:1.35rem}
+  .cq{border-left:2px solid var(--accent);padding:2px 0 2px 14px;margin:0 0 12px;font-family:var(--serif);font-size:1rem;line-height:1.6;opacity:.92}
+  .cq-lede{max-width:64ch;margin:0 auto 26px}.cq-lede .cq{font-size:1.12rem}
+  .iq{font-family:var(--serif);font-style:italic}
+  .tbl-wrap{overflow-x:auto;margin:22px auto 6px;max-width:720px}
+  .lines-tbl{width:100%;border-collapse:collapse;font-size:.92rem}
+  .lines-tbl th{font-weight:500;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;opacity:.6;text-align:left;padding:6px 8px;border-bottom:1px solid var(--hair)}
+  .lines-tbl td{padding:7px 8px;border-bottom:1px solid var(--hair)}
+  .lines-tbl a{color:inherit;text-decoration:none}.lines-tbl a:hover{color:var(--accent)}
+  .lines-tbl td.g a{color:var(--grow)} .lines-tbl td.s a{color:var(--strain)}
+  .subs-tbl td.ct{color:var(--accent)} .subs-tbl small{font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;opacity:.7;margin-left:4px}
+  .lines2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;margin:6px 0 10px}
+  .line-card{border:1px solid var(--hair);background:var(--panel);padding:18px 20px}
+  .line-card>b{display:block;font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;font-weight:500}
+  .line-card.grow{border-top:3px solid var(--grow)} .line-card.grow>b, .line-card.grow h3 a{color:var(--grow)}
+  .line-card.strain{border-top:3px dashed var(--strain)} .line-card.strain>b, .line-card.strain h3 a{color:var(--strain)}
+  .line-card h3{font-family:var(--serif);font-weight:500;font-size:1.5rem;margin:4px 0 4px}.line-card h3 a{text-decoration:none}
+  .line-card .who{display:block;font-size:.74rem;letter-spacing:.06em;opacity:.75;margin:0 0 12px}
+  .note-c{text-align:center;font-size:.86rem;opacity:.72;max-width:66ch;margin:6px auto 0}.note-c a{color:var(--accent)}
+  .todo{margin:4px 0 0;padding-left:18px;font-size:.93rem}.todo li{margin:0 0 6px}
   .tcredit{max-width:62ch;margin:30px auto 0;text-align:center;font-size:.82rem;opacity:.6}
   /* finding your type */
   .guide{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
@@ -1090,7 +1130,33 @@
   <section class="panel" id="enneagram-personality" role="tabpanel" hidden>
   <div class="subtabs" role="tablist" aria-label="Personality topics">
     <button type="button" role="tab" data-sub="personality-overview" aria-controls="personality-overview">Overview</button>
-    <button type="button" role="tab" data-sub="personality-about" aria-controls="personality-about">Reading the types</button>
+    <button type="button" role="tab" data-sub="personality-types" aria-controls="personality-types">Types</button>
+    <button type="button" role="tab" data-sub="personality-centers" aria-controls="personality-centers">Centers</button>
+    <button type="button" role="tab" data-sub="personality-lines" aria-controls="personality-lines">Lines</button>
+    <button type="button" role="tab" data-sub="personality-wings" aria-controls="personality-wings">Wings</button>
+    <button type="button" role="tab" data-sub="personality-instincts" aria-controls="personality-instincts">Instincts</button>
+    <button type="button" role="tab" data-sub="personality-finding" aria-controls="personality-finding">Finding your type</button>
+  </div>
+
+  <section class="subpanel" id="personality-overview" role="tabpanel">
+  <h2 class="part">The Enneagram of Personality</h2>
+  <p class="part-lede">Nine types, and the patterns of attention and motivation behind each, drawn on the Enneagram symbol by Oscar Ichazo
+    and Claudio Naranjo. Hover over or tap a number to read about it, and choose it to open the type.</p>
+  <div class="symbol-wrap">
+    <svg class="symbol" id="symOverview" viewBox="0 0 400 400" role="img" aria-label="The Enneagram symbol with the nine types"></svg>
+    <p class="caption" id="capOverview"></p>
+    <div class="key">
+      <span><i style="background:var(--gut)"></i>Body centre (8, 9, 1)</span>
+      <span><i style="background:var(--heart)"></i>Heart centre (2, 3, 4)</span>
+      <span><i style="background:var(--head)"></i>Head centre (5, 6, 7)</span>
+    </div>
+  </div>
+  </section>
+
+  <section class="subpanel" id="personality-types" role="tabpanel">
+  <p class="credit">All of the type descriptions and growth paths here come from Beatrice Chestnut&rsquo;s <em>The Complete Enneagram: 27 Paths to Greater Self-Knowledge</em> (2013).
+    The passages set off with a gold rule are quoted from her book, and the section names follow her chapters. The type names and the short lines at the top of each type are ours.</p>
+  <div class="subtabs" role="tablist" aria-label="The nine types">
     <button type="button" role="tab" data-sub="type-1" aria-controls="type-1">1 Reformer</button>
     <button type="button" role="tab" data-sub="type-2" aria-controls="type-2">2 Helper</button>
     <button type="button" role="tab" data-sub="type-3" aria-controls="type-3">3 Achiever</button>
@@ -1100,51 +1166,7 @@
     <button type="button" role="tab" data-sub="type-7" aria-controls="type-7">7 Enthusiast</button>
     <button type="button" role="tab" data-sub="type-8" aria-controls="type-8">8 Challenger</button>
     <button type="button" role="tab" data-sub="type-9" aria-controls="type-9">9 Peacemaker</button>
-    <button type="button" role="tab" data-sub="personality-finding" aria-controls="personality-finding">Finding your type</button>
   </div>
-  <section class="subpanel" id="personality-overview" role="tabpanel">
-  <h2 class="part">The Enneagram of Personality</h2>
-  <p class="part-lede">Nine types, and the patterns of attention and motivation behind each, drawn from the Enneagram symbol by Oscar Ichazo and Claudio Naranjo.</p>
-
-  <div class="symbol-wrap">
-    <svg class="symbol" id="typeSymbol" viewBox="0 0 400 400" role="img" aria-labelledby="symTitle">
-      <title id="symTitle">The Enneagram symbol: a circle with nine points, an inner triangle joining 3, 6 and 9, and a hexad joining 1, 4, 2, 8, 5 and 7</title>
-    </svg>
-    <p class="caption" id="caption">Hover over or tap a number to see its lines of growth and stress.</p>
-    <div class="key">
-      <span><i style="background:var(--gut)"></i>Body centre (8, 9, 1)</span>
-      <span><i style="background:var(--heart)"></i>Heart centre (2, 3, 4)</span>
-      <span><i style="background:var(--head)"></i>Head centre (5, 6, 7)</span>
-      <span><s></s>Growth</span><span><s class="st"></s>Stress</span>
-    </div>
-  </div>
-  <h2 class="part" id="types">The nine types</h2>
-  <p class="part-lede">Read each one and notice which you recognise from the inside, by its motivation, not just its behaviour. Choose a type for its full description and growth path.</p>
-  <div class="types" id="typeList"></div>
-  </section>
-  <section class="subpanel" id="personality-about" role="tabpanel">
-  <h2 class="part" id="about">Reading the types</h2>
-  <p class="part-lede">The Enneagram maps nine ways of seeing the world. Each is organised around a core fear and a core desire,
-    and each gives its own gifts and blind spots. You have something of all nine, but one type is home base.</p>
-  <div class="intro">
-    <section class="section"><h2>Three centres</h2><ul>
-      <li><b>Body (8, 9, 1)</b>: instinct and anger. These types lead with gut sense, autonomy and control.</li>
-      <li><b>Heart (2, 3, 4)</b>: feeling and shame. These types lead with image, connection and identity.</li>
-      <li><b>Head (5, 6, 7)</b>: thinking and fear. These types lead with analysis, security and possibility.</li>
-    </ul></section>
-    <section class="section"><h2>The lines</h2><ul>
-      <li>The <b>triangle</b> joins 3, 6 and 9, the core of each centre.</li>
-      <li>The <b>hexad</b> traces 1 → 4 → 2 → 8 → 5 → 7 → 1.</li>
-      <li>Under <b>stress</b> a type moves along the lines in that direction and picks up the less healthy side of the next point.
-        In <b>growth</b> it moves the opposite way and takes on the healthy qualities of that point.</li>
-    </ul></section>
-    <section class="section"><h2>Wings</h2><ul>
-      <li>The two numbers on either side of your type are its <b>wings</b>.</li>
-      <li>Most people lean toward one wing, which colors the type. A 4 with a 3 wing (4w3) is more expressive and driven.
-        A 4 with a 5 wing (4w5) is more withdrawn and cerebral.</li>
-    </ul></section>
-  </div>
-  </section>
   <section class="subpanel tpage" id="type-1" role="tabpanel">
   <div class="subtabs" role="tablist" aria-label="Type 1">
     <button type="button" role="tab" data-sub="type-1-desc" aria-controls="type-1-desc">Type Description</button>
@@ -1217,6 +1239,153 @@
   <section class="subpanel" id="type-9-desc" role="tabpanel"></section>
   <section class="subpanel" id="type-9-growth" role="tabpanel"></section>
   </section>
+  </section>
+
+  <section class="subpanel" id="personality-centers" role="tabpanel">
+  <h2 class="part">The three centres</h2>
+  <p class="part-lede">The nine points fall into three groups of three, each gathered around one feeling. Everyone has all three centres; the type shows which one leads.</p>
+  <div class="symbol-wrap">
+    <svg class="symbol wide" id="symCenters" viewBox="-110 -86 620 572" role="img" aria-label="The Enneagram with its three centres shaded: body at the top, heart on the right, head on the left"></svg>
+    <p class="caption" id="capCenters"></p>
+  </div>
+  <div class="tcards three">
+    <section class="section"><h3 class="gut">Body · Anger</h3><span class="who">8, 9 and 1 · instinct, autonomy, control</span>
+      <p>Eights act out their anger, Nines fall asleep to it, Ones hold it down and turn it into correctness.</p></section>
+    <section class="section"><h3 class="heart">Heart · Shame</h3><span class="who">2, 3 and 4 · feeling, image, connection</span>
+      <p>Twos win love by giving, Threes by achieving, and Fours by being unique: three ways of answering the question of their own worth.</p></section>
+    <section class="section"><h3 class="head">Head · Fear</h3><span class="who">5, 6 and 7 · thinking, security, possibility</span>
+      <p>Fives withdraw into the mind, Sixes look for safety and doubt it, and Sevens run toward the next good thing.</p></section>
+  </div>
+  <h3 class="tsub">In their words</h3>
+  <div class="tcards">
+    <section class="section"><h3>Riso and Hudson</h3><span class="who">The Enneagram Institute</span>
+      <p class="cq">There are three types in the Instinctive Center, three in the Feeling Center, and three in the Thinking Center.</p>
+      <p class="cq">In the Instinctive Center, the emotion is Anger or Rage. In the Feeling Center, the emotion is Shame, and in the Thinking Center, it is Fear.</p>
+      <p class="cq">Of course, all nine types contain all three of these emotions, but in each Center, the personalities of the types are particularly affected by that Center&rsquo;s emotional theme.</p></section>
+    <section class="section"><h3>Chestnut</h3><span class="who"><em>The Complete Enneagram</em>, 2013</span>
+      <p>Chestnut calls them the head-, heart- and body-based triads. For the heart she names sadness rather than shame:</p>
+      <p class="cq">As part of the &ldquo;heart-based&rdquo; or &ldquo;emotion-based&rdquo; triad of types, the personality structure of the Three is centered in the emotion of sadness or grief.</p>
+      <p class="cq">While Eights &ldquo;overdo&rdquo; anger and Ones are at odds with their anger, Nines &ldquo;underdo&rdquo; anger.</p></section>
+    <section class="section"><h3>Naranjo, on Ichazo and Gurdjieff</h3><span class="who"><em>Character and Neurosis</em>, 1994</span>
+      <p class="cq">While Gurdjieff spoke of a lower or ordinary intellectual center, a lower feeling center, and a lower movement center, Ichazo frequently called this movement center &ldquo;instinctual,&rdquo; and according to the view that he claimed to transmit, this instinct center is, in turn, divided into three.</p></section>
+  </div>
+  <div class="together"><h3>The core points</h3><p>Three, Six and Nine sit on the inner triangle, at the heart of each centre: the Nine is most out of touch with anger, the Three with feeling, and the Six with fear.
+    The types on either side face outward and inward: the Eight expresses anger and the One holds it in, the Two looks to others&rsquo; feelings and the Four to its own, the Seven flees fear outward and the Five inward.</p></div>
+
+  <h3 class="tsub">Other ways of dividing the nine</h3>
+  <p class="part-lede">Teachers have found other groups of three that cut across the centres. Each type belongs to one group in each, and the combination is often a quicker way to find your type than the centres alone.</p>
+  <div class="groupings" id="groupings"></div>
+  </section>
+
+  <section class="subpanel" id="personality-lines" role="tabpanel">
+  <h2 class="part">The lines</h2>
+  <p class="part-lede">Inside the circle, a triangle joins 3, 6 and 9, and a six-pointed figure joins 1, 4, 2, 8, 5 and 7. Each type is joined to two others. What those lines mean depends on whom you read.</p>
+  <div class="symbol-wrap">
+    <svg class="symbol" id="symLines" viewBox="0 0 400 400" role="img" aria-label="The Enneagram with the lines of growth and stress"></svg>
+    <p class="caption" id="capLines"></p>
+    <div class="key"><span><s></s>Growth (integration, security)</span><span><s class="st"></s>Stress (disintegration)</span></div>
+  </div>
+  <div class="tbl-wrap"><table class="lines-tbl" id="linesTable"></table></div>
+
+  <h3 class="tsub">Ichazo</h3>
+  <div class="together"><p>Ichazo taught the nine points as &ldquo;fixations&rdquo; of the ego, not as types, and held that each of us carries all nine:
+    in his words, <span class="iq">&ldquo;we have to awaken all the nine positions&rdquo;</span> (Ichazo, 1988). His early maps worked mostly around the circle, one point to the next, and made little use of the inner lines.
+    We have not found his own account of the arrows to quote; the reading of the lines as growth and stress came after him, from his students and theirs.</p></div>
+
+  <h3 class="tsub">Naranjo</h3>
+  <div class="tcards">
+    <section class="section"><h3>Psychodynamic relations</h3><span class="who"><em>Character and Neurosis</em>, 1994</span>
+      <p class="cq">The relations indicated by the arrows connecting the points in the inner triangle of the enneagram, and also those connecting the rest of the points in the sequence 1, 4, 2, 8, 5, 7, 1 may be said to correspond to psycho-dynamic relations, when the enneagram is understood as a map of the individual&rsquo;s mind.</p>
+      <p class="cq">When the map stands for a set of characters we may take them to point out the covert presence in each of the one preceding it in the flow.</p></section>
+    <section class="section"><h3>Each passion rests on the one before</h3><span class="who"><em>Character and Neurosis</em>, 1994</span>
+      <p class="cq">The lines connecting points 1 - 4 - 2 - 8 - 5 - 7 - 1 likewise indicate psychodynamic relations and that each passion may be understood as grounded in the previous one.</p>
+      <p class="cq">Prideful people, as a group, have in common a repression and overcompensation for the sense of inferiority and lack that is dominant in envy.</p></section>
+    <section class="section"><h3>The inner triangle</h3><span class="who"><em>Character and Neurosis</em>, 1994</span>
+      <p class="cq">A lack of the sense of being (implicit in the psychological inertia or &ldquo;robotization&rdquo; of sloth) deprives the individual of a basis from which to act, and thus leads to fear.</p>
+      <p class="cq">We build, then, a mask between ourselves and the world, and with this mask we identify.</p>
+      <p>So 9 leads to 6, 6 to 3, and the mask of 3 deepens the forgetting of 9: a vicious circle.</p></section>
+  </div>
+
+  <h3 class="tsub">Riso and Hudson</h3>
+  <div class="tcards">
+    <section class="section"><h3>Integration, or growth</h3><span class="who">The Enneagram Institute</span>
+      <p class="cq">One line connects with a type that represents how a person of the first type behaves when they are moving toward health and growth. This is called the Direction of Integration or Growth.</p>
+      <p class="cq">Thus, the sequence for the Direction of Integration is 1-7-5-8-2-4-1. On the equilateral triangle, the sequence is 9-3-6-9.</p></section>
+    <section class="section"><h3>Disintegration, or stress</h3><span class="who">The Enneagram Institute</span>
+      <p class="cq">The other line goes to another type that represents how the person is likely to act out if they are under increased stress and pressure.</p>
+      <p class="cq">The Direction of Disintegration or Stress for each type is indicated by the sequence of numbers 1-4-2-8-5-7-1. On the equilateral triangle, the sequence is 9-6-3-9.</p></section>
+  </div>
+
+  <h3 class="tsub">Chestnut</h3>
+  <div class="tcards">
+    <section class="section"><h3>The &ldquo;stress&ndash;growth&rdquo; point</h3><span class="who">Along the arrow · <em>The Complete Enneagram</em>, 2013</span>
+      <p class="cq" id="flowFwd"></p>
+      <p>The point a type moves to under stress is, for Chestnut, also its next challenge: met consciously, its high side is what that type most needs to grow.</p></section>
+    <section class="section"><h3>The &ldquo;child&ndash;heart&rdquo; point</h3><span class="who">Against the arrow · <em>The Complete Enneagram</em>, 2013</span>
+      <p class="cq" id="flowBack"></p>
+      <p>The usual growth point is, for Chestnut, something to reclaim: what the child set aside, taken back consciously.</p></section>
+  </div>
+  <div class="together"><h3>So which way is growth?</h3><p>All four agree on the lines and their direction. They differ on what moving along them means.
+    For Riso and Hudson a Seven grows toward Five and goes to One under stress. Chestnut keeps those two points but treats both as ways to grow:
+    the Seven reclaims Five&rsquo;s depth and restraint, and takes on One&rsquo;s discipline consciously rather than falling into its criticism.
+    Naranjo reads the arrows as hidden roots: the One is present, covertly, inside the Four that follows it. On this site <b>Growth</b> means integration and <b>Stress</b> means disintegration.</p></div>
+  </section>
+
+  <section class="subpanel" id="personality-wings" role="tabpanel">
+  <h2 class="part">Wings</h2>
+  <p class="part-lede">The two points on either side of a type, around the circle, are its wings. Most teachers say one of them colours the type more than the other.</p>
+  <div class="symbol-wrap">
+    <svg class="symbol" id="symWings" viewBox="0 0 400 400" role="img" aria-label="The Enneagram with the wings of each type"></svg>
+    <p class="caption" id="capWings"></p>
+  </div>
+  <div class="tbl-wrap"><table class="lines-tbl" id="wingsTable"></table></div>
+  <h3 class="tsub">In their words</h3>
+  <div class="tcards two">
+    <section class="section"><h3>Riso and Hudson</h3><span class="who">The Enneagram Institute</span>
+      <p class="cq">One of the two types adjacent to your basic type is called your wing.</p>
+      <p class="cq">Your basic type dominates your overall personality, while the wing complements it and adds important, sometimes contradictory, elements to your total personality.</p>
+      <p>They add that the second wing stays active to some degree, <span class="iq">&ldquo;while the dominant wing is far more important.&rdquo;</span></p></section>
+    <section class="section"><h3>Naranjo</h3><span class="who"><em>Character and Neurosis</em>, 1994</span>
+      <p class="cq">Mapping the characterological syndromes onto a circle implies the claim that there are neighborhood relationships between them&mdash;and this may be readily observed&mdash;yet it would not describe the situation completely, since adjoining characters are also contrasting in some ways.</p>
+      <p class="cq">When we consider the realm of passions alone, however, each of them may be understood as a hybrid of the two adjoining ones.</p></section>
+    <section class="section"><h3>Chestnut</h3><span class="who"><em>The Complete Enneagram</em>, 2013</span>
+      <p>Chestnut puts the instinctual subtypes, not the wings, at the centre of how one type varies; in her book wings come up as resources to lean on in growth. To a Nine learning to meet conflict she writes:</p>
+      <p class="cq">Lean on your Eight wing and recognize that fighting with people can be a good way to get to know each other, learn to trust one another, and resolve differences in a way that strengthens connections.</p></section>
+    <section class="section"><h3>Ichazo</h3><span class="who">As reported</span>
+      <p>Ichazo did not teach wings as such. He described how each fixation forms between an &ldquo;active force,&rdquo; an &ldquo;attractive force&rdquo; and a &ldquo;function,&rdquo;
+        an idea that later writers see as related to wings but not the same. The modern idea of wings comes mainly from Riso and Hudson, and from Naranjo&rsquo;s neighbourhood relationships.</p></section>
+  </div>
+  </section>
+
+  <section class="subpanel" id="personality-instincts" role="tabpanel">
+  <h2 class="part">Instincts</h2>
+  <p class="part-lede">Alongside the type, one of three instincts tends to lead: self-preservation, social or sexual (also called one-to-one).
+    Crossed with the nine types they give twenty-seven subtypes. In each type, one subtype goes against the type&rsquo;s passion and can look like another type: the countertype.</p>
+  <div class="tcards three">
+    <section class="section"><h3>Self-preservation</h3>      <p>Survival, safety, health, resources, comfort and home.</p></section>
+    <section class="section"><h3>Social</h3>      <p>Belonging, standing and role in the group, the community and its causes.</p></section>
+    <section class="section"><h3>Sexual, or one-to-one</h3>      <p>Intensity, attraction and bonding with particular people and things.</p></section>
+  </div>
+  <h3 class="tsub">In their words</h3>
+  <div class="tcards two">
+    <section class="section"><h3>Ichazo</h3><span class="who">Ichazo&rsquo;s writings of 1982</span>
+      <p>Ichazo named the three instincts conservation, relation and syntony (later adaptation), and tied each to a question: <span class="iq">&ldquo;How am I?&rdquo;</span>, <span class="iq">&ldquo;Who am I with?&rdquo;</span> and <span class="iq">&ldquo;What am I doing?&rdquo;</span>
+        These do not line up one-for-one with the three most teachers now use, Naranjo&rsquo;s self-preservation, social and sexual. Ichazo also named many of the twenty-seven subtypes; Chestnut gives his names alongside Naranjo&rsquo;s, such as &ldquo;Zeal&rdquo; for the Sexual One and &ldquo;Duty&rdquo; for the Social Six.</p></section>
+    <section class="section"><h3>Naranjo</h3><span class="who"><em>Character and Neurosis</em>, 1994</span>
+      <p>Naranjo built the twenty-seven subtypes into a full system, though not in that book:</p>
+      <p class="cq">I will not go into the 27 subtypes in the present volume, except to some extent, in the case of the varieties of suspicious character&mdash;since the forms of ennea-type VI are so differentiated that to speak of them in general would obscure their no less striking differential characteristics.</p></section>
+    <section class="section"><h3>Riso and Hudson</h3><span class="who">The Enneagram Institute</span>
+      <p class="cq">We each have a self-preservation instinct (for preserving the body and its life and functioning), a sexual instinct (for extending ourselves in the environment and through the generations), and a social instinct (for getting along with others and forming secure social bonds).</p>
+      <p>They call the twenty-seven combinations the <span class="iq">&ldquo;Instinctual Variants&rdquo;</span>, and the instincts <span class="iq">&ldquo;often erroneously called &lsquo;the subtypes&rsquo;&rdquo;</span>.</p></section>
+    <section class="section"><h3>Chestnut</h3><span class="who"><em>The Complete Enneagram</em>, 2013</span>
+      <p class="cq">The three Type Nine subtype personalities all express this passion of psycho-spiritual laziness, but they act it out in three distinct ways depending on which of the three main instinctual drives&mdash;self-preservation, social relationship, or sexual bonding&mdash;dominates.</p>
+      <p class="cq">In denying the presence of vanity, the Self-Preservation Three represents the countertype of the three Three subtypes&mdash;that is, this Three is the &ldquo;counter-passional&rdquo; type, the Three that doesn&rsquo;t necessarily look like a Three.</p></section>
+  </div>
+  <h3 class="tsub">The twenty-seven subtypes</h3>
+  <p class="part-lede">With Chestnut&rsquo;s names, after Naranjo and Ichazo. The countertype in each row is marked. Choose a type to read its subtypes in full.</p>
+  <div class="tbl-wrap"><table class="lines-tbl subs-tbl" id="subsTable"></table></div>
+  </section>
+
   <section class="subpanel" id="personality-finding" role="tabpanel">
   <h2 class="part" id="finding">Finding your type</h2>
   <p class="part-lede">No test can tell you who you are; at best it points you somewhere worth looking. These are tools, not verdicts.</p>
@@ -1230,6 +1399,10 @@
       <p>The right type usually stings a little to read. It describes what you avoid and defend against, not only what you like about yourself.</p></section>
     <section class="section"><h3>Check the arrows</h3>
       <p>Notice how you act under strain and when you are at your best. Your type&rsquo;s stress and growth points should ring true.</p></section>
+    <section class="section"><h3>Read the subtypes</h3>
+      <p>If no type fits, read the three subtypes of the near misses. The countertype of each type goes against its passion and often looks like another type: a Self-Preservation Three can pass for a One, a Social Eight for a Two.</p></section>
+    <section class="section"><h3>Look at your wings, then your type</h3>
+      <p>If you see yourself in two neighbouring types, one may be your wing. Ask which motive is underneath, the one that runs your life rather than the one that colours it.</p></section>
     <section class="section"><h3>Ask, and give it time</h3>
       <p>Those who know you well often see your type before you do. Many people settle on their type only after months of noticing.</p></section>
   </div>
@@ -1638,102 +1811,147 @@
 
   // geometry: 9 at the top, numbers run clockwise every 40°
   const C = 200, R = 150;
-  const P = n => { const a = (n % 9) * 40 * Math.PI / 180; return [C + R * Math.sin(a), C - R * Math.cos(a)]; };
+  const ang = n => (n % 9) * 40 * Math.PI / 180;
+  const P = (n, r = R) => [C + r * Math.sin(ang(n)), C - r * Math.cos(ang(n))];
   const f = x => x.toFixed(2);
   const pts = arr => arr.map(n => P(n).map(f).join(',')).join(' ');
-
-  let s = `<circle class="ring" cx="${C}" cy="${C}" r="${R}"/>`;
-  s += `<polygon class="tri" points="${pts([9, 3, 6])}"/>`;
-  s += `<polygon class="hex" points="${pts([1, 4, 2, 8, 5, 7])}"/>`;
-  s += '<g id="flows"></g>';
-  for (let n = 1; n <= 9; n++){
-    const [x, y] = P(n), a = (n % 9) * 40 * Math.PI / 180;
-    const lx = C + (R + 32) * Math.sin(a), ly = C - (R + 32) * Math.cos(a);
-    s += `<a href="#type-${n}" data-n="${n}" aria-label="Type ${n}, ${TYPES[n].name}">
-      <circle class="pt ${TYPES[n].center}" cx="${f(x)}" cy="${f(y)}" r="9"/>
-      <text class="num" x="${f(lx)}" y="${f(ly)}">${n}</text></a>`;
-  }
-  const svg = document.getElementById('typeSymbol');
-  svg.insertAdjacentHTML('beforeend', s);
-
-  // arrowheads for the growth / stress lines
-  svg.insertAdjacentHTML('afterbegin', `<defs>
-    <marker id="ah-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--grow)"/></marker>
-    <marker id="ah-s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--strain)"/></marker></defs>`);
-
-  const flows = document.getElementById('flows'), caption = document.getElementById('caption');
-  const defaultCaption = caption.innerHTML;
-  function arrow(from, to, cls, marker){
-    const [x1, y1] = P(from), [x2, y2] = P(to);
-    const dx = x2 - x1, dy = y2 - y1, len = Math.hypot(dx, dy), k = 16 / len;   // stop short of the dot
-    return `<line class="flow ${cls}" x1="${f(x1 + dx * k)}" y1="${f(y1 + dy * k)}" x2="${f(x2 - dx * k)}" y2="${f(y2 - dy * k)}" marker-end="url(#${marker})"/>`;
-  }
-  function highlight(n){
-    document.querySelectorAll('.symbol a').forEach(a => a.querySelector('.pt').setAttribute('r', +a.dataset.n === n ? 13 : 9));
-    document.querySelectorAll('.type').forEach(t => t.classList.toggle('on', +t.dataset.n === n));
-    if (!n){ flows.innerHTML = ''; caption.innerHTML = defaultCaption; return; }
-    flows.innerHTML = arrow(n, GROWTH[n], 'growth', 'ah-g') + arrow(n, STRESS[n], 'stress', 'ah-s');
-    caption.innerHTML = `<b>${n} · ${TYPES[n].name}</b>: in growth moves toward <span class="g">${GROWTH[n]} (${TYPES[GROWTH[n]].name})</span>,
-      under stress toward <span class="s">${STRESS[n]} (${TYPES[STRESS[n]].name})</span>.`;
-  }
-  svg.querySelectorAll('a').forEach(a => {
-    const n = +a.dataset.n;
-    a.addEventListener('mouseenter', () => highlight(n));
-    a.addEventListener('focus', () => highlight(n));
-    a.addEventListener('mouseleave', () => highlight(0));
-    a.addEventListener('blur', () => highlight(0));
-  });
-
-  // the nine type cards
   const link = n => `<a href="#type-${n}">${n} ${TYPES[n].name}</a>`;
-  document.getElementById('typeList').innerHTML = Object.entries(TYPES).map(([n, t]) => {
-    n = +n; const [wa, wb] = wings(n);
-    return `<article class="type" id="card-${n}" data-n="${n}">
-      <header><span class="n ${t.center}">${n}</span><h3><a href="#type-${n}">${t.name}</a></h3></header>
-      <p class="meta">${CENTER_NAME[t.center]} · Wings ${n}w${wa} / ${n}w${wb}</p>
-      <p>${t.text}</p>
-      <dl><dt>Core fear</dt><dd>${t.fear}</dd><dt>Core desire</dt><dd>${t.desire}</dd>
-        <dt>Growth</dt><dd>${link(GROWTH[n])}</dd><dt>Stress</dt><dd>${link(STRESS[n])}</dd></dl>
-      <p class="more"><a href="#type-${n}">Type description and growth path &rarr;</a></p>
-    </article>`;
-  }).join('');
-  document.querySelectorAll('.type').forEach(t => {
-    t.addEventListener('mouseenter', () => highlight(+t.dataset.n));
-    t.addEventListener('mouseleave', () => highlight(0));
-  });
-  // the nine type pages: a Type Description and a Growth Path, after Chestnut
-  const DEEP = window.EnneagramDeep, INAME = {sp: 'Self-preservation', so: 'Social', sx: 'Sexual'};
-  const credit = '<p class="tcredit">After Beatrice Chestnut, <em>The Complete Enneagram</em> (2013), in our own words; the phrases in quotation marks are hers.</p>';
-  const cards = list => `<div class="tcards">${list.map(([h, w, p]) => `<section class="section"><h3>${h}</h3>${w ? `<span class="who">${w}</span>` : ''}<p>${p}</p></section>`).join('')}</div>`;
+
+  // one Enneagram symbol; cls(n) colours a point, under() draws beneath the points, hover(n) fills the caption
+  function symbol(id, {cls = n => TYPES[n].center, under = '', hover, caption, lines = false}){
+    const svg = document.getElementById(id), cap = caption && document.getElementById(caption);
+    let s = `<defs>
+      <marker id="${id}-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--grow)"/></marker>
+      <marker id="${id}-s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--strain)"/></marker></defs>`;
+    s += under + `<circle class="ring" cx="${C}" cy="${C}" r="${R}"/>`;
+    s += `<polygon class="tri" points="${pts([9, 3, 6])}"/><polygon class="hex" points="${pts([1, 4, 2, 8, 5, 7])}"/><g class="flows"></g>`;
+    for (let n = 1; n <= 9; n++){
+      const [x, y] = P(n), [lx, ly] = P(n, R + 32);
+      s += `<a href="#type-${n}" data-n="${n}" aria-label="Type ${n}, ${TYPES[n].name}">
+        <circle class="pt ${cls(n)}" cx="${f(x)}" cy="${f(y)}" r="9"/><text class="num" x="${f(lx)}" y="${f(ly)}">${n}</text></a>`;
+    }
+    svg.innerHTML = s;
+    const flows = svg.querySelector('.flows'), idle = cap ? cap.innerHTML : '';
+    const arrow = (from, to, c) => {
+      const [x1, y1] = P(from), [x2, y2] = P(to), dx = x2 - x1, dy = y2 - y1, k = 16 / Math.hypot(dx, dy);
+      return `<line class="flow ${c}" x1="${f(x1 + dx * k)}" y1="${f(y1 + dy * k)}" x2="${f(x2 - dx * k)}" y2="${f(y2 - dy * k)}" marker-end="url(#${id}-${c[0]})"/>`;
+    };
+    const show = n => {
+      svg.querySelectorAll('a').forEach(a => a.querySelector('.pt').setAttribute('r', +a.dataset.n === n ? 13 : 9));
+      flows.innerHTML = n && lines ? arrow(n, GROWTH[n], 'growth') + arrow(n, STRESS[n], 'stress') : '';
+      if (cap) cap.innerHTML = n ? hover(n, svg) : idle;
+      if (!n) svg.querySelectorAll('.pt.wing').forEach(p => p.classList.remove('wing'));
+    };
+    svg.querySelectorAll('a').forEach(a => {
+      const n = +a.dataset.n;
+      ['mouseenter', 'focus'].forEach(e => a.addEventListener(e, () => show(n)));
+      ['mouseleave', 'blur'].forEach(e => a.addEventListener(e, () => show(0)));
+    });
+    return svg;
+  }
+
+  // Overview: the short description of each type
+  document.getElementById('capOverview').innerHTML = 'Hover over or tap a number.';
+  symbol('symOverview', {caption: 'capOverview', hover: n => `<b>${n} · ${TYPES[n].name}</b> · ${CENTER_NAME[TYPES[n].center]}<br>${TYPES[n].text}`});
+
+  // Centers: three shaded sectors with their names
+  const sector = (a0, a1, c) => {
+    const r = R + 14, p = a => [C + r * Math.sin(a * Math.PI / 180), C - r * Math.cos(a * Math.PI / 180)];
+    const [x0, y0] = p(a0), [x1, y1] = p(a1);
+    return `<path class="sector ${c}" d="M${C},${C} L${f(x0)},${f(y0)} A${r},${r} 0 0 1 ${f(x1)},${f(y1)} Z"/>`;
+  };
+  const clabel = (a, c, t1, t2) => {
+    const r = R + 104, x = C + r * Math.sin(a * Math.PI / 180), y = C - r * Math.cos(a * Math.PI / 180);
+    return `<text class="clbl ${c}" x="${f(x)}" y="${f(y - 8)}">${t1}</text><text class="clbl2" x="${f(x)}" y="${f(y + 10)}">${t2}</text>`;
+  };
+  const CENTRES = {gut: ['Body', 'Anger', '8, 9 and 1 lead with instinct; the theme is anger, and control of oneself and the world.'],
+    heart: ['Heart', 'Shame', '2, 3 and 4 lead with feeling; the theme is shame and image, and the question of worth.'],
+    head: ['Head', 'Fear', '5, 6 and 7 lead with thinking; the theme is fear, and the search for security.']};
+  document.getElementById('capCenters').innerHTML = 'Hover over or tap a number.';
+  symbol('symCenters', {caption: 'capCenters',
+    under: sector(-60, 60, 'gut') + sector(60, 180, 'heart') + sector(180, 300, 'head')
+      + clabel(0, 'gut', 'Body', 'Anger') + clabel(120, 'heart', 'Heart', 'Shame') + clabel(240, 'head', 'Head', 'Fear'),
+    hover: n => { const c = CENTRES[TYPES[n].center]; return `<b>${n} · ${TYPES[n].name}</b> · ${c[0]} centre, ${c[1].toLowerCase()}<br>${c[2]}`; }});
+
+  // other groupings, each on a small symbol
+  const GROUPINGS = [
+    ['Hornevian groups', 'Riso and Hudson, after Karen Horney&rsquo;s three ways of moving toward, against or away from people. How a type goes after what it wants.',
+      [['Assertive', [3, 7, 8], 'Demand: they move against, expecting to be met.'], ['Compliant', [1, 2, 6], 'Earn: they move toward, meeting the demands of the superego.'], ['Withdrawn', [4, 5, 9], 'Withdraw: they move away, into an inner space.']]],
+    ['Harmonic groups', 'Riso and Hudson. How a type reacts when it does not get what it wants.',
+      [['Positive outlook', [2, 7, 9], 'Look on the bright side and play down problems.'], ['Competency', [1, 3, 5], 'Set feelings aside and solve the problem objectively.'], ['Emotional realness', [4, 6, 8], 'React strongly and need others to respond to how they feel.']]],
+    ['Object relations groups', 'Riso and Hudson, after object relations psychology. The feeling toward others carried from early childhood.',
+      [['Attachment', [3, 6, 9], 'Hold on to a sense of connection with a nurturing figure.'], ['Frustration', [1, 4, 7], 'Feel the ideal was never quite given, and keep reaching for it.'], ['Rejection', [2, 5, 8], 'Expect not to be wanted for themselves, and make up for it.']]]
+  ];
+  document.getElementById('groupings').innerHTML = GROUPINGS.map(([title, note, gs], gi) => `
+    <section class="grouping"><div><h3>${title}</h3><p class="gnote">${note}</p>
+      <ul>${gs.map(([name, ns, t], k) => `<li><b class="g${k + 1}">${name} <span>${ns.join(', ')}</span></b>${t}</li>`).join('')}</ul></div>
+      <svg class="symbol mini" id="symGroup${gi}" viewBox="0 0 400 400" aria-hidden="true"></svg></section>`).join('')
+    + '<p class="gnote">The sorter under Finding your type crosses the Hornevian and Harmonic groups: each type sits where one of each meets.</p>';
+  GROUPINGS.forEach(([, , gs], gi) => symbol('symGroup' + gi, {cls: n => 'g' + (gs.findIndex(g => g[1].includes(n)) + 1)}));
+
+  // Lines
+  document.getElementById('capLines').innerHTML = 'Hover over or tap a number to see its lines.';
+  symbol('symLines', {caption: 'capLines', lines: true,
+    hover: n => `<b>${n} · ${TYPES[n].name}</b>: growth toward <span class="g">${GROWTH[n]} ${TYPES[GROWTH[n]].name}</span>, stress toward <span class="s">${STRESS[n]} ${TYPES[STRESS[n]].name}</span>.`});
+  document.getElementById('linesTable').innerHTML = '<tr><th>Type</th><th>Growth (integration)</th><th>Stress (disintegration)</th></tr>'
+    + [1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => `<tr><td>${link(n)}</td><td class="g">${link(GROWTH[n])}</td><td class="s">${link(STRESS[n])}</td></tr>`).join('');
+  const FLOW = window.EnneagramFlow || [];
+  document.getElementById('flowFwd').textContent = FLOW[0] || '';
+  document.getElementById('flowBack').textContent = FLOW[1] || '';
+
+  // Wings
+  document.getElementById('capWings').innerHTML = 'Hover over or tap a number to see its wings.';
+  symbol('symWings', {caption: 'capWings', hover: (n, svg) => {
+    const [a, b] = wings(n);
+    svg.querySelectorAll('a').forEach(el => el.querySelector('.pt').classList.toggle('wing', +el.dataset.n === a || +el.dataset.n === b));
+    return `<b>${n} · ${TYPES[n].name}</b>: wings ${a} and ${b}, so ${n}w${a} or ${n}w${b}.`;
+  }});
+  document.getElementById('wingsTable').innerHTML = '<tr><th>Type</th><th>Wing</th><th>Wing</th></tr>'
+    + [1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => { const [a, b] = wings(n); return `<tr><td>${link(n)}</td><td>${n}w${a} · ${link(a)}</td><td>${n}w${b} · ${link(b)}</td></tr>`; }).join('');
+
+  // the nine type pages, from Chestnut
+  const DEEP = window.EnneagramDeep, INAME = {sp: 'Self-Preservation', so: 'Social', sx: 'Sexual'}, WORD = ['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine'];
+  document.getElementById('subsTable').innerHTML = '<tr><th>Type</th><th>Self-Preservation</th><th>Social</th><th>Sexual</th></tr>'
+    + [1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => `<tr><td>${link(n)}</td>${['sp', 'so', 'sx'].map(k => { const st = DEEP[n].subtypes[k];
+      return `<td${st[1] ? ' class="ct"' : ''}>${st[0]}${st[1] ? ' <small>countertype</small>' : ''}</td>`; }).join('')}</tr>`).join('');
+  const q = t => `<p class="cq">${t}</p>`;
+  const cards = list => `<div class="tcards">${list.map(([h, w, p]) => `<section class="section"><h3>${h}</h3>${w ? `<span class="who">${w}</span>` : ''}${p}</section>`).join('')}</div>`;
+  const cards2 = list => cards(list).replace('class="tcards"', 'class="tcards two"');
+  const credit = '<p class="tcredit">Quoted from Beatrice Chestnut, <em>The Complete Enneagram</em> (2013).</p>';
   for (let n = 1; n <= 9; n++){
-    const t = TYPES[n], d = DEEP[n], g = d.path, [wa, wb] = wings(n);
+    const t = TYPES[n], d = DEEP[n], g = d.path, [wa, wb] = wings(n), W = WORD[n];
     const head = `<header class="thead"><span class="n ${t.center}">${n}</span><div><h2>${t.name}</h2>
       <p class="meta">${CENTER_NAME[t.center]} · Wings ${n}w${wa} / ${n}w${wb} · ${g.vice} to ${g.virtue}</p></div></header>`;
     document.getElementById('type-' + n + '-desc').innerHTML = head + `
-      <p class="part-lede">${d.essence}</p>
+      <p class="part-lede">${t.text}</p>
       <div class="tfacts"><div><b>Core fear</b><span>${t.fear}</span></div><div><b>Core desire</b><span>${t.desire}</span></div>
-        <div><b>Passion</b><span>${d.passion[0]}</span></div><div><b>Defence</b><span>${d.defense[0]}</span></div></div>
-      <h3 class="tsub">How it works</h3>
-      ${cards([['Where it begins', '', d.roots], ['The passion: ' + d.passion[0], '', d.passion[1]], ['The mistake', d.fixation[0], d.fixation[1]],
-        ['The defence: ' + d.defense[0], '', d.defense[1]], ['Where attention goes', '', d.focus], ['The trap', d.trap[0], d.trap[1]]])}
+        <div><b>Passion</b><span>${d.passion[0]}</span></div><div><b>Defense</b><span>${d.defense[0]}</span></div></div>
+      <div class="cq-lede">${q(d.intro)}</div>
+      ${cards([['Personality structure', '', q(d.structure)], ['The early coping strategy', '', q(d.roots)], ['Focus of attention', '', q(d.focus)]])}
+      ${cards2([['The passion: ' + d.passion[0], '', q(d.passion[1])], ['The defense mechanism', d.defense[0], q(d.defense[1])],
+        ['The cognitive mistake', d.fixation[0], q(d.fixation[1])], ['The trap', d.trap[0], q(d.trap[1])]])}
       <h3 class="tsub">Key traits</h3>
-      ${cards(d.traits.map(([h, p]) => [h, '', p]))}
-      <div class="together"><h3>The shadow</h3><p>${d.shadow}</p></div>
-      <h3 class="tsub">The three subtypes</h3>
-      ${cards(['sp', 'so', 'sx'].map(k => [d.subtypes[k][0], INAME[k] + (d.subtypes[k][1] ? ' · countertype' : ''), d.subtypes[k][2]]))}
-      <h3 class="tsub">In the Odyssey</h3>
-      ${cards([[d.odyssey[0], 'Homer', d.odyssey[1]]])}
+      ${cards(d.traits.map(([h, p]) => [h, '', q(p)]))}
+      <div class="together"><h3>The ${W} shadow</h3>${q(d.shadow)}</div>
+      <h3 class="tsub">The three kinds of ${W === 'Six' ? 'Sixes' : W + 's'}</h3>
+      ${cards(['sp', 'so', 'sx'].map(k => [`${INAME[k]} ${W}: &ldquo;${d.subtypes[k][0]}&rdquo;`, d.subtypes[k][1] ? 'Countertype' : '', q(d.subtypes[k][2])]))}
+      <h3 class="tsub">In Homer&rsquo;s <em>Odyssey</em></h3>
+      ${cards([[d.odyssey[0], '', q(d.odyssey[1])]])}
       ${credit}`;
     document.getElementById('type-' + n + '-growth').innerHTML = head + `
-      <p class="part-lede">${g.intro}</p>
-      <h3 class="tsub">Three patterns, and what to do</h3>
-      ${cards(g.patterns.map(([h, p], i) => ['Pattern ' + (i + 1), h, p]))}
-      <h3 class="tsub">The lines</h3>
-      ${cards([['Growth: toward ' + link(g.growth[0]), '', g.growth[1]], ['Stress: toward ' + link(g.stress[0]), '', g.stress[1]]])}
+      <div class="lines2">
+        <section class="line-card grow"><b>Growth</b><h3>Go to ${link(GROWTH[n])}</h3>
+          <span class="who">Chestnut&rsquo;s &ldquo;child&ndash;heart&rdquo; point, against the arrow: what to reclaim</span>${q(g.growth)}</section>
+        <section class="line-card strain"><b>Stress</b><h3>Go to ${link(STRESS[n])}</h3>
+          <span class="who">Chestnut&rsquo;s &ldquo;stress&ndash;growth&rdquo; point, along the arrow: the challenge ahead</span>${q(g.stress)}</section>
+      </div>
+      <p class="note-c">Under stress a ${W} falls into the low side of ${STRESS[n]}; Chestnut asks them to take on its high side consciously, so that the stress point becomes a second path of growth. See <a href="#personality-lines">Lines</a>.</p>
+      <h3 class="tsub">The three main patterns, and what to do</h3>
+      ${cards(g.patterns.map(([p, acts], i) => ['Pattern ' + (i + 1), p, `<ul class="todo">${acts.map(a => `<li>${a}</li>`).join('')}</ul>`]))}
       <div class="tvirtue"><span>${g.vice}</span><i aria-hidden="true">&rarr;</i><span>${g.virtue}</span></div>
-      <p class="part-lede">${g.virtueText}</p>
-      <h3 class="tsub">For each subtype</h3>
-      ${cards(['sp', 'so', 'sx'].map(k => [INAME[k] + ' ' + n, d.subtypes[k][0], g.subtypes[k]]))}
+      ${cards([['The vice', '', q(g.viceText)], ['The virtue', '', q(g.virtueText)]])}
+      <h3 class="tsub">Specific work for the three subtypes</h3>
+      ${cards(['sp', 'so', 'sx'].map(k => [`${INAME[k]} ${W}`, d.subtypes[k][0], q(g.subtypes[k])]))}
       <p class="tgo"><a href="charting-pathways.html?view=enneagram&amp;e=${n}#chart">Take type ${n} to Charting Pathways</a></p>
       ${credit}`;
   }

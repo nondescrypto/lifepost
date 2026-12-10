@@ -21,7 +21,7 @@
     if (!r) {
       el.innerHTML = `<div class="pending"><h3>Add your type</h3>
         <p class="dim">Choose your Enneagram type in the form above.</p>
-        <p><a href="symbolism.html#finding">Finding your type</a></p></div>`;
+        <p><a href="symbolism.html#personality-finding">Finding your type</a></p></div>`;
       return;
     }
     const label = (r.instinct ? INSTINCTS[r.instinct] + ' ' : '') + r.type + (r.wing ? 'w' + r.wing : '');
@@ -29,21 +29,22 @@
     const facts = [['Centre', CENTER_NAME[t.center]], ['Core fear', t.fear], ['Core desire', t.desire],
       ['Growth', link(GROWTH[r.type])], ['Stress', link(STRESS[r.type])]];
     const soon = (title, name) => `<div class="tbl"><h4>${title}</h4><p>${name}</p><span class="soon">Coming soon</span></div>`;
-    const box = (title, sub, text) => `<div class="tbl enn-box"><h4>${title}</h4>${sub ? `<p class="enn-q">${sub}</p>` : ''}<p>${text}</p></div>`;
+    const box = (title, sub, html) => `<div class="tbl enn-box"><h4>${title}</h4>${sub ? `<p class="enn-q">${sub}</p>` : ''}${html}</div>`;
     const d = global.EnneagramDeep && global.EnneagramDeep[r.type], g = d && d.path;
-    const st = d && r.instinct ? d.subtypes[r.instinct] : null;
+    const st = d && r.instinct ? d.subtypes[r.instinct] : null, IN = {sp: 'Self-Preservation', so: 'Social', sx: 'Sexual'};
+    const q = t => `<p class="enn-cq">${t}</p>`;
     const deep = !d ? '' : `
       <h3 class="enn-sub">Type Description</h3>
-      <p class="enn-text">${d.essence}</p>
-      <div class="tables">${box('The passion: ' + d.passion[0], '', d.passion[1])}${box('The mistake', d.fixation[0], d.fixation[1])}
-        ${box('The defence: ' + d.defense[0], '', d.defense[1])}${box('The trap', d.trap[0], d.trap[1])}</div>
-      ${st ? `<div class="tables">${box('Your subtype: ' + INSTINCTS[r.instinct] + ' ' + r.type, st[0] + (st[1] ? ' · the countertype' : ''), st[2])}</div>` : ''}
+      <div class="enn-lede">${q(d.intro)}</div>
+      <div class="tables">${box('The passion: ' + d.passion[0], '', q(d.passion[1]))}${box('The cognitive mistake', d.fixation[0], q(d.fixation[1]))}
+        ${box('The defense mechanism', d.defense[0], q(d.defense[1]))}${box('The trap', d.trap[0], q(d.trap[1]))}</div>
+      ${st ? `<div class="tables">${box('Your subtype: ' + IN[r.instinct] + ' ' + r.type, '&ldquo;' + st[0] + '&rdquo;' + (st[1] ? ' · the countertype' : ''), q(st[2]))}</div>` : ''}
       <h3 class="enn-sub">Growth Path</h3>
-      <p class="enn-text">${g.intro}</p>
-      <div class="tables">${g.patterns.map(([h, p]) => box(h, '', p)).join('')}</div>
-      <div class="tables">${box('Growth: toward ' + link(g.growth[0]), '', g.growth[1])}${box('Stress: toward ' + link(g.stress[0]), '', g.stress[1])}</div>
-      <div class="tables">${box(g.vice + ' to ' + g.virtue, 'From vice to virtue', g.virtueText)}${st ? box('For the ' + INSTINCTS[r.instinct].toLowerCase() + ' ' + r.type, st[0], g.subtypes[r.instinct]) : ''}</div>
-      <p class="note">After Beatrice Chestnut, <em>The Complete Enneagram</em> (2013), in our own words.</p>`;
+      <div class="tables">${box('Growth: go to ' + link(GROWTH[r.type]), 'Chestnut&rsquo;s &ldquo;child&ndash;heart&rdquo; point: what to reclaim', q(g.growth))}
+        ${box('Stress: go to ' + link(STRESS[r.type]), 'Chestnut&rsquo;s &ldquo;stress&ndash;growth&rdquo; point: the challenge ahead', q(g.stress))}</div>
+      <div class="tables">${g.patterns.map(([p, acts]) => box(p, '', `<ul>${acts.map(a => `<li>${a}</li>`).join('')}</ul>`)).join('')}</div>
+      <div class="tables">${box(g.vice + ' to ' + g.virtue, 'From vice to virtue', q(g.virtueText))}${st ? box('For the ' + IN[r.instinct] + ' ' + r.type, '&ldquo;' + st[0] + '&rdquo;', q(g.subtypes[r.instinct])) : ''}</div>
+      <p class="note">Quoted from Beatrice Chestnut, <em>The Complete Enneagram</em> (2013).</p>`;
     el.innerHTML = `<div class="enn-head"><b>${label}</b><h3>${t.name}</h3></div>
       <p class="enn-text">${t.text}</p>
       <div class="facts">${facts.map(([k, v]) => `<div><b>${k}</b><span>${v}</span></div>`).join('')}</div>
