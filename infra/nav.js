@@ -71,8 +71,8 @@
 .sn-group .sn-btn,.sn-sheet .sn-group a.sn-btn,.sn-sheet .sn-group a.sn-btn:hover{display:inline-block;margin:6px 0 0;padding:5px 10px;white-space:nowrap;\
   font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;font-size:.95rem;line-height:1.4;color:var(--acc);border:1px solid var(--acc) !important;transition:background .2s,color .2s}\
 .sn-group .sn-btn:hover,.sn-group .sn-btn[aria-current],.sn-sheet .sn-group a.sn-btn:hover,.sn-sheet .sn-group a.sn-btn[aria-current]{background:var(--acc);color:#0a0a0b}\
-.sn-wide,.sn-panel .sn-group.sn-wide{grid-column:1/-1;display:flex;flex-direction:row;align-items:stretch;gap:12px}\
-.sn-group.sn-wide .sn-btn,.sn-sheet .sn-group.sn-wide a.sn-btn,.sn-sheet .sn-group.sn-wide a.sn-btn:hover{display:block;flex:1 1 0;min-width:0;width:auto;margin:0;padding:12px 10px;text-align:center;font-size:1.1rem}\
+.sn-wide,.sn-panel .sn-group.sn-wide{grid-column:1/-1;display:flex;flex-direction:row;flex-wrap:wrap;align-items:flex-start;gap:0 12px}\
+.sn-panel .sn-group.sn-wide .sn-btn{margin-top:6px}\
 .sn-group ul{list-style:none;margin:0;padding:0}\
 .sn-group li{margin:0 0 6px}\
 .sn-group li a,.sn-all{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;font-size:1rem;opacity:.85;transition:opacity .2s,color .2s}\
