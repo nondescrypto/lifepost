@@ -11,7 +11,7 @@
 .enn-head h3{font-family:var(--serif);font-weight:500;font-size:1.5rem;color:var(--accent);margin:4px 0 0}
 .enn-sub{font-family:var(--serif);font-weight:500;font-size:1.5rem;text-align:center;color:var(--accent);margin:44px 0 0}
 /* the Enneagram view: hero, wings, instincts, vice to virtue */
-.enn-hero{display:grid;grid-template-columns:1fr minmax(300px,460px) 1fr;gap:18px;align-items:center;margin:10px 0 0}
+.enn-hero{display:grid;grid-template-columns:minmax(150px,1fr) minmax(320px,600px) minmax(150px,1fr);gap:18px;align-items:center;margin:10px 0 0}
 .enn-hero-sym{width:100%;height:auto;display:block}
 .enn-fear,.enn-desire{position:relative;border:1px solid var(--hair);background:var(--panel);padding:16px 18px;text-align:center}
 .enn-fear b,.enn-desire b{display:block;font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;font-weight:500;margin-bottom:6px}

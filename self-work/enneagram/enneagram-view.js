@@ -6,6 +6,7 @@
   'use strict';
   const {TYPES, STRESS, GROWTH, CENTER_NAME, wings, WINGS} = global.Enneagram;
   const INSTINCTS = {sp: 'Self-preservation', so: 'Social', sx: 'Sexual'};
+  let uid = 0;      // each drawing gets its own ids, since a page can hold nine of them
 
   // reads the text in a link, including the spelled-out instincts of older links; null if it makes no
   // sense. An instinct on its own ("so") is fine, and leaves the type to be chosen.
@@ -65,17 +66,17 @@
       const C = 210, CY = 210, R = 132, ang = k => (k % 9) * 40 * Math.PI / 180;
       const P = (k, rr = R) => [C + rr * Math.sin(ang(k)), CY - rr * Math.cos(ang(k))];
       const f = x => x.toFixed(1), pts = a => a.map(k => P(k).map(f).join(',')).join(' ');
-      const gr = GROWTH[n], sr = STRESS[n];
-      let o = `<defs><marker id="eh-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7fb069"/></marker>
-        <marker id="eh-s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#f08a24"/></marker></defs>
+      const gr = GROWTH[n], sr = STRESS[n], u = ++uid;
+      let o = `<defs><marker id="eh-g${u}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7fb069"/></marker>
+        <marker id="eh-s${u}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#f08a24"/></marker></defs>
         <g opacity=".16" fill="none" stroke="#f2efe9" stroke-width="1.4"><circle cx="${C}" cy="${CY}" r="${R}"/><polygon points="${pts([9, 3, 6])}"/><polygon points="${pts([1, 4, 2, 8, 5, 7])}"/></g>`;
       const line = (to, col, word, id, dash) => {
         const [x1, y1] = P(n), [x2, y2] = P(to), dx = x2 - x1, dy = y2 - y1, k1 = 18 / Math.hypot(dx, dy), k2 = 13 / Math.hypot(dx, dy);
         const a = [x1 + dx * k1, y1 + dy * k1], b = [x2 - dx * k2, y2 - dy * k2];
         const [p, q2] = a[0] <= b[0] ? [a, b] : [b, a];          // write the word left to right, whichever way the line runs
-        return `<line x1="${f(a[0])}" y1="${f(a[1])}" x2="${f(b[0])}" y2="${f(b[1])}" stroke="${col}" stroke-width="3"${dash ? ' stroke-dasharray="7 6"' : ''} marker-end="url(#eh-${id})"/>
-          <path id="ehp-${id}" d="M${f(p[0])},${f(p[1])} L${f(q2[0])},${f(q2[1])}" fill="none"/>
-          <text font-size="14" letter-spacing="3" fill="${col}" dy="-8"><textPath href="#ehp-${id}" startOffset="50%" text-anchor="middle">${word}</textPath></text>`;
+        return `<line x1="${f(a[0])}" y1="${f(a[1])}" x2="${f(b[0])}" y2="${f(b[1])}" stroke="${col}" stroke-width="3"${dash ? ' stroke-dasharray="7 6"' : ''} marker-end="url(#eh-${id}${u})"/>
+          <path id="ehp-${id}${u}" d="M${f(p[0])},${f(p[1])} L${f(q2[0])},${f(q2[1])}" fill="none"/>
+          <text font-size="14" letter-spacing="3" fill="${col}" dy="${dash ? 18 : -8}"><textPath href="#ehp-${id}${u}" startOffset="50%" text-anchor="middle">${word}</textPath></text>`;
       };
       o += line(gr, '#7fb069', 'RECLAIM', 'g', false) + line(sr, '#f08a24', 'STRESS', 's', true);
       for (let k = 1; k <= 9; k++) {
@@ -92,7 +93,7 @@
         const [x, y] = P(k), right = x >= C - 2, [lx, ly] = P(k, R + 26);
         o += `<text x="${f(lx + (right ? 4 : -4))}" y="${f(ly)}" fill="#f2efe9" font-size="18" text-anchor="${Math.abs(x - C) < 30 ? 'middle' : right ? 'start' : 'end'}" dominant-baseline="central" font-family="serif"><tspan fill="${col}" font-weight="600">${k}</tspan> · ${TYPES[k].name}</text>`;
       });
-      return `<svg class="enn-hero-sym" viewBox="-60 -20 540 460" role="img" aria-label="Type ${n}, ${t.name}, with its passion ${d ? d.passion[0] : ''}; it reclaims ${gr} ${TYPES[gr].name} and goes to ${sr} ${TYPES[sr].name} under stress">${o}</svg>`;
+      return `<svg class="enn-hero-sym" viewBox="-140 -20 700 460" role="img" aria-label="Type ${n}, ${t.name}, with its passion ${d ? d.passion[0] : ''}; it reclaims ${gr} ${TYPES[gr].name} and goes to ${sr} ${TYPES[sr].name} under stress">${o}</svg>`;
     }
     const tremble = `<svg class="enn-tremble l" viewBox="0 0 20 70" aria-hidden="true"><path d="M14,4 l-5,6 l5,6 l-5,6 l5,6 l-5,6 l5,6 l-5,6 l5,6 l-5,6 l5,6" /><path d="M5,14 l-3,5 l3,5 l-3,5 l3,5 l-3,5 l3,5" /></svg>
       <svg class="enn-tremble r" viewBox="0 0 20 70" aria-hidden="true"><path d="M6,4 l5,6 l-5,6 l5,6 l-5,6 l5,6 l-5,6 l5,6 l-5,6 l5,6 l-5,6" /><path d="M15,14 l3,5 l-3,5 l3,5 l-3,5 l3,5 l-3,5" /></svg>`;
