@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blueprints</title>
+<link rel="stylesheet" href="../infra/subpage.css?v=6">
+<script src="../infra/nav.js?v=77" defer></script>
+<link rel="stylesheet" href="../self-work/body/body.css">
+<link rel="stylesheet" href="../self-work/body/fw.css?v=10">
+<style>
+  .bps{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px;margin-top:8px}
+  .bp{position:relative;border:1px solid rgba(124,154,106,.45);padding:20px 22px 16px;
+    background-color:#0d1110;background-image:linear-gradient(rgba(124,154,106,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(124,154,106,.07) 1px,transparent 1px);background-size:22px 22px}
+  .bp::before,.bp::after{content:"";position:absolute;width:14px;height:14px;border:1px solid var(--accent)}
+  .bp::before{top:-1px;left:-1px;border-right:0;border-bottom:0}.bp::after{bottom:-1px;right:-1px;border-left:0;border-top:0}
+  .bp header{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin:0 0 8px}
+  .bp h3{font-family:var(--serif);font-weight:500;font-size:1.35rem;margin:0;flex-basis:100%}
+  .bp-tag{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+  .bp-lvl{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;border:1px solid currentColor;padding:1px 7px}
+  .lvl-easy{color:#8fc07a}.lvl-moderate{color:#d9b25a}.lvl-advanced{color:#d97b5a}
+  .bp p{font-size:.95rem;line-height:1.55;margin:0 0 12px}
+  .bp-spec{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0 0 12px;font-size:.86rem;border-top:1px dashed rgba(124,154,106,.35);padding-top:10px}
+  .bp-spec dt{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;opacity:.65;padding-top:3px}
+  .bp-spec dd{margin:0}
+  .bp-links{font-size:.85rem;margin:0!important}.bp-links a{color:var(--accent)}
+  .care{max-width:66ch;margin:26px auto 0;font-size:.88rem;opacity:.75;text-align:center}
+</style>
+</head>
+<body class="ground">
+<nav class="wrap crumbs" aria-label="Breadcrumb"><a href="../index.html" class="crumb-home" aria-label="Home"><svg class="sun-mark" viewBox="0 0 20 20" width="1em" height="1em" aria-hidden="true" style="width:2.2em;height:2.2em;vertical-align:-.75em;overflow:visible"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="10" cy="10" r="2.6" fill="currentColor"/></svg></a> <span>/</span> <a href="index.html">Ground Work</a> <span>/</span> <span style="margin:0;opacity:.9">Blueprints</span></nav>
+<header class="wrap page-head">
+  <h1>Blueprints</h1>
+  <p class="lede">Plans for tiny homes and useful things you can build yourself, most of them free and open to all.</p>
+</header>
+<main class="wrap">
+  <div class="fw-tabs fw-line fw-below" aria-label="Blueprints">
+    <button type="button" class="fw-side" data-extra="sources" aria-pressed="false">Sources</button>
+    <div class="fw-mid" role="tablist" aria-label="Blueprints">
+      <button type="button" role="tab" data-fw="homes" aria-controls="homes">Tiny homes</button>
+      <button type="button" role="tab" data-fw="tech" aria-controls="tech">Build it yourself</button>
+    </div>
+    <button type="button" class="fw-side" data-extra="further-reading" aria-pressed="false">Readings</button>
+  </div>
+
+  <section class="fw" id="homes" role="tabpanel">
+    <h2 class="part">Tiny homes</h2>
+    <p class="part-lede">Small dwellings with plans or methods anyone can use, from a shelter raised in a day to a house cut by machine. For the kinds of tiny home and how to design one, see <a href="modest-living.html">Modest living</a>.</p>
+    <div class="bps">
+      <article class="bp"><header><h3>WikiHouse</h3><span class="bp-tag">Digital fabrication</span><span class="bp-lvl lvl-advanced">Advanced</span></header>
+        <p>An open-source building system. The frame of a house is cut from standard sheets of plywood on a CNC router and slotted together like a kit, then insulated and clad. Started in London in 2011 and now run by Open Systems Lab.</p>
+        <dl class="bp-spec"><dt>Built from</dt><dd>Plywood or engineered timber sheets, cut by machine</dd><dt>Skills and tools</dt><dd>A CNC router or a fabricator who has one; carpentry for the rest</dd><dt>Shared as</dt><dd>Open source: the designs are free to download and adapt</dd></dl>
+        <p class="bp-links"><a href="https://www.wikihouse.cc" target="_blank" rel="noopener">WikiHouse</a> · <a href="https://en.wikipedia.org/wiki/WikiHouse" target="_blank" rel="noopener">History</a></p></article>
+      <article class="bp"><header><h3>Hexayurt</h3><span class="bp-tag">Sheet-good shelter</span><span class="bp-lvl lvl-easy">Easy</span></header>
+        <p>A six-sided shelter made almost entirely of standard 4 × 8 ft (1.2 × 2.4 m) sheets, with very little cutting or waste. Designed by Vinay Gupta and given to the public domain; used for festivals and studied for disaster relief.</p>
+        <dl class="bp-spec"><dt>Built from</dt><dd>Rigid insulation board, plywood or OSB, with tape or bolts</dd><dt>Skills and tools</dt><dd>Basic; a few people can raise one in a day</dd><dt>Shared as</dt><dd>Public domain</dd></dl>
+        <p class="bp-links"><a href="https://www.appropedia.org/Hexayurt" target="_blank" rel="noopener">Plans on Appropedia</a> · <a href="https://en.wikipedia.org/wiki/Hexayurt" target="_blank" rel="noopener">History</a></p></article>
+      <article class="bp"><header><h3>Earthbag dome</h3><span class="bp-tag">Earth building</span><span class="bp-lvl lvl-moderate">Moderate</span></header>
+        <p>Long bags or tubes filled with damp earth, laid in courses with barbed wire between to grip, and corbelled into a dome or built as walls. Developed as Superadobe by the architect Nader Khalili at Cal-Earth in California.</p>
+        <dl class="bp-spec"><dt>Built from</dt><dd>Polypropylene bags, the soil on site, barbed wire</dd><dt>Skills and tools</dt><dd>Little skill, much labour; tampers and a compass line</dd><dt>Shared as</dt><dd>A free technique; Cal-Earth teaches it, and Owen Geiger&rsquo;s site has many plans</dd></dl>
+        <p class="bp-links"><a href="https://www.calearth.org" target="_blank" rel="noopener">Cal-Earth</a> · <a href="https://www.earthbagbuilding.com" target="_blank" rel="noopener">Earthbag Building</a> · <a href="materials.html">Materials on this site</a></p></article>
+      <article class="bp"><header><h3>Cob cottage</h3><span class="bp-tag">Earth building</span><span class="bp-lvl lvl-moderate">Moderate</span></header>
+        <p>Clay, sand and straw mixed underfoot and built up by hand into thick, sculpted walls on a stone foundation, under a good roof. Slow and sociable, and among the cheapest ways to build.</p>
+        <dl class="bp-spec"><dt>Built from</dt><dd>Subsoil with clay, sand, straw, stone, timber for the roof</dd><dt>Skills and tools</dt><dd>Feet, hands and patience; a test batch first</dd><dt>Shared as</dt><dd>A traditional craft; <em>The Hand-Sculpted House</em> (2002) is the standard guide</dd></dl>
+        <p class="bp-links"><a href="https://en.wikipedia.org/wiki/Cob_(material)" target="_blank" rel="noopener">Cob</a> · <a href="materials.html">Materials on this site</a></p></article>
+      <article class="bp"><header><h3>Seed Eco-Home</h3><span class="bp-tag">Modular house</span><span class="bp-lvl lvl-advanced">Advanced</span></header>
+        <p>Open Source Ecology&rsquo;s modular house: wall, floor and roof panels built to a standard size, so a small home can be raised quickly and added to later. The plans, costs and build notes are on their wiki.</p>
+        <dl class="bp-spec"><dt>Built from</dt><dd>Timber-framed panels, insulation, sheet goods</dd><dt>Skills and tools</dt><dd>Carpentry and a team for the build days</dd><dt>Shared as</dt><dd>Open source, under a free licence</dd></dl>
+        <p class="bp-links"><a href="https://wiki.opensourceecology.org/wiki/Seed_Eco-Home" target="_blank" rel="noopener">Seed Eco-Home</a> · <a href="https://www.opensourceecology.org" target="_blank" rel="noopener">Open Source Ecology</a></p></article>
+    </div>
+  </section>
+
+  <section class="fw" id="tech" role="tabpanel" hidden>
+    <h2 class="part">Build it yourself</h2>
+    <p class="part-lede">Useful technology for power, heat, water and food, simple enough to make with ordinary tools.</p>
+    <div class="bps">
+      <article class="bp"><header><h3>Solar panel kit</h3><span class="bp-tag">Power</span><span class="bp-lvl lvl-easy">Easy</span></header>
+        <p>A panel, a charge controller, a battery and an inverter: the core of any off-grid system, and a good first build at the scale of a cabin, van or shed.</p>
+        <dl class="bp-spec"><dt>Built from</dt><dd>Panels, a charge controller, a battery, an inverter, fuses and cable</dd><dt>Skills and tools</dt><dd>Careful wiring; direct current can still burn</dd><dt>Shared as</dt><dd>Size yours on this site first</dd></dl>
+        <p class="bp-links"><a href="power-generation.html">Power generation</a> · <a href="energy-storage.html">Energy storage</a> · <a href="system-design.html#energy">System Design</a></p></article>
+      <article class="bp"><header><h3>Rocket mass heater</h3><span class="bp-tag">Heat</span><span class="bp-lvl lvl-moderate">Moderate</span></header>
+        <p>A small, very hot and clean-burning wood fire whose exhaust runs through a long bench of cob or stone. The bench stores the heat and gives it back for hours, on a fraction of the wood of a stove.</p>
+        <dl class="bp-spec"><dt>Built from</dt><dd>Firebrick, a steel drum, flue pipe, cob or stone</dd><dt>Skills and tools</dt><dd>Masonry and care; a badly built one can leak carbon monoxide</dd><dt>Shared as</dt><dd>Ianto Evans and Leslie Jackson, <em>Rocket Mass Heaters</em> (2006)</dd></dl>
+        <p class="bp-links"><a href="https://en.wikipedia.org/wiki/Rocket_mass_heater" target="_blank" rel="noopener">How it works</a> · <a href="heat.html">Heat on this site</a></p></article>
+      <article class="bp"><header><h3>Batch solar water heater</h3><span class="bp-tag">Heat</span><span class="bp-lvl lvl-moderate">Moderate</span></header>
+        <p>A dark tank in an insulated box with a glass front, plumbed in before the ordinary heater, so the sun warms the water first. Simple, with no pumps or controls.</p>
+        <dl class="bp-spec"><dt>Built from</dt><dd>A tank, insulation, glazing, plumbing fittings</dd><dt>Skills and tools</dt><dd>Basic plumbing and carpentry; drain it where it freezes</dd><dt>Shared as</dt><dd>Many free plans on Build It Solar</dd></dl>
+        <p class="bp-links"><a href="https://www.builditsolar.com" target="_blank" rel="noopener">Build It Solar</a> · <a href="heat.html">Heat on this site</a></p></article>
+      <article class="bp"><header><h3>Solar cooker</h3><span class="bp-tag">Heat</span><span class="bp-lvl lvl-easy">Easy</span></header>
+        <p>Reflective panels around a dark pot inside a clear bag or box cook food with sunlight alone. A folded panel cooker can be made from card and foil in an afternoon.</p>
+        <dl class="bp-spec"><dt>Built from</dt><dd>Cardboard, foil, a dark pot, a heat-proof bag</dd><dt>Skills and tools</dt><dd>Scissors and glue</dd><dt>Shared as</dt><dd>Free plans from Solar Cookers International</dd></dl>
+        <p class="bp-links"><a href="https://www.solarcookers.org" target="_blank" rel="noopener">Solar Cookers International</a></p></article>
+      <article class="bp"><header><h3>Biosand filter</h3><span class="bp-tag">Water</span><span class="bp-lvl lvl-moderate">Moderate</span></header>
+        <p>A box of graded sand and gravel in which a thin living layer cleans water as it trickles through. It removes most germs and sediment, but not chemicals; test what goes in and what comes out.</p>
+        <dl class="bp-spec"><dt>Built from</dt><dd>A concrete or plastic container, washed sand, gravel, a pipe</dd><dt>Skills and tools</dt><dd>Concrete work or a ready container; patience while it ripens</dd><dt>Shared as</dt><dd>CAWST publishes a free construction manual</dd></dl>
+        <p class="bp-links"><a href="https://www.cawst.org" target="_blank" rel="noopener">CAWST</a> · <a href="water.html">Water on this site</a></p></article>
+      <article class="bp"><header><h3>Compost toilet</h3><span class="bp-tag">Water and soil</span><span class="bp-lvl lvl-easy">Easy</span></header>
+        <p>A bucket, a cover of sawdust or similar, and a hot compost pile turn human waste into soil over a year or two, with no water and no smell when done well.</p>
+        <dl class="bp-spec"><dt>Built from</dt><dd>Buckets, a seat box, cover material, compost bays</dd><dt>Skills and tools</dt><dd>Simple carpentry, and keeping the pile hot</dd><dt>Shared as</dt><dd>Joseph Jenkins&rsquo;s <em>Humanure Handbook</em>, much of it free online</dd></dl>
+        <p class="bp-links"><a href="https://humanurehandbook.com" target="_blank" rel="noopener">Humanure Handbook</a> · <a href="regeneration.html">Regeneration on this site</a></p></article>
+      <article class="bp"><header><h3>Zeer pot</h3><span class="bp-tag">Food</span><span class="bp-lvl lvl-easy">Easy</span></header>
+        <p>Two clay pots, one inside the other, with wet sand between. As the water evaporates it cools the inner pot and keeps vegetables fresh for days without power. Spread in northern Nigeria by Mohammed Bah Abba in the 1990s; it works best in dry heat.</p>
+        <dl class="bp-spec"><dt>Built from</dt><dd>Two unglazed clay pots, sand, water, a damp cloth</dd><dt>Skills and tools</dt><dd>None</dd><dt>Shared as</dt><dd>A traditional design, free to all</dd></dl>
+        <p class="bp-links"><a href="https://en.wikipedia.org/wiki/Pot-in-pot_refrigerator" target="_blank" rel="noopener">How it works</a> · <a href="food.html">Food on this site</a></p></article>
+      <article class="bp"><header><h3>Global Village Construction Set</h3><span class="bp-tag">Machines</span><span class="bp-lvl lvl-advanced">Advanced</span></header>
+        <p>Open Source Ecology&rsquo;s plans for the fifty machines a small community needs to build and feed itself, from a tractor to a press that makes bricks from earth.</p>
+        <dl class="bp-spec"><dt>Built from</dt><dd>Steel, hydraulics, motors: real fabrication</dd><dt>Skills and tools</dt><dd>Welding and a workshop, or a build workshop with them</dd><dt>Shared as</dt><dd>Open source, under a free licence</dd></dl>
+        <p class="bp-links"><a href="https://www.opensourceecology.org" target="_blank" rel="noopener">Open Source Ecology</a></p></article>
+    </div>
+  </section>
+
+  <p class="care">Build with care. Check the building codes, permits and insurance where you live before you start, and get help with anything that carries fire, gas, current or weight.</p>
+
+  <section class="fw-extra" id="sources" hidden>
+    <h2 class="part">Sources</h2>
+    <ul class="refs">
+      <li><a href="https://www.appropedia.org" target="_blank" rel="noopener">Appropedia</a>
+        <span>A wiki of appropriate technology and sustainable building, with many open plans.</span></li>
+      <li><a href="https://www.opensourceecology.org" target="_blank" rel="noopener">Open Source Ecology</a>
+        <span>Open hardware for homes, machines and farms.</span></li>
+      <li><a href="https://www.wikihouse.cc" target="_blank" rel="noopener">WikiHouse</a>
+        <span>The open building system and its library of parts.</span></li>
+      <li><a href="https://www.builditsolar.com" target="_blank" rel="noopener">Build It Solar</a>
+        <span>Plans and experiments for solar heat and power.</span></li>
+      <li><a href="https://www.cawst.org" target="_blank" rel="noopener">CAWST</a>
+        <span>Centre for Affordable Water and Sanitation Technology; free manuals for household water treatment.</span></li>
+      <li><a href="https://practicalaction.org" target="_blank" rel="noopener">Practical Action</a>
+        <span>Technical briefs on small-scale technology, from E. F. Schumacher&rsquo;s organisation.</span></li>
+    </ul>
+  </section>
+  <section class="fw-extra" id="further-reading" hidden>
+    <h2 class="part">Readings</h2>
+    <ul class="refs">
+      <li><a href="https://openlibrary.org/works/OL18307269W" target="_blank" rel="noopener"><em>Shelter</em></a>
+        <span>Lloyd Kahn, 1973. Homes people built themselves, across the world.</span></li>
+      <li><a href="https://en.wikipedia.org/wiki/Cob_(material)" target="_blank" rel="noopener"><em>The Hand-Sculpted House</em></a>
+        <span>Ianto Evans, Michael G. Smith and Linda Smiley, 2002. Building with cob, start to finish.</span></li>
+      <li><a href="https://en.wikipedia.org/wiki/Rocket_mass_heater" target="_blank" rel="noopener"><em>Rocket Mass Heaters</em></a>
+        <span>Ianto Evans and Leslie Jackson, 2006. The heater, and how to build one safely.</span></li>
+      <li><a href="https://humanurehandbook.com" target="_blank" rel="noopener"><em>The Humanure Handbook</em></a>
+        <span>Joseph Jenkins, 1994, and later editions. Composting human waste safely.</span></li>
+      <li><a href="https://solar.lowtechmagazine.com" target="_blank" rel="noopener"><em>Low-tech Magazine</em></a>
+        <span>Kris De Decker. Old and forgotten technologies that still work, on a solar-powered site.</span></li>
+    </ul>
+  </section>
+</main>
+<footer class="wrap"><a href="../index.html" aria-label="Back to home">&larr; <svg class="sun-mark" viewBox="0 0 20 20" width="1em" height="1em" aria-hidden="true" style="width:2.2em;height:2.2em;vertical-align:-.75em;overflow:visible"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="10" cy="10" r="2.6" fill="currentColor"/></svg></a></footer>
+<script src="../self-work/body/fw-tabs.js?v=5"></script>
+</body>
+</html>

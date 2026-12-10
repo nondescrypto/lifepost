@@ -20,7 +20,7 @@
       {name: 'Body', href: 'self-work/body.html', button: ['Finding Commons', 'self-work/finding-commons.html'], items: [['Flowing Body', 'self-work/flowing-body.html'], ['Tempered Body', 'self-work/tempered-body.html'], ['Given Body', 'self-work/given-body.html'], ['Measured Body', 'self-work/measured-body.html']]},
       {name: 'Path', href: 'self-work/path.html', button: ['Keeping Time', 'self-work/keeping-time.html'], items: [['Meditation', 'self-work/meditation.html'], ['Retreat', 'self-work/retreat.html'], ['Service', 'self-work/service.html']]}
     ]},
-    {name: 'Ground Work', href: 'ground-work/index.html', accent: '#7c9a6a', wide: ['System Design', 'ground-work/system-design.html'], groups: [
+    {name: 'Ground Work', href: 'ground-work/index.html', accent: '#7c9a6a', wide: [['System Design', 'ground-work/system-design.html'], ['Blueprints', 'ground-work/blueprints.html']], groups: [
       {name: 'Energy', href: 'ground-work/energy.html', items: [['Power generation', 'ground-work/power-generation.html'], ['Energy storage', 'ground-work/energy-storage.html'], ['Heat', 'ground-work/heat.html']]},
       {name: 'Land', href: 'ground-work/land.html', items: [['Water', 'ground-work/water.html'], ['Food', 'ground-work/food.html'], ['Regeneration', 'ground-work/regeneration.html']]},
       {name: 'Shelter', href: 'ground-work/shelter.html', items: [['Modest living', 'ground-work/modest-living.html'], ['Village design', 'ground-work/village-design.html'], ['Materials', 'ground-work/materials.html']]}
@@ -71,7 +71,8 @@
 .sn-group .sn-btn,.sn-sheet .sn-group a.sn-btn,.sn-sheet .sn-group a.sn-btn:hover{display:inline-block;margin:6px 0 0;padding:5px 10px;white-space:nowrap;\
   font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;font-size:.95rem;line-height:1.4;color:var(--acc);border:1px solid var(--acc) !important;transition:background .2s,color .2s}\
 .sn-group .sn-btn:hover,.sn-group .sn-btn[aria-current],.sn-sheet .sn-group a.sn-btn:hover,.sn-sheet .sn-group a.sn-btn[aria-current]{background:var(--acc);color:#0a0a0b}\
-.sn-wide{grid-column:1/-1}\
+.sn-wide{grid-column:1/-1;display:flex;gap:12px}\
+.sn-wide .sn-btn{flex:1}\
 .sn-group.sn-wide .sn-btn,.sn-sheet .sn-group.sn-wide a.sn-btn,.sn-sheet .sn-group.sn-wide a.sn-btn:hover{display:block;width:100%;margin:0;padding:12px 10px;text-align:center;font-size:1.1rem}\
 .sn-group ul{list-style:none;margin:0;padding:0}\
 .sn-group li{margin:0 0 6px}\
@@ -110,9 +111,11 @@ body.has-nav:not(.nav-home){padding-top:56px}\
       '</ul>' +
       (g.button ? '<a class="sn-btn" href="' + url(g.button[1]) + '"' + (isHere(g.button[1]) ? ' aria-current="page"' : '') + '>' + esc(g.button[0]) + '</a>' : '') + '</div>';
   }
-  // one link as wide as the whole sphere, under its groups
+  // links as wide as the whole sphere, under its groups, sharing the row when there are several
   function wideHTML(s) {
-    return s.wide ? '<div class="sn-group sn-wide"><a class="sn-btn" href="' + url(s.wide[1]) + '"' + (isHere(s.wide[1]) ? ' aria-current="page"' : '') + '>' + esc(s.wide[0]) + '</a></div>' : '';
+    return s.wide ? '<div class="sn-group sn-wide">' + s.wide.map(function (w) {
+      return '<a class="sn-btn" href="' + url(w[1]) + '"' + (isHere(w[1]) ? ' aria-current="page"' : '') + '>' + esc(w[0]) + '</a>';
+    }).join('') + '</div>' : '';
   }
   var bar = document.createElement('nav');
   bar.className = 'site-nav'; bar.setAttribute('aria-label', 'Site');
