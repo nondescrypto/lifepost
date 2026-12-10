@@ -352,6 +352,41 @@
   .sorter label{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--hair);cursor:pointer;font-size:.92rem}
   .sorter label:first-of-type{border-top:0}
   .sorter input{accent-color:var(--accent);margin-top:4px}
+  /* the nine-portrait finder */
+  .para-finder{max-width:820px;margin:0 auto;scroll-margin-top:170px}
+  .pf-step{font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);text-align:center;margin:0 0 6px}
+  .pf-help{text-align:center;font-size:.9rem;opacity:.75;max-width:60ch;margin:0 auto 18px}
+  .pf-para{border:1px solid var(--hair);background:var(--panel);margin:0 0 14px;padding:14px 20px 12px}
+  .pf-para legend{font-family:var(--serif);font-size:1.3rem;color:var(--accent);padding:0 6px}
+  .pf-para p{font-family:var(--serif);font-size:1.02rem;line-height:1.6;margin:0 0 12px}
+  .pf-rate{display:flex;flex-wrap:wrap;gap:8px}
+  .pf-rate label{cursor:pointer}.pf-rate input{position:absolute;opacity:0;pointer-events:none}
+  .pf-rate span{display:inline-block;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--hair);padding:7px 12px}
+  .pf-rate input:checked + span{border-color:var(--accent);color:var(--accent)}
+  .pf-rate input:focus-visible + span{outline:1px solid var(--accent)}
+  .pf-nav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:18px 0 0}
+  .pf-btn{font:inherit;font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;background:var(--accent);color:var(--black);border:1px solid var(--accent);padding:11px 20px;cursor:pointer;text-decoration:none;display:inline-block}
+  .pf-btn.ghost{background:none;color:var(--accent)}
+  .pf-btn[disabled]{opacity:.35;cursor:default}
+  .pf-list{display:grid;gap:10px}
+  .pf-card{display:grid;grid-template-columns:42px 1fr;gap:4px 14px;text-align:left;font:inherit;color:var(--paper);background:var(--panel);border:1px solid var(--hair);padding:12px 16px;cursor:pointer}
+  .pf-card:hover{border-color:var(--accent)}.pf-card.on{border-color:var(--accent);box-shadow:inset 3px 0 0 var(--accent)}
+  .pf-badge{grid-row:span 2;font-family:var(--serif);font-size:1.5rem;color:var(--accent);display:inline-block;min-width:1.4em}
+  .pf-r{font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;opacity:.6}
+  .pf-t{font-family:var(--serif);font-size:.96rem;line-height:1.55}
+  .pf-three{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+  .pf-type{border:1px solid var(--hair);background:var(--panel);padding:14px 16px;display:flex;flex-direction:column}
+  .pf-type h3{font-family:var(--serif);font-weight:500;font-size:1.25rem;margin:4px 0 8px}
+  .pf-type dl{margin:0 0 10px;font-size:.86rem}.pf-type dt{font-size:.64rem;letter-spacing:.16em;text-transform:uppercase;opacity:.6;margin-top:6px}.pf-type dd{margin:0}
+  .pf-type .pf-more{font-size:.82rem;margin:auto 0 10px}.pf-type .pf-more a{color:var(--accent)}
+  .pf-pairs{margin:18px 0 0;display:grid;gap:10px}
+  .pf-pair{border-left:2px solid var(--accent);padding:4px 0 4px 14px;font-size:.92rem}
+  .pf-pair b{font-family:var(--serif);font-weight:500;font-size:1.05rem;margin-right:4px}
+  .pf-result{border:1px solid var(--accent);padding:24px;text-align:center}
+  .pf-result .n{font-family:var(--serif);font-size:3.4rem;line-height:1}
+  .pf-result h3{font-family:var(--serif);font-weight:500;font-size:1.8rem;margin:4px 0 10px}
+  .pf-result p{max-width:56ch;margin:0 auto 12px}
+  .pf-go{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:16px}
   .sorter-result{grid-column:1/-1;border:1px solid var(--accent);padding:20px 22px;text-align:center}
   .sorter-result .t{font-family:var(--serif);font-size:1.6rem;margin:0}
   .sorter-result .t a{text-decoration:none;border-bottom:1px solid rgba(209,162,78,.4)}
@@ -1476,7 +1511,13 @@
       <p>1 and 4, 1 and 6, 2 and 4, 2 and 9, 3 and 7, 4 and 5, 5 and 9, and the counterphobic 6 with the 8. If your top two are one of these pairs, read both types&rsquo; motives side by side.</p></section>
   </div>
   <p class="part-lede small-note">First published as the <em>Stanford Enneagram Discovery Inventory and Guide</em> (Mind Garden, 1998), then as <em>The Essential Enneagram</em> (HarperCollins, 2000; revised 2009).
-    The figures are the authors&rsquo; own; we have not found an independent replication.</p>
+    The figures are the authors&rsquo; own; we have not found an independent replication.
+    To try the method here, use <a href="#paragraphs">Nine portraits</a> below.</p>
+
+  <h3 class="sub" id="paragraphs">Nine portraits</h3>
+  <p class="part-lede">The paragraph method, step by step. Nine short portraits, one for each type, without numbers: rate them, choose and rank three, then compare those three by their motives.
+    The portraits are our own, written in the manner of Daniels and Price; their book has its own nine, with the odds for each choice.</p>
+  <div class="para-finder" id="paraFinder"></div>
 
   <h3 class="sub" id="tests">Going deeper</h3>
   <p class="part-lede">For a fuller picture, these established tests go further. The first three are paid; the others are free.</p>
@@ -1998,6 +2039,100 @@
       <p class="tgo"><a href="charting-pathways.html?view=enneagram&amp;e=${n}#chart">Take type ${n} to Charting Pathways</a></p>
       ${credit}`;
   }
+
+  // the nine-paragraph finder: our own portraits, in the manner of Daniels and Price's Essential Enneagram
+  (() => {
+    const PARA = {
+      1: 'You have a clear sense of how things ought to be, and you notice quickly when they fall short: a careless job, an unfair rule, your own mistake. You hold yourself to high standards and an inner voice keeps score. You work hard, keep your word and do things properly, and people trust you to be fair. It can be hard to relax until the work is done right, and you may feel resentment you would rather not show.',
+      2: 'You sense what other people need, often before they say it, and you like being the one who can help. Relationships are at the centre of your life, and you give warmth, time and attention freely. You are good at making people feel cared for. It is much harder to ask for what you need yourself, and you can feel hurt or unappreciated when your giving goes unnoticed.',
+      3: 'You set goals and go after them, and you are good at reading what a situation calls for and becoming it. You like to be productive, efficient and successful, and to be seen that way. People find you capable, energetic and encouraging. Feelings can seem to slow you down, so you may set them aside to get things done, and it can be hard to know who you are apart from what you achieve.',
+      4: 'You feel things deeply and are drawn to what is meaningful, beautiful and real. You often sense that something is missing, in yourself or your life, and you notice what others have that you lack. You want to be understood for who you truly are, and you can stay with feelings that others avoid. You bring depth, honesty and creativity, and ordinary life can sometimes seem flat.',
+      5: 'You like to understand before you act, and you need time and space to yourself to think. You notice how much energy people and demands take from you, and you guard your privacy and your resources. You can stay calm and clear when others are overwhelmed, and you often know a great deal about what interests you. You may watch life from a little distance, and feelings tend to come later, when you are alone.',
+      6: 'You are alert to what could go wrong, and you like to be prepared. You question things, test people before you trust them, and think through the angles. You are loyal, responsible and committed to the people and causes you believe in. Doubt is never far away: you may seek reassurance from others or rules, or push back hard against authority. Under it all is a wish to feel safe and sure.',
+      7: 'You love possibilities: new ideas, plans, experiences and people. Your mind moves quickly and you can see the bright side of almost anything. You keep your options open and dislike being limited or bored. People enjoy your energy, humour and enthusiasm. When things become painful or dull you tend to move on to something better, and it can be hard to stay with one thing, or one feeling, for long.',
+      8: 'You are direct, strong and quick to take charge. You notice who has power and whether it is being used fairly, and you stand up for yourself and for people who cannot. You value independence and do not like to be controlled. People rely on your energy, decisiveness and protection. Showing weakness or depending on others does not come easily, and you may come on stronger than you mean to.',
+      9: 'You can see every side of a situation and you prefer harmony to conflict. You are easygoing, accepting and steady, and others find you comfortable to be with. You tend to go along with what others want and can lose track of what you want yourself. Important things may wait while you attend to small ones. When pushed you can quietly dig in, and anger tends to stay below the surface.'
+    };
+    // what tells the look-alikes apart, in our words
+    const PAIR = {
+      '1-4': 'Ones hold to a standard and try to meet it; Fours hold to a feeling and try to be true to it. A One says “this is wrong”, a Four “this is missing”.',
+      '1-6': 'Ones are guided by an inner sense of right; Sixes by doubt, and by who or what can be trusted. Ones are surer of themselves, and angrier; Sixes more anxious.',
+      '2-4': 'Twos turn toward others’ feelings and needs; Fours toward their own. Twos want to be needed; Fours want to be understood.',
+      '2-9': 'Twos give to be loved, and know it matters to them; Nines go along to keep the peace, and to stay comfortable. Twos move toward people; Nines settle in beside them.',
+      '3-7': 'Threes chase goals and how they will look; Sevens chase experiences and how they will feel. Threes finish; Sevens start the next thing.',
+      '4-5': 'Fours withdraw into feeling; Fives into thought. Fours want to be seen; Fives want to be left to think.',
+      '5-9': 'Fives withdraw to protect their energy and to understand; Nines to avoid conflict and stay comfortable. Fives are intense inside; Nines are calm inside.',
+      '6-8': 'A counterphobic Six meets fear with strength, but doubts and tests; an Eight simply trusts their own strength. The Six is against danger; the Eight is against control.'
+    };
+    const order = [6, 2, 9, 4, 1, 8, 3, 7, 5];      // a fixed mixed order, so the numbers give nothing away
+    const L = 'ABCDEFGHI';
+    const RATES = [['yes', 'Sounds like me', 3], ['mostly', 'Mostly', 2], ['some', 'Somewhat', 1], ['no', 'Not at all', 0]];
+    const box = document.getElementById('paraFinder');
+    const rate = {}; let pick = [];
+
+    function step1(){
+      box.innerHTML = `<p class="pf-step">Step 1 of 3 · Rate each portrait</p>
+        <p class="pf-help">Read all nine before you answer. Rate each for your whole life, not this week; ask what drives you, not only what you do.</p>
+        ${order.map((n, i) => `<fieldset class="pf-para"><legend>${L[i]}</legend><p>${PARA[n]}</p>
+          <div class="pf-rate">${RATES.map(([v, lbl]) => `<label><input type="radio" name="pf${n}" value="${v}"${rate[n] === v ? ' checked' : ''}><span>${lbl}</span></label>`).join('')}</div></fieldset>`).join('')}
+        <div class="pf-nav"><span class="dim" id="pfCount"></span><button type="button" class="pf-btn" id="pfNext1" disabled>Next: choose three</button></div>`;
+      const upd = () => { const k = Object.keys(rate).length; document.getElementById('pfCount').textContent = k + ' of 9 rated';
+        document.getElementById('pfNext1').disabled = k < 9; };
+      box.querySelectorAll('input').forEach(i => i.addEventListener('change', () => { rate[i.name.slice(2)] = i.value; upd(); }));
+      document.getElementById('pfNext1').addEventListener('click', () => { pick = pick.filter(n => rate[n] !== 'no'); step2(); box.scrollIntoView({behavior: 'smooth'}); });
+      upd();
+    }
+    function step2(){
+      const score = n => RATES.find(r => r[0] === rate[n])[2];
+      const sorted = order.slice().sort((a, b) => score(b) - score(a));
+      box.innerHTML = `<p class="pf-step">Step 2 of 3 · Choose and rank three</p>
+        <p class="pf-help">The portraits are in the order you rated them. Choose the three most like you, in order: the first you choose is your first choice.</p>
+        <div class="pf-list">${sorted.map(n => { const i = order.indexOf(n), k = pick.indexOf(n);
+          return `<button type="button" class="pf-card${k >= 0 ? ' on' : ''}" data-n="${n}"><span class="pf-badge">${k >= 0 ? k + 1 : L[i]}</span>
+            <span class="pf-r">${RATES.find(r => r[0] === rate[n])[1]}</span><span class="pf-t">${PARA[n]}</span></button>`; }).join('')}</div>
+        <div class="pf-nav"><button type="button" class="pf-btn ghost" id="pfBack2">Back</button><button type="button" class="pf-btn" id="pfNext2"${pick.length < 3 ? ' disabled' : ''}>Next: compare</button></div>`;
+      box.querySelectorAll('.pf-card').forEach(c => c.addEventListener('click', () => {
+        const n = +c.dataset.n, k = pick.indexOf(n);
+        if (k >= 0) pick.splice(k, 1); else if (pick.length < 3) pick.push(n);
+        step2();
+      }));
+      document.getElementById('pfBack2').addEventListener('click', step1);
+      document.getElementById('pfNext2').addEventListener('click', () => { step3(); box.scrollIntoView({behavior: 'smooth'}); });
+    }
+    function step3(){
+      const pairs = [[0, 1], [0, 2], [1, 2]].map(([a, b]) => [pick[a], pick[b]]);
+      const note = (a, b) => PAIR[Math.min(a, b) + '-' + Math.max(a, b)];
+      box.innerHTML = `<p class="pf-step">Step 3 of 3 · Compare your three</p>
+        <p class="pf-help">Now the portraits have their types. Set each pair side by side and ask which motive runs underneath the other. Then choose.</p>
+        <div class="pf-three">${pick.map((n, k) => `<section class="pf-type"><span class="pf-badge">${k + 1}</span>
+          <h3><span class="${TYPES[n].center}">${n}</span> ${TYPES[n].name}</h3>
+          <dl><dt>Core fear</dt><dd>${TYPES[n].fear}</dd><dt>Core desire</dt><dd>${TYPES[n].desire}</dd><dt>Centre</dt><dd>${CENTER_NAME[TYPES[n].center]}</dd></dl>
+          <p class="pf-more"><a href="#type-${n}-desc">Read type ${n} in full</a></p>
+          <button type="button" class="pf-btn pf-choose" data-n="${n}">This is me</button></section>`).join('')}</div>
+        <div class="pf-pairs">${pairs.map(([a, b]) => {
+          const tie = wings(a).includes(b) ? `${a} and ${b} are neighbours: one may be your type and the other your wing.`
+            : (GROWTH[a] === b || STRESS[a] === b || GROWTH[b] === a || STRESS[b] === a) ? `${a} and ${b} share a line: you may be seeing one type at its growth or stress point.` : '';
+          const n2 = note(a, b);
+          return `<div class="pf-pair"><b>${a} or ${b}?</b> ${n2 || `${TYPES[a].name} fears ${TYPES[a].fear.charAt(0).toLowerCase() + TYPES[a].fear.slice(1)}; ${TYPES[b].name} fears ${TYPES[b].fear.charAt(0).toLowerCase() + TYPES[b].fear.slice(1)}. Which fear do you recognise from the inside?`}${tie ? ` <span class="dim">${tie}</span>` : ''}</div>`;
+        }).join('')}</div>
+        <div class="pf-nav"><button type="button" class="pf-btn ghost" id="pfBack3">Back</button></div>`;
+      document.getElementById('pfBack3').addEventListener('click', step2);
+      box.querySelectorAll('.pf-choose').forEach(b => b.addEventListener('click', () => result(+b.dataset.n)));
+    }
+    function result(n){
+      const [wa, wb] = wings(n), others = pick.filter(k => k !== n);
+      box.innerHTML = `<p class="pf-step">Your most likely type</p>
+        <div class="pf-result"><span class="n ${TYPES[n].center}">${n}</span><h3>${TYPES[n].name}</h3><p>${TYPES[n].text}</p>
+          <p class="dim">Wings ${wa} and ${wb}${others.some(k => wings(n).includes(k)) ? `; your list also had ${others.filter(k => wings(n).includes(k)).join(' and ')}, which may be your wing` : ''}.
+            Live with it for a while: read the description, notice yourself under stress and at ease, and see whether it still fits.</p>
+          <div class="pf-go"><a class="pf-btn" href="#type-${n}-desc">Type ${n} in full</a><a class="pf-btn ghost" href="#type-${n}-growth">Growth path</a>
+            <a class="pf-btn ghost" href="charting-pathways.html?view=enneagram&amp;e=${n}#chart">Take it to Charting Pathways</a></div></div>
+        <div class="pf-nav"><button type="button" class="pf-btn ghost" id="pfBack4">Compare again</button><button type="button" class="pf-btn ghost" id="pfAgain">Start over</button></div>`;
+      document.getElementById('pfBack4').addEventListener('click', step3);
+      document.getElementById('pfAgain').addEventListener('click', () => { Object.keys(rate).forEach(k => delete rate[k]); pick = []; step1(); box.scrollIntoView({behavior: 'smooth'}); });
+    }
+    step1();
+  })();
 
   // the sorter: each type is where one group from each question meets
   const GROUPS = {
