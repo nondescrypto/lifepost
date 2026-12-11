@@ -55,6 +55,7 @@
   .tfig .grule{stroke:var(--pc);stroke-width:1;opacity:.25}.tfig .gbar{fill:var(--pc);opacity:.6}
   .tfig .hs{stroke:var(--black);stroke-width:2}.tfig .hs.ud{stroke-width:1.2;stroke-dasharray:4 3}
   .tfig .ice{fill:#9fc3d6;stroke:var(--black);stroke-width:2}.tfig .ice-wash{fill:#9fc3d6;opacity:.06}
+  .one-many td{font-size:.86rem;vertical-align:top}.one-many td small{display:block}
   .tdet{margin:8px 0 0}.tdet summary{cursor:pointer;text-align:center;font-size:.85rem;opacity:.75;margin-bottom:10px}
   .spans-tbl td a{color:var(--paper)}
   .ttip{position:fixed;z-index:50;max-width:300px;background:var(--black);color:var(--paper);border:1px solid var(--accent);padding:8px 11px;font-size:.82rem;line-height:1.4;pointer-events:none}
@@ -71,7 +72,7 @@
   <div class="fw-tabs fw-line fw-below" aria-label="Comparisons">
     <button type="button" class="fw-side" data-extra="sources" aria-pressed="false">Sources</button>
     <div class="fw-mid" role="tablist" aria-label="Comparisons">
-      <button type="button" role="tab" data-fw="elements" aria-controls="elements">Elements</button>
+      <button type="button" role="tab" data-fw="universe" aria-controls="universe">Universe</button>
       <button type="button" role="tab" data-fw="body" aria-controls="body">Body</button>
       <button type="button" role="tab" data-fw="inner-way" aria-controls="inner-way">Inner Way</button>
       <button type="button" role="tab" data-fw="time" aria-controls="time">Time</button>
@@ -79,15 +80,60 @@
     <button type="button" class="fw-side" data-extra="further-reading" aria-pressed="false">Readings</button>
   </div>
 
-  <section class="fw" id="elements" role="tabpanel">
-    <p class="fw-lede">What the world is made of, and what each element means.</p>
-    <div class="tabs" role="tablist" aria-label="Elements topics">
-      <button type="button" role="tab" data-view="el-side" aria-controls="el-side">Side by side</button>
+  <section class="fw" id="universe" role="tabpanel">
+    <p class="fw-lede">Where the world came from, what it is made of, and what each element means.</p>
+    <div class="tabs" role="tablist" aria-label="Universe topics">
+      <button type="button" role="tab" data-view="un-one" aria-controls="un-one">One into many</button>
+      <button type="button" role="tab" data-view="el-side" aria-controls="el-side">The elements</button>
       <button type="button" role="tab" data-view="el-meaning" aria-controls="el-meaning">What they mean</button>
     </div>
 
-    <section class="panel" id="el-side" role="tabpanel">
-      <h2 class="part">Side by side</h2>
+    <section class="panel" id="un-one" role="tabpanel">
+      <h2 class="part">One into many</h2>
+      <p class="part-lede">Almost every creation story starts with one. The one divides, into two and then into everything, and many of the stories tell a way back.</p>
+      <blockquote class="zq"><p>The Dao gives birth to one. One gives birth to two. Two gives birth to three. Three gives birth to the ten thousand things.</p><cite>Dao De Jing 42</cite></blockquote>
+      <div class="cards four">
+        <section class="section pc p-fl"><span class="pl">Flowing</span><h3>One without a second</h3><span class="who">The Upanishads, Samkhya, the Dao</span>
+          <p>Being was alone, and thought: may I be many. In Samkhya, one consciousness shows itself as two, awareness and nature; in China, the great pole parts into yin and yang. The Buddha alone declines the question: no first point can be found.</p>
+          <a class="go" href="flowing-body.html#prana-creation">Cosmic creation &rarr;</a></section>
+        <section class="section pc p-te"><span class="pl">Tempered</span><h3>Gap, egg and sphere</h3><span class="who">Hesiod, Empedocles, Plato, Plotinus</span>
+          <p>First came Chaos, a yawning gap; sky and earth had to be pried apart. Empedocles saw Love gather all into one sphere and Strife break it up, without end. For Plotinus the One overflows, like light from the sun, and loses nothing.</p>
+          <a class="go" href="tempered-body.html#greek-kosmos">The Greek kosmos &rarr;</a></section>
+        <section class="section pc p-gi"><span class="pl">Given</span><h3>Creation by dividing</h3><span class="who">Genesis, Kabbalah, the Qur&rsquo;an</span>
+          <p>God creates by separating: light from dark, water from water, sea from land, and a single soul into a pair. Here the one is not split itself: it stays whole and speaks the many into being. In Luria&rsquo;s telling, even God withdraws to make room.</p>
+          <a class="go" href="given-body.html#torah-bereshit">In the beginning &rarr;</a></section>
+        <section class="section pc p-me"><span class="pl">Measured</span><h3>Symmetry breaking</h3><span class="who">Cosmology, biology</span>
+          <p>Everything began in one hot, dense state. As it cooled, a single force came apart into the ones we know, and a slight excess of matter was left to build atoms, stars and the elements. Every body begins the same way: one cell, which splits in two.</p>
+          <a class="go" href="measured-body.html#science-cosmos">The cosmos, measured &rarr;</a></section>
+      </div>
+      <div class="scroll"><table class="one-many"><thead><tr><th></th><th>The one</th><th>Into two</th><th>Into many</th><th>And back</th></tr></thead><tbody>
+<tr class="p-fl"><td class="pt"><span class="sw-i p-fl"></span>Rig Veda<small>Hymn of creation, 10.129</small></td><td>&ldquo;That One breathed, windless, by its own impulse&rdquo;, before being and non-being</td><td>Desire, &ldquo;the first seed of mind&rdquo;</td><td>Unsaid: &ldquo;Who knows whence this creation?&rdquo; Perhaps not even the one who watches from highest heaven</td><td>&mdash;</td></tr>
+<tr class="p-fl"><td class="pt"><span class="sw-i p-fl"></span>Upanishads<small>Chandogya 6, Brihadaranyaka 1.4</small></td><td>Being alone, &ldquo;one only, without a second&rdquo;</td><td>The Self, alone and without delight, desired a second and fell into two: husband and wife</td><td>&ldquo;May I be many&rdquo;: heat, water and food, then every creature, by name and form</td><td>Knowing the self as that one: &ldquo;You are that&rdquo; (Chandogya 6.8.7)</td></tr>
+<tr class="p-fl"><td class="pt"><span class="sw-i p-fl"></span>Samkhya, Ayurveda<small></small></td><td>Cosmic Consciousness</td><td>Purusha, pure awareness, and Prakruti, nature: Shiva and Shakti</td><td>Mahad, ego, the three gunas, the senses and the five elements</td><td>Kaivalya: awareness knows itself apart from nature</td></tr>
+<tr class="p-fl"><td class="pt"><span class="sw-i p-fl"></span>Dao<small>Dao De Jing 42; the Taiji</small></td><td>The Dao, and Wuji, without limit, then Taiji, the great pole</td><td>Yin and yang</td><td>&ldquo;Two gives birth to three, three to the ten thousand things&rdquo;: four images, eight trigrams, everything</td><td>&ldquo;Returning is the motion of the Dao&rdquo; (40)</td></tr>
+<tr class="p-fl"><td class="pt"><span class="sw-i p-fl"></span>Pangu<small>China, 3rd century CE</small></td><td>Chaos, like an egg</td><td>After 18,000 years it splits: the light and clear rise as heaven, the heavy and murky sink as earth</td><td>Pangu&rsquo;s body becomes mountains, rivers, sun and moon</td><td>&mdash;</td></tr>
+<tr class="p-fl"><td class="pt"><span class="sw-i p-fl"></span>The Buddha<small>Samyutta 15.1; Digha 27</small></td><td>None: &ldquo;a first point is not discerned&rdquo;</td><td>Beings of light grow coarse eating the savory earth, and divide into male and female</td><td>Houses, property, theft, and kings to keep order</td><td>Not to a one: nirvana, the end of becoming</td></tr>
+<tr class="p-te"><td class="pt"><span class="sw-i p-te"></span>Hesiod<small>Theogony</small></td><td>Chaos, a yawning gap</td><td>Gaia, the earth, and Ouranos, the sky, lying on her until Kronos parts them</td><td>The gods, Titans and every power of the world</td><td>&mdash;</td></tr>
+<tr class="p-te"><td class="pt"><span class="sw-i p-te"></span>Orphic hymns<small></small></td><td>A silver egg in the dark</td><td>Phanes, first-born, both male and female, hatches from it</td><td>All the gods, and the world</td><td>&mdash;</td></tr>
+<tr class="p-te"><td class="pt"><span class="sw-i p-te"></span>Empedocles<small></small></td><td>The Sphere, all one under Love</td><td>Strife pulls it apart into the four roots</td><td>All things, mixed and parted</td><td>Love draws them back into the Sphere, again and again</td></tr>
+<tr class="p-te"><td class="pt"><span class="sw-i p-te"></span>Plato<small>Symposium 189&ndash;193</small></td><td>The first humans, round, with four arms and four legs</td><td>Zeus cuts each in two</td><td>Every human, half of a whole</td><td>Love, &ldquo;the desire and pursuit of the whole&rdquo;</td></tr>
+<tr class="p-te"><td class="pt"><span class="sw-i p-te"></span>Plotinus<small>The Enneads</small></td><td>The One, overflowing and lessened by nothing</td><td>Mind, Nous, its first image</td><td>Soul, and through soul the world of bodies</td><td>The soul turns and rises back to the One</td></tr>
+<tr class="p-gi"><td class="pt"><span class="sw-i p-gi"></span>Genesis<small></small></td><td>God, and the waters, before the first day</td><td>Light from darkness, the waters above from the waters below, sea from land; Adam, made double, the rabbis say, divided into man and woman (Genesis Rabbah 8:1)</td><td>&ldquo;Be fruitful and multiply&rdquo;</td><td>&ldquo;They become one flesh&rdquo; (2:24)</td></tr>
+<tr class="p-gi"><td class="pt"><span class="sw-i p-gi"></span>Kabbalah<small>Isaac Luria</small></td><td>Ein Sof, without end</td><td>It withdraws, tzimtzum, leaving a space, and a line of light enters it</td><td>The vessels shatter and the sparks scatter into matter</td><td>Tikkun: each good deed lifts a spark back up</td></tr>
+<tr class="p-gi"><td class="pt"><span class="sw-i p-gi"></span>Gospel of John<small>1:1&ndash;14</small></td><td>The Word, with God and God</td><td>&mdash;</td><td>&ldquo;All things came into being through him&rdquo;</td><td>&ldquo;The Word became flesh&rdquo;</td></tr>
+<tr class="p-gi"><td class="pt"><span class="sw-i p-gi"></span>Qur&rsquo;an<small>21:30; 4:1; 51:49</small></td><td>God, and a command: &ldquo;Be, and it is&rdquo; (36:82)</td><td>The heavens and earth were joined, and God split them apart; from a single soul, its mate</td><td>&ldquo;Of everything We created pairs&rdquo;, and from the two, many men and women</td><td>&ldquo;To Him we return&rdquo; (2:156)</td></tr>
+<tr class="p-me"><td class="pt"><span class="sw-i p-me"></span>Cosmology<small></small></td><td>A single hot, dense state, 13.8 billion years ago</td><td>As it cooled, symmetries broke: one force became several, and matter outlasted antimatter by about one part in a billion</td><td>Hydrogen and helium, then stars, which forged the other elements</td><td>Unknown: by today&rsquo;s measures, it expands and cools for ever</td></tr>
+<tr class="p-me"><td class="pt"><span class="sw-i p-me"></span>Biology<small></small></td><td>One fertilized cell</td><td>It divides in two</td><td>About 37 trillion cells: a body</td><td>&mdash;</td></tr>
+</tbody></table></div>
+      <p class="tnote">The two are nearly always a pair of opposites that need each other: heaven and earth, yin and yang, light and dark, male and female, awareness and nature, matter and antimatter. See also <a href="flowing-body.html#qi-fundamentals">the Taiji</a>, <a href="flowing-body.html#pali-ages">the Agga&ntilde;&ntilde;a Sutta</a>, <a href="tempered-body.html#greek-eudaimonia">Plotinus and the One</a>, <a href="given-body.html#torah-luria">Luria&rsquo;s creation</a>, <a href="given-body.html#agape-word">the Word</a> and <a href="given-body.html#tawhid-khalq">creation in the Qur&rsquo;an</a>.</p>
+      <div class="together"><h3>Together</h3>
+        <p><b>Where they meet.</b> One, then two, then many: the Upanishads, the Dao, Hesiod, Genesis, the Qur&rsquo;an and the cosmologists all tell the world as a single thing coming apart into pairs and then into everything. The first act of making is a parting.</p>
+        <p><b>Where they differ.</b> Is the parting a fall or a gift? For Plato&rsquo;s halves, Luria&rsquo;s sparks and the Buddha&rsquo;s beings of light it is a loss to be healed; in Genesis each division is &ldquo;good&rdquo;. Does the one split itself, as in the Upanishads, or stay whole and command, as in the Torah and the Qur&rsquo;an? Is there a first moment at all? The Buddha says none can be found, the Rig Veda wonders whether even its watcher knows, and physics can trace things back to the first instant but not before it.</p>
+      </div>
+    </section>
+
+    <section class="panel" id="el-side" role="tabpanel" hidden>
+      <h2 class="part">The elements</h2>
       <p class="part-lede">Nearly every old world was built from a handful of elements, and most of them chose the same ones.</p>
       <p class="pillars"><span><i class="sw-i p-fl"></i><a href="flowing-body.html">Flowing</a> India, the Buddha, China</span><span><i class="sw-i p-te"></i><a href="tempered-body.html">Tempered</a> Greece, Rome</span><span><i class="sw-i p-gi"></i><a href="given-body.html">Given</a> Judaism, Christianity, Islam</span><span><i class="sw-i p-me"></i><a href="measured-body.html">Measured</a> Science, Capital, Liberty</span></p>
       <div class="scroll"><table class=""><thead><tr><th></th><th>Earth<small>what is solid and bears</small></th><th>Water<small>what binds and flows</small></th><th>Fire<small>what heats and changes</small></th><th>Air<small>what moves</small></th><th>The fifth<small>what holds the rest</small></th></tr></thead><tbody>
@@ -1019,6 +1065,30 @@
   <section class="fw-extra" id="sources" hidden>
     <h2 class="part">Sources</h2>
     <ul class="refs">
+      <li><a href="https://en.wikipedia.org/wiki/Nasadiya_Sukta" target="_blank" rel="noopener">Nasadiya Sukta</a>
+          <span>Rig Veda 10.129, the hymn of creation.</span></li>
+      <li><a href="https://en.wikipedia.org/wiki/Chandogya_Upanishad" target="_blank" rel="noopener">Chandogya Upanishad</a>
+          <span>Book 6: being, one without a second, and &ldquo;You are that&rdquo;.</span></li>
+      <li><a href="https://en.wikipedia.org/wiki/Brihadaranyaka_Upanishad" target="_blank" rel="noopener">Brihadaranyaka Upanishad</a>
+          <span>1.4: the Self alone, who fell into two.</span></li>
+      <li><a href="https://en.wikisource.org/wiki/Tao_Te_Ching_(Legge)" target="_blank" rel="noopener">Dao De Jing</a>
+          <span>Chapters 40 and 42, in James Legge&rsquo;s translation.</span></li>
+      <li><a href="https://en.wikipedia.org/wiki/Pangu" target="_blank" rel="noopener">Pangu</a>
+          <span>The cosmic egg, in Xu Zheng&rsquo;s account.</span></li>
+      <li><a href="https://suttacentral.net/sn15.1/en/sujato" target="_blank" rel="noopener">Samyutta Nikaya 15.1</a>
+          <span>No first point is discerned.</span></li>
+      <li><a href="https://en.wikipedia.org/wiki/Phanes_(mythology)" target="_blank" rel="noopener">Phanes</a>
+          <span>The Orphic first-born from the egg.</span></li>
+      <li><a href="https://www.gutenberg.org/ebooks/1600" target="_blank" rel="noopener">Symposium</a>
+          <span>Plato, in Benjamin Jowett&rsquo;s translation. Aristophanes on the halves.</span></li>
+      <li><a href="https://www.sefaria.org/Bereishit_Rabbah.8.1" target="_blank" rel="noopener">Genesis Rabbah 8:1</a>
+          <span>Adam made double, then divided.</span></li>
+      <li><a href="https://en.wikipedia.org/wiki/Symmetry_breaking" target="_blank" rel="noopener">Symmetry breaking</a>
+          <span>How one force became several.</span></li>
+      <li><a href="https://en.wikipedia.org/wiki/Baryon_asymmetry" target="_blank" rel="noopener">Baryon asymmetry</a>
+          <span>Why matter outlasted antimatter.</span></li>
+      <li><a href="https://doi.org/10.3109/03014460.2013.807878" target="_blank" rel="noopener">An estimation of the number of cells in the human body</a>
+          <span>Bianconi and others, <em>Annals of Human Biology</em>, 2013.</span></li>
       <li><a href="https://en.wikipedia.org/wiki/Classical_element" target="_blank" rel="noopener">Classical element</a>
           <span>The elements across cultures.</span></li>
       <li><a href="https://en.wikipedia.org/wiki/Mah%C4%81bh%C5%ABta" target="_blank" rel="noopener">Mahabhuta</a>
