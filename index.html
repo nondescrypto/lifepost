@@ -344,6 +344,19 @@
   /* while the crystal is out travelling down the page, the hero's copy hides */
   .crystal-away .crystal{visibility:hidden}
 
+  /* doorways set on the rings, placed in art units so they stay on them at any size */
+  .orbs{position:absolute;inset:0;z-index:3;pointer-events:none}
+  .orb{position:absolute;left:calc(50% + var(--x) * var(--u));top:calc(var(--y) * var(--u));
+    width:max(26px, calc(var(--u) * 46));aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;
+    background:var(--c);box-shadow:0 0 0 4px rgba(10,10,11,.85),0 0 22px var(--c);pointer-events:auto;
+    transition:transform .25s,box-shadow .25s}
+  .orb-gold{--c:var(--gold)}.orb-sage{--c:var(--sage)}.orb-indigo{--c:var(--indigo)}
+  .orb:hover,.orb:focus-visible{transform:translate(-50%,-50%) scale(1.18);box-shadow:0 0 0 4px rgba(10,10,11,.85),0 0 34px var(--c);outline:none}
+  .orb span{position:absolute;top:calc(100% + 10px);left:50%;transform:translateX(-50%);white-space:nowrap;
+    font-family:var(--serif,Georgia,serif);font-size:.95rem;color:var(--c);opacity:0;transition:opacity .25s;pointer-events:none;
+    background:rgba(10,10,11,.8);padding:2px 8px}
+  .orb:hover span,.orb:focus-visible span{opacity:1}
+  @media (hover:none){.orb span{opacity:.85;font-size:.78rem}}
   .hero-inner{position:relative;text-align:center;color:var(--line);z-index:2;
     /* just below the sun's lower edge (r=300 art units), wherever it lands */
     padding:calc(var(--u) * 340 + 20px) 24px 0;
@@ -1037,6 +1050,16 @@
       <circle class="sun-core" cx="600" cy="0" r="300" fill="var(--gold)"/>
     </g>
   </svg>
+
+  <!-- doorways on the rings: self (gold), home (green), world (indigo) -->
+  <nav class="orbs" aria-label="Doorways">
+    <a class="orb orb-gold" href="self-work/flowing-body.html#prana-ayurveda" style="--x:-424;--y:606"><span>Ayurveda</span></a>
+    <a class="orb orb-gold" href="self-work/charting-pathways.html" style="--x:0;--y:740"><span>Birth chart</span></a>
+    <a class="orb orb-gold" href="self-work/symbolism.html#enneagram" style="--x:424;--y:606"><span>Enneagram</span></a>
+    <a class="orb orb-sage" href="ground-work/system-design.html" style="--x:-516;--y:737"><span>System Design</span></a>
+    <a class="orb orb-sage" href="ground-work/blueprints.html" style="--x:516;--y:737"><span>Blueprints</span></a>
+    <a class="orb orb-indigo" href="net-work/foss.html" style="--x:-473;--y:971" aria-label="Free Open Source Software"><span>FOSS</span></a>
+  </nav>
 
   <div class="hero-inner">
     <h1>Living by design</h1>
