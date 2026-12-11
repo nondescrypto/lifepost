@@ -80,3 +80,12 @@ footer a[aria-label="Back to home"]{display:inline-flex;align-items:center;gap:.
 .big-link small{display:block;font-size:1rem;line-height:1.5;margin-top:8px;opacity:.85}
 .sections:has(+ .big-link){padding-bottom:20px}
 .panel .big-link{margin-bottom:20px}
+
+/* a section's tools, in one line at the top of its page: equal in size and spacing, however many there are */
+.tool-row{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:20px;margin:0 auto 56px}
+.wrap.tool-row{padding:0}
+.tool-row a{display:flex;flex-direction:column;justify-content:center;height:100%;box-sizing:border-box;border:1px solid var(--accent);
+  padding:26px 20px;text-align:center;text-decoration:none;font-family:var(--serif);font-size:1.45rem;color:var(--accent);transition:background .2s,color .2s}
+.tool-row a:hover,.tool-row a:focus-visible{background:var(--accent);color:var(--black);outline:none}
+.tool-row small{display:block;font-family:var(--sans,inherit);font-size:.9rem;line-height:1.45;margin-top:8px;opacity:.85}
+@media (max-width:700px){.wrap.tool-row{padding:0 16px}.tool-row{gap:10px;margin-bottom:40px}.tool-row a{padding:16px 8px;font-size:1.05rem}.tool-row small{display:none}}
