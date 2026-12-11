@@ -172,7 +172,7 @@
   $('sd-add').onsubmit = e => { e.preventDefault(); const n = $('sd-name').value.trim(); if (!n) return; items.push({...custom('own-' + Date.now(), n), pick: 'keep', part: 50}); $('sd-name').value = ''; draw(); };
   $('sd-zero').onclick = () => { if (confirm('Set every item to none, so you can add your own?')) { items.forEach(x => { x.n = 0; x.pick = 'keep'; }); draw(); } };
   document.querySelectorAll('[data-level]').forEach(b => {
-    const k = b.dataset.level; b.querySelector('.est').textContent = 'about ' + Math.round(levelKwh(k) * 30.4 / 5) * 5 + ' kWh a month';
+    const k = b.dataset.level; b.querySelector('.est').textContent = Math.round(levelKwh(k) * 30.4 / 5) * 5 + ' kWh a month';
     b.onclick = () => {
       const L = LEVELS[k];
       items.forEach(x => { if (x.own) return; const v = L[x.id]; x.n = v ? v[0] : 0; if (v) x.h = v[1]; x.pick = 'keep'; });
