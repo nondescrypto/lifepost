@@ -14,6 +14,7 @@
     ['fridge2', 'Kitchen', 'Second fridge or freezer', 1, 50, 24, 150, 'could', [.5, 'Run it for harvest season only'], [.6, 'Chest freezer'], 'Dry, can and ferment instead'],
     ['stove', 'Kitchen', 'Electric stove and oven', 1, 2000, 1, 3000, 'need', [.7, 'Lids, batch cooking, less oven'], [.6, 'Induction and a pressure cooker'], 'Solar oven, haybox, outdoor rocket stove'],
     ['kettle', 'Kitchen', 'Kettle or coffee maker', 1, 1200, .3, 1200, 'like', [.6, 'Boil only what you need, use a flask'], null, 'Heat water on another fire'],
+    ['blend', 'Kitchen', 'Blender or mixer', 0, 400, .05, 600, 'like', null, null, 'A whisk and a knife'],
     ['micro', 'Kitchen', 'Microwave', 1, 1000, .25, 1200, 'like', [.6, 'Use it less'], null, 'Reheat on the stove'],
     ['dish', 'Kitchen', 'Dishwasher', 1, 1200, .8, 1500, 'could', [.5, 'Full loads, air dry'], null, 'Wash by hand, in a basin'],
     ['wash', 'Laundry', 'Washing machine', 1, 500, .5, 600, 'need', [.6, 'Cold, full loads'], null, 'Wash by hand, or share a machine'],
@@ -33,6 +34,16 @@
     ['medical', 'Larger things', 'Medical equipment', 0, 60, 8, 100, 'need', null, null, null]
   ].map(([id, group, name, n, w, h, peak, m, trim, swap, cut]) => ({id, group, name, n, w, h, peak, m, trim, swap, cut}));
   const custom = (id, name) => ({id, group: 'Your own', name, n: 1, w: 100, h: 1, peak: null, m: 'like', trim: [.5, 'Use it half as much'], swap: [.6, 'A more efficient one'], cut: 'Do without it, or share one', own: true});
+  /* Four quick levels of use. Each sets how many of each thing and for how many hours a day; anything not named is set to none.
+     The kWh a month shown beside each comes from the same watts as the list. */
+  const LEVELS = {
+    minimal: {phone: [1, 2], laptop: [1, 4], fridge: [1, 24], fan: [1, 4], led: [3, 2]},
+    small: {phone: [2, 2], laptop: [1, 5], fridge: [1, 24], fan: [2, 5], led: [6, 4], stove: [1, .5], wash: [1, .15], router: [1, 24]},
+    moderate: {phone: [3, 2], laptop: [1, 6], fridge: [1, 24], fan: [2, 6], led: [10, 4], stove: [1, 1], wash: [1, .3], router: [1, 24],
+      blend: [1, .05], kettle: [1, .25], micro: [1, .25], tools: [1, .2], tv: [1, 3]},
+    heavy: {phone: [3, 2], laptop: [2, 6], fridge: [1, 24], fridge2: [1, 24], fan: [3, 8], led: [15, 10], stove: [1, 1.5], wash: [1, .5], router: [1, 24],
+      blend: [1, .1], kettle: [1, .4], micro: [1, .4], tools: [1, .5], tv: [2, 5], pc: [1, 3], dish: [1, .8], dryer: [1, .7], water: [1, 2], ac: [1, 3], pool: [1, 6], standby: [1, 24]}};
+  const levelKwh = k => Object.entries(LEVELS[k]).reduce((t, [id, [n, h]]) => { const x = ITEMS.find(i => i.id === id); return t + n * x.w * h / 1000; }, 0);
   const fresh = () => ITEMS.map(x => ({...x, pick: 'keep', part: x.trim ? Math.round(x.trim[0] * 100) : 100}));
   const num = (v, max) => Math.min(max, Math.max(0, parseFloat(v) || 0));
   const MAX = {n: 999, w: 50000, h: 24}, SET = ['sd-bill'], SETDEF = {};
@@ -145,6 +156,16 @@
   });
   $('sd-add').onsubmit = e => { e.preventDefault(); const n = $('sd-name').value.trim(); if (!n) return; items.push({...custom('own-' + Date.now(), n), pick: 'keep', part: 50}); $('sd-name').value = ''; draw(); };
   $('sd-zero').onclick = () => { if (confirm('Set every item to none, so you can add your own?')) { items.forEach(x => { x.n = 0; x.pick = 'keep'; }); draw(); } };
+  document.querySelectorAll('[data-level]').forEach(b => {
+    const k = b.dataset.level; b.querySelector('.est').textContent = 'about ' + Math.round(levelKwh(k) * 30.4 / 5) * 5 + ' kWh a month';
+    b.onclick = () => {
+      const L = LEVELS[k];
+      items.forEach(x => { if (x.own) return; const v = L[x.id]; x.n = v ? v[0] : 0; if (v) x.h = v[1]; x.pick = 'keep'; });
+      $('sd-bill').value = Math.round(levelKwh(k) * 30.4 / 5) * 5; draw();
+    };
+  });
+  const marks = () => document.querySelectorAll('[data-level]').forEach(b => b.setAttribute('aria-pressed', String(+$('sd-bill').value === Math.round(levelKwh(b.dataset.level) * 30.4 / 5) * 5)));
+  document.addEventListener('sd-change', marks);
   $('sd-reset').onclick = () => { if (confirm('Clear your list and go back to the example home?')) { items = fresh(); SET.forEach(id => $(id).value = SETDEF[id]); draw(); } };
   SET.forEach(id => $(id).addEventListener('input', update));
   $('sd-usebill').onclick = () => { const a = items.reduce((t, x) => t + now(x), 0); $('sd-bill').value = Math.round(a * 30.4); update(); };
