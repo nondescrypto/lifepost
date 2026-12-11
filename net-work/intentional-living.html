@@ -14,6 +14,12 @@
   @media (max-width:700px){.tabs{position:static}.tabs button{padding:9px 12px;letter-spacing:.12em}}
   .cards + .cards,.cards + .flow,.together + .cards,.scroll + .flow,.together + .together,.scroll + .together{margin-top:20px}
   .scroll td a{color:var(--accent)}
+  .fold{margin:28px 0 0;border:1px solid var(--hair);padding:0 22px}
+  .fold summary{cursor:pointer;padding:18px 0;text-align:center;font-family:var(--serif);font-size:1.5rem;color:var(--accent);list-style:none}
+  .fold summary::-webkit-details-marker{display:none}
+  .fold summary::after{content:" +";opacity:.6}.fold[open] summary::after{content:" \2212"}
+  .fold[open]{padding-bottom:24px}
+  .fold > .part-lede:first-of-type{margin-top:0}
 </style>
 </head>
 <body class="world">
@@ -26,14 +32,14 @@
   <div class="fw-tabs fw-line fw-below" aria-label="Intentional Living">
     <button type="button" class="fw-side" data-extra="sources" aria-pressed="false">Sources</button>
     <div class="fw-mid" role="tablist" aria-label="Intentional Living">
-      <button type="button" role="tab" data-fw="basics" aria-controls="basics">Basics</button>
-      <button type="button" role="tab" data-fw="finding" aria-controls="finding">Finding</button>
+      <button type="button" role="tab" data-fw="concept" aria-controls="concept">Concept</button>
+      <button type="button" role="tab" data-fw="directories" aria-controls="directories">Directories</button>
       <button type="button" role="tab" data-fw="starting" aria-controls="starting">Starting One</button>
     </div>
     <button type="button" class="fw-side" data-extra="further-reading" aria-pressed="false">Readings</button>
   </div>
 
-  <section class="fw" id="basics" role="tabpanel">
+  <section class="fw" id="concept" role="tabpanel">
     <h2 class="part" id="basics-big">The big picture</h2>
     <p class="part-lede">An intentional community is a group of people who choose to live together around shared values. There are thousands around the world, and people have formed them for as long as there are records.</p>
     <ul class="jump"><li><a href="#basics-history">A short history</a></li><li><a href="#basics-kinds">The kinds</a></li></ul>
@@ -52,14 +58,7 @@
     <p class="part-lede">For how to design and build one, see <a href="../ground-work/village-design.html">Village Design</a>.</p>
   </section>
 
-  <section class="fw" id="finding" role="tabpanel" hidden>
-    <div class="tabs" role="tablist" aria-label="Finding">
-      <button type="button" role="tab" data-view="directories" aria-controls="directories">Directories</button>
-      <button type="button" role="tab" data-view="fit" aria-controls="fit">Finding Your Fit</button>
-      <button type="button" role="tab" data-view="visiting" aria-controls="visiting">Visiting</button>
-      <button type="button" role="tab" data-view="flags" aria-controls="flags">Red Flags</button>
-    </div>
-    <section class="panel" id="directories" role="tabpanel">
+  <section class="fw" id="directories" role="tabpanel" hidden>
       <h2 class="part" id="directories-big">Directories</h2>
       <p class="part-lede">Where communities list themselves. Most are free to search.</p>
       <ul class="jump"><li><a href="#directories-world">Worldwide</a></li><li><a href="#directories-region">By region</a></li><li><a href="#directories-stay">To stay and work</a></li></ul>
@@ -87,9 +86,7 @@
       </tbody></table></div>
       <div class="together"><h3>Listings are written by the community</h3>
         <p>A directory page is a community describing itself. Many listings are out of date, and some groups exist only on paper. Write first, ask questions, and visit before deciding anything.</p></div>
-    </section>
-    <section class="panel" id="fit" role="tabpanel" hidden>
-      <h2 class="part" id="fit-big">Finding your fit</h2>
+    <details class="fold" id="fit"><summary>Finding your fit</summary>
       <p class="part-lede">The right place depends less on the buildings than on how people decide, share and disagree.</p>
       <h2 class="part" id="fit-ask">Questions to ask</h2>
       <div class="scroll"><table><thead><tr><th>About</th><th>Ask</th></tr></thead><tbody>
@@ -114,9 +111,8 @@
         <section class="section"><h3>How long?</h3><span class="who">Time</span>
           <p>A season of learning, or the rest of your life?</p></section>
       </div>
-    </section>
-    <section class="panel" id="visiting" role="tabpanel" hidden>
-      <h2 class="part" id="visiting-big">Visiting</h2>
+    </details>
+    <details class="fold" id="visiting"><summary>Visiting</summary>
       <p class="part-lede">Take years to choose, not days. Most communities expect several visits before membership.</p>
       <div class="flow"><div class="node"><b>Read and write</b>Website, listing, a polite email with who you are</div><i></i><div class="node"><b>Visit</b>An open day, a guest week, a course</div><i></i><div class="node"><b>Stay</b>A season as a volunteer or guest</div><i></i><div class="node"><b>Trial</b>Months as a provisional member</div><i></i><div class="node"><b>Join</b>With clear agreements, and a way out</div></div>
       <h2 class="part" id="visiting-guest">Being a good guest</h2>
@@ -128,9 +124,8 @@
         <section class="section"><h3>Meet everyone</h3><span class="who">Not just the founders</span>
           <p>The newest members and those on the edges tell you the most.</p></section>
       </div>
-    </section>
-    <section class="panel" id="flags" role="tabpanel" hidden>
-      <h2 class="part" id="flags-big">Red flags</h2>
+    </details>
+    <details class="fold" id="flags"><summary>Red flags</summary>
       <p class="part-lede">Most communities are ordinary people doing their best. A few are harmful. These signs are worth taking seriously.</p>
       <div class="scroll"><table><thead><tr><th>Sign</th><th>What it looks like</th></tr></thead><tbody>
         <tr><td>One unaccountable leader</td><td>Their word overrides any agreement; questioning them is disloyal</td></tr>
@@ -143,7 +138,7 @@
       </tbody></table></div>
       <div class="together"><h3>Trust your doubts</h3>
         <p>Keep your own money and an address outside until you are sure. A healthy community is glad you ask hard questions.</p></div>
-    </section>
+    </details>
   </section>
 
   <section class="fw" id="starting" role="tabpanel" hidden>
@@ -183,6 +178,11 @@
   </section>
 </main>
 <footer class="wrap"><a href="../index.html" aria-label="Back to home">&larr; <svg class="sun-mark" viewBox="0 0 20 20" width="1em" height="1em" aria-hidden="true" style="width:2.2em;height:2.2em;vertical-align:-.75em;overflow:visible"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="10" cy="10" r="2.6" fill="currentColor"/></svg></a></footer>
+<script>
+  /* a link to Finding your fit, Visiting or Red flags opens its fold */
+  function openFold() { var d = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (d && d.tagName === 'DETAILS') d.open = true; }
+  openFold(); addEventListener('hashchange', openFold);
+</script>
 <script src="../self-work/body/fw-tabs.js?v=5"></script>
 </body>
 </html>
