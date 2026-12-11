@@ -28,6 +28,7 @@
   .fold[open]{padding-bottom:24px}
   .fold > .part-lede:first-of-type{margin-top:0}
   .scroll td a{color:var(--accent)}
+  .subpanel h3.sub{font-family:var(--serif);font-weight:500;color:var(--accent);text-align:center;font-size:1.6rem;margin:56px 0 12px}
 </style>
 </head>
 <body class="world">
@@ -51,8 +52,13 @@
   <section class="fw" id="principles" role="tabpanel">
     <h2 class="part" id="principles-big">Principles</h2>
     <p class="part-lede" id="basics">Most of us leave home to find community: a class, a club, a retreat. In a village, it is simply where you live. No separation, and still a door you can close.</p>
-    <p class="part-lede">How close to live, and how much to share.</p>
-    <div class="subtabs" role="tablist" aria-label="Sections"><button type="button" role="tab" data-sub="basics-why" aria-controls="basics-why">Why</button><button type="button" role="tab" data-sub="basics-scale" aria-controls="basics-scale">Scale</button><button type="button" role="tab" data-sub="basics-history" aria-controls="basics-history">A short history</button><button type="button" role="tab" data-sub="basics-kinds" aria-controls="basics-kinds">The kinds</button><button type="button" role="tab" data-sub="privacy" aria-controls="privacy">Privacy</button><button type="button" role="tab" data-sub="choosing" aria-controls="choosing">Choosing</button></div>
+    <p class="part-lede">Where living together comes from, why it is worth it, and the forms it takes.</p>
+    <div class="subtabs" role="tablist" aria-label="Sections"><button type="button" role="tab" data-sub="basics-history" aria-controls="basics-history">A short history</button><button type="button" role="tab" data-sub="basics-why" aria-controls="basics-why">Why</button><button type="button" role="tab" data-sub="basics-kinds" aria-controls="basics-kinds">Types</button></div>
+    <div class="subpanel" id="basics-history" role="tabpanel">
+    <h2 class="part">A short history</h2>
+    <p class="part-lede">An intentional community is a group of people who choose to live together around shared values. There are thousands around the world, and people have formed them for as long as there are records.</p>
+    <div class="flow"><div class="node"><b>Monasteries and ashrams</b>Shared life around practice, for millennia</div><i></i><div class="node"><b>Religious settlements</b>Hutterites, Shakers, Moravians</div><i></i><div class="node"><b>Kibbutzim</b>From 1910 in Palestine, later Israel: shared land, work and income</div><i></i><div class="node"><b>Communes</b>The back-to-the-land wave of the 1960s and 70s</div><i></i><div class="node"><b>Ecovillages and cohousing</b>From the 1970s and 90s, now worldwide</div></div>
+    </div>
     <div class="subpanel" id="basics-why" role="tabpanel">
     <h2 class="part">Why</h2>
     <div class="cards">
@@ -66,41 +72,20 @@
         <p>Neighbours who know you are the first help in a storm, an illness or a hard year.</p></section>
     </div>
     </div>
-    <div class="subpanel" id="basics-scale" role="tabpanel">
-    <h2 class="part">Scale</h2>
-    <p class="part-lede">Human groups seem to have natural sizes.</p>
-    <div class="scroll"><table><thead><tr><th>Size</th><th>Feels like</th><th>Example</th></tr></thead><tbody>
-      <tr><td>5&ndash;15 people</td><td>A household, close friends</td><td>A shared house</td></tr>
-      <tr><td>8&ndash;12 homes</td><td>A cluster round a green</td><td>A cottage court</td></tr>
-      <tr><td>20&ndash;40 homes</td><td>Everyone knows everyone</td><td>Cohousing</td></tr>
-      <tr><td>About 150 people</td><td>The limit of knowing each person well</td><td>A village, by Dunbar&rsquo;s estimate</td></tr>
-      <tr><td>Hundreds to thousands</td><td>A town of neighbourhoods</td><td>Auroville, Findhorn</td></tr>
+    <div class="subpanel" id="basics-kinds" role="tabpanel">
+    <h2 class="part" id="basics-scale">Types</h2>
+    <p class="part-lede">Human groups seem to have natural sizes: a household of 5 to 15, a cluster of 8 to 12 homes round a green, 20 to 40 homes where everyone knows everyone, and about 150 people, the limit of knowing each person well by Robin Dunbar&rsquo;s estimate. Beyond that, a village becomes a town of neighbourhoods.</p>
+    <div class="scroll"><table><thead><tr><th>Type</th><th>Scale</th><th>Shares</th><th>Example</th></tr></thead><tbody>
+      <tr><td>Student and housing co-op</td><td>A household: 5&ndash;15 in a house; big co-ops run many houses</td><td>A house, chores, meals</td><td>Many university towns</td></tr>
+      <tr><td>Income-sharing</td><td>A small village: a few dozen to about 100</td><td>Money, work, almost everything</td><td>Twin Oaks in Virginia, about 100 people, since 1967</td></tr>
+      <tr><td>Cohousing</td><td>20&ndash;40 homes, about 50&ndash;100 people</td><td>Common house, meals, land</td><td>Thousands across Denmark, Europe, North America</td></tr>
+      <tr><td>Care community</td><td>A shared house of a dozen, up to a village of 100&ndash;200</td><td>Life with people with disabilities</td><td>Camphill villages, since 1939</td></tr>
+      <tr><td>Spiritual community</td><td>From a handful to several hundred</td><td>A practice or teacher</td><td>Plum Village, Taiz&eacute;, ashrams</td></tr>
+      <tr><td>Kibbutz</td><td>A village: usually a few hundred, the largest over 1,000</td><td>Traditionally all income; many now partly private</td><td>Over 250 in Israel</td></tr>
+      <tr><td>Ecovillage</td><td>A village to a town: about 50 to a few hundred; Auroville about 3,000</td><td>Land, food, energy, decisions</td><td>Findhorn, Sieben Linden, Auroville</td></tr>
     </tbody></table></div>
-    </div>
-    <div class="subpanel" id="privacy" role="tabpanel">
-    <h2 class="part">Privacy</h2>
-    <p class="part-lede">Community works when people can choose, moment to moment, how close to be.</p>
-    <div class="subtabs" role="tablist" aria-label="Sections"><button type="button" role="tab" data-sub="privacy-gradient" aria-controls="privacy-gradient">The gradient</button><button type="button" role="tab" data-sub="privacy-edges" aria-controls="privacy-edges">Soft edges</button></div>
-    <div class="subpanel" id="privacy-gradient" role="tabpanel">
-    <h2 class="part">The gradient</h2>
-    <p class="part-lede">Christopher Alexander called it the intimacy gradient: from the most public to the most private, each step a little more inward.</p>
-    <div class="flow"><div class="node"><b>Common</b>Paths, green, common house, workshop</div><i></i><div class="node"><b>Threshold</b>Porch, front garden, a bench by the door</div><i></i><div class="node"><b>Home</b>Kitchen and living room</div><i></i><div class="node"><b>Private</b>Bedrooms, a back garden, a quiet nook</div></div>
-    </div>
-    <div class="subpanel" id="privacy-edges" role="tabpanel">
-    <h2 class="part">Soft edges</h2>
-    <div class="cards">
-      <section class="section"><h3>The porch</h3><span class="who">Half in, half out</span>
-        <p>Sit out and people stop to talk. Go in and you are left alone. The architect Jan Gehl found these edges are where neighbourhood life happens.</p></section>
-      <section class="section"><h3>Kitchen to the path</h3><span class="who">Cohousing design</span>
-        <p>Kitchen windows face the common path, bedrooms face away.</p></section>
-      <section class="section"><h3>Clear signals</h3><span class="who">Culture</span>
-        <p>A closed door, a flag, a word at a meeting: agreed ways of saying &ldquo;not today&rdquo;.</p></section>
-    </div>
-    </div>
-    </div>
-    <div class="subpanel" id="choosing" role="tabpanel">
-    <h2 class="part">Choosing</h2>
-    <p class="part-lede">How much to share, and with whom.</p>
+    <h3 class="sub" id="choosing">Compare: how much to share, and with whom</h3>
+    <p class="part-lede">From a good street to a shared purse: what each way of living keeps private, what it shares, and who it suits.</p>
     <div class="scroll"><table><thead><tr><th>Form</th><th>Private</th><th>Shared</th><th>Suits</th></tr></thead><tbody>
       <tr><td>Good neighbours</td><td>Everything</td><td>Tools, a street meal</td><td>Anyone, starting today</td></tr>
       <tr><td>Multigenerational home</td><td>Rooms or flats</td><td>Kitchen, garden, care</td><td>Families</td></tr>
@@ -111,34 +96,39 @@
     </tbody></table></div>
     <div class="together"><h3>Start where you are</h3>
       <p>A tool shelf on the street, a weekly shared dinner, a gate in the back fence: neighbourhoods have become villages this way, one step at a time, without anyone moving.</p></div>
-    </div>
-    <div class="subpanel" id="basics-history" role="tabpanel">
-    <h2 class="part">A short history</h2>
-    <p class="part-lede">An intentional community is a group of people who choose to live together around shared values. There are thousands around the world, and people have formed them for as long as there are records.</p>
-    <div class="flow"><div class="node"><b>Monasteries and ashrams</b>Shared life around practice, for millennia</div><i></i><div class="node"><b>Religious settlements</b>Hutterites, Shakers, Moravians</div><i></i><div class="node"><b>Kibbutzim</b>From 1910 in Palestine, later Israel: shared land, work and income</div><i></i><div class="node"><b>Communes</b>The back-to-the-land wave of the 1960s and 70s</div><i></i><div class="node"><b>Ecovillages and cohousing</b>From the 1970s and 90s, now worldwide</div></div>
-    </div>
-    <div class="subpanel" id="basics-kinds" role="tabpanel">
-    <h2 class="part">The kinds</h2>
-    <div class="scroll"><table><thead><tr><th>Kind</th><th>Shares</th><th>Example</th></tr></thead><tbody>
-      <tr><td>Ecovillage</td><td>Land, food, energy, decisions</td><td>Findhorn, Sieben Linden, Auroville</td></tr>
-      <tr><td>Cohousing</td><td>Common house, meals, land</td><td>Thousands across Denmark, Europe, North America</td></tr>
-      <tr><td>Spiritual community</td><td>A practice or teacher</td><td>Plum Village, Taiz&eacute;, ashrams</td></tr>
-      <tr><td>Income-sharing</td><td>Money, work, almost everything</td><td>Twin Oaks in Virginia, since 1967</td></tr>
-      <tr><td>Kibbutz</td><td>Traditionally all income; many now partly private</td><td>Over 250 in Israel</td></tr>
-      <tr><td>Care community</td><td>Life with people with disabilities</td><td>Camphill villages, since 1939</td></tr>
-      <tr><td>Student and housing co-op</td><td>A house, chores, meals</td><td>Many university towns</td></tr>
-    </tbody></table></div>
     <p class="part-lede">For how to design and build one, see <a href="#design">Design</a>.</p>
     </div>
   </section>
 
   <section class="fw" id="design" role="tabpanel" hidden>
     <div class="tabs" role="tablist" aria-label="Design">
+      <button type="button" role="tab" data-view="privacy" aria-controls="privacy">Privacy</button>
       <button type="button" role="tab" data-view="coliving" aria-controls="coliving">Co-living</button>
       <button type="button" role="tab" data-view="layout" aria-controls="layout">Layout</button>
       <button type="button" role="tab" data-view="eco" aria-controls="eco">Ecovillages</button>
     </div>
-    <section class="panel" id="coliving" role="tabpanel">
+      <section class="panel" id="privacy" role="tabpanel">
+      <h2 class="part" id="privacy-big">Privacy</h2>
+      <p class="part-lede">Community works when people can choose, moment to moment, how close to be.</p>
+      <div class="subtabs" role="tablist" aria-label="Sections"><button type="button" role="tab" data-sub="privacy-gradient" aria-controls="privacy-gradient">The gradient</button><button type="button" role="tab" data-sub="privacy-edges" aria-controls="privacy-edges">Soft edges</button></div>
+      <div class="subpanel" id="privacy-gradient" role="tabpanel">
+      <h2 class="part">The gradient</h2>
+      <p class="part-lede">Christopher Alexander called it the intimacy gradient: from the most public to the most private, each step a little more inward.</p>
+      <div class="flow"><div class="node"><b>Common</b>Paths, green, common house, workshop</div><i></i><div class="node"><b>Threshold</b>Porch, front garden, a bench by the door</div><i></i><div class="node"><b>Home</b>Kitchen and living room</div><i></i><div class="node"><b>Private</b>Bedrooms, a back garden, a quiet nook</div></div>
+      </div>
+      <div class="subpanel" id="privacy-edges" role="tabpanel">
+      <h2 class="part">Soft edges</h2>
+      <div class="cards">
+        <section class="section"><h3>The porch</h3><span class="who">Half in, half out</span>
+          <p>Sit out and people stop to talk. Go in and you are left alone. The architect Jan Gehl found these edges are where neighbourhood life happens.</p></section>
+        <section class="section"><h3>Kitchen to the path</h3><span class="who">Cohousing design</span>
+          <p>Kitchen windows face the common path, bedrooms face away.</p></section>
+        <section class="section"><h3>Clear signals</h3><span class="who">Culture</span>
+          <p>A closed door, a flag, a word at a meeting: agreed ways of saying &ldquo;not today&rdquo;.</p></section>
+      </div>
+      </div>
+      </section>
+    <section class="panel" id="coliving" role="tabpanel" hidden>
       <h2 class="part" id="coliving-big">Co-living</h2>
       <p class="part-lede">Sharing one house. The oldest way people have lived, and the easiest to try.</p>
       <div class="subtabs" role="tablist" aria-label="Sections"><button type="button" role="tab" data-sub="coliving-kinds" aria-controls="coliving-kinds">The kinds</button><button type="button" role="tab" data-sub="coliving-agree" aria-controls="coliving-agree">Agreements</button><button type="button" role="tab" data-sub="coliving-honest" aria-controls="coliving-honest">An honest look</button><button type="button" role="tab" data-sub="cohousing" aria-controls="cohousing">Cohousing</button><button type="button" role="tab" data-sub="shared" aria-controls="shared">Shared spaces</button></div>
