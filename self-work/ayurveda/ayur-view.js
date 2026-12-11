@@ -199,7 +199,7 @@
       <p class="ay-more"><a href="${FULL}prana-nu-suggestions">Suggestions for daily living</a> · <a href="${FULL}prana-nu-guidelines">Food guidelines for each dosha</a></p>
       ${subPart}
 
-      <p class="note">Every suggestion is chosen from the Ayurveda tables in <a href="flowing-body.html#prana-ayurveda">Flowing Body</a>, by what each item does to vata, pitta and kapha; the notes on types, seasons and lifestyle follow Ayurveda&rsquo;s rule of calming a dosha with its opposites, in our words. This is a starting point for reflection, not medical advice: for anything persistent, see a qualified practitioner or a doctor.</p>
+      <p class="note">Every suggestion is chosen from the Ayurveda tables in Flowing Body, by what each item does to vata, pitta and kapha; the notes on types, seasons and lifestyle follow Ayurveda&rsquo;s rule of calming a dosha with its opposites, in our words. This is a starting point for reflection, not medical advice: for anything persistent, see a qualified practitioner or a doctor.</p>
     </div>`;
     const hs = el.querySelector('.ay-hem');
     if (hs) hs.addEventListener('change', () => { a.hem = hs.value; render(el, a); el.dispatchEvent(new CustomEvent('ayur-hem', {bubbles: true, detail: a.hem})); });

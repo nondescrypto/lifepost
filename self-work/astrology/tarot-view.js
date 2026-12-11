@@ -165,8 +165,7 @@
         <details class="decan-all"><summary>All 36 decans</summary>
           <div class="tbl"><table><thead><tr><th>Sign</th><th>Degrees</th><th>Dates</th><th>Card</th></tr></thead>
             <tbody>${decanRows(k)}</tbody></table></div></details>
-      </section>
-      <p class="note"><a href="symbolism.html#tarot-crowley-major">See the whole Thoth deck</a></p>`;
+      </section>`;
   }
 
   global.TarotView = {renderTarot, lifePath, cardsFor, decanCard, kinOf};

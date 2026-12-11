@@ -188,8 +188,7 @@
       ${descPart}
       ${instPart}
       ${linesPart}
-      ${growthPart}
-      <p class="note"><a href="symbolism.html#type-${n}">Type ${n} in full</a> · <a href="symbolism.html#enneagram-personality">The Enneagram of Personality</a></p></div>`;
+      ${growthPart}</div>`;
   }
 
   global.EnneagramView = {parse, format, render, INSTINCTS};

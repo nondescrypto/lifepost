@@ -424,13 +424,11 @@
     </div>
     <div class="view" id="view-goldendawn" role="tabpanel" hidden>
       <div class="pending"><h3>Golden Dawn: coming soon</h3>
-        <p class="dim">Your chart through the order&rsquo;s correspondences: its signs and planets as cards, letters and paths. It is not built yet.
-          <a href="syntheses.html#golden-dawn">Read about the Golden Dawn &rarr;</a></p></div>
+        <p class="dim">Your chart through the order&rsquo;s correspondences: its signs and planets as cards, letters and paths. It is not built yet.</p></div>
     </div>
     <div class="view" id="view-genekeys" role="tabpanel" hidden>
       <div class="pending"><h3>Gene Keys: coming soon</h3>
-        <p class="dim">Your Hologenetic Profile, read from the same birth data as Human Design. It is not built yet.
-          <a href="syntheses.html#gene-keys">Read about the Gene Keys &rarr;</a></p></div>
+        <p class="dim">Your Hologenetic Profile, read from the same birth data as Human Design. It is not built yet.</p></div>
     </div>
   </section>
 
@@ -448,16 +446,16 @@
 <script src="astrology/vedic.js"></script>
 <script src="astrology/bazi.js"></script>
 <script src="astrology/views.js"></script>
-<script src="astrology/tarot-view.js"></script>
+<script src="astrology/tarot-view.js?v=2"></script>
 <script src="human-design/hd.js?v=2"></script>
 <script src="human-design/hd-view.js"></script>
 <script src="enneagram/types.js?v=2"></script>
 <script src="enneagram/types-deep.js?v=2"></script>
 <link rel="stylesheet" href="enneagram/enneagram-view.css?v=2">
-<script src="enneagram/enneagram-view.js?v=7"></script>
+<script src="enneagram/enneagram-view.js?v=8"></script>
 <link rel="stylesheet" href="ayurveda/ayur-view.css?v=3">
 <script src="ayurveda/ayur-data.js?v=1"></script>
-<script src="ayurveda/ayur-view.js?v=6"></script>
+<script src="ayurveda/ayur-view.js?v=7"></script>
 <script>
 (() => {
   const C = window.AstroChart;
@@ -701,8 +699,7 @@
     }
     const r = window.HumanDesign.compute(state.utc);
     const when = r.design.toLocaleString('en-GB', {day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit', timeZone: 'UTC'});
-    el.innerHTML = `<p class="view-note">Design moment, when the Sun was 88° earlier: ${when} UTC</p><div class="hd-view"></div>
-      <p class="note"><a href="syntheses.html#human-design">Learn the fundamentals of Human Design</a></p>`;
+    el.innerHTML = `<p class="view-note">Design moment, when the Sun was 88° earlier: ${when} UTC</p><div class="hd-view"></div>`;
     window.HumanDesignView.render(el.querySelector('.hd-view'), r);
   }
   function renderBazi(){
