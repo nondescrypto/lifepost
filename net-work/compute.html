@@ -31,12 +31,16 @@
   <section class="fw" id="basics" role="tabpanel">
     <h2 class="part" id="basics-big">The big picture</h2>
     <p class="part-lede">A computer is nothing but switches, billions of them, arranged in clever ways. Every step from a single switch to a working machine can be understood. That is the journey of these tabs.</p>
-    <ul class="jump"><li><a href="#basics-book">The book</a></li><li><a href="#basics-ladder">The ladder</a></li></ul>
-    <h2 class="part" id="basics-book">The book</h2>
+    <div class="subtabs" role="tablist" aria-label="Sections"><button type="button" role="tab" data-sub="basics-book" aria-controls="basics-book">The book</button><button type="button" role="tab" data-sub="basics-ladder" aria-controls="basics-ladder">The ladder</button></div>
+    <div class="subpanel" id="basics-book" role="tabpanel">
+    <h2 class="part">The book</h2>
     <div class="together"><h3>Code, by Charles Petzold</h3>
       <p>Code: The Hidden Language of Computer Hardware and Software (1999, second edition 2022) starts with two children signalling across a street with flashlights, and climbs, one small step at a time, to a working computer. No step needs more than the one before it. These tabs follow the same path in brief. For the full climb, read the book; its companion site lets you play with each circuit.</p></div>
-    <h2 class="part" id="basics-ladder">The ladder</h2>
+    </div>
+    <div class="subpanel" id="basics-ladder" role="tabpanel">
+    <h2 class="part">The ladder</h2>
     <div class="flow"><div class="node"><b>Codes</b>Anything can be said with two signals</div><i></i><div class="node"><b>Switches</b>Electricity can flip a switch</div><i></i><div class="node"><b>Logic</b>Switches together can decide</div><i></i><div class="node"><b>Binary</b>Two signals can count</div><i></i><div class="node"><b>Adding</b>Logic can do arithmetic</div><i></i><div class="node"><b>Memory</b>A loop can remember</div><i></i><div class="node"><b>Processor</b>Numbers can be instructions</div><i></i><div class="node"><b>Software</b>Instructions can build worlds</div></div>
+    </div>
   </section>
 
   <section class="fw" id="foundations" role="tabpanel" hidden>
@@ -175,8 +179,9 @@
     <section class="panel" id="quantum" role="tabpanel" hidden>
       <h2 class="part" id="quantum-big">Quantum</h2>
       <p class="part-lede">Every computer so far is built on bits that are 0 or 1. Quantum computers use the strange rules of atoms and light to work with something richer.</p>
-      <ul class="jump"><li><a href="#quantum-qubit">The qubit</a></li><li><a href="#quantum-try">Measure one</a></li><li><a href="#quantum-good">What it is good for</a></li><li><a href="#quantum-build">Building them</a></li><li><a href="#quantum-crypto">Encryption</a></li><li><a href="#quantum-honest">An honest look</a></li></ul>
-      <h2 class="part" id="quantum-qubit">The qubit</h2>
+      <div class="subtabs" role="tablist" aria-label="Sections"><button type="button" role="tab" data-sub="quantum-qubit" aria-controls="quantum-qubit">The qubit</button><button type="button" role="tab" data-sub="quantum-try" aria-controls="quantum-try">Measure one</button><button type="button" role="tab" data-sub="quantum-good" aria-controls="quantum-good">What it is good for</button><button type="button" role="tab" data-sub="quantum-build" aria-controls="quantum-build">Building them</button><button type="button" role="tab" data-sub="quantum-crypto" aria-controls="quantum-crypto">Encryption</button><button type="button" role="tab" data-sub="quantum-honest" aria-controls="quantum-honest">An honest look</button></div>
+      <div class="subpanel" id="quantum-qubit" role="tabpanel">
+      <h2 class="part">The qubit</h2>
       <div class="cards">
         <section class="section"><h3>Superposition</h3><span class="who">Both, until looked at</span>
           <p>A qubit holds a blend of 0 and 1, each with an amplitude. Measure it and it becomes one or the other, with chances set by the blend.</p></section>
@@ -187,7 +192,9 @@
       </div>
       <div class="together"><h3>Why it scales</h3>
         <p>Describing 300 qubits fully takes more numbers than there are atoms in the observable universe. But you can never read them all out: a measurement gives just 300 bits. The art is in arranging interference so those bits are the answer.</p></div>
-      <h2 class="part" id="quantum-try">Measure one</h2>
+      </div>
+      <div class="subpanel" id="quantum-try" role="tabpanel">
+      <h2 class="part">Measure one</h2>
       <p class="part-lede">Set the blend, then measure a hundred identical qubits. Each answer is random; the pattern is not.</p>
       <div class="calc ai-demo">
         <label>Blend: <b id="q-tv"></b><input type="range" id="q-t" min="0" max="90" step="1" value="45"></label>
@@ -195,7 +202,9 @@
         <button type="button" id="q-go">Measure 100</button>
         <output id="q-out"></output>
       </div>
-      <h2 class="part" id="quantum-good">What it is good for</h2>
+      </div>
+      <div class="subpanel" id="quantum-good" role="tabpanel">
+      <h2 class="part">What it is good for</h2>
       <div class="scroll"><table><thead><tr><th>Task</th><th>Gain</th><th>Note</th></tr></thead><tbody>
         <tr><td>Simulating molecules and materials</td><td>Large</td><td>Richard Feynman&rsquo;s original reason: nature is quantum. Drugs, batteries, fertiliser, catalysts</td></tr>
         <tr><td>Factoring large numbers (Shor, 1994)</td><td>Enormous</td><td>Breaks most of today&rsquo;s public-key encryption</td></tr>
@@ -203,7 +212,9 @@
         <tr><td>Optimisation, machine learning</td><td>Unproven</td><td>Much hope, little evidence yet</td></tr>
         <tr><td>Email, video, games</td><td>None</td><td>It will not replace your laptop</td></tr>
       </tbody></table></div>
-      <h2 class="part" id="quantum-build">Building them</h2>
+      </div>
+      <div class="subpanel" id="quantum-build" role="tabpanel">
+      <h2 class="part">Building them</h2>
       <div class="scroll"><table><thead><tr><th>Approach</th><th>Qubits are</th><th>Who</th></tr></thead><tbody>
         <tr><td>Superconducting</td><td>Tiny circuits cooled near absolute zero</td><td>Google, IBM</td></tr>
         <tr><td>Trapped ions</td><td>Charged atoms held by electric fields</td><td>Quantinuum, IonQ</td></tr>
@@ -213,12 +224,17 @@
       </tbody></table></div>
       <div class="together"><h3>The real enemy: noise</h3>
         <p>Qubits are knocked off course by heat, vibration and stray signals within a fraction of a second. Error correction spreads one reliable &ldquo;logical&rdquo; qubit across many physical ones. In late 2024, Google&rsquo;s Willow chip showed errors falling as its codes grew larger, a key milestone. Useful machines will need thousands of logical qubits, and so very many physical ones.</p></div>
-      <h2 class="part" id="quantum-crypto">Encryption</h2>
+      </div>
+      <div class="subpanel" id="quantum-crypto" role="tabpanel">
+      <h2 class="part">Encryption</h2>
       <div class="together"><h3>Harvest now, decrypt later</h3>
         <p>A large quantum computer could break the encryption that guards most web traffic and messages today. A 2025 estimate put it at under a million noisy qubits running for under a week, far beyond today&rsquo;s machines. But data stolen today could be read then. So in 2024 the US standards body NIST published new &ldquo;post-quantum&rdquo; methods, and Signal and Apple&rsquo;s iMessage have already added them.</p></div>
-      <h2 class="part" id="quantum-honest">An honest look</h2>
+      </div>
+      <div class="subpanel" id="quantum-honest" role="tabpanel">
+      <h2 class="part">An honest look</h2>
       <div class="together"><h3>Real science, much hype</h3>
         <p>Claims of quantum &ldquo;supremacy&rdquo; are usually for contrived tasks, and classical computers have often caught up. No quantum computer has yet done a useful job that ordinary ones could not. The physics is real and progress is fast; timelines from companies selling them deserve doubt.</p></div>
+      </div>
     </section>
   </section>
 

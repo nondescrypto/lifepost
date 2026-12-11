@@ -31,16 +31,20 @@
   <section class="fw" id="basics" role="tabpanel">
     <h2 class="part" id="basics-big">The big picture</h2>
     <p class="part-lede">Ordinary software follows rules a person wrote. Machine learning is different: show it millions of examples, and it finds the rules itself.</p>
-    <ul class="jump"><li><a href="#basics-kinds">Two ways to program</a></li><li><a href="#basics-history">A short history</a></li></ul>
-    <h2 class="part" id="basics-kinds">Two ways to program</h2>
+    <div class="subtabs" role="tablist" aria-label="Sections"><button type="button" role="tab" data-sub="basics-kinds" aria-controls="basics-kinds">Two ways to program</button><button type="button" role="tab" data-sub="basics-history" aria-controls="basics-history">A short history</button></div>
+    <div class="subpanel" id="basics-kinds" role="tabpanel">
+    <h2 class="part">Two ways to program</h2>
     <div class="cards">
       <section class="section"><h3>Write the rules</h3><span class="who">Classic software</span>
         <p>&ldquo;If the email contains these words, it is spam.&rdquo; Clear, checkable, and brittle when the world changes.</p></section>
       <section class="section"><h3>Learn the rules</h3><span class="who">Machine learning</span>
         <p>Show it a million emails marked spam or not. It tunes itself until its guesses match. Flexible, powerful, and hard to see inside.</p></section>
     </div>
-    <h2 class="part" id="basics-history">A short history</h2>
+    </div>
+    <div class="subpanel" id="basics-history" role="tabpanel">
+    <h2 class="part">A short history</h2>
     <div class="flow"><div class="node"><b>1958</b>The perceptron: a single learning &ldquo;neuron&rdquo; in hardware</div><i></i><div class="node"><b>1986</b>Backpropagation shows how to train many layers</div><i></i><div class="node"><b>2012</b>Deep networks on graphics chips leap ahead at recognising images</div><i></i><div class="node"><b>2017</b>The transformer: a design that reads whole passages at once</div><i></i><div class="node"><b>2022 on</b>Chatbots built on large language models reach hundreds of millions of people</div></div>
+    </div>
   </section>
 
   <section class="fw" id="how-it-works" role="tabpanel" hidden>
@@ -70,13 +74,18 @@
     <section class="panel" id="learning" role="tabpanel" hidden>
       <h2 class="part" id="learning-big">Learning</h2>
       <p class="part-lede">A new network starts with random weights and guesses badly. Training nudges every weight, a tiny bit, billions of times, toward better guesses.</p>
-      <ul class="jump"><li><a href="#learning-loop">The loop</a></li><li><a href="#learning-back">Backpropagation</a></li><li><a href="#learning-hill">Walking downhill</a></li></ul>
-      <h2 class="part" id="learning-loop">The loop</h2>
+      <div class="subtabs" role="tablist" aria-label="Sections"><button type="button" role="tab" data-sub="learning-loop" aria-controls="learning-loop">The loop</button><button type="button" role="tab" data-sub="learning-back" aria-controls="learning-back">Backpropagation</button><button type="button" role="tab" data-sub="learning-hill" aria-controls="learning-hill">Walking downhill</button></div>
+      <div class="subpanel" id="learning-loop" role="tabpanel">
+      <h2 class="part">The loop</h2>
       <div class="flow"><div class="node"><b>Guess</b>Run an example through the network</div><i></i><div class="node"><b>Compare</b>Measure how wrong it was: the loss</div><i></i><div class="node"><b>Blame</b>Work backwards to find how much each weight caused the error</div><i></i><div class="node"><b>Nudge</b>Move each weight slightly to shrink the error</div><i></i><div class="node"><b>Repeat</b>Over millions of examples</div></div>
-      <h2 class="part" id="learning-back">Backpropagation</h2>
+      </div>
+      <div class="subpanel" id="learning-back" role="tabpanel">
+      <h2 class="part">Backpropagation</h2>
       <div class="together"><h3>Passing the blame backwards</h3>
         <p>The output is wrong by some amount. Backpropagation uses the chain rule from calculus to share that error back through the layers: this weight pushed the answer too high by this much, that one too low. Each weight learns which way to move. It is one clean idea that makes training deep networks possible.</p></div>
-      <h2 class="part" id="learning-hill">Walking downhill</h2>
+      </div>
+      <div class="subpanel" id="learning-hill" role="tabpanel">
+      <h2 class="part">Walking downhill</h2>
       <div class="cards">
         <section class="section"><h3>The landscape</h3><span class="who">Error</span>
           <p>Picture every possible setting of the weights as a landscape, with height as error.</p></section>
@@ -85,24 +94,31 @@
         <section class="section"><h3>Step size</h3><span class="who">Learning rate</span>
           <p>Too big and you leap over the valley. Too small and you never arrive.</p></section>
       </div>
+      </div>
     </section>
     <section class="panel" id="llm" role="tabpanel" hidden>
       <h2 class="part" id="llm-big">Language models</h2>
       <p class="part-lede">A large language model is a very big network trained on one task: given some text, predict what comes next.</p>
-      <ul class="jump"><li><a href="#llm-how">How it works</a></li><li><a href="#llm-train">How it is trained</a></li><li><a href="#llm-patterns">Patterns, not lookup</a></li></ul>
-      <h2 class="part" id="llm-how">How it works</h2>
+      <div class="subtabs" role="tablist" aria-label="Sections"><button type="button" role="tab" data-sub="llm-how" aria-controls="llm-how">How it works</button><button type="button" role="tab" data-sub="llm-train" aria-controls="llm-train">How it is trained</button><button type="button" role="tab" data-sub="llm-patterns" aria-controls="llm-patterns">Patterns, not lookup</button></div>
+      <div class="subpanel" id="llm-how" role="tabpanel">
+      <h2 class="part">How it works</h2>
       <div class="flow"><div class="node"><b>Tokens</b>Text is cut into pieces: words and parts of words</div><i></i><div class="node"><b>Embeddings</b>Each piece becomes a long list of numbers; similar meanings sit close together</div><i></i><div class="node"><b>Attention</b>Layer after layer, each piece looks at all the others to decide what matters to it</div><i></i><div class="node"><b>Probabilities</b>A score for every possible next token</div><i></i><div class="node"><b>Pick one</b>Add it to the text, and go round again</div></div>
       <div class="together"><h3>Attention</h3>
         <p>In &ldquo;the farmer fed the goats because they were hungry&rdquo;, the word &ldquo;they&rdquo; must look back to &ldquo;goats&rdquo;, not &ldquo;farmer&rdquo;. Attention lets every word weigh every other word. Stacked dozens of times, it captures grammar, facts, style and reasoning patterns. This was the key idea of the 2017 transformer.</p></div>
-      <h2 class="part" id="llm-train">How it is trained</h2>
+      </div>
+      <div class="subpanel" id="llm-train" role="tabpanel">
+      <h2 class="part">How it is trained</h2>
       <div class="scroll"><table><thead><tr><th>Stage</th><th>What happens</th><th>Gives</th></tr></thead><tbody>
         <tr><td>Pretraining</td><td>Predict the next token across trillions of tokens of books, websites and code</td><td>Knowledge of language and the world, but no manners</td></tr>
         <tr><td>Fine-tuning</td><td>Learn from examples of good questions and answers</td><td>An assistant that follows instructions</td></tr>
         <tr><td>Feedback</td><td>People, or other models, rate answers; the model learns to prefer the better ones</td><td>More helpful, more careful</td></tr>
       </tbody></table></div>
-      <h2 class="part" id="llm-patterns">Patterns, not lookup</h2>
+      </div>
+      <div class="subpanel" id="llm-patterns" role="tabpanel">
+      <h2 class="part">Patterns, not lookup</h2>
       <div class="together"><h3>It does not search its memory</h3>
         <p>There is no database of sentences inside. Everything it learned is spread across its weights as patterns: how words follow words, how arguments run, how code fits together. When it writes, it is generating the most fitting continuation of the patterns it has seen, one token at a time. That is why it can write things no one has written, and why it can state falsehoods fluently.</p></div>
+      </div>
     </section>
     <section class="panel" id="next" role="tabpanel" hidden>
       <h2 class="part" id="next-big">The next word</h2>

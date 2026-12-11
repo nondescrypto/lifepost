@@ -64,8 +64,9 @@
   <section class="fw" id="basics" role="tabpanel">
     <h2 class="part" id="basics-big">The big picture</h2>
     <p class="part-lede">Software is a recipe. Proprietary software gives you the cake and keeps the recipe secret. Free and open source software gives you the recipe too, and lets you change it and share it.</p>
-    <ul class="jump"><li><a href="#basics-freedoms">The four freedoms</a></li><li><a href="#basics-history">A short history</a></li><li><a href="#basics-licences">Licences</a></li><li><a href="#basics-everywhere">Already everywhere</a></li></ul>
-    <h2 class="part" id="basics-freedoms">The four freedoms</h2>
+    <div class="subtabs" role="tablist" aria-label="Sections"><button type="button" role="tab" data-sub="basics-freedoms" aria-controls="basics-freedoms">The four freedoms</button><button type="button" role="tab" data-sub="basics-history" aria-controls="basics-history">A short history</button><button type="button" role="tab" data-sub="basics-licences" aria-controls="basics-licences">Licences</button><button type="button" role="tab" data-sub="basics-everywhere" aria-controls="basics-everywhere">Already everywhere</button></div>
+    <div class="subpanel" id="basics-freedoms" role="tabpanel">
+    <h2 class="part">The four freedoms</h2>
     <p class="part-lede">&ldquo;Free&rdquo; as in freedom, not price. As Richard Stallman put it: free speech, not free beer.</p>
     <div class="cards">
       <section class="section"><h3>Run</h3><span class="who">Freedom 0</span>
@@ -77,15 +78,21 @@
       <section class="section"><h3>Improve</h3><span class="who">Freedom 3</span>
         <p>Share your changed versions, so everyone gains.</p></section>
     </div>
-    <h2 class="part" id="basics-history">A short history</h2>
+    </div>
+    <div class="subpanel" id="basics-history" role="tabpanel">
+    <h2 class="part">A short history</h2>
     <div class="flow"><div class="node"><b>1983</b>Richard Stallman starts GNU, a free operating system</div><i></i><div class="node"><b>1991</b>Linus Torvalds releases the Linux kernel</div><i></i><div class="node"><b>1998</b>&ldquo;Open source&rdquo; is coined; Netscape opens its browser&rsquo;s code, later Firefox</div><i></i><div class="node"><b>2008</b>Android, built on Linux, launches</div><i></i><div class="node"><b>Today</b>Open source runs most of the internet</div></div>
-    <h2 class="part" id="basics-licences">Licences</h2>
+    </div>
+    <div class="subpanel" id="basics-licences" role="tabpanel">
+    <h2 class="part">Licences</h2>
     <div class="scroll"><table><thead><tr><th>Kind</th><th>Rule</th><th>Examples</th></tr></thead><tbody>
       <tr><td>Copyleft</td><td>Share alike: changed versions must stay free</td><td>GPL (Linux, WordPress), AGPL (for web services)</td></tr>
       <tr><td>Permissive</td><td>Do almost anything, keep the credit</td><td>MIT, BSD, Apache</td></tr>
       <tr><td>For content</td><td>The same idea for words, images, music</td><td>Creative Commons, used by Wikipedia</td></tr>
     </tbody></table></div>
-    <h2 class="part" id="basics-everywhere">Already everywhere</h2>
+    </div>
+    <div class="subpanel" id="basics-everywhere" role="tabpanel">
+    <h2 class="part">Already everywhere</h2>
     <div class="cards">
       <section class="section"><h3>All 500</h3><span class="who">Supercomputers</span>
         <p>Every one of the world&rsquo;s 500 fastest computers has run Linux since 2017.</p></section>
@@ -93,6 +100,7 @@
         <p>Of commercial programs audited in 2024 contained open source code.</p></section>
       <section class="section"><h3>$8.8 trillion</h3><span class="who">Its value</span>
         <p>What firms would have to spend to rewrite the open source they use, by a 2024 Harvard estimate.</p></section>
+    </div>
     </div>
   </section>
 
@@ -104,8 +112,9 @@
     <section class="panel" id="why" role="tabpanel">
       <h2 class="part" id="why-big">Why open</h2>
       <p class="part-lede">Open code is secure, transparent and collaborative by design, because anyone can check it, and no one can hide in it.</p>
-      <ul class="jump"><li><a href="#why-flaw">How flaws are found</a></li><li><a href="#why-four">Four reasons</a></li></ul>
-      <h2 class="part" id="why-flaw">How flaws are found</h2>
+      <div class="subtabs" role="tablist" aria-label="Sections"><button type="button" role="tab" data-sub="why-flaw" aria-controls="why-flaw">How flaws are found</button><button type="button" role="tab" data-sub="why-four" aria-controls="why-four">Four reasons</button></div>
+      <div class="subpanel" id="why-flaw" role="tabpanel">
+      <h2 class="part">How flaws are found</h2>
       <figure class="cell">
         <svg viewBox="0 0 640 400" role="img" aria-label="Closed code: hidden, checked only by the company, flaws found by the company or attackers, fixed when the company chooses, so you must trust. Open code: public, anyone can check, flaws found by many, anyone can fix, so you can verify.">
           <defs><marker id="fo-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:#b9b4a8"/></marker></defs>
@@ -141,7 +150,9 @@
         </svg>
         <figcaption>&ldquo;Given enough eyeballs, all bugs are shallow.&rdquo; Eric Raymond, after Linus Torvalds</figcaption>
       </figure>
-      <h2 class="part" id="why-four">Four reasons</h2>
+      </div>
+      <div class="subpanel" id="why-four" role="tabpanel">
+      <h2 class="part">Four reasons</h2>
       <div class="cards">
         <section class="section"><h3>Secure</h3><span class="who">No hiding</span>
           <p>Good security never depends on secrecy of the design, a rule cryptographers have held since 1883. Open code can be audited, and backdoors are hard to hide.</p></section>
@@ -151,6 +162,7 @@
           <p>Thousands of people and companies improve the same code, and everyone gets the improvements.</p></section>
         <section class="section"><h3>Lasting</h3><span class="who">No lock-in</span>
           <p>If a company drops it or turns hostile, the community can fork it and carry on. Your files stay readable.</p></section>
+      </div>
       </div>
     </section>
     <section class="panel" id="honest" role="tabpanel" hidden>
@@ -199,9 +211,10 @@
     <section class="panel" id="big-tech" role="tabpanel" hidden>
       <h2 class="part" id="bt-big">Leaving Big Tech</h2>
       <p class="part-lede">Google, Microsoft and Apple each offer a whole world, joined together so that leaving one part pulls on the rest. Here is what can replace each part, one piece at a time.</p>
-      <ul class="jump"><li><a href="#bt-google">Google</a></li><li><a href="#bt-microsoft">Microsoft</a></li><li><a href="#bt-apple">Apple</a></li><li><a href="#bt-others">Meta, Amazon and others</a></li><li><a href="#bt-move">Moving out</a></li><li><a href="#bt-honest">An honest look</a></li></ul>
       <p class="bt-key"><span><i class="k k-o">open</i> Open source</span><span><i class="k k-s">self-host</i> You can run it yourself</span><span><i class="k k-h">hosted</i> A service run by a company or group</span><span><i class="k k-c">closed</i> Closed source, but private by design</span><span><i class="k k-p">paid</i> Costs money, often with a free tier</span></p>
-      <h2 class="part" id="bt-google">Google</h2>
+      <div class="subtabs" role="tablist" aria-label="Sections"><button type="button" role="tab" data-sub="bt-google" aria-controls="bt-google">Google</button><button type="button" role="tab" data-sub="bt-microsoft" aria-controls="bt-microsoft">Microsoft</button><button type="button" role="tab" data-sub="bt-apple" aria-controls="bt-apple">Apple</button><button type="button" role="tab" data-sub="bt-others" aria-controls="bt-others">Meta, Amazon and others</button><button type="button" role="tab" data-sub="bt-move" aria-controls="bt-move">Moving out</button><button type="button" role="tab" data-sub="bt-honest" aria-controls="bt-honest">An honest look</button></div>
+      <div class="subpanel" id="bt-google" role="tabpanel">
+      <h2 class="part">Google</h2>
       <p class="part-lede">Search, mail, files, maps and the phone itself. The most to move, and the most to gain.</p>
       <div class="scroll"><table class="bt"><thead><tr><th>Theirs</th><th>Instead</th><th>Note</th></tr></thead><tbody>
         <tr><td>Search</td><td class="alts">SearXNG <i class="k k-o" title="Open source">open</i> <i class="k k-s" title="You can run it yourself">self-host</i><br>DuckDuckGo <i class="k k-c" title="Closed source, but private by design">closed</i> <i class="k k-h" title="A service run by a company or group">hosted</i><br>Brave Search <i class="k k-c" title="Closed source, but private by design">closed</i> <i class="k k-h" title="A service run by a company or group">hosted</i><br>Mojeek <i class="k k-c" title="Closed source, but private by design">closed</i> <i class="k k-h" title="A service run by a company or group">hosted</i><br>Kagi <i class="k k-c" title="Closed source, but private by design">closed</i> <i class="k k-h" title="A service run by a company or group">hosted</i> <i class="k k-p" title="Costs money, often with a free tier">paid</i></td><td>Kagi and Mojeek are among the few with their own index; SearXNG gathers results from many engines</td></tr>
@@ -225,7 +238,9 @@
         <tr><td>Public DNS (8.8.8.8)</td><td class="alts">Quad9 <i class="k k-h" title="A service run by a company or group">hosted</i><br>Pi-hole, AdGuard Home <i class="k k-o" title="Open source">open</i> <i class="k k-s" title="You can run it yourself">self-host</i></td><td>Quad9 is a Swiss non-profit; Pi-hole also blocks ads for the whole house</td></tr>
         <tr><td>Nest, Google Home</td><td class="alts">Home Assistant <i class="k k-o" title="Open source">open</i> <i class="k k-s" title="You can run it yourself">self-host</i></td><td>Runs at home, works when the internet is down</td></tr>
       </tbody></table></div>
-      <h2 class="part" id="bt-microsoft">Microsoft</h2>
+      </div>
+      <div class="subpanel" id="bt-microsoft" role="tabpanel">
+      <h2 class="part">Microsoft</h2>
       <p class="part-lede">The desktop and the office. The work tools are the hard part, since others send you their files.</p>
       <div class="scroll"><table class="bt"><thead><tr><th>Theirs</th><th>Instead</th><th>Note</th></tr></thead><tbody>
         <tr><td>Windows</td><td class="alts">Linux Mint, Fedora, Ubuntu <i class="k k-o" title="Open source">open</i></td><td>See <a href="#linux">Linux</a></td></tr>
@@ -247,7 +262,9 @@
         <tr><td>Authenticator</td><td class="alts">Aegis <i class="k k-o" title="Open source">open</i><br>Ente Auth <i class="k k-o" title="Open source">open</i></td><td></td></tr>
         <tr><td>Xbox, Windows gaming</td><td class="alts">Steam on Linux <i class="k k-c" title="Closed source, but private by design">closed</i><br>Bazzite <i class="k k-o" title="Open source">open</i></td><td>Steam is closed, but its Proton layer runs most Windows games on Linux</td></tr>
       </tbody></table></div>
-      <h2 class="part" id="bt-apple">Apple</h2>
+      </div>
+      <div class="subpanel" id="bt-apple" role="tabpanel">
+      <h2 class="part">Apple</h2>
       <p class="part-lede">Private by Apple&rsquo;s own standard, but closed, and built to keep you inside. The hardware is the biggest step.</p>
       <div class="scroll"><table class="bt"><thead><tr><th>Theirs</th><th>Instead</th><th>Note</th></tr></thead><tbody>
         <tr><td>macOS</td><td class="alts">Linux <i class="k k-o" title="Open source">open</i><br>Asahi Linux <i class="k k-o" title="Open source">open</i></td><td>Asahi runs on M1 and M2 Macs; older Intel Macs take any distribution</td></tr>
@@ -269,7 +286,9 @@
         <tr><td>App Store</td><td class="alts">AltStore PAL <i class="k k-o" title="Open source">open</i> <i class="k k-h" title="A service run by a company or group">hosted</i></td><td>Only in the EU, under the Digital Markets Act</td></tr>
         <tr><td>Find My</td><td class="alts"></td><td>No open match with Apple&rsquo;s reach. GrapheneOS and others can locate a phone through your own setup</td></tr>
       </tbody></table></div>
-      <h2 class="part" id="bt-others">Meta, Amazon and others</h2>
+      </div>
+      <div class="subpanel" id="bt-others" role="tabpanel">
+      <h2 class="part">Meta, Amazon and others</h2>
       <p class="part-lede">Social media, shopping and the cloud behind much of the web.</p>
       <div class="scroll"><table class="bt"><thead><tr><th>Theirs</th><th>Instead</th><th>Note</th></tr></thead><tbody>
         <tr><td>WhatsApp, Messenger</td><td class="alts">Signal <i class="k k-o" title="Open source">open</i> <i class="k k-h" title="A service run by a company or group">hosted</i></td><td>Meta</td></tr>
@@ -281,7 +300,9 @@
         <tr><td>Prime Video, Netflix</td><td class="alts">Jellyfin <i class="k k-o" title="Open source">open</i> <i class="k k-s" title="You can run it yourself">self-host</i></td><td>For films you own</td></tr>
         <tr><td>AWS</td><td class="alts">Small hosts, or your own machine <i class="k k-s" title="You can run it yourself">self-host</i></td><td>Amazon. A village server can hold what a small group needs</td></tr>
       </tbody></table></div>
-      <h2 class="part" id="bt-move">Moving out</h2>
+      </div>
+      <div class="subpanel" id="bt-move" role="tabpanel">
+      <h2 class="part">Moving out</h2>
       <div class="flow"><div class="node"><b>Export</b>Download a copy of everything first</div><i></i><div class="node"><b>One at a time</b>Start with the browser and passwords, then mail, then files</div><i></i><div class="node"><b>Overlap</b>Keep the old account a few months, forwarding mail</div><i></i><div class="node"><b>Tell people</b>Share your new address and how to reach you</div><i></i><div class="node"><b>Close</b>Delete what is left once nothing arrives</div></div>
       <div class="cards">
         <section class="section"><h3>Google Takeout</h3><span class="who">Google</span>
@@ -291,7 +312,9 @@
         <section class="section"><h3>Privacy dashboard</h3><span class="who">Microsoft</span>
           <p>Download your data; OneDrive and Outlook export on their own. <a href="https://account.microsoft.com/privacy" target="_blank" rel="noopener">account.microsoft.com/privacy</a></p></section>
       </div>
-      <h2 class="part" id="bt-honest">An honest look</h2>
+      </div>
+      <div class="subpanel" id="bt-honest" role="tabpanel">
+      <h2 class="part">An honest look</h2>
       <div class="cards">
         <section class="section"><h3>People, not apps</h3><span class="who">The network</span>
           <p>A messenger is only as good as who is on it. The hardest move is often your family group chat.</p></section>
@@ -302,12 +325,14 @@
         <section class="section"><h3>Pay for it</h3><span class="who">What keeps it alive</span>
           <p>&ldquo;Free&rdquo; services are paid for with your attention. Paying or giving to open projects is how they last.</p></section>
       </div>
+      </div>
     </section>
     <section class="panel" id="linux" role="tabpanel" hidden>
       <h2 class="part" id="linux-big">Linux</h2>
       <p class="part-lede">A free operating system for computers, made by thousands of people and companies. It comes in many versions, called distributions.</p>
-      <ul class="jump"><li><a href="#linux-choose">Choosing</a></li><li><a href="#linux-start">Starting</a></li></ul>
-      <h2 class="part" id="linux-choose">Choosing</h2>
+      <div class="subtabs" role="tablist" aria-label="Sections"><button type="button" role="tab" data-sub="linux-choose" aria-controls="linux-choose">Choosing</button><button type="button" role="tab" data-sub="linux-start" aria-controls="linux-start">Starting</button></div>
+      <div class="subpanel" id="linux-choose" role="tabpanel">
+      <h2 class="part">Choosing</h2>
       <div class="scroll"><table><thead><tr><th>Distribution</th><th>For</th><th>Note</th></tr></thead><tbody>
         <tr><td>Linux Mint</td><td>Coming from Windows</td><td>Familiar, calm, stable</td></tr>
         <tr><td>Fedora</td><td>A modern, clean desktop</td><td>New features, well tested</td></tr>
@@ -315,16 +340,20 @@
         <tr><td>Debian</td><td>Stability, servers, old machines</td><td>Community-run since 1993</td></tr>
         <tr><td>Pop!_OS, Bazzite</td><td>Games and graphics</td><td>Valve&rsquo;s Steam Deck runs Linux too</td></tr>
       </tbody></table></div>
-      <h2 class="part" id="linux-start">Starting</h2>
+      </div>
+      <div class="subpanel" id="linux-start" role="tabpanel">
+      <h2 class="part">Starting</h2>
       <div class="flow"><div class="node"><b>Try</b>Run it from a USB stick, changing nothing</div><i></i><div class="node"><b>Switch apps first</b>Firefox, LibreOffice, Thunderbird on your current system</div><i></i><div class="node"><b>Back up</b>Then install, alongside or instead</div><i></i><div class="node"><b>Ask</b>Forums are full of people glad to help</div></div>
       <div class="together"><h3>Old machines, new life</h3>
         <p>Linux runs well on computers too old for the latest Windows or macOS. A light distribution keeps a ten-year-old laptop useful, and out of the landfill.</p></div>
+      </div>
     </section>
     <section class="panel" id="phones" role="tabpanel" hidden>
       <h2 class="part" id="phones-big">Phones</h2>
       <p class="part-lede">The most personal computer you own, and the least open. Android&rsquo;s core is open source; most phones then add closed apps and services on top.</p>
-      <ul class="jump"><li><a href="#phones-graphene">GrapheneOS</a></li><li><a href="#phones-other">Other options</a></li><li><a href="#phones-honest">An honest look</a></li></ul>
-      <h2 class="part" id="phones-graphene">GrapheneOS</h2>
+      <div class="subtabs" role="tablist" aria-label="Sections"><button type="button" role="tab" data-sub="phones-graphene" aria-controls="phones-graphene">GrapheneOS</button><button type="button" role="tab" data-sub="phones-other" aria-controls="phones-other">Other options</button><button type="button" role="tab" data-sub="phones-honest" aria-controls="phones-honest">An honest look</button></div>
+      <div class="subpanel" id="phones-graphene" role="tabpanel">
+      <h2 class="part">GrapheneOS</h2>
       <p class="part-lede">A non-profit, open source version of Android built for privacy and security.</p>
       <div class="cards">
         <section class="section"><h3>No Google by default</h3><span class="who">Your choice</span>
@@ -334,16 +363,21 @@
         <section class="section"><h3>Hardened</h3><span class="who">Below the surface</span>
           <p>Stronger memory protection, exploit defences, and automatic reboots that lock data back up.</p></section>
       </div>
-      <h2 class="part" id="phones-other">Other options</h2>
+      </div>
+      <div class="subpanel" id="phones-other" role="tabpanel">
+      <h2 class="part">Other options</h2>
       <div class="scroll"><table><thead><tr><th>Option</th><th>What</th><th>Note</th></tr></thead><tbody>
         <tr><td>LineageOS</td><td>Community Android</td><td>Runs on many more phones, less hardened</td></tr>
         <tr><td>/e/OS</td><td>Android without Google</td><td>Sold ready on phones</td></tr>
         <tr><td>Fairphone</td><td>A repairable phone</td><td>Parts you can swap yourself</td></tr>
         <tr><td>F-Droid</td><td>An app store of only open source apps</td><td>Works on any Android</td></tr>
       </tbody></table></div>
-      <h2 class="part" id="phones-honest">An honest look</h2>
+      </div>
+      <div class="subpanel" id="phones-honest" role="tabpanel">
+      <h2 class="part">An honest look</h2>
       <div class="together"><h3>Trade-offs</h3>
         <p>GrapheneOS supports only phones that meet its security needs, which today means recent Google Pixels. Some banking and payment apps refuse to run on anything but stock Android. Installing is simple with its web installer, but it is a change of habits. On iPhone there is no open option.</p></div>
+      </div>
     </section>
     <section class="panel" id="apps" role="tabpanel" hidden>
       <h2 class="part" id="apps-big">Everyday apps</h2>

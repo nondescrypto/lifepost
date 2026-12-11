@@ -31,19 +31,25 @@
   <section class="fw" id="basics" role="tabpanel">
     <h2 class="part" id="basics-big">The big picture</h2>
     <p class="part-lede">Every bank account, land registry and shop till is a database: a record someone keeps. The question blockchain answers is: what if there is no keeper everyone trusts?</p>
-    <ul class="jump"><li><a href="#basics-keeper">The keeper</a></li><li><a href="#basics-double">Spending twice</a></li><li><a href="#basics-what">What a blockchain is</a></li></ul>
-    <h2 class="part" id="basics-keeper">The keeper</h2>
+    <div class="subtabs" role="tablist" aria-label="Sections"><button type="button" role="tab" data-sub="basics-keeper" aria-controls="basics-keeper">The keeper</button><button type="button" role="tab" data-sub="basics-double" aria-controls="basics-double">Spending twice</button><button type="button" role="tab" data-sub="basics-what" aria-controls="basics-what">What a blockchain is</button></div>
+    <div class="subpanel" id="basics-keeper" role="tabpanel">
+    <h2 class="part">The keeper</h2>
     <div class="cards">
       <section class="section"><h3>One keeper</h3><span class="who">Ordinary database</span>
         <p>A bank keeps the ledger. Fast and cheap, but the bank can freeze, censor, err or fail, and you must trust it.</p></section>
       <section class="section"><h3>Many copies</h3><span class="who">The problem</span>
         <p>Give everyone a copy and no one is in charge. But then whose copy is right when they differ, and what stops someone lying?</p></section>
     </div>
-    <h2 class="part" id="basics-double">Spending twice</h2>
+    </div>
+    <div class="subpanel" id="basics-double" role="tabpanel">
+    <h2 class="part">Spending twice</h2>
     <div class="together"><h3>Digital money&rsquo;s old problem</h3>
       <p>A digital coin is just data, and data copies. Without a keeper, what stops me sending the same coin to two people at once? Everyone must agree which payment came first. In 2008, the pseudonymous Satoshi Nakamoto published Bitcoin, the first practical answer without a central keeper.</p></div>
-    <h2 class="part" id="basics-what">What a blockchain is</h2>
+    </div>
+    <div class="subpanel" id="basics-what" role="tabpanel">
+    <h2 class="part">What a blockchain is</h2>
     <div class="flow"><div class="node"><b>Records</b>Payments or other entries are gathered into a block</div><i></i><div class="node"><b>Sealed</b>Each block carries a fingerprint (hash) of the one before</div><i></i><div class="node"><b>Shared</b>Thousands of computers keep full copies</div><i></i><div class="node"><b>Agreed</b>A set of rules decides which new block everyone accepts</div></div>
+    </div>
   </section>
 
   <section class="fw" id="how-it-works" role="tabpanel" hidden>
@@ -74,11 +80,14 @@
     <section class="panel" id="generals" role="tabpanel" hidden>
       <h2 class="part" id="generals-big">The Byzantine generals</h2>
       <p class="part-lede">A puzzle from 1982, by Leslie Lamport, Robert Shostak and Marshall Pease, about agreeing when some of those you hear from may lie.</p>
-      <ul class="jump"><li><a href="#generals-story">The story</a></li><li><a href="#generals-picture">In pictures</a></li><li><a href="#generals-computers">For computers</a></li></ul>
-      <h2 class="part" id="generals-story">The story</h2>
+      <div class="subtabs" role="tablist" aria-label="Sections"><button type="button" role="tab" data-sub="generals-story" aria-controls="generals-story">The story</button><button type="button" role="tab" data-sub="generals-picture" aria-controls="generals-picture">In pictures</button><button type="button" role="tab" data-sub="generals-computers" aria-controls="generals-computers">For computers</button></div>
+      <div class="subpanel" id="generals-story" role="tabpanel">
+      <h2 class="part">The story</h2>
       <div class="together"><h3>Attack or retreat?</h3>
         <p>Several divisions of an army surround a city. They win only if they all attack together; a half attack is a disaster. They can talk only by messenger. And some generals are traitors, who will send different orders to different people to split the army. How can the loyal generals be sure to agree?</p></div>
-      <h2 class="part" id="generals-picture">In pictures</h2>
+      </div>
+      <div class="subpanel" id="generals-picture" role="tabpanel">
+      <h2 class="part">In pictures</h2>
       <figure class="cell">
         <svg viewBox="0 0 640 330" role="img" aria-label="Left: three generals with a traitorous commander who tells one lieutenant attack and the other retreat; they cannot tell who lied. Right: four generals with one traitorous lieutenant; the two loyal lieutenants each hear attack twice and retreat once, so the majority is attack and they agree.">
           <defs>
@@ -115,7 +124,9 @@
         </svg>
         <figcaption>With messages that can be forged, agreement needs more than three times as many generals as traitors: four to survive one, seven to survive two.</figcaption>
       </figure>
-      <h2 class="part" id="generals-computers">For computers</h2>
+      </div>
+      <div class="subpanel" id="generals-computers" role="tabpanel">
+      <h2 class="part">For computers</h2>
       <div class="cards">
         <section class="section"><h3>Generals are computers</h3><span class="who">The same problem</span>
           <p>Aircraft controls, databases spread across the world, and payment networks all need parts to agree even when some fail or misbehave.</p></section>
@@ -124,14 +135,18 @@
         <section class="section"><h3>Bitcoin&rsquo;s answer</h3><span class="who">Make votes cost</span>
           <p>A vote is not a person but proof of work done. Faking votes means paying for real computing. See <a href="#consensus">Consensus</a>.</p></section>
       </div>
+      </div>
     </section>
     <section class="panel" id="consensus" role="tabpanel" hidden>
       <h2 class="part" id="consensus-big">Consensus</h2>
       <p class="part-lede">How thousands of strangers agree on one history.</p>
-      <ul class="jump"><li><a href="#consensus-work">Proof of work</a></li><li><a href="#consensus-fork">Forks</a></li><li><a href="#consensus-stake">Proof of stake</a></li></ul>
-      <h2 class="part" id="consensus-work">Proof of work</h2>
+      <div class="subtabs" role="tablist" aria-label="Sections"><button type="button" role="tab" data-sub="consensus-work" aria-controls="consensus-work">Proof of work</button><button type="button" role="tab" data-sub="consensus-fork" aria-controls="consensus-fork">Forks</button><button type="button" role="tab" data-sub="consensus-stake" aria-controls="consensus-stake">Proof of stake</button></div>
+      <div class="subpanel" id="consensus-work" role="tabpanel">
+      <h2 class="part">Proof of work</h2>
       <div class="flow"><div class="node"><b>Gather</b>Miners collect waiting payments into a block</div><i></i><div class="node"><b>Search</b>They try number after number until the block&rsquo;s hash starts with enough zeros</div><i></i><div class="node"><b>Announce</b>The first to find one shares it; anyone can check it in an instant</div><i></i><div class="node"><b>Reward</b>The winner earns new coins and fees</div><i></i><div class="node"><b>Build on</b>Everyone starts on the next block</div></div>
-      <h2 class="part" id="consensus-fork">Forks</h2>
+      </div>
+      <div class="subpanel" id="consensus-fork" role="tabpanel">
+      <h2 class="part">Forks</h2>
       <figure class="cell">
         <svg viewBox="0 0 640 220" role="img" aria-label="A chain of blocks splits in two. One branch keeps growing and is accepted; the shorter branch is abandoned.">
           <line x1="80" y1="110" x2="110" y2="110"/><line x1="170" y1="110" x2="200" y2="110"/>
@@ -148,13 +163,16 @@
       </figure>
       <div class="together"><h3>The 51% rule</h3>
         <p>To rewrite history, a cheat must redo the work of every block since, faster than everyone else combined: more than half the network&rsquo;s computing power. On a big network that costs billions. On a small one it has been done.</p></div>
-      <h2 class="part" id="consensus-stake">Proof of stake</h2>
+      </div>
+      <div class="subpanel" id="consensus-stake" role="tabpanel">
+      <h2 class="part">Proof of stake</h2>
       <div class="scroll"><table><thead><tr><th></th><th>Proof of work</th><th>Proof of stake</th></tr></thead><tbody>
         <tr><td>A vote is</td><td>Computing power</td><td>Coins locked up as a bond</td></tr>
         <tr><td>Cheating costs</td><td>Electricity and machines</td><td>Your bond, taken away (&ldquo;slashed&rdquo;)</td></tr>
         <tr><td>Energy</td><td>Very high: Bitcoin uses as much as a mid-sized country</td><td>Tiny: Ethereum cut its use by about 99.95% when it switched in 2022</td></tr>
         <tr><td>Worry</td><td>Waste, mining pools</td><td>Those with most coins have most say</td></tr>
       </tbody></table></div>
+      </div>
     </section>
     <section class="panel" id="chain" role="tabpanel" hidden>
       <h2 class="part" id="chain-big">Try a chain</h2>

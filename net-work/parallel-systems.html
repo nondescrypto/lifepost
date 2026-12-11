@@ -45,8 +45,9 @@
   <section class="fw" id="basics" role="tabpanel">
     <h2 class="part" id="basics-big">The big picture</h2>
     <p class="part-lede">A single village can feed and house itself. A network of villages can share seed, skills, tools, trade, care and ideas, and stand together. Build the new alongside the old, until the old is no longer needed.</p>
-    <ul class="jump"><li><a href="#basics-circle">The oceanic circle</a></li><li><a href="#basics-shapes">Shapes of a network</a></li><li><a href="#basics-shares">What a network shares</a></li></ul>
-    <h2 class="part" id="basics-circle">The oceanic circle</h2>
+    <div class="subtabs" role="tablist" aria-label="Sections"><button type="button" role="tab" data-sub="basics-circle" aria-controls="basics-circle">The oceanic circle</button><button type="button" role="tab" data-sub="basics-shapes" aria-controls="basics-shapes">Shapes of a network</button><button type="button" role="tab" data-sub="basics-shares" aria-controls="basics-shares">What a network shares</button></div>
+    <div class="subpanel" id="basics-circle" role="tabpanel">
+    <h2 class="part">The oceanic circle</h2>
     <figure class="cell">
       <svg viewBox="0 0 640 300" role="img" aria-label="A pyramid, with power flowing down from the top, beside concentric circles with the individual at the centre and the village, villages and world around it">
         <polygon class="tri" points="160,30 50,240 270,240"/>
@@ -71,7 +72,9 @@
     </figure>
     <div class="together"><h3>Inside out</h3>
       <p>Gandhi pictured independent India as self-governing villages, each able to meet its own needs, joined in ever-widening circles that support rather than command. It is the same shape this site is built on: from the self, to home and land, to the world.</p></div>
-    <h2 class="part" id="basics-shapes">Shapes of a network</h2>
+    </div>
+    <div class="subpanel" id="basics-shapes" role="tabpanel">
+    <h2 class="part">Shapes of a network</h2>
     <figure class="cell">
       <svg viewBox="0 0 640 260" role="img" aria-label="Three networks: centralised with one hub, decentralised with a few hubs, distributed with no centre">
         <g>
@@ -105,7 +108,9 @@
       </svg>
       <figcaption>After Paul Baran&rsquo;s 1964 drawings. A distributed network keeps working when any one part is lost.</figcaption>
     </figure>
-    <h2 class="part" id="basics-shares">What a network shares</h2>
+    </div>
+    <div class="subpanel" id="basics-shares" role="tabpanel">
+    <h2 class="part">What a network shares</h2>
     <div class="cards">
       <section class="section"><h3>Seed and knowledge</h3><span class="who">Learning</span>
         <p>Seed banks, skill exchanges, visiting teachers, shared courses.</p></section>
@@ -115,6 +120,7 @@
         <p>Volunteers, young people, elders and specialists moving between places.</p></section>
       <section class="section"><h3>Voice and defence</h3><span class="who">Together</span>
         <p>Legal help, land rights, a shared voice to government, aid after disasters.</p></section>
+    </div>
     </div>
   </section>
 
@@ -146,11 +152,14 @@
     <section class="panel" id="india" role="tabpanel">
       <h2 class="part" id="india-big">India</h2>
       <p class="part-lede">India has perhaps the richest web of village alternatives in the world, rooted in Gandhi&rsquo;s idea of swaraj, self-rule.</p>
-      <ul class="jump"><li><a href="#india-sangam">Vikalp Sangam</a></li><li><a href="#india-villages">Villages</a></li><li><a href="#india-networks">Networks</a></li></ul>
-      <h2 class="part" id="india-sangam">Vikalp Sangam</h2>
+      <div class="subtabs" role="tablist" aria-label="Sections"><button type="button" role="tab" data-sub="india-sangam" aria-controls="india-sangam">Vikalp Sangam</button><button type="button" role="tab" data-sub="india-villages" aria-controls="india-villages">Villages</button><button type="button" role="tab" data-sub="india-networks" aria-controls="india-networks">Networks</button></div>
+      <div class="subpanel" id="india-sangam" role="tabpanel">
+      <h2 class="part">Vikalp Sangam</h2>
       <div class="together"><h3>The alternatives confluence</h3>
         <p>Since 2014, gatherings across India have brought together farmers, weavers, adivasi (indigenous) communities, schools, cooperatives and activists working on alternatives. Its website documents hundreds of them. The process grew a shared framework, eco-swaraj or radical ecological democracy, built on five spheres: ecological wisdom, social wellbeing and justice, direct democracy, economic democracy, and cultural and knowledge diversity.</p></div>
-      <h2 class="part" id="india-villages">Villages</h2>
+      </div>
+      <div class="subpanel" id="india-villages" role="tabpanel">
+      <h2 class="part">Villages</h2>
       <div class="cards">
         <section class="section"><h3>Mendha-Lekha</h3><span class="who">Maharashtra</span>
           <p>A Gond adivasi village whose saying is &ldquo;we are the government in our village&rdquo;. Decisions by consensus of all adults; among the first to win legal rights over its forest, in 2009.</p></section>
@@ -163,7 +172,9 @@
         <section class="section"><h3>Auroville and its bioregion</h3><span class="who">Tamil Nadu</span>
           <p>A township working with the villages around it on forests, water, schools and livelihoods.</p></section>
       </div>
-      <h2 class="part" id="india-networks">Networks</h2>
+      </div>
+      <div class="subpanel" id="india-networks" role="tabpanel">
+      <h2 class="part">Networks</h2>
       <div class="scroll"><table><thead><tr><th>Network</th><th>What it joins</th></tr></thead><tbody>
         <tr><td>Vikalp Sangam</td><td>Alternatives of every kind, nationwide</td></tr>
         <tr><td>Navdanya</td><td>Community seed banks and organic farmers</td></tr>
@@ -171,6 +182,7 @@
         <tr><td>Global Ecovillage Network</td><td>Indian ecovillages and traditional villages becoming ecovillages</td></tr>
         <tr><td>Gram sabhas</td><td>By law, every village assembly has a say over its own development and, in tribal areas, its forests</td></tr>
       </tbody></table></div>
+      </div>
     </section>
     <section class="panel" id="world" role="tabpanel" hidden>
       <h2 class="part" id="world-big">Around the world</h2>
@@ -209,11 +221,14 @@
     <section class="panel" id="logos" role="tabpanel" hidden>
       <h2 class="part" id="logos-big">Logos</h2>
       <p class="part-lede">An open source movement building privacy-first tools for what it calls parallel societies: communities that govern themselves, online and on the ground.</p>
-      <ul class="jump"><li><a href="#logos-stack">The stack</a></li><li><a href="#logos-ideas">The ideas</a></li><li><a href="#logos-honest">An honest look</a></li></ul>
-      <h2 class="part" id="logos-stack">The stack</h2>
+      <div class="subtabs" role="tablist" aria-label="Sections"><button type="button" role="tab" data-sub="logos-stack" aria-controls="logos-stack">The stack</button><button type="button" role="tab" data-sub="logos-ideas" aria-controls="logos-ideas">The ideas</button><button type="button" role="tab" data-sub="logos-honest" aria-controls="logos-honest">An honest look</button></div>
+      <div class="subpanel" id="logos-stack" role="tabpanel">
+      <h2 class="part">The stack</h2>
       <p class="part-lede">Co-founded by Jarrad Hope, who also co-founded the private messenger Status. Three layers, all open source.</p>
       <div class="flow"><div class="node"><b>Waku</b>Private, peer-to-peer messaging: talk without a server reading it</div><i></i><div class="node"><b>Codex</b>Decentralised storage: keep records where no one can delete them</div><i></i><div class="node"><b>Nomos</b>A privacy-preserving blockchain: coordinate, decide and hold shared value</div></div>
-      <h2 class="part" id="logos-ideas">The ideas</h2>
+      </div>
+      <div class="subpanel" id="logos-ideas" role="tabpanel">
+      <h2 class="part">The ideas</h2>
       <div class="cards">
         <section class="section"><h3>Farewell to Westphalia</h3><span class="who">2025 book</span>
           <p>By Hope and the philosopher Peter Ludlow, free under Creative Commons. It argues the nation-state is outdated, and imagines &ldquo;cyberstates&rdquo;: online communities taking on some jobs of states.</p></section>
@@ -222,15 +237,19 @@
         <section class="section"><h3>Privacy as a right</h3><span class="who">Values</span>
           <p>Censorship resistance and private communication as the base any free community needs.</p></section>
       </div>
-      <h2 class="part" id="logos-honest">An honest look</h2>
+      </div>
+      <div class="subpanel" id="logos-honest" role="tabpanel">
+      <h2 class="part">An honest look</h2>
       <div class="together"><h3>Promising, early, and worth watching closely</h3>
         <p>Logos stresses open source, privacy and building from the ground up, which sets it apart from founder-led projects. But it also uses the language of network states, and much of what is known about its technology comes from its own updates. The test is the same as for any community: who decides, who can leave, and who is accountable. Watch what is built and how it is governed, more than what is announced.</p></div>
+      </div>
     </section>
     <section class="panel" id="states" role="tabpanel" hidden>
       <h2 class="part" id="states-big">Network states</h2>
       <p class="part-lede">Balaji Srinivasan&rsquo;s 2022 idea: an aligned online community that crowdfunds land around the world and seeks recognition as a state. Some questions it raises are good ones. The answers so far raise concerns.</p>
-      <ul class="jump"><li><a href="#states-tried">What has been tried</a></li><li><a href="#states-concerns">Concerns</a></li><li><a href="#states-compare">Two shapes</a></li></ul>
-      <h2 class="part" id="states-tried">What has been tried</h2>
+      <div class="subtabs" role="tablist" aria-label="Sections"><button type="button" role="tab" data-sub="states-tried" aria-controls="states-tried">What has been tried</button><button type="button" role="tab" data-sub="states-concerns" aria-controls="states-concerns">Concerns</button><button type="button" role="tab" data-sub="states-compare" aria-controls="states-compare">Two shapes</button></div>
+      <div class="subpanel" id="states-tried" role="tabpanel">
+      <h2 class="part">What has been tried</h2>
       <div class="cards">
         <section class="section"><h3>Pr&oacute;spera</h3><span class="who">Honduras</span>
           <p>A private charter city under a special-zone law. Honduras repealed the law in 2022, and its Supreme Court ruled such zones unconstitutional in 2024. The company is seeking around $11 billion from Honduras in international arbitration. Neighbouring Garifuna communities have voiced fears for their land.</p></section>
@@ -239,7 +258,9 @@
         <section class="section"><h3>Network School</h3><span class="who">Malaysia</span>
           <p>Srinivasan&rsquo;s own campus at Forest City from 2024. Its local business licence was revoked in 2026, which he disputes, and plans for Kazakhstan followed.</p></section>
       </div>
-      <h2 class="part" id="states-concerns">Concerns</h2>
+      </div>
+      <div class="subpanel" id="states-concerns" role="tabpanel">
+      <h2 class="part">Concerns</h2>
       <div class="scroll"><table><thead><tr><th>Concern</th><th>Why</th></tr></thead><tbody>
         <tr><td>Rule by a founder</td><td>The book centres a founder with moral authority, more like a company than a democracy</td></tr>
         <tr><td>Exit instead of voice</td><td>If you disagree, leave. That favours those who can afford to</td></tr>
@@ -249,7 +270,9 @@
       </tbody></table></div>
       <div class="together"><h3>What is worth keeping</h3>
         <p>Trying out new ways to govern, gathering people across borders, and pop-up villages to test ideas. These can serve the commons, if they answer to the people who live with the results.</p></div>
-      <h2 class="part" id="states-compare">Two shapes</h2>
+      </div>
+      <div class="subpanel" id="states-compare" role="tabpanel">
+      <h2 class="part">Two shapes</h2>
       <div class="scroll"><table><thead><tr><th></th><th>Network state</th><th>Network of villages</th></tr></thead><tbody>
         <tr><td>Starts</td><td>Online, then buys land</td><td>On the land, then connects</td></tr>
         <tr><td>Led by</td><td>A founder</td><td>Village assemblies</td></tr>
@@ -257,6 +280,7 @@
         <tr><td>Disagreement</td><td>Leave</td><td>Stay and decide together</td></tr>
         <tr><td>Shape</td><td>Pyramid, with a founder on top</td><td>Oceanic circle</td></tr>
       </tbody></table></div>
+      </div>
     </section>
   </section>
 

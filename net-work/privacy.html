@@ -31,10 +31,13 @@
   <section class="fw" id="basics" role="tabpanel">
     <h2 class="part" id="basics-big">How the internet works</h2>
     <p class="part-lede">The internet is a network of networks. Everything you send is cut into small packets, each labelled with where it came from and where it is going, and passed hand to hand.</p>
-    <ul class="jump"><li><a href="#basics-path">The path</a></li><li><a href="#basics-sees">Who sees what</a></li></ul>
-    <h2 class="part" id="basics-path">The path</h2>
+    <div class="subtabs" role="tablist" aria-label="Sections"><button type="button" role="tab" data-sub="basics-path" aria-controls="basics-path">The path</button><button type="button" role="tab" data-sub="basics-sees" aria-controls="basics-sees">Who sees what</button></div>
+    <div class="subpanel" id="basics-path" role="tabpanel">
+    <h2 class="part">The path</h2>
     <div class="flow"><div class="node"><b>Your device</b>Phone or computer, full of apps that also talk to the internet on their own</div><i></i><div class="node"><b>Router</b>Your Wi-Fi, or the caf&eacute;&rsquo;s</div><i></i><div class="node"><b>Internet provider</b>Gives you an IP address: a number that roughly shows where you are</div><i></i><div class="node"><b>DNS</b>The phone book that turns names like example.org into numbers. Each lookup says where you are going</div><i></i><div class="node"><b>Backbone</b>Big networks and undersea cables carrying nearly all traffic between continents</div><i></i><div class="node"><b>Servers</b>The website, and dozens of other companies it has invited onto the page</div></div>
-    <h2 class="part" id="basics-sees">Who sees what</h2>
+    </div>
+    <div class="subpanel" id="basics-sees" role="tabpanel">
+    <h2 class="part">Who sees what</h2>
     <div class="scroll"><table><thead><tr><th>Who</th><th>Plain web</th><th>With https (the padlock)</th><th>With a VPN</th><th>With Tor</th></tr></thead><tbody>
       <tr><td>Wi-Fi owner and provider</td><td>Everything</td><td>Which sites, when, how much</td><td>Only that you use a VPN</td><td>Only that you use Tor</td></tr>
       <tr><td>VPN company</td><td>&ndash;</td><td>&ndash;</td><td>Which sites, when: you moved your trust to them</td><td>&ndash;</td></tr>
@@ -43,6 +46,7 @@
     </tbody></table></div>
     <div class="together"><h3>The padlock protects the letter, not the envelope</h3>
       <p>Encryption hides what you say. It does not hide who you talk to, when, from where, and how often. That &ldquo;metadata&rdquo; tells a great deal. As a former head of the US National Security Agency put it, &ldquo;we kill people based on metadata.&rdquo;</p></div>
+    </div>
   </section>
 
   <section class="fw" id="surveillance" role="tabpanel" hidden>
