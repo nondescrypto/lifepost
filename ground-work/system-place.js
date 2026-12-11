@@ -237,7 +237,8 @@
   /* ---------- water and food ---------- */
   function land(h) {
     const P = h.P, need = P * num('sy-lpd', 100) + num('sy-gl', 0);
-    $('wa-need').innerHTML = `<b>${r(need)} litres a day</b>${r(need * 365 / 1000)} m³ a year for ${P} ${P === 1 ? 'person' : 'people'} and the garden`;
+    const lvl = [...$('wa-use').children].find(b => +b.dataset.m === num('sy-lpd', -1));
+    $('wa-need').innerHTML = `<b>${r(need)} litres a day</b>${r(num('sy-lpd', 120))} litres each${lvl ? ' (' + lvl.querySelector('b').textContent + ')' : ''} for ${P} ${P === 1 ? 'person' : 'people'}, plus ${r(num('sy-gl', 0))} for the garden: ${r(need * 365 / 1000)} m³ a year`;
 
     // rain month by month: NASA's shape if we have it, scaled to the yearly total typed; otherwise even, with the dry spell empty
     const yr = num('sy-rain', 800), dryM = Math.min(11, Math.round(num('sy-dry', 3)));
