@@ -33,3 +33,16 @@
 .ay-more a{color:var(--accent)}
 .ay-view .dim{opacity:.6}
 @media (max-width:560px){.ay-dots{gap:18px}}
+.ay-dot.eq i{opacity:.95;border-width:3px}
+.ay-chip small{display:block;font-size:.68rem;opacity:.75;margin:1px 0 0}
+.ay-d{font-weight:500}
+.ay-chip em{font-style:normal;font-size:.72rem;opacity:.6}
+.ay-tags{font-size:.78rem!important;opacity:.8}
+.ay-tags b{font-weight:500}
+.ay-type{max-width:760px;margin:0 auto}
+.ay-bar{display:flex;height:26px;margin:0 0 14px;font-size:.75rem;color:#0b0b0b;font-weight:600}
+.ay-bar span{display:flex;align-items:center;justify-content:center;overflow:hidden;white-space:nowrap;min-width:0}
+.ay-hem{font:inherit;font-size:.9rem;background:var(--panel);color:var(--paper);border:1px solid var(--hair);padding:1px 4px;color-scheme:dark}
+.ay-subs{max-width:900px;margin:34px auto 0}
+.ay-subs summary{cursor:pointer;text-align:center;font-family:var(--serif);font-size:1.2rem;color:var(--accent);margin:0 0 12px}
+.ay-subs li b{font-weight:500}

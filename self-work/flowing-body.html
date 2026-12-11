@@ -478,6 +478,10 @@
   .samkhya li b{display:block;font-weight:500}
   .samkhya figcaption{text-align:center;font-size:.85rem;opacity:.7;margin-top:14px}
   @media (max-width:560px){.samkhya .unfold{grid-template-columns:1fr;margin-top:12px}.samkhya .tocard{display:none}.samkhya .name{font-size:19px}.samkhya .sub,.samkhya .dim{font-size:14px}.samkhya .side{font-size:15px}}
+  .pk-use{text-align:center;margin:6px 0 0}
+  .pk-use a{display:inline-block;font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;color:var(--accent);border:1px solid var(--accent);padding:8px 16px}
+  .pk-use a:hover{background:var(--accent);color:var(--black)}
+  .pk-use a[aria-disabled="true"]{opacity:.4;pointer-events:none}
 </style>
 </head>
 <body class="self">
@@ -1116,6 +1120,7 @@
             <tr><td>Pulse</td><td><button type="button" data-d="v">Thready, feeble; moves like a snake</button></td><td><button type="button" data-d="p">Moderate; jumps like a frog</button></td><td><button type="button" data-d="k">Broad, slow; moves like a swan</button></td></tr>
           </tbody></table></div>
         <p class="pk-tally" aria-live="polite"><span>Vata <b id="pk-v">0</b></span><span>Pitta <b id="pk-p">0</b></span><span>Kapha <b id="pk-k">0</b></span><button type="button" id="pk-clear">Clear</button></p>
+        <p class="pk-use"><a id="pk-use" href="charting-pathways.html?view=ayurveda#chart" aria-disabled="true">Use in Maps of self</a></p>
         <p class="pk-note">Where how you are now differs from how you have always been, the dosha behind the change may be out of balance.</p>
         <script>
         /* the constitution: one choice a line, counted, and kept on this device */
@@ -1126,6 +1131,9 @@
             const n = {v: 0, p: 0, k: 0};
             rows.forEach((r, i) => r.querySelectorAll('button').forEach(b => { const on = pick[i] === b.dataset.d; b.setAttribute('aria-pressed', on); if (on) n[b.dataset.d]++; }));
             for (const d in n) document.getElementById('pk-' + d).textContent = n[d];
+            const use = document.getElementById('pk-use'), any = n.v + n.p + n.k > 0;     // carry the counts to Charting Pathways
+            use.href = 'charting-pathways.html?' + (any ? 'aq=' + [n.v, n.p, n.k].join('-') + '&' : '') + 'view=ayurveda#chart';
+            use.setAttribute('aria-disabled', !any);
             try { localStorage.setItem(KEY, JSON.stringify(pick)); } catch (e) {}
           }
           t.addEventListener('click', e => {

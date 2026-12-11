@@ -209,8 +209,9 @@
 
   /* Enneagram */
   .pick-h a{margin-left:10px;font-size:.78rem;letter-spacing:.04em;text-transform:none;color:var(--accent)}
-  .ay-pick{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:12px}
-  @media (max-width:560px){ .ay-pick{grid-template-columns:1fr 1fr 1fr} .ay-pick select:first-child{grid-column:1/-1} }
+  .ay-pick{display:grid;grid-template-columns:170px 1fr 1fr 1fr;gap:10px 12px;align-items:center}
+  .ay-pick .ay-lab{font-size:.8rem;opacity:.75}
+  @media (max-width:560px){ .ay-pick{grid-template-columns:1fr 1fr 1fr} .ay-pick .ay-lab{grid-column:1/-1} }
   .field .hint{display:block;font-size:.82rem;opacity:.6;margin-top:6px;text-transform:none;letter-spacing:normal}
   .partial .chart-line [data-group="astrology"],.partial .chart-line [data-group="tarot"],.partial .chart-line [data-group="syntheses"],
   .partial .chart-tabs,.partial .learn-wrap{display:none}
@@ -284,14 +285,16 @@
     <div class="field wide" role="group" aria-labelledby="ayLabel">
       <span id="ayLabel" class="pick-h">Ayurvedic constitution (optional) <a href="flowing-body.html#prana-dx-constitution">Find out your constitution</a></span>
       <div class="ay-pick">
-        <select id="ayCon" aria-label="Constitution, from birth"><option value="">Constitution</option>
-          <option value="v">Vata</option><option value="p">Pitta</option><option value="k">Kapha</option>
-          <option value="vp">Vata-Pitta</option><option value="pk">Pitta-Kapha</option><option value="vk">Vata-Kapha</option><option value="vpk">Vata-Pitta-Kapha</option></select>
-        <select id="ayV" aria-label="Vata now"><option value="">Vata now</option><option value="+">Vata high</option><option value="-">Vata low</option></select>
-        <select id="ayP" aria-label="Pitta now"><option value="">Pitta now</option><option value="+">Pitta high</option><option value="-">Pitta low</option></select>
-        <select id="ayK" aria-label="Kapha now"><option value="">Kapha now</option><option value="+">Kapha high</option><option value="-">Kapha low</option></select>
+        <span class="ay-lab">Your nature: the counts</span>
+        <input id="ayCv" type="number" min="0" max="99" inputmode="numeric" placeholder="Vata" aria-label="Vata count">
+        <input id="ayCp" type="number" min="0" max="99" inputmode="numeric" placeholder="Pitta" aria-label="Pitta count">
+        <input id="ayCk" type="number" min="0" max="99" inputmode="numeric" placeholder="Kapha" aria-label="Kapha count">
+        <span class="ay-lab">How they are now</span>
+        <select id="ayV" aria-label="Vata now"><option value="">Vata now</option><option value="+">Vata high</option><option value="=">Vata balanced</option><option value="-">Vata low</option></select>
+        <select id="ayP" aria-label="Pitta now"><option value="">Pitta now</option><option value="+">Pitta high</option><option value="=">Pitta balanced</option><option value="-">Pitta low</option></select>
+        <select id="ayK" aria-label="Kapha now"><option value="">Kapha now</option><option value="+">Kapha high</option><option value="=">Kapha balanced</option><option value="-">Kapha low</option></select>
       </div>
-      <span class="hint">Your constitution is the balance you were born with; &ldquo;now&rdquo; is anything out of balance at present.</span>
+      <span class="hint">The counts are your totals from the constitution questionnaire, answered for your whole life: the balance you were born with. &ldquo;Balanced&rdquo; means about as it is in your nature; high or low, more or less than that lately.</span>
     </div>
     <div class="actions">
       <button class="btn" type="submit">Show my maps</button>
@@ -452,9 +455,9 @@
 <script src="enneagram/types-deep.js?v=2"></script>
 <link rel="stylesheet" href="enneagram/enneagram-view.css?v=2">
 <script src="enneagram/enneagram-view.js?v=7"></script>
-<link rel="stylesheet" href="ayurveda/ayur-view.css?v=1">
+<link rel="stylesheet" href="ayurveda/ayur-view.css?v=3">
 <script src="ayurveda/ayur-data.js?v=1"></script>
-<script src="ayurveda/ayur-view.js?v=2"></script>
+<script src="ayurveda/ayur-view.js?v=5"></script>
 <script>
 (() => {
   const C = window.AstroChart;
@@ -675,10 +678,14 @@
   const renderEnneagram = () => EV.render($('view-enneagram'), enneagram());
   const AV = window.AyurView;
   function ayurveda(){                // null until something is chosen
-    return AV.parse($('ayCon').value, ['v', 'p', 'k'].map(d => $('ay' + d.toUpperCase()).value ? d + $('ay' + d.toUpperCase()).value : '').join(''));
+    const n = ['v', 'p', 'k'].map(d => $('ayC' + d).value.trim());
+    const counts = n.every(x => /^\d+$/.test(x)) && n.some(x => +x > 0) ? n.join('-') : '';
+    const now = ['v', 'p', 'k'].map(d => $('ay' + d.toUpperCase()).value ? d + $('ay' + d.toUpperCase()).value : '').join('');
+    return AV.parse(state.ayCon || '', now, counts, state.ayHem || (state.inp && state.inp.lat < 0 ? 's' : 'n'));
   }
   const renderAyurveda = () => AV.render($('view-ayurveda'), ayurveda());
-  ['ayCon', 'ayV', 'ayP', 'ayK'].forEach(id => $(id).addEventListener('change', () => { if (state.inp) { renderAyurveda(); saveUrl(); } }));
+  ['ayCv', 'ayCp', 'ayCk', 'ayV', 'ayP', 'ayK'].forEach(id => $(id).addEventListener('change', () => { if (/^ayC/.test(id)) state.ayCon = ''; if (state.inp) { renderAyurveda(); saveUrl(); } }));
+  $('view-ayurveda').addEventListener('ayur-hem', e => { state.ayHem = e.detail; saveUrl(); });
   $('ennType').addEventListener('change', fillWings);
   ['ennInstinct', 'ennType', 'ennWing'].forEach(id => $(id).addEventListener('change', () => { renderEnneagram(); saveUrl(); }));
   // Human Design depends on the time of birth, so without one there is no chart to show
@@ -720,7 +727,7 @@
       : {d: inp.date, t: inp.timeKnown ? inp.time : 'unknown', lat: inp.lat, lon: inp.lon, tz: inp.tz, p: inp.label, hs: inp.hs});
     if (inp.name) q.set('n', inp.name);
     if (enneagram()) q.set('e', EV.format(enneagram()));
-    const ay = ayurveda(); if (ay){ const fa = AV.format(ay); if (fa.con) q.set('ac', fa.con); if (fa.now) q.set('an', fa.now); }
+    const ay = ayurveda(); if (ay){ const fa = AV.format(ay); if (fa.counts) q.set('aq', fa.counts); else if (fa.con) q.set('ac', fa.con); if (fa.now) q.set('an', fa.now); if (state.ayHem) q.set('ah', state.ayHem); }
     if (state.view !== 'tropical') q.set('view', state.view);
     if (state.sex) q.set('sex', state.sex);
     if (!state.trueSolar) q.set('tst', '0');
@@ -916,18 +923,18 @@
   const loadSaved = () => { try { const v = JSON.parse(localStorage.getItem(SAVE_KEY)); return Array.isArray(v) ? v : []; } catch { return []; } };
   const storeSaved = list => { try { localStorage.setItem(SAVE_KEY, JSON.stringify(list)); return true; } catch { return false; } };
   const sameBirth = (a, b) => a.d ? a.d === b.d && a.t === b.t && a.lat === b.lat && a.lon === b.lon
-    : !b.d && (a.n || '') === (b.n || '') && (a.e || '') === (b.e || '') && (a.ac || '') === (b.ac || '');
+    : !b.d && (a.n || '') === (b.n || '') && (a.e || '') === (b.e || '') && (a.ac || a.aq || '') === (b.ac || b.aq || '');
   function currentEntry(){
     const inp = state.inp; if (!inp) return null;
     const f = inp.partial ? {} : inp.noPlace ? {d: inp.date, hs: inp.hs}
       : {d: inp.date, t: inp.timeKnown ? inp.time : 'unknown', lat: String(inp.lat), lon: String(inp.lon), tz: inp.tz, p: inp.label, hs: inp.hs};
     if (inp.name) f.n = inp.name;
     if (enneagram()) f.e = EV.format(enneagram());
-    const ay = ayurveda(); if (ay){ const fa = AV.format(ay); if (fa.con) f.ac = fa.con; if (fa.now) f.an = fa.now; }
+    const ay = ayurveda(); if (ay){ const fa = AV.format(ay); if (fa.counts) f.aq = fa.counts; else if (fa.con) f.ac = fa.con; if (fa.now) f.an = fa.now; }
     return f;
   }
   const savedLine = f => [f.d ? fmtDate(f.d) + (f.t && f.t !== 'unknown' ? ', ' + f.t : '') : '', f.p ? esc(f.p.split(',')[0]) : '', f.e ? esc(f.e) : '',
-    f.ac ? f.ac.toUpperCase().split('').join('') : ''].filter(Boolean).join(' · ');
+    f.aq ? 'V' + f.aq.replace(/-/, ' P').replace(/-/, ' K') : f.ac ? f.ac.toUpperCase() : ''].filter(Boolean).join(' · ');
   const fmtDate = d => { const [y, m, dd] = d.split('-').map(Number); return new Date(Date.UTC(y, m - 1, dd)).toLocaleDateString(undefined, {year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC'}); };
   function renderSaved(){
     const list = loadSaved(), cur = currentEntry();
@@ -983,8 +990,12 @@
     $('ennInstinct').value = enn.instinct || ''; $('ennType').value = enn.type || '';
     fillWings(); $('ennWing').value = enn.wing || '';
   }
-  const ay0 = AV.parse(q.get('ac') || '', q.get('an') || '');
-  if (ay0){ $('ayCon').value = ay0.con; ['v', 'p', 'k'].forEach(d => { $('ay' + d.toUpperCase()).value = ay0.now[d]; }); }
+  const ay0 = AV.parse(q.get('ac') || '', q.get('an') || '', q.get('aq') || '', q.get('ah') || '');
+  if (ay0){
+    if (ay0.counts) ['v', 'p', 'k'].forEach(d => { $('ayC' + d).value = ay0.counts[d]; }); else state.ayCon = ay0.con;   // older links name the type
+    ['v', 'p', 'k'].forEach(d => { $('ay' + d.toUpperCase()).value = ay0.now[d]; });
+    if (q.get('ah')) state.ayHem = q.get('ah') === 's' ? 's' : 'n';
+  }
   if (!q.get('d') && (enn || ay0)){
     if (q.get('n')) $('name').value = q.get('n');
     if (calculate(false)) fold(true);
