@@ -70,8 +70,10 @@
   .levels span{font-size:.72rem;opacity:.75;line-height:1.4;flex:1}
   .levels .est{font-style:normal;font-size:.78rem;color:var(--accent);border-top:1px solid var(--hair);padding-top:6px}
   .note-in{display:block;margin-top:5px;font-size:.72rem;opacity:.6}
-  .calc input[readonly]{opacity:.75;border-style:dashed}
-  .place-bar{margin:0 0 34px}.place-bar .calc{grid-template-columns:2fr 1fr}
+  #pl-go{font:inherit;font-size:.82rem;letter-spacing:.06em;color:var(--accent);background:none;border:1px solid var(--accent);padding:11px 16px;cursor:pointer;white-space:nowrap}
+  #pl-go:hover,#pl-go.ready{background:var(--accent);color:var(--black)}
+  #pl-go:disabled{opacity:.6;cursor:default}
+  .place-bar{margin:0 0 34px}.place-bar .calc{grid-template-columns:2fr 1fr auto}
   .place-bar .ps{position:relative}
   #pl-list{position:absolute;left:0;right:0;top:100%;z-index:20;list-style:none;margin:2px 0 0;padding:0;background:var(--black);border:1px solid var(--accent);max-height:260px;overflow:auto}
   #pl-list li{padding:8px 12px;cursor:pointer;font-size:.95rem;opacity:1}#pl-list li small{display:block;opacity:.6;font-size:.78rem}
@@ -109,9 +111,10 @@
     <div class="calc">
       <label class="ps">Your place<input type="text" id="pl-q" autocomplete="off" placeholder="Search a town or region" aria-autocomplete="list" aria-controls="pl-list" aria-expanded="false" role="combobox"><ul id="pl-list" role="listbox" hidden></ul></label>
       <label>People<input type="number" id="pl-ppl" min="1" max="200" step="1" value="4"></label>
+      <button type="button" id="pl-go">Fill in from this place</button>
       <output id="pl-sum" aria-live="polite"></output>
     </div>
-    <p class="pl-note">A place fills in the sun, wind, rain and winter cold below, from NASA&rsquo;s 25-year averages, and in the United States the depth to water in nearby USGS wells. The name you type goes to Open-Meteo&rsquo;s place search, and its coordinates to NASA (and, in the US, to the USGS); nothing else leaves this browser. Every number stays yours to change.</p>
+    <p class="pl-note">Choose a place, then <i>Fill in from this place</i> to set the sun, wind, rain and winter cold below, from NASA&rsquo;s 25-year averages, and in the United States the depth to water in nearby USGS wells. The name you type goes to Open-Meteo&rsquo;s place search, and its coordinates to NASA (and, in the US, to the USGS); nothing else leaves this browser. Every number stays yours to change.</p>
   </section>
 
   <div class="fw-tabs fw-line fw-below" aria-label="System Design">

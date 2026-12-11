@@ -53,19 +53,31 @@
   q.addEventListener('input', () => { clearTimeout(timer); const t = q.value.trim(); if (t.length < 2) return closeList(); timer = setTimeout(() => search(t), 280); });
   q.addEventListener('keydown', e => {
     if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { if (!found.length) return; e.preventDefault(); act = (act + (e.key === 'ArrowDown' ? 1 : found.length - 1)) % found.length; showList(); }
-    else if (e.key === 'Enter') { e.preventDefault(); if (found[act]) choose(found[act]); }
+    else if (e.key === 'Enter') { e.preventDefault(); if (!list.hidden && found[act]) choose(found[act]); else if (pending) apply(); }
     else if (e.key === 'Escape') closeList();
   });
   list.addEventListener('mousedown', e => { const li = e.target.closest('li'); if (li) { e.preventDefault(); choose(found[+li.dataset.i]); } });
   q.addEventListener('blur', () => setTimeout(closeList, 150));
 
-  async function choose(p) {
+  /* Choosing from the list only selects a place; Fill in (or Enter once chosen) looks up its climate and writes
+     its numbers into every view, over whatever was there. Until then, nothing changes. */
+  let pending = null;
+  const go = $('pl-go');
+  function choose(p) {
     closeList();
-    st.place = {label: p.region === 'Coordinates' ? p.name : `${p.name}, ${p.region}`, lat: p.lat, lon: p.lon, cc: p.cc};
-    q.value = st.place.label; st.clim = null; st.wells = null;
+    pending = {label: p.region === 'Coordinates' ? p.name : `${p.name}, ${p.region}`, lat: p.lat, lon: p.lon, cc: p.cc};
+    q.value = pending.label; go.disabled = false; go.classList.add('ready');
+    $('pl-sum').innerHTML = `<b>${esc(pending.label)}</b>Press <i>Fill in from this place</i> to set its sun, wind, rain and winters in every view.`;
+  }
+  async function apply() {
+    const p = pending || st.place; if (!p) return;
+    pending = null; go.classList.remove('ready'); go.disabled = true; go.textContent = 'Filling in…';
+    st.place = p; st.clim = null; st.wells = null;
     $('pl-sum').textContent = 'Looking up the climate…'; save();
     await climate(); wells(); calc();
+    go.textContent = 'Fill in from this place'; go.disabled = false;
   }
+  go.addEventListener('click', apply);
   async function climate() {
     const {lat, lon} = st.place;
     try {
@@ -104,7 +116,7 @@
     const c = climSum(st.clim);
     $('en-sunavg').value = c.sunAvg.toFixed(1); $('sd-sun').value = c.sunMin.toFixed(1); $('en-wind').value = c.wind.toFixed(1);
     $('sy-rain').value = Math.round(c.yr); $('sy-dry').value = c.dry; $('sh-hdd').value = Math.round(c.hdd / 50) * 50;
-    st.filled = st.place.label;
+    st.filled = st.place.label; st.hddFrom = st.place.label;
   }
 
   /* the depth to water in nearby USGS monitoring wells, for US places */
@@ -234,9 +246,8 @@
     const rooms = P * num('sh-room', 10), floor = rooms + num('sh-kit', 12) + num('sh-live', 16) + num('sh-bath', 8);
     const foot = floor / num('sy-floors', 1), roof = foot * 1.15;
     $('sy-house').innerHTML = `<b>${sq(floor)}</b>${P} rooms of ${sq(num('sh-room', 10))}, a ${sq(num('sh-kit', 12))} kitchen, ${sq(num('sh-live', 16))} shared and ${sq(num('sh-bath', 8))} of bathroom and the rest; a ${sq(foot)} footprint with about ${sq(roof)} of roof`;
-    const c = st.clim && climSum(st.clim), hb = $('sh-hdd');
-    if (c) hb.value = Math.round(c.hdd / 50) * 50;                       // with a place, its winters set the degree days
-    hb.readOnly = !!c; $('sh-hdd-note').textContent = c ? `From ${st.place.label}` : 'Choose a place above, or type your own';
+    const c = st.clim && climSum(st.clim);
+    $('sh-hdd-note').textContent = st.hddFrom ? `From ${st.hddFrom}` : 'Your own figure; or fill in from a place above';
     const hdd = num('sh-hdd', 2500), U = num('sy-ins', .9), heat = floor * U * hdd * 24 / 1000;
     const when = c && c.season ? ` Your heating season: ${c.season}, ${c.nCold} month${c.nCold === 1 ? '' : 's'} averaging below 10 °C (50 °F).` : '';
     $('sh-heat').innerHTML = hdd < 100 ? `<b>No heating needed</b>${c ? `No month at ${esc(st.place.label)} averages below 10 °C (50 °F); the coldest is about ${r(c.tMin)} °C (${F(c.tMin)} °F). ` : ''}Here the shell&rsquo;s work is to keep heat out: shade, airflow, light colours and thick walls.`
@@ -351,7 +362,7 @@
   $('en-fuel').addEventListener('change', () => { $('en-price').value = st.gas[$('en-fuel').value] || ''; calc(); });
   $('en-price').addEventListener('input', () => { st.gas[$('en-fuel').value] = $('en-price').value; });
   document.addEventListener('sd-change', () => calc());
-  if (st.place && st.clim && st.filled !== st.place.label) fill();
+  $('sh-hdd').addEventListener('input', () => { st.hddFrom = ''; calc(); });
   calc();
   if (st.place && !st.clim) climate().then(calc);
   if (st.place && st.place.cc === 'US' && !st.wells) wells();
