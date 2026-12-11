@@ -45,6 +45,13 @@
 .fw-below .fw-side:first-child{grid-area:l}
 .fw-below .fw-side:last-child{grid-area:r}
 .fw-tabs.fw-below .fw-side{margin-bottom:0;padding:8px 2px 6px}
+/* .tabs.under: a tab's own parts as a lighter underlined row, like .subtabs, in place of the boxes */
+.fw .tabs.under{gap:0 clamp(12px,3vw,30px);padding:6px 0 0;margin:6px 0 8px;border-bottom:1px solid var(--hair)}
+.fw .tabs.under button{font-family:var(--serif);font-size:clamp(.98rem,2vw,1.15rem);letter-spacing:0;text-transform:none;border:0;border-bottom:2px solid transparent;
+  padding:8px 4px 10px;margin-bottom:-1px;opacity:.6;transition:opacity .2s,color .2s,border-color .2s}
+.fw .tabs.under button:hover{opacity:1}
+.fw .tabs.under button[aria-selected="true"]{opacity:1;color:var(--accent);border-bottom-color:var(--accent)}
+@media (max-width:600px){.fw .tabs.under button{padding:7px 3px 9px}}
 /* a third, lighter row of tabs inside one tab (.subtabs over .subpanels) */
 .subtabs{display:flex;flex-wrap:wrap;justify-content:center;gap:0 clamp(14px,4vw,36px);margin:6px 0 8px;border-bottom:1px solid var(--hair)}
 .subtabs button{font-family:var(--serif);font-size:clamp(1rem,2.2vw,1.2rem);background:none;color:var(--paper);border:0;border-bottom:2px solid transparent;
