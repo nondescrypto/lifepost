@@ -12,7 +12,7 @@
 (function (global) {
   'use strict';
   const D = global.AyurData, NAME = {v: 'Vata', p: 'Pitta', k: 'Kapha'}, KEYS = ['v', 'p', 'k'];
-  const COL = {v: '#8fa6c9', p: '#d9774a', k: '#7c9a6a'};
+  const COL = {v: '#7c9a6a', p: '#d9774a', k: '#8fa6c9'};
   const FULL = 'flowing-body.html#';
   const val = c => c === '-' ? -1 : c === '+' ? 1 : c === 'x' ? .5 : 0;
 
