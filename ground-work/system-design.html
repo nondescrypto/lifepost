@@ -57,10 +57,35 @@
   .tally{position:sticky;bottom:0;z-index:4;background:var(--black);border:1px solid var(--accent);padding:12px 18px;margin:24px 0 0;text-align:center;font-family:var(--serif)}
   .tally b{font-weight:500;font-size:1.4rem;color:var(--accent)}
   .tally div{height:6px;background:var(--hair);margin-top:8px}.tally i{display:block;height:100%;background:var(--accent);transition:width .3s}
-  #sd-size td{white-space:nowrap}
+  #sd-size td:first-child{white-space:nowrap}#sd-size td.dim{font-size:.85rem;opacity:.7}
   .cell .halo{paint-order:stroke;stroke:#111114;stroke-width:6px;stroke-linejoin:round}
   .plans button[aria-pressed="true"]{border-color:var(--accent);color:var(--accent)}
   #sy-sum td:first-child{white-space:nowrap}
+  .place-bar{margin:0 0 34px}.place-bar .calc{grid-template-columns:2fr 1fr}
+  .place-bar .ps{position:relative}
+  #pl-list{position:absolute;left:0;right:0;top:100%;z-index:20;list-style:none;margin:2px 0 0;padding:0;background:var(--black);border:1px solid var(--accent);max-height:260px;overflow:auto}
+  #pl-list li{padding:8px 12px;cursor:pointer;font-size:.95rem;opacity:1}#pl-list li small{display:block;opacity:.6;font-size:.78rem}
+  #pl-list li[aria-selected="true"],#pl-list li:hover{background:var(--panel);color:var(--accent)}
+  .pl-note{font-size:.82rem;opacity:.6;text-align:center;max-width:70ch;margin:12px auto 0}
+  .calc output.small-out{font-family:var(--sans);font-size:.92rem;opacity:.8}
+  .fold{margin:20px 0 0;border:1px solid var(--hair);padding:0 18px}
+  .fold summary{cursor:pointer;padding:14px 0;text-align:center;font-size:.9rem;color:var(--accent)}
+  .fold[open]{padding-bottom:18px}
+  .cards.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+  .stat b{display:block;font-family:var(--serif);font-weight:500;font-size:1.8rem;color:var(--accent);margin:4px 0}
+  .feature{margin:26px 0 0;border:1px solid var(--gold);background:linear-gradient(180deg,rgba(209,162,78,.09),transparent);padding:24px 26px;text-align:center}
+  .feature .kick{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;opacity:.7;margin:0}
+  .feature h3{font-family:var(--serif);font-weight:500;font-size:1.5rem;margin:6px 0}
+  .feature .big{font-family:var(--serif);font-size:2rem;color:var(--accent);margin:4px 0 14px;line-height:1.2}
+  .feature p{max-width:66ch;margin-left:auto;margin-right:auto}
+  .feature .dim{opacity:.75}
+  .usgs{margin:16px 0 0;border:1px solid var(--hair);background:var(--panel);padding:16px 20px;font-size:.92rem}
+  .usgs b{color:var(--accent);font-weight:500}
+  .fuels input{width:6.5em;font:inherit;font-size:.9rem;color:var(--paper);background:var(--black);border:1px solid var(--hair);padding:5px 7px}
+  .fuels td{vertical-align:middle}
+  tr.on td{color:var(--accent)}
+  .mchart text{fill:var(--paper);font-size:11px}.mchart .ax{opacity:.6}
+  @media (max-width:600px){.place-bar .calc{grid-template-columns:1fr}}
 </style>
 </head>
 <body class="ground">
@@ -70,6 +95,15 @@
   <p class="lede">Energy, land and shelter as one living system. Size each part, then see how they fit together.</p>
 </header>
 <main class="wrap">
+  <section class="place-bar" aria-label="Your place">
+    <div class="calc">
+      <label class="ps">Your place<input type="text" id="pl-q" autocomplete="off" placeholder="Search a town or region" aria-autocomplete="list" aria-controls="pl-list" aria-expanded="false" role="combobox"><ul id="pl-list" role="listbox" hidden></ul></label>
+      <label>People<input type="number" id="pl-ppl" min="1" max="200" step="1" value="4"></label>
+      <output id="pl-sum" aria-live="polite"></output>
+    </div>
+    <p class="pl-note">A place fills in the sun, wind, rain and winter cold below, from NASA&rsquo;s 25-year averages, and in the United States the depth to water in nearby USGS wells. The name you type goes to Open-Meteo&rsquo;s place search, and its coordinates to NASA (and, in the US, to the USGS); nothing else leaves this browser. Every number stays yours to change.</p>
+  </section>
+
   <div class="fw-tabs fw-line fw-below" aria-label="System Design">
     <button type="button" class="fw-side" data-extra="sources" aria-pressed="false">Sources</button>
     <div class="fw-mid" role="tablist" aria-label="System Design">
@@ -83,34 +117,57 @@
 
   <section class="fw" id="energy" role="tabpanel">
     <p class="part-lede"><i>The cheapest kilowatt is the one you never need.</i></p>
+
     <h2 class="part" id="sd-start">What you use now</h2>
-    <p class="part-lede">It opens with an example home, near the US average of 865 kWh a month. Change it until it looks like yours.</p>
+    <p class="part-lede">From your bill. It opens near the US average of 865 kWh a month; a year of bills gives the truest figure.</p>
     <form class="calc" onsubmit="return false">
-      <label>Electricity on your monthly bill (kWh)<input type="number" id="sd-bill" min="0" max="20000" step="any" placeholder="865"></label>
-      <output for="sd-bill" id="sd-check" style="font-size:1rem" aria-live="polite"></output>
+      <label>Electricity a month (kWh)<input type="number" id="sd-bill" min="0" max="20000" step="any" placeholder="865"></label>
+      <output id="en-use" aria-live="polite"></output>
+      <output for="sd-bill" id="sd-check" class="small-out" aria-live="polite"></output>
     </form>
-    <p class="part-lede" style="margin-top:20px">Use a whole year of bills if you can. Winter and summer are often very different, so try the list once for each. This counts electricity only: for wood, gas and oil, see <a href="heat.html">Heat</a>.</p>
-    <h2 class="part" id="sd-weigh">Weigh each thing</h2>
-    <p class="part-lede">Say whether it is a need, a comfort, or could go. Then keep it, trim it, swap it or cut it.</p>
-    <div class="plans" role="group" aria-label="Quick plans"><button type="button" data-plan="keep">Keep everything</button><button type="button" data-plan="swap">Swap what I can</button><button type="button" data-plan="bare">Bare needs</button></div>
-    <div id="sd-list"></div>
-    <form class="addone" id="sd-add"><input type="text" id="sd-name" maxlength="40" placeholder="Something else" aria-label="Name of something else you use"><button type="submit">Add it</button></form>
-    <div class="plans" style="margin:20px 0 0"><button type="button" id="sd-zero">Start from none</button><button type="button" id="sd-reset">Back to the example</button></div>
-    <div class="tally"><b id="sd-now"></b> kWh a day now &rarr; <b id="sd-then"></b> &nbsp;<span id="sd-pct"></span><div aria-hidden="true"><i id="sd-fill"></i></div></div>
-    <p class="part-lede" style="margin-top:20px">Your list stays in this browser and is not sent anywhere.</p>
-    <h2 class="part" id="sd-next-h">Worth weighing next</h2>
-    <p class="part-lede">The largest savings left, given what you said matters.</p>
-    <div class="cards" id="sd-next"></div>
-    <h2 class="part" id="sd-sizing">What it would take</h2>
-    <p class="part-lede">A first estimate for running it all on solar, before and after your choices.</p>
+    <details class="fold" id="sd-fold">
+      <summary>No bill, or want to cut it? Build it up item by item</summary>
+      <p class="part-lede">Say whether each thing is a need, a comfort, or could go. Then keep it, trim it, swap it or cut it. Your choices carry through the sizing below.</p>
+      <div class="plans" role="group" aria-label="Quick plans"><button type="button" data-plan="keep">Keep everything</button><button type="button" data-plan="swap">Swap what I can</button><button type="button" data-plan="bare">Bare needs</button></div>
+      <div id="sd-list"></div>
+      <form class="addone" id="sd-add"><input type="text" id="sd-name" maxlength="40" placeholder="Something else" aria-label="Name of something else you use"><button type="submit">Add it</button></form>
+      <div class="plans" style="margin:20px 0 0"><button type="button" id="sd-zero">Start from none</button><button type="button" id="sd-reset">Back to the example</button><button type="button" id="sd-usebill">Use this list as my usage</button></div>
+      <div class="tally"><b id="sd-now"></b> kWh a day now &rarr; <b id="sd-then"></b> &nbsp;<span id="sd-pct"></span><div aria-hidden="true"><i id="sd-fill"></i></div></div>
+      <h3 class="grp" id="sd-next-h">Worth weighing next</h3>
+      <div class="cards" id="sd-next"></div>
+      <p class="part-lede" style="margin-top:20px">Your list stays in this browser and is not sent anywhere.</p>
+    </details>
+
+    <h2 class="part" id="en-oil">In oil</h2>
+    <p class="part-lede">What a year of your electricity would be as oil: the energy it holds, and what a power station burns to make it.</p>
+    <div class="cards three" id="en-oil-cards"></div>
+
+    <h2 class="part" id="en-gen">Your own generator</h2>
+    <p class="part-lede">Making it all on site from fuel: what you would burn, buy and breathe.</p>
     <form class="calc" onsubmit="return false">
-      <label>Peak sun hours in the darkest month<input type="number" id="sd-sun" value="4" min="0.5" max="9" step="any"></label>
-      <label>Days without sun<input type="number" id="sd-days" value="2" min="0" max="14" step="any"></label>
+      <label>Fuel<select id="en-fuel"><option value="diesel">Diesel</option><option value="petrol">Petrol</option><option value="propane">Propane</option><option value="gas">Natural gas</option></select></label>
+      <label><span id="en-price-l">Price a litre</span><input type="number" id="en-price" min="0" max="100" step="any" placeholder="optional"></label>
+      <output id="en-gen-out" aria-live="polite"></output>
+    </form>
+    <p class="part-lede" style="margin-top:20px">Small generators burn most for each kWh when lightly loaded, so these assume one sized to run near three quarters of its rating while it charges a battery. Never run one indoors or near a window: its exhaust can kill. Diesel engines last longest, about 10,000 to 30,000 hours; petrol about 1,000 to 3,000.</p>
+
+    <h2 class="part" id="sd-sizing">Making it yourself</h2>
+    <p class="part-lede">How many panels, turbines or how much stream it would take, for your use now and after your choices. The sun and wind come from your place, or type your own.</p>
+    <form class="calc" onsubmit="return false">
+      <label>Sun hours a day, year average<input type="number" id="en-sunavg" min="0.5" max="9" step="any" value="4.5"></label>
+      <label>Sun hours, darkest month<input type="number" id="sd-sun" value="3" min="0.3" max="9" step="any"></label>
       <label>Watts for each panel<input type="number" id="sd-panel" value="400" min="5" max="1000" step="any"></label>
-      <label>Part of the battery you will use (%)<input type="number" id="sd-use" value="80" min="10" max="100" step="any"></label>
+      <label>Days of battery without sun<input type="number" id="sd-days" value="2" min="0" max="14" step="any"></label>
+      <label>Wind at 10 m (m/s, year average)<input type="number" id="en-wind" min="0" max="20" step="any" value="4"></label>
+      <label>Turbine<select id="en-turb"><option value="1.5">Small, 1.5 m rotor (about 400 W)</option><option value="3" selected>3 m rotor (about 1.5 kW)</option><option value="5">5 m rotor (about 5 kW)</option><option value="7">7 m rotor (about 10 kW)</option></select></label>
+      <label>Tower height (m)<input type="number" id="en-hub" min="5" max="60" step="any" value="18"></label>
+      <label>Stream: fall (m)<input type="number" id="en-head" min="0" max="500" step="any" placeholder="if you have one"></label>
+      <label>Stream: flow (litres a second)<input type="number" id="en-flow" min="0" max="5000" step="any" placeholder="in the dry season"></label>
     </form>
-    <div class="scroll" style="margin-top:20px"><table><thead><tr><th></th><th>Now</th><th>After</th><th>You no longer need</th></tr></thead><tbody id="sd-size"></tbody></table></div>
-    <p class="part-lede" style="margin-top:20px">Assumes 25% is lost between panel and socket, and 10% between battery and socket. A 400 watt panel covers about 2 square metres. The last line is the most an inverter could face. If you avoid running large things together it can be much smaller, but motors need extra to start.</p>
+    <div class="scroll" style="margin-top:20px"><table><thead><tr><th></th><th>Now</th><th>After your choices</th><th>Notes</th></tr></thead><tbody id="sd-size"></tbody></table></div>
+    <figure class="cell" id="en-months-fig"><div id="en-months"></div><figcaption id="en-months-cap"></figcaption></figure>
+    <p class="part-lede">Solar assumes a quarter lost between panel and socket; a 400 W panel covers about 2 m&sup2;. Wind uses the US Department of Energy&rsquo;s rule of thumb for small turbines, scaled from 10 m to your tower height. NASA&rsquo;s wind is for open ground: trees and buildings can halve it, so a turbine needs to stand 9 m above anything within 150 m. Below about 4 m/s at the hub, a turbine rarely repays itself. A stream gives about half of what falls through it.</p>
+
     <h2 class="part" id="designing-for-less">Designing for less</h2>
     <p class="part-lede">The same few moves work almost everywhere.</p>
     <div class="cards four">
@@ -120,7 +177,7 @@
         <p>Ten watts all day is 88 kWh a year. Measure with a plug-in meter.</p></section>
       <section class="section"><h3>Use it while the sun shines</h3><span class="who">Shift</span>
         <p>Wash, pump and cook at midday. It needs less battery.</p></section>
-      <section class="section"><h3>Fix the building first</h3><span class="who">See <a href="heat.html#keep">Keep It In</a></span>
+      <section class="section"><h3>Fix the building first</h3><span class="who">See <a href="#shelter">Shelter</a></span>
         <p>Draughts, insulation and shade outlast any machine.</p></section>
     </div>
     <h2 class="part" id="system-design">Putting a system together</h2>
@@ -131,44 +188,89 @@
   </section>
 
   <section class="fw" id="land" role="tabpanel" hidden>
-    <h2 class="part" id="land-water">Water</h2>
-    <p class="part-lede">What your household needs, and how much your roof can catch. The UN counts 50 to 100 litres a person a day as enough for drinking, cooking and washing.</p>
+    <h2 class="part" id="land-water">Water you use</h2>
+    <p class="part-lede">The UN counts 50 to 100 litres a person a day as enough for drinking, cooking and washing. A typical American home uses about 300.</p>
+    <div class="plans" id="wa-use" role="group" aria-label="Litres each a day"><button type="button" data-m="50">Bare, 50</button><button type="button" data-m="100">Modest, 100</button><button type="button" data-m="300">Typical US, 300</button></div>
     <form class="calc" onsubmit="return false">
-      <label>People<input type="number" class="sy-ppl" min="1" max="200" step="1" value="4"></label>
       <label>Litres each a day<input type="number" id="sy-lpd" min="5" max="600" step="any" value="100"></label>
-      <label>Garden, litres a day<input type="number" id="sy-gl" min="0" max="20000" step="any" value="200"></label>
+      <label>Garden, litres a day in the growing season<input type="number" id="sy-gl" min="0" max="20000" step="any" value="200"></label>
+      <output id="wa-need" aria-live="polite"></output>
+    </form>
+    <p class="part-lede" style="margin-top:20px">Beds in hot, dry weeks drink about 3 to 5 litres a square metre a day; mulch and shade cut it by half.</p>
+
+    <h2 class="part" id="land-roof">What your roof can catch</h2>
+    <p class="part-lede">One millimetre of rain on one square metre of roof is one litre; about 80% reaches the tank. The roof comes from <a href="#shelter">Shelter</a>.</p>
+    <form class="calc" onsubmit="return false">
       <label>Rain a year (mm)<input type="number" id="sy-rain" min="0" max="5000" step="any" value="800"></label>
       <label>Longest dry spell (months)<input type="number" id="sy-dry" min="0" max="12" step="any" value="3"></label>
-      <output id="sy-water"></output>
+      <label>Other catchment: sheds, paths (m&sup2;)<input type="number" id="wa-extra" min="0" max="100000" step="any" value="0"></label>
+      <output id="sy-water" aria-live="polite"></output>
     </form>
-    <p class="part-lede" style="margin-top:20px">The roof comes from <a href="#shelter">Shelter</a>. One millimetre of rain on one square metre of roof is one litre; about 80% reaches the tank. More in <a href="water.html#rain">Water</a>.</p>
+    <figure class="cell" id="wa-months-fig"><div id="wa-months"></div><figcaption id="wa-months-cap"></figcaption></figure>
+
+    <h2 class="part" id="land-well">What a well can give</h2>
+    <p class="part-lede">How deep the water lies, and how fast the well refills. A driller&rsquo;s pump test gives the true rate; neighbours&rsquo; wells and the local water authority give a fair guess.</p>
+    <form class="calc" onsubmit="return false">
+      <label>Well<select id="we-type"><option value="none">No well</option><option value="dug">Dug, by hand</option><option value="drilled" selected>Drilled</option></select></label>
+      <label>Depth to water (m)<input type="number" id="we-depth" min="0" max="1000" step="any" value="20"></label>
+      <label>Flow it can keep up (litres a minute)<input type="number" id="we-flow" min="0" max="2000" step="any" value="20"></label>
+      <label>Pump<select id="we-pump"><option value="sun">Solar, by day</option><option value="hand">By hand</option><option value="grid">Electric, any time</option></select></label>
+      <output id="we-out" aria-live="polite"></output>
+    </form>
+    <div id="we-usgs" class="usgs" hidden></div>
+    <p class="part-lede" style="margin-top:20px">Typical rates: a hand-dug well 2 to 20 litres a minute, a domestic drilled well 10 to 40. A suction hand pump lifts only about 7 m; deep-well hand pumps reach 50 m or more. A well and a roof together are stronger than either: the roof fills the tank in the wet months, the well carries the dry.</p>
+
     <h2 class="part" id="land-food">Food</h2>
     <p class="part-lede">How much ground to grow on. Ecology Action plans about 370 m&sup2; (4,000 sq ft) of beds to grow a whole plant-based diet for one person, with skilled close planting.</p>
     <div class="plans" id="sy-diet" role="group" aria-label="How much food to grow"><button type="button" data-m="10">Fresh vegetables</button><button type="button" data-m="185">Half our food</button><button type="button" data-m="370">All our food, plant-based</button></div>
     <form class="calc" onsubmit="return false">
       <label>Beds for each person (m&sup2;)<input type="number" id="sy-m2" min="0" max="5000" step="any" value="185"></label>
-      <output id="sy-food"></output>
+      <output id="sy-food" aria-live="polite"></output>
     </form>
-    <p class="part-lede" style="margin-top:20px">Animals, grain and orchards need more. Most growers need years to reach these yields: start small. See <a href="food.html">Food</a>.</p>
+    <div class="feature">
+      <p class="kick">A food forest</p>
+      <h3>Solitude Farm, Auroville</h3>
+      <p class="big">14 tonnes of food in a year, from 4&frac12; acres</p>
+      <p>Krishna McKenzie&rsquo;s food forest in Tamil Nadu grows fruits, vegetables, tubers, greens, spices and medicinal plants, close to 200 local varieties, without chemicals, in layers like a wild forest. It feeds a caf&eacute;, the people who live there, weekly food baskets and a farm shop. That is about 0.8 kg of food a square metre a year, by weight.</p>
+      <p id="fo-sol" class="dim"></p>
+      <p><a href="https://krishnamckenzie.substack.com/p/the-crops-nobody-buys" target="_blank" rel="noopener">Krishna McKenzie, <em>The crops nobody buys</em> &rarr;</a></p>
+    </div>
+    <p class="part-lede" style="margin-top:20px">Animals, grain and orchards need more ground; a food forest takes years to come into bearing. Most growers need years to reach these yields: start small. See <a href="food.html">Food</a>.</p>
   </section>
 
   <section class="fw" id="shelter" role="tabpanel" hidden>
     <h2 class="part" id="shelter-size">The home</h2>
-    <p class="part-lede">How big, how many floors, and how well it holds heat. Size sets the roof, the roof sets the rain and the sun, and the walls set the firewood.</p>
-    <div class="plans" id="sy-size" role="group" aria-label="Space for each person"><button type="button" data-m="15">Tiny</button><button type="button" data-m="25">Modest</button><button type="button" data-m="50">Roomy</button></div>
+    <p class="part-lede">A room of one&rsquo;s own for each person, a kitchen at the heart, and what is shared. Size sets the roof, the roof sets the rain and the sun, and the walls set the fuel.</p>
+    <div class="plans" id="sh-size" role="group" aria-label="Room for each person"><button type="button" data-m="7">Cabin, 7 m&sup2;</button><button type="button" data-m="10">Modest, 10 m&sup2;</button><button type="button" data-m="14">Roomy, 14 m&sup2;</button></div>
     <form class="calc" onsubmit="return false">
-      <label>People<input type="number" class="sy-ppl" min="1" max="200" step="1" value="4"></label>
-      <label>Floor for each person (m&sup2;)<input type="number" id="sy-pp" min="5" max="300" step="any" value="25"></label>
+      <label>Personal room each (m&sup2;)<input type="number" id="sh-room" min="4" max="60" step="any" value="10"></label>
+      <label>Kitchen (m&sup2;)<input type="number" id="sh-kit" min="3" max="80" step="any" value="12"></label>
+      <label>Shared living (m&sup2;)<input type="number" id="sh-live" min="0" max="200" step="any" value="16"></label>
+      <label>Bathroom and the rest (m&sup2;)<input type="number" id="sh-bath" min="0" max="100" step="any" value="8"></label>
       <label>Floors<select id="sy-floors"><option value="1">One</option><option value="2">Two</option></select></label>
-      <label>How well it holds heat<select id="sy-ins"><option value="15">Passive house</option><option value="50" selected>Well insulated</option><option value="150">Typical older home</option></select></label>
-      <output id="sy-house"></output>
+      <output id="sy-house" aria-live="polite"></output>
     </form>
-    <p class="part-lede" style="margin-top:20px">Heating needs are rough, for a cool temperate climate: a passive house needs no more than 15 kWh a square metre a year; older homes often ten times that. Shared kitchens, workshops and guest rooms let each home be smaller. See <a href="village-design.html">Village Design</a> and <a href="heat.html#keep">Keep It In</a>.</p>
+    <p class="part-lede" style="margin-top:20px">Shared kitchens, workshops and guest rooms let each home be smaller. See <a href="village-design.html">Village Design</a>.</p>
+
+    <h2 class="part" id="shelter-heat">Insulation and heat</h2>
+    <p class="part-lede">How cold your winters are, and how well the walls hold heat, set the heat you must make. The cold comes from your place: heating degree days count how far, and for how long, the outside falls below about 15.5&nbsp;&deg;C.</p>
+    <form class="calc" onsubmit="return false">
+      <label>How well it holds heat<select id="sy-ins"><option value="0.35">Passive house</option><option value="0.9" selected>Well insulated</option><option value="1.9">Typical older home</option><option value="3.2">Uninsulated</option></select></label>
+      <label>Heating degree days a year<input type="number" id="sh-hdd" min="0" max="12000" step="any" value="2500"></label>
+      <output id="sh-heat" aria-live="polite"></output>
+    </form>
+    <div class="scroll" style="margin-top:20px"><table><thead><tr><th>The shell</th><th>Heat a year</th><th>Firewood</th><th>Holds heat like</th></tr></thead><tbody id="sh-shells"></tbody></table></div>
+    <p class="part-lede" style="margin-top:20px">Rough figures, from floor area: real losses depend on shape, windows and draughts. Sun through south-facing glass (north-facing south of the equator) and the warmth of people and cooking cover part of it. More in <a href="heat.html#keep">Keep It In</a>.</p>
+
+    <h2 class="part" id="shelter-fuel">Fuel for the heat</h2>
+    <p class="part-lede">The same heat, from each fuel, through a typical good stove, boiler or heat pump. Add your local prices to compare the cost.</p>
+    <div class="scroll"><table class="fuels"><thead><tr><th>Fuel</th><th>A year</th><th>Price each</th><th>Cost a year</th><th>CO&#8322; a year</th></tr></thead><tbody id="sh-fuels"></tbody></table></div>
+    <p class="part-lede" style="margin-top:20px">Wood&rsquo;s carbon was taken from the air as the tree grew, and returns when it burns: close to even if the woodland regrows, but its smoke is the worst for the lungs. A well-managed woodlot grows about 3 tonnes of firewood a hectare a year in a temperate climate. The electricity line uses about 400 g of CO&#8322; a kWh, close to the world average.</p>
   </section>
 
   <section class="fw" id="synthesis" role="tabpanel" hidden>
     <h2 class="part" id="syn-one">Your place on one page</h2>
-    <p class="part-lede">Everything you set in Energy, Land and Shelter, brought together. Change any view and this follows.</p>
+    <p class="part-lede">Everything you set in Energy, Land and Shelter, for your place, brought together. Change any view and this follows.</p>
     <div class="scroll"><table><thead><tr><th></th><th>You need</th><th>What it takes</th></tr></thead><tbody id="sy-sum"></tbody></table></div>
     <div class="together" id="sy-say"></div>
     <h2 class="part" id="syn-flows">One system, not three</h2>
@@ -237,6 +339,18 @@
       <span>Virginia Tech. How to work it out from the label.</span></li>
     <li><a href="https://courses.ems.psu.edu/egee102/node/2400" target="_blank" rel="noopener">Appliance energy consumption</a>
       <span>Penn State. Typical watts.</span></li>
+    <li><a href="https://power.larc.nasa.gov/" target="_blank" rel="noopener">NASA POWER</a>
+      <span>Monthly sun, wind, rain and temperature for any place, averaged over 2001 to 2025.</span></li>
+    <li><a href="https://open-meteo.com/en/docs/geocoding-api" target="_blank" rel="noopener">Open-Meteo</a>
+      <span>The place search.</span></li>
+    <li><a href="https://www.energy.gov/energysaver/installing-and-maintaining-small-wind-electric-system" target="_blank" rel="noopener">Small wind electric systems</a>
+      <span>US Department of Energy. The rule of thumb for a turbine&rsquo;s yearly output.</span></li>
+    <li><a href="https://www.eia.gov/energyexplained/units-and-calculators/energy-conversion-calculators.php" target="_blank" rel="noopener">Energy conversion calculators</a>
+      <span>US Energy Information Administration. The energy in a barrel of oil, a litre of propane and a cubic metre of gas.</span></li>
+    <li><a href="https://www.eia.gov/environment/emissions/co2_vol_mass.php" target="_blank" rel="noopener">Carbon dioxide emissions coefficients</a>
+      <span>US Energy Information Administration. CO&#8322; for each fuel.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Diesel_generator" target="_blank" rel="noopener">Diesel generator</a>
+      <span>Fuel use at part load, and engine life.</span></li>
     </ul>
     <h3 class="sub">Land</h3>
     <ul class="refs">
@@ -246,11 +360,25 @@
       <span>John Jeavons and Ecology Action.</span></li>
     <li><a href="https://en.wikipedia.org/wiki/Rainwater_harvesting" target="_blank" rel="noopener">Rainwater harvesting</a>
       <span>How much a roof catches.</span></li>
+    <li><a href="https://api.waterdata.usgs.gov/" target="_blank" rel="noopener">USGS Water Data</a>
+      <span>The depth to water in monitoring wells across the United States.</span></li>
+    <li><a href="https://www.usgs.gov/special-topics/water-science-school/science/groundwater-wells" target="_blank" rel="noopener">Groundwater wells</a>
+      <span>USGS Water Science School. Dug and drilled wells, and what they yield.</span></li>
+    <li><a href="https://krishnamckenzie.substack.com/p/the-crops-nobody-buys" target="_blank" rel="noopener">The crops nobody buys</a>
+      <span>Krishna McKenzie, 2026. Fourteen tonnes of food from four and a half acres of food forest at Solitude Farm.</span></li>
+    <li><a href="https://auroville.org/page/krishnas-solitude-farm" target="_blank" rel="noopener">Krishna&rsquo;s Solitude Farm</a>
+      <span>Auroville. The farm and its local crops.</span></li>
     </ul>
     <h3 class="sub">Shelter</h3>
     <ul class="refs">
     <li><a href="https://en.wikipedia.org/wiki/Passive_house" target="_blank" rel="noopener">Passive house</a>
       <span>The 15 kWh standard.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Heating_degree_day" target="_blank" rel="noopener">Heating degree day</a>
+      <span>How the cold of a winter is counted; here from monthly means by Hitchin<span>How the cold of a winter is counted.</span></li>rsquo;s formula.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Wood_fuel" target="_blank" rel="noopener">Wood fuel</a>
+      <span>The energy in dry firewood and pellets.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Coefficient_of_performance" target="_blank" rel="noopener">Coefficient of performance</a>
+      <span>Why a heat pump gives about three units of heat for one of electricity.</span></li>
     </ul>
     <h3 class="sub">Synthesis</h3>
     <ul class="refs">
@@ -273,8 +401,8 @@
   </section>
 </main>
 <footer class="wrap"><a href="../index.html" aria-label="Back to home">&larr; <svg class="sun-mark" viewBox="0 0 20 20" width="1em" height="1em" aria-hidden="true" style="width:2.2em;height:2.2em;vertical-align:-.75em;overflow:visible"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="10" cy="10" r="2.6" fill="currentColor"/></svg></a></footer>
-<script src="system-design.js"></script>
+<script src="system-design.js?v=2"></script>
 <script src="../self-work/body/fw-tabs.js?v=5"></script>
-<script src="system-whole.js"></script>
+<script src="system-place.js"></script>
 </body>
 </html>

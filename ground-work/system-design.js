@@ -1,4 +1,5 @@
-/* System design: list what is used, decide what to keep, trim, swap or cut, and size a solar system for before and after.
+/* System design: list what is used, and decide what to keep, trim, swap or cut. The sizing for before and after is in
+   system-place.js, which reads the totals shown here (sd-now, sd-then) and the peak watts (window.SDPeak).
    Each item: id, group, name, how many, average watts while on, hours a day, peak watts, how much it matters (need, like, could),
    trim [part kept, how], swap [part of the energy still used, with what], cut [how to live without it]. A missing choice is not offered. */
 (() => {
@@ -34,7 +35,7 @@
   const custom = (id, name) => ({id, group: 'Your own', name, n: 1, w: 100, h: 1, peak: null, m: 'like', trim: [.5, 'Use it half as much'], swap: [.6, 'A more efficient one'], cut: 'Do without it, or share one', own: true});
   const fresh = () => ITEMS.map(x => ({...x, pick: 'keep', part: x.trim ? Math.round(x.trim[0] * 100) : 100}));
   const num = (v, max) => Math.min(max, Math.max(0, parseFloat(v) || 0));
-  const MAX = {n: 999, w: 50000, h: 24}, SET = ['sd-bill', 'sd-sun', 'sd-days', 'sd-panel', 'sd-use'], SETDEF = {};
+  const MAX = {n: 999, w: 50000, h: 24}, SET = ['sd-bill'], SETDEF = {};
   SET.forEach(id => SETDEF[id] = $(id).value);
 
   let items = fresh();
@@ -110,11 +111,6 @@
     const ways = x.m === 'could' ? ['cut', 'swap', 'trim'] : x.m === 'like' ? ['swap', 'trim'] : x.swap ? ['swap'] : ['trim'];
     return ways.filter(p => x[p]).map(p => ({x, p, kwh: now(x) * (1 - left(x, p))})).sort((a, b) => b.kwh - a.kwh)[0];
   }
-  function size(kwh){
-    const v = id => Math.max(0, parseFloat($(id).value) || 0), sun = v('sd-sun'), days = v('sd-days'), pw = v('sd-panel'), use = Math.min(100, v('sd-use'));
-    if (!sun || !pw || !use) return null;
-    return {panels: Math.ceil(kwh / (sun * pw / 1000 * .75) - 1e-9), kw: kwh / (sun * .75), bat: kwh * days / (use / 100) / .9};
-  }
   function update(){
     items.forEach(x => x.show());
     const a = items.reduce((t, x) => t + now(x), 0), b = items.reduce((t, x) => t + after(x), 0), pct = a ? Math.round((1 - b / a) * 100) : 0;
@@ -133,15 +129,9 @@
       c.append(el('h3', '', x.name), el('span', 'who', 'saves ' + f(kwh) + ' kWh a day'), el('p', '', p === 'cut' ? x.cut : x[p][1]), t); nb.append(c);
     });
 
-    const A = size(a), B = size(b), body = $('sd-size'); body.textContent = '';
-    if (!A) { const r = el('tr'), d = el('td', '', 'Fill in sun hours, panel size and battery use.'); d.colSpan = 4; r.append(d); body.append(r); }
-    else {
-      const pa = items.reduce((t, x) => t + peak(x), 0), pb = items.reduce((t, x) => t + peak(x, true), 0), w = v => Math.round(v / 100) / 10 + ' kW';
-      [['Energy a day', f(a) + ' kWh', f(b) + ' kWh', f(a - b) + ' kWh'],
-       ['Solar panels', `${A.panels} (${f(A.kw)} kW)`, `${B.panels} (${f(B.kw)} kW)`, `${A.panels - B.panels} panels`],
-       ['Battery', f(A.bat) + ' kWh', f(B.bat) + ' kWh', f(A.bat - B.bat) + ' kWh'],
-       ['If all ran at once', w(pa), w(pb), w(pa - pb)]].forEach(c => { const r = el('tr'); c.forEach(t => r.append(el('td', '', t))); body.append(r); });
-    }
+    const pa = items.reduce((t, x) => t + peak(x), 0), pb = items.reduce((t, x) => t + peak(x, true), 0);
+    window.SDPeak = {now: pa, then: pb};                               // the most an inverter or generator could face
+    document.dispatchEvent(new CustomEvent('sd-change'));
     save();
   }
 
@@ -157,5 +147,6 @@
   $('sd-zero').onclick = () => { if (confirm('Set every item to none, so you can add your own?')) { items.forEach(x => { x.n = 0; x.pick = 'keep'; }); draw(); } };
   $('sd-reset').onclick = () => { if (confirm('Clear your list and go back to the example home?')) { items = fresh(); SET.forEach(id => $(id).value = SETDEF[id]); draw(); } };
   SET.forEach(id => $(id).addEventListener('input', update));
+  $('sd-usebill').onclick = () => { const a = items.reduce((t, x) => t + now(x), 0); $('sd-bill').value = Math.round(a * 30.4); update(); };
   load(); draw();
 })();
