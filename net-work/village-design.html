@@ -102,33 +102,10 @@
 
   <section class="fw" id="design" role="tabpanel" hidden>
     <div class="tabs" role="tablist" aria-label="Design">
-      <button type="button" role="tab" data-view="privacy" aria-controls="privacy">Privacy</button>
       <button type="button" role="tab" data-view="coliving" aria-controls="coliving">Co-living</button>
       <button type="button" role="tab" data-view="layout" aria-controls="layout">Layout</button>
-      <button type="button" role="tab" data-view="eco" aria-controls="eco">Ecovillages</button>
     </div>
-      <section class="panel" id="privacy" role="tabpanel">
-      <h2 class="part" id="privacy-big">Privacy</h2>
-      <p class="part-lede">Community works when people can choose, moment to moment, how close to be.</p>
-      <div class="subtabs" role="tablist" aria-label="Sections"><button type="button" role="tab" data-sub="privacy-gradient" aria-controls="privacy-gradient">The gradient</button><button type="button" role="tab" data-sub="privacy-edges" aria-controls="privacy-edges">Soft edges</button></div>
-      <div class="subpanel" id="privacy-gradient" role="tabpanel">
-      <h2 class="part">The gradient</h2>
-      <p class="part-lede">Christopher Alexander called it the intimacy gradient: from the most public to the most private, each step a little more inward.</p>
-      <div class="flow"><div class="node"><b>Common</b>Paths, green, common house, workshop</div><i></i><div class="node"><b>Threshold</b>Porch, front garden, a bench by the door</div><i></i><div class="node"><b>Home</b>Kitchen and living room</div><i></i><div class="node"><b>Private</b>Bedrooms, a back garden, a quiet nook</div></div>
-      </div>
-      <div class="subpanel" id="privacy-edges" role="tabpanel">
-      <h2 class="part">Soft edges</h2>
-      <div class="cards">
-        <section class="section"><h3>The porch</h3><span class="who">Half in, half out</span>
-          <p>Sit out and people stop to talk. Go in and you are left alone. The architect Jan Gehl found these edges are where neighbourhood life happens.</p></section>
-        <section class="section"><h3>Kitchen to the path</h3><span class="who">Cohousing design</span>
-          <p>Kitchen windows face the common path, bedrooms face away.</p></section>
-        <section class="section"><h3>Clear signals</h3><span class="who">Culture</span>
-          <p>A closed door, a flag, a word at a meeting: agreed ways of saying &ldquo;not today&rdquo;.</p></section>
-      </div>
-      </div>
-      </section>
-    <section class="panel" id="coliving" role="tabpanel" hidden>
+      <section class="panel" id="coliving" role="tabpanel">
       <h2 class="part" id="coliving-big">Co-living</h2>
       <p class="part-lede">Sharing one house. The oldest way people have lived, and the easiest to try.</p>
       <div class="subtabs" role="tablist" aria-label="Sections"><button type="button" role="tab" data-sub="coliving-kinds" aria-controls="coliving-kinds">The kinds</button><button type="button" role="tab" data-sub="coliving-agree" aria-controls="coliving-agree">Agreements</button><button type="button" role="tab" data-sub="coliving-honest" aria-controls="coliving-honest">An honest look</button><button type="button" role="tab" data-sub="cohousing" aria-controls="cohousing">Cohousing</button><button type="button" role="tab" data-sub="shared" aria-controls="shared">Shared spaces</button></div>
@@ -232,7 +209,7 @@
     <section class="panel" id="layout" role="tabpanel" hidden>
       <h2 class="part" id="layout-big">Layout</h2>
       <p class="part-lede">How homes, paths and common spaces are placed decides whether people meet.</p>
-      <div class="subtabs" role="tablist" aria-label="Sections"><button type="button" role="tab" data-sub="layout-patterns" aria-controls="layout-patterns">The patterns</button><button type="button" role="tab" data-sub="layout-proof" aria-controls="layout-proof">Who has done it</button><button type="button" role="tab" data-sub="land" aria-controls="land">With the land</button></div>
+      <div class="subtabs" role="tablist" aria-label="Sections"><button type="button" role="tab" data-sub="layout-patterns" aria-controls="layout-patterns">The patterns</button><button type="button" role="tab" data-sub="privacy" aria-controls="privacy">Privacy</button><button type="button" role="tab" data-sub="layout-proof" aria-controls="layout-proof">Who has done it</button><button type="button" role="tab" data-sub="land" aria-controls="land">With the land</button><button type="button" role="tab" data-sub="lasting" aria-controls="lasting">Making it last</button></div>
       <div class="subpanel" id="layout-patterns" role="tabpanel">
       <h2 class="part">The patterns</h2>
       <div class="cards">
@@ -290,11 +267,28 @@
       <div class="flow"><div class="node"><b>Live on it</b>A year in tents or a cabin, watching</div><i></i><div class="node"><b>Map</b>Water, sun, wind, soil, wildlife, old paths</div><i></i><div class="node"><b>Water and access first</b>Earthworks, then paths</div><i></i><div class="node"><b>Build small, in stages</b>Learn from each</div></div>
       </div>
       </div>
-    </section>
-    <section class="panel" id="eco" role="tabpanel" hidden>
-      <h2 class="part" id="eco-big">Ecovillages</h2>
-      <p class="part-lede">Whole communities built around land, food, energy and each other.</p>
-      <div id="lasting">
+      <div class="subpanel" id="privacy" role="tabpanel">
+      <h2 class="part">Privacy</h2>
+      <p class="part-lede">Community works when people can choose, moment to moment, how close to be.</p>
+      <div class="subtabs" role="tablist" aria-label="Sections"><button type="button" role="tab" data-sub="privacy-gradient" aria-controls="privacy-gradient">The gradient</button><button type="button" role="tab" data-sub="privacy-edges" aria-controls="privacy-edges">Soft edges</button></div>
+      <div class="subpanel" id="privacy-gradient" role="tabpanel">
+      <h2 class="part">The gradient</h2>
+      <p class="part-lede">Christopher Alexander called it the intimacy gradient: from the most public to the most private, each step a little more inward.</p>
+      <div class="flow"><div class="node"><b>Common</b>Paths, green, common house, workshop</div><i></i><div class="node"><b>Threshold</b>Porch, front garden, a bench by the door</div><i></i><div class="node"><b>Home</b>Kitchen and living room</div><i></i><div class="node"><b>Private</b>Bedrooms, a back garden, a quiet nook</div></div>
+      </div>
+      <div class="subpanel" id="privacy-edges" role="tabpanel">
+      <h2 class="part">Soft edges</h2>
+      <div class="cards">
+        <section class="section"><h3>The porch</h3><span class="who">Half in, half out</span>
+          <p>Sit out and people stop to talk. Go in and you are left alone. The architect Jan Gehl found these edges are where neighbourhood life happens.</p></section>
+        <section class="section"><h3>Kitchen to the path</h3><span class="who">Cohousing design</span>
+          <p>Kitchen windows face the common path, bedrooms face away.</p></section>
+        <section class="section"><h3>Clear signals</h3><span class="who">Culture</span>
+          <p>A closed door, a flag, a word at a meeting: agreed ways of saying &ldquo;not today&rdquo;.</p></section>
+      </div>
+      </div>
+      </div>
+      <div class="subpanel" id="lasting" role="tabpanel">
       <h2 class="part">Making it last</h2>
       <p class="part-lede">Buildings are the easy part. Most communities that fail, fail between people.</p>
       <div class="subtabs" role="tablist" aria-label="Sections"><button type="button" role="tab" data-sub="lasting-honest" aria-controls="lasting-honest">An honest look</button><button type="button" role="tab" data-sub="lasting-ways" aria-controls="lasting-ways">What helps</button><button type="button" role="tab" data-sub="lasting-own" aria-controls="lasting-own">Owning together</button></div>
