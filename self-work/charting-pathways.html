@@ -434,7 +434,7 @@
     </div>
   </section>
 
-  <p class="learn"><a id="learnLink" href="astrology.html#tropical">Learn the fundamentals of astrology <span aria-hidden="true">→</span></a></p>
+  <p class="learn"><a id="learnLink" href="astrology.html#tropical">Learn more about tropical astrology <span aria-hidden="true">→</span></a></p>
 </main>
 <footer class="wrap"><a href="../index.html" aria-label="Back to home">&larr; <svg class="sun-mark" viewBox="0 0 20 20" width="1em" height="1em" aria-hidden="true" style="width:2.2em;height:2.2em;vertical-align:-.75em;overflow:visible"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="10" cy="10" r="2.6" fill="currentColor"/></svg></a></footer>
 
@@ -561,12 +561,15 @@
     document.querySelectorAll('.tabs [role="tab"]').forEach(b => b.setAttribute('aria-selected',
       b.dataset.view === (western && !b.closest('.subtabs') ? 'tropical' : state.view)));
     VIEWS.forEach(k => { $('view-' + k).hidden = k !== state.view; });
-    $('learnLink').parentNode.hidden = !state.chart || ['enneagram', 'ayurveda'].includes(state.view);
-    // the wording stays the same; the link opens the fundamentals on the tab for the system you're viewing
-    const LEARN = {tropical: ['tropical', 'tropical astrology'], transits: ['tropical', 'tropical astrology'], synastry: ['tropical', 'tropical astrology'], jyotish: ['jyotish', 'Jyotish'], bazi: ['bazi', 'Chinese astrology'],
-      tarot: ['tropical', 'tropical astrology'], humandesign: ['tropical', 'tropical astrology'], enneagram: ['tropical', 'tropical astrology'], ayurveda: ['tropical', 'tropical astrology'],
-      egyptian: ['egyptian', 'Egyptian astrology'], persian: ['persian', 'Persian astrology'], goldendawn: ['tropical', 'tropical astrology'], genekeys: ['tropical', 'tropical astrology']}[state.view];
-    $('learnLink').href = 'astrology.html#' + LEARN[0];
+    // the link under each section: "Learn more about" the section, opening its page on the site
+    const LEARN = {tropical: ['astrology.html#tropical', 'tropical astrology'], transits: ['astrology.html#tropical-cycles', 'transits'],
+      synastry: ['astrology.html#tropical-aspects', 'synastry'], jyotish: ['astrology.html#jyotish', 'Jyotish'], bazi: ['astrology.html#bazi', 'Bazi'],
+      egyptian: ['astrology.html#egyptian', 'Egyptian astrology'], persian: ['astrology.html#persian', 'Persian astrology'],
+      tarot: ['symbolism.html#tarot', 'tarot'], enneagram: ['symbolism.html#enneagram-personality', 'personality'],
+      ayurveda: ['flowing-body.html#prana-ayurveda', 'Ayurveda'], goldendawn: ['syntheses.html#golden-dawn', 'the Golden Dawn'],
+      humandesign: ['syntheses.html#human-design', 'Human Design'], genekeys: ['syntheses.html#gene-keys', 'Gene Keys']}[state.view];
+    $('learnLink').parentNode.hidden = !LEARN || (!state.chart && !['enneagram', 'ayurveda'].includes(state.view));
+    if (LEARN) { $('learnLink').href = LEARN[0]; $('learnLink').innerHTML = `Learn more about ${LEARN[1]} <span aria-hidden="true">→</span>`; }
   }
   document.querySelectorAll('.tabs [role="tab"]').forEach(b => b.addEventListener('click', () => { showView(b.dataset.view); saveUrl(); }));
   document.querySelectorAll('.chart-line [data-group]').forEach(b => b.addEventListener('click', () => { showView(lastIn[b.dataset.group]); saveUrl(); }));
