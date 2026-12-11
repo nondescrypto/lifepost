@@ -190,11 +190,6 @@
     <div class="tabs" role="tablist" aria-label="Your Stack">
       <button type="button" role="tab" data-view="stack" aria-controls="stack">Overview</button>
       <button type="button" role="tab" data-view="big-tech" aria-controls="big-tech">Open Options</button>
-      <button type="button" role="tab" data-view="linux" aria-controls="linux">Linux</button>
-      <button type="button" role="tab" data-view="phones" aria-controls="phones">Phones</button>
-      <button type="button" role="tab" data-view="apps" aria-controls="apps">Everyday Apps</button>
-      <button type="button" role="tab" data-view="self" aria-controls="self">Self-Hosting</button>
-      <button type="button" role="tab" data-view="hardware" aria-controls="hardware">Open Hardware</button>
     </div>
     <section class="panel" id="stack" role="tabpanel">
       <h2 class="part" id="stack-big">Your stack</h2>
@@ -285,6 +280,7 @@
   <tr><td>Websites</td><td class="pop">Squarespace, Wix</td><td class="alts">WordPress <i class="k k-o" title="Open source">open</i> <i class="k k-s" title="You can run it yourself">self-host</i> <i class="k k-h" title="A service run by a company or group">hosted</i><br>Ghost <i class="k k-o" title="Open source">open</i> <i class="k k-s" title="You can run it yourself">self-host</i> <i class="k k-h" title="A service run by a company or group">hosted</i> <i class="k k-p" title="Costs money, often with a free tier">paid</i><br>Hugo <i class="k k-o" title="Open source">open</i></td><td>Hugo builds a plain site that any cheap host can serve</td></tr>
   <tr><td>Website visits</td><td class="pop">Google Analytics</td><td class="alts">Plausible, Umami, Matomo <i class="k k-o" title="Open source">open</i> <i class="k k-s" title="You can run it yourself">self-host</i> <i class="k k-h" title="A service run by a company or group">hosted</i></td><td>Counts visits without following people</td></tr>
   <tr><td>Code hosting</td><td class="pop">GitHub</td><td class="alts">Codeberg <i class="k k-o" title="Open source">open</i> <i class="k k-h" title="A service run by a company or group">hosted</i><br>Forgejo, GitLab <i class="k k-o" title="Open source">open</i> <i class="k k-s" title="You can run it yourself">self-host</i></td><td>Codeberg is run by a German non-profit, on Forgejo</td></tr>
+  <tr><td>Running it all yourself</td><td class="pop">Big Tech&rsquo;s clouds</td><td class="alts">YunoHost <i class="k k-o" title="Open source">open</i> <i class="k k-s" title="You can run it yourself">self-host</i></td><td>Installs Nextcloud, Immich, Jellyfin and the rest on a small computer at home. You become the administrator: updates, and two backups, one away from home. A natural job to share in a community</td></tr>
 </tbody></table></div>
 </div>
 </div>
@@ -368,7 +364,7 @@
 </div>
 <div class="subpanel" id="os-linux" role="tabpanel">
 <h3 class="sub">Choosing a Linux</h3>
-<p class="part-lede">The same Linux at heart, in many versions, called distributions. See <a href="#linux">Linux</a> to start.</p>
+<p class="part-lede">The same Linux at heart, in many versions, called distributions. To start: run one from a USB stick, changing nothing; switch your apps first; back up; then install, alongside or instead. Forums are full of people glad to help.</p>
 <div class="scroll"><table class="bt opt"><thead><tr><th>Need</th><th>Popular</th><th>Open options</th><th>Note</th></tr></thead><tbody>
   <tr><td>Coming from Windows</td><td class="pop"></td><td class="alts">Linux Mint <i class="k k-o" title="Open source">open</i><br>Zorin OS <i class="k k-o" title="Open source">open</i></td><td>Familiar, calm, stable</td></tr>
   <tr><td>A modern, clean desktop</td><td class="pop"></td><td class="alts">Fedora <i class="k k-o" title="Open source">open</i></td><td>New features, well tested</td></tr>
@@ -390,7 +386,7 @@
 <h3 class="sub">From Android</h3>
 <p class="part-lede">Android&rsquo;s core is open; the Google layer on top is not. Replace it, or loosen it.</p>
 <div class="scroll"><table class="bt opt"><thead><tr><th>Need</th><th>Popular</th><th>Open options</th><th>Note</th></tr></thead><tbody>
-  <tr><td>Replace the system</td><td class="pop">Android with Google</td><td class="alts">GrapheneOS <i class="k k-o" title="Open source">open</i></td><td>The most private and secure; runs on recent Google Pixels. See <a href="#phones">Phones</a></td></tr>
+  <tr><td>Replace the system</td><td class="pop">Android with Google</td><td class="alts">GrapheneOS <i class="k k-o" title="Open source">open</i></td><td>The most private and secure; runs on recent Google Pixels. See <a href="#os-android">Phones</a></td></tr>
   <tr><td></td><td class="pop"></td><td class="alts">LineageOS <i class="k k-o" title="Open source">open</i></td><td>Community Android for many more phones, less hardened</td></tr>
   <tr><td></td><td class="pop"></td><td class="alts">/e/OS <i class="k k-o" title="Open source">open</i><br>iodéOS <i class="k k-o" title="Open source">open</i></td><td>Android without Google, sold ready on Fairphone and other phones</td></tr>
   <tr><td>App stores</td><td class="pop">Google Play</td><td class="alts">F-Droid <i class="k k-o" title="Open source">open</i><br>Accrescent <i class="k k-o" title="Open source">open</i></td><td>F-Droid carries only open source apps</td></tr>
@@ -434,7 +430,7 @@
 </div>
 <div class="subpanel" id="opt-hardware" role="tabpanel">
 <h2 class="part">Hardware</h2>
-<p class="part-lede">Things you can open, repair and build on. See also <a href="#hardware">Open hardware</a>.</p>
+<p class="part-lede">Things you can open, repair and build on. New laws in the EU and several US states now require makers to sell parts and share repair information: fixing what you own is the hardware side of free software.</p>
 <div class="scroll"><table class="bt opt"><thead><tr><th>Kind</th><th>Usual</th><th>Open or repairable</th><th>Note</th></tr></thead><tbody>
   <tr><td>Laptops</td><td class="pop">Sealed laptops with glued batteries</td><td class="alts">Framework</td><td>Built to open: every part sold, with guides. Its embedded controller firmware is open</td></tr>
   <tr><td></td><td class="pop"></td><td class="alts">MNT Reform</td><td>Open hardware: schematics and case designs published for anyone to build</td></tr>
@@ -472,7 +468,7 @@
         <tr><td>Meet</td><td class="alts">Jitsi Meet <i class="k k-o" title="Open source">open</i> <i class="k k-s" title="You can run it yourself">self-host</i> <i class="k k-h" title="A service run by a company or group">hosted</i><br>BigBlueButton <i class="k k-o" title="Open source">open</i> <i class="k k-s" title="You can run it yourself">self-host</i></td><td>Jitsi works in the browser with no sign-up</td></tr>
         <tr><td>Translate</td><td class="alts">Firefox Translations <i class="k k-o" title="Open source">open</i><br>LibreTranslate <i class="k k-o" title="Open source">open</i> <i class="k k-s" title="You can run it yourself">self-host</i></td><td>Firefox translates on your own machine; nothing is sent away</td></tr>
         <tr><td>Gemini, Assistant</td><td class="alts">Ollama, Jan, llama.cpp <i class="k k-o" title="Open source">open</i></td><td>Open-weight models run on your own computer. See <a href="ai.html">Artificial intelligence</a></td></tr>
-        <tr><td>Android, Play Store</td><td class="alts">GrapheneOS, LineageOS, /e/OS <i class="k k-o" title="Open source">open</i><br>F-Droid, Accrescent <i class="k k-o" title="Open source">open</i></td><td>See <a href="#phones">Phones</a></td></tr>
+        <tr><td>Android, Play Store</td><td class="alts">GrapheneOS, LineageOS, /e/OS <i class="k k-o" title="Open source">open</i><br>F-Droid, Accrescent <i class="k k-o" title="Open source">open</i></td><td>See <a href="#os-android">Phones</a></td></tr>
         <tr><td>Gboard</td><td class="alts">HeliBoard <i class="k k-o" title="Open source">open</i></td><td>An open keyboard that never goes online</td></tr>
         <tr><td>Authenticator</td><td class="alts">Aegis <i class="k k-o" title="Open source">open</i><br>Ente Auth <i class="k k-o" title="Open source">open</i></td><td>Back up the codes; losing the phone should not lock you out</td></tr>
         <tr><td>Analytics</td><td class="alts">Plausible, Umami, Matomo <i class="k k-o" title="Open source">open</i> <i class="k k-s" title="You can run it yourself">self-host</i> <i class="k k-h" title="A service run by a company or group">hosted</i></td><td>For your own website: counts visits without following people</td></tr>
@@ -484,7 +480,7 @@
       <h2 class="part">Microsoft</h2>
       <p class="part-lede">The desktop and the office. The work tools are the hard part, since others send you their files.</p>
       <div class="scroll"><table class="bt"><thead><tr><th>Theirs</th><th>Instead</th><th>Note</th></tr></thead><tbody>
-        <tr><td>Windows</td><td class="alts">Linux Mint, Fedora, Ubuntu <i class="k k-o" title="Open source">open</i></td><td>See <a href="#linux">Linux</a></td></tr>
+        <tr><td>Windows</td><td class="alts">Linux Mint, Fedora, Ubuntu <i class="k k-o" title="Open source">open</i></td><td>See <a href="#os-linux">Linux</a></td></tr>
         <tr><td>Office, Microsoft 365</td><td class="alts">LibreOffice <i class="k k-o" title="Open source">open</i><br>OnlyOffice, Collabora Online <i class="k k-o" title="Open source">open</i> <i class="k k-s" title="You can run it yourself">self-host</i><br>CryptPad <i class="k k-o" title="Open source">open</i> <i class="k k-s" title="You can run it yourself">self-host</i> <i class="k k-h" title="A service run by a company or group">hosted</i></td><td>Opens and saves Word, Excel and PowerPoint files; complex macros may not carry over</td></tr>
         <tr><td>Outlook</td><td class="alts">Thunderbird <i class="k k-o" title="Open source">open</i><br>Proton Mail, Tuta <i class="k k-o" title="Open source">open</i> <i class="k k-h" title="A service run by a company or group">hosted</i> <i class="k k-p" title="Costs money, often with a free tier">paid</i></td><td>Thunderbird handles mail, calendar and contacts together</td></tr>
         <tr><td>OneDrive</td><td class="alts">Nextcloud <i class="k k-o" title="Open source">open</i> <i class="k k-s" title="You can run it yourself">self-host</i><br>Syncthing <i class="k k-o" title="Open source">open</i> <i class="k k-s" title="You can run it yourself">self-host</i><br>Proton Drive <i class="k k-o" title="Open source">open</i> <i class="k k-h" title="A service run by a company or group">hosted</i> <i class="k k-p" title="Costs money, often with a free tier">paid</i></td><td></td></tr>
@@ -568,126 +564,6 @@
       </div>
       </div>
 </div>
-    </section>
-    <section class="panel" id="linux" role="tabpanel" hidden>
-      <h2 class="part" id="linux-big">Linux</h2>
-      <p class="part-lede">A free operating system for computers, made by thousands of people and companies. It comes in many versions, called distributions.</p>
-      <div class="subtabs" role="tablist" aria-label="Sections"><button type="button" role="tab" data-sub="linux-choose" aria-controls="linux-choose">Choosing</button><button type="button" role="tab" data-sub="linux-start" aria-controls="linux-start">Starting</button></div>
-      <div class="subpanel" id="linux-choose" role="tabpanel">
-      <h2 class="part">Choosing</h2>
-      <div class="scroll"><table><thead><tr><th>Distribution</th><th>For</th><th>Note</th></tr></thead><tbody>
-        <tr><td>Linux Mint</td><td>Coming from Windows</td><td>Familiar, calm, stable</td></tr>
-        <tr><td>Fedora</td><td>A modern, clean desktop</td><td>New features, well tested</td></tr>
-        <tr><td>Ubuntu</td><td>Wide support</td><td>The best known</td></tr>
-        <tr><td>Debian</td><td>Stability, servers, old machines</td><td>Community-run since 1993</td></tr>
-        <tr><td>Pop!_OS, Bazzite</td><td>Games and graphics</td><td>Valve&rsquo;s Steam Deck runs Linux too</td></tr>
-      </tbody></table></div>
-      </div>
-      <div class="subpanel" id="linux-start" role="tabpanel">
-      <h2 class="part">Starting</h2>
-      <div class="flow"><div class="node"><b>Try</b>Run it from a USB stick, changing nothing</div><i></i><div class="node"><b>Switch apps first</b>Firefox, LibreOffice, Thunderbird on your current system</div><i></i><div class="node"><b>Back up</b>Then install, alongside or instead</div><i></i><div class="node"><b>Ask</b>Forums are full of people glad to help</div></div>
-      <div class="together"><h3>Old machines, new life</h3>
-        <p>Linux runs well on computers too old for the latest Windows or macOS. A light distribution keeps a ten-year-old laptop useful, and out of the landfill.</p></div>
-      </div>
-    </section>
-    <section class="panel" id="phones" role="tabpanel" hidden>
-      <h2 class="part" id="phones-big">Phones</h2>
-      <p class="part-lede">The most personal computer you own, and the least open. Android&rsquo;s core is open source; most phones then add closed apps and services on top.</p>
-      <div class="subtabs" role="tablist" aria-label="Sections"><button type="button" role="tab" data-sub="phones-graphene" aria-controls="phones-graphene">GrapheneOS</button><button type="button" role="tab" data-sub="phones-other" aria-controls="phones-other">Other options</button><button type="button" role="tab" data-sub="phones-honest" aria-controls="phones-honest">An honest look</button></div>
-      <div class="subpanel" id="phones-graphene" role="tabpanel">
-      <h2 class="part">GrapheneOS</h2>
-      <p class="part-lede">A non-profit, open source version of Android built for privacy and security.</p>
-      <div class="cards">
-        <section class="section"><h3>No Google by default</h3><span class="who">Your choice</span>
-          <p>Google Play can be added as an ordinary app, locked in the same sandbox as any other, with no special access.</p></section>
-        <section class="section"><h3>Permissions you control</h3><span class="who">Fine-grained</span>
-          <p>Switch off network or sensors for any app. Give an app only the files or contacts you pick.</p></section>
-        <section class="section"><h3>Hardened</h3><span class="who">Below the surface</span>
-          <p>Stronger memory protection, exploit defences, and automatic reboots that lock data back up.</p></section>
-      </div>
-      </div>
-      <div class="subpanel" id="phones-other" role="tabpanel">
-      <h2 class="part">Other options</h2>
-      <div class="scroll"><table><thead><tr><th>Option</th><th>What</th><th>Note</th></tr></thead><tbody>
-        <tr><td>LineageOS</td><td>Community Android</td><td>Runs on many more phones, less hardened</td></tr>
-        <tr><td>/e/OS</td><td>Android without Google</td><td>Sold ready on phones</td></tr>
-        <tr><td>Fairphone</td><td>A repairable phone</td><td>Parts you can swap yourself</td></tr>
-        <tr><td>F-Droid</td><td>An app store of only open source apps</td><td>Works on any Android</td></tr>
-      </tbody></table></div>
-      </div>
-      <div class="subpanel" id="phones-honest" role="tabpanel">
-      <h2 class="part">An honest look</h2>
-      <div class="together"><h3>Trade-offs</h3>
-        <p>GrapheneOS supports only phones that meet its security needs, which today means recent Google Pixels. Some banking and payment apps refuse to run on anything but stock Android. Installing is simple with its web installer, but it is a change of habits. On iPhone there is no open option.</p></div>
-      </div>
-    </section>
-    <section class="panel" id="apps" role="tabpanel" hidden>
-      <h2 class="part" id="apps-big">Everyday apps</h2>
-      <p class="part-lede">Change one at a time. Most work on Windows and Mac too. For every layer, and company by company, see <a href="#big-tech">Open options</a>.</p>
-      <div class="scroll"><table><thead><tr><th>Instead of</th><th>Try</th></tr></thead><tbody>
-        <tr class="grp"><th colspan="2">Browsing and search</th></tr>
-        <tr><td>Chrome, Edge, Safari</td><td>Firefox, LibreWolf</td></tr>
-        <tr><td>Google, Bing</td><td>SearXNG, DuckDuckGo, Brave Search, Kagi</td></tr>
-        <tr class="grp"><th colspan="2">Mail and calendar</th></tr>
-        <tr><td>Gmail, Outlook, iCloud Mail</td><td>Proton Mail, Tuta, Thunderbird</td></tr>
-        <tr><td>Google Calendar, Outlook</td><td>Proton Calendar, Nextcloud, Thunderbird</td></tr>
-        <tr class="grp"><th colspan="2">Messages and calls</th></tr>
-        <tr><td>WhatsApp, iMessage, Messenger</td><td>Signal</td></tr>
-        <tr><td>Slack, Discord, Teams</td><td>Element (Matrix), Zulip</td></tr>
-        <tr><td>Zoom, Meet, FaceTime</td><td>Jitsi Meet, Signal calls</td></tr>
-        <tr class="grp"><th colspan="2">Files and photos</th></tr>
-        <tr><td>Google Drive, OneDrive, iCloud</td><td>Nextcloud, Syncthing, Proton Drive</td></tr>
-        <tr><td>Google Photos, iCloud Photos</td><td>Immich, Ente</td></tr>
-        <tr><td>AirDrop</td><td>LocalSend</td></tr>
-        <tr class="grp"><th colspan="2">Office and notes</th></tr>
-        <tr><td>Microsoft Office, Google Docs</td><td>LibreOffice, OnlyOffice, CryptPad</td></tr>
-        <tr><td>Notion, Evernote, OneNote</td><td>Joplin, Logseq, Standard Notes</td></tr>
-        <tr class="grp"><th colspan="2">Security</th></tr>
-        <tr><td>LastPass, 1Password, Keychain</td><td>Bitwarden, KeePassXC</td></tr>
-        <tr><td>Google or Microsoft Authenticator</td><td>Aegis, Ente Auth</td></tr>
-        <tr class="grp"><th colspan="2">Creative</th></tr>
-        <tr><td>Photoshop, Illustrator</td><td>Krita, GIMP, Inkscape</td></tr>
-        <tr><td>Lightroom</td><td>darktable, RawTherapee</td></tr>
-        <tr><td>Premiere, Final Cut</td><td>Kdenlive, Shotcut, Blender</td></tr>
-        <tr><td>Logic, GarageBand</td><td>Ardour, LMMS</td></tr>
-        <tr class="grp"><th colspan="2">Maps and travel</th></tr>
-        <tr><td>Google Maps, Apple Maps</td><td>Organic Maps, CoMaps, OsmAnd</td></tr>
-        <tr class="grp"><th colspan="2">Social</th></tr>
-        <tr><td>X, Facebook</td><td>Mastodon, Friendica</td></tr>
-        <tr><td>Instagram</td><td>Pixelfed</td></tr>
-        <tr><td>YouTube</td><td>PeerTube, NewPipe, FreeTube</td></tr>
-        <tr><td>Reddit</td><td>Lemmy</td></tr>
-      </tbody></table></div>
-    </section>
-    <section class="panel" id="self" role="tabpanel" hidden>
-      <h2 class="part" id="self-big">Self-hosting</h2>
-      <p class="part-lede">Run your own cloud on a small computer at home, or one shared by a village. Your data stays with you.</p>
-      <div class="scroll"><table><thead><tr><th>Tool</th><th>Replaces</th></tr></thead><tbody>
-        <tr><td>Nextcloud</td><td>Google Drive, Calendar, Contacts</td></tr>
-        <tr><td>Syncthing</td><td>Dropbox, with no server at all</td></tr>
-        <tr><td>Immich</td><td>Google Photos</td></tr>
-        <tr><td>Jellyfin</td><td>Streaming services, for your own films and music</td></tr>
-        <tr><td>Home Assistant</td><td>Smart home clouds</td></tr>
-        <tr><td>YunoHost</td><td>An easy way to install all of the above</td></tr>
-      </tbody></table></div>
-      <div class="together"><h3>The catch</h3>
-        <p>You become the administrator: updates, backups, and fixing it when it breaks. Keep two backups, one away from home. This is a natural job to share in a community.</p></div>
-    </section>
-    <section class="panel" id="hardware" role="tabpanel" hidden>
-      <h2 class="part" id="hardware-big">Open hardware</h2>
-      <p class="part-lede">The same ideas, in things you can hold: designs you can see, repair and build on.</p>
-      <div class="cards">
-        <section class="section"><h3>Repairable</h3><span class="who">Framework, Fairphone</span>
-          <p>Laptops and phones built to be opened, with parts and guides sold openly.</p></section>
-        <section class="section"><h3>Open chips</h3><span class="who">RISC-V</span>
-          <p>An open instruction set anyone can build processors on, without licence fees.</p></section>
-        <section class="section"><h3>Makers</h3><span class="who">Arduino, 3D printers</span>
-          <p>Open boards and printers that started the maker movement.</p></section>
-        <section class="section"><h3>Machines</h3><span class="who">Open Source Ecology</span>
-          <p>Open designs for farm and building machines. See <a href="parallel-systems.html#tech">Tech for Networks</a>.</p></section>
-      </div>
-      <div class="together"><h3>Right to repair</h3>
-        <p>New laws in the EU and several US states now require makers to sell parts and share repair information. Fixing what you own is the hardware side of free software.</p></div>
     </section>
   </section>
 
@@ -778,6 +654,11 @@
   </section>
 </main>
 <footer class="wrap"><a href="../index.html" aria-label="Back to home">&larr; <svg class="sun-mark" viewBox="0 0 20 20" width="1em" height="1em" aria-hidden="true" style="width:2.2em;height:2.2em;vertical-align:-.75em;overflow:visible"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="10" cy="10" r="2.6" fill="currentColor"/></svg></a></footer>
+<script>
+  /* the old Linux, Phones, Everyday Apps, Self-Hosting and Open Hardware tabs now live in Open Options */
+  (function () { var to = {linux: 'os-linux', phones: 'os-android', apps: 'opt-apps', self: 'svc-home', hardware: 'opt-hardware'}, h = location.hash.slice(1);
+    if (to[h]) history.replaceState(null, '', '#' + to[h]); })();
+</script>
 <script src="../self-work/body/fw-tabs.js?v=5"></script>
 </body>
 </html>
