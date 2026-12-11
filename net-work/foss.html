@@ -42,6 +42,8 @@
   tr.grp th{text-align:left;font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);padding-top:18px}
   @media (max-width:600px){.bt td:first-child{white-space:normal}}
   @media (max-width:600px){.stack .lay{grid-template-columns:1fr 1fr}.stack .name{grid-column:1/-1;border:0;border-bottom:1px solid var(--hair);padding:10px}.stack .closed{text-align:left}.stack .top .name{display:none}}
+  .bt.opt td.pop{opacity:.75;font-size:.88rem}
+  .bt.opt td:first-child{white-space:normal}
 </style>
 </head>
 <body class="world">
@@ -187,7 +189,7 @@
   <section class="fw" id="your-stack" role="tabpanel" hidden>
     <div class="tabs" role="tablist" aria-label="Your Stack">
       <button type="button" role="tab" data-view="stack" aria-controls="stack">Overview</button>
-      <button type="button" role="tab" data-view="big-tech" aria-controls="big-tech">Leaving Big Tech</button>
+      <button type="button" role="tab" data-view="big-tech" aria-controls="big-tech">Open Options</button>
       <button type="button" role="tab" data-view="linux" aria-controls="linux">Linux</button>
       <button type="button" role="tab" data-view="phones" aria-controls="phones">Phones</button>
       <button type="button" role="tab" data-view="apps" aria-controls="apps">Everyday Apps</button>
@@ -209,10 +211,249 @@
         <p>Apps and services are the easiest to change and hold most of your data. The operating system is the big step. Firmware and hardware are the hardest, and the least open today.</p></div>
     </section>
     <section class="panel" id="big-tech" role="tabpanel" hidden>
-      <h2 class="part" id="bt-big">Leaving Big Tech</h2>
-      <p class="part-lede">Google, Microsoft and Apple each offer a whole world, joined together so that leaving one part pulls on the rest. Here is what can replace each part, one piece at a time.</p>
+      <h2 class="part" id="bt-big">Open options</h2>
+      <p class="part-lede">For each layer of your stack, the popular choice and the open ones. Change one piece at a time, starting from the top.</p>
       <p class="bt-key"><span><i class="k k-o">open</i> Open source</span><span><i class="k k-s">self-host</i> You can run it yourself</span><span><i class="k k-h">hosted</i> A service run by a company or group</span><span><i class="k k-c">closed</i> Closed source, but private by design</span><span><i class="k k-p">paid</i> Costs money, often with a free tier</span></p>
-      <div class="subtabs" role="tablist" aria-label="Sections"><button type="button" role="tab" data-sub="bt-google" aria-controls="bt-google">Google</button><button type="button" role="tab" data-sub="bt-microsoft" aria-controls="bt-microsoft">Microsoft</button><button type="button" role="tab" data-sub="bt-apple" aria-controls="bt-apple">Apple</button><button type="button" role="tab" data-sub="bt-others" aria-controls="bt-others">Meta, Amazon and others</button><button type="button" role="tab" data-sub="bt-move" aria-controls="bt-move">Moving out</button><button type="button" role="tab" data-sub="bt-honest" aria-controls="bt-honest">An honest look</button></div>
+      <div class="subtabs" role="tablist" aria-label="Sections"><button type="button" role="tab" data-sub="opt-services" aria-controls="opt-services">Services</button><button type="button" role="tab" data-sub="opt-apps" aria-controls="opt-apps">Apps</button><button type="button" role="tab" data-sub="opt-os" aria-controls="opt-os">Operating Systems</button><button type="button" role="tab" data-sub="opt-firmware" aria-controls="opt-firmware">Firmware</button><button type="button" role="tab" data-sub="opt-hardware" aria-controls="opt-hardware">Hardware</button><button type="button" role="tab" data-sub="opt-moving" aria-controls="opt-moving">Moving Out</button></div>
+<div class="subpanel" id="opt-services" role="tabpanel">
+<h2 class="part">Services</h2>
+<p class="part-lede">What runs on someone else&rsquo;s computer. The popular choice, then the open ones.</p>
+<div class="subtabs inner" role="tablist" aria-label="Sections"><button type="button" role="tab" data-sub="svc-messaging" aria-controls="svc-messaging">Messaging</button><button type="button" role="tab" data-sub="svc-files" aria-controls="svc-files">Files</button><button type="button" role="tab" data-sub="svc-privacy" aria-controls="svc-privacy">Privacy</button><button type="button" role="tab" data-sub="svc-media" aria-controls="svc-media">Media</button><button type="button" role="tab" data-sub="svc-home" aria-controls="svc-home">Home, AI and the web</button></div>
+<div class="subpanel" id="svc-messaging" role="tabpanel">
+<h3 class="sub">Messaging</h3>
+<p class="part-lede">Chat, calls, mail and social: the hardest to move, because the people come too. Move a group at a time.</p>
+<div class="scroll"><table class="bt opt"><thead><tr><th>Need</th><th>Popular</th><th>Open options</th><th>Note</th></tr></thead><tbody>
+  <tr><td>Chat</td><td class="pop">WhatsApp, iMessage, Messenger, Telegram</td><td class="alts">Signal <i class="k k-o" title="Open source">open</i> <i class="k k-h" title="A service run by a company or group">hosted</i><br>SimpleX Chat <i class="k k-o" title="Open source">open</i> <i class="k k-s" title="You can run it yourself">self-host</i><br>Delta Chat <i class="k k-o" title="Open source">open</i></td><td>Signal encrypts everything end to end. SimpleX needs no phone number or user ID. Delta Chat works over ordinary email. Telegram&rsquo;s chats are not end-to-end encrypted unless you start a secret chat</td></tr>
+  <tr><td>Group and team chat</td><td class="pop">Slack, Discord, Microsoft Teams</td><td class="alts">Element (Matrix) <i class="k k-o" title="Open source">open</i> <i class="k k-s" title="You can run it yourself">self-host</i> <i class="k k-h" title="A service run by a company or group">hosted</i><br>Zulip <i class="k k-o" title="Open source">open</i> <i class="k k-s" title="You can run it yourself">self-host</i> <i class="k k-h" title="A service run by a company or group">hosted</i><br>Mattermost <i class="k k-o" title="Open source">open</i> <i class="k k-s" title="You can run it yourself">self-host</i><br>Rocket.Chat <i class="k k-o" title="Open source">open</i> <i class="k k-s" title="You can run it yourself">self-host</i></td><td>Matrix servers talk to each other, like email: join a room on any server from any other</td></tr>
+  <tr><td>Video calls</td><td class="pop">Zoom, Google Meet, Teams, FaceTime</td><td class="alts">Jitsi Meet <i class="k k-o" title="Open source">open</i> <i class="k k-s" title="You can run it yourself">self-host</i> <i class="k k-h" title="A service run by a company or group">hosted</i><br>BigBlueButton <i class="k k-o" title="Open source">open</i> <i class="k k-s" title="You can run it yourself">self-host</i><br>Signal calls <i class="k k-o" title="Open source">open</i> <i class="k k-h" title="A service run by a company or group">hosted</i></td><td>Jitsi runs in the browser with no account; BigBlueButton is built for classes</td></tr>
+  <tr><td>Email</td><td class="pop">Gmail, Outlook, iCloud Mail, Yahoo</td><td class="alts">Proton Mail <i class="k k-o" title="Open source">open</i> <i class="k k-h" title="A service run by a company or group">hosted</i> <i class="k k-p" title="Costs money, often with a free tier">paid</i><br>Tuta <i class="k k-o" title="Open source">open</i> <i class="k k-h" title="A service run by a company or group">hosted</i> <i class="k k-p" title="Costs money, often with a free tier">paid</i><br>mailbox.org <i class="k k-h" title="A service run by a company or group">hosted</i> <i class="k k-p" title="Costs money, often with a free tier">paid</i><br>Thunderbird (the app) <i class="k k-o" title="Open source">open</i></td><td>Use your own domain name and you can change provider later without changing address</td></tr>
+  <tr><td>Email aliases</td><td class="pop">Hide My Email (Apple), your real address</td><td class="alts">SimpleLogin <i class="k k-o" title="Open source">open</i> <i class="k k-s" title="You can run it yourself">self-host</i> <i class="k k-h" title="A service run by a company or group">hosted</i> <i class="k k-p" title="Costs money, often with a free tier">paid</i><br>addy.io <i class="k k-o" title="Open source">open</i> <i class="k k-s" title="You can run it yourself">self-host</i> <i class="k k-h" title="A service run by a company or group">hosted</i> <i class="k k-p" title="Costs money, often with a free tier">paid</i></td><td>A different address for every shop and site; switch one off when it starts to spam</td></tr>
+  <tr><td>Social media</td><td class="pop">X, Facebook, Threads</td><td class="alts">Mastodon <i class="k k-o" title="Open source">open</i> <i class="k k-s" title="You can run it yourself">self-host</i><br>Bluesky <i class="k k-o" title="Open source">open</i> <i class="k k-h" title="A service run by a company or group">hosted</i><br>Friendica <i class="k k-o" title="Open source">open</i> <i class="k k-s" title="You can run it yourself">self-host</i></td><td>Mastodon is many servers run by different people, joined as one network</td></tr>
+  <tr><td>Photos and video sharing</td><td class="pop">Instagram, TikTok</td><td class="alts">Pixelfed <i class="k k-o" title="Open source">open</i> <i class="k k-s" title="You can run it yourself">self-host</i></td><td>Joins the same network as Mastodon</td></tr>
+  <tr><td>Forums</td><td class="pop">Reddit, Facebook groups</td><td class="alts">Lemmy <i class="k k-o" title="Open source">open</i> <i class="k k-s" title="You can run it yourself">self-host</i><br>Discourse <i class="k k-o" title="Open source">open</i> <i class="k k-s" title="You can run it yourself">self-host</i> <i class="k k-h" title="A service run by a company or group">hosted</i></td><td>Discourse suits a community&rsquo;s own forum</td></tr>
+</tbody></table></div>
+</div>
+<div class="subpanel" id="svc-files" role="tabpanel">
+<h3 class="sub">Files</h3>
+<p class="part-lede">Where your documents, photos and notes live, and who else can read them.</p>
+<div class="scroll"><table class="bt opt"><thead><tr><th>Need</th><th>Popular</th><th>Open options</th><th>Note</th></tr></thead><tbody>
+  <tr><td>Cloud storage</td><td class="pop">Google Drive, Dropbox, OneDrive, iCloud Drive</td><td class="alts">Nextcloud <i class="k k-o" title="Open source">open</i> <i class="k k-s" title="You can run it yourself">self-host</i> <i class="k k-h" title="A service run by a company or group">hosted</i><br>Syncthing <i class="k k-o" title="Open source">open</i> <i class="k k-s" title="You can run it yourself">self-host</i><br>Seafile <i class="k k-o" title="Open source">open</i> <i class="k k-s" title="You can run it yourself">self-host</i><br>Proton Drive <i class="k k-o" title="Open source">open</i> <i class="k k-h" title="A service run by a company or group">hosted</i> <i class="k k-p" title="Costs money, often with a free tier">paid</i></td><td>Syncthing keeps folders the same across your devices with no server in the middle</td></tr>
+  <tr><td>Sending files</td><td class="pop">WeTransfer, AirDrop, Nearby Share</td><td class="alts">LocalSend <i class="k k-o" title="Open source">open</i><br>Magic Wormhole <i class="k k-o" title="Open source">open</i></td><td>LocalSend works across Windows, Mac, Linux, Android and iPhone on the same Wi-Fi</td></tr>
+  <tr><td>Photos</td><td class="pop">Google Photos, iCloud Photos, Amazon Photos</td><td class="alts">Immich <i class="k k-o" title="Open source">open</i> <i class="k k-s" title="You can run it yourself">self-host</i><br>Ente <i class="k k-o" title="Open source">open</i> <i class="k k-s" title="You can run it yourself">self-host</i> <i class="k k-h" title="A service run by a company or group">hosted</i> <i class="k k-p" title="Costs money, often with a free tier">paid</i><br>PhotoPrism <i class="k k-o" title="Open source">open</i> <i class="k k-s" title="You can run it yourself">self-host</i></td><td>Immich feels much like Google Photos, on your own machine</td></tr>
+  <tr><td>Backup</td><td class="pop">iCloud Backup, OneDrive backup, Backblaze</td><td class="alts">Restic <i class="k k-o" title="Open source">open</i><br>BorgBackup <i class="k k-o" title="Open source">open</i><br>Kopia <i class="k k-o" title="Open source">open</i><br>Duplicati <i class="k k-o" title="Open source">open</i></td><td>Encrypted before it leaves your machine. Keep one copy at home and one somewhere else</td></tr>
+  <tr><td>Documents online</td><td class="pop">Google Docs, Microsoft 365, Dropbox Paper</td><td class="alts">CryptPad <i class="k k-o" title="Open source">open</i> <i class="k k-s" title="You can run it yourself">self-host</i> <i class="k k-h" title="A service run by a company or group">hosted</i><br>Collabora Online <i class="k k-o" title="Open source">open</i> <i class="k k-s" title="You can run it yourself">self-host</i><br>OnlyOffice Docs <i class="k k-o" title="Open source">open</i> <i class="k k-s" title="You can run it yourself">self-host</i></td><td>Collabora and OnlyOffice also run inside Nextcloud</td></tr>
+  <tr><td>Notes</td><td class="pop">Notion, Evernote, OneNote, Apple Notes, Keep</td><td class="alts">Joplin <i class="k k-o" title="Open source">open</i> <i class="k k-s" title="You can run it yourself">self-host</i><br>Logseq <i class="k k-o" title="Open source">open</i><br>AppFlowy <i class="k k-o" title="Open source">open</i> <i class="k k-s" title="You can run it yourself">self-host</i><br>Standard Notes <i class="k k-o" title="Open source">open</i> <i class="k k-h" title="A service run by a company or group">hosted</i> <i class="k k-p" title="Costs money, often with a free tier">paid</i></td><td>AppFlowy is closest to Notion; Joplin and Logseq keep plain files you own</td></tr>
+  <tr><td>Calendar and contacts</td><td class="pop">Google Calendar, Outlook, iCloud</td><td class="alts">Nextcloud <i class="k k-o" title="Open source">open</i> <i class="k k-s" title="You can run it yourself">self-host</i> <i class="k k-h" title="A service run by a company or group">hosted</i><br>Proton Calendar, Tuta <i class="k k-o" title="Open source">open</i> <i class="k k-h" title="A service run by a company or group">hosted</i> <i class="k k-p" title="Costs money, often with a free tier">paid</i><br>DAVx⁵ <i class="k k-o" title="Open source">open</i></td><td>DAVx⁵ syncs any standard calendar and contacts to Android</td></tr>
+  <tr><td>Forms and surveys</td><td class="pop">Google Forms, Typeform, SurveyMonkey</td><td class="alts">CryptPad Form <i class="k k-o" title="Open source">open</i> <i class="k k-s" title="You can run it yourself">self-host</i> <i class="k k-h" title="A service run by a company or group">hosted</i><br>LimeSurvey <i class="k k-o" title="Open source">open</i> <i class="k k-s" title="You can run it yourself">self-host</i><br>Framaforms <i class="k k-o" title="Open source">open</i> <i class="k k-h" title="A service run by a company or group">hosted</i></td><td>Framaforms is run by Framasoft, a French non-profit</td></tr>
+</tbody></table></div>
+</div>
+<div class="subpanel" id="svc-privacy" role="tabpanel">
+<h3 class="sub">Privacy</h3>
+<p class="part-lede">The tools that keep the rest private.</p>
+<div class="scroll"><table class="bt opt"><thead><tr><th>Need</th><th>Popular</th><th>Open options</th><th>Note</th></tr></thead><tbody>
+  <tr><td>VPN</td><td class="pop">NordVPN, ExpressVPN, Surfshark</td><td class="alts">Mullvad <i class="k k-o" title="Open source">open</i> <i class="k k-h" title="A service run by a company or group">hosted</i> <i class="k k-p" title="Costs money, often with a free tier">paid</i><br>Proton VPN <i class="k k-o" title="Open source">open</i> <i class="k k-h" title="A service run by a company or group">hosted</i> <i class="k k-p" title="Costs money, often with a free tier">paid</i><br>IVPN <i class="k k-o" title="Open source">open</i> <i class="k k-h" title="A service run by a company or group">hosted</i> <i class="k k-p" title="Costs money, often with a free tier">paid</i><br>WireGuard <i class="k k-o" title="Open source">open</i> <i class="k k-s" title="You can run it yourself">self-host</i></td><td>A VPN moves your trust from your internet provider to the VPN; it does not make you anonymous. Mullvad needs no email, and takes cash</td></tr>
+  <tr><td>Anonymity</td><td class="pop">An ordinary browser</td><td class="alts">Tor Browser <i class="k k-o" title="Open source">open</i></td><td>Bounces your traffic through three volunteer relays, so no one point sees both who you are and where you go</td></tr>
+  <tr><td>Passwords</td><td class="pop">LastPass, 1Password, Dashlane, iCloud Keychain</td><td class="alts">Bitwarden <i class="k k-o" title="Open source">open</i> <i class="k k-s" title="You can run it yourself">self-host</i> <i class="k k-h" title="A service run by a company or group">hosted</i> <i class="k k-p" title="Costs money, often with a free tier">paid</i><br>KeePassXC <i class="k k-o" title="Open source">open</i><br>Proton Pass <i class="k k-o" title="Open source">open</i> <i class="k k-h" title="A service run by a company or group">hosted</i> <i class="k k-p" title="Costs money, often with a free tier">paid</i><br>Vaultwarden <i class="k k-o" title="Open source">open</i> <i class="k k-s" title="You can run it yourself">self-host</i></td><td>KeePassXC keeps one encrypted file you can store anywhere; Vaultwarden is a small Bitwarden server of your own</td></tr>
+  <tr><td>Two-step codes</td><td class="pop">Google or Microsoft Authenticator, Authy</td><td class="alts">Aegis (Android) <i class="k k-o" title="Open source">open</i><br>Ente Auth <i class="k k-o" title="Open source">open</i><br>2FAS <i class="k k-o" title="Open source">open</i></td><td>Back up the codes: losing the phone should not lock you out</td></tr>
+  <tr><td>Search</td><td class="pop">Google, Bing</td><td class="alts">SearXNG <i class="k k-o" title="Open source">open</i> <i class="k k-s" title="You can run it yourself">self-host</i><br>DuckDuckGo <i class="k k-c" title="Closed source, but private by design">closed</i> <i class="k k-h" title="A service run by a company or group">hosted</i><br>Brave Search <i class="k k-c" title="Closed source, but private by design">closed</i> <i class="k k-h" title="A service run by a company or group">hosted</i><br>Kagi <i class="k k-c" title="Closed source, but private by design">closed</i> <i class="k k-h" title="A service run by a company or group">hosted</i> <i class="k k-p" title="Costs money, often with a free tier">paid</i></td><td>SearXNG gathers results from many engines without passing on who asked</td></tr>
+  <tr><td>Blocking ads and trackers</td><td class="pop">Nothing, or your internet provider</td><td class="alts">uBlock Origin <i class="k k-o" title="Open source">open</i><br>Pi-hole, AdGuard Home <i class="k k-o" title="Open source">open</i> <i class="k k-s" title="You can run it yourself">self-host</i></td><td>uBlock Origin in the browser; Pi-hole blocks for every device in the house</td></tr>
+  <tr><td>DNS</td><td class="pop">Your provider, Google (8.8.8.8)</td><td class="alts">Quad9 <i class="k k-h" title="A service run by a company or group">hosted</i><br>Pi-hole, AdGuard Home <i class="k k-o" title="Open source">open</i> <i class="k k-s" title="You can run it yourself">self-host</i></td><td>Quad9 is a Swiss non-profit that blocks known malicious sites</td></tr>
+</tbody></table></div>
+</div>
+<div class="subpanel" id="svc-media" role="tabpanel">
+<h3 class="sub">Media</h3>
+<p class="part-lede">Watch, listen and read without being watched.</p>
+<div class="scroll"><table class="bt opt"><thead><tr><th>Need</th><th>Popular</th><th>Open options</th><th>Note</th></tr></thead><tbody>
+  <tr><td>Video</td><td class="pop">YouTube</td><td class="alts">PeerTube <i class="k k-o" title="Open source">open</i> <i class="k k-s" title="You can run it yourself">self-host</i><br>NewPipe (Android), FreeTube (computer) <i class="k k-o" title="Open source">open</i><br>Invidious <i class="k k-o" title="Open source">open</i> <i class="k k-s" title="You can run it yourself">self-host</i></td><td>NewPipe and FreeTube watch YouTube without an account, ads or tracking</td></tr>
+  <tr><td>Films and TV</td><td class="pop">Netflix, Prime Video, Disney+</td><td class="alts">Jellyfin <i class="k k-o" title="Open source">open</i> <i class="k k-s" title="You can run it yourself">self-host</i><br>Kodi <i class="k k-o" title="Open source">open</i></td><td>For films and shows you own; a server at home streams them to every screen</td></tr>
+  <tr><td>Music</td><td class="pop">Spotify, Apple Music, YouTube Music</td><td class="alts">Navidrome <i class="k k-o" title="Open source">open</i> <i class="k k-s" title="You can run it yourself">self-host</i><br>Jellyfin <i class="k k-o" title="Open source">open</i> <i class="k k-s" title="You can run it yourself">self-host</i><br>Funkwhale <i class="k k-o" title="Open source">open</i> <i class="k k-s" title="You can run it yourself">self-host</i></td><td>Buy music outright, from Bandcamp or the artist, and play it from your own library</td></tr>
+  <tr><td>Podcasts</td><td class="pop">Spotify, Apple Podcasts</td><td class="alts">AntennaPod (Android) <i class="k k-o" title="Open source">open</i><br>gPodder (computer) <i class="k k-o" title="Open source">open</i></td><td>Podcasts are open by nature: any app can follow any feed</td></tr>
+  <tr><td>News and feeds</td><td class="pop">Google News, social media feeds</td><td class="alts">NetNewsWire (Apple) <i class="k k-o" title="Open source">open</i><br>Feeder (Android) <i class="k k-o" title="Open source">open</i><br>FreshRSS, Miniflux <i class="k k-o" title="Open source">open</i> <i class="k k-s" title="You can run it yourself">self-host</i></td><td>RSS: follow sites directly, in the order they publish, with no algorithm</td></tr>
+  <tr><td>Books and audiobooks</td><td class="pop">Kindle, Audible</td><td class="alts">Kobo with KOReader <i class="k k-o" title="Open source">open</i><br>Calibre <i class="k k-o" title="Open source">open</i><br>Audiobookshelf <i class="k k-o" title="Open source">open</i> <i class="k k-s" title="You can run it yourself">self-host</i></td><td>Calibre keeps your library; buy books without DRM where you can, and borrow from your library</td></tr>
+  <tr><td>Maps</td><td class="pop">Google Maps, Apple Maps, Waze</td><td class="alts">Organic Maps, CoMaps <i class="k k-o" title="Open source">open</i><br>OsmAnd <i class="k k-o" title="Open source">open</i></td><td>Built on OpenStreetMap, and they work offline</td></tr>
+</tbody></table></div>
+</div>
+<div class="subpanel" id="svc-home" role="tabpanel">
+<h3 class="sub">Home, AI and the web</h3>
+<p class="part-lede">The house, the assistant, and your own place online.</p>
+<div class="scroll"><table class="bt opt"><thead><tr><th>Need</th><th>Popular</th><th>Open options</th><th>Note</th></tr></thead><tbody>
+  <tr><td>Smart home</td><td class="pop">Google Home, Alexa, SmartThings</td><td class="alts">Home Assistant <i class="k k-o" title="Open source">open</i> <i class="k k-s" title="You can run it yourself">self-host</i></td><td>Runs at home and keeps working when the internet is down</td></tr>
+  <tr><td>Voice assistant</td><td class="pop">Alexa, Siri, Google Assistant</td><td class="alts">Home Assistant Voice <i class="k k-o" title="Open source">open</i> <i class="k k-s" title="You can run it yourself">self-host</i></td><td>Listens at home, answers at home</td></tr>
+  <tr><td>Cameras</td><td class="pop">Ring, Nest Cam</td><td class="alts">Frigate <i class="k k-o" title="Open source">open</i> <i class="k k-s" title="You can run it yourself">self-host</i></td><td>Records and detects on your own machine, with ordinary local cameras</td></tr>
+  <tr><td>AI chat</td><td class="pop">ChatGPT, Gemini, Copilot</td><td class="alts">Ollama, Jan, llama.cpp <i class="k k-o" title="Open source">open</i></td><td>Open-weight models run on your own computer. See <a href="ai.html">Artificial intelligence</a></td></tr>
+  <tr><td>Translation</td><td class="pop">Google Translate, DeepL</td><td class="alts">Firefox Translations <i class="k k-o" title="Open source">open</i><br>LibreTranslate <i class="k k-o" title="Open source">open</i> <i class="k k-s" title="You can run it yourself">self-host</i></td><td>Firefox translates on your own machine; nothing is sent away</td></tr>
+  <tr><td>Websites</td><td class="pop">Squarespace, Wix</td><td class="alts">WordPress <i class="k k-o" title="Open source">open</i> <i class="k k-s" title="You can run it yourself">self-host</i> <i class="k k-h" title="A service run by a company or group">hosted</i><br>Ghost <i class="k k-o" title="Open source">open</i> <i class="k k-s" title="You can run it yourself">self-host</i> <i class="k k-h" title="A service run by a company or group">hosted</i> <i class="k k-p" title="Costs money, often with a free tier">paid</i><br>Hugo <i class="k k-o" title="Open source">open</i></td><td>Hugo builds a plain site that any cheap host can serve</td></tr>
+  <tr><td>Website visits</td><td class="pop">Google Analytics</td><td class="alts">Plausible, Umami, Matomo <i class="k k-o" title="Open source">open</i> <i class="k k-s" title="You can run it yourself">self-host</i> <i class="k k-h" title="A service run by a company or group">hosted</i></td><td>Counts visits without following people</td></tr>
+  <tr><td>Code hosting</td><td class="pop">GitHub</td><td class="alts">Codeberg <i class="k k-o" title="Open source">open</i> <i class="k k-h" title="A service run by a company or group">hosted</i><br>Forgejo, GitLab <i class="k k-o" title="Open source">open</i> <i class="k k-s" title="You can run it yourself">self-host</i></td><td>Codeberg is run by a German non-profit, on Forgejo</td></tr>
+</tbody></table></div>
+</div>
+</div>
+<div class="subpanel" id="opt-apps" role="tabpanel">
+<h2 class="part">Apps</h2>
+<p class="part-lede">What runs on your own machine. Most of these work on Windows, Mac and Linux alike, so you can switch apps before you switch systems.</p>
+<div class="subtabs inner" role="tablist" aria-label="Sections"><button type="button" role="tab" data-sub="app-everyday" aria-controls="app-everyday">Everyday</button><button type="button" role="tab" data-sub="app-work" aria-controls="app-work">Work</button><button type="button" role="tab" data-sub="app-creative" aria-controls="app-creative">Creative</button></div>
+<div class="subpanel" id="app-everyday" role="tabpanel">
+<h3 class="sub">Everyday</h3>
+<div class="scroll"><table class="bt opt"><thead><tr><th>Need</th><th>Popular</th><th>Open options</th><th>Note</th></tr></thead><tbody>
+  <tr><td>Browser</td><td class="pop">Chrome, Edge, Safari</td><td class="alts">Firefox <i class="k k-o" title="Open source">open</i><br>LibreWolf <i class="k k-o" title="Open source">open</i><br>Ungoogled Chromium <i class="k k-o" title="Open source">open</i><br>Tor Browser <i class="k k-o" title="Open source">open</i></td><td>LibreWolf is Firefox with tracking and telemetry stripped out</td></tr>
+  <tr><td>Mail</td><td class="pop">Outlook, Apple Mail</td><td class="alts">Thunderbird <i class="k k-o" title="Open source">open</i><br>FairEmail (Android) <i class="k k-o" title="Open source">open</i></td><td>Thunderbird does mail, calendar and contacts together, and runs on Android</td></tr>
+  <tr><td>Media player</td><td class="pop">Windows Media Player, QuickTime</td><td class="alts">VLC <i class="k k-o" title="Open source">open</i><br>mpv <i class="k k-o" title="Open source">open</i></td><td>VLC plays almost anything, on every system</td></tr>
+  <tr><td>PDFs</td><td class="pop">Adobe Acrobat</td><td class="alts">Okular <i class="k k-o" title="Open source">open</i><br>SumatraPDF (Windows) <i class="k k-o" title="Open source">open</i><br>Stirling-PDF <i class="k k-o" title="Open source">open</i> <i class="k k-s" title="You can run it yourself">self-host</i></td><td>Stirling-PDF merges, splits, signs and converts</td></tr>
+  <tr><td>Archives</td><td class="pop">WinRAR, WinZip</td><td class="alts">7-Zip <i class="k k-o" title="Open source">open</i><br>PeaZip <i class="k k-o" title="Open source">open</i></td><td></td></tr>
+  <tr><td>Keyboard (phone)</td><td class="pop">Gboard, SwiftKey</td><td class="alts">HeliBoard <i class="k k-o" title="Open source">open</i></td><td>An open keyboard that never goes online</td></tr>
+</tbody></table></div>
+</div>
+<div class="subpanel" id="app-work" role="tabpanel">
+<h3 class="sub">Work</h3>
+<div class="scroll"><table class="bt opt"><thead><tr><th>Need</th><th>Popular</th><th>Open options</th><th>Note</th></tr></thead><tbody>
+  <tr><td>Office</td><td class="pop">Microsoft Office, Apple iWork</td><td class="alts">LibreOffice <i class="k k-o" title="Open source">open</i><br>OnlyOffice <i class="k k-o" title="Open source">open</i></td><td>OnlyOffice looks most like Microsoft Office; both open its files</td></tr>
+  <tr><td>Code</td><td class="pop">Visual Studio Code</td><td class="alts">VSCodium <i class="k k-o" title="Open source">open</i><br>Zed <i class="k k-o" title="Open source">open</i><br>Neovim, Emacs <i class="k k-o" title="Open source">open</i></td><td>VSCodium is VS Code built from its open code, without Microsoft&rsquo;s telemetry</td></tr>
+  <tr><td>Diagrams and whiteboards</td><td class="pop">Visio, Lucidchart, Miro</td><td class="alts">draw.io <i class="k k-o" title="Open source">open</i><br>Excalidraw <i class="k k-o" title="Open source">open</i> <i class="k k-s" title="You can run it yourself">self-host</i></td><td></td></tr>
+  <tr><td>Tasks and projects</td><td class="pop">Trello, Asana, Todoist</td><td class="alts">Vikunja <i class="k k-o" title="Open source">open</i> <i class="k k-s" title="You can run it yourself">self-host</i><br>Wekan <i class="k k-o" title="Open source">open</i> <i class="k k-s" title="You can run it yourself">self-host</i><br>Tasks.org (Android) <i class="k k-o" title="Open source">open</i></td><td></td></tr>
+  <tr><td>Screen recording</td><td class="pop">Camtasia, Loom</td><td class="alts">OBS Studio <i class="k k-o" title="Open source">open</i></td><td>Also how most live streams are made</td></tr>
+  <tr><td>Remote help</td><td class="pop">TeamViewer, AnyDesk</td><td class="alts">RustDesk <i class="k k-o" title="Open source">open</i> <i class="k k-s" title="You can run it yourself">self-host</i></td><td>Run your own relay server, so connections stay between you</td></tr>
+  <tr><td>Accounts</td><td class="pop">QuickBooks, Quicken</td><td class="alts">GnuCash <i class="k k-o" title="Open source">open</i><br>KMyMoney <i class="k k-o" title="Open source">open</i></td><td>Double-entry bookkeeping for a household or a small business</td></tr>
+</tbody></table></div>
+</div>
+<div class="subpanel" id="app-creative" role="tabpanel">
+<h3 class="sub">Creative</h3>
+<div class="scroll"><table class="bt opt"><thead><tr><th>Need</th><th>Popular</th><th>Open options</th><th>Note</th></tr></thead><tbody>
+  <tr><td>Photo editing</td><td class="pop">Photoshop</td><td class="alts">GIMP <i class="k k-o" title="Open source">open</i><br>Krita <i class="k k-o" title="Open source">open</i></td><td>Krita is made for painting and drawing</td></tr>
+  <tr><td>Raw photos</td><td class="pop">Lightroom</td><td class="alts">darktable <i class="k k-o" title="Open source">open</i><br>RawTherapee <i class="k k-o" title="Open source">open</i></td><td></td></tr>
+  <tr><td>Vector drawing</td><td class="pop">Illustrator</td><td class="alts">Inkscape <i class="k k-o" title="Open source">open</i></td><td></td></tr>
+  <tr><td>Page layout</td><td class="pop">InDesign</td><td class="alts">Scribus <i class="k k-o" title="Open source">open</i></td><td></td></tr>
+  <tr><td>Interface design</td><td class="pop">Figma</td><td class="alts">Penpot <i class="k k-o" title="Open source">open</i> <i class="k k-s" title="You can run it yourself">self-host</i> <i class="k k-h" title="A service run by a company or group">hosted</i></td><td>Runs in the browser, and on your own server</td></tr>
+  <tr><td>Video editing</td><td class="pop">Premiere, Final Cut, iMovie</td><td class="alts">Kdenlive <i class="k k-o" title="Open source">open</i><br>Shotcut <i class="k k-o" title="Open source">open</i><br>Blender <i class="k k-o" title="Open source">open</i></td><td></td></tr>
+  <tr><td>3D and CAD</td><td class="pop">Maya, SketchUp, AutoCAD, Fusion 360</td><td class="alts">Blender <i class="k k-o" title="Open source">open</i><br>FreeCAD <i class="k k-o" title="Open source">open</i></td><td>FreeCAD for parts and buildings; Blender for everything else in 3D</td></tr>
+  <tr><td>Audio</td><td class="pop">Logic, Pro Tools, GarageBand</td><td class="alts">Audacity <i class="k k-o" title="Open source">open</i><br>Ardour <i class="k k-o" title="Open source">open</i><br>LMMS <i class="k k-o" title="Open source">open</i></td><td>Audacity to record and edit; Ardour for a full studio</td></tr>
+  <tr><td>Sheet music</td><td class="pop">Sibelius, Finale</td><td class="alts">MuseScore <i class="k k-o" title="Open source">open</i></td><td></td></tr>
+</tbody></table></div>
+</div>
+</div>
+<div class="subpanel" id="opt-os" role="tabpanel">
+<h2 class="part">Operating systems</h2>
+<p class="part-lede">The big step: the system everything else runs on.</p>
+<div class="subtabs inner" role="tablist" aria-label="Sections"><button type="button" role="tab" data-sub="os-computer" aria-controls="os-computer">Computer</button><button type="button" role="tab" data-sub="os-phone" aria-controls="os-phone">Phone</button></div>
+<div class="subpanel" id="os-computer" role="tabpanel">
+<h3 class="sub">Computer</h3>
+<div class="subtabs inner" role="tablist" aria-label="Sections"><button type="button" role="tab" data-sub="os-windows" aria-controls="os-windows">Windows</button><button type="button" role="tab" data-sub="os-mac" aria-controls="os-mac">macOS</button><button type="button" role="tab" data-sub="os-linux" aria-controls="os-linux">Linux</button></div>
+<div class="subpanel" id="os-windows" role="tabpanel">
+<h3 class="sub">From Windows</h3>
+<p class="part-lede">Leave it, or open it up from inside.</p>
+<div class="scroll"><table class="bt opt"><thead><tr><th>Need</th><th>Popular</th><th>Open options</th><th>Note</th></tr></thead><tbody>
+  <tr><td>Leave</td><td class="pop">Windows 10 and 11</td><td class="alts">Linux Mint <i class="k k-o" title="Open source">open</i><br>Zorin OS <i class="k k-o" title="Open source">open</i></td><td>Both feel familiar to Windows users. Windows 10 support ended in October 2025; computers that cannot run 11 run Linux well</td></tr>
+  <tr><td>Try first</td><td class="pop">Installing over Windows</td><td class="alts">A live USB of any Linux <i class="k k-o" title="Open source">open</i></td><td>Runs from a stick without changing anything; or install alongside Windows</td></tr>
+  <tr><td>Everyday apps on Windows</td><td class="pop">Office, Chrome, Adobe Reader</td><td class="alts">LibreOffice, Firefox, SumatraPDF <i class="k k-o" title="Open source">open</i></td><td>Switching apps first makes the move later easy</td></tr>
+  <tr><td>Text and code</td><td class="pop">Notepad</td><td class="alts">Notepad++ <i class="k k-o" title="Open source">open</i></td><td></td></tr>
+  <tr><td>Screenshots</td><td class="pop">Snipping Tool</td><td class="alts">ShareX <i class="k k-o" title="Open source">open</i><br>Flameshot <i class="k k-o" title="Open source">open</i></td><td></td></tr>
+  <tr><td>Power tools</td><td class="pop">Third-party utilities</td><td class="alts">PowerToys <i class="k k-o" title="Open source">open</i></td><td>Microsoft&rsquo;s own open source tools: window layouts, a colour picker, quick search</td></tr>
+  <tr><td>Linux inside Windows</td><td class="pop"></td><td class="alts">WSL <i class="k k-o" title="Open source">open</i></td><td>Runs a real Linux alongside Windows: a gentle way to learn</td></tr>
+</tbody></table></div>
+</div>
+<div class="subpanel" id="os-mac" role="tabpanel">
+<h3 class="sub">From macOS</h3>
+<p class="part-lede">Leave it, or open it up from inside.</p>
+<div class="scroll"><table class="bt opt"><thead><tr><th>Need</th><th>Popular</th><th>Open options</th><th>Note</th></tr></thead><tbody>
+  <tr><td>Leave</td><td class="pop">macOS on Apple silicon</td><td class="alts">Asahi Linux <i class="k k-o" title="Open source">open</i></td><td>Runs on M1 and M2 Macs so far; newer chips are not yet supported</td></tr>
+  <tr><td>Leave</td><td class="pop">macOS on an Intel Mac</td><td class="alts">Linux Mint, Fedora, Ubuntu <i class="k k-o" title="Open source">open</i></td><td>Older Intel Macs run most Linux well</td></tr>
+  <tr><td>Keep an old Mac current</td><td class="pop">An unsupported, ageing macOS</td><td class="alts">OpenCore Legacy Patcher <i class="k k-o" title="Open source">open</i></td><td>Installs newer macOS on Macs Apple has dropped</td></tr>
+  <tr><td>Installing apps</td><td class="pop">The App Store</td><td class="alts">Homebrew <i class="k k-o" title="Open source">open</i></td><td>Installs thousands of open tools with one line</td></tr>
+  <tr><td>Window snapping</td><td class="pop"></td><td class="alts">Rectangle <i class="k k-o" title="Open source">open</i></td><td></td></tr>
+  <tr><td>Clipboard history</td><td class="pop"></td><td class="alts">Maccy <i class="k k-o" title="Open source">open</i></td><td></td></tr>
+  <tr><td>Switching windows</td><td class="pop">Cmd-Tab by app</td><td class="alts">AltTab <i class="k k-o" title="Open source">open</i></td><td>Switch between windows, as on Windows</td></tr>
+  <tr><td>System monitor</td><td class="pop">Activity Monitor</td><td class="alts">Stats <i class="k k-o" title="Open source">open</i></td><td>Lives in the menu bar</td></tr>
+  <tr><td>Terminal</td><td class="pop">Terminal</td><td class="alts">iTerm2 <i class="k k-o" title="Open source">open</i></td><td></td></tr>
+  <tr><td>Virtual machines</td><td class="pop">Parallels</td><td class="alts">UTM <i class="k k-o" title="Open source">open</i></td><td>Run Linux or Windows inside your Mac</td></tr>
+</tbody></table></div>
+</div>
+<div class="subpanel" id="os-linux" role="tabpanel">
+<h3 class="sub">Choosing a Linux</h3>
+<p class="part-lede">The same Linux at heart, in many versions, called distributions. See <a href="#linux">Linux</a> to start.</p>
+<div class="scroll"><table class="bt opt"><thead><tr><th>Need</th><th>Popular</th><th>Open options</th><th>Note</th></tr></thead><tbody>
+  <tr><td>Coming from Windows</td><td class="pop"></td><td class="alts">Linux Mint <i class="k k-o" title="Open source">open</i><br>Zorin OS <i class="k k-o" title="Open source">open</i></td><td>Familiar, calm, stable</td></tr>
+  <tr><td>A modern, clean desktop</td><td class="pop"></td><td class="alts">Fedora <i class="k k-o" title="Open source">open</i></td><td>New features, well tested</td></tr>
+  <tr><td>Wide support</td><td class="pop"></td><td class="alts">Ubuntu <i class="k k-o" title="Open source">open</i></td><td>The best known; most guides assume it</td></tr>
+  <tr><td>Stability and servers</td><td class="pop"></td><td class="alts">Debian <i class="k k-o" title="Open source">open</i></td><td>Community-run since 1993</td></tr>
+  <tr><td>Coming from a Mac</td><td class="pop"></td><td class="alts">elementary OS <i class="k k-o" title="Open source">open</i></td><td>Simple and polished</td></tr>
+  <tr><td>Games</td><td class="pop"></td><td class="alts">Bazzite <i class="k k-o" title="Open source">open</i><br>Pop!_OS <i class="k k-o" title="Open source">open</i></td><td>Valve&rsquo;s Steam Deck runs Linux too</td></tr>
+  <tr><td>Old machines</td><td class="pop"></td><td class="alts">MX Linux <i class="k k-o" title="Open source">open</i><br>Linux Lite <i class="k k-o" title="Open source">open</i></td><td>Light enough for a ten-year-old laptop</td></tr>
+  <tr><td>Privacy and security</td><td class="pop"></td><td class="alts">Tails <i class="k k-o" title="Open source">open</i><br>Qubes OS <i class="k k-o" title="Open source">open</i></td><td>Tails runs from a USB stick and forgets everything; Qubes keeps each task in its own sealed box</td></tr>
+  <tr><td>Tinkering</td><td class="pop"></td><td class="alts">Arch, EndeavourOS <i class="k k-o" title="Open source">open</i><br>NixOS <i class="k k-o" title="Open source">open</i></td><td>Build it your way</td></tr>
+  <tr><td>Installing apps</td><td class="pop">An app store</td><td class="alts">Flathub <i class="k k-o" title="Open source">open</i></td><td>One store of apps that runs on almost every distribution</td></tr>
+</tbody></table></div>
+</div>
+</div>
+<div class="subpanel" id="os-phone" role="tabpanel">
+<h3 class="sub">Phone</h3>
+<div class="subtabs inner" role="tablist" aria-label="Sections"><button type="button" role="tab" data-sub="os-android" aria-controls="os-android">Android</button><button type="button" role="tab" data-sub="os-ios" aria-controls="os-ios">iOS</button></div>
+<div class="subpanel" id="os-android" role="tabpanel">
+<h3 class="sub">From Android</h3>
+<p class="part-lede">Android&rsquo;s core is open; the Google layer on top is not. Replace it, or loosen it.</p>
+<div class="scroll"><table class="bt opt"><thead><tr><th>Need</th><th>Popular</th><th>Open options</th><th>Note</th></tr></thead><tbody>
+  <tr><td>Replace the system</td><td class="pop">Android with Google</td><td class="alts">GrapheneOS <i class="k k-o" title="Open source">open</i></td><td>The most private and secure; runs on recent Google Pixels. See <a href="#phones">Phones</a></td></tr>
+  <tr><td></td><td class="pop"></td><td class="alts">LineageOS <i class="k k-o" title="Open source">open</i></td><td>Community Android for many more phones, less hardened</td></tr>
+  <tr><td></td><td class="pop"></td><td class="alts">/e/OS <i class="k k-o" title="Open source">open</i><br>iodéOS <i class="k k-o" title="Open source">open</i></td><td>Android without Google, sold ready on Fairphone and other phones</td></tr>
+  <tr><td>App stores</td><td class="pop">Google Play</td><td class="alts">F-Droid <i class="k k-o" title="Open source">open</i><br>Accrescent <i class="k k-o" title="Open source">open</i></td><td>F-Droid carries only open source apps</td></tr>
+  <tr><td></td><td class="pop"></td><td class="alts">Obtainium <i class="k k-o" title="Open source">open</i><br>Aurora Store <i class="k k-o" title="Open source">open</i></td><td>Obtainium installs straight from developers; Aurora reaches Play apps without a Google account</td></tr>
+  <tr><td>Google services</td><td class="pop">Google Play Services</td><td class="alts">microG <i class="k k-o" title="Open source">open</i></td><td>A small open stand-in, so apps that expect Google still work</td></tr>
+  <tr><td>Keyboard</td><td class="pop">Gboard</td><td class="alts">HeliBoard <i class="k k-o" title="Open source">open</i></td><td></td></tr>
+  <tr><td>Launcher</td><td class="pop">The phone&rsquo;s own</td><td class="alts">Lawnchair <i class="k k-o" title="Open source">open</i><br>Neo Launcher <i class="k k-o" title="Open source">open</i></td><td></td></tr>
+</tbody></table></div>
+</div>
+<div class="subpanel" id="os-ios" role="tabpanel">
+<h3 class="sub">From iOS</h3>
+<p class="part-lede">The iPhone stays closed, but much of what runs on it can be open.</p>
+<div class="scroll"><table class="bt opt"><thead><tr><th>Need</th><th>Popular</th><th>Open options</th><th>Note</th></tr></thead><tbody>
+  <tr><td>The system</td><td class="pop">iOS</td><td class="alts">Cannot be replaced</td><td>Apple locks the iPhone to iOS. What you can change is the apps, and the phone you buy next</td></tr>
+  <tr><td>Messages</td><td class="pop">iMessage, WhatsApp</td><td class="alts">Signal <i class="k k-o" title="Open source">open</i> <i class="k k-h" title="A service run by a company or group">hosted</i><br>Element <i class="k k-o" title="Open source">open</i> <i class="k k-s" title="You can run it yourself">self-host</i> <i class="k k-h" title="A service run by a company or group">hosted</i></td><td></td></tr>
+  <tr><td>Mail, files, passwords</td><td class="pop">iCloud</td><td class="alts">Proton Mail, Drive, Pass <i class="k k-o" title="Open source">open</i> <i class="k k-h" title="A service run by a company or group">hosted</i> <i class="k k-p" title="Costs money, often with a free tier">paid</i><br>Nextcloud <i class="k k-o" title="Open source">open</i> <i class="k k-s" title="You can run it yourself">self-host</i> <i class="k k-h" title="A service run by a company or group">hosted</i><br>Bitwarden <i class="k k-o" title="Open source">open</i> <i class="k k-s" title="You can run it yourself">self-host</i> <i class="k k-h" title="A service run by a company or group">hosted</i> <i class="k k-p" title="Costs money, often with a free tier">paid</i></td><td></td></tr>
+  <tr><td>Photos</td><td class="pop">iCloud Photos</td><td class="alts">Ente <i class="k k-o" title="Open source">open</i> <i class="k k-s" title="You can run it yourself">self-host</i> <i class="k k-h" title="A service run by a company or group">hosted</i> <i class="k k-p" title="Costs money, often with a free tier">paid</i><br>Immich <i class="k k-o" title="Open source">open</i> <i class="k k-s" title="You can run it yourself">self-host</i></td><td></td></tr>
+  <tr><td>Two-step codes</td><td class="pop">Authenticator apps</td><td class="alts">Ente Auth <i class="k k-o" title="Open source">open</i><br>2FAS <i class="k k-o" title="Open source">open</i></td><td></td></tr>
+  <tr><td>Maps</td><td class="pop">Apple Maps</td><td class="alts">Organic Maps, CoMaps <i class="k k-o" title="Open source">open</i></td><td></td></tr>
+  <tr><td>Feeds and video</td><td class="pop">Apple News, YouTube</td><td class="alts">NetNewsWire <i class="k k-o" title="Open source">open</i><br>VLC <i class="k k-o" title="Open source">open</i></td><td></td></tr>
+  <tr><td>Social</td><td class="pop">X, Instagram</td><td class="alts">Ice Cubes (Mastodon) <i class="k k-o" title="Open source">open</i><br>Pixelfed <i class="k k-o" title="Open source">open</i> <i class="k k-s" title="You can run it yourself">self-host</i></td><td></td></tr>
+  <tr><td>App stores</td><td class="pop">The App Store</td><td class="alts">AltStore PAL <i class="k k-o" title="Open source">open</i></td><td>Only in the EU, where the law opened the iPhone to other stores</td></tr>
+  <tr><td>Next phone</td><td class="pop">Another iPhone</td><td class="alts">A Pixel with GrapheneOS <i class="k k-o" title="Open source">open</i><br>A Fairphone with /e/OS <i class="k k-o" title="Open source">open</i></td><td>Linux phones, with postmarketOS or Ubuntu Touch, suit tinkerers</td></tr>
+</tbody></table></div>
+</div>
+</div>
+</div>
+<div class="subpanel" id="opt-firmware" role="tabpanel">
+<h2 class="part">Firmware</h2>
+<p class="part-lede">The small programs inside devices, below the operating system. The least open layer today, and the hardest to change: check a guide for your exact model first.</p>
+<div class="scroll"><table class="bt opt"><thead><tr><th>Device</th><th>Usual</th><th>Open options</th><th>Note</th></tr></thead><tbody>
+  <tr><td>Computer start-up (BIOS, UEFI)</td><td class="pop">The maker&rsquo;s closed firmware</td><td class="alts">coreboot <i class="k k-o" title="Open source">open</i><br>Dasharo <i class="k k-o" title="Open source">open</i><br>Libreboot <i class="k k-o" title="Open source">open</i></td><td>Sold ready on computers from System76, Star Labs, NovaCustom and Purism; Libreboot is fully free, for older machines</td></tr>
+  <tr><td>Checking start-up</td><td class="pop"></td><td class="alts">Heads <i class="k k-o" title="Open source">open</i></td><td>Shows if anyone has tampered with the machine before it boots</td></tr>
+  <tr><td>Router</td><td class="pop">The maker&rsquo;s firmware, rarely updated</td><td class="alts">OpenWrt <i class="k k-o" title="Open source">open</i></td><td>Years more updates, and far more control; Turris and GL.iNet routers ship with it or a version of it</td></tr>
+  <tr><td>Smart plugs and sensors</td><td class="pop">Tuya and other cloud apps</td><td class="alts">Tasmota <i class="k k-o" title="Open source">open</i><br>ESPHome <i class="k k-o" title="Open source">open</i></td><td>Many cheap devices can be flashed to work locally with Home Assistant</td></tr>
+  <tr><td>Keyboards</td><td class="pop">Fixed firmware</td><td class="alts">QMK <i class="k k-o" title="Open source">open</i><br>ZMK <i class="k k-o" title="Open source">open</i></td><td>Remap any key, on many custom and some ready-made keyboards</td></tr>
+  <tr><td>Music players</td><td class="pop">iPod and older players</td><td class="alts">Rockbox <i class="k k-o" title="Open source">open</i></td><td>New life for old players</td></tr>
+  <tr><td>Cameras</td><td class="pop">Canon firmware</td><td class="alts">Magic Lantern <i class="k k-o" title="Open source">open</i></td><td>Runs alongside Canon&rsquo;s own, adding features</td></tr>
+  <tr><td>Servers</td><td class="pop">Closed management chips (BMC)</td><td class="alts">OpenBMC <i class="k k-o" title="Open source">open</i></td><td></td></tr>
+</tbody></table></div>
+</div>
+<div class="subpanel" id="opt-hardware" role="tabpanel">
+<h2 class="part">Hardware</h2>
+<p class="part-lede">Things you can open, repair and build on. See also <a href="#hardware">Open hardware</a>.</p>
+<div class="scroll"><table class="bt opt"><thead><tr><th>Kind</th><th>Usual</th><th>Open or repairable</th><th>Note</th></tr></thead><tbody>
+  <tr><td>Laptops</td><td class="pop">Sealed laptops with glued batteries</td><td class="alts">Framework</td><td>Built to open: every part sold, with guides. Its embedded controller firmware is open</td></tr>
+  <tr><td></td><td class="pop"></td><td class="alts">MNT Reform</td><td>Open hardware: schematics and case designs published for anyone to build</td></tr>
+  <tr><td></td><td class="pop"></td><td class="alts">System76, Star Labs, NovaCustom, Purism</td><td>Linux ready, and open start-up firmware on many models</td></tr>
+  <tr><td>Phones</td><td class="pop">Sealed phones</td><td class="alts">Fairphone</td><td>Repairable with a screwdriver, with long software support</td></tr>
+  <tr><td></td><td class="pop"></td><td class="alts">PinePhone, Librem 5</td><td>Linux phones, for tinkerers</td></tr>
+  <tr><td>Small computers</td><td class="pop">A cloud server</td><td class="alts">Raspberry Pi</td><td>Not open hardware, but well documented: a home server for a few watts</td></tr>
+  <tr><td></td><td class="pop"></td><td class="alts">BeagleBoard</td><td>Open hardware: designs published</td></tr>
+  <tr><td>Chips</td><td class="pop">Licensed x86 and Arm</td><td class="alts">RISC-V boards</td><td>An open instruction set anyone can build processors on, without licence fees</td></tr>
+  <tr><td>Electronics</td><td class="pop"></td><td class="alts">Arduino, ESP32 boards</td><td>Open boards that started the maker movement</td></tr>
+  <tr><td>3D printers</td><td class="pop">Closed printers</td><td class="alts">Prusa, Voron</td><td>Prusa has published its printer designs; Voron is a community design you build yourself</td></tr>
+  <tr><td>Routers</td><td class="pop"></td><td class="alts">Turris Omnia</td><td>Open source software, from CZ.NIC, the Czech domain registry</td></tr>
+  <tr><td>Machines</td><td class="pop"></td><td class="alts">Open Source Ecology</td><td>Open designs for farm and building machines. See <a href="parallel-systems.html#tech">Tech for Networks</a></td></tr>
+</tbody></table></div>
+</div>
+<div class="subpanel" id="opt-moving" role="tabpanel">
+<h2 class="part">Moving out</h2>
+<p class="part-lede">Google, Microsoft and Apple each offer a whole world, joined so that leaving one part pulls on the rest. Company by company, what replaces each part.</p>
+<div class="subtabs inner" role="tablist" aria-label="Sections"><button type="button" role="tab" data-sub="bt-google" aria-controls="bt-google">Google</button><button type="button" role="tab" data-sub="bt-microsoft" aria-controls="bt-microsoft">Microsoft</button><button type="button" role="tab" data-sub="bt-apple" aria-controls="bt-apple">Apple</button><button type="button" role="tab" data-sub="bt-others" aria-controls="bt-others">Meta, Amazon and others</button><button type="button" role="tab" data-sub="bt-move" aria-controls="bt-move">How to move</button><button type="button" role="tab" data-sub="bt-honest" aria-controls="bt-honest">An honest look</button></div>
       <div class="subpanel" id="bt-google" role="tabpanel">
       <h2 class="part">Google</h2>
       <p class="part-lede">Search, mail, files, maps and the phone itself. The most to move, and the most to gain.</p>
@@ -302,7 +543,7 @@
       </tbody></table></div>
       </div>
       <div class="subpanel" id="bt-move" role="tabpanel">
-      <h2 class="part">Moving out</h2>
+      <h2 class="part">How to move</h2>
       <div class="flow"><div class="node"><b>Export</b>Download a copy of everything first</div><i></i><div class="node"><b>One at a time</b>Start with the browser and passwords, then mail, then files</div><i></i><div class="node"><b>Overlap</b>Keep the old account a few months, forwarding mail</div><i></i><div class="node"><b>Tell people</b>Share your new address and how to reach you</div><i></i><div class="node"><b>Close</b>Delete what is left once nothing arrives</div></div>
       <div class="cards">
         <section class="section"><h3>Google Takeout</h3><span class="who">Google</span>
@@ -326,6 +567,7 @@
           <p>&ldquo;Free&rdquo; services are paid for with your attention. Paying or giving to open projects is how they last.</p></section>
       </div>
       </div>
+</div>
     </section>
     <section class="panel" id="linux" role="tabpanel" hidden>
       <h2 class="part" id="linux-big">Linux</h2>
@@ -381,7 +623,7 @@
     </section>
     <section class="panel" id="apps" role="tabpanel" hidden>
       <h2 class="part" id="apps-big">Everyday apps</h2>
-      <p class="part-lede">Change one at a time. Most work on Windows and Mac too. To go company by company, see <a href="#big-tech">Leaving Big Tech</a>.</p>
+      <p class="part-lede">Change one at a time. Most work on Windows and Mac too. For every layer, and company by company, see <a href="#big-tech">Open options</a>.</p>
       <div class="scroll"><table><thead><tr><th>Instead of</th><th>Try</th></tr></thead><tbody>
         <tr class="grp"><th colspan="2">Browsing and search</th></tr>
         <tr><td>Chrome, Edge, Safari</td><td>Firefox, LibreWolf</td></tr>
@@ -497,7 +739,7 @@
     <li><a href="https://f-droid.org/" target="_blank" rel="noopener">F-Droid</a>
       <span>Open source apps.</span></li>
     </ul>
-    <h3 class="sub">Leaving Big Tech</h3>
+    <h3 class="sub">Open options</h3>
     <ul class="refs">
     <li><a href="https://www.privacyguides.org/" target="_blank" rel="noopener">Privacy Guides</a>
       <span>A non-profit&rsquo;s tested recommendations, kept up to date.</span></li>
