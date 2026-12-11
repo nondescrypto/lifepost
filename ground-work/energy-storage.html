@@ -53,8 +53,9 @@
   <section class="fw" id="basics" role="tabpanel">
     <h2 class="part" id="basics-big">The big picture</h2>
     <p class="part-lede">A battery does not store electricity. It stores a chemical imbalance, and makes electricity as the imbalance settles.</p>
-    <ul class="jump"><li><a href="#basics-science">The science</a></li><li><a href="#basics-parts">The parts</a></li><li><a href="#basics-words">The words</a></li><li><a href="#basics-wear">Why they wear out</a></li></ul>
-    <h2 class="part" id="basics-science">The science</h2>
+    <div class="subtabs" role="tablist" aria-label="Sections"><button type="button" role="tab" data-sub="basics-science" aria-controls="basics-science">The science</button><button type="button" role="tab" data-sub="basics-parts" aria-controls="basics-parts">The parts</button><button type="button" role="tab" data-sub="basics-words" aria-controls="basics-words">The words</button><button type="button" role="tab" data-sub="basics-wear" aria-controls="basics-wear">Why they wear out</button></div>
+    <div class="subpanel" id="basics-science" role="tabpanel">
+    <h2 class="part">The science</h2>
     <p class="part-lede">One material wants to give electrons away. Another wants them. Keep them apart, and the only way across is through your wire.</p>
     <figure class="cell">
       <svg viewBox="8 8 624 304" role="img" aria-label="A zinc and a copper plate stand in electrolyte. Electrons leave the zinc, pass through a lamp and reach the copper, while ions move through the liquid.">
@@ -76,7 +77,9 @@
     <div class="together"><h3>Charging</h3>
       <p>Push electrons back the other way with a higher voltage, and in some materials the chemistry reverses. Those are rechargeable. In others it does not reverse cleanly, so never try to charge an ordinary disposable battery.</p>
       <p><b>Voltage comes from the pair of materials.</b> Size does not change it. A bigger cell lasts longer, and more cells in a row give more volts. See <a href="power-generation.html#electricity">series and parallel</a>.</p></div>
-    <h2 class="part" id="basics-parts">The parts</h2>
+    </div>
+    <div class="subpanel" id="basics-parts" role="tabpanel">
+    <h2 class="part">The parts</h2>
     <p class="part-lede">Nearly every battery has these five.</p>
     <div class="scroll"><table><thead><tr><th>Part</th><th>Job</th><th>In a lithium cell</th></tr></thead><tbody>
       <tr><td>Negative electrode</td><td>Gives electrons</td><td>Graphite on copper foil</td></tr>
@@ -85,7 +88,9 @@
       <tr><td>Separator</td><td>Keeps the sides from touching</td><td>Plastic film full of tiny holes</td></tr>
       <tr><td>Case and terminals</td><td>Hold it and connect it</td><td>Steel, aluminium or pouch</td></tr>
     </tbody></table></div>
-    <h2 class="part" id="basics-words">The words</h2>
+    </div>
+    <div class="subpanel" id="basics-words" role="tabpanel">
+    <h2 class="part">The words</h2>
     <p class="part-lede">What the label is telling you.</p>
     <div class="cards">
       <section class="section"><h3>Capacity</h3><span class="who">Ah and kWh</span>
@@ -101,7 +106,9 @@
       <section class="section"><h3>BMS</h3><span class="who">The guardian</span>
         <p>Battery management system. Cuts off too much charge, discharge, current or heat.</p></section>
     </div>
-    <h2 class="part" id="basics-wear">Why they wear out</h2>
+    </div>
+    <div class="subpanel" id="basics-wear" role="tabpanel">
+    <h2 class="part">Why they wear out</h2>
     <p class="part-lede">The same reactions, never perfectly reversed.</p>
     <div class="cards">
       <section class="section"><h3>Heat</h3><span class="who">The great ager</span>
@@ -111,13 +118,15 @@
       <section class="section"><h3>Cold charging</h3><span class="who">Lithium below 0&deg;C</span>
         <p>Metal can plate onto the graphite and damage the cell for good.</p></section>
     </div>
+    </div>
   </section>
 
   <section class="fw" id="build" role="tabpanel" hidden>
     <h2 class="part" id="build-big">What it takes to build one</h2>
     <p class="part-lede">Three levels: a battery in an afternoon, a cell in a factory, and a pack for a home. Then how to choose one, how big, and where it goes.</p>
-    <ul class="jump"><li><a href="#build-hand">By hand</a></li><li><a href="#build-factory">In a factory</a></li><li><a href="#build-pack">A home pack</a></li><li><a href="#choosing">Choosing</a></li></ul>
-    <h2 class="part" id="build-hand">By hand</h2>
+    <div class="subtabs" role="tablist" aria-label="Sections"><button type="button" role="tab" data-sub="build-hand" aria-controls="build-hand">By hand</button><button type="button" role="tab" data-sub="build-factory" aria-controls="build-factory">In a factory</button><button type="button" role="tab" data-sub="build-pack" aria-controls="build-pack">A home pack</button><button type="button" role="tab" data-sub="choosing" aria-controls="choosing">Choosing</button></div>
+    <div class="subpanel" id="build-hand" role="tabpanel">
+    <h2 class="part">By hand</h2>
     <p class="part-lede">Volta did this in about 1799, with metal discs and cloth soaked in brine. It is still the best way to understand batteries.</p>
     <div class="cards four">
       <section class="section"><h3>Copper</h3><span class="who">One per cell</span>
@@ -134,7 +143,9 @@
       <p>The zinc is slowly used up. That is the fuel. The current is tiny because the surfaces are small and the electrolyte resists. Every battery improvement since has worked on those same things.</p>
       <p><b>Try next.</b> Aluminium foil, a salty paper towel and activated charcoal make an aluminium-air cell, which breathes oxygen.</p>
       <p><b>Safety.</b> Do not eat any food you used, since metal dissolves into it. Never open a bought battery for its parts.</p></div>
-    <h2 class="part" id="build-factory">In a factory</h2>
+    </div>
+    <div class="subpanel" id="build-factory" role="tabpanel">
+    <h2 class="part">In a factory</h2>
     <p class="part-lede">A lithium cell cannot be made safely at home. It needs very pure materials, micrometre precision and air drier than any desert.</p>
     <div class="flow"><div class="node"><b>Mix</b>Active powder, carbon and binder become a slurry</div><i></i><div class="node"><b>Coat and dry</b>Spread thinly on metal foil</div><i></i><div class="node"><b>Press and cut</b>Rollers squeeze it to an exact thickness</div><i></i><div class="node"><b>Stack or wind</b>With separator between, in a dry room</div><i></i><div class="node"><b>Fill and seal</b>Electrolyte goes in</div><i></i><div class="node"><b>Form and age</b>The first slow charges, then up to three weeks of rest and testing</div></div>
     <div class="together"><h3>The energy it takes</h3>
@@ -149,7 +160,9 @@
       <tr><td>Lead</td><td>Lead-acid</td><td>Toxic, and recycled better than almost anything</td></tr>
       <tr><td>Vanadium</td><td>Flow batteries</td><td>Costly, but the liquid can be used again and again</td></tr>
     </tbody></table></div>
-    <h2 class="part" id="build-pack">A home pack</h2>
+    </div>
+    <div class="subpanel" id="build-pack" role="tabpanel">
+    <h2 class="part">A home pack</h2>
     <p class="part-lede">You buy finished cells and join them. People do this well, and people have burned down sheds. Start with a small 12 volt pack and a mentor, or buy a certified one.</p>
     <div class="scroll"><table><thead><tr><th>Part</th><th>Why</th><th>Look for</th></tr></thead><tbody>
       <tr><td>LFP prismatic cells</td><td>The store</td><td>Same batch, matched, from a seller who shows test reports</td></tr>
@@ -166,7 +179,9 @@
       <p><b>Fire.</b> LFP resists thermal runaway better than other lithium types, but it can still vent toxic, flammable gas. If a battery hisses, swells or smokes, get out, stay out and call the fire service.</p>
       <p><b>Rules.</b> Home-built packs may break local code or void insurance. Ask first. In the US, ask about UL 9540 and NFPA 855.</p>
       <p><b>Avoid</b> packs made from salvaged laptop cells. Their history is unknown, and they burn far more readily.</p></div>
-    <h2 class="part" id="choosing">Choosing</h2>
+    </div>
+    <div class="subpanel" id="choosing" role="tabpanel">
+    <h2 class="part">Choosing</h2>
     <p class="part-lede">No battery is best at everything. Weight matters in a car, and hardly at all in a shed.</p>
     <div class="scroll"><table><thead><tr><th>Kind</th><th>Wh per kg</th><th>Cycles</th><th>Round trip</th><th>Good for</th></tr></thead><tbody>
       <tr><td><a href="#lead">Lead-acid</a></td><td>35&ndash;40</td><td>300&ndash;1,500</td><td>about 80%</td><td>Starting engines, cheap backup</td></tr>
@@ -197,6 +212,7 @@
         <p>Never in a bedroom, under stairs or on the only way out.</p></section>
       <section class="section"><h3>Dry and solid</h3><span class="who">On a firm surface</span>
         <p>A 10 kWh lithium battery can weigh 100 kg.</p></section>
+    </div>
     </div>
   </section>
 
@@ -337,8 +353,9 @@
     <section class="panel" id="beyond" role="tabpanel" hidden>
       <h2 class="part" id="beyond-big">Heat, water and motion</h2>
       <p class="part-lede">Chemistry is one medium. Anything you can heat, lift, squeeze or spin can hold energy too.</p>
-      <ul class="jump"><li><a href="#beyond-heat">Heat</a></li><li><a href="#beyond-water">Water and weight</a></li><li><a href="#beyond-motion">Motion and air</a></li><li><a href="#beyond-field">Electric field</a></li><li><a href="#beyond-life">Life</a></li></ul>
-      <h2 class="part" id="beyond-heat">Heat</h2>
+      <div class="subtabs" role="tablist" aria-label="Sections"><button type="button" role="tab" data-sub="beyond-heat" aria-controls="beyond-heat">Heat</button><button type="button" role="tab" data-sub="beyond-water" aria-controls="beyond-water">Water and weight</button><button type="button" role="tab" data-sub="beyond-motion" aria-controls="beyond-motion">Motion and air</button><button type="button" role="tab" data-sub="beyond-field" aria-controls="beyond-field">Electric field</button><button type="button" role="tab" data-sub="beyond-life" aria-controls="beyond-life">Life</button></div>
+      <div class="subpanel" id="beyond-heat" role="tabpanel">
+      <h2 class="part">Heat</h2>
       <p class="part-lede">If you need warmth in the end, store warmth. It is the cheapest storage most homes can have.</p>
       <div class="scroll"><table><thead><tr><th>Medium</th><th>Holds about</th><th>At home</th></tr></thead><tbody>
         <tr><td>Hot water</td><td>9 kWh in 200 litres warmed by 40&deg;C</td><td>Run the tank heater from midday solar</td></tr>
@@ -349,7 +366,9 @@
       </tbody></table></div>
       <div class="together"><h3>What it takes to build</h3>
         <p>An insulated tank or a mass, something to heat it and a way to move the heat. <b>Safety:</b> a sealed water tank can explode without its pressure and temperature relief valve. Store water at 60&deg;C against legionella, and fit a mixing valve against scalds.</p></div>
-      <h2 class="part" id="beyond-water">Water and weight</h2>
+      </div>
+      <div class="subpanel" id="beyond-water" role="tabpanel">
+      <h2 class="part">Water and weight</h2>
       <p class="part-lede">Lift something now, let it down later.</p>
       <div class="cards">
         <section class="section"><h3>Pumped hydro</h3><span class="who">The giant</span>
@@ -359,7 +378,9 @@
         <section class="section"><h3>What does work</h3><span class="who">A high tank</span>
           <p>Pump water up while the sun shines, and let gravity water the garden. Store the water, not the power.</p></section>
       </div>
-      <h2 class="part" id="beyond-motion">Motion and air</h2>
+      </div>
+      <div class="subpanel" id="beyond-motion" role="tabpanel">
+      <h2 class="part">Motion and air</h2>
       <p class="part-lede">Fast in, fast out.</p>
       <div class="cards">
         <section class="section"><h3>Flywheel</h3><span class="who">Up to about 85&ndash;90%</span>
@@ -369,7 +390,9 @@
         <section class="section"><h3>Springs</h3><span class="who">Tiny</span>
           <p>Clocks and crank radios.</p></section>
       </div>
-      <h2 class="part" id="beyond-field">Electric field</h2>
+      </div>
+      <div class="subpanel" id="beyond-field" role="tabpanel">
+      <h2 class="part">Electric field</h2>
       <p class="part-lede">A supercapacitor holds charge on the surface of very porous carbon, with almost no chemistry.</p>
       <div class="cards">
         <section class="section"><h3>Strength</h3><span class="who">Speed and long life</span>
@@ -379,10 +402,13 @@
         <section class="section"><h3>Build</h3><span class="who">Try it small</span>
           <p>Activated charcoal, salt water, foil and paper make a weak one.</p></section>
       </div>
-      <h2 class="part" id="beyond-life">Life</h2>
+      </div>
+      <div class="subpanel" id="beyond-life" role="tabpanel">
+      <h2 class="part">Life</h2>
       <p class="part-lede">The oldest storage of all.</p>
       <div class="together"><h3>Wood, seed and soil</h3>
         <p>A kilogram of dry wood holds about 4 to 5 kWh of heat, many times any battery, and keeps for years. Fuels are storage too: see <a href="power-generation.html#hydrogen">hydrogen</a> and <a href="power-generation.html#more-biogas">biogas</a>. A full larder and a warm, well-insulated house are batteries of a kind.</p></div>
+      </div>
     </section>
   </section>
 

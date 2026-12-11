@@ -53,8 +53,9 @@
   <section class="fw" id="basics" role="tabpanel">
     <h2 class="part" id="basics-big">The big picture</h2>
     <p class="part-lede">Heat is the largest use of energy in most homes in cool climates. It is also the easiest to make, and the easiest to lose.</p>
-    <ul class="jump"><li><a href="#basics-science">The science</a></li><li><a href="#basics-fire">Combustion</a></li><li><a href="#basics-comfort">Comfort</a></li><li><a href="#basics-need">How much</a></li></ul>
-    <h2 class="part" id="basics-science">The science</h2>
+    <div class="subtabs" role="tablist" aria-label="Sections"><button type="button" role="tab" data-sub="basics-science" aria-controls="basics-science">The science</button><button type="button" role="tab" data-sub="basics-fire" aria-controls="basics-fire">Combustion</button><button type="button" role="tab" data-sub="basics-comfort" aria-controls="basics-comfort">Comfort</button><button type="button" role="tab" data-sub="basics-need" aria-controls="basics-need">How much</button></div>
+    <div class="subpanel" id="basics-science" role="tabpanel">
+    <h2 class="part">The science</h2>
     <p class="part-lede">Heat is the jiggling of atoms. It always moves from warm to cool, in three ways.</p>
     <div class="cards">
       <section class="section"><h3>Conduction</h3><span class="who">Touch</span>
@@ -67,7 +68,9 @@
     <div class="together"><h3>Heat and temperature</h3>
       <p>Temperature is how hot. Heat is how much. A spark is very hot and holds almost nothing. A warm bath holds several kWh. That is why a great deal of gently warm stone can keep a room comfortable all night.</p>
       <p><b>Hidden heat.</b> Melting and boiling take in a lot of heat without a change in temperature. It is why wet wood burns badly: the fire must first boil the water away.</p></div>
-    <h2 class="part" id="basics-fire">How combustion works</h2>
+    </div>
+    <div class="subpanel" id="basics-fire" role="tabpanel">
+    <h2 class="part">How combustion works</h2>
     <p class="part-lede">Fire is fast rusting. Carbon and hydrogen in the fuel join oxygen from the air, and the energy that held them together comes out as heat and light.</p>
     <figure class="cell">
       <svg viewBox="50 24 540 276" role="img" aria-label="The fire triangle. Heat, fuel and oxygen are its three sides. Take any one away and the fire goes out.">
@@ -95,7 +98,9 @@
     <div class="together"><h3>Temperature, turbulence, time</h3>
       <p>A clean burn needs all three: a fire hot enough to light the gases, air well mixed into them, and long enough in the heat to finish. Good stoves and <a href="#rocket">rocket heaters</a> are built around them.</p>
       <p><b>Carbon monoxide.</b> A starved fire makes carbon monoxide instead of carbon dioxide. It has no color or smell and can kill. Fit an alarm near any fire, stove or gas appliance, and never burn charcoal indoors.</p></div>
-    <h2 class="part" id="basics-comfort">Comfort</h2>
+    </div>
+    <div class="subpanel" id="basics-comfort" role="tabpanel">
+    <h2 class="part">Comfort</h2>
     <p class="part-lede">Warm the person before the room, and the room before the house.</p>
     <div class="cards">
       <section class="section"><h3>Body</h3><span class="who">First</span>
@@ -105,7 +110,9 @@
       <section class="section"><h3>House</h3><span class="who">Last</span>
         <p>It takes the most, so make it hold what you give it.</p></section>
     </div>
-    <h2 class="part" id="basics-need">How much</h2>
+    </div>
+    <div class="subpanel" id="basics-need" role="tabpanel">
+    <h2 class="part">How much</h2>
     <p class="part-lede">Your old fuel bills show your heat use. Try it here.</p>
     <form class="calc" id="heat-calc" onsubmit="return false">
       <label>Heat needed in a winter (kWh)<input type="number" id="he-k" value="8000" min="100" max="100000" step="100"></label>
@@ -114,13 +121,15 @@
       <output for="he-k he-s he-c" id="he-out" aria-live="polite"></output>
     </form>
     <p class="part-lede" style="margin-top:20px">Wood is taken as 4 kWh a kilogram when well dried. A leaky house may need several times what a tight one does.</p>
+    </div>
   </section>
 
   <section class="fw" id="sourcing" role="tabpanel" hidden>
     <h2 class="part" id="sourcing-big">Sourcing and retention</h2>
     <p class="part-lede">Where the heat comes from, and how to keep it.</p>
-    <ul class="jump"><li><a href="#choosing">Sourcing</a></li><li><a href="#keep">Retention</a></li></ul>
-    <h2 class="part" id="choosing">Sourcing</h2>
+    <div class="subtabs" role="tablist" aria-label="Sections"><button type="button" role="tab" data-sub="choosing" aria-controls="choosing">Sourcing</button><button type="button" role="tab" data-sub="keep" aria-controls="keep">Retention</button></div>
+    <div class="subpanel" id="choosing" role="tabpanel">
+    <h2 class="part">Sourcing</h2>
     <p class="part-lede">Start at the top. Most homes do best with two sources, and one that works without electricity.</p>
     <div class="scroll"><table><thead><tr><th>Source</th><th>Heat for each unit put in</th><th>Small yard or home?</th><th>Best for</th></tr></thead><tbody>
       <tr><td><a href="#keep">Retention</a></td><td>Saves every year</td><td>Always</td><td>Everything</td></tr>
@@ -136,7 +145,9 @@
     <p class="part-lede" style="margin-top:20px">Efficiencies are typical ranges. Passive sun works best when designed into a house, but a sunroom or cleared window helps an old one.</p>
     <div class="together"><h3>Cooking with stored heat</h3>
       <p>Bring a pot to the boil, then tuck it into a box packed with wool or straw. A haybox finishes beans, rice and stews with no more fuel. Keep it above 60&deg;C, and bring meat dishes back to a full boil before eating.</p></div>
-    <h2 class="part" id="keep">Retention</h2>
+    </div>
+    <div class="subpanel" id="keep" role="tabpanel">
+    <h2 class="part">Retention</h2>
     <p class="part-lede">The cheapest heat is the heat that stays. Do this before buying any heater.</p>
     <div class="scroll"><table><thead><tr><th>Job</th><th>Cost</th><th>What to do</th></tr></thead><tbody>
       <tr><td>Stop draughts</td><td>Low</td><td>Seal gaps at doors, pipes, loft hatches and floors. Begin with the top and bottom of the house</td></tr>
@@ -160,6 +171,7 @@
     </div>
     <div class="together"><h3>Safety</h3>
       <p>A tighter house needs planned fresh air, or damp and mould follow. Fires and gas heaters need their own air supply. Check for old asbestos before disturbing anything, and keep insulation clear of flues and hot light fittings.</p></div>
+    </div>
   </section>
 
   <section class="fw" id="heat-sources" role="tabpanel" hidden>
@@ -175,8 +187,9 @@
     <section class="panel" id="stove" role="tabpanel">
       <h2 class="part" id="stove-big">Wood stoves</h2>
       <p class="part-lede">A fire in a box, with the air under control. Simple, and it works when the power is out.</p>
-      <ul class="jump"><li><a href="#stove-how">How it works</a></li><li><a href="#stove-build">What it takes</a></li><li><a href="#stove-life">Lifespan</a></li><li><a href="#stove-yard">At home</a></li></ul>
-      <h2 class="part" id="stove-how">How it works</h2>
+      <div class="subtabs" role="tablist" aria-label="Sections"><button type="button" role="tab" data-sub="stove-how" aria-controls="stove-how">How it works</button><button type="button" role="tab" data-sub="stove-build" aria-controls="stove-build">What it takes</button><button type="button" role="tab" data-sub="stove-life" aria-controls="stove-life">Lifespan</button><button type="button" role="tab" data-sub="stove-yard" aria-controls="stove-yard">At home</button></div>
+      <div class="subpanel" id="stove-how" role="tabpanel">
+      <h2 class="part">How it works</h2>
       <p class="part-lede">Wood does not burn directly. Heat drives out gas, and the gas burns.</p>
       <div class="flow"><div class="node"><b>Dry</b>Water boils off, taking heat with it</div><i></i><div class="node"><b>Smoke</b>Above about 250&deg;C wood gives off gas and tar</div><i></i><div class="node"><b>Flame</b>With enough air and heat, the gas burns clean</div><i></i><div class="node"><b>Coals</b>Charcoal glows for hours</div><i></i><div class="node"><b>Ash</b>Minerals are left</div></div>
       <div class="cards">
@@ -190,7 +203,9 @@
       <div class="together"><h3>The smoke</h3>
         <p>In January 2026 a modelling study linked US home wood burning to about 22% of the winter fine particle pollution people breathe, and about 8,600 early deaths a year. Most of the harm fell in towns and suburbs.</p>
         <p>So: burn only dry wood, burn it hot, and leave the stove cold when the air is still or others live close by. New US stoves must emit no more than 2.0 to 2.5 grams an hour in testing. Old ones can emit many times that.</p></div>
-      <h2 class="part" id="stove-build">What it takes</h2>
+      </div>
+      <div class="subpanel" id="stove-build" role="tabpanel">
+      <h2 class="part">What it takes</h2>
       <p class="part-lede">Buy the stove. Build the woodpile.</p>
       <div class="scroll"><table><thead><tr><th>Part</th><th>Material</th><th>Note</th></tr></thead><tbody>
         <tr><td>Stove</td><td>Steel, cast iron, soapstone</td><td>Choose a certified, small one. A big stove run low smokes</td></tr>
@@ -198,10 +213,14 @@
         <tr><td>Hearth</td><td>Non-burning board or stone</td><td>Size comes from the manual</td></tr>
         <tr><td>Wood</td><td>Split and dried 1&ndash;2 years</td><td>Under 20% moisture. A cheap meter tells you</td></tr>
       </tbody></table></div>
-      <h2 class="part" id="stove-life">Lifespan</h2>
+      </div>
+      <div class="subpanel" id="stove-life" role="tabpanel">
+      <h2 class="part">Lifespan</h2>
       <p class="part-lede">20 years or more. Door rope, firebrick and baffles are replaced along the way. Iron and steel recycle fully.</p>
       <p class="part-lede">Ash from clean wood feeds soil in small amounts. It is alkaline, so test first, and keep it from acid-loving plants.</p>
-      <h2 class="part" id="stove-yard">At home</h2>
+      </div>
+      <div class="subpanel" id="stove-yard" role="tabpanel">
+      <h2 class="part">At home</h2>
       <p class="part-lede">Wood is storage you can grow.</p>
       <div class="cards">
         <section class="section"><h3>Coppice</h3><span class="who">Hazel, willow, ash</span>
@@ -213,12 +232,14 @@
       </div>
       <div class="together"><h3>Safety</h3>
         <p>Follow the manual for distance to anything that burns: often 36 inches (90 cm) for an unlisted stove. Have the flue swept and checked every year, because creosote causes chimney fires. Fit smoke and carbon monoxide alarms. Keep ash in a lidded metal bucket outdoors for days. Never burn painted or treated wood, or rubbish. Get the permit, and tell your insurer.</p></div>
+      </div>
     </section>
     <section class="panel" id="rocket" role="tabpanel" hidden>
       <h2 class="part" id="rocket-big">Rocket mass heaters</h2>
       <p class="part-lede">A small, fierce fire, then a long warm bench that soaks up the heat and gives it back slowly.</p>
-      <ul class="jump"><li><a href="#rocket-how">How it works</a></li><li><a href="#rocket-build">What it takes</a></li><li><a href="#rocket-life">Lifespan</a></li><li><a href="#rocket-yard">At home</a></li></ul>
-      <h2 class="part" id="rocket-how">How it works</h2>
+      <div class="subtabs" role="tablist" aria-label="Sections"><button type="button" role="tab" data-sub="rocket-how" aria-controls="rocket-how">How it works</button><button type="button" role="tab" data-sub="rocket-build" aria-controls="rocket-build">What it takes</button><button type="button" role="tab" data-sub="rocket-life" aria-controls="rocket-life">Lifespan</button><button type="button" role="tab" data-sub="rocket-yard" aria-controls="rocket-yard">At home</button></div>
+      <div class="subpanel" id="rocket-how" role="tabpanel">
+      <h2 class="part">How it works</h2>
       <p class="part-lede">An insulated upright channel, the heat riser, burns the smoke. The gases then give their heat to a mass before leaving.</p>
       <figure class="cell">
         <svg viewBox="8 8 624 304" role="img" aria-label="Wood burns at the foot of an insulated riser inside a barrel. The gases turn down and pass through a long bench before going up the flue.">
@@ -237,7 +258,9 @@
       </div>
       <div class="together"><h3>How good is it?</h3>
         <p>You will hear of 80 to 90% less wood. Those figures are anecdotes, often compared with poor old stoves. A pellet-fired model tested well for its maker, at 0.38 to 1.66 grams an hour, but there is little independent testing of home-built ones. The principle is sound. The size of the saving is unproven.</p></div>
-      <h2 class="part" id="rocket-build">What it takes</h2>
+      </div>
+      <div class="subpanel" id="rocket-build" role="tabpanel">
+      <h2 class="part">What it takes</h2>
       <p class="part-lede">Mostly cheap, heavy things, and patience.</p>
       <div class="scroll"><table><thead><tr><th>Part</th><th>Material</th><th>Note</th></tr></thead><tbody>
         <tr><td>Burn tunnel and riser</td><td>Firebrick, ceramic fibre board</td><td>Not plain steel, which fails at these temperatures. Wear a proper mask with ceramic fibre</td></tr>
@@ -247,10 +270,14 @@
         <tr><td>Flue</td><td>Proper chimney</td><td>Cooler gas draws less well</td></tr>
       </tbody></table></div>
       <div class="flow"><div class="node"><b>Permit and plan</b>Use a tested plan and keep its proportions</div><i></i><div class="node"><b>Check the floor</b>Best on a slab or footing</div><i></i><div class="node"><b>Mock up outdoors</b>Dry-stack it and light it</div><i></i><div class="node"><b>Build</b>Core, barrel, ducts, then the mass</div><i></i><div class="node"><b>Dry slowly</b>Weeks of small fires</div></div>
-      <h2 class="part" id="rocket-life">Lifespan</h2>
+      </div>
+      <div class="subpanel" id="rocket-life" role="tabpanel">
+      <h2 class="part">Lifespan</h2>
       <p class="part-lede">Cob and brick can last decades. Expect to renew the riser and parts of the core every few to ten years.</p>
       <p class="part-lede">At the end, cob goes back to the garden. Brick is used again, and steel is recycled.</p>
-      <h2 class="part" id="rocket-yard">At home</h2>
+      </div>
+      <div class="subpanel" id="rocket-yard" role="tabpanel">
+      <h2 class="part">At home</h2>
       <p class="part-lede">Try it outside first.</p>
       <div class="cards">
         <section class="section"><h3>Rocket cooker</h3><span class="who">An afternoon</span>
@@ -262,12 +289,14 @@
       </div>
       <div class="together"><h3>Safety</h3>
         <p>These can leak carbon monoxide or push smoke back into a room. Indoors, get approval first: many codes have no clear place for them, and masonry heater rules (ASTM E1602) are sometimes used. Fit alarms, never sleep with it lit, never shut the flue on live coals, and clean the ducts every year. Use no wet stones, which can burst.</p></div>
+      </div>
     </section>
     <section class="panel" id="sun" role="tabpanel" hidden>
       <h2 class="part" id="sun-big">Passive sun</h2>
       <p class="part-lede">A house that faces the sun, holds its warmth and keeps the summer out. No moving parts.</p>
-      <ul class="jump"><li><a href="#sun-how">How it works</a></li><li><a href="#sun-build">What it takes</a></li><li><a href="#sun-life">Lifespan</a></li><li><a href="#sun-yard">At home</a></li></ul>
-      <h2 class="part" id="sun-how">How it works</h2>
+      <div class="subtabs" role="tablist" aria-label="Sections"><button type="button" role="tab" data-sub="sun-how" aria-controls="sun-how">How it works</button><button type="button" role="tab" data-sub="sun-build" aria-controls="sun-build">What it takes</button><button type="button" role="tab" data-sub="sun-life" aria-controls="sun-life">Lifespan</button><button type="button" role="tab" data-sub="sun-yard" aria-controls="sun-yard">At home</button></div>
+      <div class="subpanel" id="sun-how" role="tabpanel">
+      <h2 class="part">How it works</h2>
       <p class="part-lede">The winter sun is low and reaches deep inside. The summer sun is high, and a roof edge shades it.</p>
       <figure class="cell">
         <svg viewBox="8 8 624 304" role="img" aria-label="A house in section. Low winter sun passes under the roof edge and warms a heavy floor. High summer sun is blocked by the overhang.">
@@ -286,7 +315,9 @@
       </div>
       <div class="together"><h3>How much glass?</h3>
         <p>Guides suggest up to about 7% of the floor area for an ordinary house, and 9 to 12% if you add enough thermal mass. Too much glass overheats by day and chills by night.</p></div>
-      <h2 class="part" id="sun-build">What it takes</h2>
+      </div>
+      <div class="subpanel" id="sun-build" role="tabpanel">
+      <h2 class="part">What it takes</h2>
       <p class="part-lede">In a new house it can cost little. In an old one, work with what is there.</p>
       <div class="cards">
         <section class="section"><h3>Trombe wall</h3><span class="who">Dark wall behind glass</span>
@@ -296,10 +327,14 @@
         <section class="section"><h3>Window box heater</h3><span class="who">Plywood, glass, black metal</span>
           <p>A weekend project. Warm air rises into the room. Block it at night.</p></section>
       </div>
-      <h2 class="part" id="sun-life">Lifespan</h2>
+      </div>
+      <div class="subpanel" id="sun-life" role="tabpanel">
+      <h2 class="part">Lifespan</h2>
       <p class="part-lede">As long as the house. Window seals last about 20 to 30 years, and blinds and film need renewing.</p>
       <p class="part-lede">Glass, brick and timber can be used again.</p>
-      <h2 class="part" id="sun-yard">At home</h2>
+      </div>
+      <div class="subpanel" id="sun-yard" role="tabpanel">
+      <h2 class="part">At home</h2>
       <p class="part-lede">Trees and beds are part of the heating.</p>
       <div class="cards four">
         <section class="section"><h3>Watch the sun</h3><span class="who">One winter day</span>
@@ -313,12 +348,14 @@
       </div>
       <div class="together"><h3>Safety</h3>
         <p>Do not let glass face your neighbour&rsquo;s eyes or dry grass, where reflections can be trouble. Fix large panes safely, and use paints that stand heat in a window box.</p></div>
+      </div>
     </section>
     <section class="panel" id="solar" role="tabpanel" hidden>
       <h2 class="part" id="solar-big">Solar hot water</h2>
       <p class="part-lede">Sunlight straight into heat. A black hose on a summer lawn already does it.</p>
-      <ul class="jump"><li><a href="#solar-how">How it works</a></li><li><a href="#solar-build">What it takes</a></li><li><a href="#solar-life">Lifespan</a></li><li><a href="#solar-yard">At home</a></li></ul>
-      <h2 class="part" id="solar-how">How it works</h2>
+      <div class="subtabs" role="tablist" aria-label="Sections"><button type="button" role="tab" data-sub="solar-how" aria-controls="solar-how">How it works</button><button type="button" role="tab" data-sub="solar-build" aria-controls="solar-build">What it takes</button><button type="button" role="tab" data-sub="solar-life" aria-controls="solar-life">Lifespan</button><button type="button" role="tab" data-sub="solar-yard" aria-controls="solar-yard">At home</button></div>
+      <div class="subpanel" id="solar-how" role="tabpanel">
+      <h2 class="part">How it works</h2>
       <p class="part-lede">A dark plate under glass warms a fluid. The fluid carries the heat to a tank.</p>
       <figure class="cell">
         <svg viewBox="8 8 624 290" role="img" aria-label="A solar panel on the left heats fluid that flows through a coil in a hot water tank and returns.">
@@ -338,7 +375,9 @@
       <div class="together"><h3>Why not 100%?</h3>
         <p>Glass reflects some light, and a hot panel leaks heat to the air. One test found around 40% over a day for flat plates and 34% for tubes. Sellers quote 70 to 80%, measured in kinder conditions.</p>
         <p><b>Or use electric panels?</b> Ordinary solar panels feeding a heat pump water heater now do the same job, with no pipes on the roof to freeze. Compare both.</p></div>
-      <h2 class="part" id="solar-build">What it takes</h2>
+      </div>
+      <div class="subpanel" id="solar-build" role="tabpanel">
+      <h2 class="part">What it takes</h2>
       <p class="part-lede">Energy Star says two collectors give about half the hot water for a family of four.</p>
       <div class="scroll"><table><thead><tr><th>Part</th><th>Material</th><th>Note</th></tr></thead><tbody>
         <tr><td>Collector</td><td>Copper or aluminium, tempered glass</td><td>Dark coating that holds heat in</td></tr>
@@ -347,10 +386,14 @@
         <tr><td>Safety valves</td><td>Pressure and temperature relief, mixing valve</td><td>Never leave out</td></tr>
         <tr><td>Fluid</td><td>Propylene glycol and water</td><td>Low toxicity. Never car antifreeze</td></tr>
       </tbody></table></div>
-      <h2 class="part" id="solar-life">Lifespan</h2>
+      </div>
+      <div class="subpanel" id="solar-life" role="tabpanel">
+      <h2 class="part">Lifespan</h2>
       <p class="part-lede">Systems last about 15 to 20 years, and good collectors up to 30.</p>
       <p class="part-lede">Renew the glycol every 3 to 8 years, and expect a new pump in 10 or so. Copper, aluminium and glass are well worth recycling.</p>
-      <h2 class="part" id="solar-yard">At home</h2>
+      </div>
+      <div class="subpanel" id="solar-yard" role="tabpanel">
+      <h2 class="part">At home</h2>
       <p class="part-lede">Start small, and outdoors.</p>
       <div class="cards">
         <section class="section"><h3>Solar shower</h3><span class="who">Today</span>
@@ -362,12 +405,14 @@
       </div>
       <div class="together"><h3>Safety</h3>
         <p>Solar water can scald: a mixing valve is not optional. A sealed tank without relief valves can explode. Legionella grows in lukewarm water, so store at 60&deg;C. Do not look into mirrors or reflectors, and have roof and mains work done by trained people.</p></div>
+      </div>
     </section>
     <section class="panel" id="pump" role="tabpanel" hidden>
       <h2 class="part" id="pump-big">Heat pumps</h2>
       <p class="part-lede">A refrigerator turned round. It moves heat from the cold outside to the warm inside.</p>
-      <ul class="jump"><li><a href="#pump-how">How it works</a></li><li><a href="#pump-build">What it takes</a></li><li><a href="#pump-life">Lifespan</a></li><li><a href="#pump-yard">At home</a></li></ul>
-      <h2 class="part" id="pump-how">How it works</h2>
+      <div class="subtabs" role="tablist" aria-label="Sections"><button type="button" role="tab" data-sub="pump-how" aria-controls="pump-how">How it works</button><button type="button" role="tab" data-sub="pump-build" aria-controls="pump-build">What it takes</button><button type="button" role="tab" data-sub="pump-life" aria-controls="pump-life">Lifespan</button><button type="button" role="tab" data-sub="pump-yard" aria-controls="pump-yard">At home</button></div>
+      <div class="subpanel" id="pump-how" role="tabpanel">
+      <h2 class="part">How it works</h2>
       <p class="part-lede">Even freezing air holds heat. A fluid that boils at a very low temperature can pick it up.</p>
       <figure class="cell">
         <svg viewBox="8 8 624 290" role="img" aria-label="Refrigerant circulates. It takes heat from outside air, is compressed, gives heat to the room, and expands again.">
@@ -388,7 +433,9 @@
         <section class="section"><h3>Water heater</h3><span class="who">Hot water only</span>
           <p>Uses about a third of the power of an ordinary electric tank. Cools the room it is in.</p></section>
       </div>
-      <h2 class="part" id="pump-build">What it takes</h2>
+      </div>
+      <div class="subpanel" id="pump-build" role="tabpanel">
+      <h2 class="part">What it takes</h2>
       <p class="part-lede">A factory for the machine, and a careful installer for the rest.</p>
       <div class="scroll"><table><thead><tr><th>Part</th><th>Material</th><th>Note</th></tr></thead><tbody>
         <tr><td>Compressor and coils</td><td>Steel, copper, aluminium</td><td>The heart of it</td></tr>
@@ -396,10 +443,14 @@
         <tr><td>Electronics</td><td>Inverter drive</td><td>Lets it run slow and steady</td></tr>
         <tr><td>Power</td><td>Your own circuit</td><td>A modest solar array can cover much of the year, though least in midwinter</td></tr>
       </tbody></table></div>
-      <h2 class="part" id="pump-life">Lifespan</h2>
+      </div>
+      <div class="subpanel" id="pump-life" role="tabpanel">
+      <h2 class="part">Lifespan</h2>
       <p class="part-lede">About 15 years for air source, and longer if kept clean.</p>
       <p class="part-lede">A trained person must recover the refrigerant. After that, it is mostly metal and recycles well.</p>
-      <h2 class="part" id="pump-yard">At home</h2>
+      </div>
+      <div class="subpanel" id="pump-yard" role="tabpanel">
+      <h2 class="part">At home</h2>
       <p class="part-lede">It needs only a small pad and room to breathe.</p>
       <div class="cards">
         <section class="section"><h3>Seal first</h3><span class="who">Then size</span>
@@ -411,12 +462,14 @@
       </div>
       <div class="together"><h3>Safety</h3>
         <p>Never open the sealed circuit. Refrigerants can frostbite, smother or burn. Have the wiring done by an electrician.</p></div>
+      </div>
     </section>
     <section class="panel" id="biogas" role="tabpanel" hidden>
       <h2 class="part" id="biogas-big">Biogas</h2>
       <p class="part-lede">A stomach in the garden. Microbes turn scraps and manure into cooking gas and fertiliser.</p>
-      <ul class="jump"><li><a href="#biogas-how">How it works</a></li><li><a href="#biogas-build">What it takes</a></li><li><a href="#biogas-life">Lifespan</a></li><li><a href="#biogas-yard">At home</a></li></ul>
-      <h2 class="part" id="biogas-how">How it works</h2>
+      <div class="subtabs" role="tablist" aria-label="Sections"><button type="button" role="tab" data-sub="biogas-how" aria-controls="biogas-how">How it works</button><button type="button" role="tab" data-sub="biogas-build" aria-controls="biogas-build">What it takes</button><button type="button" role="tab" data-sub="biogas-life" aria-controls="biogas-life">Lifespan</button><button type="button" role="tab" data-sub="biogas-yard" aria-controls="biogas-yard">At home</button></div>
+      <div class="subpanel" id="biogas-how" role="tabpanel">
+      <h2 class="part">How it works</h2>
       <p class="part-lede">Four groups of microbes work in turn, in the dark and without air.</p>
       <div class="flow"><div class="node"><b>Break down</b>Large molecules into sugars and fats</div><i></i><div class="node"><b>Sour</b>Sugars into acids</div><i></i><div class="node"><b>Prepare</b>Acids into acetate and hydrogen</div><i></i><div class="node"><b>Make methane</b>Gas bubbles up</div><i></i><div class="node"><b>Use</b>Gas to the stove, liquid to the soil</div></div>
       <div class="cards">
@@ -434,7 +487,9 @@
         <tr><td>50 kg of dung a day</td><td>2 m&sup3;</td><td>A family of five, by India&rsquo;s guide</td></tr>
       </tbody></table></div>
       <p class="part-lede" style="margin-top:20px">One cubic metre holds about 6 kWh of heat. A kitchen alone gives a cup of tea or a pan of rice a day. Animals make the difference.</p>
-      <h2 class="part" id="biogas-build">What it takes</h2>
+      </div>
+      <div class="subpanel" id="biogas-build" role="tabpanel">
+      <h2 class="part">What it takes</h2>
       <p class="part-lede">Air-tight, water-tight, warm and fed.</p>
       <div class="cards four">
         <section class="section"><h3>Bag</h3><span class="who">Flexible plastic</span>
@@ -446,10 +501,14 @@
         <section class="section"><h3>Kit</h3><span class="who">Sold for homes</span>
           <p>The sensible first step.</p></section>
       </div>
-      <h2 class="part" id="biogas-life">Lifespan</h2>
+      </div>
+      <div class="subpanel" id="biogas-life" role="tabpanel">
+      <h2 class="part">Lifespan</h2>
       <p class="part-lede">Bags about 3 to 10 years. Brick domes 20 or more.</p>
       <p class="part-lede">Expect to feed it most days, and clear grit every few years. The digested liquid is good for soil. Dig it in around trees and grains, and keep fresh liquid off salad and roots, since it can carry disease.</p>
-      <h2 class="part" id="biogas-yard">At home</h2>
+      </div>
+      <div class="subpanel" id="biogas-yard" role="tabpanel">
+      <h2 class="part">At home</h2>
       <p class="part-lede">Best in a warm climate, or in a greenhouse kept for it alone, with open vents.</p>
       <div class="cards">
         <section class="section"><h3>Start with a kit</h3><span class="who">One season</span>
@@ -461,12 +520,14 @@
       </div>
       <div class="together"><h3>Safety</h3>
         <p>Biogas can explode and poison. Keep it well away from the house and from flames, with a flame arrester, a water trap and a pressure release. Never enter a digester. Use stove jets made for biogas. Check rules on gas and manure. Do not let it leak: methane warms the planet strongly.</p></div>
+      </div>
     </section>
     <section class="panel" id="compost" role="tabpanel" hidden>
       <h2 class="part" id="compost-big">Compost heat</h2>
       <p class="part-lede">A heap of wood chips and manure can stay hot for months. A pipe through it carries some of the warmth away.</p>
-      <ul class="jump"><li><a href="#compost-how">How it works</a></li><li><a href="#compost-build">What it takes</a></li><li><a href="#compost-life">Lifespan</a></li><li><a href="#compost-yard">At home</a></li></ul>
-      <h2 class="part" id="compost-how">How it works</h2>
+      <div class="subtabs" role="tablist" aria-label="Sections"><button type="button" role="tab" data-sub="compost-how" aria-controls="compost-how">How it works</button><button type="button" role="tab" data-sub="compost-build" aria-controls="compost-build">What it takes</button><button type="button" role="tab" data-sub="compost-life" aria-controls="compost-life">Lifespan</button><button type="button" role="tab" data-sub="compost-yard" aria-controls="compost-yard">At home</button></div>
+      <div class="subpanel" id="compost-how" role="tabpanel">
+      <h2 class="part">How it works</h2>
       <p class="part-lede">Microbes eat with air this time, and warm themselves as you do.</p>
       <div class="cards">
         <section class="section"><h3>Feed</h3><span class="who">Carbon and nitrogen</span>
@@ -479,7 +540,9 @@
       <div class="together"><h3>How much?</h3>
         <p>The French forester Jean Pain reported 4 litres a minute of water at 60&deg;C from a very large mound in the 1970s. A Finnish greenhouse trial reached 60&deg;C and about 2.7 kW. Cornell gives a best case of about 290 watts for each US ton of active compost.</p>
         <p>Take too much heat and the microbes slow down. Expect warmth, not comfort by itself.</p></div>
-      <h2 class="part" id="compost-build">What it takes</h2>
+      </div>
+      <div class="subpanel" id="compost-build" role="tabpanel">
+      <h2 class="part">What it takes</h2>
       <p class="part-lede">Several tonnes of material, a digger or many friends.</p>
       <div class="scroll"><table><thead><tr><th>Part</th><th>Material</th><th>Note</th></tr></thead><tbody>
         <tr><td>Mound</td><td>Wood chips, manure</td><td>Several cubic metres at least</td></tr>
@@ -487,10 +550,14 @@
         <tr><td>Pump</td><td>Small, low power</td><td>Slow flow</td></tr>
         <tr><td>Cover</td><td>Straw</td><td>Keeps heat in and rain off</td></tr>
       </tbody></table></div>
-      <h2 class="part" id="compost-life">Lifespan</h2>
+      </div>
+      <div class="subpanel" id="compost-life" role="tabpanel">
+      <h2 class="part">Lifespan</h2>
       <p class="part-lede">Six to eighteen months. Then you have compost, and begin again.</p>
       <p class="part-lede">The pipe can be used many times.</p>
-      <h2 class="part" id="compost-yard">At home</h2>
+      </div>
+      <div class="subpanel" id="compost-yard" role="tabpanel">
+      <h2 class="part">At home</h2>
       <p class="part-lede">Small yards can use the idea without the pipe.</p>
       <div class="cards">
         <section class="section"><h3>Hotbed</h3><span class="who">Spring</span>
@@ -502,6 +569,7 @@
       </div>
       <div class="together"><h3>Safety</h3>
         <p>Do not drink or shower in water that has run straight through the pipe: lukewarm water breeds legionella. Use a sealed loop and a heat exchanger. Very large, dry heaps can catch fire by themselves, so keep them damp and away from buildings. Wear a mask when turning, as the dust carries mould. Ask whether manure or hay was treated with persistent weedkiller.</p></div>
+      </div>
     </section>
   </section>
 

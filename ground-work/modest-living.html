@@ -40,8 +40,9 @@
   <section class="fw" id="basics" role="tabpanel">
     <h2 class="part" id="basics-big">The big picture</h2>
     <p class="part-lede">Every thing you own asks something back: money to buy it, space to keep it, time to clean, fix and insure it. Modest living is choosing what earns that.</p>
-    <ul class="jump"><li><a href="#basics-why">Why less</a></li><li><a href="#basics-abundance">Simple, not poor</a></li><li><a href="#basics-life">Hours of life</a></li></ul>
-    <h2 class="part" id="basics-why">Why less</h2>
+    <div class="subtabs" role="tablist" aria-label="Sections"><button type="button" role="tab" data-sub="basics-why" aria-controls="basics-why">Why less</button><button type="button" role="tab" data-sub="basics-abundance" aria-controls="basics-abundance">Simple, not poor</button><button type="button" role="tab" data-sub="basics-life" aria-controls="basics-life">Hours of life</button></div>
+    <div class="subpanel" id="basics-why" role="tabpanel">
+    <h2 class="part">Why less</h2>
     <div class="cards">
       <section class="section"><h3>The treadmill</h3><span class="who">Getting used to it</span>
         <p>We adapt quickly to new things, and the lift fades. The next purchase is needed to feel the same.</p></section>
@@ -50,11 +51,15 @@
       <section class="section"><h3>The house</h3><span class="who">Bigger, emptier</span>
         <p>New US homes are about half again larger than in the early 1970s, while households have grown smaller.</p></section>
     </div>
-    <h2 class="part" id="basics-abundance">Simple, not poor</h2>
+    </div>
+    <div class="subpanel" id="basics-abundance" role="tabpanel">
+    <h2 class="part">Simple, not poor</h2>
     <div class="together"><h3>Abundance is time</h3>
       <p>Chosen simplicity is not going without. It is spending life on what matters: people, land, craft, practice, rest. Fewer things means fewer costs, which means fewer hours sold to pay for them. A small, well-made home with a big garden and good neighbours is rich in the ways that last.</p>
       <p>Poverty forced on someone is a different thing. Modest living is a choice, best made by those who have one.</p></div>
-    <h2 class="part" id="basics-life">Hours of life</h2>
+    </div>
+    <div class="subpanel" id="basics-life" role="tabpanel">
+    <h2 class="part">Hours of life</h2>
     <p class="part-lede">From Your Money or Your Life, by Vicki Robin and Joe Dominguez: price things in the hours you work for them.</p>
     <form class="calc" id="life-calc" onsubmit="return false">
       <label>Price of the thing<input type="number" id="lf-p" value="1200" min="1" max="10000000" step="1"></label>
@@ -63,13 +68,15 @@
       <output for="lf-p lf-m lf-h" id="lf-out" aria-live="polite"></output>
     </form>
     <p class="part-lede" style="margin-top:20px">Count the hours getting to work and getting ready for it. Real pay per hour is usually less than it looks.</p>
+    </div>
   </section>
 
   <section class="fw" id="minimalism" role="tabpanel" hidden>
     <h2 class="part" id="minimalism-big">Minimalism</h2>
     <p class="part-lede">As an idea, it is very old. As a way of living, it is a practice, not a look.</p>
-    <ul class="jump"><li><a href="#minimalism-idea">The idea</a></li><li><a href="#minimalism-practice">The practice</a></li><li><a href="#minimalism-honest">An honest look</a></li><li><a href="#chores">Fewer chores</a></li><li><a href="#tech">Enough tech</a></li></ul>
-    <h2 class="part" id="minimalism-idea">The idea</h2>
+    <div class="subtabs" role="tablist" aria-label="Sections"><button type="button" role="tab" data-sub="minimalism-idea" aria-controls="minimalism-idea">The idea</button><button type="button" role="tab" data-sub="minimalism-practice" aria-controls="minimalism-practice">The practice</button><button type="button" role="tab" data-sub="minimalism-honest" aria-controls="minimalism-honest">An honest look</button><button type="button" role="tab" data-sub="chores" aria-controls="chores">Fewer chores</button><button type="button" role="tab" data-sub="tech" aria-controls="tech">Enough tech</button></div>
+    <div class="subpanel" id="minimalism-idea" role="tabpanel">
+    <h2 class="part">The idea</h2>
     <p class="part-lede">Nearly every tradition has said the same thing.</p>
     <div class="cards">
       <section class="section"><h3>Aparigraha</h3><span class="who">India</span>
@@ -85,7 +92,9 @@
       <section class="section"><h3>Wabi-sabi</h3><span class="who">Japan</span>
         <p>The beauty of the plain, the worn and the incomplete.</p></section>
     </div>
-    <h2 class="part" id="minimalism-practice">The practice</h2>
+    </div>
+    <div class="subpanel" id="minimalism-practice" role="tabpanel">
+    <h2 class="part">The practice</h2>
     <div class="flow"><div class="node"><b>Stop the inflow</b>Wait thirty days before buying</div><i></i><div class="node"><b>One area at a time</b>A drawer, a shelf, a cupboard</div><i></i><div class="node"><b>Keep what you use or love</b>Pass on the rest while it is still useful</div><i></i><div class="node"><b>One in, one out</b>So it stays that way</div></div>
     <div class="cards">
       <section class="section"><h3>Buy for life</h3><span class="who">Fewer, better</span>
@@ -95,13 +104,18 @@
       <section class="section"><h3>Time and mind</h3><span class="who">Not just things</span>
         <p>Fewer commitments, apps and screens. The same rules apply.</p></section>
     </div>
-    <h2 class="part" id="minimalism-honest">An honest look</h2>
+    </div>
+    <div class="subpanel" id="minimalism-honest" role="tabpanel">
+    <h2 class="part">An honest look</h2>
     <div class="together"><h3>Not another thing to buy</h3>
       <p>Minimalism has become a style: white rooms, expensive plain objects, and buying new things to replace the old. Throwing out useful things to buy &ldquo;better&rdquo; ones wastes more than keeping them. The point is freedom and care, not emptiness.</p></div>
-    <h2 class="part" id="chores">Fewer chores</h2>
+    </div>
+    <div class="subpanel" id="chores" role="tabpanel">
+    <h2 class="part">Fewer chores</h2>
     <p class="part-lede">Design the work out, rather than buying a machine to do it.</p>
-    <ul class="jump"><li><a href="#chores-ways">The ways</a></li><li><a href="#chores-room">Room by room</a></li></ul>
-    <h2 class="part" id="chores-ways">The ways</h2>
+    <div class="subtabs" role="tablist" aria-label="Sections"><button type="button" role="tab" data-sub="chores-ways" aria-controls="chores-ways">The ways</button><button type="button" role="tab" data-sub="chores-room" aria-controls="chores-room">Room by room</button></div>
+    <div class="subpanel" id="chores-ways" role="tabpanel">
+    <h2 class="part">The ways</h2>
     <div class="cards">
       <section class="section"><h3>Less to clean</h3><span class="who">Things</span>
         <p>Bare surfaces wipe in seconds. Every ornament is dusted forever.</p></section>
@@ -112,7 +126,9 @@
       <section class="section"><h3>A place for everything</h3><span class="who">Order</span>
         <p>Hooks by the door, open shelves, nothing behind other things.</p></section>
     </div>
-    <h2 class="part" id="chores-room">Room by room</h2>
+    </div>
+    <div class="subpanel" id="chores-room" role="tabpanel">
+    <h2 class="part">Room by room</h2>
     <div class="scroll"><table><thead><tr><th>Where</th><th>Do</th><th>Saves</th></tr></thead><tbody>
       <tr><td>Clothes</td><td>A small wardrobe of things that go together</td><td>Washing, choosing, ironing</td></tr>
       <tr><td>Kitchen</td><td>A few good pans, one-pot meals, cook in batches</td><td>Washing up, daily cooking</td></tr>
@@ -122,10 +138,14 @@
       <tr><td>Paper and money</td><td>Automatic payments, one folder, few accounts</td><td>Admin</td></tr>
       <tr><td>Shared work</td><td>Cook and clean in turns with neighbours</td><td>Most of it. See <a href="../net-work/village-design.html#cohousing">Cohousing</a></td></tr>
     </tbody></table></div>
-    <h2 class="part" id="tech">Enough tech</h2>
+    </div>
+    </div>
+    <div class="subpanel" id="tech" role="tabpanel">
+    <h2 class="part">Enough tech</h2>
     <p class="part-lede">Some machines give back far more than they take. Many add complexity, failure and screens.</p>
-    <ul class="jump"><li><a href="#tech-test">The test</a></li><li><a href="#tech-sort">Sorting</a></li><li><a href="#tech-honest">An honest look</a></li></ul>
-    <h2 class="part" id="tech-test">The test</h2>
+    <div class="subtabs" role="tablist" aria-label="Sections"><button type="button" role="tab" data-sub="tech-test" aria-controls="tech-test">The test</button><button type="button" role="tab" data-sub="tech-sort" aria-controls="tech-sort">Sorting</button><button type="button" role="tab" data-sub="tech-honest" aria-controls="tech-honest">An honest look</button></div>
+    <div class="subpanel" id="tech-test" role="tabpanel">
+    <h2 class="part">The test</h2>
     <div class="cards">
       <section class="section"><h3>Does it save real time?</h3><span class="who">Hours</span>
         <p>Counting buying, setting up, updating, cleaning and fixing it.</p></section>
@@ -136,7 +156,9 @@
       <section class="section"><h3>Could I share it?</h3><span class="who">Use, not own</span>
         <p>Many tools are used once a year.</p></section>
     </div>
-    <h2 class="part" id="tech-sort">Sorting</h2>
+    </div>
+    <div class="subpanel" id="tech-sort" role="tabpanel">
+    <h2 class="part">Sorting</h2>
     <div class="scroll"><table><thead><tr><th>Earns its place</th><th>Often not</th></tr></thead><tbody>
       <tr><td>Washing machine (perhaps shared)</td><td>Smart fridge, smart speaker</td></tr>
       <tr><td>Good hand tools, a bicycle</td><td>Single-use kitchen gadgets</td></tr>
@@ -144,9 +166,13 @@
       <tr><td>Solar panels, a heat pump</td><td>Gadgets that need an app to switch on</td></tr>
       <tr><td>A phone used on purpose</td><td>Many screens always on</td></tr>
     </tbody></table></div>
-    <h2 class="part" id="tech-honest">An honest look</h2>
+    </div>
+    <div class="subpanel" id="tech-honest" role="tabpanel">
+    <h2 class="part">An honest look</h2>
     <div class="together"><h3>More work for mother</h3>
       <p>The historian Ruth Schwartz Cowan found that a century of household machines did not cut the hours spent on housework: standards rose instead. Cleaner clothes, more varied meals, bigger houses. E. F. Schumacher (Small Is Beautiful) and Ivan Illich (Tools for Conviviality) both argued for tools people can understand, mend and control. That is the idea here: appropriate technology.</p></div>
+    </div>
+    </div>
   </section>
 
   <section class="fw" id="homes" role="tabpanel" hidden>
@@ -160,8 +186,9 @@
     <section class="panel" id="tiny" role="tabpanel">
       <h2 class="part" id="tiny-big">Tiny homes</h2>
       <p class="part-lede">Usually under 37 m&sup2; (400 square feet). A whole home in the space of a large room.</p>
-      <ul class="jump"><li><a href="#tiny-kinds">The kinds</a></li><li><a href="#tiny-design">Design</a></li><li><a href="#tiny-build">What it takes</a></li><li><a href="#tiny-honest">An honest look</a></li></ul>
-      <h2 class="part" id="tiny-kinds">The kinds</h2>
+      <div class="subtabs" role="tablist" aria-label="Sections"><button type="button" role="tab" data-sub="tiny-kinds" aria-controls="tiny-kinds">The kinds</button><button type="button" role="tab" data-sub="tiny-design" aria-controls="tiny-design">Design</button><button type="button" role="tab" data-sub="tiny-build" aria-controls="tiny-build">What it takes</button><button type="button" role="tab" data-sub="tiny-honest" aria-controls="tiny-honest">An honest look</button></div>
+      <div class="subpanel" id="tiny-kinds" role="tabpanel">
+      <h2 class="part">The kinds</h2>
       <div class="cards">
         <section class="section"><h3>On wheels</h3><span class="who">Trailer-built</span>
           <p>Can move, often counted as a caravan or RV in law. Limited by road width and weight.</p></section>
@@ -170,7 +197,9 @@
         <section class="section"><h3>Backyard</h3><span class="who">Granny flat</span>
           <p>A small home on someone else&rsquo;s land, often family. See <a href="#small">Small Homes</a>.</p></section>
       </div>
-      <h2 class="part" id="tiny-design">Design</h2>
+      </div>
+      <div class="subpanel" id="tiny-design" role="tabpanel">
+      <h2 class="part">Design</h2>
       <div class="cards">
         <section class="section"><h3>Go up</h3><span class="who">Lofts</span>
           <p>Sleep and store above, live below. Stairs with drawers beat ladders as you age.</p></section>
@@ -181,7 +210,9 @@
         <section class="section"><h3>Outdoor room</h3><span class="who">The real space</span>
           <p>A covered porch or deck doubles the home in good weather.</p></section>
       </div>
-      <h2 class="part" id="tiny-build">What it takes</h2>
+      </div>
+      <div class="subpanel" id="tiny-build" role="tabpanel">
+      <h2 class="part">What it takes</h2>
       <div class="scroll"><table><thead><tr><th>Part</th><th>Note</th></tr></thead><tbody>
         <tr><td>Land</td><td>The hardest part. Rent a corner, buy with others, or join a tiny house village</td></tr>
         <tr><td>Water and waste</td><td>Rain tank, compost toilet, greywater. See <a href="water.html">Water</a></td></tr>
@@ -189,22 +220,28 @@
         <tr><td>Damp</td><td>Little air, lots of breath and cooking: ventilate well</td></tr>
         <tr><td>Cost</td><td>Less in total, more per m&sup2;. Kitchen and bathroom cost the same in any size</td></tr>
       </tbody></table></div>
-      <h2 class="part" id="tiny-honest">An honest look</h2>
+      </div>
+      <div class="subpanel" id="tiny-honest" role="tabpanel">
+      <h2 class="part">An honest look</h2>
       <div class="together"><h3>Rules and resale</h3>
         <p>Many places forbid living full time in a home on wheels outside a caravan park, and set minimum house sizes. Check before you build. Homes on trailers lose value like vehicles. Some people find two adults, or a family, too close for long, and move on after a few years. Tiny works best with shared space nearby: a garden, a common house, a village.</p></div>
+      </div>
     </section>
     <section class="panel" id="wheels" role="tabpanel" hidden>
       <h2 class="part" id="wheels-big">On wheels</h2>
       <p class="part-lede">A home that follows the work, the season or the friends.</p>
-      <ul class="jump"><li><a href="#wheels-kinds">The kinds</a></li><li><a href="#wheels-build">What it takes</a></li><li><a href="#wheels-honest">An honest look</a></li></ul>
-      <h2 class="part" id="wheels-kinds">The kinds</h2>
+      <div class="subtabs" role="tablist" aria-label="Sections"><button type="button" role="tab" data-sub="wheels-kinds" aria-controls="wheels-kinds">The kinds</button><button type="button" role="tab" data-sub="wheels-build" aria-controls="wheels-build">What it takes</button><button type="button" role="tab" data-sub="wheels-honest" aria-controls="wheels-honest">An honest look</button></div>
+      <div class="subpanel" id="wheels-kinds" role="tabpanel">
+      <h2 class="part">The kinds</h2>
       <div class="scroll"><table><thead><tr><th>Home</th><th>Space</th><th>Note</th></tr></thead><tbody>
         <tr><td>Van</td><td>5&ndash;10 m&sup2;</td><td>Goes anywhere, parks anywhere. Tight for two</td></tr>
         <tr><td>Bus (skoolie)</td><td>15&ndash;25 m&sup2;</td><td>Room for a family. Heavy, thirsty, harder to park</td></tr>
         <tr><td>Caravan or trailer</td><td>10&ndash;25 m&sup2;</td><td>Leave it and drive the car</td></tr>
         <tr><td>Manufactured or park home</td><td>40&ndash;100 m&sup2;</td><td>Moved once, then stays. Cheap housing, with a catch: the land</td></tr>
       </tbody></table></div>
-      <h2 class="part" id="wheels-build">What it takes</h2>
+      </div>
+      <div class="subpanel" id="wheels-build" role="tabpanel">
+      <h2 class="part">What it takes</h2>
       <div class="scroll"><table><thead><tr><th>Part</th><th>Note</th></tr></thead><tbody>
         <tr><td>Vehicle</td><td>Rust-free, well serviced. The engine is now your house</td></tr>
         <tr><td>Insulation</td><td>Wool or foam board, with a vapour barrier. Metal walls run with condensation</td></tr>
@@ -213,17 +250,21 @@
         <tr><td>Heat</td><td>Diesel heater or small wood stove, sealed and vented</td></tr>
         <tr><td>Toilet</td><td>Separating compost toilet</td></tr>
       </tbody></table></div>
-      <h2 class="part" id="wheels-honest">An honest look</h2>
+      </div>
+      <div class="subpanel" id="wheels-honest" role="tabpanel">
+      <h2 class="part">An honest look</h2>
       <div class="together"><h3>The pictures leave things out</h3>
         <p>Finding a place to sleep each night, being moved on, breakdowns and loneliness are the common complaints. Many park home owners rent the land under them, and rising rents are hard to escape when moving the home costs thousands. A van is a good tool for a season of travel or work, and a hard home for a lifetime.</p></div>
       <div class="together"><h3>Safety</h3>
         <p>Fit carbon monoxide and smoke alarms, and never run a gas heater or stove without fresh air. Keep within the vehicle&rsquo;s weight limit; conversions are often overweight. Insure it as a converted vehicle.</p></div>
+      </div>
     </section>
     <section class="panel" id="boats" role="tabpanel" hidden>
       <h2 class="part" id="boats-big">On water</h2>
       <p class="part-lede">Narrowboats, barges, houseboats and sailboats: small homes with a view that changes.</p>
-      <ul class="jump"><li><a href="#boats-kinds">The kinds</a></li><li><a href="#boats-honest">An honest look</a></li></ul>
-      <h2 class="part" id="boats-kinds">The kinds</h2>
+      <div class="subtabs" role="tablist" aria-label="Sections"><button type="button" role="tab" data-sub="boats-kinds" aria-controls="boats-kinds">The kinds</button><button type="button" role="tab" data-sub="boats-honest" aria-controls="boats-honest">An honest look</button></div>
+      <div class="subpanel" id="boats-kinds" role="tabpanel">
+      <h2 class="part">The kinds</h2>
       <div class="cards">
         <section class="section"><h3>Narrowboat</h3><span class="who">Britain&rsquo;s canals</span>
           <p>About 2 m wide, up to about 20 m long. Without a home mooring, you must move to a new place every 14 days.</p></section>
@@ -232,17 +273,21 @@
         <section class="section"><h3>Sailboat</h3><span class="who">Free wind</span>
           <p>The most freedom, the least space, the most skill needed.</p></section>
       </div>
-      <h2 class="part" id="boats-honest">An honest look</h2>
+      </div>
+      <div class="subpanel" id="boats-honest" role="tabpanel">
+      <h2 class="part">An honest look</h2>
       <div class="together"><h3>A boat is a hole in the water</h3>
         <p>Hulls need lifting out, blacking and checking every few years; steel rusts, wood rots. Winters can be damp and cold. Water, fuel and emptying the toilet become weekly trips. In return: a close community, quiet and wildlife at the window.</p></div>
       <div class="together"><h3>Safety</h3>
         <p>Carbon monoxide alarms, a life jacket by the door, and a way back out of the water.</p></div>
+      </div>
     </section>
     <section class="panel" id="light" role="tabpanel" hidden>
       <h2 class="part" id="light-big">Yurts and cabins</h2>
       <p class="part-lede">Light homes that touch the ground gently and can leave little trace.</p>
-      <ul class="jump"><li><a href="#light-kinds">The kinds</a></li><li><a href="#light-life">Lifespan</a></li></ul>
-      <h2 class="part" id="light-kinds">The kinds</h2>
+      <div class="subtabs" role="tablist" aria-label="Sections"><button type="button" role="tab" data-sub="light-kinds" aria-controls="light-kinds">The kinds</button><button type="button" role="tab" data-sub="light-life" aria-controls="light-life">Lifespan</button></div>
+      <div class="subpanel" id="light-kinds" role="tabpanel">
+      <h2 class="part">The kinds</h2>
       <div class="cards">
         <section class="section"><h3>Yurt</h3><span class="who">Ger, Central Asia</span>
           <p>A wooden lattice wall, roof poles and a crown, wrapped in felt and canvas. Up in a day, warm in Mongolian winters with a stove.</p></section>
@@ -253,14 +298,18 @@
         <section class="section"><h3>Bamboo hut</h3><span class="who">Tropics</span>
           <p>Raised floor, wide roof, open walls for the breeze. Sadhana Forest&rsquo;s volunteers live in huts like these.</p></section>
       </div>
-      <h2 class="part" id="light-life">Lifespan</h2>
+      </div>
+      <div class="subpanel" id="light-life" role="tabpanel">
+      <h2 class="part">Lifespan</h2>
       <p class="part-lede">A yurt frame lasts decades; the canvas cover around ten years. A thatched hut needs its roof redone every few years. A cabin on stone pads, kept dry, lasts generations.</p>
+      </div>
     </section>
     <section class="panel" id="small" role="tabpanel" hidden>
       <h2 class="part" id="small-big">Small homes</h2>
       <p class="part-lede">Not tiny, just right-sized. The quiet middle way that most people can live in for a lifetime.</p>
-      <ul class="jump"><li><a href="#small-kinds">The kinds</a></li><li><a href="#small-yard">At home</a></li></ul>
-      <h2 class="part" id="small-kinds">The kinds</h2>
+      <div class="subtabs" role="tablist" aria-label="Sections"><button type="button" role="tab" data-sub="small-kinds" aria-controls="small-kinds">The kinds</button><button type="button" role="tab" data-sub="small-yard" aria-controls="small-yard">At home</button></div>
+      <div class="subpanel" id="small-kinds" role="tabpanel">
+      <h2 class="part">The kinds</h2>
       <div class="cards">
         <section class="section"><h3>Backyard homes</h3><span class="who">ADUs, granny flats</span>
           <p>A second small home on a lot. Many cities now allow them to ease housing shortages.</p></section>
@@ -269,8 +318,11 @@
         <section class="section"><h3>Shared walls</h3><span class="who">Terraces, row houses</span>
           <p>Warmer, cheaper and closer to neighbours than a detached house.</p></section>
       </div>
-      <h2 class="part" id="small-yard">At home</h2>
+      </div>
+      <div class="subpanel" id="small-yard" role="tabpanel">
+      <h2 class="part">At home</h2>
       <p class="part-lede">Before building small, live small: a month in one room of your house shows what you really use.</p>
+      </div>
     </section>
   </section>
 
