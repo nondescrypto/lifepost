@@ -1,0 +1,35 @@
+/* The Ayurveda view of Charting Pathways */
+.ay-view .note{font-size:.88rem;opacity:.7;text-align:center;max-width:62ch;margin:26px auto 8px}
+.ay-head{text-align:center;margin:0 0 18px}
+.ay-head > b{font-family:var(--serif);font-weight:500;font-size:2.1rem;line-height:1.2}
+.ay-head > p{font-family:var(--serif);font-size:1.2rem;color:var(--accent);margin:4px 0 0}
+.ay-dots{display:flex;justify-content:center;gap:34px;margin:22px 0 0}
+.ay-dot{display:flex;flex-direction:column;align-items:center;gap:6px;font-family:var(--serif);font-size:1.05rem}
+.ay-dot i{display:block;width:34px;height:34px;border-radius:50%;border:2px solid var(--c);opacity:.55}
+.ay-dot.con i{background:color-mix(in srgb,var(--c) 30%,transparent);opacity:.9}
+.ay-dot.hi i{width:52px;height:52px;background:var(--c);opacity:1;box-shadow:0 0 18px var(--c)}
+.ay-dot.lo i{width:22px;height:22px;border-style:dashed;opacity:.9}
+.ay-dot small{font-family:var(--sans);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;opacity:.65}
+.ay-sub{font-family:var(--serif);font-weight:500;font-size:1.5rem;text-align:center;color:var(--accent);margin:42px 0 14px}
+.ay-box{border:1px solid var(--hair);background:var(--panel);padding:16px 18px;margin:0 0 14px}
+.ay-box h4{font-family:var(--serif);font-weight:500;font-size:1.15rem;color:var(--accent);margin:0 0 10px}
+.ay-box h4 a{color:inherit}
+.ay-box p{font-size:.93rem;line-height:1.55;margin:0 0 8px}
+.ay-box ul{margin:6px 0 0;padding-left:18px;font-size:.93rem;line-height:1.55}
+.ay-box li{margin:0 0 4px}
+.ay-reading{max-width:720px;margin:0 auto;border-color:var(--accent)}
+.ay-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:0 16px}
+.ay-three{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:0 16px}
+.ay-chip{display:inline-block;border:1px solid var(--hair);padding:3px 9px;margin:0 2px 7px 0;font-size:.9rem;line-height:1.4}
+.ay-chip small{font-size:.7rem;opacity:.7;margin-left:3px}
+.ay-chip.lift{border-color:var(--accent)}
+.ay-chip.care{border-style:dashed}
+.ay-g{margin:0 0 6px!important}.ay-g b{display:block;font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;font-weight:500;opacity:.6;margin:6px 0 5px}
+.ay-sw{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.ay-asana,.ay-life{border-left:3px solid var(--c)}
+.ay-asana p{font-family:var(--serif);font-size:1.12rem}
+.ay-note{text-align:center;font-size:.86rem;opacity:.75;max-width:64ch;margin:4px auto 0}
+.ay-more{text-align:center;font-size:.85rem;margin:2px 0 0}
+.ay-more a{color:var(--accent)}
+.ay-view .dim{opacity:.6}
+@media (max-width:560px){.ay-dots{gap:18px}}

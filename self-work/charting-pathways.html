@@ -208,6 +208,12 @@
   }
 
   /* Enneagram */
+  .pick-h a{margin-left:10px;font-size:.78rem;letter-spacing:.04em;text-transform:none;color:var(--accent)}
+  .ay-pick{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:12px}
+  @media (max-width:560px){ .ay-pick{grid-template-columns:1fr 1fr 1fr} .ay-pick select:first-child{grid-column:1/-1} }
+  .field .hint{display:block;font-size:.82rem;opacity:.6;margin-top:6px;text-transform:none;letter-spacing:normal}
+  .partial .chart-line [data-group="astrology"],.partial .chart-line [data-group="tarot"],.partial .chart-line [data-group="syntheses"],
+  .partial .chart-tabs,.partial .learn-wrap{display:none}
   .enn-pick{display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px}
   .enn-pick select:disabled{opacity:.45}
   @media (max-width:560px){ .enn-pick{grid-template-columns:1fr 1fr} .enn-pick select:first-child{grid-column:1/-1} }
@@ -226,7 +232,7 @@
 </header>
 <main class="wrap">
 
-  <h2 class="part" id="chart">Birth chart</h2>
+  <h2 class="part" id="chart">Maps and charts</h2>
   <div class="chart-bar" id="chartBar" hidden>
     <button class="btn" type="button" id="remake">Make a chart</button>
     <button class="btn ghost" type="button" id="copyLink">Copy link to chart</button>
@@ -236,17 +242,17 @@
     <p class="saved-h">Saved charts <span>kept only in this browser; nothing is sent anywhere</span></p>
     <div class="saved-list" id="savedList"></div>
   </div>
-  <p class="part-lede" id="chartIntro">Enter your date, time and place of birth. The chart is calculated in your browser.
-    Planet positions come from an astronomical ephemeris, and houses default to the Placidus system.</p>
+  <p class="part-lede" id="chartIntro">Every part is optional: fill in what you know. A date of birth gives the astrology, tarot and syntheses;
+    a time and place make them exact. Your Enneagram type and Ayurvedic constitution give their own maps. Everything is calculated in your browser.</p>
 
   <form class="form" id="form" autocomplete="off" novalidate>
     <label class="field"><span>Name (optional)</span><input id="name" type="text" maxlength="60"></label>
-    <label class="field"><span>Date of birth</span><input id="date" type="date" min="1800-01-01" max="2199-12-31" required></label>
-    <div class="field"><label for="time" class="lbl">Time of birth</label>
+    <label class="field"><span>Date of birth (optional)</span><input id="date" type="date" min="1800-01-01" max="2199-12-31"></label>
+    <div class="field"><label for="time" class="lbl">Time of birth (optional)</label>
       <input id="time" type="time" value="12:00">
       <label class="check"><input id="noTime" type="checkbox"> Time unknown</label></div>
     <div class="field wide">
-      <label for="place" class="lbl">Place of birth</label>
+      <label for="place" class="lbl">Place of birth (optional)</label>
       <input id="place" type="text" placeholder="Start typing a city…" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="suggest">
       <ul class="suggest" id="suggest" role="listbox" hidden></ul>
       <div class="place-info" id="placeInfo" aria-live="polite"></div>
@@ -268,15 +274,27 @@
         <option value="porphyry">Porphyry</option>
       </select></label>
     <div class="field wide" role="group" aria-labelledby="ennLabel">
-      <span id="ennLabel">Enneagram (optional)</span>
+      <span id="ennLabel" class="pick-h">Enneagram (optional) <a href="symbolism.html#personality-finding">Find out your type</a></span>
       <div class="enn-pick">
         <select id="ennInstinct" aria-label="Instinct"><option value="">Instinct</option></select>
         <select id="ennType" aria-label="Type"><option value="">Type</option></select>
         <select id="ennWing" aria-label="Wing" disabled><option value="">Wing</option></select>
       </div>
     </div>
+    <div class="field wide" role="group" aria-labelledby="ayLabel">
+      <span id="ayLabel" class="pick-h">Ayurvedic constitution (optional) <a href="flowing-body.html#prana-dx-constitution">Find out your constitution</a></span>
+      <div class="ay-pick">
+        <select id="ayCon" aria-label="Constitution, from birth"><option value="">Constitution</option>
+          <option value="v">Vata</option><option value="p">Pitta</option><option value="k">Kapha</option>
+          <option value="vp">Vata-Pitta</option><option value="pk">Pitta-Kapha</option><option value="vk">Vata-Kapha</option><option value="vpk">Vata-Pitta-Kapha</option></select>
+        <select id="ayV" aria-label="Vata now"><option value="">Vata now</option><option value="+">Vata high</option><option value="-">Vata low</option></select>
+        <select id="ayP" aria-label="Pitta now"><option value="">Pitta now</option><option value="+">Pitta high</option><option value="-">Pitta low</option></select>
+        <select id="ayK" aria-label="Kapha now"><option value="">Kapha now</option><option value="+">Kapha high</option><option value="-">Kapha low</option></select>
+      </div>
+      <span class="hint">Your constitution is the balance you were born with; &ldquo;now&rdquo; is anything out of balance at present.</span>
+    </div>
     <div class="actions">
-      <button class="btn" type="submit">Calculate chart</button>
+      <button class="btn" type="submit">Show my maps</button>
       <button class="btn ghost" type="button" id="skyNow">The sky now</button>
       <span class="error" id="error" role="alert"></span>
     </div>
@@ -289,6 +307,7 @@
       <button type="button" role="tab" data-group="astrology">Astrology</button>
       <button type="button" role="tab" data-group="tarot">Tarot</button>
       <button type="button" role="tab" data-group="enneagram">Enneagram</button>
+      <button type="button" role="tab" data-group="ayurveda">Ayurveda</button>
       <button type="button" role="tab" data-group="syntheses">Syntheses</button>
     </div>
     <div class="chart-tabs">   <!-- the system row and the Western row, held at the top together on one black band -->
@@ -389,6 +408,7 @@
     <div class="view" id="view-tarot" role="tabpanel" hidden></div>
     <div class="view" id="view-humandesign" role="tabpanel" hidden></div>
     <div class="view" id="view-enneagram" role="tabpanel" hidden></div>
+    <div class="view" id="view-ayurveda" role="tabpanel" hidden></div>
     <div class="view" id="view-egyptian" role="tabpanel" hidden>
       <div class="pending"><h3>Egyptian: pending</h3>
         <p class="dim">The decans of your Sun, Moon and Ascendant with their Egyptian names, the Egyptian bounds your planets fall in,
@@ -432,6 +452,9 @@
 <script src="enneagram/types-deep.js?v=2"></script>
 <link rel="stylesheet" href="enneagram/enneagram-view.css?v=2">
 <script src="enneagram/enneagram-view.js?v=7"></script>
+<link rel="stylesheet" href="ayurveda/ayur-view.css?v=1">
+<script src="ayurveda/ayur-data.js?v=1"></script>
+<script src="ayurveda/ayur-view.js?v=2"></script>
 <script>
 (() => {
   const C = window.AstroChart;
@@ -468,9 +491,13 @@
     const date = $(x + 'date').value, timeKnown = !$(x + 'noTime').checked;
     const time = timeKnown ? ($(x + 'time').value || '12:00') : '12:00';
     const lat = parseFloat($(x + 'lat').value), lon = parseFloat($(x + 'lon').value), tz = $(x + 'tz').value;
+    if (!x && !date) return {partial: true, name: $('name').value.trim()};       // no date: the Enneagram and Ayurveda only
     if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return {error: 'Enter a date of birth.'};
     const [y, mo, d] = date.split('-').map(Number);
     if (y < 1800 || y > 2199) return {error: 'Dates between 1800 and 2199 are supported.'};
+    if (!x && !$('place').value.trim() && !isFinite(lat) && !isFinite(lon))    // no place: drawn as if the time were unknown, at noon UTC
+      return {y, mo, d, h: 12, mi: 0, lat: 0, lon: 0, tz: 'UTC', timeKnown: false, noPlace: true, date, time: '12:00',
+        name: $('name').value.trim(), label: 'Place unknown', hs: $('hs').value};
     if (!isFinite(lat) || !isFinite(lon) || Math.abs(lat) > 90 || Math.abs(lon) > 180 || !tz)
       return {error: 'Choose a place of birth from the list, or enter latitude, longitude and time zone.'};
     const [h, mi] = time.split(':').map(Number);
@@ -482,6 +509,18 @@
     const inp = readInputs();
     $('error').textContent = inp.error || '';
     if (inp.error) return false;
+    if (inp.partial){
+      if (!enneagram() && !ayurveda()){ $('error').textContent = 'Fill in anything: a date of birth, an Enneagram type or an Ayurvedic constitution.'; return false; }
+      state.inp = inp; state.chart = null; state.utc = null; state.other = null;
+      $('results').hidden = false; $('results').classList.remove('sky-only'); $('results').classList.add('partial');
+      $('summary').innerHTML = `<h3>${inp.name ? esc(inp.name) : 'Your maps'}</h3><p class="dim">With a date of birth, the astrology, tarot and syntheses appear here too.</p>`;
+      renderEnneagram(); renderAyurveda();
+      if (!['enneagram', 'ayurveda'].includes(state.view)) state.view = enneagram() ? 'enneagram' : 'ayurveda';
+      showView(state.view);
+      if (updateUrl) saveUrl();
+      return true;
+    }
+    $('results').classList.remove('partial');
     const {utc, offset} = C.localToUtc(inp.y, inp.mo, inp.d, inp.h, inp.mi, inp.tz);
     const chart = C.compute({utc, lat: inp.lat, lon: inp.lon, houseSystem: inp.hs, timeKnown: inp.timeKnown, orb: state.orbs.birth});
     state.inp = inp; state.utc = utc; state.offset = offset; state.chart = chart;
@@ -494,7 +533,7 @@
     renderBazi();
     window.TarotView.renderTarot($('view-tarot'), chart, inp);
     renderHumanDesign();
-    renderEnneagram();
+    renderEnneagram(); renderAyurveda();
     showView(state.view);
     if (updateUrl) saveUrl();
     return true;
@@ -502,12 +541,12 @@
 
   /* ---------- system selector ---------- */
   const state = {view: 'tropical', sex: '', trueSolar: true, ziAt23: true, when: null, over: true, other: null, orbs: {birth: 6, transits: 2, synastry: 4}};   // Bazi uses true solar time unless switched off
-  const VIEWS = ['tropical', 'transits', 'synastry', 'jyotish', 'bazi', 'egyptian', 'persian', 'tarot', 'enneagram', 'goldendawn', 'humandesign', 'genekeys'];
+  const VIEWS = ['tropical', 'transits', 'synastry', 'jyotish', 'bazi', 'egyptian', 'persian', 'tarot', 'enneagram', 'ayurveda', 'goldendawn', 'humandesign', 'genekeys'];
   const WESTERN = ['tropical', 'transits', 'synastry'];
   // each view's place in the line, and the view each part of the line opens on (then the last one you chose there)
   const GROUP = {tropical: 'astrology', transits: 'astrology', synastry: 'astrology', jyotish: 'astrology', bazi: 'astrology', egyptian: 'astrology', persian: 'astrology',
-    tarot: 'tarot', enneagram: 'enneagram', goldendawn: 'syntheses', humandesign: 'syntheses', genekeys: 'syntheses'};
-  const lastIn = {astrology: 'tropical', tarot: 'tarot', enneagram: 'enneagram', syntheses: 'humandesign'};
+    tarot: 'tarot', enneagram: 'enneagram', ayurveda: 'ayurveda', goldendawn: 'syntheses', humandesign: 'syntheses', genekeys: 'syntheses'};
+  const lastIn = {astrology: 'tropical', tarot: 'tarot', enneagram: 'enneagram', ayurveda: 'ayurveda', syntheses: 'humandesign'};
   function showView(v){
     if (v === 'synthesis') v = 'humandesign';            // the old Synthesis placeholder, in links made before
     state.view = VIEWS.includes(v) ? v : 'tropical';
@@ -519,9 +558,10 @@
     document.querySelectorAll('.tabs [role="tab"]').forEach(b => b.setAttribute('aria-selected',
       b.dataset.view === (western && !b.closest('.subtabs') ? 'tropical' : state.view)));
     VIEWS.forEach(k => { $('view-' + k).hidden = k !== state.view; });
+    $('learnLink').parentNode.hidden = !state.chart || ['enneagram', 'ayurveda'].includes(state.view);
     // the wording stays the same; the link opens the fundamentals on the tab for the system you're viewing
     const LEARN = {tropical: ['tropical', 'tropical astrology'], transits: ['tropical', 'tropical astrology'], synastry: ['tropical', 'tropical astrology'], jyotish: ['jyotish', 'Jyotish'], bazi: ['bazi', 'Chinese astrology'],
-      tarot: ['tropical', 'tropical astrology'], humandesign: ['tropical', 'tropical astrology'], enneagram: ['tropical', 'tropical astrology'],
+      tarot: ['tropical', 'tropical astrology'], humandesign: ['tropical', 'tropical astrology'], enneagram: ['tropical', 'tropical astrology'], ayurveda: ['tropical', 'tropical astrology'],
       egyptian: ['egyptian', 'Egyptian astrology'], persian: ['persian', 'Persian astrology'], goldendawn: ['tropical', 'tropical astrology'], genekeys: ['tropical', 'tropical astrology']}[state.view];
     $('learnLink').href = 'astrology.html#' + LEARN[0];
   }
@@ -567,6 +607,7 @@
   }
   function openSky(){
     $('results').hidden = false;
+    $('results').classList.remove('partial');
     if (!state.chart){ $('results').classList.add('sky-only'); $('trOver').checked = false; }
     renderTransits(); showView('transits');
   }
@@ -632,6 +673,12 @@
     return type ? {type, wing: +$('ennWing').value || null, instinct: $('ennInstinct').value || null} : null;
   }
   const renderEnneagram = () => EV.render($('view-enneagram'), enneagram());
+  const AV = window.AyurView;
+  function ayurveda(){                // null until something is chosen
+    return AV.parse($('ayCon').value, ['v', 'p', 'k'].map(d => $('ay' + d.toUpperCase()).value ? d + $('ay' + d.toUpperCase()).value : '').join(''));
+  }
+  const renderAyurveda = () => AV.render($('view-ayurveda'), ayurveda());
+  ['ayCon', 'ayV', 'ayP', 'ayK'].forEach(id => $(id).addEventListener('change', () => { if (state.inp) { renderAyurveda(); saveUrl(); } }));
   $('ennType').addEventListener('change', fillWings);
   ['ennInstinct', 'ennType', 'ennWing'].forEach(id => $(id).addEventListener('change', () => { renderEnneagram(); saveUrl(); }));
   // Human Design depends on the time of birth, so without one there is no chart to show
@@ -669,9 +716,11 @@
       if (state.view === 'transits') history.replaceState(null, '', '?' + sky(new URLSearchParams({view: 'transits'})) + '#chart');
       return;
     }
-    const q = new URLSearchParams({d: inp.date, t: inp.timeKnown ? inp.time : 'unknown', lat: inp.lat, lon: inp.lon, tz: inp.tz, p: inp.label, hs: inp.hs});
+    const q = new URLSearchParams(inp.partial ? {} : inp.noPlace ? {d: inp.date, hs: inp.hs}
+      : {d: inp.date, t: inp.timeKnown ? inp.time : 'unknown', lat: inp.lat, lon: inp.lon, tz: inp.tz, p: inp.label, hs: inp.hs});
     if (inp.name) q.set('n', inp.name);
     if (enneagram()) q.set('e', EV.format(enneagram()));
+    const ay = ayurveda(); if (ay){ const fa = AV.format(ay); if (fa.con) q.set('ac', fa.con); if (fa.now) q.set('an', fa.now); }
     if (state.view !== 'tropical') q.set('view', state.view);
     if (state.sex) q.set('sex', state.sex);
     if (!state.trueSolar) q.set('tst', '0');
@@ -698,8 +747,8 @@
     const off = `UTC${offset >= 0 ? '+' : '−'}${String(Math.floor(Math.abs(offset) / 60)).padStart(2, '0')}:${String(Math.abs(offset) % 60).padStart(2, '0')}`;
     const dateStr = new Date(Date.UTC(inp.y, inp.mo - 1, inp.d)).toLocaleDateString('en-GB', {day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC'});
     $('summary').innerHTML = `<h3>${inp.name ? esc(inp.name) : 'Your chart'}</h3>
-      <p>${dateStr}, ${inp.timeKnown ? inp.time + ' (' + off + ')' : 'time unknown'} · ${esc(inp.label)}</p>
-      <p>${fmtLat(inp.lat)}, ${fmtLon(inp.lon)}${chart.houses ? ' · ' + HS_NAMES[chart.houses.system] + ' houses' : ''}</p>`;
+      <p>${dateStr}, ${inp.noPlace ? 'no time or place' : (inp.timeKnown ? inp.time + ' (' + off + ')' : 'time unknown') + ' · ' + esc(inp.label)}</p>
+      <p>${inp.noPlace ? 'Without a place the chart is drawn for noon UTC: no houses or angles, and the Moon may be up to about 6° off.' : `${fmtLat(inp.lat)}, ${fmtLon(inp.lon)}${chart.houses ? ' · ' + HS_NAMES[chart.houses.system] + ' houses' : ''}`}</p>`;
 
     const get = k => chart.points.find(p => p.key === k);
     const sun = get('sun'), moon = get('moon'), asc = get('asc');
@@ -866,22 +915,27 @@
   const SAVE_KEY = 'lifepost-charts';
   const loadSaved = () => { try { const v = JSON.parse(localStorage.getItem(SAVE_KEY)); return Array.isArray(v) ? v : []; } catch { return []; } };
   const storeSaved = list => { try { localStorage.setItem(SAVE_KEY, JSON.stringify(list)); return true; } catch { return false; } };
-  const sameBirth = (a, b) => a.d === b.d && a.t === b.t && a.lat === b.lat && a.lon === b.lon;
+  const sameBirth = (a, b) => a.d ? a.d === b.d && a.t === b.t && a.lat === b.lat && a.lon === b.lon
+    : !b.d && (a.n || '') === (b.n || '') && (a.e || '') === (b.e || '') && (a.ac || '') === (b.ac || '');
   function currentEntry(){
     const inp = state.inp; if (!inp) return null;
-    const f = {d: inp.date, t: inp.timeKnown ? inp.time : 'unknown', lat: String(inp.lat), lon: String(inp.lon), tz: inp.tz, p: inp.label, hs: inp.hs};
+    const f = inp.partial ? {} : inp.noPlace ? {d: inp.date, hs: inp.hs}
+      : {d: inp.date, t: inp.timeKnown ? inp.time : 'unknown', lat: String(inp.lat), lon: String(inp.lon), tz: inp.tz, p: inp.label, hs: inp.hs};
     if (inp.name) f.n = inp.name;
     if (enneagram()) f.e = EV.format(enneagram());
+    const ay = ayurveda(); if (ay){ const fa = AV.format(ay); if (fa.con) f.ac = fa.con; if (fa.now) f.an = fa.now; }
     return f;
   }
+  const savedLine = f => [f.d ? fmtDate(f.d) + (f.t && f.t !== 'unknown' ? ', ' + f.t : '') : '', f.p ? esc(f.p.split(',')[0]) : '', f.e ? esc(f.e) : '',
+    f.ac ? f.ac.toUpperCase().split('').join('') : ''].filter(Boolean).join(' · ');
   const fmtDate = d => { const [y, m, dd] = d.split('-').map(Number); return new Date(Date.UTC(y, m - 1, dd)).toLocaleDateString(undefined, {year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC'}); };
   function renderSaved(){
     const list = loadSaved(), cur = currentEntry();
     $('saved').hidden = !list.length;
     $('savedList').innerHTML = list.map(c => `<span class="saved-item${cur && sameBirth(c.f, cur) ? ' on' : ''}">
-      <button type="button" class="saved-load" data-id="${c.id}"><b>${esc(c.f.n || 'Unnamed chart')}</b><small>${fmtDate(c.f.d)}${c.f.t !== 'unknown' ? ', ' + c.f.t : ''} · ${esc((c.f.p || '').split(',')[0])}${c.f.e ? ' · ' + esc(c.f.e) : ''}</small></button>
+      <button type="button" class="saved-load" data-id="${c.id}"><b>${esc(c.f.n || 'Unnamed chart')}</b><small>${savedLine(c.f)}</small></button>
       <button type="button" class="saved-del" data-id="${c.id}" aria-label="Remove ${esc(c.f.n || 'this chart')} from this browser">&times;</button></span>`).join('');
-    const others = list.filter(c => !(cur && sameBirth(c.f, cur)));          // not the chart already on screen
+    const others = list.filter(c => c.f.d && c.f.lat && !(cur && sameBirth(c.f, cur)));          // charts with a date and place, not the one on screen
     $('s-saved').hidden = !others.length; $('s-savedNone').hidden = !!others.length;
     $('s-savedNone').innerHTML = list.length ? 'Your only saved chart is the one on screen. Save another to choose it here.' : 'Save a chart with <b>Save chart</b> above, and it can be chosen here.';
     const o = state.other;
@@ -929,7 +983,12 @@
     $('ennInstinct').value = enn.instinct || ''; $('ennType').value = enn.type || '';
     fillWings(); $('ennWing').value = enn.wing || '';
   }
-  if (q.get('d')){
+  const ay0 = AV.parse(q.get('ac') || '', q.get('an') || '');
+  if (ay0){ $('ayCon').value = ay0.con; ['v', 'p', 'k'].forEach(d => { $('ay' + d.toUpperCase()).value = ay0.now[d]; }); }
+  if (!q.get('d') && (enn || ay0)){
+    if (q.get('n')) $('name').value = q.get('n');
+    if (calculate(false)) fold(true);
+  } else if (q.get('d')){
     $('date').value = q.get('d');
     if (q.get('t') === 'unknown'){ $('noTime').checked = true; $('time').disabled = true; } else if (q.get('t')) $('time').value = q.get('t');
     if (q.get('n')) $('name').value = q.get('n');
