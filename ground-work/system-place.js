@@ -234,7 +234,10 @@
     const rooms = P * num('sh-room', 10), floor = rooms + num('sh-kit', 12) + num('sh-live', 16) + num('sh-bath', 8);
     const foot = floor / num('sy-floors', 1), roof = foot * 1.15;
     $('sy-house').innerHTML = `<b>${sq(floor)}</b>${P} rooms of ${sq(num('sh-room', 10))}, a ${sq(num('sh-kit', 12))} kitchen, ${sq(num('sh-live', 16))} shared and ${sq(num('sh-bath', 8))} of bathroom and the rest; a ${sq(foot)} footprint with about ${sq(roof)} of roof`;
-    const hdd = num('sh-hdd', 2500), U = num('sy-ins', .9), heat = floor * U * hdd * 24 / 1000, c = st.clim && climSum(st.clim);
+    const c = st.clim && climSum(st.clim), hb = $('sh-hdd');
+    if (c) hb.value = Math.round(c.hdd / 50) * 50;                       // with a place, its winters set the degree days
+    hb.readOnly = !!c; $('sh-hdd-note').textContent = c ? `From ${st.place.label}` : 'Choose a place above, or type your own';
+    const hdd = num('sh-hdd', 2500), U = num('sy-ins', .9), heat = floor * U * hdd * 24 / 1000;
     const when = c && c.season ? ` Your heating season: ${c.season}, ${c.nCold} month${c.nCold === 1 ? '' : 's'} averaging below 10 °C (50 °F).` : '';
     $('sh-heat').innerHTML = hdd < 100 ? `<b>No heating needed</b>${c ? `No month at ${esc(st.place.label)} averages below 10 °C (50 °F); the coldest is about ${r(c.tMin)} °C (${F(c.tMin)} °F). ` : ''}Here the shell&rsquo;s work is to keep heat out: shade, airflow, light colours and thick walls.`
       : `<b>${r(heat)} kWh of heat a year</b>about ${r(heat / floor)} kWh for each m² (${r1(heat / floor / 10.764)} for each ft²), in a winter of ${r(hdd)} degree days.${when}`;
