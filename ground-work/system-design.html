@@ -204,7 +204,7 @@
 
   <section class="fw" id="land" role="tabpanel" hidden>
     <h2 class="part" id="land-water">Water you use</h2>
-    <p class="part-lede">Choose the level closest to your home. The UN counts 50 to 100 litres a person a day as enough for drinking, cooking and washing; the average American uses about 310, indoors and out.</p>
+    <p class="part-lede">Choose the level closest to your home, or type your own. The UN counts 50 to 100 litres a person a day as enough for drinking, cooking and washing; the average American uses about 310, indoors and out.</p>
     <div class="levels" id="wa-use" role="group" aria-label="Litres each a day">
       <button type="button" data-m="25" title="Drinking and cooking, a bucket or basin wash, washing up in a bowl, and a compost toilet"><b>Minimal</b><span>Drinking, cooking, a basin wash, a compost toilet</span><i class="est">25 litres a day each</i></button>
       <button type="button" data-m="60" title="Short showers a few times a week, dishes by hand, a low-flush toilet and a weekly wash"><b>Small</b><span>Short showers, dishes by hand, a low-flush toilet</span><i class="est">60 litres a day each</i></button>
@@ -213,8 +213,8 @@
       <button type="button" data-m="600" title="Long showers and baths, a sprinkled lawn, car washing and a pool topped up"><b>Heavy</b><span>Baths, a sprinkled lawn, car washing, a pool</span><i class="est">600 litres a day each</i></button>
     </div>
     <form class="calc" onsubmit="return false">
-      <input type="hidden" id="sy-lpd" value="120">
-      <label>Garden, litres a day in the growing season<input type="number" id="sy-gl" min="0" max="20000" step="any" value="200"></label>
+      <label>Litres each a day<input type="number" id="sy-lpd" min="5" max="1000" step="any" value="120"></label>
+      <label>Garden, litres a day in the growing season<input type="number" id="sy-gl" min="0" max="20000" step="any" value="0"></label>
       <output id="wa-need" aria-live="polite"></output>
     </form>
     <p class="part-lede" style="margin-top:20px">Beds in hot, dry weeks drink about 3 to 5 litres a square metre a day; mulch and shade cut it by half.</p>
