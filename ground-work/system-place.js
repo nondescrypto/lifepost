@@ -275,9 +275,12 @@
     wellBox();
 
     // food
-    const beds = P * num('sy-m2', 185), grow = beds * 2;
-    $('sy-food').innerHTML = `<b>${r(beds)} m²</b>of beds for ${P} ${P === 1 ? 'person' : 'people'}, about ${area(grow)} with paths, compost and storage`;
-    $('fo-sol').textContent = `At Solitude Farm’s rate, your ${r(grow)} m² would grow about ${r(grow * .77)} kg of food a year. Its 4½ acres are ${r(18210 / Math.max(1, grow), 0)} times that ground.`;
+    const beds = P * num('sy-m2', 185), grow = beds * 2, lvl = [...$('sy-diet').children].find(x => +x.dataset.m === num('sy-m2', -1));
+    $('sy-food').innerHTML = `<b>${r(beds)} m² of beds</b>${lvl ? lvl.querySelector('b').textContent + ', ' : ''}${r(num('sy-m2', 185))} m² each for ${P} ${P === 1 ? 'person' : 'people'}; about ${area(grow)} of ground in all`;
+    const gw = Math.round(beds * 4 / 10) * 10;                            // about 4 litres a square metre a day in a hot, dry week
+    $('fo-water').innerHTML = beds ? `In a hot, dry week those beds drink about ${r(gw)} litres a day. <button type="button" class="try" id="fo-use"${num('sy-gl') === gw ? ' disabled' : ''}>${num('sy-gl') === gw ? 'Used for the garden water' : 'Use this for the garden water'}</button>` : '';
+    const kg = grow * .77, eaters = kg / 650;
+    $('fo-sol').textContent = `Solitude Farm’s 14 tonnes is, by weight, roughly a year’s food for 20 people. At its rate your ${r(grow)} m² would grow about ${r(kg)} kg a year: by weight, about ${eaters < 1 ? 'a ' + (eaters < .3 ? 'small part' : eaters < .7 ? 'half' : 'most') + ' of one person’s food' : r(eaters, 1) + ' people’s food'}, once the trees are grown.`;
     [['sy-diet', 'sy-m2'], ['wa-use', 'sy-lpd'], ['sh-size', 'sh-room']].forEach(([g, id]) => [...$(g).children].forEach(b => b.setAttribute('aria-pressed', +b.dataset.m === num(id, -1))));
     return {need, cover, tank, fromWell, inYear, well, beds, grow};
   }
@@ -299,7 +302,7 @@
       ['<a href="#en-oil">In oil</a>', `${r(u.then * 365 / 10.7)} litres a year`, `${r(u.then * 365 / 10.7 / .35)} litres burned in a power station to make it`],
       ['<a href="#shelter-heat">Heat</a>', h.hdd < 100 ? 'Almost none' : `${r(h.heat)} kWh a year`, h.hdd < 100 ? 'Shade and airflow instead' : `${r(wood, 1)} tonnes of firewood (${r(wood / 3, 1)} ha of woodlot), or ${r(h.heat / 3)} kWh a year for a heat pump`],
       ['<a href="#land-water">Water</a>', `${r(l.need)} litres a day`, `The roof gives ${r(Math.min(l.cover, 9.99) * 100)}%, with a ${r(l.tank / 1000, 1)} m³ tank${l.fromWell > 0 ? `; ${r(l.fromWell / 1000)} m³ a year from elsewhere` : ''}${l.well ? `. The well: ${l.well.ok ? r1(l.well.hoursNeeded) + ' hours of pumping on a dry day' : 'short on a dry day'}${pumpKwh ? `, ${r(pumpKwh, 2)} kWh` : ''}` : ''}`],
-      ['<a href="#land-food">Food</a>', `${r(l.beds)} m² of beds`, `${area(l.grow)} with paths and compost; about ${r(l.grow * .77)} kg a year at Solitude Farm&rsquo;s rate`],
+      ['<a href="#land-food">Food</a>', `${r(l.beds)} m² of beds`, `${area(l.grow)} of ground with paths and compost; about ${r(l.grow * .77)} kg a year at Solitude Farm&rsquo;s rate, by weight ${r(l.grow * .77 / 650, 1)} people&rsquo;s food`],
       ['<a href="#shelter-size">Home</a>', `${r(h.floor)} m² of floor`, `${h.P} rooms and a kitchen on a ${r(h.foot)} m² footprint, ${r(h.roof)} m² of roof`],
       ['Ground', '', `About ${area(h.foot + l.grow + (fits ? 0 : panelArea - h.roof))} for home, garden${fits ? '' : ' and the panels the roof cannot hold'}${h.hdd >= 100 ? `, and ${r(wood / 3, 1)} ha of woodland if you heat with wood` : ''}`]];
     $('sy-sum').innerHTML = rows.map(c => `<tr><td>${c[0]}</td><td>${c[1]}</td><td>${c[2]}</td></tr>`).join('');
@@ -319,6 +322,8 @@
   /* ---------- wiring ---------- */
   [['sy-diet', 'sy-m2'], ['wa-use', 'sy-lpd'], ['sh-size', 'sh-room']].forEach(([g, id]) =>
     $(g).addEventListener('click', e => { const b = e.target.closest('button'); if (b) { $(id).value = b.dataset.m; calc(); } }));
+  $('fo-water').addEventListener('click', e => { if (e.target.id === 'fo-use') { $('sy-gl').value = Math.round(P0() * num('sy-m2', 185) * 4 / 10) * 10; calc(); } });
+  const P0 = () => Math.max(1, Math.round(num('pl-ppl', 4)));
   $('sh-fuels').addEventListener('input', e => { const k = e.target.dataset.fuel; if (k) { st.heat[k] = e.target.value; calc(); } });
   IDS.forEach(id => { const e = $(id); if (e) e.addEventListener(e.tagName === 'SELECT' ? 'change' : 'input', calc); });
   $('en-fuel').addEventListener('change', () => { $('en-price').value = st.gas[$('en-fuel').value] || ''; calc(); });

@@ -82,7 +82,7 @@
   .cards.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
   .stat b{display:block;font-family:var(--serif);font-weight:500;font-size:1.8rem;color:var(--accent);margin:4px 0}
   .feature{margin:26px 0 0;border:1px solid var(--gold);background:linear-gradient(180deg,rgba(209,162,78,.09),transparent);padding:24px 26px;text-align:center}
-  .feature .kick{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;opacity:.7;margin:0}
+  .feature .kick{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;opacity:.7;margin:0 auto;max-width:none;text-align:center;text-indent:.2em}
   .feature h3{font-family:var(--serif);font-weight:500;font-size:1.5rem;margin:6px 0}
   .feature .big{font-family:var(--serif);font-size:2rem;color:var(--accent);margin:4px 0 14px;line-height:1.2}
   .feature p{max-width:66ch;margin-left:auto;margin-right:auto}
@@ -242,18 +242,27 @@
     <p class="part-lede" style="margin-top:20px">Typical rates: a hand-dug well 2 to 20 litres a minute, a domestic drilled well 10 to 40. A suction hand pump lifts only about 7 m; deep-well hand pumps reach 50 m or more. A well and a roof together are stronger than either: the roof fills the tank in the wet months, the well carries the dry.</p>
 
     <h2 class="part" id="land-food">Food</h2>
-    <p class="part-lede">How much ground to grow on. Ecology Action plans about 370 m&sup2; (4,000 sq ft) of beds to grow a whole plant-based diet for one person, with skilled close planting.</p>
-    <div class="plans" id="sy-diet" role="group" aria-label="How much food to grow"><button type="button" data-m="10">Fresh vegetables</button><button type="button" data-m="185">Half our food</button><button type="button" data-m="370">All our food, plant-based</button></div>
+    <p class="part-lede">How much of your food you mean to grow, and the ground it takes. The figures are for skilled, close-planted beds, after Ecology Action, which plans about 370 m&sup2; (4,000 sq ft) to grow a whole plant-based diet for one person.</p>
+    <div class="levels" id="sy-diet" role="group" aria-label="How much food to grow">
+      <button type="button" data-m="10" title="A bed by the door: lettuce, greens and herbs through the growing season"><b>Salad and herbs</b><span>Greens and herbs by the door</span><i class="est">10 m&sup2; each</i></button>
+      <button type="button" data-m="50" title="Most of the vegetables you eat while they are in season, but not the staples"><b>Vegetables in season</b><span>Most vegetables, not the staples</span><i class="est">50 m&sup2; each</i></button>
+      <button type="button" data-m="185" title="Vegetables all year with storage crops, and some of the staples: potatoes, beans, squash"><b>Half our food</b><span>Vegetables all year, some staples</span><i class="est">185 m&sup2; each</i></button>
+      <button type="button" data-m="370" title="Every calorie from the garden: grains, beans, roots, oil seeds and vegetables, with compost crops to keep the soil fed"><b>All our food, plant-based</b><span>Grains, beans, roots and all</span><i class="est">370 m&sup2; each</i></button>
+      <button type="button" data-m="550" title="A rough figure: the animals&rsquo; feed and pasture have to be grown too"><b>With eggs and some dairy</b><span>Hens, a goat, and their feed</span><i class="est">550 m&sup2; each</i></button>
+    </div>
     <form class="calc" onsubmit="return false">
       <label>Beds for each person (m&sup2;)<input type="number" id="sy-m2" min="0" max="5000" step="any" value="185"></label>
       <output id="sy-food" aria-live="polite"></output>
+      <output id="fo-water" class="small-out"></output>
     </form>
+    <p class="part-lede" style="margin-top:20px">Ground is about twice the beds: paths to reach them, a compost corner, and space for seedlings, tools and storage.</p>
     <div class="feature">
       <p class="kick">A food forest</p>
       <h3>Solitude Farm, Auroville</h3>
       <p class="big">14 tonnes of food in a year, from 4&frac12; acres</p>
       <p>Krishna McKenzie&rsquo;s food forest in Tamil Nadu grows fruits, vegetables, tubers, greens, spices and medicinal plants, close to 200 local varieties, without chemicals, in layers like a wild forest. It feeds a caf&eacute;, the people who live there, weekly food baskets and a farm shop. That is about 0.8 kg of food a square metre a year, by weight.</p>
       <p id="fo-sol" class="dim"></p>
+      <p class="dim" style="font-size:.85rem">These are kilograms of produce, not calories: fruit and greens are heavy and light in energy, grain and beans the reverse. A person eats very roughly 1.8 kg of food a day, about 650 kg a year.</p>
       <p><a href="https://krishnamckenzie.substack.com/p/the-crops-nobody-buys" target="_blank" rel="noopener">Krishna McKenzie, <em>The crops nobody buys</em> &rarr;</a></p>
     </div>
     <p class="part-lede" style="margin-top:20px">Animals, grain and orchards need more ground; a food forest takes years to come into bearing. Most growers need years to reach these yields: start small. See <a href="food.html">Food</a>.</p>
