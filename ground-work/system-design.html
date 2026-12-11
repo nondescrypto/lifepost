@@ -61,7 +61,7 @@
   .cell .halo{paint-order:stroke;stroke:#111114;stroke-width:6px;stroke-linejoin:round}
   .plans button[aria-pressed="true"]{border-color:var(--accent);color:var(--accent)}
   #sy-sum td:first-child{white-space:nowrap}
-  .levels{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:0 0 20px}
+  .levels{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:0 0 20px}
   @media (max-width:900px){.levels{grid-template-columns:repeat(3,1fr)}}@media (max-width:560px){.levels{grid-template-columns:1fr 1fr}}
   .levels button{font:inherit;text-align:left;color:var(--paper);background:var(--panel);border:1px solid var(--hair);padding:10px 11px;cursor:pointer;display:flex;flex-direction:column;gap:5px;min-width:0}
   .levels button:hover{border-color:var(--accent)}
@@ -127,11 +127,10 @@
     <p class="part-lede"><i>The cheapest kilowatt is the one you never need.</i></p>
 
     <h2 class="part" id="sd-start">What you use now</h2>
-    <p class="part-lede">Choose the level closest to your home, or type your bill. A year of bills gives the truest figure. The average US home uses about 865 kWh a month; the average Chinese home about 225.</p>
+    <p class="part-lede">Choose the level closest to your home, or type your bill. A year of bills gives the truest figure. The average US home uses about 865 kWh a month.</p>
     <div class="levels" role="group" aria-label="How much you use">
       <button type="button" data-level="minimal" title="A phone, a laptop, a fridge, a fan, and lights for a couple of hours"><b>Minimal</b><span>Phone, laptop, fridge, fan, a little light</span><i class="est"></i></button>
       <button type="button" data-level="small" title="The same, with lights for a few hours each night, the oven, and the washing machine now and then"><b>Small</b><span>Plus evening lights, the oven, the odd wash</span><i class="est"></i></button>
-      <button type="button" data-level="china" title="A fridge, a rice cooker, a kettle, an induction hob, a washing machine, a TV, an electric water heater, and air conditioning in summer and some winter heat"><b>Average Chinese home</b><span>Fridge, rice cooker, kettle, hob, washer, TV, water heater, summer AC</span><i class="est"></i></button>
       <button type="button" data-level="moderate" title="All of that, plus air conditioning on summer afternoons, a blender, a coffee maker, a toaster, a rice cooker, the microwave, a weekly wash, a vacuum, a TV, music, an e-bike and some power tools"><b>Moderate</b><span>Plus summer AC, kitchen gadgets, a weekly wash, TV, e-bike, tools</span><i class="est"></i></button>
       <button type="button" data-level="average" title="Moderate, plus a second fridge, a dryer, a dishwasher, an electric water heater, more air conditioning and some electric heat in winter"><b>Average US home</b><span>Plus a second fridge, dryer, dishwasher, water heater, more AC, winter heat</span><i class="est"></i></button>
       <button type="button" data-level="heavy" title="Everything, plus air conditioning, an electric water heater, a dryer, a dishwasher, a pool pump and lights on all night"><b>Heavy</b><span>Everything, with a pool pump and lights on all night</span><i class="est"></i></button>
@@ -205,10 +204,16 @@
 
   <section class="fw" id="land" role="tabpanel" hidden>
     <h2 class="part" id="land-water">Water you use</h2>
-    <p class="part-lede">The UN counts 50 to 100 litres a person a day as enough for drinking, cooking and washing. A typical American home uses about 300.</p>
-    <div class="plans" id="wa-use" role="group" aria-label="Litres each a day"><button type="button" data-m="50">Bare, 50</button><button type="button" data-m="100">Modest, 100</button><button type="button" data-m="300">Typical US, 300</button></div>
+    <p class="part-lede">Choose the level closest to your home, or type your own. The UN counts 50 to 100 litres a person a day as enough for drinking, cooking and washing; the average American uses about 310, indoors and out.</p>
+    <div class="levels" id="wa-use" role="group" aria-label="Litres each a day">
+      <button type="button" data-m="25" title="Drinking and cooking, a bucket or basin wash, washing up in a bowl, and a compost toilet"><b>Minimal</b><span>Drinking, cooking, a basin wash, a compost toilet</span><i class="est">25 litres a day each</i></button>
+      <button type="button" data-m="60" title="Short showers a few times a week, dishes by hand, a low-flush toilet and a weekly wash"><b>Small</b><span>Short showers, dishes by hand, a low-flush toilet</span><i class="est">60 litres a day each</i></button>
+      <button type="button" data-m="120" title="A daily shower, a flush toilet, a washing machine and dishes, about what a European home uses"><b>Moderate</b><span>A daily shower, flush toilet, washing machine</span><i class="est">120 litres a day each</i></button>
+      <button type="button" data-m="310" title="About 82 US gallons a person a day, indoors and out, by the US Geological Survey&rsquo;s count"><b>Average US home</b><span>Longer showers, more laundry, a watered yard</span><i class="est">310 litres a day each</i></button>
+      <button type="button" data-m="600" title="Long showers and baths, a sprinkled lawn, car washing and a pool topped up"><b>Heavy</b><span>Baths, a sprinkled lawn, car washing, a pool</span><i class="est">600 litres a day each</i></button>
+    </div>
     <form class="calc" onsubmit="return false">
-      <label>Litres each a day<input type="number" id="sy-lpd" min="5" max="600" step="any" value="100"></label>
+      <label>Litres each a day<input type="number" id="sy-lpd" min="5" max="1000" step="any" value="120"></label>
       <label>Garden, litres a day in the growing season<input type="number" id="sy-gl" min="0" max="20000" step="any" value="200"></label>
       <output id="wa-need" aria-live="polite"></output>
     </form>
@@ -351,8 +356,6 @@
     <ul class="refs">
     <li><a href="https://www.eia.gov/tools/faqs/faq.php?id=97&amp;t=3" target="_blank" rel="noopener">How much electricity does an American home use?</a>
       <span>US Energy Information Administration.</span></li>
-    <li><a href="https://www.statista.com/statistics/597852/household-consumption-of-electricity-per-capita-in-china" target="_blank" rel="noopener">Household electricity consumption in China</a>
-      <span>Statista. About 1,334 billion kWh in 2023; over the 494 million households of the 2020 census, about 2,700 kWh a home a year.</span></li>
     <li><a href="https://www.pubs.ext.vt.edu/2901/2901-9014/2901-9014.html" target="_blank" rel="noopener">Estimating appliance energy use</a>
       <span>Virginia Tech. How to work it out from the label.</span></li>
     <li><a href="https://courses.ems.psu.edu/egee102/node/2400" target="_blank" rel="noopener">Appliance energy consumption</a>
@@ -374,6 +377,8 @@
     <ul class="refs">
     <li><a href="https://en.wikipedia.org/wiki/Human_right_to_water_and_sanitation" target="_blank" rel="noopener">Human right to water and sanitation</a>
       <span>50 to 100 litres a person a day.</span></li>
+    <li><a href="https://www.usgs.gov/water-science-school/science/water-qa-how-much-water-do-i-use-home-each-day" target="_blank" rel="noopener">How much water do I use at home each day?</a>
+      <span>USGS Water Science School. About 82 gallons, 310 litres, a person a day in the US.</span></li>
     <li><a href="https://en.wikipedia.org/wiki/Biointensive_agriculture" target="_blank" rel="noopener">Biointensive agriculture</a>
       <span>John Jeavons and Ecology Action.</span></li>
     <li><a href="https://en.wikipedia.org/wiki/Rainwater_harvesting" target="_blank" rel="noopener">Rainwater harvesting</a>
@@ -419,7 +424,7 @@
   </section>
 </main>
 <footer class="wrap"><a href="../index.html" aria-label="Back to home">&larr; <svg class="sun-mark" viewBox="0 0 20 20" width="1em" height="1em" aria-hidden="true" style="width:2.2em;height:2.2em;vertical-align:-.75em;overflow:visible"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="10" cy="10" r="2.6" fill="currentColor"/></svg></a></footer>
-<script src="system-design.js?v=7"></script>
+<script src="system-design.js?v=8"></script>
 <script src="../self-work/body/fw-tabs.js?v=5"></script>
 <script src="system-place.js"></script>
 </body>
