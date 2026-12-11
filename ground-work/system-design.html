@@ -61,8 +61,8 @@
   .cell .halo{paint-order:stroke;stroke:#111114;stroke-width:6px;stroke-linejoin:round}
   .plans button[aria-pressed="true"]{border-color:var(--accent);color:var(--accent)}
   #sy-sum td:first-child{white-space:nowrap}
-  .levels{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:0 0 20px}
-  @media (max-width:900px){.levels{grid-template-columns:1fr 1fr}}@media (max-width:460px){.levels{grid-template-columns:1fr}}
+  .levels{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:0 0 20px}
+  @media (max-width:1000px){.levels{grid-template-columns:repeat(3,1fr)}}@media (max-width:700px){.levels{grid-template-columns:1fr 1fr}}@media (max-width:460px){.levels{grid-template-columns:1fr}}
   .levels button{font:inherit;text-align:left;color:var(--paper);background:var(--panel);border:1px solid var(--hair);padding:14px 16px;cursor:pointer;display:flex;flex-direction:column;gap:6px}
   .levels button:hover{border-color:var(--accent)}
   .levels button[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
@@ -131,7 +131,8 @@
     <div class="levels" role="group" aria-label="How much you use">
       <button type="button" data-level="minimal"><b>Minimal</b><span>A phone, a laptop, a fridge, a fan, and lights for a couple of hours</span><i class="est"></i></button>
       <button type="button" data-level="small"><b>Small</b><span>The same, with lights for a few hours each night, the oven, and the washing machine now and then</span><i class="est"></i></button>
-      <button type="button" data-level="moderate"><b>Moderate</b><span>All of that, plus a blender, a coffee maker, the microwave, a weekly wash, a TV and some power tools</span><i class="est"></i></button>
+      <button type="button" data-level="moderate"><b>Moderate</b><span>All of that, plus air conditioning on summer afternoons, a blender, a coffee maker, a toaster, a rice cooker, the microwave, a weekly wash, a vacuum, a TV, music, an e-bike and some power tools</span><i class="est"></i></button>
+      <button type="button" data-level="average"><b>Average US home</b><span>Moderate, plus a second fridge, a dryer, a dishwasher, an electric water heater, more air conditioning and some electric heat in winter</span><i class="est"></i></button>
       <button type="button" data-level="heavy"><b>Heavy</b><span>Everything, plus air conditioning, an electric water heater, a dryer, a dishwasher, a pool pump and lights on all night</span><i class="est"></i></button>
     </div>
     <form class="calc" onsubmit="return false">
@@ -415,7 +416,7 @@
   </section>
 </main>
 <footer class="wrap"><a href="../index.html" aria-label="Back to home">&larr; <svg class="sun-mark" viewBox="0 0 20 20" width="1em" height="1em" aria-hidden="true" style="width:2.2em;height:2.2em;vertical-align:-.75em;overflow:visible"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="10" cy="10" r="2.6" fill="currentColor"/></svg></a></footer>
-<script src="system-design.js?v=3"></script>
+<script src="system-design.js?v=5"></script>
 <script src="../self-work/body/fw-tabs.js?v=5"></script>
 <script src="system-place.js"></script>
 </body>

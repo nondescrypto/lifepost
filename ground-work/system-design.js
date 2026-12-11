@@ -15,19 +15,24 @@
     ['stove', 'Kitchen', 'Electric stove and oven', 1, 2000, 1, 3000, 'need', [.7, 'Lids, batch cooking, less oven'], [.6, 'Induction and a pressure cooker'], 'Solar oven, haybox, outdoor rocket stove'],
     ['kettle', 'Kitchen', 'Kettle or coffee maker', 1, 1200, .3, 1200, 'like', [.6, 'Boil only what you need, use a flask'], null, 'Heat water on another fire'],
     ['blend', 'Kitchen', 'Blender or mixer', 0, 400, .05, 600, 'like', null, null, 'A whisk and a knife'],
+    ['toast', 'Kitchen', 'Toaster', 0, 900, .1, 900, 'like', null, null, 'A pan on the stove'],
+    ['rice', 'Kitchen', 'Rice or slow cooker', 0, 600, .4, 600, 'like', [.7, 'Cook bigger batches'], null, 'A pot and a haybox'],
     ['micro', 'Kitchen', 'Microwave', 1, 1000, .25, 1200, 'like', [.6, 'Use it less'], null, 'Reheat on the stove'],
     ['dish', 'Kitchen', 'Dishwasher', 1, 1200, .8, 1500, 'could', [.5, 'Full loads, air dry'], null, 'Wash by hand, in a basin'],
     ['wash', 'Laundry', 'Washing machine', 1, 500, .5, 600, 'need', [.6, 'Cold, full loads'], null, 'Wash by hand, or share a machine'],
+    ['vacuum', 'Laundry', 'Vacuum cleaner', 0, 1000, .1, 1200, 'like', null, null, 'A broom'],
     ['dryer', 'Laundry', 'Electric dryer', 1, 3000, .7, 5000, 'could', [.4, 'Line dry most loads'], [.45, 'Heat pump dryer'], 'A clothes line'],
     ['led', 'Light and screens', 'LED bulbs', 10, 10, 4, 10, 'need', [.5, 'Light the task, not the room'], null, 'Daylight and an early night'],
     ['bulb', 'Light and screens', 'Old-style bulbs', 4, 60, 3, 60, 'like', [.5, 'Light the task, not the room'], [.17, 'LED bulbs'], 'Take them out'],
     ['tv', 'Light and screens', 'Television', 1, 100, 4, 100, 'like', [.5, 'A few evenings a week'], [.4, 'Smaller screen or laptop'], 'Books, music, company'],
     ['laptop', 'Light and screens', 'Laptop', 1, 50, 6, 65, 'need', [.7, 'Dimmer screen, sleep mode'], null, 'Phone, library, paper'],
     ['pc', 'Light and screens', 'Desktop or games console', 0, 150, 3, 400, 'like', [.5, 'Fewer hours'], [.35, 'Laptop'], 'Play outside'],
+    ['speaker', 'Light and screens', 'Speaker or radio', 0, 15, 3, 20, 'like', null, null, 'Sing'],
     ['router', 'Light and screens', 'Internet router', 1, 10, 24, 15, 'like', [.6, 'Off at night, by timer'], null, 'Use a phone for what matters'],
     ['phone', 'Light and screens', 'Phones', 3, 5, 2, 20, 'need', [.7, 'Less scrolling'], null, 'Share one'],
     ['standby', 'Light and screens', 'Things left on standby', 1, 50, 24, 50, 'could', [.3, 'Switched power strips'], null, 'Unplug them all'],
     ['ev', 'Larger things', 'Electric car charging', 0, 7200, 1, 7200, 'need', [.6, 'Combine trips, share rides'], [.05, 'Electric bike'], 'Walk, cycle, bus'],
+    ['ebike', 'Larger things', 'Electric bike charging', 0, 150, .5, 150, 'need', null, null, 'A plain bike'],
     ['pool', 'Larger things', 'Pool pump', 0, 1100, 6, 1500, 'could', [.5, 'Fewer hours'], [.3, 'Variable-speed pump'], 'Let it become a pond'],
     ['tub', 'Larger things', 'Hot tub', 0, 250, 24, 3000, 'could', [.5, 'Better cover, weekends only'], null, 'Wood-fired, or shared'],
     ['tools', 'Larger things', 'Workshop tools', 0, 1000, .5, 1800, 'like', [.6, 'Save jobs for sunny days'], null, 'Hand tools'],
@@ -40,9 +45,16 @@
     minimal: {phone: [1, 2], laptop: [1, 4], fridge: [1, 24], fan: [1, 4], led: [3, 2]},
     small: {phone: [2, 2], laptop: [1, 5], fridge: [1, 24], fan: [2, 5], led: [6, 4], stove: [1, .5], wash: [1, .15], router: [1, 24]},
     moderate: {phone: [3, 2], laptop: [1, 6], fridge: [1, 24], fan: [2, 6], led: [10, 4], stove: [1, 1], wash: [1, .3], router: [1, 24],
-      blend: [1, .05], kettle: [1, .25], micro: [1, .25], tools: [1, .2], tv: [1, 3]},
+      blend: [1, .05], kettle: [1, .25], micro: [1, .25], tools: [1, .2], tv: [1, 3],
+      ac: [1, .75],                                                   // about three hours a day through three summer months, averaged over the year
+      toast: [1, .1], rice: [1, .3], speaker: [1, 2], vacuum: [1, .1], ebike: [1, .5]},
+    average: {phone: [3, 2], laptop: [1, 6], fridge: [1, 24], fridge2: [1, 24], fan: [2, 6], led: [12, 5], stove: [1, 1.2], wash: [1, .4], router: [1, 24],
+      blend: [1, .05], kettle: [1, .3], micro: [1, .3], tools: [1, .2], tv: [2, 4], pc: [1, 2], dish: [1, .6], dryer: [1, .5], standby: [1, 24],
+      ac: [1, 2.2], heat: [1, 1.2], water: [1, 1.6],                  // cooling, some electric heat and an electric water heater, averaged over the year
+      toast: [1, .1], rice: [1, .3], speaker: [1, 3], vacuum: [1, .15]},
     heavy: {phone: [3, 2], laptop: [2, 6], fridge: [1, 24], fridge2: [1, 24], fan: [3, 8], led: [15, 10], stove: [1, 1.5], wash: [1, .5], router: [1, 24],
-      blend: [1, .1], kettle: [1, .4], micro: [1, .4], tools: [1, .5], tv: [2, 5], pc: [1, 3], dish: [1, .8], dryer: [1, .7], water: [1, 2], ac: [1, 3], pool: [1, 6], standby: [1, 24]}};
+      blend: [1, .1], kettle: [1, .4], micro: [1, .4], tools: [1, .5], tv: [2, 5], pc: [1, 3], dish: [1, .8], dryer: [1, .7], water: [1, 2], ac: [1, 3], pool: [1, 6], standby: [1, 24],
+      toast: [1, .15], rice: [1, .4], speaker: [2, 4], vacuum: [1, .2], ebike: [1, .5]}};
   const levelKwh = k => Object.entries(LEVELS[k]).reduce((t, [id, [n, h]]) => { const x = ITEMS.find(i => i.id === id); return t + n * x.w * h / 1000; }, 0);
   const fresh = () => ITEMS.map(x => ({...x, pick: 'keep', part: x.trim ? Math.round(x.trim[0] * 100) : 100}));
   const num = (v, max) => Math.min(max, Math.max(0, parseFloat(v) || 0));
