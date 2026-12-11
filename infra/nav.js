@@ -23,10 +23,10 @@
     {name: 'Ground Work', href: 'ground-work/index.html', accent: '#7c9a6a', wide: [['System Design', 'ground-work/system-design.html'], ['Blueprints', 'ground-work/blueprints.html']], groups: [
       {name: 'Energy', href: 'ground-work/energy.html', items: [['Power generation', 'ground-work/power-generation.html'], ['Energy storage', 'ground-work/energy-storage.html'], ['Heat', 'ground-work/heat.html']]},
       {name: 'Land', href: 'ground-work/land.html', items: [['Water', 'ground-work/water.html'], ['Food', 'ground-work/food.html'], ['Regeneration', 'ground-work/regeneration.html']]},
-      {name: 'Shelter', href: 'ground-work/shelter.html', items: [['Modest living', 'ground-work/modest-living.html'], ['Village design', 'ground-work/village-design.html'], ['Materials', 'ground-work/materials.html']]}
+      {name: 'Shelter', href: 'ground-work/shelter.html', items: [['Modest living', 'ground-work/modest-living.html'], ['Materials', 'ground-work/materials.html']]}
     ]},
     {name: 'Net Work', href: 'net-work/index.html', accent: '#8193d0', groups: [
-      {name: 'Community', href: 'net-work/community.html', items: [['Intentional living', 'net-work/intentional-living.html'], ['Parallel systems', 'net-work/parallel-systems.html'], ['Free Open Source Software', 'net-work/foss.html']]},
+      {name: 'Community', href: 'net-work/community.html', items: [['Village design', 'net-work/village-design.html'], ['Parallel systems', 'net-work/parallel-systems.html'], ['Free Open Source Software', 'net-work/foss.html']]},
       {name: 'Technology', href: 'net-work/technology.html', items: [['Artificial intelligence', 'net-work/ai.html'], ['Blockchain', 'net-work/blockchain.html'], ['Compute', 'net-work/compute.html'], ['Privacy', 'net-work/privacy.html']]},
       {name: 'Exchange', href: 'net-work/exchange.html', items: [['Money', 'net-work/money.html'], ['Markets', 'net-work/markets.html'], ['Circular economy', 'net-work/circular-economy.html'], ['Post-money', 'net-work/post-money.html']]}
     ]}
