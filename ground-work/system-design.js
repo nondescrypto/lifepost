@@ -44,6 +44,9 @@
   const LEVELS = {
     minimal: {phone: [1, 2], laptop: [1, 4], fridge: [1, 24], fan: [1, 4], led: [3, 2]},
     small: {phone: [2, 2], laptop: [1, 5], fridge: [1, 24], fan: [2, 5], led: [6, 4], stove: [1, .5], wash: [1, .15], router: [1, 24]},
+    china: {phone: [3, 2], laptop: [1, 3], fridge: [1, 24], fan: [2, 4], led: [8, 4], stove: [1, .4], wash: [1, .3], router: [1, 24], tv: [1, 3],
+      kettle: [1, .3], micro: [1, .15], rice: [1, .5],
+      ac: [1, .4], heat: [1, .3], water: [1, .3]},                    // summer cooling, a little winter heat and an electric water heater, averaged over the year
     moderate: {phone: [3, 2], laptop: [1, 6], fridge: [1, 24], fan: [2, 6], led: [10, 4], stove: [1, 1], wash: [1, .3], router: [1, 24],
       blend: [1, .05], kettle: [1, .25], micro: [1, .25], tools: [1, .2], tv: [1, 3],
       ac: [1, .75],                                                   // about three hours a day through three summer months, averaged over the year
