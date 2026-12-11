@@ -346,7 +346,7 @@
 
   /* doorways set on the rings, placed in art units so they stay on them at any size */
   .orbs{position:absolute;inset:0;z-index:3;pointer-events:none}
-  .orb{position:absolute;left:calc(50% + var(--x) * var(--u));top:calc(var(--y) * var(--u));
+  .orb{position:absolute;left:calc(var(--cx, 50%) + var(--x) * var(--u));top:calc(var(--cy, 0px) + var(--y) * var(--u));
     width:max(26px, calc(var(--u) * 46));aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;
     background:var(--c);box-shadow:0 0 0 4px rgba(10,10,11,.85),0 0 22px var(--c);pointer-events:auto;
     transition:transform .25s,box-shadow .25s}
@@ -1053,13 +1053,27 @@
 
   <!-- doorways on the rings: self (gold), home (green), world (indigo) -->
   <nav class="orbs" aria-label="Doorways">
-    <a class="orb orb-gold" href="self-work/flowing-body.html#prana-ayurveda" style="--x:-424;--y:606"><span>Ayurveda</span></a>
-    <a class="orb orb-gold" href="self-work/charting-pathways.html" style="--x:0;--y:740"><span>Birth chart</span></a>
-    <a class="orb orb-gold" href="self-work/symbolism.html#enneagram" style="--x:424;--y:606"><span>Enneagram</span></a>
-    <a class="orb orb-sage" href="ground-work/system-design.html" style="--x:-516;--y:737"><span>System Design</span></a>
-    <a class="orb orb-sage" href="ground-work/blueprints.html" style="--x:516;--y:737"><span>Blueprints</span></a>
-    <a class="orb orb-indigo" href="net-work/foss.html" style="--x:-473;--y:971" aria-label="Free Open Source Software"><span>FOSS</span></a>
+    <a class="orb orb-gold" href="self-work/flowing-body.html#prana-ayurveda" style="--x:-424.45;--y:606.17"><span>Ayurveda</span></a>
+    <a class="orb orb-gold" href="self-work/charting-pathways.html" style="--x:0.00;--y:740.00"><span>Birth chart</span></a>
+    <a class="orb orb-gold" href="self-work/symbolism.html#enneagram" style="--x:424.45;--y:606.17"><span>Enneagram</span></a>
+    <a class="orb orb-sage" href="ground-work/system-design.html" style="--x:-516.22;--y:737.24"><span>System Design</span></a>
+    <a class="orb orb-sage" href="ground-work/blueprints.html" style="--x:516.22;--y:737.24"><span>Blueprints</span></a>
+    <a class="orb orb-indigo" href="net-work/foss.html" style="--x:-473.44;--y:970.70" aria-label="Free Open Source Software"><span>FOSS</span></a>
   </nav>
+  <script>
+  /* place the doorways from the drawing's real size on screen, so each sits exactly on its ring
+     (the CSS guess uses the window width, which counts the scrollbar) */
+  (function () {
+    var hero = document.currentScript.parentNode, orbs = hero.querySelector('.orbs'), art = hero.querySelector('.hero-art');
+    function place() {
+      var a = art.getBoundingClientRect(), h = hero.getBoundingClientRect(), u = Math.min(a.width / 1200, a.height / 1280);
+      orbs.style.setProperty('--u', u + 'px');
+      orbs.style.setProperty('--cx', (a.left - h.left + a.width / 2) + 'px');
+      orbs.style.setProperty('--cy', (a.top - h.top) + 'px');
+    }
+    place(); addEventListener('resize', place); addEventListener('load', place);
+  })();
+  </script>
 
   <div class="hero-inner">
     <h1>Living by design</h1>
