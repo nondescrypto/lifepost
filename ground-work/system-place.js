@@ -15,7 +15,12 @@
   const r1 = v => r(v, v < 10 ? 1 : 0);
   const num = (id, d = 0) => { const e = $(id); const v = parseFloat(e && e.value); return isFinite(v) && v >= 0 ? v : d; };
   const esc = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
-  const area = m2 => m2 >= 10000 ? r(m2 / 10000, 2) + ' hectares' : r(m2) + ' m²' + (m2 >= 1000 ? ' (' + r(m2 / 4047, 2) + ' acres)' : '');
+  // metric first, and imperial beside it, so anyone can read them
+  const sq = m2 => `${r(m2)} m² (${r(m2 * 10.764)} ft²)`;
+  const area = m2 => m2 >= 10000 ? `${r(m2 / 10000, 2)} hectares (${r(m2 / 4047, 1)} acres)` : m2 >= 2000 ? `${r(m2)} m² (${r(m2 / 4047, 2)} acres)` : sq(m2);
+  const len = m => `${r(m)} m (${r(m * 3.281)} ft)`;
+  const vol = m3 => `${r(m3, m3 < 10 ? 1 : 0)} m³ (${r(Math.round(m3 * 264.17 / 10) * 10)} gallons)`;
+  const ha = h => `${r(h, 1)} ha (${r(h * 2.471, 1)} acres)`;
 
   /* ---------- what we keep ---------- */
   let st = {place: null, clim: null, wells: null, gas: {}, heat: {}};
@@ -115,7 +120,7 @@
     box.hidden = false;
     box.innerHTML = w.err ? 'The USGS well data could not be reached just now.'
       : !w.n ? 'No USGS monitoring wells with water levels lie within about 30 km. Ask the state water agency or a local driller.'
-      : `<b>Nearby wells, USGS.</b> In the ${w.n} monitoring wells nearest you, within ${r(w.far)} km, the water lies <b>${r(w.med)} m</b> below the ground at the middle, from ${r(w.lo)} to ${r(w.hi)} m (last readings ${w.y0 === w.y1 ? w.y0 : w.y0 + '–' + w.y1}). The middle depth is filled in above. Monitoring wells often tap deeper aquifers than a house well; a local driller knows best.`;
+      : `<b>Nearby wells, USGS.</b> In the ${w.n} monitoring wells nearest you, within ${r(w.far)} km (${r(w.far * .621)} miles), the water lies <b>${len(w.med)}</b> below the ground at the middle, from ${len(w.lo)} to ${len(w.hi)} (last readings ${w.y0 === w.y1 ? w.y0 : w.y0 + '–' + w.y1}). The middle depth is filled in above. Monitoring wells often tap deeper aquifers than a house well; a local driller knows best.`;
   }
 
   /* ---------- energy ---------- */
@@ -213,21 +218,19 @@
     const P = Math.max(1, Math.round(num('pl-ppl', 4)));
     const rooms = P * num('sh-room', 10), floor = rooms + num('sh-kit', 12) + num('sh-live', 16) + num('sh-bath', 8);
     const foot = floor / num('sy-floors', 1), roof = foot * 1.15;
-    $('sy-house').innerHTML = `<b>${r(floor)} m²</b>${P} rooms of ${r(num('sh-room', 10))} m², a ${r(num('sh-kit', 12))} m² kitchen, ${r(num('sh-live', 16))} m² shared and ${r(num('sh-bath', 8))} m² of bathroom and the rest; a ${r(foot)} m² footprint with about ${r(roof)} m² of roof`;
+    $('sy-house').innerHTML = `<b>${sq(floor)}</b>${P} rooms of ${sq(num('sh-room', 10))}, a ${sq(num('sh-kit', 12))} kitchen, ${sq(num('sh-live', 16))} shared and ${sq(num('sh-bath', 8))} of bathroom and the rest; a ${sq(foot)} footprint with about ${sq(roof)} of roof`;
     const hdd = num('sh-hdd', 2500), U = num('sy-ins', .9), heat = floor * U * hdd * 24 / 1000;
     $('sh-heat').innerHTML = hdd < 100 ? `<b>Almost no heating</b>Your winters stay warm. Here the shell&rsquo;s work is to keep heat out: shade, airflow, light colours and thick walls.`
-      : `<b>${r(heat)} kWh of heat a year</b>about ${r(heat / floor)} kWh for each square metre, in a winter of ${r(hdd)} degree days`;
-    const SH = [['0.35', 'Passive house', 'A thermos: thick insulation, airtight, heat recovered from stale air'], ['0.9', 'Well insulated', 'A good coat: insulated walls and roof, double glazing, few draughts'],
-      ['1.9', 'Typical older home', 'A sweater: some loft insulation, leaky windows'], ['3.2', 'Uninsulated', 'A shirt in the wind: solid walls, single glass, draughts']];
-    $('sh-shells').innerHTML = SH.map(([u, n, d]) => { const q = floor * u * hdd * 24 / 1000; return `<tr class="${u === $('sy-ins').value ? 'on' : ''}"><td>${n}</td><td>${r(q)} kWh</td><td>${r(q / 3000, 1)} t</td><td class="dim">${d}</td></tr>`; }).join('');
-
+      : `<b>${r(heat)} kWh of heat a year</b>about ${r(heat / floor)} kWh for each m² (${r1(heat / floor / 10.764)} for each ft²), in a winter of ${r(hdd)} degree days`;
+    [...$('sh-ins').children].forEach(b => { const q = floor * +b.dataset.m * hdd * 24 / 1000;
+      b.querySelector('.est').textContent = hdd < 100 ? 'No heating needed' : `${r(q)} kWh a year · ${r1(q / 3000)} t of wood`; });
     // fuels: energy in each unit, how much of it reaches the room, CO2 each, the unit
     const FU = [['wood', 'Firewood, dry', 4000, .75, 0, 'tonnes', 'tonne'], ['pellet', 'Wood pellets', 4800, .85, 0, 'tonnes', 'tonne'], ['oil', 'Heating oil', 10, .85, 2.68, 'litres', 'litre'],
       ['propane', 'Propane', 7.08, .9, 1.51, 'litres', 'litre'], ['gas', 'Natural gas', 10.4, .9, 1.93, 'm³', 'm³'], ['elec', 'Electric heaters', 1, 1, .4, 'kWh', 'kWh'], ['hp', 'Heat pump', 1, 3, .4, 'kWh', 'kWh']];
     const body = $('sh-fuels'), keep = document.activeElement && document.activeElement.dataset.fuel;
     body.innerHTML = FU.map(([k, n, e, eff, co2, unit, u1]) => {
       const amt = heat / (e * eff), pr = parseFloat(st.heat[k]);
-      const extra = k === 'wood' ? ` <span class="dim">(about ${r(amt * 2.2, 1)} stacked m³, from ${r(amt / 3, 1)} ha of woodlot)</span>` : k === 'hp' ? ' <span class="dim">(at three units of heat for each of electricity)</span>' : '';
+      const extra = k === 'wood' ? ` <span class="dim">(about ${r(amt * 2.2, 1)} stacked m³, ${r(amt * 2.2 / 3.62, 1)} cords, from ${ha(amt / 3)} of woodlot)</span>` : k === 'hp' ? ' <span class="dim">(at three units of heat for each of electricity)</span>' : '';
       return `<tr><td>${n}</td><td>${r(amt, amt < 10 ? 1 : 0)} ${unit}${extra}</td><td><input type="number" min="0" step="any" data-fuel="${k}" value="${isFinite(pr) ? pr : ''}" placeholder="a ${u1}" aria-label="Price for a ${u1} of ${n}"></td><td>${isFinite(pr) && pr > 0 ? r(amt * pr) : '–'}</td><td>${co2 ? r(amt * co2 / 1000, 1) + ' t' : 'close to even, if regrown'}</td></tr>`;
     }).join('');
     if (keep) { const i = body.querySelector(`[data-fuel="${keep}"]`); if (i) { i.focus(); const v = i.value; i.value = ''; i.value = v; } }
@@ -250,7 +253,7 @@
     const draw = used.map(x => x * Math.min(1, cover));
     let s = 0, tank = 0; for (let i = 0; i < 24; i++) { s = Math.max(0, s + draw[i % 12] - caught[i % 12]); tank = Math.max(tank, s); }
     const fromWell = Math.max(0, useYear - inYear);
-    $('sy-water').innerHTML = `<b>${r(Math.min(cover, 9.99) * 100)}%</b>of your water could fall on ${r(catchA)} m² of roof${num('wa-extra') ? ' and other catchment' : ''}: ${r(inYear / 1000)} m³ in a year. ${cover >= 1 ? `A tank of about <b style="display:inline;font-size:inherit">${r(tank / 1000, 1)} m³</b> carries the wet months through the dry.` : `A tank of about ${r(tank / 1000, 1)} m³ spreads it over the year; the other ${r(fromWell / 1000)} m³ must come from a well, a spring or less use.`}`;
+    $('sy-water').innerHTML = `<b>${r(Math.min(cover, 9.99) * 100)}%</b>of your water could fall on ${sq(catchA)} of roof${num('wa-extra') ? ' and other catchment' : ''}: ${vol(inYear / 1000)} in a year. ${cover >= 1 ? `A tank of about <b style="display:inline;font-size:inherit">${vol(tank / 1000)}</b> carries the wet months through the dry.` : `A tank of about ${vol(tank / 1000)} spreads it over the year; the other ${vol(fromWell / 1000)} must come from a well, a spring or less use.`}`;
     if (yr > 0) {
       $('wa-months').innerHTML = chart([{name: 'Caught on the roof', c: '#8fa6c9', v: caught.map((x, i) => x / DAYS[i])}], need, 'litres a day', 'your use');
       $('wa-months-cap').textContent = st.clim ? `Month by month, from the rainfall at ${st.place.label}, 2001–2025.` : 'Month by month, with the rain spread evenly outside the dry spell. Choose a place above for its real seasons.';
@@ -265,23 +268,23 @@
     const rate = pump === 'hand' ? handRate : flow, give = rate * 60 * hrs;
     const dryNeed = need, kwhDay = need / 1000 * 9.81 * lift / 3600 / .4;
     let well = null;
-    if (type === 'none') $('we-out').innerHTML = `<b>No well</b>${cover >= 1 ? 'The roof can do it alone, with a big enough tank.' : `The roof leaves ${r(fromWell / 1000)} m³ a year to find: a well, a spring, a neighbour&rsquo;s tank, or less use.`}`;
+    if (type === 'none') $('we-out').innerHTML = `<b>No well</b>${cover >= 1 ? 'The roof can do it alone, with a big enough tank.' : `The roof leaves ${vol(fromWell / 1000)} a year to find: a well, a spring, a neighbour&rsquo;s tank, or less use.`}`;
     else {
       const hoursNeeded = rate > 0 ? dryNeed / (rate * 60) : Infinity;
       well = {give, hoursNeeded, kwhDay, depth, pump, ok: give >= dryNeed};
       $('we-out').innerHTML = `<b>${r(give)} litres a day</b>pumping ${pump === 'hand' ? 'by hand' : pump === 'sun' ? 'while the sun shines' : 'through the day'}, about ${r1(hrs)} hours at ${r1(rate)} litres a minute. In a dry month you need ${r(dryNeed)} a day: ${give >= dryNeed ? `about ${r1(hoursNeeded)} hours of pumping` : `the well alone falls short by ${r(dryNeed - give)} litres`}.
-        ${pump === 'hand' ? (depth > 7 ? ` At ${r(depth)} m, a suction pump cannot lift it: you need a deep-well hand pump.` : '') + ` Lifting it is steady work, about ${r1(hoursNeeded)} hours a day.` : ` Lifting it all takes about ${r(kwhDay, 2)} kWh a day.`}`;
+        ${pump === 'hand' ? (depth > 7 ? ` At ${len(depth)}, a suction pump cannot lift it: you need a deep-well hand pump.` : '') + ` Lifting it is steady work, about ${r1(hoursNeeded)} hours a day.` : ` Lifting it all takes about ${r(kwhDay, 2)} kWh a day.`}`;
     }
     wellBox();
 
     // food
     const beds = P * num('sy-m2', 185), grow = beds * 2, lvl = [...$('sy-diet').children].find(x => +x.dataset.m === num('sy-m2', -1));
-    $('sy-food').innerHTML = `<b>${r(beds)} m² of beds</b>${lvl ? lvl.querySelector('b').textContent + ', ' : ''}${r(num('sy-m2', 185))} m² each for ${P} ${P === 1 ? 'person' : 'people'}; about ${area(grow)} of ground in all`;
+    $('sy-food').innerHTML = `<b>${sq(beds)} of beds</b>${lvl ? lvl.querySelector('b').textContent + ', ' : ''}${sq(num('sy-m2', 185))} each for ${P} ${P === 1 ? 'person' : 'people'}; about ${area(grow)} of ground in all`;
     const gw = Math.round(beds * 4 / 10) * 10;                            // about 4 litres a square metre a day in a hot, dry week
     $('fo-water').innerHTML = beds ? `In a hot, dry week those beds drink about ${r(gw)} litres a day. <button type="button" class="try" id="fo-use"${num('sy-gl') === gw ? ' disabled' : ''}>${num('sy-gl') === gw ? 'Used for the garden water' : 'Use this for the garden water'}</button>` : '';
     const kg = grow * .77, eaters = kg / 650;
-    $('fo-sol').textContent = `Solitude Farm’s 14 tonnes is, by weight, roughly a year’s food for 20 people. At its rate your ${r(grow)} m² would grow about ${r(kg)} kg a year: by weight, about ${eaters < 1 ? 'a ' + (eaters < .3 ? 'small part' : eaters < .7 ? 'half' : 'most') + ' of one person’s food' : r(eaters, 1) + ' people’s food'}, once the trees are grown.`;
-    [['sy-diet', 'sy-m2'], ['wa-use', 'sy-lpd'], ['sh-size', 'sh-room']].forEach(([g, id]) => [...$(g).children].forEach(b => b.setAttribute('aria-pressed', +b.dataset.m === num(id, -1))));
+    $('fo-sol').textContent = `Solitude Farm’s 14 tonnes is, by weight, roughly a year’s food for 20 people. At its rate your ${area(grow)} would grow about ${r(kg)} kg a year: by weight, about ${eaters < 1 ? 'a ' + (eaters < .3 ? 'small part' : eaters < .7 ? 'half' : 'most') + ' of one person’s food' : r(eaters, 1) + ' people’s food'}, once the trees are grown.`;
+    [['sy-diet', 'sy-m2'], ['wa-use', 'sy-lpd'], ['sh-size', 'sh-room'], ['sh-ins', 'sy-ins']].forEach(([g, id]) => [...$(g).children].forEach(b => b.setAttribute('aria-pressed', +b.dataset.m === num(id, -1))));
     return {need, cover, tank, fromWell, inYear, well, beds, grow};
   }
 
@@ -300,27 +303,27 @@
     const rows = [
       ['<a href="#sd-start">Electricity</a>', `${r1(u.then)} kWh a day${u.ratio < .995 ? `, from ${r1(u.now)}` : ''}`, `${B.pDark} panels to cover even the darkest month (${r(panelArea)} m²: ${fits ? 'fits on the roof' : 'more than the roof holds'}) and a ${r1(B.bat)} kWh battery${elecYearMade}. By generator, ${r(u.then * 1.1 * FUEL[$('en-fuel').value].per * 365)} ${FUEL[$('en-fuel').value].unit} of fuel a year`],
       ['<a href="#en-oil">In oil</a>', `${r(u.then * 365 / 10.7)} litres a year`, `${r(u.then * 365 / 10.7 / .35)} litres burned in a power station to make it`],
-      ['<a href="#shelter-heat">Heat</a>', h.hdd < 100 ? 'Almost none' : `${r(h.heat)} kWh a year`, h.hdd < 100 ? 'Shade and airflow instead' : `${r(wood, 1)} tonnes of firewood (${r(wood / 3, 1)} ha of woodlot), or ${r(h.heat / 3)} kWh a year for a heat pump`],
-      ['<a href="#land-water">Water</a>', `${r(l.need)} litres a day`, `The roof gives ${r(Math.min(l.cover, 9.99) * 100)}%, with a ${r(l.tank / 1000, 1)} m³ tank${l.fromWell > 0 ? `; ${r(l.fromWell / 1000)} m³ a year from elsewhere` : ''}${l.well ? `. The well: ${l.well.ok ? r1(l.well.hoursNeeded) + ' hours of pumping on a dry day' : 'short on a dry day'}${pumpKwh ? `, ${r(pumpKwh, 2)} kWh` : ''}` : ''}`],
-      ['<a href="#land-food">Food</a>', `${r(l.beds)} m² of beds`, `${area(l.grow)} of ground with paths and compost; about ${r(l.grow * .77)} kg a year at Solitude Farm&rsquo;s rate, by weight ${r(l.grow * .77 / 650, 1)} people&rsquo;s food`],
-      ['<a href="#shelter-size">Home</a>', `${r(h.floor)} m² of floor`, `${h.P} rooms and a kitchen on a ${r(h.foot)} m² footprint, ${r(h.roof)} m² of roof`],
-      ['Ground', '', `About ${area(h.foot + l.grow + (fits ? 0 : panelArea - h.roof))} for home, garden${fits ? '' : ' and the panels the roof cannot hold'}${h.hdd >= 100 ? `, and ${r(wood / 3, 1)} ha of woodland if you heat with wood` : ''}`]];
+      ['<a href="#shelter-heat">Heat</a>', h.hdd < 100 ? 'Almost none' : `${r(h.heat)} kWh a year`, h.hdd < 100 ? 'Shade and airflow instead' : `${r(wood, 1)} tonnes of firewood (${ha(wood / 3)} of woodlot), or ${r(h.heat / 3)} kWh a year for a heat pump`],
+      ['<a href="#land-water">Water</a>', `${r(l.need)} litres a day`, `The roof gives ${r(Math.min(l.cover, 9.99) * 100)}%, with a ${vol(l.tank / 1000)} tank${l.fromWell > 0 ? `; ${vol(l.fromWell / 1000)} a year from elsewhere` : ''}${l.well ? `. The well: ${l.well.ok ? r1(l.well.hoursNeeded) + ' hours of pumping on a dry day' : 'short on a dry day'}${pumpKwh ? `, ${r(pumpKwh, 2)} kWh` : ''}` : ''}`],
+      ['<a href="#land-food">Food</a>', `${sq(l.beds)} of beds`, `${area(l.grow)} of ground with paths and compost; about ${r(l.grow * .77)} kg a year at Solitude Farm&rsquo;s rate, by weight ${r(l.grow * .77 / 650, 1)} people&rsquo;s food`],
+      ['<a href="#shelter-size">Home</a>', `${sq(h.floor)} of floor`, `${h.P} rooms and a kitchen on a ${sq(h.foot)} footprint, ${sq(h.roof)} of roof`],
+      ['Ground', '', `About ${area(h.foot + l.grow + (fits ? 0 : panelArea - h.roof))} for home, garden${fits ? '' : ' and the panels the roof cannot hold'}${h.hdd >= 100 ? `, and ${ha(wood / 3)} of woodland if you heat with wood` : ''}`]];
     $('sy-sum').innerHTML = rows.map(c => `<tr><td>${c[0]}</td><td>${c[1]}</td><td>${c[2]}</td></tr>`).join('');
 
     const say = [];
     if (l.cover < 1) say.push(`Water is the tight one: the roof covers ${r(l.cover * 100)}% of what you use. Use less, catch from sheds and paths too${l.well ? (l.well.ok ? ', and let the well carry the rest' : ', and know the well alone falls short in a dry month') : ', or add a well or spring'}.`);
-    else say.push(`Your roof can catch all the water you need in a normal year; the ${r(l.tank / 1000, 1)} m³ tank is what carries you through the dry months.`);
+    else say.push(`Your roof can catch all the water you need in a normal year; the ${vol(l.tank / 1000)} tank is what carries you through the dry months.`);
     if (!fits) say.push(`The panels for the darkest month need more space than the roof. Cut more in Energy, mount some on the ground or a shared shed, or let ${B.v >= 3.5 ? 'wind or ' : ''}a generator cover the dark weeks.`);
     else if (B.pDark > B.pYear * 1.4) say.push(`Winter is the hard part of solar here: covering the darkest month takes ${B.pDark} panels against ${B.pYear} for the year. ${B.v >= 3.5 ? 'Wind often blows hardest when the sun is weakest.' : 'A small generator for the dark weeks costs less than a doubled array.'}`);
     if (h.heat > u.then * 365 * 1.5 && h.hdd >= 100) say.push(`Heat is the largest load: ${r(h.heat)} kWh a year against ${r(u.then * 365)} of electricity. Insulation and a smaller home shrink it more than any stove.`);
-    if (l.beds > 1000) say.push(`Feeding everyone from ${r(l.beds)} m² is a full-time job. Share it across households, or start with vegetables and grow from there.`);
+    if (l.beds > 1000) say.push(`Feeding everyone from ${sq(l.beds)} is a full-time job. Share it across households, or start with vegetables and grow from there.`);
     if (say.length < 4) say.push(`Sharing a tank, a workshop, a kitchen and a garden with neighbours would shrink every line here.`);
     $('sy-say').innerHTML = '<h3>What stands out</h3>' + say.map(t => `<p>${t}</p>`).join('');
     save();
   }
 
   /* ---------- wiring ---------- */
-  [['sy-diet', 'sy-m2'], ['wa-use', 'sy-lpd'], ['sh-size', 'sh-room']].forEach(([g, id]) =>
+  [['sy-diet', 'sy-m2'], ['wa-use', 'sy-lpd'], ['sh-size', 'sh-room'], ['sh-ins', 'sy-ins']].forEach(([g, id]) =>
     $(g).addEventListener('click', e => { const b = e.target.closest('button'); if (b) { $(id).value = b.dataset.m; calc(); } }));
   $('fo-water').addEventListener('click', e => { if (e.target.id === 'fo-use') { $('sy-gl').value = Math.round(P0() * num('sy-m2', 185) * 4 / 10) * 10; calc(); } });
   const P0 = () => Math.max(1, Math.round(num('pl-ppl', 4)));

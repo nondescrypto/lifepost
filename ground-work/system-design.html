@@ -61,7 +61,7 @@
   .cell .halo{paint-order:stroke;stroke:#111114;stroke-width:6px;stroke-linejoin:round}
   .plans button[aria-pressed="true"]{border-color:var(--accent);color:var(--accent)}
   #sy-sum td:first-child{white-space:nowrap}
-  .levels{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:0 0 20px}
+  .levels{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:0 0 20px}
   @media (max-width:900px){.levels{grid-template-columns:repeat(3,1fr)}}@media (max-width:560px){.levels{grid-template-columns:1fr 1fr}}
   .levels button{font:inherit;text-align:left;color:var(--paper);background:var(--panel);border:1px solid var(--hair);padding:10px 11px;cursor:pointer;display:flex;flex-direction:column;gap:5px;min-width:0}
   .levels button:hover{border-color:var(--accent)}
@@ -271,7 +271,12 @@
   <section class="fw" id="shelter" role="tabpanel" hidden>
     <h2 class="part" id="shelter-size">The home</h2>
     <p class="part-lede">A room of one&rsquo;s own for each person, a kitchen at the heart, and what is shared. Size sets the roof, the roof sets the rain and the sun, and the walls set the fuel.</p>
-    <div class="plans" id="sh-size" role="group" aria-label="Room for each person"><button type="button" data-m="7">Cabin, 7 m&sup2;</button><button type="button" data-m="10">Modest, 10 m&sup2;</button><button type="button" data-m="14">Roomy, 14 m&sup2;</button></div>
+    <div class="levels" id="sh-size" role="group" aria-label="Room for each person">
+      <button type="button" data-m="7" title="Room for a bed, a shelf and a window: a ship&rsquo;s cabin or a small bedroom"><b>Cabin</b><span>A bed, a shelf, a window</span><i class="est">7 m&sup2; (75 ft&sup2;) each</i></button>
+      <button type="button" data-m="10" title="A bed, a desk and somewhere to keep your things"><b>Modest</b><span>A bed, a desk, storage</span><i class="est">10 m&sup2; (108 ft&sup2;) each</i></button>
+      <button type="button" data-m="14" title="Room to work and to sit as well as to sleep"><b>Roomy</b><span>Room to work and to sit</span><i class="est">14 m&sup2; (151 ft&sup2;) each</i></button>
+      <button type="button" data-m="20" title="A bedroom with its own study or sitting corner"><b>Suite</b><span>With a study or sitting corner</span><i class="est">20 m&sup2; (215 ft&sup2;) each</i></button>
+    </div>
     <form class="calc" onsubmit="return false">
       <label>Personal room each (m&sup2;)<input type="number" id="sh-room" min="4" max="60" step="any" value="10"></label>
       <label>Kitchen (m&sup2;)<input type="number" id="sh-kit" min="3" max="80" step="any" value="12"></label>
@@ -284,12 +289,17 @@
 
     <h2 class="part" id="shelter-heat">Insulation and heat</h2>
     <p class="part-lede">How cold your winters are, and how well the walls hold heat, set the heat you must make. The cold comes from your place: heating degree days count how far, and for how long, the outside falls below about 15.5&nbsp;&deg;C.</p>
+    <div class="levels" id="sh-ins" role="group" aria-label="How well it holds heat">
+      <button type="button" data-m="0.35" title="Thick insulation, airtight, triple glazing, and fresh air brought in through a heat exchanger"><b>Passive house</b><span>A thermos: thick, airtight, heat recovered</span><i class="est"></i></button>
+      <button type="button" data-m="0.9" title="Insulated walls, roof and floor, double glazing, few draughts"><b>Well insulated</b><span>A good coat: insulated, double glazed</span><i class="est"></i></button>
+      <button type="button" data-m="1.9" title="Some loft insulation, leaky windows and doors"><b>Typical older home</b><span>A sweater: some insulation, leaky</span><i class="est"></i></button>
+      <button type="button" data-m="3.2" title="Solid walls, single glass, draughts at every door"><b>Uninsulated</b><span>A shirt in the wind: single glass, draughts</span><i class="est"></i></button>
+    </div>
     <form class="calc" onsubmit="return false">
-      <label>How well it holds heat<select id="sy-ins"><option value="0.35">Passive house</option><option value="0.9" selected>Well insulated</option><option value="1.9">Typical older home</option><option value="3.2">Uninsulated</option></select></label>
+      <input type="hidden" id="sy-ins" value="0.9">
       <label>Heating degree days a year<input type="number" id="sh-hdd" min="0" max="12000" step="any" value="2500"></label>
       <output id="sh-heat" aria-live="polite"></output>
     </form>
-    <div class="scroll" style="margin-top:20px"><table><thead><tr><th>The shell</th><th>Heat a year</th><th>Firewood</th><th>Holds heat like</th></tr></thead><tbody id="sh-shells"></tbody></table></div>
     <p class="part-lede" style="margin-top:20px">Rough figures, from floor area: real losses depend on shape, windows and draughts. Sun through south-facing glass (north-facing south of the equator) and the warmth of people and cooking cover part of it. More in <a href="heat.html#keep">Keep It In</a>.</p>
 
     <h2 class="part" id="shelter-fuel">Fuel for the heat</h2>
