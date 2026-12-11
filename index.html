@@ -1112,6 +1112,33 @@
       orbs.style.setProperty('--cy', (a.top - h.top) + 'px');
     }
     place(); addEventListener('resize', place); addEventListener('load', place);
+
+    /* the entrance: each doorway comes in along its own ring, as if in orbit, and settles in its place.
+       Each ring is a circle about the drawing's top centre, so an orb's place is a radius and an angle;
+       all of them sweep the same way, from above the top edge, over about two seconds */
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var list = [].slice.call(orbs.querySelectorAll('.orb')).map(function (o, i) {
+      var x = parseFloat(o.style.getPropertyValue('--x')), y = parseFloat(o.style.getPropertyValue('--y'));
+      return {o: o, r: Math.hypot(x, y), a: Math.atan2(x, y), x: x, y: y, delay: i * 90};
+    });
+    var SWEEP = 120 * Math.PI / 180, DUR = 2000, t0 = performance.now();
+    function ease(t) { return 1 - Math.pow(1 - t, 3); }
+    function frame(now) {
+      var going = false;
+      list.forEach(function (p) {
+        var t = Math.min(1, Math.max(0, (now - t0 - p.delay) / (DUR - 360)));
+        if (t < 1) going = true;
+        var a = p.a - SWEEP * (1 - ease(t));
+        p.o.style.setProperty('--x', (p.r * Math.sin(a)).toFixed(2));
+        p.o.style.setProperty('--y', (p.r * Math.cos(a)).toFixed(2));
+        p.o.style.opacity = Math.min(1, t * 2.5);
+      });
+      if (going) requestAnimationFrame(frame);
+      else list.forEach(function (p) {                                // land exactly where they were set
+        p.o.style.setProperty('--x', p.x.toFixed(2)); p.o.style.setProperty('--y', p.y.toFixed(2)); p.o.style.opacity = '';
+      });
+    }
+    frame(t0); requestAnimationFrame(frame);
   })();
   </script>
 
