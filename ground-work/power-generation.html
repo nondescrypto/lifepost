@@ -211,8 +211,9 @@
     <section class="panel" id="solar" role="tabpanel">
     <h2 class="part" id="solar-big">The big picture</h2>
     <p class="part-lede">More energy reaches the Earth from the sun in a couple of hours than humanity uses in a year. A panel turns a little of it into electricity, with no moving parts.</p>
-    <ul class="jump"><li><a href="#solar-science">The science</a></li><li><a href="#solar-system">How it works</a></li><li><a href="#solar-materials">Materials</a></li><li><a href="#solar-life">Lifespan</a></li><li><a href="#solar-recycling">Recycling</a></li><li><a href="#solar-yard">At home</a></li></ul>
-    <h2 class="part" id="solar-science">The science</h2>
+    <div class="subtabs" role="tablist" aria-label="solar sections"><button type="button" role="tab" data-sub="solar-science" aria-controls="solar-science">The science</button><button type="button" role="tab" data-sub="solar-system" aria-controls="solar-system">How it works</button><button type="button" role="tab" data-sub="solar-materials" aria-controls="solar-materials">Materials</button><button type="button" role="tab" data-sub="solar-life" aria-controls="solar-life">Lifespan</button><button type="button" role="tab" data-sub="solar-recycling" aria-controls="solar-recycling">Recycling</button><button type="button" role="tab" data-sub="solar-yard" aria-controls="solar-yard">At home</button></div>
+    <div class="subpanel" id="solar-science" role="tabpanel">
+    <h2 class="part">The science</h2>
     <p class="part-lede">The photovoltaic effect: light frees electrons, and a built-in electric field gives them a direction.</p>
     <figure class="cell">
       <svg viewBox="8 10 624 292" role="img" aria-label="A solar cell in cross-section. Light frees an electron near the junction. The electron leaves from the top, passes through a lamp and returns at the bottom.">
@@ -260,7 +261,9 @@
       <p><b>Could it go higher?</b> Yes, by stacking materials tuned to different colors. These tandem cells have passed 30% in the lab, and are only beginning to reach the market.</p>
       <p><b>Does it matter?</b> Less than it sounds. The sunlight is free, so efficiency mostly decides how much space you need. In full sun, about 1,000 watts fall on a square metre, and a 22% panel turns 220 of them into electricity.</p>
       <p><b>Heat matters too.</b> Panels like bright, cool days. Most lose around 0.3 to 0.4% of their power for each degree Celsius above 25.</p></div>
-    <h2 class="part" id="solar-system">How it works</h2>
+    </div>
+    <div class="subpanel" id="solar-system" role="tabpanel">
+    <h2 class="part">How it works</h2>
     <p class="part-lede">From sunlight to a socket. An off-grid system has five parts.</p>
     <div class="flow"><div class="node"><b>Panels</b>Make direct current (DC)</div><i></i><div class="node"><b>Charge controller</b>Protects the battery. MPPT types harvest more than PWM</div><i></i><div class="node"><b>Battery</b>Holds the day for the night</div><i></i><div class="node"><b>Inverter</b>Turns DC into household AC</div><i></i><div class="node"><b>Your home</b>Lights, fridge, pump, tools</div></div>
     <div class="cards">
@@ -271,7 +274,9 @@
       <section class="section"><h3>Hybrid</h3><span class="who">Both</span>
         <p>Grid-tied with a battery, and backup power if it is designed for it.</p></section>
     </div>
-    <h2 class="part" id="solar-materials">What it is made of</h2>
+    </div>
+    <div class="subpanel" id="solar-materials" role="tabpanel">
+    <h2 class="part">What it is made of</h2>
     <p class="part-lede">By weight, a typical silicon panel is mostly glass.</p>
     <div class="scroll"><table><thead><tr><th>Material</th><th>Share</th><th>What it does</th></tr></thead><tbody>
       <tr><td>Glass</td><td>about 76%</td><td>Protects the cells and lets light in</td></tr>
@@ -295,7 +300,9 @@
     <div class="together"><h3>The honest cost</h3>
       <p><b>Energy.</b> A panel repays the energy used to make it in roughly one year, depending on where it is made and used. It then runs for decades.</p>
       <p><b>People and power.</b> China holds over 80% of every main manufacturing stage. The US Department of Labor reports forced labour in polysilicon made in Xinjiang. Ask sellers where the polysilicon comes from, or buy used.</p></div>
-    <h2 class="part" id="solar-life">How long it lasts</h2>
+    </div>
+    <div class="subpanel" id="solar-life" role="tabpanel">
+    <h2 class="part">How long it lasts</h2>
     <p class="part-lede">Panels fade slowly. The parts around them usually go first.</p>
     <div class="scroll"><table><thead><tr><th>Part</th><th>Typical life</th><th>What to know</th></tr></thead><tbody>
       <tr><td>Panels</td><td>25&ndash;30 years or more</td><td>The median loss is about 0.5% a year, which leaves roughly 88% after 25 years. Whole systems in the field lose more, about 0.75%, and hot climates are harder on them</td></tr>
@@ -306,7 +313,9 @@
       <tr><td>Mounts</td><td>25 years or more</td><td>Galvanised steel or aluminium</td></tr>
     </tbody></table></div>
     <p class="part-lede" style="margin-top:24px"><b>Care.</b> Keep shade off, rinse away heavy dust when the glass is cool, and check the cables and bolts once a year.</p>
-    <h2 class="part" id="solar-recycling">What happens at the end</h2>
+    </div>
+    <div class="subpanel" id="solar-recycling" role="tabpanel">
+    <h2 class="part">What happens at the end</h2>
     <p class="part-lede">Most of a panel can be recycled. Often it is not, because the valuable parts are thin and hard to reach.</p>
     <div class="flow"><div class="node"><b>Test and reuse</b>Many retired panels still work</div><i></i><div class="node"><b>Take apart</b>Frame, junction box and cable come off first</div><i></i><div class="node"><b>Separate</b>Heat, blades, crushing or chemicals free the glass from the cells</div><i></i><div class="node"><b>Recover</b>Glass, aluminium and copper. With further treatment, silicon and silver too</div></div>
     <div class="cards">
@@ -319,7 +328,9 @@
     </div>
     <div class="together"><h3>What you can do</h3>
       <p>Buy panels that will last. Reuse before recycling: an old panel can still run a pump or a shed. Never break panels or put them in household waste. Ask the seller about take-back before you buy.</p></div>
-    <h2 class="part" id="solar-yard">At home</h2>
+    </div>
+    <div class="subpanel" id="solar-yard" role="tabpanel">
+    <h2 class="part">At home</h2>
     <p class="part-lede">Start small, learn, then grow.</p>
     <div class="cards">
       <section class="section"><h3>One panel</h3><span class="who">100&ndash;200 W</span>
@@ -358,12 +369,14 @@
     <div class="together"><h3>Safety</h3>
       <p>Panels are live whenever there is light. Batteries can deliver enough current to start a fire. Fuse every battery, use cable and switches rated for DC, and earth the system as your code requires.</p>
       <p>Anything that connects to house wiring or the grid is work for a licensed electrician. Never feed a house through an improvised plug.</p></div>
+    </div>
     </section>
     <section class="panel" id="wind" role="tabpanel" hidden>
     <h2 class="part" id="wind-big">The big picture</h2>
     <p class="part-lede">The sun warms the Earth unevenly, warm air rises, cooler air moves in, and the planet&rsquo;s turning bends its path. Wind is sunlight in motion.</p>
-    <ul class="jump"><li><a href="#wind-science">The science</a></li><li><a href="#wind-system">How it works</a></li><li><a href="#wind-materials">Materials</a></li><li><a href="#wind-life">Lifespan</a></li><li><a href="#wind-recycling">Recycling</a></li><li><a href="#wind-yard">At home</a></li></ul>
-    <h2 class="part" id="wind-science">The science</h2>
+    <div class="subtabs" role="tablist" aria-label="wind sections"><button type="button" role="tab" data-sub="wind-science" aria-controls="wind-science">The science</button><button type="button" role="tab" data-sub="wind-system" aria-controls="wind-system">How it works</button><button type="button" role="tab" data-sub="wind-materials" aria-controls="wind-materials">Materials</button><button type="button" role="tab" data-sub="wind-life" aria-controls="wind-life">Lifespan</button><button type="button" role="tab" data-sub="wind-recycling" aria-controls="wind-recycling">Recycling</button><button type="button" role="tab" data-sub="wind-yard" aria-controls="wind-yard">At home</button></div>
+    <div class="subpanel" id="wind-science" role="tabpanel">
+    <h2 class="part">The science</h2>
     <p class="part-lede">Air has weight, about 1.2 kilograms per cubic metre at sea level. When it moves, it carries energy.</p>
     <figure class="cell">
       <svg viewBox="8 8 624 324" role="img" aria-label="A wind turbine from the side. Fast air arrives in a narrow stream, slows at the rotor and leaves in a wider, slower stream.">
@@ -408,7 +421,9 @@
     </div>
     <div class="together"><h3>What it means for you</h3>
       <p>Small turbines usually turn 20 to 30% of the wind&rsquo;s energy into electricity at their best, and less over a whole year. Because speed is cubed, a better site beats a better machine.</p></div>
-    <h2 class="part" id="wind-system">How it works</h2>
+    </div>
+    <div class="subpanel" id="wind-system" role="tabpanel">
+    <h2 class="part">How it works</h2>
     <p class="part-lede">From moving air to a socket.</p>
     <div class="flow"><div class="node"><b>Rotor</b>Usually three blades</div><i></i><div class="node"><b>Generator</b>Small ones are often driven directly. Many large ones use a gearbox</div><i></i><div class="node"><b>Controller and dump load</b>Charges the battery, and burns off the extra so the rotor never runs free</div><i></i><div class="node"><b>Battery or grid</b>Holds it or shares it</div><i></i><div class="node"><b>Inverter</b>Makes household AC</div></div>
     <div class="cards">
@@ -419,7 +434,9 @@
       <section class="section"><h3>Storm protection</h3><span class="who">Furling, pitch, brake</span>
         <p>Every turbine needs a way to shed power in high wind.</p></section>
     </div>
-    <h2 class="part" id="wind-materials">What it is made of</h2>
+    </div>
+    <div class="subpanel" id="wind-materials" role="tabpanel">
+    <h2 class="part">What it is made of</h2>
     <p class="part-lede">Large turbines, by weight.</p>
     <div class="scroll"><table><thead><tr><th>Material</th><th>Share</th><th>Where</th></tr></thead><tbody>
       <tr><td>Steel</td><td>66&ndash;79%</td><td>Tower, shaft and frame</td></tr>
@@ -433,7 +450,9 @@
       <p><b>Foundations.</b> Large turbines also need a great deal of concrete, which is not in the table.</p>
       <p><b>Rare earths.</b> Many use neodymium magnets, with the mining costs described under <a href="#magnetism-home">Magnetism</a>.</p>
       <p><b>Wildlife.</b> A USGS-led study estimated over 1.5 million bat deaths a year at US wind farms since 2021. Estimates for birds run to the hundreds of thousands, far fewer than from buildings and cats. Siting matters, and so does slowing rotors on calm nights, when bats are most at risk.</p></div>
-    <h2 class="part" id="wind-life">How long it lasts</h2>
+    </div>
+    <div class="subpanel" id="wind-life" role="tabpanel">
+    <h2 class="part">How long it lasts</h2>
     <p class="part-lede">It has moving parts, outdoors, in the windiest place you can find. Expect to look after it.</p>
     <div class="scroll"><table><thead><tr><th>Part</th><th>Typical life</th><th>What to know</th></tr></thead><tbody>
       <tr><td>Large turbine</td><td>20&ndash;25 years</td><td>Often extended, or replaced with a bigger one</td></tr>
@@ -443,7 +462,9 @@
       <tr><td>Controller and inverter</td><td>10&ndash;15 years</td><td>Plan to replace them once</td></tr>
       <tr><td>Tower and guy wires</td><td>20 years or more</td><td>Check tension, bolts and rust every year</td></tr>
     </tbody></table></div>
-    <h2 class="part" id="wind-recycling">What happens at the end</h2>
+    </div>
+    <div class="subpanel" id="wind-recycling" role="tabpanel">
+    <h2 class="part">What happens at the end</h2>
     <p class="part-lede">Most of a turbine is metal, and easy to recycle. The blades are the problem.</p>
     <div class="cards">
       <section class="section"><h3>The easy part</h3><span class="who">85&ndash;90%</span>
@@ -456,7 +477,9 @@
     <div class="together"><h3>Where it is going</h3>
       <p>Germany, Austria, Finland and the Netherlands are reported to ban blades from landfill. New resins that can be dissolved or melted are being tried, so future blades may come apart cleanly.</p>
       <p><b>At small scale.</b> Wooden blades can be carved, oiled and repaired at home, and wood is easier to part with than fibreglass.</p></div>
-    <h2 class="part" id="wind-yard">At home</h2>
+    </div>
+    <div class="subpanel" id="wind-yard" role="tabpanel">
+    <h2 class="part">At home</h2>
     <p class="part-lede">An honest answer: most small yards are poor places for wind. Find out before you spend.</p>
     <div class="together"><h3>Good signs</h3>
       <p>Open land of at least half an acre. An average wind of 10 mph (4.5 m/s) or more at the height of the rotor. A tower that puts the blades at least 30 feet (9 m) above anything within 500 feet (150 m). Rules that allow it, and neighbours who agree.</p>
@@ -494,12 +517,14 @@
     <div class="together"><h3>Safety</h3>
       <p>Never stand under or near a spinning rotor, and never climb a tower alone or untrained. A tilt-down tower lets you work on the ground. Keep the whole fall zone clear of houses, paths and power lines.</p>
       <p>Never disconnect a spinning turbine from its load: it can overspeed and break apart. Have the tower and the grid connection checked by professionals.</p></div>
+    </div>
     </section>
     <section class="panel" id="hydro" role="tabpanel" hidden>
     <h2 class="part" id="hydro-big">The big picture</h2>
     <p class="part-lede">The sun lifts water as vapour, it falls as rain, and gravity brings it home. A turbine borrows some of that fall.</p>
-    <ul class="jump"><li><a href="#hydro-science">The science</a></li><li><a href="#hydro-system">How it works</a></li><li><a href="#hydro-materials">Materials</a></li><li><a href="#hydro-life">Lifespan</a></li><li><a href="#hydro-recycling">Recycling</a></li><li><a href="#hydro-yard">At home</a></li></ul>
-    <h2 class="part" id="hydro-science">The science</h2>
+    <div class="subtabs" role="tablist" aria-label="hydro sections"><button type="button" role="tab" data-sub="hydro-science" aria-controls="hydro-science">The science</button><button type="button" role="tab" data-sub="hydro-system" aria-controls="hydro-system">How it works</button><button type="button" role="tab" data-sub="hydro-materials" aria-controls="hydro-materials">Materials</button><button type="button" role="tab" data-sub="hydro-life" aria-controls="hydro-life">Lifespan</button><button type="button" role="tab" data-sub="hydro-recycling" aria-controls="hydro-recycling">Recycling</button><button type="button" role="tab" data-sub="hydro-yard" aria-controls="hydro-yard">At home</button></div>
+    <div class="subpanel" id="hydro-science" role="tabpanel">
+    <h2 class="part">The science</h2>
     <p class="part-lede">Two things make the power: how far the water falls, called head, and how much of it there is, called flow.</p>
     <figure class="cell">
       <svg viewBox="8 8 624 304" role="img" aria-label="Water leaves a stream high on a hill, runs down a pipe to a turbine and returns to the stream. The height between is the head.">
@@ -531,7 +556,9 @@
     </div>
     <div class="together"><h3>What it means for you</h3>
       <p>Small systems lose more. Expect about half of the water&rsquo;s energy to arrive as electricity. But a stream runs day and night, so a small steady output adds up.</p></div>
-    <h2 class="part" id="hydro-system">How it works</h2>
+    </div>
+    <div class="subpanel" id="hydro-system" role="tabpanel">
+    <h2 class="part">How it works</h2>
     <p class="part-lede">A small run-of-river system needs no large dam.</p>
     <div class="flow"><div class="node"><b>Intake and screen</b>Takes some of the stream, keeps out leaves and fish</div><i></i><div class="node"><b>Pipe (penstock)</b>Carries the water down and builds pressure</div><i></i><div class="node"><b>Turbine and generator</b>Turn pressure and speed into power</div><i></i><div class="node"><b>Controller and dump load</b>Use up the extra, so the turbine never runs free</div><i></i><div class="node"><b>Battery, inverter, home</b>As with <a href="#solar-system">solar</a></div></div>
     <div class="cards">
@@ -550,7 +577,9 @@
       <section class="section"><h3>Pumped storage</h3><span class="who">A water battery</span>
         <p>Pump uphill when power is plentiful, and let it fall when it is needed. Most get back about 70&ndash;80%.</p></section>
     </div>
-    <h2 class="part" id="hydro-materials">What it is made of</h2>
+    </div>
+    <div class="subpanel" id="hydro-materials" role="tabpanel">
+    <h2 class="part">What it is made of</h2>
     <p class="part-lede">Mostly simple, heavy, long-lasting things.</p>
     <div class="scroll"><table><thead><tr><th>Part</th><th>Material</th><th>Note</th></tr></thead><tbody>
       <tr><td>Dam or weir</td><td>Concrete, rock, earth</td><td>Cement is the main carbon cost of building</td></tr>
@@ -563,7 +592,9 @@
       <p><b>Rivers.</b> Dams block fish, trap sediment, change water temperature and have displaced millions of people.</p>
       <p><b>Methane.</b> Flooded plants rot and release it. The IPCC median is 24 g of CO&#8322; equivalent per kWh, but that leaves out some reservoir carbon. One study found a median near 100, with enormous variation. Warm, shallow reservoirs tend to be worst.</p>
       <p><b>Failure.</b> Dam collapses are rare and terrible. The Banqiao failure in China in 1975 killed somewhere between 26,000 and 240,000 people.</p></div>
-    <h2 class="part" id="hydro-life">How long it lasts</h2>
+    </div>
+    <div class="subpanel" id="hydro-life" role="tabpanel">
+    <h2 class="part">How long it lasts</h2>
     <p class="part-lede">The longest of any source here, if it is looked after.</p>
     <div class="scroll"><table><thead><tr><th>Part</th><th>Typical life</th><th>What to know</th></tr></thead><tbody>
       <tr><td>Large dam</td><td>50&ndash;100 years or more</td><td>Silt slowly fills the reservoir. About 85% of US dams were over 50 years old in 2020</td></tr>
@@ -572,7 +603,9 @@
       <tr><td>Bearings</td><td>5&ndash;10 years</td><td>Cheap, and worth keeping spare</td></tr>
       <tr><td>Penstock</td><td>25&ndash;50 years</td><td>Protect it from frost, sun and falling trees</td></tr>
     </tbody></table></div>
-    <h2 class="part" id="hydro-recycling">What happens at the end</h2>
+    </div>
+    <div class="subpanel" id="hydro-recycling" role="tabpanel">
+    <h2 class="part">What happens at the end</h2>
     <p class="part-lede">Steel, copper and bronze recycle well. The river is the larger question.</p>
     <div class="cards">
       <section class="section"><h3>The easy part</h3><span class="who">Metals</span>
@@ -582,7 +615,9 @@
       <section class="section"><h3>The hopeful part</h3><span class="who">Dam removal</span>
         <p>Four dams on the Klamath River in the US were taken out by 2024, and salmon returned upstream within weeks.</p></section>
     </div>
-    <h2 class="part" id="hydro-yard">At home</h2>
+    </div>
+    <div class="subpanel" id="hydro-yard" role="tabpanel">
+    <h2 class="part">At home</h2>
     <p class="part-lede">If you have a stream with a drop, this may be the best source you can have. Most yards do not.</p>
     <div class="together"><h3>Good signs</h3>
       <p>Water that runs all year. A fall of at least a few metres within reach of a pipe. The legal right to use it. A short run to the house.</p>
@@ -612,12 +647,14 @@
     </div>
     <div class="together"><h3>Safety</h3>
       <p>Moving water and intakes can trap people and animals. Screen and fence them. Close valves slowly, since stopping water suddenly can burst the pipe. Have the electrical work checked, as water and wiring are close together.</p></div>
+    </div>
     </section>
     <section class="panel" id="fossil" role="tabpanel" hidden>
     <h2 class="part" id="fossil-big">The big picture</h2>
     <p class="part-lede">Coal, oil and gas are ancient life, buried and cooked for millions of years. They built the modern world, and burning them is heating it.</p>
-    <ul class="jump"><li><a href="#fossil-science">The science</a></li><li><a href="#fossil-system">How it works</a></li><li><a href="#fossil-materials">Materials</a></li><li><a href="#fossil-life">Lifespan</a></li><li><a href="#fossil-recycling">Recycling</a></li><li><a href="#fossil-yard">At home</a></li></ul>
-    <h2 class="part" id="fossil-science">The science</h2>
+    <div class="subtabs" role="tablist" aria-label="fossil sections"><button type="button" role="tab" data-sub="fossil-science" aria-controls="fossil-science">The science</button><button type="button" role="tab" data-sub="fossil-system" aria-controls="fossil-system">How it works</button><button type="button" role="tab" data-sub="fossil-materials" aria-controls="fossil-materials">Materials</button><button type="button" role="tab" data-sub="fossil-life" aria-controls="fossil-life">Lifespan</button><button type="button" role="tab" data-sub="fossil-recycling" aria-controls="fossil-recycling">Recycling</button><button type="button" role="tab" data-sub="fossil-yard" aria-controls="fossil-yard">At home</button></div>
+    <div class="subpanel" id="fossil-science" role="tabpanel">
+    <h2 class="part">The science</h2>
     <p class="part-lede">Plants stored sunlight by joining carbon and hydrogen. Burning joins them to oxygen again and lets the energy out as heat.</p>
     <figure class="cell">
       <svg viewBox="8 8 624 290" role="img" aria-label="Fuel heats water in a boiler. Steam turns a turbine and generator, is cooled back to water in a condenser, and returns to the boiler.">
@@ -645,10 +682,14 @@
     </div>
     <div class="together"><h3>What it means for you</h3>
       <p>Burning fuel far away to make electric heat wastes much of it. A heat pump, or a plant that also warms nearby homes, gets far more from the same fuel.</p></div>
-    <h2 class="part" id="fossil-system">How it works</h2>
+    </div>
+    <div class="subpanel" id="fossil-system" role="tabpanel">
+    <h2 class="part">How it works</h2>
     <p class="part-lede">From the ground to a socket.</p>
     <div class="flow"><div class="node"><b>Extract</b>Mine or drill</div><i></i><div class="node"><b>Process and move</b>Wash, refine, pipe or ship</div><i></i><div class="node"><b>Burn</b>Boiler, gas turbine or engine</div><i></i><div class="node"><b>Turn a generator</b>The same coils and magnets</div><i></i><div class="node"><b>Grid</b>Wires to your home</div></div>
-    <h2 class="part" id="fossil-materials">What it is made of</h2>
+    </div>
+    <div class="subpanel" id="fossil-materials" role="tabpanel">
+    <h2 class="part">What it is made of</h2>
     <p class="part-lede">The plant is steel and concrete. What sets it apart is that it must be fed for ever.</p>
     <div class="cards">
       <section class="section"><h3>Plant</h3><span class="who">Built once</span>
@@ -673,7 +714,9 @@
       <p><b>What they gave.</b> Cheap, dense, storable energy. Fertiliser, medicine, transport and light for billions.</p>
       <p><b>What they cost.</b> Polluted air, warming, spills, scarred land, and wars in which oil played a part.</p>
       <p><b>Where we are.</b> In 2025 fossil fuels still made about 57% of the world&rsquo;s electricity, down from about 67% in 2015. Coal fell below a third.</p></div>
-    <h2 class="part" id="fossil-life">How long it lasts</h2>
+    </div>
+    <div class="subpanel" id="fossil-life" role="tabpanel">
+    <h2 class="part">How long it lasts</h2>
     <p class="part-lede">The plants last decades. The carbon dioxide lasts far longer.</p>
     <div class="scroll"><table><thead><tr><th>Thing</th><th>Typical life</th><th>What to know</th></tr></thead><tbody>
       <tr><td>Coal plant</td><td>40&ndash;50 years</td><td>Many are closing sooner</td></tr>
@@ -682,7 +725,9 @@
       <tr><td>Stored petrol</td><td>3&ndash;12 months</td><td>Stabiliser helps. Propane keeps for years</td></tr>
       <tr><td>CO&#8322; in the air</td><td>Centuries and more</td><td>Part of it stays for thousands of years</td></tr>
     </tbody></table></div>
-    <h2 class="part" id="fossil-recycling">What happens at the end</h2>
+    </div>
+    <div class="subpanel" id="fossil-recycling" role="tabpanel">
+    <h2 class="part">What happens at the end</h2>
     <p class="part-lede">Fuel can be burned only once. The plant can be recycled, and the rest has to be cared for.</p>
     <div class="cards">
       <section class="section"><h3>Plant</h3><span class="who">Mostly metal</span>
@@ -692,7 +737,9 @@
       <section class="section"><h3>Wells and mines</h3><span class="who">Left behind</span>
         <p>Unplugged wells can leak methane for decades.</p></section>
     </div>
-    <h2 class="part" id="fossil-yard">At home</h2>
+    </div>
+    <div class="subpanel" id="fossil-yard" role="tabpanel">
+    <h2 class="part">At home</h2>
     <p class="part-lede">You probably use these already. The practical work is using less, and using what remains safely.</p>
     <div class="cards">
       <section class="section"><h3>1. Seal and insulate</h3><span class="who">First</span>
@@ -705,12 +752,14 @@
     <div class="together"><h3>Safety</h3>
       <p><b>Carbon monoxide kills without a smell.</b> Never run a generator, grill or camp stove indoors, in a garage or near a window. Keep generators at least 20 feet (6 m) from the house, exhaust pointing away, and fit carbon monoxide alarms.</p>
       <p>Never plug a generator into a wall socket: it can kill a line worker. Have a transfer switch fitted. Let the engine cool before refuelling. If you smell gas, leave first, then call.</p></div>
+    </div>
     </section>
     <section class="panel" id="nuclear" role="tabpanel" hidden>
     <h2 class="part" id="nuclear-big">The big picture</h2>
     <p class="part-lede">The heart of an atom holds millions of times more energy than its chemistry. Splitting heavy atoms makes about 9% of the world&rsquo;s electricity.</p>
-    <ul class="jump"><li><a href="#nuclear-science">The science</a></li><li><a href="#nuclear-system">How it works</a></li><li><a href="#nuclear-materials">Materials</a></li><li><a href="#nuclear-life">Lifespan</a></li><li><a href="#nuclear-recycling">Waste</a></li><li><a href="#nuclear-yard">At home</a></li></ul>
-    <h2 class="part" id="nuclear-science">The science</h2>
+    <div class="subtabs" role="tablist" aria-label="nuclear sections"><button type="button" role="tab" data-sub="nuclear-science" aria-controls="nuclear-science">The science</button><button type="button" role="tab" data-sub="nuclear-system" aria-controls="nuclear-system">How it works</button><button type="button" role="tab" data-sub="nuclear-materials" aria-controls="nuclear-materials">Materials</button><button type="button" role="tab" data-sub="nuclear-life" aria-controls="nuclear-life">Lifespan</button><button type="button" role="tab" data-sub="nuclear-recycling" aria-controls="nuclear-recycling">Waste</button><button type="button" role="tab" data-sub="nuclear-yard" aria-controls="nuclear-yard">At home</button></div>
+    <div class="subpanel" id="nuclear-science" role="tabpanel">
+    <h2 class="part">The science</h2>
     <p class="part-lede">A slow neutron enters a uranium-235 nucleus. It wobbles, splits, and lets go of heat and more neutrons.</p>
     <figure class="cell">
       <svg viewBox="8 18 624 244" role="img" aria-label="A neutron strikes a uranium nucleus, which splits into two smaller nuclei and releases neutrons that can split more.">
@@ -740,10 +789,14 @@
     </div>
     <div class="together"><h3>Fusion, the other way</h3>
       <p>Joining light atoms powers the sun. In 2022 a US laboratory got more energy out of a fusion target than its lasers put in, though far less than the lasers drew from the grid. No fusion plant yet supplies electricity.</p></div>
-    <h2 class="part" id="nuclear-system">How it works</h2>
+    </div>
+    <div class="subpanel" id="nuclear-system" role="tabpanel">
+    <h2 class="part">How it works</h2>
     <p class="part-lede">The most common type is the pressurised water reactor.</p>
     <div class="flow"><div class="node"><b>Fuel rods</b>Heat the water around them</div><i></i><div class="node"><b>Primary loop</b>Water under high pressure, so it does not boil</div><i></i><div class="node"><b>Steam generator</b>Passes the heat to separate, clean water</div><i></i><div class="node"><b>Turbine and generator</b>The <a href="#fossil-science">same steam loop</a></div><i></i><div class="node"><b>Containment</b>Thick steel and concrete around the reactor</div></div>
-    <h2 class="part" id="nuclear-materials">What it is made of</h2>
+    </div>
+    <div class="subpanel" id="nuclear-materials" role="tabpanel">
+    <h2 class="part">What it is made of</h2>
     <p class="part-lede">Very little fuel, and a great deal of concrete and care.</p>
     <div class="scroll"><table><thead><tr><th>Material</th><th>Where</th><th>Note</th></tr></thead><tbody>
       <tr><td>Uranium</td><td>Fuel</td><td>Mined, then enriched from 0.7% to about 3&ndash;5% uranium-235</td></tr>
@@ -756,7 +809,9 @@
       <p><b>For.</b> Steady, very low carbon, small in land and fuel. Counting Chernobyl and Fukushima, deaths per unit of electricity are close to wind and solar.</p>
       <p><b>Against.</b> Slow and costly to build, with many projects far over budget. Waste that outlives civilisations. Accidents are rare but can empty whole towns. Uranium mining has harmed communities, the Navajo among them, and the technology has ties to weapons.</p>
       <p>Thoughtful people weigh these differently.</p></div>
-    <h2 class="part" id="nuclear-life">How long it lasts</h2>
+    </div>
+    <div class="subpanel" id="nuclear-life" role="tabpanel">
+    <h2 class="part">How long it lasts</h2>
     <p class="part-lede">Longer than first planned.</p>
     <div class="scroll"><table><thead><tr><th>Part</th><th>Typical life</th><th>What to know</th></tr></thead><tbody>
       <tr><td>Reactor</td><td>40&ndash;60 years</td><td>Some in the US are licensed for 80</td></tr>
@@ -764,7 +819,9 @@
       <tr><td>Dry casks</td><td>Decades</td><td>A holding place, not a final one</td></tr>
       <tr><td>Decommissioning</td><td>10&ndash;60 years</td><td>Paid for from money set aside while running</td></tr>
     </tbody></table></div>
-    <h2 class="part" id="nuclear-recycling">What happens to the waste</h2>
+    </div>
+    <div class="subpanel" id="nuclear-recycling" role="tabpanel">
+    <h2 class="part">What happens to the waste</h2>
     <p class="part-lede">Used fuel is solid, small in volume, and dangerous for a very long time.</p>
     <div class="cards">
       <section class="section"><h3>About 96%</h3><span class="who">Uranium</span>
@@ -777,7 +834,9 @@
     <div class="flow"><div class="node"><b>Pool</b>Several years under water</div><i></i><div class="node"><b>Dry cask</b>Steel and concrete, cooled by air</div><i></i><div class="node"><b>Deep rock</b>The long-term plan</div></div>
     <div class="together"><h3>The first deep home</h3>
       <p>In October 2026 Finland granted an operating licence for Onkalo, the world&rsquo;s first permanent deep repository for used fuel. Final tests must be approved before burial begins.</p></div>
-    <h2 class="part" id="nuclear-yard">At home</h2>
+    </div>
+    <div class="subpanel" id="nuclear-yard" role="tabpanel">
+    <h2 class="part">At home</h2>
     <p class="part-lede">There is no backyard version, and there should not be. Gathering radioactive material is dangerous and usually illegal. These are worth doing instead.</p>
     <div class="cards">
       <section class="section"><h3>Test for radon</h3><span class="who">The useful one</span>
@@ -789,12 +848,14 @@
     </div>
     <div class="together"><h3>Safety</h3>
       <p>Never open a smoke detector: many hold a little americium. If you live near a plant, know the local emergency plan.</p></div>
+    </div>
     </section>
     <section class="panel" id="geothermal" role="tabpanel" hidden>
     <h2 class="part" id="geothermal-big">The big picture</h2>
     <p class="part-lede">The Earth is still warm from its birth, and natural radioactive decay keeps adding heat. It rises day and night, in every season.</p>
-    <ul class="jump"><li><a href="#geothermal-science">The science</a></li><li><a href="#geothermal-system">How it works</a></li><li><a href="#geothermal-materials">Materials</a></li><li><a href="#geothermal-life">Lifespan</a></li><li><a href="#geothermal-recycling">Recycling</a></li><li><a href="#geothermal-yard">At home</a></li></ul>
-    <h2 class="part" id="geothermal-science">The science</h2>
+    <div class="subtabs" role="tablist" aria-label="geothermal sections"><button type="button" role="tab" data-sub="geothermal-science" aria-controls="geothermal-science">The science</button><button type="button" role="tab" data-sub="geothermal-system" aria-controls="geothermal-system">How it works</button><button type="button" role="tab" data-sub="geothermal-materials" aria-controls="geothermal-materials">Materials</button><button type="button" role="tab" data-sub="geothermal-life" aria-controls="geothermal-life">Lifespan</button><button type="button" role="tab" data-sub="geothermal-recycling" aria-controls="geothermal-recycling">Recycling</button><button type="button" role="tab" data-sub="geothermal-yard" aria-controls="geothermal-yard">At home</button></div>
+    <div class="subpanel" id="geothermal-science" role="tabpanel">
+    <h2 class="part">The science</h2>
     <p class="part-lede">Away from the edges of tectonic plates, the ground warms by about 25 to 30&deg;C for each kilometre down. Near volcanoes it is far quicker.</p>
     <figure class="cell">
       <svg viewBox="8 8 624 310" role="img" aria-label="Hot water rises from a deep well to a power plant and cooler water is returned down a second well.">
@@ -822,7 +883,9 @@
     </div>
     <div class="together"><h3>What it means for you</h3>
       <p>For heat, the picture turns round. A ground-source heat pump moves 3 to 6 units of heat for each unit of electricity, because it carries heat more than it makes it.</p></div>
-    <h2 class="part" id="geothermal-system">How it works</h2>
+    </div>
+    <div class="subpanel" id="geothermal-system" role="tabpanel">
+    <h2 class="part">How it works</h2>
     <p class="part-lede">Three kinds of power plant, and one for homes.</p>
     <div class="cards four">
       <section class="section"><h3>Dry steam</h3><span class="who">Rare</span>
@@ -836,7 +899,9 @@
     </div>
     <div class="together"><h3>Making it work in more places</h3>
       <p>Enhanced geothermal cracks hot, dry rock and sends water through it. Fervo&rsquo;s Cape Station in Utah began commercial operation in September 2026. It can cause small earthquakes: a project in Basel was stopped after tremors up to magnitude 3.4, and accounts of the seismic risk at Cape Station differ.</p></div>
-    <h2 class="part" id="geothermal-materials">What it is made of</h2>
+    </div>
+    <div class="subpanel" id="geothermal-materials" role="tabpanel">
+    <h2 class="part">What it is made of</h2>
     <p class="part-lede">Most of the cost is the hole.</p>
     <div class="scroll"><table><thead><tr><th>Part</th><th>Material</th><th>Note</th></tr></thead><tbody>
       <tr><td>Wells</td><td>Steel casing and cement</td><td>Hot, salty water corrodes them</td></tr>
@@ -845,7 +910,9 @@
       <tr><td>Home loop</td><td>HDPE pipe, water and antifreeze</td><td>Use a food-safe antifreeze, such as propylene glycol</td></tr>
       <tr><td>Heat pump</td><td>Steel, copper, refrigerant</td><td>Refrigerants are strong greenhouse gases if they leak</td></tr>
     </tbody></table></div>
-    <h2 class="part" id="geothermal-life">How long it lasts</h2>
+    </div>
+    <div class="subpanel" id="geothermal-life" role="tabpanel">
+    <h2 class="part">How long it lasts</h2>
     <p class="part-lede">The ground part outlives the machine.</p>
     <div class="scroll"><table><thead><tr><th>Part</th><th>Typical life</th><th>What to know</th></tr></thead><tbody>
       <tr><td>Power plant</td><td>30 years or more</td><td>Some fields have run far longer</td></tr>
@@ -853,7 +920,9 @@
       <tr><td>Heat pump</td><td>20&ndash;25 years</td><td>Indoors, so it is sheltered</td></tr>
       <tr><td>Ground loop</td><td>50 years or more</td><td>It can serve a second and third heat pump</td></tr>
     </tbody></table></div>
-    <h2 class="part" id="geothermal-recycling">What happens at the end</h2>
+    </div>
+    <div class="subpanel" id="geothermal-recycling" role="tabpanel">
+    <h2 class="part">What happens at the end</h2>
     <p class="part-lede">Little waste, if the fluids go back down.</p>
     <div class="cards">
       <section class="section"><h3>Metals</h3><span class="who">Recycled</span>
@@ -863,7 +932,9 @@
       <section class="section"><h3>Brine and scale</h3><span class="who">Handle with care</span>
         <p>May hold arsenic or other minerals. Some brines hold lithium, which people are learning to recover.</p></section>
     </div>
-    <h2 class="part" id="geothermal-yard">At home</h2>
+    </div>
+    <div class="subpanel" id="geothermal-yard" role="tabpanel">
+    <h2 class="part">At home</h2>
     <p class="part-lede">You almost certainly cannot make electricity this way at home. You can use the steady ground for heating, cooling and storing food.</p>
     <div class="cards four">
       <section class="section"><h3>Root cellar</h3><span class="who">A shovel and good drainage</span>
@@ -890,12 +961,14 @@
     </div>
     <div class="together"><h3>Safety</h3>
       <p>Never enter an unsupported trench deeper than your waist: soil can bury you in seconds. Call before you dig, to find buried lines. Vent cellars, test for radon, and leave refrigerant to licensed people.</p></div>
+    </div>
     </section>
     <section class="panel" id="human" role="tabpanel" hidden>
     <h2 class="part" id="human-big">The big picture</h2>
     <p class="part-lede">The oldest engine. It runs on food, repairs itself, and is better at doing work directly than at making electricity.</p>
-    <ul class="jump"><li><a href="#human-science">The science</a></li><li><a href="#human-system">How it works</a></li><li><a href="#human-materials">Materials</a></li><li><a href="#human-life">Lifespan</a></li><li><a href="#human-recycling">Recycling</a></li><li><a href="#human-yard">At home</a></li></ul>
-    <h2 class="part" id="human-science">The science</h2>
+    <div class="subtabs" role="tablist" aria-label="human sections"><button type="button" role="tab" data-sub="human-science" aria-controls="human-science">The science</button><button type="button" role="tab" data-sub="human-system" aria-controls="human-system">How it works</button><button type="button" role="tab" data-sub="human-materials" aria-controls="human-materials">Materials</button><button type="button" role="tab" data-sub="human-life" aria-controls="human-life">Lifespan</button><button type="button" role="tab" data-sub="human-recycling" aria-controls="human-recycling">Recycling</button><button type="button" role="tab" data-sub="human-yard" aria-controls="human-yard">At home</button></div>
+    <div class="subpanel" id="human-science" role="tabpanel">
+    <h2 class="part">The science</h2>
     <p class="part-lede">Food is sunlight stored by plants. Muscles turn it into movement, and you feel the rest as warmth.</p>
     <div class="scroll"><table><thead><tr><th>Who</th><th>Mechanical power</th><th>For how long</th></tr></thead><tbody>
       <tr><td>Steady manual work</td><td>about 75 W</td><td>An eight-hour day</td></tr>
@@ -916,10 +989,14 @@
     </div>
     <div class="together"><h3>What it means for you</h3>
       <p>A UK home uses about 8 to 10 kWh a day. At 50 Wh an hour, you would pedal for 160 hours or more to cover one day. It teaches respect for a light switch. Pedalling straight into a pump or mill skips the electrical losses.</p></div>
-    <h2 class="part" id="human-system">How it works</h2>
+    </div>
+    <div class="subpanel" id="human-system" role="tabpanel">
+    <h2 class="part">How it works</h2>
     <p class="part-lede">A pedal generator.</p>
     <div class="flow"><div class="node"><b>You</b>Legs are far stronger than arms</div><i></i><div class="node"><b>Pedals and belt</b>Speed up the turning</div><i></i><div class="node"><b>Generator</b>A permanent magnet motor run backwards</div><i></i><div class="node"><b>Controller</b>Holds the voltage steady. Pedalling is uneven</div><i></i><div class="node"><b>Battery</b>Then lights, phones and radio</div></div>
-    <h2 class="part" id="human-materials">What you need</h2>
+    </div>
+    <div class="subpanel" id="human-materials" role="tabpanel">
+    <h2 class="part">What you need</h2>
     <p class="part-lede">Most of it can be found second-hand.</p>
     <div class="cards four">
       <section class="section"><h3>Frame</h3><span class="who">An old bicycle</span>
@@ -931,7 +1008,9 @@
       <section class="section"><h3>Battery</h3><span class="who">12 V</span>
         <p>LiFePO&#8324; with built-in protection is a good choice.</p></section>
     </div>
-    <h2 class="part" id="human-life">How long it lasts</h2>
+    </div>
+    <div class="subpanel" id="human-life" role="tabpanel">
+    <h2 class="part">How long it lasts</h2>
     <p class="part-lede">With oil and new parts, a lifetime.</p>
     <div class="scroll"><table><thead><tr><th>Part</th><th>Typical life</th><th>What to know</th></tr></thead><tbody>
       <tr><td>Bicycle frame</td><td>Decades</td><td>Keep it dry</td></tr>
@@ -940,9 +1019,13 @@
       <tr><td>Hand-crank gadgets</td><td>Varies widely</td><td>The small battery inside usually fails first</td></tr>
       <tr><td>You</td><td>A long time</td><td>Use is maintenance</td></tr>
     </tbody></table></div>
-    <h2 class="part" id="human-recycling">What happens at the end</h2>
+    </div>
+    <div class="subpanel" id="human-recycling" role="tabpanel">
+    <h2 class="part">What happens at the end</h2>
     <p class="part-lede">Steel, aluminium and copper all recycle well. Better still, the parts become someone else&rsquo;s bicycle. Take batteries to a collection point.</p>
-    <h2 class="part" id="human-yard">At home</h2>
+    </div>
+    <div class="subpanel" id="human-yard" role="tabpanel">
+    <h2 class="part">At home</h2>
     <p class="part-lede">Use muscle for the work itself, and keep the generator for learning and emergencies.</p>
     <div class="cards">
       <section class="section"><h3>Ride</h3><span class="who">The best use</span>
@@ -967,12 +1050,14 @@
     </form>
     <div class="together"><h3>Safety</h3>
       <p>Guard chains, belts and flywheels from fingers, hair and clothing. Fuse the battery. Build up slowly, and ask a doctor first if you have a heart condition.</p></div>
+    </div>
     </section>
     <section class="panel" id="hydrogen" role="tabpanel" hidden>
     <h2 class="part" id="hydrogen-big">The big picture</h2>
     <p class="part-lede">A fuel cell joins hydrogen with oxygen and gives electricity, heat and water. But there are few wells of hydrogen. It usually has to be made, so treat it as a way to store energy.</p>
-    <ul class="jump"><li><a href="#hydrogen-science">The science</a></li><li><a href="#hydrogen-system">How it works</a></li><li><a href="#hydrogen-materials">Materials</a></li><li><a href="#hydrogen-life">Lifespan</a></li><li><a href="#hydrogen-recycling">Recycling</a></li><li><a href="#hydrogen-yard">At home</a></li></ul>
-    <h2 class="part" id="hydrogen-science">The science</h2>
+    <div class="subtabs" role="tablist" aria-label="hydrogen sections"><button type="button" role="tab" data-sub="hydrogen-science" aria-controls="hydrogen-science">The science</button><button type="button" role="tab" data-sub="hydrogen-system" aria-controls="hydrogen-system">How it works</button><button type="button" role="tab" data-sub="hydrogen-materials" aria-controls="hydrogen-materials">Materials</button><button type="button" role="tab" data-sub="hydrogen-life" aria-controls="hydrogen-life">Lifespan</button><button type="button" role="tab" data-sub="hydrogen-recycling" aria-controls="hydrogen-recycling">Recycling</button><button type="button" role="tab" data-sub="hydrogen-yard" aria-controls="hydrogen-yard">At home</button></div>
+    <div class="subpanel" id="hydrogen-science" role="tabpanel">
+    <h2 class="part">The science</h2>
     <p class="part-lede">It is a controlled meeting. Hydrogen&rsquo;s electrons must go round through your circuit to reach the oxygen.</p>
     <figure class="cell">
       <svg viewBox="8 8 624 304" role="img" aria-label="Hydrogen enters at the left. Its protons cross the membrane while its electrons travel through a lamp. They meet oxygen at the right and form water.">
@@ -1006,7 +1091,9 @@
     </div>
     <div class="together"><h3>What it means for you</h3>
       <p>A lithium battery gives back around 85 to 90%. Use a battery for days. Hydrogen makes most sense for seasons, and for steel, fertiliser, ships and other things that batteries suit poorly.</p></div>
-    <h2 class="part" id="hydrogen-system">How it works</h2>
+    </div>
+    <div class="subpanel" id="hydrogen-system" role="tabpanel">
+    <h2 class="part">How it works</h2>
     <p class="part-lede">A complete system.</p>
     <div class="flow"><div class="node"><b>Solar or wind</b>The real source</div><i></i><div class="node"><b>Electrolyser</b>Splits purified water</div><i></i><div class="node"><b>Storage</b>Pressure tank or metal hydride</div><i></i><div class="node"><b>Fuel cell</b>Makes DC power and heat</div><i></i><div class="node"><b>Battery and inverter</b>Handle quick changes</div></div>
     <div class="cards">
@@ -1017,7 +1104,9 @@
       <section class="section"><h3>Green</h3><span class="who">From renewable power</span>
         <p>Low-emissions hydrogen of all kinds is still under 1% of world production.</p></section>
     </div>
-    <h2 class="part" id="hydrogen-materials">What it is made of</h2>
+    </div>
+    <div class="subpanel" id="hydrogen-materials" role="tabpanel">
+    <h2 class="part">What it is made of</h2>
     <p class="part-lede">Thin layers, stacked like pages.</p>
     <div class="scroll"><table><thead><tr><th>Part</th><th>Material</th><th>Note</th></tr></thead><tbody>
       <tr><td>Catalyst</td><td>Platinum on carbon</td><td>Scarce and costly. Mostly mined in South Africa</td></tr>
@@ -1027,7 +1116,9 @@
       <tr><td>Electrolyser</td><td>Nickel, or platinum and iridium</td><td>Iridium is rarer than platinum</td></tr>
       <tr><td>Tank</td><td>Carbon fibre or steel</td><td>Made and tested for hydrogen only</td></tr>
     </tbody></table></div>
-    <h2 class="part" id="hydrogen-life">How long it lasts</h2>
+    </div>
+    <div class="subpanel" id="hydrogen-life" role="tabpanel">
+    <h2 class="part">How long it lasts</h2>
     <p class="part-lede">Counted in running hours.</p>
     <div class="scroll"><table><thead><tr><th>Part</th><th>Typical life</th><th>What to know</th></tr></thead><tbody>
       <tr><td>Vehicle fuel cell</td><td>5,000&ndash;10,000 hours or more</td><td>Starts and stops wear it</td></tr>
@@ -1035,7 +1126,9 @@
       <tr><td>Electrolyser stack</td><td>40,000&ndash;80,000 hours</td><td>Needs very pure water</td></tr>
       <tr><td>Carbon fibre tank</td><td>15&ndash;20 years</td><td>Has an expiry date</td></tr>
     </tbody></table></div>
-    <h2 class="part" id="hydrogen-recycling">What happens at the end</h2>
+    </div>
+    <div class="subpanel" id="hydrogen-recycling" role="tabpanel">
+    <h2 class="part">What happens at the end</h2>
     <p class="part-lede">The platinum makes it worth the trouble.</p>
     <div class="cards">
       <section class="section"><h3>The easy part</h3><span class="who">Platinum, steel</span>
@@ -1045,7 +1138,9 @@
       <section class="section"><h3>The tank</h3><span class="who">Carbon fibre</span>
         <p>Hard to recycle, like turbine blades.</p></section>
     </div>
-    <h2 class="part" id="hydrogen-yard">At home</h2>
+    </div>
+    <div class="subpanel" id="hydrogen-yard" role="tabpanel">
+    <h2 class="part">At home</h2>
     <p class="part-lede">Learn with it at a small scale. For running a home, a battery is cheaper, simpler and safer today.</p>
     <div class="cards">
       <section class="section"><h3>A classroom kit</h3><span class="who">Start here</span>
@@ -1058,12 +1153,14 @@
     <div class="together"><h3>Safety</h3>
       <p>Hydrogen leaks easily, has no smell, burns with a nearly invisible flame and ignites over a wide range of mixtures with air. Do not build your own electrolyser, and never collect or store the gas at home. Use a bought kit, follow its instructions, and keep it in fresh air away from flames.</p>
       <p>Never add table salt to the water: it can make chlorine gas.</p></div>
+    </div>
     </section>
     <section class="panel" id="more" role="tabpanel" hidden>
     <h2 class="part" id="more-big">More ways</h2>
     <p class="part-lede">Some are old, some are young, and a few suit a small yard well.</p>
-    <ul class="jump"><li><a href="#more-biogas">Biogas</a></li><li><a href="#more-wood">Wood</a></li><li><a href="#more-heat">Heat engines</a></li><li><a href="#more-sea">The sea</a></li><li><a href="#more-living">Living things</a></li><li><a href="#more-claims">Free energy</a></li><li><a href="#more-choose">Choosing</a></li></ul>
-    <h2 class="part" id="more-biogas">Biogas</h2>
+    <div class="subtabs" role="tablist" aria-label="more sections"><button type="button" role="tab" data-sub="more-biogas" aria-controls="more-biogas">Biogas</button><button type="button" role="tab" data-sub="more-wood" aria-controls="more-wood">Wood</button><button type="button" role="tab" data-sub="more-heat" aria-controls="more-heat">Heat engines</button><button type="button" role="tab" data-sub="more-sea" aria-controls="more-sea">The sea</button><button type="button" role="tab" data-sub="more-living" aria-controls="more-living">Living things</button><button type="button" role="tab" data-sub="more-claims" aria-controls="more-claims">Free energy</button><button type="button" role="tab" data-sub="more-choose" aria-controls="more-choose">Choosing</button></div>
+    <div class="subpanel" id="more-biogas" role="tabpanel">
+    <h2 class="part">Biogas</h2>
     <p class="part-lede">Microbes eat food scraps and manure where there is no air, and breathe out methane. What remains is fertiliser.</p>
     <div class="flow"><div class="node"><b>Feed</b>Scraps, manure and water</div><i></i><div class="node"><b>Digester</b>Sealed and warm, ideally near 35&deg;C</div><i></i><div class="node"><b>Gas holder</b>Low pressure</div><i></i><div class="node"><b>Scrub</b>Remove hydrogen sulphide</div><i></i><div class="node"><b>Stove</b>Cooking is the best use</div></div>
     <div class="cards">
@@ -1076,7 +1173,9 @@
     </div>
     <div class="together"><h3>Safety</h3>
       <p>Biogas can explode, suffocate and poison. Keep it outdoors, away from flames, with a flame arrester and a pressure release. Never enter a digester, even an empty one.</p></div>
-    <h2 class="part" id="more-wood">Wood and wood gas</h2>
+    </div>
+    <div class="subpanel" id="more-wood" role="tabpanel">
+    <h2 class="part">Wood and wood gas</h2>
     <p class="part-lede">Burn it for heat, or heat it with little air and it gives a gas that can run an engine.</p>
     <div class="cards">
       <section class="section"><h3>Wood heat</h3><span class="who">The simple use</span>
@@ -1088,7 +1187,9 @@
     </div>
     <div class="together"><h3>Safety</h3>
       <p>Wood gas can be more than a quarter carbon monoxide. A leak can kill quickly. Outdoors only, with alarms and training.</p></div>
-    <h2 class="part" id="more-heat">Small heat engines</h2>
+    </div>
+    <div class="subpanel" id="more-heat" role="tabpanel">
+    <h2 class="part">Small heat engines</h2>
     <p class="part-lede">Electricity from a difference in temperature.</p>
     <div class="cards">
       <section class="section"><h3>Thermoelectric</h3><span class="who">No moving parts</span>
@@ -1098,7 +1199,9 @@
       <section class="section"><h3>Solar thermal</h3><span class="who">Sun as heat</span>
         <p>Mirrors make steam at large scale. At home, a solar water heater or oven is the practical version.</p></section>
     </div>
-    <h2 class="part" id="more-sea">The sea</h2>
+    </div>
+    <div class="subpanel" id="more-sea" role="tabpanel">
+    <h2 class="part">The sea</h2>
     <p class="part-lede">Great power, salt water and storms.</p>
     <div class="cards">
       <section class="section"><h3>Tides</h3><span class="who">Moon and sun</span>
@@ -1108,7 +1211,9 @@
       <section class="section"><h3>Salt and warmth</h3><span class="who">Early days</span>
         <p>Fresh water meeting salt water, or warm surface water over cold depths, can both make power.</p></section>
     </div>
-    <h2 class="part" id="more-living">Living things</h2>
+    </div>
+    <div class="subpanel" id="more-living" role="tabpanel">
+    <h2 class="part">Living things</h2>
     <p class="part-lede">Tiny power, and a good lesson.</p>
     <div class="cards">
       <section class="section"><h3>Microbial fuel cell</h3><span class="who">Mud and carbon</span>
@@ -1118,12 +1223,16 @@
       <section class="section"><h3>Algae and crops</h3><span class="who">Grown fuel</span>
         <p>Photosynthesis usually stores only a percent or two of sunlight. Panels catch about twenty.</p></section>
     </div>
-    <h2 class="part" id="more-claims">Free energy</h2>
+    </div>
+    <div class="subpanel" id="more-claims" role="tabpanel">
+    <h2 class="part">Free energy</h2>
     <p class="part-lede">You will meet devices said to make more than they take in.</p>
     <div class="together"><h3>A fair test</h3>
       <p>None has ever passed an independent test, and they would break the best-tested law in physics: energy is neither made nor destroyed. Ask where the energy comes in. Measure everything going in and out, over days. Be careful of anyone selling plans.</p>
       <p>The sun, wind and rain are as close to free energy as we know, and they come to every yard.</p></div>
-    <h2 class="part" id="more-choose">Choosing for a small yard</h2>
+    </div>
+    <div class="subpanel" id="more-choose" role="tabpanel">
+    <h2 class="part">Choosing for a small yard</h2>
     <p class="part-lede">Start at the top.</p>
     <div class="scroll"><table><thead><tr><th>Source</th><th>Small yard?</th><th>Best for</th></tr></thead><tbody>
       <tr><td>Using less</td><td>Always</td><td>Everything. Do it first</td></tr>
@@ -1137,6 +1246,7 @@
       <tr><td><a href="#fossil-yard">Fossil fuels</a></td><td>Backup only</td><td>Rare emergencies</td></tr>
       <tr><td><a href="#nuclear-yard">Nuclear</a></td><td>No</td><td>The grid</td></tr>
     </tbody></table></div>
+    </div>
     </section>
   </section>
 
