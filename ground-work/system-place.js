@@ -80,11 +80,26 @@
   const climSum = c => {
     const mm = c.rain.map((x, i) => x * DAYS[i]), yr = mm.reduce((a, b) => a + b, 0);
     // heating degree days from monthly means, by Hitchin's formula, which counts the cold days hidden in a mild month's average
-    const hdd = c.temp.reduce((t, x, i) => { const d = 15.5 - x; return t + DAYS[i] * (Math.abs(d) < 1e-6 ? 1 / .71 : d / (1 - Math.exp(-.71 * d))); }, 0);
+    // a heating season is the months whose average falls below 10 °C (50 °F): cold for long enough to need heat, not a cold night.
+    // In those months, heating degree days count how far below about 15.5 °C the home would fall, by Hitchin's formula for monthly means.
+    const cold = c.temp.map(x => x < 10);
+    const hdd = c.temp.reduce((t, x, i) => { if (!cold[i]) return t; const d = 15.5 - x; return t + DAYS[i] * (Math.abs(d) < 1e-6 ? 1 / .71 : d / (1 - Math.exp(-.71 * d))); }, 0);
+    const season = monthsText(cold);
     let dry = 0, run = 0; for (let i = 0; i < 24; i++) { run = mm[i % 12] < 30 ? run + 1 : 0; dry = Math.max(dry, Math.min(run, 12)); }
     const avg = a => a.reduce((x, y) => x + y, 0) / 12;
-    return {mm, yr, hdd, dry, sunAvg: avg(c.sun), sunMin: Math.min(...c.sun), wind: avg(c.wind), tMin: Math.min(...c.temp), tMax: Math.max(...c.temp)};
+    return {mm, yr, hdd, season, nCold: cold.filter(Boolean).length, dry, sunAvg: avg(c.sun), sunMin: Math.min(...c.sun), wind: avg(c.wind), tMin: Math.min(...c.temp), tMax: Math.max(...c.temp)};
   };
+  // the cold months as a span: "Dec–Feb", wrapping round the year end, or a list if they are broken
+  function monthsText(on) {
+    if (!on.some(Boolean)) return '';
+    if (on.every(Boolean)) return 'all year';
+    const start = on.findIndex((x, i) => x && !on[(i + 11) % 12]), runs = [];
+    for (let k = 0, i = start; k < 12; k++, i = (i + 1) % 12) {
+      if (on[i] && !on[(i + 11) % 12]) runs.push([i, i]); else if (on[i]) runs[runs.length - 1][1] = i;
+    }
+    return runs.map(([a, b]) => a === b ? MON[a] : MON[a] + '–' + MON[b]).join(', ');
+  }
+  const F = c => Math.round(c * 9 / 5 + 32);
   function fill() {                                          // a new place overwrites the climate numbers; they stay editable
     const c = climSum(st.clim);
     $('en-sunavg').value = c.sunAvg.toFixed(1); $('sd-sun').value = c.sunMin.toFixed(1); $('en-wind').value = c.wind.toFixed(1);
@@ -219,9 +234,10 @@
     const rooms = P * num('sh-room', 10), floor = rooms + num('sh-kit', 12) + num('sh-live', 16) + num('sh-bath', 8);
     const foot = floor / num('sy-floors', 1), roof = foot * 1.15;
     $('sy-house').innerHTML = `<b>${sq(floor)}</b>${P} rooms of ${sq(num('sh-room', 10))}, a ${sq(num('sh-kit', 12))} kitchen, ${sq(num('sh-live', 16))} shared and ${sq(num('sh-bath', 8))} of bathroom and the rest; a ${sq(foot)} footprint with about ${sq(roof)} of roof`;
-    const hdd = num('sh-hdd', 2500), U = num('sy-ins', .9), heat = floor * U * hdd * 24 / 1000;
-    $('sh-heat').innerHTML = hdd < 100 ? `<b>Almost no heating</b>Your winters stay warm. Here the shell&rsquo;s work is to keep heat out: shade, airflow, light colours and thick walls.`
-      : `<b>${r(heat)} kWh of heat a year</b>about ${r(heat / floor)} kWh for each m² (${r1(heat / floor / 10.764)} for each ft²), in a winter of ${r(hdd)} degree days`;
+    const hdd = num('sh-hdd', 2500), U = num('sy-ins', .9), heat = floor * U * hdd * 24 / 1000, c = st.clim && climSum(st.clim);
+    const when = c && c.season ? ` Your heating season: ${c.season}, ${c.nCold} month${c.nCold === 1 ? '' : 's'} averaging below 10 °C (50 °F).` : '';
+    $('sh-heat').innerHTML = hdd < 100 ? `<b>No heating needed</b>${c ? `No month at ${esc(st.place.label)} averages below 10 °C (50 °F); the coldest is about ${r(c.tMin)} °C (${F(c.tMin)} °F). ` : ''}Here the shell&rsquo;s work is to keep heat out: shade, airflow, light colours and thick walls.`
+      : `<b>${r(heat)} kWh of heat a year</b>about ${r(heat / floor)} kWh for each m² (${r1(heat / floor / 10.764)} for each ft²), in a winter of ${r(hdd)} degree days.${when}`;
     [...$('sh-ins').children].forEach(b => { const q = floor * +b.dataset.m * hdd * 24 / 1000;
       b.querySelector('.est').textContent = hdd < 100 ? 'No heating needed' : `${r(q)} kWh a year · ${r1(q / 3000)} t of wood`; });
     // fuels: energy in each unit, how much of it reaches the room, CO2 each, the unit
@@ -293,7 +309,7 @@
     const c = st.clim && climSum(st.clim);
     $('pl-sum').innerHTML = !st.place ? 'Choose a place to fill in its sun, wind, rain and winter cold.'
       : !c ? `${esc(st.place.label)}: no climate yet.`
-      : `<b>${esc(st.place.label)}</b>Sun ${r1(c.sunAvg)} hours a day (${r1(c.sunMin)} in the darkest month) · wind ${r1(c.wind)} m/s at 10 m · rain ${r(c.yr)} mm a year · ${c.hdd < 100 ? 'no heating season' : r(Math.round(c.hdd / 50) * 50) + ' heating degree days'} · ${r(c.tMin)} to ${r(c.tMax)} °C, month by month`;
+      : `<b>${esc(st.place.label)}</b>Sun ${r1(c.sunAvg)} hours a day (${r1(c.sunMin)} in the darkest month) · wind ${r1(c.wind)} m/s at 10 m · rain ${r(c.yr)} mm a year · ${c.hdd < 100 ? 'no heating season' : 'heating ' + c.season + ', ' + r(Math.round(c.hdd / 50) * 50) + ' degree days'} · ${r(c.tMin)} to ${r(c.tMax)} °C (${F(c.tMin)} to ${F(c.tMax)} °F), month by month`;
     const h = home(), e = energy(), l = land(h);
 
     // one page
