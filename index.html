@@ -351,6 +351,46 @@
     background:var(--c);box-shadow:0 0 0 4px rgba(10,10,11,.85),0 0 22px var(--c);pointer-events:auto;
     transition:transform .25s,box-shadow .25s}
   .orb-gold{--c:var(--gold)}.orb-sage{--c:var(--sage)}.orb-indigo{--c:var(--indigo)}
+  /* each doorway trembles when its ring takes the energy, on the rings' own 9s clock:
+     gold as the fire strikes the self ring, green as the quake reaches home, indigo as the gusts reach the world */
+  .orb{animation:9s ease-in-out infinite}
+  .orb-gold{animation-name:orb-self}.orb-sage{animation-name:orb-home}.orb-indigo{animation-name:orb-world}
+  @keyframes orb-self{
+    0%,18.02%,23.50%,100%{translate:0 0;filter:brightness(1)}
+    18.57%{translate:1.8px -1.1px;filter:brightness(1.35)}
+    19.12%{translate:-1.6px 1.0px;filter:brightness(1.31)}
+    19.66%{translate:1.4px -0.8px;filter:brightness(1.27)}
+    20.21%{translate:-1.2px 0.7px;filter:brightness(1.23)}
+    20.76%{translate:1.0px -0.6px;filter:brightness(1.19)}
+    21.31%{translate:-0.8px 0.5px;filter:brightness(1.16)}
+    21.86%{translate:0.6px -0.4px;filter:brightness(1.12)}
+    22.40%{translate:-0.4px 0.2px;filter:brightness(1.08)}
+    22.95%{translate:0.2px -0.1px;filter:brightness(1.04)}
+  }
+  @keyframes orb-home{
+    0%,31.23%,35.73%,100%{translate:0 0;filter:brightness(1)}
+    31.68%{translate:1.8px -1.1px;filter:brightness(1.35)}
+    32.13%{translate:-1.6px 1.0px;filter:brightness(1.31)}
+    32.58%{translate:1.4px -0.8px;filter:brightness(1.27)}
+    33.03%{translate:-1.2px 0.7px;filter:brightness(1.23)}
+    33.48%{translate:1.0px -0.6px;filter:brightness(1.19)}
+    33.93%{translate:-0.8px 0.5px;filter:brightness(1.16)}
+    34.38%{translate:0.6px -0.4px;filter:brightness(1.12)}
+    34.83%{translate:-0.4px 0.2px;filter:brightness(1.08)}
+    35.28%{translate:0.2px -0.1px;filter:brightness(1.04)}
+  }
+  @keyframes orb-world{
+    0%,44.45%,48.90%,100%{translate:0 0;filter:brightness(1)}
+    44.90%{translate:1.8px -1.1px;filter:brightness(1.35)}
+    45.34%{translate:-1.6px 1.0px;filter:brightness(1.31)}
+    45.79%{translate:1.4px -0.8px;filter:brightness(1.27)}
+    46.23%{translate:-1.2px 0.7px;filter:brightness(1.23)}
+    46.67%{translate:1.0px -0.6px;filter:brightness(1.19)}
+    47.12%{translate:-0.8px 0.5px;filter:brightness(1.16)}
+    47.56%{translate:0.6px -0.4px;filter:brightness(1.12)}
+    48.01%{translate:-0.4px 0.2px;filter:brightness(1.08)}
+    48.45%{translate:0.2px -0.1px;filter:brightness(1.04)}
+  }
   .orb:hover,.orb:focus-visible{transform:translate(-50%,-50%) scale(1.18);box-shadow:0 0 0 4px rgba(10,10,11,.85),0 0 34px var(--c);outline:none}
   .orb span{position:absolute;top:calc(100% + 10px);left:50%;transform:translateX(-50%);white-space:nowrap;
     font-family:var(--serif,Georgia,serif);font-size:.95rem;color:var(--c);opacity:0;transition:opacity .25s;pointer-events:none;
@@ -547,6 +587,7 @@
   @media(prefers-reduced-motion:reduce){
     .hero-art .rise,.sun-core,.ray,.ray-home path,.wisp,.fg,.quake,.q-crack,.wave,.shell,.ring,
     .bead,.droplet{animation:none;opacity:0}
+    .orb{animation:none}
     .droplet,.glint{display:none}
     .c-body{opacity:1}
     .float,.facets{animation:none}
