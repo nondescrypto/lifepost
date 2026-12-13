@@ -20,7 +20,7 @@
   <div class="fw-tabs fw-line fw-below" aria-label="AI">
     <button type="button" class="fw-side" data-extra="sources" aria-pressed="false">Sources</button>
     <div class="fw-mid" role="tablist" aria-label="AI">
-      <button type="button" role="tab" data-fw="basics" aria-controls="basics">Basics</button>
+      <button type="button" role="tab" data-fw="basics" aria-controls="basics">History</button>
       <button type="button" role="tab" data-fw="how-it-works" aria-controls="how-it-works">How It Works</button>
       <button type="button" role="tab" data-fw="living-with-it" aria-controls="living-with-it">Living With It</button>
       <button type="button" role="tab" data-fw="vision" aria-controls="vision">Vision</button>
@@ -29,21 +29,259 @@
   </div>
 
   <section class="fw" id="basics" role="tabpanel">
-    <h2 class="part" id="basics-big">The big picture</h2>
-    <p class="part-lede">Ordinary software follows rules a person wrote. Machine learning is different: show it millions of examples, and it finds the rules itself.</p>
-    <div class="subtabs" role="tablist" aria-label="Sections"><button type="button" role="tab" data-sub="basics-kinds" aria-controls="basics-kinds">Two ways to program</button><button type="button" role="tab" data-sub="basics-history" aria-controls="basics-history">A short history</button></div>
+    <h2 class="part" id="basics-big">History</h2>
+    <p class="part-lede">How we went from rewiring machines by hand to asking them questions in plain words, and what the people who built them thought would happen.</p>
+    <div class="subtabs" role="tablist" aria-label="Sections"><button type="button" role="tab" data-sub="basics-kinds" aria-controls="basics-kinds">Evolution of programs</button><button type="button" role="tab" data-sub="basics-history" aria-controls="basics-history">A short history</button></div>
     <div class="subpanel" id="basics-kinds" role="tabpanel">
-    <h2 class="part">Two ways to program</h2>
-    <div class="cards">
-      <section class="section"><h3>Write the rules</h3><span class="who">Classic software</span>
-        <p>&ldquo;If the email contains these words, it is spam.&rdquo; Clear, checkable, and brittle when the world changes.</p></section>
-      <section class="section"><h3>Learn the rules</h3><span class="who">Machine learning</span>
-        <p>Show it a million emails marked spam or not. It tunes itself until its guesses match. Flexible, powerful, and hard to see inside.</p></section>
+    <h2 class="part">Evolution of programs</h2>
+    <p class="part-lede">A program is how we tell a machine what to do. In eighty years we have gone from plugging in cables to asking in plain words, and each step handed more of the work, and more of the understanding, to the machine.</p>
+    <figure class="cell">
+      <svg viewBox="0 0 640 280" role="img" aria-label="Six rising steps: wire the machine in the 1940s, store the program in 1945, write the rules by hand from the 1950s to 80s, learn the rules from labelled examples in the 1990s, learn the features from raw data from 2012, and ask in plain words in the 2020s">
+        <rect class="ai-step" x="24" y="210" width="96" height="40" rx="3"/>
+        <text x="72.0" y="202" text-anchor="middle" class="loop-acc dim">1940s</text>
+        <text x="72.0" y="234" text-anchor="middle">Wire</text>
+        <text x="72.0" y="270" text-anchor="middle" class="dim">rewire it</text>
+        <rect class="ai-step" x="124" y="180" width="96" height="70" rx="3"/>
+        <text x="172.0" y="172" text-anchor="middle" class="loop-acc dim">1945</text>
+        <text x="172.0" y="204" text-anchor="middle">Store</text>
+        <text x="172.0" y="270" text-anchor="middle" class="dim">steps in memory</text>
+        <rect class="ai-step" x="224" y="150" width="96" height="100" rx="3"/>
+        <text x="272.0" y="142" text-anchor="middle" class="loop-acc dim">1950s–80s</text>
+        <text x="272.0" y="174" text-anchor="middle">Write rules</text>
+        <text x="272.0" y="270" text-anchor="middle" class="dim">rules by hand</text>
+        <rect class="ai-step" x="324" y="120" width="96" height="130" rx="3"/>
+        <text x="372.0" y="112" text-anchor="middle" class="loop-acc dim">1990s</text>
+        <text x="372.0" y="144" text-anchor="middle">Learn rules</text>
+        <text x="372.0" y="270" text-anchor="middle" class="dim">label examples</text>
+        <rect class="ai-step" x="424" y="90" width="96" height="160" rx="3"/>
+        <text x="472.0" y="82" text-anchor="middle" class="loop-acc dim">2012</text>
+        <text x="472.0" y="114" text-anchor="middle">Learn features</text>
+        <text x="472.0" y="270" text-anchor="middle" class="dim">give raw data</text>
+        <rect class="ai-step" x="524" y="60" width="96" height="190" rx="3"/>
+        <text x="572.0" y="52" text-anchor="middle" class="loop-acc dim">2020s</text>
+        <text x="572.0" y="84" text-anchor="middle">Ask</text>
+        <text x="572.0" y="270" text-anchor="middle" class="dim">say what you want</text>
+        <line class="arr" x1="40" y1="28" x2="596.0" y2="28.0"/><polygon class="loop-ah" points="600,28 593.7,31.0 593.7,25.0"/>
+        <text x="40" y="16" text-anchor="start" class="dim">the machine does more of the work; people say less, and see less of how</text>
+      </svg>
+      <figcaption>Six steps, each built on the one before. None has gone away: all six are still in use.</figcaption>
+    </figure>
+    <div class="cards four">
+      <section class="section"><h3>Wire it</h3><span class="who">1940s</span>
+        <p>Early machines such as ENIAC (1945) were programmed by setting switches and plugging cables. A new task could take days of rewiring.</p></section>
+      <section class="section"><h3>Store it</h3><span class="who">1945</span>
+        <p>John von Neumann&rsquo;s report on the EDVAC described keeping the program in memory beside the data, so a new program is just new data. Nearly every computer since works this way. See <a href="compute.html#software">Compute</a>.</p></section>
+      <section class="section"><h3>Write the rules</h3><span class="who">1950s to 80s</span>
+        <p>Languages such as FORTRAN (1957) let people write steps in something close to maths and English. The first AI wrote knowledge as rules too: the expert systems of the 1980s held thousands of if-then rules taken from specialists.</p></section>
+      <section class="section"><h3>Learn the rules</h3><span class="who">1990s</span>
+        <p>Instead of rules, give examples with the right answers. Statistical methods find the pattern. Spam filters learned from emails people had marked as spam.</p></section>
+      <section class="section"><h3>Learn the features</h3><span class="who">2012 on</span>
+        <p>Earlier learning needed people to choose what to measure. Deep networks take raw pixels, sound or text and work out what matters themselves, given enough data and chips. See <a href="#learning">Learning</a>.</p></section>
+      <section class="section"><h3>Ask it</h3><span class="who">2020s</span>
+        <p>A model trained on much of the written web can do many tasks with no new training. You describe what you want in words. The program is the request; the rules are hidden in billions of weights.</p></section>
     </div>
+    <h3 class="sub" id="basics-two" style="margin-top:36px">The two ways today</h3>
+    <p class="part-lede">Underneath, programs are still either written or learned. Asking a model is the newest form of learning.</p>
+    <div class="scroll"><table><thead><tr><th></th><th>Writing the rules</th><th>Learning from examples</th><th>Asking a model</th></tr></thead><tbody>
+      <tr><td>You give it</td><td>Rules, step by step</td><td>Examples with answers</td><td>A request in words</td></tr>
+      <tr><td>Who knows why</td><td>The programmer</td><td>No one, fully</td><td>No one, fully</td></tr>
+      <tr><td>Strengths</td><td>Clear, checkable, cheap to run</td><td>Copes with messy, real cases</td><td>One model, many tasks</td></tr>
+      <tr><td>Weaknesses</td><td>Brittle when the world changes</td><td>Needs data, and copies its biases</td><td>Can be confidently wrong; costly to build</td></tr>
+      <tr><td>A spam filter</td><td>&ldquo;If it says <i>free money</i>, block it&rdquo;</td><td>Trained on millions of marked emails</td><td>&ldquo;Is this email a scam? Why?&rdquo;</td></tr>
+      <tr><td>Used for</td><td>Banking, tax, safety systems</td><td>Search, feeds, photos, speech</td><td>Writing, coding, chat, search</td></tr>
+    </tbody></table></div>
+    <div class="together"><h3>Most systems mix them</h3>
+      <p>A bank may use a learned model to flag a strange payment, and written rules to decide what happens next. Rules are kept where we need to check every step; learning where the world is too messy to write down.</p></div>
     </div>
     <div class="subpanel" id="basics-history" role="tabpanel">
     <h2 class="part">A short history</h2>
-    <div class="flow"><div class="node"><b>1958</b>The perceptron: a single learning &ldquo;neuron&rdquo; in hardware</div><i></i><div class="node"><b>1986</b>Backpropagation shows how to train many layers</div><i></i><div class="node"><b>2012</b>Deep networks on graphics chips leap ahead at recognising images</div><i></i><div class="node"><b>2017</b>The transformer: a design that reads whole passages at once</div><i></i><div class="node"><b>2022 on</b>Chatbots built on large language models reach hundreds of millions of people</div></div>
+    <p class="part-lede">From a poet&rsquo;s daughter imagining a machine that could compose music, to systems that write. And through it all, an argument about what such machines are, and what they will become.</p>
+    <figure class="cell">
+      <svg viewBox="0 0 640 256" role="img" aria-label="A line of hope and money for AI from 1940 to today. It rises after the 1956 Dartmouth meeting, falls into a first winter from about 1974 to 1980, rises with expert systems in the mid-1980s, falls into a second winter around 1987 to 1993, then climbs with Deep Blue, deep learning from 2012 and chatbots from 2022. Illustrative">
+        <rect class="ai-winter" x="271.4" y="24" width="39.1" height="196"/>
+        <text x="290.9" y="40" text-anchor="middle" class="dim">first winter</text>
+        <rect class="ai-winter" x="356.0" y="24" width="39.1" height="196"/>
+        <text x="375.6" y="40" text-anchor="middle" class="dim">second winter</text>
+        <path class="ai-curve" d="M50.0,200 L115.1,190 L154.2,140 L212.8,80 L258.4,110 L284.4,175 L310.5,150 L343.0,85 L369.1,170 L395.1,165 L421.2,140 L479.8,140 L518.8,100 L544.9,70 L570.9,55 L590.5,30 L610.0,28"/>
+        <line x1="50" y1="220" x2="610" y2="220"/>
+        <line x1="50.0" y1="220" x2="50.0" y2="226"/>
+        <text x="50.0" y="242" text-anchor="middle" class="dim">1940</text>
+        <line x1="180.2" y1="220" x2="180.2" y2="226"/>
+        <text x="180.2" y="242" text-anchor="middle" class="dim">1960</text>
+        <line x1="310.5" y1="220" x2="310.5" y2="226"/>
+        <text x="310.5" y="242" text-anchor="middle" class="dim">1980</text>
+        <line x1="440.7" y1="220" x2="440.7" y2="226"/>
+        <text x="440.7" y="242" text-anchor="middle" class="dim">2000</text>
+        <line x1="570.9" y1="220" x2="570.9" y2="226"/>
+        <text x="570.9" y="242" text-anchor="middle" class="dim">2020</text>
+        <circle class="node" cx="154.2" cy="140" r="4"/>
+        <text x="154.2" y="160" text-anchor="middle" class="dim">Dartmouth</text>
+        <circle class="node" cx="212.8" cy="80" r="4"/>
+        <text x="212.8" y="68" text-anchor="middle" class="dim">“within twenty years”</text>
+        <circle class="node" cx="343.0" cy="85" r="4"/>
+        <text x="343.0" y="73" text-anchor="middle" class="dim">expert systems</text>
+        <circle class="node" cx="421.2" cy="140" r="4"/>
+        <text x="421.2" y="128" text-anchor="middle" class="dim">Deep Blue</text>
+        <circle class="node" cx="518.8" cy="100" r="4"/>
+        <text x="518.8" y="120" text-anchor="middle" class="dim">deep learning</text>
+        <circle class="node" cx="584.0" cy="36" r="4"/>
+        <text x="584.0" y="24" text-anchor="middle" class="dim">chatbots</text>
+        <text x="22" y="122" text-anchor="middle" class="dim" transform="rotate(-90 22 122)">hope and money</text>
+      </svg>
+      <figcaption>Illustrative. AI has risen and fallen twice on promises it could not yet keep. The winters came when hope ran ahead of results.</figcaption>
+    </figure>
+    <div class="subtabs inner" role="tablist" aria-label="Eras"><button type="button" role="tab" data-sub="hist-dreams" aria-controls="hist-dreams">Dreams, to 1950</button><button type="button" role="tab" data-sub="hist-birth" aria-controls="hist-birth">The birth, 1950s and 60s</button><button type="button" role="tab" data-sub="hist-winters" aria-controls="hist-winters">Winters and rules, 1970s to 90s</button><button type="button" role="tab" data-sub="hist-deep" aria-controls="hist-deep">Deep learning, 2000s and 10s</button><button type="button" role="tab" data-sub="hist-now" aria-controls="hist-now">The race, 2020s</button><button type="button" role="tab" data-sub="hist-future" aria-controls="hist-future">What they thought would come</button></div>
+    <div class="subpanel" id="hist-dreams" role="tabpanel">
+    <h2 class="part">Dreams, to 1950</h2>
+    <div class="cards four">
+      <section class="section"><h3>Ada Lovelace</h3><span class="who">1843 &middot; the first program</span>
+        <p>Writing on Charles Babbage&rsquo;s Analytical Engine, she published what is often called the first program, and saw it could work on any symbols, even music. But she drew a line: &ldquo;The Analytical Engine has no pretensions whatever to originate any thing. It can do whatever we know how to order it to perform.&rdquo;</p></section>
+      <section class="section"><h3>Alan Turing</h3><span class="who">1936 and 1950 &middot; can machines think?</span>
+        <p>In 1936 he described a universal machine that could carry out any procedure. In 1950 he asked &ldquo;Can machines think?&rdquo; and proposed a test: can it pass for a person in conversation? He suggested building a &ldquo;child machine&rdquo; and teaching it, and answered Lovelace: machines might surprise us.</p></section>
+      <section class="section"><h3>Warren McCulloch and Walter Pitts</h3><span class="who">1943 &middot; the model neuron</span>
+        <p>Showed that simple on-off units, wired like neurons, could compute logic. The seed of every neural network since.</p></section>
+      <section class="section"><h3>John von Neumann</h3><span class="who">1945 to 1958 &middot; the stored program</span>
+        <p>Laid out the design of the modern computer, studied machines that could copy themselves, and compared computers with brains in <i>The Computer and the Brain</i>. His friend Stanislaw Ulam recalled him speaking of &ldquo;ever accelerating progress of technology&rdquo; approaching &ldquo;some essential singularity&rdquo;, beyond which human affairs &ldquo;could not continue&rdquo;: the first use of the idea.</p></section>
+      <section class="section"><h3>Norbert Wiener</h3><span class="who">1948 &middot; cybernetics</span>
+        <p>Founded the study of feedback and control in animals and machines. In 1960 he warned: &ldquo;we had better be quite sure that the purpose put into the machine is the purpose which we really desire.&rdquo;</p></section>
+      <section class="section"><h3>Claude Shannon</h3><span class="who">1948 to 1950 &middot; information</span>
+        <p>Founded information theory, the maths of signals and bits, and in 1950 described how a computer might be programmed to play chess.</p></section>
+    </div>
+    </div>
+    <div class="subpanel" id="hist-birth" role="tabpanel">
+    <h2 class="part">The birth, 1950s and 60s</h2>
+    <div class="cards four">
+      <section class="section"><h3>The Dartmouth workshop</h3><span class="who">1956 &middot; a field is named</span>
+        <p>John McCarthy coined &ldquo;artificial intelligence&rdquo; for a summer meeting with Marvin Minsky, Claude Shannon and Nathaniel Rochester. Their proposal claimed &ldquo;every aspect of learning or any other feature of intelligence can in principle be so precisely described that a machine can be made to simulate it.&rdquo;</p></section>
+      <section class="section"><h3>Allen Newell and Herbert Simon</h3><span class="who">1956 &middot; reasoning by rules</span>
+        <p>Their Logic Theorist proved theorems from <i>Principia Mathematica</i>. Simon predicted in 1965 that &ldquo;machines will be capable, within twenty years, of doing any work a man can do.&rdquo;</p></section>
+      <section class="section"><h3>Frank Rosenblatt</h3><span class="who">1958 &middot; the perceptron</span>
+        <p>A machine that learned to sort simple images by adjusting its own weights. The press reported the Navy expected it to &ldquo;walk, talk, see, write, reproduce itself and be conscious of its existence.&rdquo;</p></section>
+      <section class="section"><h3>I. J. Good</h3><span class="who">1965 &middot; the intelligence explosion</span>
+        <p>A codebreaker with Turing, he reasoned that a machine better than us at designing machines would design better ones still: &ldquo;the first ultraintelligent machine is the last invention that man need ever make, provided that the machine is docile enough to tell us how to keep it under control.&rdquo;</p></section>
+      <section class="section"><h3>Joseph Weizenbaum</h3><span class="who">1966 &middot; ELIZA</span>
+        <p>Wrote a simple program that mimicked a therapist by turning statements into questions. People confided in it as if it understood. Alarmed, he argued in <i>Computer Power and Human Reason</i> (1976) that some choices should never be handed to machines.</p></section>
+      <section class="section"><h3>Marvin Minsky and Seymour Papert</h3><span class="who">1969 &middot; the limits</span>
+        <p>Their book <i>Perceptrons</i> proved what single-layer networks could not learn. Interest and money for neural networks faded for more than a decade.</p></section>
+    </div>
+    </div>
+    <div class="subpanel" id="hist-winters" role="tabpanel">
+    <h2 class="part">Winters and rules, 1970s to 90s</h2>
+    <div class="cards four">
+      <section class="section"><h3>The first winter</h3><span class="who">1973 &middot; promises unkept</span>
+        <p>In Britain the Lighthill report found AI had fallen far short of its promises, and funding was cut there and in the United States.</p></section>
+      <section class="section"><h3>Hubert Dreyfus</h3><span class="who">1972 &middot; what computers can&rsquo;t do</span>
+        <p>A philosopher who argued that much of what we know is know-how, body and context, which cannot be written down as rules. Derided at the time; much of it proved right about rule-based AI.</p></section>
+      <section class="section"><h3>John Searle</h3><span class="who">1980 &middot; the Chinese room</span>
+        <p>A person following rules to answer notes in Chinese, without knowing Chinese, would pass for a speaker. Following rules for symbols, he argued, is not understanding.</p></section>
+      <section class="section"><h3>Expert systems</h3><span class="who">1980s &middot; boom and bust</span>
+        <p>Rule-based systems such as XCON, which configured computer orders for DEC, made money and drew investment. They proved costly to keep up to date, and the market collapsed in the late 1980s: the second winter.</p></section>
+      <section class="section"><h3>Rumelhart, Hinton and Williams</h3><span class="who">1986 &middot; backpropagation</span>
+        <p>Showed how to train networks with many layers by passing the error backwards. See <a href="#learning-back">Backpropagation</a>.</p></section>
+      <section class="section"><h3>Yann LeCun</h3><span class="who">1989 &middot; reading handwriting</span>
+        <p>A convolutional network read handwritten postcodes; its descendants read cheques for banks.</p></section>
+      <section class="section"><h3>Vernor Vinge</h3><span class="who">1993 &middot; the singularity</span>
+        <p>A mathematician and novelist: &ldquo;Within thirty years, we will have the technological means to create superhuman intelligence. Shortly after, the human era will be ended.&rdquo;</p></section>
+      <section class="section"><h3>Deep Blue</h3><span class="who">1997 &middot; chess</span>
+        <p>IBM&rsquo;s machine beat the world champion Garry Kasparov, by searching millions of positions a second rather than learning.</p></section>
+    </div>
+    </div>
+    <div class="subpanel" id="hist-deep" role="tabpanel">
+    <h2 class="part">Deep learning, 2000s and 10s</h2>
+    <div class="cards four">
+      <section class="section"><h3>Ray Kurzweil</h3><span class="who">2005 &middot; the singularity is near</span>
+        <p>Predicted machines would pass human intelligence and that we would merge with them, around 2045: the hopeful version of Vinge&rsquo;s idea.</p></section>
+      <section class="section"><h3>Fei-Fei Li</h3><span class="who">2009 &middot; ImageNet</span>
+        <p>Gathered millions of labelled images into one set and a yearly contest. It showed that data, not only clever methods, drives progress.</p></section>
+      <section class="section"><h3>AlexNet</h3><span class="who">2012 &middot; deep learning arrives</span>
+        <p>Alex Krizhevsky, Ilya Sutskever and Geoffrey Hinton trained a deep network on graphics chips and cut the error in the ImageNet contest sharply. The field turned almost overnight.</p></section>
+      <section class="section"><h3>Nick Bostrom</h3><span class="who">2014 &middot; superintelligence</span>
+        <p>A philosopher who argued that intelligence and goals are separate: a very capable system could pursue an aim harmless-sounding to us, his example was making paperclips, and turn everything to it. In <i>Superintelligence</i> he called control of such a system the essential task of the century.</p></section>
+      <section class="section"><h3>AlphaGo</h3><span class="who">2016 &middot; Go</span>
+        <p>DeepMind&rsquo;s system beat Lee Sedol at Go, a game long thought too subtle for machines, with moves experts called creative.</p></section>
+      <section class="section"><h3>The transformer</h3><span class="who">2017 &middot; attention</span>
+        <p>Google researchers published &ldquo;Attention Is All You Need&rdquo;: a design that reads whole passages at once. Nearly every large language model is built on it. See <a href="#llm">Language Models</a>.</p></section>
+      <section class="section"><h3>Hinton, Bengio and LeCun</h3><span class="who">2018 &middot; the Turing Award</span>
+        <p>Computing&rsquo;s highest prize, for deep learning: three who kept at neural networks through the winters.</p></section>
+      <section class="section"><h3>Stuart Russell</h3><span class="who">2019 &middot; human compatible</span>
+        <p>Co-author of the standard AI textbook. He argues machines should be built uncertain about what we want, so they defer to us and accept being switched off.</p></section>
+    </div>
+    </div>
+    <div class="subpanel" id="hist-now" role="tabpanel">
+    <h2 class="part">The race, 2020s</h2>
+    <div class="cards four">
+      <section class="section"><h3>Chatbots</h3><span class="who">2022 on</span>
+        <p>ChatGPT, built on large language models, reached a hundred million people within months. Rivals followed from many companies and countries.</p></section>
+      <section class="section"><h3>Emily Bender, Timnit Gebru and others</h3><span class="who">2021 &middot; stochastic parrots</span>
+        <p>Warned that huge language models repeat the biases of their data, cost much energy, and produce fluent text that people mistake for understanding. Harms now, not in the future.</p></section>
+      <section class="section"><h3>Geoffrey Hinton</h3><span class="who">2023 and 2024</span>
+        <p>Left Google in 2023 to speak freely about the risks of the systems he helped make possible. Shared the 2024 Nobel prize in physics with John Hopfield for the foundations of neural networks.</p></section>
+      <section class="section"><h3>Eliezer Yudkowsky</h3><span class="who">2023 &middot; shut it down</span>
+        <p>A long-time writer on AI risk. In <i>Time</i> he called for an indefinite worldwide halt to training larger systems, arguing that we do not know how to control them.</p></section>
+      <section class="section"><h3>The extinction statement</h3><span class="who">2023</span>
+        <p>Hundreds of researchers and company heads signed one sentence: &ldquo;Mitigating the risk of extinction from AI should be a global priority alongside other societal-scale risks such as pandemics and nuclear war.&rdquo;</p></section>
+      <section class="section"><h3>Yann LeCun</h3><span class="who">The other side</span>
+        <p>Argues today&rsquo;s systems are far from human intelligence, that fears of takeover are overblown, and that open models spread the benefits and the checks.</p></section>
+    </div>
+    </div>
+    <div class="subpanel" id="hist-future" role="tabpanel">
+    <h2 class="part">What they thought would come</h2>
+    <figure class="cell">
+      <svg viewBox="0 0 640 296" role="img" aria-label="A rough map of thinkers. Across: how far they think AI will go, from a limited tool to beyond us. Up: how worried they are. Lovelace, Dreyfus and Searle sit low and to the left; Bender and Gebru to the left but worried about harms now; Simon, Minsky, LeCun and Kurzweil far to the right and calm; Good, Vinge, Russell, Hinton, Bostrom and Yudkowsky far to the right and worried">
+        <line x1="60" y1="250" x2="610" y2="250"/>
+        <line x1="60" y1="250" x2="60" y2="20"/>
+        <text x="335" y="282" text-anchor="middle" class="dim">How far will it go?  limited tool → human level → beyond us</text>
+        <text x="30" y="135" text-anchor="middle" class="dim" transform="rotate(-90 30 135)">How worried?  calm → alarmed</text>
+        <circle class="node" cx="90" cy="225" r="4"/>
+        <text x="98" y="229" text-anchor="start" class="dim">Lovelace</text>
+        <circle class="node" cx="140" cy="200" r="4"/>
+        <text x="148" y="204" text-anchor="start" class="dim">Dreyfus</text>
+        <circle class="node" cx="175" cy="215" r="4"/>
+        <text x="183" y="219" text-anchor="start" class="dim">Searle</text>
+        <circle class="node" cx="150" cy="95" r="4"/>
+        <text x="158" y="99" text-anchor="start" class="dim">Bender, Gebru</text>
+        <circle class="node" cx="225" cy="120" r="4"/>
+        <text x="233" y="124" text-anchor="start" class="dim">Weizenbaum</text>
+        <circle class="node" cx="330" cy="205" r="4"/>
+        <text x="338" y="209" text-anchor="start" class="dim">Turing</text>
+        <circle class="node" cx="360" cy="228" r="4"/>
+        <text x="368" y="232" text-anchor="start" class="dim">Simon, Minsky</text>
+        <circle class="node" cx="480" cy="204" r="4"/>
+        <text x="488" y="208" text-anchor="start" class="dim">LeCun</text>
+        <circle class="node" cx="540" cy="236" r="4"/>
+        <text x="548" y="240" text-anchor="start" class="dim">Kurzweil</text>
+        <circle class="node" cx="470" cy="150" r="4"/>
+        <text x="478" y="154" text-anchor="start" class="dim">von Neumann</text>
+        <circle class="node" cx="520" cy="128" r="4"/>
+        <text x="528" y="132" text-anchor="start" class="dim">Good</text>
+        <circle class="node" cx="290" cy="108" r="4"/>
+        <text x="298" y="112" text-anchor="start" class="dim">Wiener</text>
+        <circle class="node" cx="560" cy="92" r="4"/>
+        <text x="568" y="96" text-anchor="start" class="dim">Vinge</text>
+        <circle class="node" cx="500" cy="72" r="4"/>
+        <text x="508" y="76" text-anchor="start" class="dim">Russell</text>
+        <circle class="node" cx="445" cy="58" r="4"/>
+        <text x="453" y="62" text-anchor="start" class="dim">Hinton</text>
+        <circle class="node" cx="575" cy="50" r="4"/>
+        <text x="583" y="54" text-anchor="start" class="dim">Bostrom</text>
+        <circle class="node" cx="560" cy="28" r="4"/>
+        <text x="568" y="32" text-anchor="start" class="dim">Yudkowsky</text>
+      </svg>
+      <figcaption>Our rough reading of where each stands, not their own words. Across: how far they expect AI to go. Up: how worried they are, about the future or about harms now.</figcaption>
+    </figure>
+    <div class="cards four">
+      <section class="section"><h3>It will stay a tool</h3><span class="who">Lovelace, Dreyfus, Searle</span>
+        <p>Machines do what we order, or imitate understanding without having it. The danger is in how people use them.</p></section>
+      <section class="section"><h3>It will lift us</h3><span class="who">Simon, Minsky, Kurzweil</span>
+        <p>Machines will match and pass us, and we will be better for it, perhaps by merging with them.</p></section>
+      <section class="section"><h3>It could escape us</h3><span class="who">von Neumann, Good, Vinge, Bostrom, Yudkowsky, Russell, Hinton</span>
+        <p>A machine smarter than us, with goals not quite ours, may be the last thing we control. The question is whether we can align it first.</p></section>
+      <section class="section"><h3>Watch the harms now</h3><span class="who">Wiener, Weizenbaum, Bender, Gebru</span>
+        <p>Before any superintelligence: bias, surveillance, lost work, and choices handed to systems no one can question.</p></section>
+    </div>
+    <div class="together"><h3>Notice the pattern</h3>
+      <p>The pioneers were wrong about timing in both directions. Simon expected human-level machines by 1985; Minsky and Papert&rsquo;s doubts held back the networks that later worked. Confident forecasts, hopeful or fearful, have rarely been good guides. Better to watch what systems actually do, and who controls them.</p></div>
+    </div>
     </div>
   </section>
 
@@ -228,6 +466,69 @@
   <!-- opened by Sources and Readings beneath the line -->
   <section class="fw-extra" id="sources" hidden>
     <h2 class="part">Sources</h2>
+    <h3 class="sub">History</h3>
+    <ul class="refs">
+    <li><a href="https://en.wikipedia.org/wiki/ENIAC" target="_blank" rel="noopener">ENIAC</a>
+      <span>Programmed by cables and switches.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/First_Draft_of_a_Report_on_the_EDVAC" target="_blank" rel="noopener">First Draft of a Report on the EDVAC</a>
+      <span>Von Neumann, 1945.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Expert_system" target="_blank" rel="noopener">Expert system</a>
+      <span>Rules from specialists.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Ada_Lovelace" target="_blank" rel="noopener">Ada Lovelace</a>
+      <span>Notes on the Analytical Engine, 1843.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Computing_Machinery_and_Intelligence" target="_blank" rel="noopener">Computing Machinery and Intelligence</a>
+      <span>Turing, 1950.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Technological_singularity" target="_blank" rel="noopener">Technological singularity</a>
+      <span>From von Neumann and Ulam to Vinge and Kurzweil.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Cybernetics:_Or_Control_and_Communication_in_the_Animal_and_the_Machine" target="_blank" rel="noopener">Cybernetics</a>
+      <span>Wiener, 1948.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Dartmouth_workshop" target="_blank" rel="noopener">Dartmouth workshop</a>
+      <span>1956.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Logic_Theorist" target="_blank" rel="noopener">Logic Theorist</a>
+      <span>Newell and Simon.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Perceptron" target="_blank" rel="noopener">Perceptron</a>
+      <span>Rosenblatt, 1958.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/ELIZA" target="_blank" rel="noopener">ELIZA</a>
+      <span>Weizenbaum, 1966.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/I._J._Good" target="_blank" rel="noopener">I. J. Good</a>
+      <span>The intelligence explosion.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Perceptrons_(book)" target="_blank" rel="noopener">Perceptrons</a>
+      <span>Minsky and Papert, 1969.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Lighthill_report" target="_blank" rel="noopener">Lighthill report</a>
+      <span>1973.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/AI_winter" target="_blank" rel="noopener">AI winter</a>
+      <span>Both of them.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Hubert_Dreyfus%27s_views_on_artificial_intelligence" target="_blank" rel="noopener">Hubert Dreyfus</a>
+      <span>What computers can&rsquo;t do.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Chinese_room" target="_blank" rel="noopener">Chinese room</a>
+      <span>Searle, 1980.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Vernor_Vinge" target="_blank" rel="noopener">Vernor Vinge</a>
+      <span>The coming singularity, 1993.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Deep_Blue_versus_Garry_Kasparov" target="_blank" rel="noopener">Deep Blue versus Kasparov</a>
+      <span>1997.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/ImageNet" target="_blank" rel="noopener">ImageNet</a>
+      <span>Fei-Fei Li, 2009.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/AlexNet" target="_blank" rel="noopener">AlexNet</a>
+      <span>2012.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/The_Singularity_Is_Near" target="_blank" rel="noopener">The Singularity Is Near</a>
+      <span>Kurzweil, 2005.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Superintelligence:_Paths,_Dangers,_Strategies" target="_blank" rel="noopener">Superintelligence</a>
+      <span>Bostrom, 2014.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Instrumental_convergence" target="_blank" rel="noopener">Instrumental convergence</a>
+      <span>The paperclip example.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/AlphaGo_versus_Lee_Sedol" target="_blank" rel="noopener">AlphaGo versus Lee Sedol</a>
+      <span>2016.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Attention_Is_All_You_Need" target="_blank" rel="noopener">Attention Is All You Need</a>
+      <span>2017.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Human_Compatible" target="_blank" rel="noopener">Human Compatible</a>
+      <span>Russell, 2019.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Stochastic_parrot" target="_blank" rel="noopener">Stochastic parrot</a>
+      <span>Bender, Gebru and others, 2021.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Statement_on_AI_risk_of_extinction" target="_blank" rel="noopener">Statement on AI risk</a>
+      <span>2023.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Eliezer_Yudkowsky" target="_blank" rel="noopener">Eliezer Yudkowsky</a>
+      <span>AI risk.</span></li>
+    </ul>
     <h3 class="sub">Basics</h3>
     <ul class="refs">
     <li><a href="https://en.wikipedia.org/wiki/History_of_artificial_intelligence" target="_blank" rel="noopener">History of artificial intelligence</a>

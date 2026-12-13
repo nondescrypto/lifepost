@@ -84,3 +84,5 @@
 .picks{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
 .calc .picks button{font-size:.68rem;padding:8px 12px;background:none;color:var(--paper);border-color:var(--hair);justify-self:auto}
 .calc .picks button[aria-pressed="true"],.calc .picks button:hover{border-color:var(--accent);color:var(--accent)}
+/* AI history */
+.cell .ai-step{fill:var(--panel);stroke:var(--accent);stroke-width:1.5}.cell .ai-winter{fill:#d9785f;fill-opacity:.14}.cell .ai-curve{fill:none;stroke:var(--accent);stroke-width:2}
