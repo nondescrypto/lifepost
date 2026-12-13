@@ -25,6 +25,13 @@
   .cell figcaption{text-align:center;font-size:.85rem;opacity:.7;margin-top:10px}
   .cell .bar{fill:none;stroke:var(--paper);stroke-width:1.5;opacity:.7}.cell .bar.on{fill:var(--accent);stroke:var(--accent);opacity:1}
   .cell .cellring{fill:var(--panel);stroke:var(--accent);stroke-width:1.5}
+  .cell .faint{opacity:.22}.cell .gone{opacity:.1;stroke-dasharray:3 3}.cell .msg{stroke:var(--gold,#d1a24e);stroke-width:2.6;opacity:1}
+  .cell .xx{stroke:#e0a37f;stroke-width:2;opacity:1}.cell .dash{stroke-dasharray:3 3}.cell .arr{opacity:.6}.cell .ah{fill:var(--paper);opacity:.6}
+  .cell .route{fill:none;stroke:var(--accent);stroke-width:1.5;stroke-dasharray:5 4;opacity:.8}
+  .cell .ph{fill:none;stroke:var(--accent);stroke-width:1.5}.cell .ph.on{fill:var(--gold,#d1a24e);stroke:var(--gold,#d1a24e)}.cell .ph.off{opacity:.35}
+  .cell .srv{fill:var(--paper)}.cell .dimk{fill:var(--black);font-size:11px}.cell .tw{fill:none;stroke:var(--paper);stroke-width:1.5}
+  .cell .band{fill:var(--panel);stroke:var(--accent);stroke-opacity:.3}.cell .acc{fill:var(--accent);font-size:11px;letter-spacing:.1em}
+  .cell .dot{fill:none;stroke:var(--accent);stroke-width:1.3}.cell .dot.on{fill:var(--accent)}
   .section .mini{display:block;width:100%;max-width:300px;margin:10px auto 6px;font-family:var(--sans);overflow:visible}
   .mini .lb{fill:var(--paper);font-size:10px}.mini .dm{opacity:.6}.mini .dk{fill:var(--black)}
   .mini .ln{stroke:var(--paper);stroke-width:1.2;opacity:.45;fill:none}.mini .o3{opacity:.3}.mini .o6{opacity:.6}
@@ -280,6 +287,7 @@
     </div>
     <div class="subpanel" id="basics-shapes" role="tabpanel">
     <h2 class="part">Shapes of a network</h2>
+    <p class="part-lede">Every system that links people has a shape: where decisions are made, which way things flow, and what happens when one part fails. In 1964 Paul Baran drew the three basic shapes.</p>
     <figure class="cell">
       <svg viewBox="0 0 640 260" role="img" aria-label="Three networks: centralised with one hub, decentralised with a few hubs, distributed with no centre">
         <g>
@@ -313,6 +321,490 @@
       </svg>
       <figcaption>After Paul Baran&rsquo;s 1964 drawings. A distributed network keeps working when any one part is lost.</figcaption>
     </figure>
+    <h3 class="sub" id="shapes-central" style="margin-top:36px">Centralised</h3>
+    <p class="part-lede">One centre decides, and everything else connects through it.</p>
+    <figure class="cell">
+      <svg viewBox="0 0 640 300" role="img" aria-label="Left: a corporation as an org chart, one chief over three managers over nine staff. Right: a nation, a capital at the centre linked to eight provinces, laws flowing out and taxes in">
+        <text x="160" y="20" text-anchor="middle" class="dim">board, owners</text>
+        <line x1="160" y1="26" x2="160" y2="36"/>
+        <line x1="160" y1="46" x2="80" y2="116"/>
+        <line x1="80" y1="116" x2="58" y2="186"/>
+        <line x1="80" y1="116" x2="80" y2="186"/>
+        <line x1="80" y1="116" x2="102" y2="186"/>
+        <line x1="160" y1="46" x2="160" y2="116"/>
+        <line x1="160" y1="116" x2="138" y2="186"/>
+        <line x1="160" y1="116" x2="160" y2="186"/>
+        <line x1="160" y1="116" x2="182" y2="186"/>
+        <line x1="160" y1="46" x2="240" y2="116"/>
+        <line x1="240" y1="116" x2="218" y2="186"/>
+        <line x1="240" y1="116" x2="240" y2="186"/>
+        <line x1="240" y1="116" x2="262" y2="186"/>
+        <circle class="node" cx="58" cy="186" r="5"/>
+        <circle class="node" cx="80" cy="186" r="5"/>
+        <circle class="node" cx="102" cy="186" r="5"/>
+        <circle class="node" cx="138" cy="186" r="5"/>
+        <circle class="node" cx="160" cy="186" r="5"/>
+        <circle class="node" cx="182" cy="186" r="5"/>
+        <circle class="node" cx="218" cy="186" r="5"/>
+        <circle class="node" cx="240" cy="186" r="5"/>
+        <circle class="node" cx="262" cy="186" r="5"/>
+        <circle class="hub" cx="160" cy="46" r="10"/>
+        <circle class="hub" cx="80" cy="116" r="7"/>
+        <circle class="hub" cx="160" cy="116" r="7"/>
+        <circle class="hub" cx="240" cy="116" r="7"/>
+        <text x="262" y="120" text-anchor="start" class="dim">managers</text>
+        <text x="160" y="212" text-anchor="middle" class="dim">staff</text>
+        <line class="arr" x1="22" y1="186" x2="22.0" y2="66.0"/><polygon class="ah" points="22,62 25.0,68.3 19.0,68.3"/>
+        <text x="30" y="130" text-anchor="start" class="dim">reports</text>
+        <text x="160" y="262" text-anchor="middle">A corporation</text>
+        <text x="160" y="282" text-anchor="middle" class="dim">Orders down, reports up</text>
+        <line x1="480" y1="130" x2="515.2" y2="45.0"/>
+        <line x1="480" y1="130" x2="565.0" y2="94.8"/>
+        <line x1="480" y1="130" x2="565.0" y2="165.2"/>
+        <line x1="480" y1="130" x2="515.2" y2="215.0"/>
+        <line x1="480" y1="130" x2="444.8" y2="215.0"/>
+        <line x1="480" y1="130" x2="395.0" y2="165.2"/>
+        <line x1="480" y1="130" x2="395.0" y2="94.8"/>
+        <line x1="480" y1="130" x2="444.8" y2="45.0"/>
+        <line class="faint" x1="515.2" y1="45.0" x2="565.0" y2="94.8"/>
+        <line class="faint" x1="565.0" y1="94.8" x2="565.0" y2="165.2"/>
+        <line class="faint" x1="565.0" y1="165.2" x2="515.2" y2="215.0"/>
+        <line class="faint" x1="515.2" y1="215.0" x2="444.8" y2="215.0"/>
+        <line class="faint" x1="444.8" y1="215.0" x2="395.0" y2="165.2"/>
+        <line class="faint" x1="395.0" y1="165.2" x2="395.0" y2="94.8"/>
+        <line class="faint" x1="395.0" y1="94.8" x2="444.8" y2="45.0"/>
+        <line class="faint" x1="444.8" y1="45.0" x2="515.2" y2="45.0"/>
+        <circle class="node" cx="515.2" cy="45.0" r="7"/>
+        <circle class="node" cx="565.0" cy="94.8" r="7"/>
+        <circle class="node" cx="565.0" cy="165.2" r="7"/>
+        <circle class="node" cx="515.2" cy="215.0" r="7"/>
+        <circle class="node" cx="444.8" cy="215.0" r="7"/>
+        <circle class="node" cx="395.0" cy="165.2" r="7"/>
+        <circle class="node" cx="395.0" cy="94.8" r="7"/>
+        <circle class="node" cx="444.8" cy="45.0" r="7"/>
+        <circle class="hub" cx="480" cy="130" r="13"/>
+        <text x="480" y="162" text-anchor="middle" class="dim">capital</text>
+        <line class="arr" x1="501.2" y1="108.8" x2="528.1" y2="81.9"/><polygon class="ah" points="530.9,79.1 528.6,85.7 524.3,81.4"/>
+        <text x="546" y="52" text-anchor="start" class="dim">laws out</text>
+        <line class="arr" x1="429.1" y1="180.9" x2="456.0" y2="154.0"/><polygon class="ah" points="458.8,151.2 456.5,157.8 452.2,153.5"/>
+        <text x="414" y="218" text-anchor="end" class="dim">taxes in</text>
+        <text x="480" y="262" text-anchor="middle">A nation</text>
+        <text x="480" y="282" text-anchor="middle" class="dim">The capital decides for every province</text>
+      </svg>
+      <figcaption>A corporation and a nation, drawn the same way: a single centre, and lines that all run back to it. Armies, central banks and one app&rsquo;s servers share the shape.</figcaption>
+    </figure>
+    <div class="cards four">
+      <section class="section"><h3>Fast and clear</h3><span class="who">Strength</span>
+        <p>One place decides, so a plan can move at once and everyone works to the same standard.</p></section>
+      <section class="section"><h3>One point of failure</h3><span class="who">Weakness</span>
+        <p>If the centre errs, falls or is cut off, everything below it feels it.</p></section>
+      <section class="section"><h3>Far from the ground</h3><span class="who">Weakness</span>
+        <p>Decisions are made by people who will not live with them, from reports that thin out on the way up.</p></section>
+      <section class="section"><h3>Easy to capture</h3><span class="who">Weakness</span>
+        <p>Whoever takes the centre, by election, purchase or force, takes the whole.</p></section>
+    </div>
+    <h3 class="sub" id="shapes-decentral" style="margin-top:36px">Decentralised</h3>
+    <p class="part-lede">Several centres, each serving its own region and trading with the others.</p>
+    <figure class="cell">
+      <svg viewBox="0 0 640 290" role="img" aria-label="Five trading towns, London, Bruges, Bergen, Lübeck and Novgorod, each with villages around it, joined by curved sea routes; Lübeck is the largest">
+        <path class="route" d="M 78,178 Q 123.0,184.0 168,226"/>
+        <path class="route" d="M 168,226 Q 260.0,176.0 352,162"/>
+        <path class="route" d="M 78,178 Q 164.0,97.0 250,52"/>
+        <path class="route" d="M 250,52 Q 301.0,89.0 352,162"/>
+        <path class="route" d="M 352,162 Q 459.0,114.0 566,102"/>
+        <line x1="78" y1="178" x2="112.8" y2="187.3"/>
+        <circle class="node" cx="112.8" cy="187.3" r="4"/>
+        <line x1="78" y1="178" x2="68.7" y2="212.8"/>
+        <circle class="node" cx="68.7" cy="212.8" r="4"/>
+        <line x1="78" y1="178" x2="43.2" y2="168.7"/>
+        <circle class="node" cx="43.2" cy="168.7" r="4"/>
+        <line x1="78" y1="178" x2="87.3" y2="143.2"/>
+        <circle class="node" cx="87.3" cy="143.2" r="4"/>
+        <line x1="168" y1="226" x2="196.8" y2="247.7"/>
+        <circle class="node" cx="196.8" cy="247.7" r="4"/>
+        <line x1="168" y1="226" x2="146.3" y2="254.8"/>
+        <circle class="node" cx="146.3" cy="254.8" r="4"/>
+        <line x1="168" y1="226" x2="139.2" y2="204.3"/>
+        <circle class="node" cx="139.2" cy="204.3" r="4"/>
+        <line x1="168" y1="226" x2="189.7" y2="197.2"/>
+        <circle class="node" cx="189.7" cy="197.2" r="4"/>
+        <line x1="250" y1="52" x2="279.8" y2="72.1"/>
+        <circle class="node" cx="279.8" cy="72.1" r="4"/>
+        <line x1="250" y1="52" x2="229.9" y2="81.8"/>
+        <circle class="node" cx="229.9" cy="81.8" r="4"/>
+        <line x1="250" y1="52" x2="220.2" y2="31.9"/>
+        <circle class="node" cx="220.2" cy="31.9" r="4"/>
+        <line x1="250" y1="52" x2="270.1" y2="22.2"/>
+        <circle class="node" cx="270.1" cy="22.2" r="4"/>
+        <line x1="352" y1="162" x2="393.6" y2="167.8"/>
+        <circle class="node" cx="393.6" cy="167.8" r="4"/>
+        <line x1="352" y1="162" x2="367.7" y2="200.9"/>
+        <circle class="node" cx="367.7" cy="200.9" r="4"/>
+        <line x1="352" y1="162" x2="326.1" y2="195.1"/>
+        <circle class="node" cx="326.1" cy="195.1" r="4"/>
+        <line x1="352" y1="162" x2="310.4" y2="156.2"/>
+        <circle class="node" cx="310.4" cy="156.2" r="4"/>
+        <line x1="352" y1="162" x2="336.3" y2="123.1"/>
+        <circle class="node" cx="336.3" cy="123.1" r="4"/>
+        <line x1="352" y1="162" x2="377.9" y2="128.9"/>
+        <circle class="node" cx="377.9" cy="128.9" r="4"/>
+        <line x1="566" y1="102" x2="599.1" y2="116.1"/>
+        <circle class="node" cx="599.1" cy="116.1" r="4"/>
+        <line x1="566" y1="102" x2="551.9" y2="135.1"/>
+        <circle class="node" cx="551.9" cy="135.1" r="4"/>
+        <line x1="566" y1="102" x2="532.9" y2="87.9"/>
+        <circle class="node" cx="532.9" cy="87.9" r="4"/>
+        <line x1="566" y1="102" x2="580.1" y2="68.9"/>
+        <circle class="node" cx="580.1" cy="68.9" r="4"/>
+        <circle class="hub" cx="78" cy="178" r="9"/>
+        <circle class="hub" cx="168" cy="226" r="9"/>
+        <circle class="hub" cx="250" cy="52" r="9"/>
+        <circle class="hub" cx="352" cy="162" r="12"/>
+        <circle class="hub" cx="566" cy="102" r="9"/>
+        <text x="78" y="226" text-anchor="middle">London</text>
+        <text x="168" y="274" text-anchor="middle">Bruges</text>
+        <text x="250" y="104" text-anchor="middle">Bergen</text>
+        <text x="352" y="218" text-anchor="middle">Lübeck</text>
+        <text x="566" y="154" text-anchor="middle">Novgorod</text>
+        <text x="460" y="250" text-anchor="middle" class="dim">sea routes between hubs</text>
+        <text x="460" y="268" text-anchor="middle" class="dim">each hub serves its own region</text>
+      </svg>
+      <figcaption>The Hanseatic League, a league of trading towns around the North and Baltic Seas from the 13th to the 17th century. Lübeck led, with trading offices (<i>kontors</i>) in London, Bruges, Bergen and Novgorod. No one ruler ran it.</figcaption>
+    </figure>
+    <div class="cards four">
+      <section class="section"><h3>Many centres</h3><span class="who">Strength</span>
+        <p>Lose one hub and the others carry on. Each knows its own region.</p></section>
+      <section class="section"><h3>Hubs grow powerful</h3><span class="who">Weakness</span>
+        <p>The busiest hubs gather wealth and say, and can start to act like a centre.</p></section>
+      <section class="section"><h3>Lose a hub, lose a region</h3><span class="who">Weakness</span>
+        <p>The villages around a hub still hang on it alone.</p></section>
+      <section class="section"><h3>Seen today</h3><span class="who">Examples</span>
+        <p>Federal nations of states or cantons, airline hubs, internet exchange points, the many providers of email.</p></section>
+    </div>
+    <h3 class="sub" id="shapes-distributed" style="margin-top:36px">Distributed</h3>
+    <p class="part-lede">No centre at all: each part links to its neighbours, and anything can reach anything by more than one path.</p>
+    <figure class="cell">
+      <svg viewBox="0 0 640 300" role="img" aria-label="Left: phones talking through two towers that both connect to one set of servers. Right: sixteen phones linked to their neighbours; a message hops from one corner to the other, routing around a phone that has been lost">
+        <rect class="srv" x="128" y="24" width="64" height="30" rx="3"/>
+        <text x="160" y="44" text-anchor="middle" class="dimk">servers</text>
+        <line x1="90" y1="112" x2="160" y2="54"/>
+        <line class="faint" x1="90" y1="132" x2="135.1" y2="162.4"/>
+        <line class="faint" x1="90" y1="132" x2="117.5" y2="185.3"/>
+        <line class="faint" x1="90" y1="132" x2="90.0" y2="194.0"/>
+        <line class="faint" x1="90" y1="132" x2="62.5" y2="185.3"/>
+        <line class="faint" x1="90" y1="132" x2="44.9" y2="162.4"/>
+        <line x1="230" y1="112" x2="160" y2="54"/>
+        <line class="faint" x1="230" y1="132" x2="275.1" y2="162.4"/>
+        <line class="faint" x1="230" y1="132" x2="257.5" y2="185.3"/>
+        <line class="faint" x1="230" y1="132" x2="230.0" y2="194.0"/>
+        <line class="faint" x1="230" y1="132" x2="202.5" y2="185.3"/>
+        <line class="faint" x1="230" y1="132" x2="184.9" y2="162.4"/>
+        <polygon class="tw" points="90,112 81,138 99,138"/>
+        <rect class="ph" x="130.6" y="154.9" width="9" height="15" rx="2"/>
+        <rect class="ph" x="113.0" y="177.8" width="9" height="15" rx="2"/>
+        <rect class="ph" x="85.5" y="186.5" width="9" height="15" rx="2"/>
+        <rect class="ph" x="58.0" y="177.8" width="9" height="15" rx="2"/>
+        <rect class="ph" x="40.4" y="154.9" width="9" height="15" rx="2"/>
+        <polygon class="tw" points="230,112 221,138 239,138"/>
+        <rect class="ph" x="270.6" y="154.9" width="9" height="15" rx="2"/>
+        <rect class="ph" x="253.0" y="177.8" width="9" height="15" rx="2"/>
+        <rect class="ph" x="225.5" y="186.5" width="9" height="15" rx="2"/>
+        <rect class="ph" x="198.0" y="177.8" width="9" height="15" rx="2"/>
+        <rect class="ph" x="180.4" y="154.9" width="9" height="15" rx="2"/>
+        <text x="160" y="262" text-anchor="middle">Through towers</text>
+        <text x="160" y="282" text-anchor="middle" class="dim">Most calls and messages pass a few centres</text>
+        <line class="faint" x1="378.7" y1="57.4" x2="451.9" y2="55.2"/>
+        <line class="faint" x1="378.7" y1="57.4" x2="383.6" y2="115.0"/>
+        <line class="gone" x1="378.7" y1="57.4" x2="428.6" y2="103.3"/>
+        <line class="faint" x1="451.9" y1="55.2" x2="500.2" y2="58.1"/>
+        <line class="gone" x1="451.9" y1="55.2" x2="428.6" y2="103.3"/>
+        <line class="faint" x1="451.9" y1="55.2" x2="488.5" y2="115.4"/>
+        <line class="faint" x1="500.2" y1="58.1" x2="551.2" y2="56.3"/>
+        <line class="faint" x1="500.2" y1="58.1" x2="488.5" y2="115.4"/>
+        <line class="faint" x1="500.2" y1="58.1" x2="565.4" y2="97.0"/>
+        <line class="faint" x1="551.2" y1="56.3" x2="565.4" y2="97.0"/>
+        <line class="gone" x1="383.6" y1="115.0" x2="428.6" y2="103.3"/>
+        <line class="faint" x1="383.6" y1="115.0" x2="393.5" y2="171.2"/>
+        <line class="faint" x1="383.6" y1="115.0" x2="444.3" y2="162.8"/>
+        <line class="gone" x1="428.6" y1="103.3" x2="488.5" y2="115.4"/>
+        <line class="gone" x1="428.6" y1="103.3" x2="393.5" y2="171.2"/>
+        <line class="gone" x1="428.6" y1="103.3" x2="444.3" y2="162.8"/>
+        <line class="gone" x1="428.6" y1="103.3" x2="490.4" y2="148.4"/>
+        <line class="faint" x1="488.5" y1="115.4" x2="565.4" y2="97.0"/>
+        <line class="faint" x1="488.5" y1="115.4" x2="444.3" y2="162.8"/>
+        <line class="faint" x1="488.5" y1="115.4" x2="490.4" y2="148.4"/>
+        <line class="faint" x1="488.5" y1="115.4" x2="560.8" y2="149.4"/>
+        <line class="faint" x1="565.4" y1="97.0" x2="560.8" y2="149.4"/>
+        <line class="faint" x1="393.5" y1="171.2" x2="444.3" y2="162.8"/>
+        <line class="faint" x1="393.5" y1="171.2" x2="371.3" y2="205.8"/>
+        <line class="faint" x1="393.5" y1="171.2" x2="426.8" y2="211.1"/>
+        <line class="faint" x1="444.3" y1="162.8" x2="490.4" y2="148.4"/>
+        <line class="faint" x1="444.3" y1="162.8" x2="426.8" y2="211.1"/>
+        <line class="faint" x1="444.3" y1="162.8" x2="498.3" y2="220.2"/>
+        <line class="faint" x1="490.4" y1="148.4" x2="560.8" y2="149.4"/>
+        <line class="faint" x1="490.4" y1="148.4" x2="498.3" y2="220.2"/>
+        <line class="faint" x1="560.8" y1="149.4" x2="560.5" y2="215.4"/>
+        <line class="faint" x1="371.3" y1="205.8" x2="426.8" y2="211.1"/>
+        <line class="faint" x1="426.8" y1="211.1" x2="498.3" y2="220.2"/>
+        <line class="faint" x1="498.3" y1="220.2" x2="560.5" y2="215.4"/>
+        <line class="msg" x1="378.7" y1="57.4" x2="451.9" y2="55.2"/>
+        <line class="msg" x1="451.9" y1="55.2" x2="488.5" y2="115.4"/>
+        <line class="msg" x1="488.5" y1="115.4" x2="560.8" y2="149.4"/>
+        <line class="msg" x1="560.8" y1="149.4" x2="560.5" y2="215.4"/>
+        <rect class="ph on" x="374.2" y="49.9" width="9" height="15" rx="2"/>
+        <rect class="ph" x="447.4" y="47.7" width="9" height="15" rx="2"/>
+        <rect class="ph" x="495.7" y="50.6" width="9" height="15" rx="2"/>
+        <rect class="ph" x="546.7" y="48.8" width="9" height="15" rx="2"/>
+        <rect class="ph" x="379.1" y="107.5" width="9" height="15" rx="2"/>
+        <rect class="ph off" x="424.1" y="95.8" width="9" height="15" rx="2"/>
+        <line class="xx" x1="419.6" y1="94.3" x2="437.6" y2="112.3"/>
+        <line class="xx" x1="419.6" y1="112.3" x2="437.6" y2="94.3"/>
+        <rect class="ph" x="484.0" y="107.9" width="9" height="15" rx="2"/>
+        <rect class="ph" x="560.9" y="89.5" width="9" height="15" rx="2"/>
+        <rect class="ph" x="389.0" y="163.7" width="9" height="15" rx="2"/>
+        <rect class="ph" x="439.8" y="155.3" width="9" height="15" rx="2"/>
+        <rect class="ph" x="485.9" y="140.9" width="9" height="15" rx="2"/>
+        <rect class="ph" x="556.3" y="141.9" width="9" height="15" rx="2"/>
+        <rect class="ph" x="366.8" y="198.3" width="9" height="15" rx="2"/>
+        <rect class="ph" x="422.3" y="203.6" width="9" height="15" rx="2"/>
+        <rect class="ph" x="493.8" y="212.7" width="9" height="15" rx="2"/>
+        <rect class="ph on" x="556.0" y="207.9" width="9" height="15" rx="2"/>
+        <text x="378.7" y="43.4" text-anchor="middle" class="dim">from</text>
+        <text x="560.5" y="239.4" text-anchor="middle" class="dim">to</text>
+        <text x="480" y="262" text-anchor="middle">Phone to phone</text>
+        <text x="480" y="282" text-anchor="middle" class="dim">A message hops around a lost phone</text>
+      </svg>
+      <figcaption>Most people on earth now carry a phone, a node in every pocket. It feels distributed, but most of it runs through towers and a few companies&rsquo; servers (left). When phones talk directly, over Bluetooth or Wi-Fi with mesh apps such as Briar, there is no centre to switch off (right).</figcaption>
+    </figure>
+    <div class="cards four">
+      <section class="section"><h3>Nothing to switch off</h3><span class="who">Strength</span>
+        <p>Every part can carry the message, so losing some, or cutting the centre, does not stop the rest.</p></section>
+      <section class="section"><h3>Hard to steer</h3><span class="who">Weakness</span>
+        <p>No one can make everyone change at once; agreeing on anything takes time.</p></section>
+      <section class="section"><h3>Slower, and noisier</h3><span class="who">Weakness</span>
+        <p>Messages take many hops, and false ones spread as easily as true.</p></section>
+      <section class="section"><h3>Seen today</h3><span class="who">Examples</span>
+        <p>Word of mouth, seed swaps, file sharing by BitTorrent, the copies of a shared ledger such as Bitcoin&rsquo;s.</p></section>
+    </div>
+    <h3 class="sub" id="shapes-mixed" style="margin-top:36px">One system, three shapes</h3>
+    <p class="part-lede">Real systems are rarely one shape. Each layer can be centralised, decentralised or distributed on its own.</p>
+    <figure class="cell">
+      <svg viewBox="0 0 640 320" role="img" aria-label="Three stacked bands for the mobile phone system. Top, apps and accounts, centralised: one hub with spokes. Middle, networks, decentralised: three linked hubs. Bottom, people, distributed: a mesh">
+        <rect class="band" x="10" y="20" width="620" height="90" rx="4"/>
+        <text x="24" y="54" text-anchor="start">Apps and accounts</text>
+        <text x="24" y="74" text-anchor="start" class="acc">Centralised</text>
+        <text x="24" y="92" text-anchor="start" class="dim">A few companies hold the accounts and the data</text>
+        <rect class="band" x="10" y="120" width="620" height="90" rx="4"/>
+        <text x="24" y="154" text-anchor="start">Networks</text>
+        <text x="24" y="174" text-anchor="start" class="acc">Decentralised</text>
+        <text x="24" y="192" text-anchor="start" class="dim">Carriers, towers and exchange points</text>
+        <rect class="band" x="10" y="220" width="620" height="90" rx="4"/>
+        <text x="24" y="254" text-anchor="start">People</text>
+        <text x="24" y="274" text-anchor="start" class="acc">Distributed</text>
+        <text x="24" y="292" text-anchor="start" class="dim">Billions, each choosing whom to reach</text>
+        <line x1="500" y1="65" x2="500.0" y2="31.0"/>
+        <circle class="node" cx="500.0" cy="31.0" r="3.5"/>
+        <line x1="500" y1="65" x2="521.9" y2="39.0"/>
+        <circle class="node" cx="521.9" cy="39.0" r="3.5"/>
+        <line x1="500" y1="65" x2="533.5" y2="59.1"/>
+        <circle class="node" cx="533.5" cy="59.1" r="3.5"/>
+        <line x1="500" y1="65" x2="529.4" y2="82.0"/>
+        <circle class="node" cx="529.4" cy="82.0" r="3.5"/>
+        <line x1="500" y1="65" x2="511.6" y2="96.9"/>
+        <circle class="node" cx="511.6" cy="96.9" r="3.5"/>
+        <line x1="500" y1="65" x2="488.4" y2="96.9"/>
+        <circle class="node" cx="488.4" cy="96.9" r="3.5"/>
+        <line x1="500" y1="65" x2="470.6" y2="82.0"/>
+        <circle class="node" cx="470.6" cy="82.0" r="3.5"/>
+        <line x1="500" y1="65" x2="466.5" y2="59.1"/>
+        <circle class="node" cx="466.5" cy="59.1" r="3.5"/>
+        <line x1="500" y1="65" x2="478.1" y2="39.0"/>
+        <circle class="node" cx="478.1" cy="39.0" r="3.5"/>
+        <circle class="hub" cx="500" cy="65" r="9"/>
+        <line x1="430" y1="170" x2="515" y2="148"/>
+        <line x1="515" y1="148" x2="600" y2="172"/>
+        <line x1="600" y1="172" x2="430" y2="170"/>
+        <line x1="430" y1="170" x2="410.9" y2="181.0"/>
+        <circle class="node" cx="410.9" cy="181.0" r="3"/>
+        <line x1="430" y1="170" x2="409.3" y2="162.5"/>
+        <circle class="node" cx="409.3" cy="162.5" r="3"/>
+        <line x1="430" y1="170" x2="419.0" y2="150.9"/>
+        <circle class="node" cx="419.0" cy="150.9" r="3"/>
+        <line x1="515" y1="148" x2="500.9" y2="131.1"/>
+        <circle class="node" cx="500.9" cy="131.1" r="3"/>
+        <line x1="515" y1="148" x2="515.0" y2="126.0"/>
+        <circle class="node" cx="515.0" cy="126.0" r="3"/>
+        <line x1="515" y1="148" x2="529.1" y2="131.1"/>
+        <circle class="node" cx="529.1" cy="131.1" r="3"/>
+        <line x1="600" y1="172" x2="620.7" y2="164.5"/>
+        <circle class="node" cx="620.7" cy="164.5" r="3"/>
+        <line x1="600" y1="172" x2="620.7" y2="179.5"/>
+        <circle class="node" cx="620.7" cy="179.5" r="3"/>
+        <line x1="600" y1="172" x2="611.0" y2="152.9"/>
+        <circle class="node" cx="611.0" cy="152.9" r="3"/>
+        <circle class="hub" cx="430" cy="170" r="6"/>
+        <circle class="hub" cx="515" cy="148" r="6"/>
+        <circle class="hub" cx="600" cy="172" r="6"/>
+        <line class="faint" x1="422.0" y1="247.9" x2="458.7" y2="250.3"/>
+        <line class="faint" x1="422.0" y1="247.9" x2="419.5" y2="262.0"/>
+        <line class="faint" x1="422.0" y1="247.9" x2="454.7" y2="265.9"/>
+        <line class="faint" x1="422.0" y1="247.9" x2="421.9" y2="280.5"/>
+        <line class="faint" x1="458.7" y1="250.3" x2="491.8" y2="250.1"/>
+        <line class="faint" x1="458.7" y1="250.3" x2="419.5" y2="262.0"/>
+        <line class="faint" x1="458.7" y1="250.3" x2="454.7" y2="265.9"/>
+        <line class="faint" x1="458.7" y1="250.3" x2="480.2" y2="261.6"/>
+        <line class="faint" x1="458.7" y1="250.3" x2="446.0" y2="289.5"/>
+        <line class="faint" x1="458.7" y1="250.3" x2="483.4" y2="281.6"/>
+        <line class="faint" x1="491.8" y1="250.1" x2="514.5" y2="244.6"/>
+        <line class="faint" x1="491.8" y1="250.1" x2="454.7" y2="265.9"/>
+        <line class="faint" x1="491.8" y1="250.1" x2="480.2" y2="261.6"/>
+        <line class="faint" x1="491.8" y1="250.1" x2="518.5" y2="270.0"/>
+        <line class="faint" x1="491.8" y1="250.1" x2="483.4" y2="281.6"/>
+        <line class="faint" x1="514.5" y1="244.6" x2="480.2" y2="261.6"/>
+        <line class="faint" x1="514.5" y1="244.6" x2="518.5" y2="270.0"/>
+        <line class="faint" x1="563.1" y1="246.8" x2="596.4" y2="240.4"/>
+        <line class="faint" x1="563.1" y1="246.8" x2="560.3" y2="260.9"/>
+        <line class="faint" x1="563.1" y1="246.8" x2="594.8" y2="260.7"/>
+        <line class="faint" x1="596.4" y1="240.4" x2="560.3" y2="260.9"/>
+        <line class="faint" x1="596.4" y1="240.4" x2="594.8" y2="260.7"/>
+        <line class="faint" x1="419.5" y1="262.0" x2="454.7" y2="265.9"/>
+        <line class="faint" x1="419.5" y1="262.0" x2="421.9" y2="280.5"/>
+        <line class="faint" x1="419.5" y1="262.0" x2="446.0" y2="289.5"/>
+        <line class="faint" x1="454.7" y1="265.9" x2="480.2" y2="261.6"/>
+        <line class="faint" x1="454.7" y1="265.9" x2="421.9" y2="280.5"/>
+        <line class="faint" x1="454.7" y1="265.9" x2="446.0" y2="289.5"/>
+        <line class="faint" x1="454.7" y1="265.9" x2="483.4" y2="281.6"/>
+        <line class="faint" x1="480.2" y1="261.6" x2="518.5" y2="270.0"/>
+        <line class="faint" x1="480.2" y1="261.6" x2="483.4" y2="281.6"/>
+        <line class="faint" x1="518.5" y1="270.0" x2="560.3" y2="260.9"/>
+        <line class="faint" x1="518.5" y1="270.0" x2="483.4" y2="281.6"/>
+        <line class="faint" x1="518.5" y1="270.0" x2="529.7" y2="289.5"/>
+        <line class="faint" x1="518.5" y1="270.0" x2="552.6" y2="290.5"/>
+        <line class="faint" x1="560.3" y1="260.9" x2="594.8" y2="260.7"/>
+        <line class="faint" x1="560.3" y1="260.9" x2="529.7" y2="289.5"/>
+        <line class="faint" x1="560.3" y1="260.9" x2="552.6" y2="290.5"/>
+        <line class="faint" x1="560.3" y1="260.9" x2="590.6" y2="287.1"/>
+        <line class="faint" x1="594.8" y1="260.7" x2="590.6" y2="287.1"/>
+        <line class="faint" x1="421.9" y1="280.5" x2="446.0" y2="289.5"/>
+        <line class="faint" x1="446.0" y1="289.5" x2="483.4" y2="281.6"/>
+        <line class="faint" x1="529.7" y1="289.5" x2="552.6" y2="290.5"/>
+        <line class="faint" x1="552.6" y1="290.5" x2="590.6" y2="287.1"/>
+        <circle class="node" cx="422.0" cy="247.9" r="3.5"/>
+        <circle class="node" cx="458.7" cy="250.3" r="3.5"/>
+        <circle class="node" cx="491.8" cy="250.1" r="3.5"/>
+        <circle class="node" cx="514.5" cy="244.6" r="3.5"/>
+        <circle class="node" cx="563.1" cy="246.8" r="3.5"/>
+        <circle class="node" cx="596.4" cy="240.4" r="3.5"/>
+        <circle class="node" cx="419.5" cy="262.0" r="3.5"/>
+        <circle class="node" cx="454.7" cy="265.9" r="3.5"/>
+        <circle class="node" cx="480.2" cy="261.6" r="3.5"/>
+        <circle class="node" cx="518.5" cy="270.0" r="3.5"/>
+        <circle class="node" cx="560.3" cy="260.9" r="3.5"/>
+        <circle class="node" cx="594.8" cy="260.7" r="3.5"/>
+        <circle class="node" cx="421.9" cy="280.5" r="3.5"/>
+        <circle class="node" cx="446.0" cy="289.5" r="3.5"/>
+        <circle class="node" cx="483.4" cy="281.6" r="3.5"/>
+        <circle class="node" cx="529.7" cy="289.5" r="3.5"/>
+        <circle class="node" cx="552.6" cy="290.5" r="3.5"/>
+        <circle class="node" cx="590.6" cy="287.1" r="3.5"/>
+        <line class="dash" x1="500" y1="104" x2="500" y2="126"/>
+        <line class="dash" x1="500" y1="204" x2="500" y2="226"/>
+      </svg>
+      <figcaption>The phone again. The people are distributed, the networks decentralised, and the apps and accounts most centralised of all: that top layer is where control gathers.</figcaption>
+    </figure>
+    <div class="scroll"><table><thead><tr><th>System</th><th>Centralised</th><th>Decentralised</th><th>Distributed</th></tr></thead><tbody>
+      <tr><td>The internet</td><td>The thirteen root name servers; a few big clouds</td><td>Internet providers and exchange points</td><td>Any computer can send, serve and pass on</td></tr>
+      <tr><td>Electricity</td><td>Big power stations and the grid operator</td><td>Regional substations and village mini-grids</td><td>Rooftop solar and home batteries</td></tr>
+      <tr><td>Food</td><td>Seed and fertiliser firms, supermarket chains</td><td>Regional markets and wholesalers</td><td>Gardens, small farms and seed swaps</td></tr>
+      <tr><td>Money</td><td>The central bank</td><td>Banks and credit unions</td><td>Cash in hand; copies of a shared ledger</td></tr>
+      <tr><td>A nation</td><td>Government, army and currency</td><td>States, provinces and cities</td><td>Citizens and households</td></tr>
+    </tbody></table></div>
+    <h3 class="sub" id="shapes-choosing" style="margin-top:36px">Choosing a shape</h3>
+    <p class="part-lede">No shape is best. Each is strong where the others are weak.</p>
+    <figure class="cell">
+      <svg viewBox="0 0 640 290" role="img" aria-label="A chart of six qualities rated one to three dots for centralised, decentralised and distributed systems. Centralised is strongest on fast decisions, one standard and easy running; distributed on surviving failure and resisting capture; decentralised on fitting local needs">
+        <text x="360" y="26" text-anchor="middle">Centralised</text>
+        <text x="460" y="26" text-anchor="middle">Decentralised</text>
+        <text x="560" y="26" text-anchor="middle">Distributed</text>
+        <line class="faint" x1="20" y1="80" x2="620" y2="80"/>
+        <text x="24" y="67" text-anchor="start">Fast decisions</text>
+        <circle class="dot on" cx="340" cy="62" r="6"/>
+        <circle class="dot on" cx="360" cy="62" r="6"/>
+        <circle class="dot on" cx="380" cy="62" r="6"/>
+        <circle class="dot on" cx="440" cy="62" r="6"/>
+        <circle class="dot on" cx="460" cy="62" r="6"/>
+        <circle class="dot" cx="480" cy="62" r="6"/>
+        <circle class="dot on" cx="540" cy="62" r="6"/>
+        <circle class="dot" cx="560" cy="62" r="6"/>
+        <circle class="dot" cx="580" cy="62" r="6"/>
+        <line class="faint" x1="20" y1="116" x2="620" y2="116"/>
+        <text x="24" y="103" text-anchor="start">One standard for all</text>
+        <circle class="dot on" cx="340" cy="98" r="6"/>
+        <circle class="dot on" cx="360" cy="98" r="6"/>
+        <circle class="dot on" cx="380" cy="98" r="6"/>
+        <circle class="dot on" cx="440" cy="98" r="6"/>
+        <circle class="dot on" cx="460" cy="98" r="6"/>
+        <circle class="dot" cx="480" cy="98" r="6"/>
+        <circle class="dot on" cx="540" cy="98" r="6"/>
+        <circle class="dot" cx="560" cy="98" r="6"/>
+        <circle class="dot" cx="580" cy="98" r="6"/>
+        <line class="faint" x1="20" y1="152" x2="620" y2="152"/>
+        <text x="24" y="139" text-anchor="start">Easy to run and fix</text>
+        <circle class="dot on" cx="340" cy="134" r="6"/>
+        <circle class="dot on" cx="360" cy="134" r="6"/>
+        <circle class="dot on" cx="380" cy="134" r="6"/>
+        <circle class="dot on" cx="440" cy="134" r="6"/>
+        <circle class="dot on" cx="460" cy="134" r="6"/>
+        <circle class="dot" cx="480" cy="134" r="6"/>
+        <circle class="dot on" cx="540" cy="134" r="6"/>
+        <circle class="dot" cx="560" cy="134" r="6"/>
+        <circle class="dot" cx="580" cy="134" r="6"/>
+        <line class="faint" x1="20" y1="188" x2="620" y2="188"/>
+        <text x="24" y="175" text-anchor="start">Fits local needs</text>
+        <circle class="dot on" cx="340" cy="170" r="6"/>
+        <circle class="dot" cx="360" cy="170" r="6"/>
+        <circle class="dot" cx="380" cy="170" r="6"/>
+        <circle class="dot on" cx="440" cy="170" r="6"/>
+        <circle class="dot on" cx="460" cy="170" r="6"/>
+        <circle class="dot on" cx="480" cy="170" r="6"/>
+        <circle class="dot on" cx="540" cy="170" r="6"/>
+        <circle class="dot on" cx="560" cy="170" r="6"/>
+        <circle class="dot" cx="580" cy="170" r="6"/>
+        <line class="faint" x1="20" y1="224" x2="620" y2="224"/>
+        <text x="24" y="211" text-anchor="start">Survives a failure</text>
+        <circle class="dot on" cx="340" cy="206" r="6"/>
+        <circle class="dot" cx="360" cy="206" r="6"/>
+        <circle class="dot" cx="380" cy="206" r="6"/>
+        <circle class="dot on" cx="440" cy="206" r="6"/>
+        <circle class="dot on" cx="460" cy="206" r="6"/>
+        <circle class="dot" cx="480" cy="206" r="6"/>
+        <circle class="dot on" cx="540" cy="206" r="6"/>
+        <circle class="dot on" cx="560" cy="206" r="6"/>
+        <circle class="dot on" cx="580" cy="206" r="6"/>
+        <line class="faint" x1="20" y1="260" x2="620" y2="260"/>
+        <text x="24" y="247" text-anchor="start">Hard to capture or censor</text>
+        <circle class="dot on" cx="340" cy="242" r="6"/>
+        <circle class="dot" cx="360" cy="242" r="6"/>
+        <circle class="dot" cx="380" cy="242" r="6"/>
+        <circle class="dot on" cx="440" cy="242" r="6"/>
+        <circle class="dot on" cx="460" cy="242" r="6"/>
+        <circle class="dot" cx="480" cy="242" r="6"/>
+        <circle class="dot on" cx="540" cy="242" r="6"/>
+        <circle class="dot on" cx="560" cy="242" r="6"/>
+        <circle class="dot on" cx="580" cy="242" r="6"/>
+      </svg>
+      <figcaption>A rough guide, one to three dots.</figcaption>
+    </figure>
+    <div class="cards four">
+      <section class="section"><h3>Centralise the standards</h3><span class="who">Agree once</span>
+        <p>Weights and measures, the rules of the road, the protocols that let different parts talk.</p></section>
+      <section class="section"><h3>Decentralise the services</h3><span class="who">Near the people</span>
+        <p>Care, schools, markets and repair, run close to the people who use them.</p></section>
+      <section class="section"><h3>Distribute the essentials</h3><span class="who">Survive anything</span>
+        <p>Food, water, power and knowledge, held in many hands, so no one failure leaves people without.</p></section>
+      <section class="section"><h3>Shapes drift</h3><span class="who">Keep them</span>
+        <p>The web began open and spread out; now a few platforms carry most of it. Email is still open, yet most runs through a few providers. A shape has to be kept, not only built.</p></section>
+    </div>
     </div>
     <div class="subpanel" id="basics-shares" role="tabpanel">
     <h2 class="part">What a network shares</h2>
@@ -498,6 +990,28 @@
       <span>Self-rule, and Gandhi&rsquo;s village republics.</span></li>
     <li><a href="https://en.wikipedia.org/wiki/Paul_Baran" target="_blank" rel="noopener">Paul Baran</a>
       <span>Centralised, decentralised and distributed networks.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Organizational_chart" target="_blank" rel="noopener">Organizational chart</a>
+      <span>How firms draw their chain of command.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Unitary_state" target="_blank" rel="noopener">Unitary state</a>
+      <span>A nation run from one centre.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Federation" target="_blank" rel="noopener">Federation</a>
+      <span>States joined, each keeping powers of its own.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Hanseatic_League" target="_blank" rel="noopener">Hanseatic League</a>
+      <span>The league of trading towns, and its kontors.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Kontor" target="_blank" rel="noopener">Kontor</a>
+      <span>The Hanse&rsquo;s trading offices abroad.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Internet_exchange_point" target="_blank" rel="noopener">Internet exchange point</a>
+      <span>Where networks meet.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Mesh_networking" target="_blank" rel="noopener">Mesh networking</a>
+      <span>Every node passes messages on.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Briar_(software)" target="_blank" rel="noopener">Briar</a>
+      <span>Messaging phone to phone, with or without the internet.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Peer-to-peer" target="_blank" rel="noopener">Peer-to-peer</a>
+      <span>Systems with no central server.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Root_name_server" target="_blank" rel="noopener">Root name server</a>
+      <span>The thirteen addresses at the top of the internet&rsquo;s names.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Distributed_generation" target="_blank" rel="noopener">Distributed generation</a>
+      <span>Power made close to where it is used.</span></li>
     <li><a href="https://en.wikipedia.org/wiki/Small_Is_Beautiful" target="_blank" rel="noopener">Small Is Beautiful</a>
       <span>E. F. Schumacher, 1973.</span></li>
     <li><a href="https://en.wikipedia.org/wiki/E._F._Schumacher" target="_blank" rel="noopener">E. F. Schumacher</a>
