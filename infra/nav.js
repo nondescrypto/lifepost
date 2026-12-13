@@ -20,7 +20,7 @@
       {name: 'Body', href: 'self-work/body.html', button: ['Finding Commons', 'self-work/finding-commons.html'], items: [['Flowing Body', 'self-work/flowing-body.html'], ['Tempered Body', 'self-work/tempered-body.html'], ['Given Body', 'self-work/given-body.html'], ['Measured Body', 'self-work/measured-body.html']]},
       {name: 'Path', href: 'self-work/path.html', button: ['Keeping Time', 'self-work/keeping-time.html'], items: [['Meditation', 'self-work/meditation.html'], ['Retreat', 'self-work/retreat.html'], ['Service', 'self-work/service.html']]}
     ]},
-    {name: 'Ground Work', href: 'ground-work/index.html', accent: '#7c9a6a', wide: [['System Design', 'ground-work/system-design.html'], ['Blueprints', 'ground-work/blueprints.html']], groups: [
+    {name: 'Ground Work', href: 'ground-work/index.html', accent: '#7c9a6a', wide: [['Home Design', 'ground-work/home-design.html'], ['Blueprints', 'ground-work/blueprints.html']], groups: [
       {name: 'Energy', href: 'ground-work/energy.html', items: [['Power generation', 'ground-work/power-generation.html'], ['Energy storage', 'ground-work/energy-storage.html'], ['Heat', 'ground-work/heat.html']]},
       {name: 'Land', href: 'ground-work/land.html', items: [['Water', 'ground-work/water.html'], ['Food', 'ground-work/food.html'], ['Regeneration', 'ground-work/regeneration.html']]},
       {name: 'Shelter', href: 'ground-work/shelter.html', items: [['Modest living', 'ground-work/modest-living.html'], ['Materials', 'ground-work/materials.html'], ['Maintenance', 'ground-work/maintenance.html']]}
