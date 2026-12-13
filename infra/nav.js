@@ -26,8 +26,8 @@
       {name: 'Shelter', href: 'ground-work/shelter.html', items: [['Modest living', 'ground-work/modest-living.html'], ['Materials', 'ground-work/materials.html'], ['Maintenance', 'ground-work/maintenance.html']]}
     ]},
     {name: 'Net Work', href: 'net-work/index.html', accent: '#8193d0', groups: [
-      {name: 'Community', href: 'net-work/community.html', button: ['Sharing Tech', 'net-work/sharing-tech.html'], items: [['Village design', 'net-work/village-design.html'], ['Parallel systems', 'net-work/parallel-systems.html']]},
-      {name: 'Technology', href: 'net-work/technology.html', items: [['AI', 'net-work/ai.html'], ['Blockchain', 'net-work/blockchain.html'], ['Compute', 'net-work/compute.html'], ['Free Open Source Software', 'net-work/foss.html']]},
+      {name: 'Community', href: 'net-work/community.html', items: [['Village design', 'net-work/village-design.html'], ['Network design', 'net-work/network-design.html'], ['Virtual states', 'net-work/virtual-states.html']]},
+      {name: 'Technology', href: 'net-work/technology.html', button: ['Sharing Tech', 'net-work/sharing-tech.html'], items: [['AI', 'net-work/ai.html'], ['Blockchain', 'net-work/blockchain.html'], ['Compute', 'net-work/compute.html'], ['FOSS & Privacy', 'net-work/foss.html']]},
       {name: 'Exchange', href: 'net-work/exchange.html', items: [['Money', 'net-work/money.html'], ['Markets', 'net-work/markets.html'], ['Circular economy', 'net-work/circular-economy.html']]}
     ]}
   ];
