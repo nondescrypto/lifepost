@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Village Design</title>
 <link rel="stylesheet" href="../infra/subpage.css?v=6">
-<script src="../infra/nav.js?v=87" defer></script>
+<script src="../infra/nav.js?v=88" defer></script>
 <link rel="stylesheet" href="../self-work/body/body.css">
 <link rel="stylesheet" href="../self-work/body/fw.css?v=10">
 <style>
@@ -28,6 +28,14 @@
   .fold[open]{padding-bottom:24px}
   .fold > .part-lede:first-of-type{margin-top:0}
   .scroll td a{color:var(--accent)}
+  .cards + .together,.cell + .cards{margin-top:20px}
+  .cell{margin:0 0 24px;border:1px solid var(--hair);background:var(--panel);padding:20px}
+  .cell svg{display:block;width:100%;max-width:640px;margin:0 auto;font-family:var(--sans);font-size:13px}
+  .cell text{fill:var(--paper)}.cell .dim{opacity:.6;font-size:11px}.cell .dk{fill:var(--black)}.cell .sm{font-size:11px}
+  .cell line{stroke:var(--paper);stroke-width:1.5;opacity:.45;fill:none}.cell line.link{stroke-dasharray:4 3}
+  .cell .node{fill:var(--accent)}.cell .vr{fill:var(--panel);stroke:var(--accent);stroke-width:1.3}.cell .core{fill:var(--accent);opacity:.85}
+  .cell figcaption{text-align:center;font-size:.85rem;opacity:.7;margin-top:10px}
+  @media (max-width:600px){.cell{padding:14px 8px}.cell svg{font-size:20px}.cell .dim,.cell .sm{font-size:14px}}
   .subpanel h3.sub{font-family:var(--serif);font-weight:500;color:var(--accent);text-align:center;font-size:1.6rem;margin:56px 0 12px}
 </style>
 </head>
@@ -74,7 +82,7 @@
     </div>
     <div class="subpanel" id="basics-kinds" role="tabpanel">
     <h2 class="part" id="basics-scale">Types</h2>
-    <p class="part-lede">Human groups seem to have natural sizes: a household of 5 to 15, a cluster of 8 to 12 homes round a green, 20 to 40 homes where everyone knows everyone, and about 150 people, the limit of knowing each person well by Robin Dunbar&rsquo;s estimate. Beyond that, a village becomes a town of neighbourhoods.</p>
+    <p class="part-lede">Human groups seem to have natural sizes: a household of 5 to 15, a cluster of 8 to 12 homes round a green, 20 to 40 homes where everyone knows everyone, and about 150 people, the limit of knowing each person well by Robin Dunbar&rsquo;s estimate. Beyond that, a village becomes a town of neighbourhoods, or links with others into a network. See <a href="parallel-systems.html#basics-design">Network design</a>.</p>
     <div class="scroll"><table><thead><tr><th>Type</th><th>Scale</th><th>Shares</th><th>Example</th></tr></thead><tbody>
       <tr><td>Student and housing co-op</td><td>A household: 5&ndash;15 in a house; big co-ops run many houses</td><td>A house, chores, meals</td><td>Many university towns</td></tr>
       <tr><td>Income-sharing</td><td>A small village: a few dozen to about 100</td><td>Money, work, almost everything</td><td>Twin Oaks in Virginia, about 100 people, since 1967</td></tr>
@@ -318,6 +326,8 @@
         <tr><td>Strata or condominium</td><td>Own your home, share the rest</td><td>Familiar to banks</td></tr>
         <tr><td>Company or charity</td><td>An organisation owns, members use</td><td>Common for ecovillages</td></tr>
       </tbody></table></div>
+      <div class="together"><h3>A commons in miniature</h3>
+        <p>However it is owned, a village&rsquo;s shared land, workshop and common house are a commons: a resource, the people who use it, and the rules they make. The economist Elinor Ostrom found eight principles that lasting commons share, from clear boundaries to settling disputes close to home, and they hold at this scale too. See <a href="parallel-systems.html#commons-principles">The Commons</a>.</p></div>
       </div>
       </div>
     </section>
@@ -433,9 +443,49 @@
         <p>Layout, shared spaces and fitting the land. See <a href="#layout">Layout</a> and <a href="#shared">Shared spaces</a>.</p></section>
       <section class="section"><h3>Making it last</h3><span class="who">People</span>
         <p>Purpose, decisions, conflict and owning land together. See <a href="#lasting">Making It Last</a>.</p></section>
-      <section class="section"><h3>Connecting</h3><span class="who">Networks</span>
-        <p>No community is an island. See <a href="parallel-systems.html">Parallel Systems</a>.</p></section>
     </div>
+    <h3 class="sub" id="starting-beyond" style="margin-top:40px">Beyond one village</h3>
+    <p class="part-lede">No village can do everything alone. A village of 150 can feed and house itself, share a workshop and look after its own; it cannot run a mill, train a doctor or speak for itself to a government.</p>
+    <figure class="cell">
+      <svg viewBox="0 0 640 290" role="img" aria-label="One village in the centre, holding its homes, common house, garden and workshop. Around it six neighbouring villages, each linked to it by what one village cannot do alone: seed and knowledge, trade, big machines such as a mill, one voice outward, specialists such as a doctor or teacher, and help in a bad year">
+        <line class="link" x1="256.3" y1="130.9" x2="130.7" y2="97.1"/>
+        <line class="link" x1="320.0" y1="82.0" x2="320.0" y2="52.0"/>
+        <line class="link" x1="383.7" y1="130.9" x2="509.3" y2="97.1"/>
+        <line class="link" x1="383.7" y1="165.1" x2="509.3" y2="198.9"/>
+        <line class="link" x1="320.0" y1="214.0" x2="320.0" y2="244.0"/>
+        <line class="link" x1="256.3" y1="165.1" x2="130.7" y2="198.9"/>
+        <circle class="vr" cx="119.1" cy="94.0" r="9"/><circle class="node" cx="119.1" cy="94.0" r="3"/>
+        <text x="119.1" y="78.0" text-anchor="middle" class="dim">seed and knowledge</text>
+        <circle class="vr" cx="320.0" cy="40.0" r="9"/><circle class="node" cx="320.0" cy="40.0" r="3"/>
+        <text x="320.0" y="24.0" text-anchor="middle" class="dim">trade</text>
+        <circle class="vr" cx="520.9" cy="94.0" r="9"/><circle class="node" cx="520.9" cy="94.0" r="3"/>
+        <text x="520.9" y="78.0" text-anchor="middle" class="dim">a mill, a sawmill</text>
+        <circle class="vr" cx="520.9" cy="202.0" r="9"/><circle class="node" cx="520.9" cy="202.0" r="3"/>
+        <text x="520.9" y="228.0" text-anchor="middle" class="dim">one voice outward</text>
+        <circle class="vr" cx="320.0" cy="256.0" r="9"/><circle class="node" cx="320.0" cy="256.0" r="3"/>
+        <text x="320.0" y="282.0" text-anchor="middle" class="dim">a doctor, a teacher</text>
+        <circle class="vr" cx="119.1" cy="202.0" r="9"/><circle class="node" cx="119.1" cy="202.0" r="3"/>
+        <text x="119.1" y="228.0" text-anchor="middle" class="dim">help in a bad year</text>
+        <circle class="core" cx="320" cy="148" r="64"/>
+        <text x="320" y="130" text-anchor="middle" class="dk">one village</text>
+        <text x="320" y="150" text-anchor="middle" class="dk sm">homes, a common</text>
+        <text x="320" y="164" text-anchor="middle" class="dk sm">house, a garden</text>
+        <text x="320" y="178" text-anchor="middle" class="dk sm">and workshop</text>
+      </svg>
+      <figcaption>What one village holds for itself, and what it needs its neighbours for.</figcaption>
+    </figure>
+    <div class="cards two">
+      <section class="section"><h3>How villages link</h3><span class="who">Shapes</span>
+        <p>Around one centre, through a few hubs, or neighbour to neighbour. See <a href="parallel-systems.html#basics-shapes">Shapes of a network</a>.</p></section>
+      <section class="section"><h3>What they share</h3><span class="who">Flows</span>
+        <p>Seed, trade, tools, people, care and a voice, each in the shape that suits it. See <a href="parallel-systems.html#basics-shares">What a network shares</a>.</p></section>
+      <section class="section"><h3>How they keep it</h3><span class="who">The commons</span>
+        <p>Rivers, forests and knowledge held across many villages, at the smallest level that can care for each. See <a href="parallel-systems.html#commons">The Commons</a>.</p></section>
+      <section class="section"><h3>Who already does</h3><span class="who">Around the world</span>
+        <p>From village federations in India to co-operatives in the Basque Country. See <a href="parallel-systems.html#world">Around the World</a>.</p></section>
+    </div>
+    <div class="together"><h3>Next: Parallel Systems</h3>
+      <p>Not one village but a grid of them: networks of communities, and the tools that connect them. Continue to <a href="parallel-systems.html">Parallel Systems</a>.</p></div>
   </section>
 
   <section class="fw-extra" id="sources" hidden>
