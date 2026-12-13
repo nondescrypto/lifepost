@@ -20,7 +20,7 @@
   <div class="fw-tabs fw-line fw-below" aria-label="Compute">
     <button type="button" class="fw-side" data-extra="sources" aria-pressed="false">Sources</button>
     <div class="fw-mid" role="tablist" aria-label="Compute">
-      <button type="button" role="tab" data-fw="basics" aria-controls="basics">Basics</button>
+      <button type="button" role="tab" data-fw="basics" aria-controls="basics">History</button>
       <button type="button" role="tab" data-fw="foundations" aria-controls="foundations">Foundations</button>
       <button type="button" role="tab" data-fw="the-machine" aria-controls="the-machine">The Machine</button>
       <button type="button" role="tab" data-fw="vision" aria-controls="vision">Vision</button>
@@ -29,17 +29,299 @@
   </div>
 
   <section class="fw" id="basics" role="tabpanel">
-    <h2 class="part" id="basics-big">The big picture</h2>
-    <p class="part-lede">A computer is nothing but switches, billions of them, arranged in clever ways. Every step from a single switch to a working machine can be understood. That is the journey of these tabs.</p>
-    <div class="subtabs" role="tablist" aria-label="Sections"><button type="button" role="tab" data-sub="basics-book" aria-controls="basics-book">The book</button><button type="button" role="tab" data-sub="basics-ladder" aria-controls="basics-ladder">The ladder</button></div>
+    <h2 class="part" id="basics-big">History</h2>
+    <p class="part-lede">A computer is nothing but switches, billions of them, arranged in clever ways. Here is how we got from gears to silicon, and what people hoped computers would become.</p>
+    <div class="subtabs" role="tablist" aria-label="Sections"><button type="button" role="tab" data-sub="basics-kinds" aria-controls="basics-kinds">Evolution of computers</button><button type="button" role="tab" data-sub="basics-history" aria-controls="basics-history">A short history</button><button type="button" role="tab" data-sub="basics-book" aria-controls="basics-book">The book</button></div>
+    <div class="subpanel" id="basics-kinds" role="tabpanel">
+    <h2 class="part">Evolution of computers</h2>
+    <p class="part-lede">Every computer is the same idea: switches that turn each other on and off. What changed was the switch, from gears to atoms, each step smaller, faster and cheaper.</p>
+    <figure class="cell">
+      <svg viewBox="0 0 640 280" role="img" aria-label="Six steps in building computers: gears turned by hand in 1642, relays in 1941, vacuum tubes in 1945, chips etched in silicon from 1959, a whole processor on one chip in 1971, and computers in every pocket and in the cloud from 2007">
+        <rect class="ai-step" x="24.0" y="210.0" width="92.0" height="40.0" rx="4"/>
+        <text x="70.0" y="202.0" text-anchor="middle" class="loop-acc dim">1642</text>
+        <text x="70.0" y="234.0" text-anchor="middle">Gears</text>
+        <text x="70.0" y="270" text-anchor="middle" class="dim">turned by hand</text>
+        <rect class="ai-step" x="124.0" y="178.0" width="92.0" height="72.0" rx="4"/>
+        <text x="170.0" y="170.0" text-anchor="middle" class="loop-acc dim">1941</text>
+        <text x="170.0" y="202.0" text-anchor="middle">Relays</text>
+        <text x="170.0" y="270" text-anchor="middle" class="dim">clicking switches</text>
+        <rect class="ai-step" x="224.0" y="146.0" width="92.0" height="104.0" rx="4"/>
+        <text x="270.0" y="138.0" text-anchor="middle" class="loop-acc dim">1945</text>
+        <text x="270.0" y="170.0" text-anchor="middle">Tubes</text>
+        <text x="270.0" y="270" text-anchor="middle" class="dim">glowing switches</text>
+        <rect class="ai-step" x="324.0" y="114.0" width="92.0" height="136.0" rx="4"/>
+        <text x="370.0" y="106.0" text-anchor="middle" class="loop-acc dim">1959</text>
+        <text x="370.0" y="138.0" text-anchor="middle">Chips</text>
+        <text x="370.0" y="270" text-anchor="middle" class="dim">etched in silicon</text>
+        <rect class="ai-step" x="424.0" y="82.0" width="92.0" height="168.0" rx="4"/>
+        <text x="470.0" y="74.0" text-anchor="middle" class="loop-acc dim">1971</text>
+        <text x="470.0" y="106.0" text-anchor="middle">One chip</text>
+        <text x="470.0" y="270" text-anchor="middle" class="dim">a whole processor</text>
+        <rect class="ai-step" x="524.0" y="50.0" width="92.0" height="200.0" rx="4"/>
+        <text x="570.0" y="42.0" text-anchor="middle" class="loop-acc dim">2007</text>
+        <text x="570.0" y="74.0" text-anchor="middle">Pocket</text>
+        <text x="570.0" y="270" text-anchor="middle" class="dim">and the cloud</text>
+        <line x1="40" y1="28" x2="596.0" y2="28.0"/><polygon class="loop-ah" points="600,28 593.7,31.0 593.7,25.0"/>
+        <text x="40" y="16" text-anchor="start" class="dim">smaller, faster, cheaper: the same switching, a billion times over</text>
+      </svg>
+      <figcaption>Six steps in the switch. Each did the same job as the last, thousands of times faster.</figcaption>
+    </figure>
+    <div class="cards four">
+      <section class="section"><h3>Gears</h3><span class="who">1642</span>
+        <p>Blaise Pascal built an adding machine of gears for his father, a tax official. Babbage later designed whole engines of gears; never finished in his life, one was built from his plans in 1991, and worked.</p></section>
+      <section class="section"><h3>Relays</h3><span class="who">1941</span>
+        <p>In Berlin, Konrad Zuse&rsquo;s Z3 used about 2,600 clicking relays: the first working programmable computer. Harvard&rsquo;s Mark I followed in 1944.</p></section>
+      <section class="section"><h3>Tubes</h3><span class="who">1945</span>
+        <p>Glass vacuum tubes switch with no moving parts, a thousand times faster. ENIAC had about 18,000; Britain&rsquo;s Colossus, built to break German codes, about 2,500.</p></section>
+      <section class="section"><h3>Chips</h3><span class="who">1959</span>
+        <p>The transistor, from 1947, did a tube&rsquo;s job in a speck of crystal. Jack Kilby and Robert Noyce then put many on one piece: the integrated circuit.</p></section>
+      <section class="section"><h3>One chip</h3><span class="who">1971</span>
+        <p>Intel&rsquo;s 4004 put a whole processor, about 2,300 transistors, on a chip the size of a fingernail. Computers could now be cheap and small.</p></section>
+      <section class="section"><h3>Pocket and cloud</h3><span class="who">2007 on</span>
+        <p>Smartphones put a computer in billions of pockets, and warehouses of computers, &ldquo;the cloud&rdquo;, do much of the work far away.</p></section>
+    </div>
+    <h3 class="sub" id="basics-then" style="margin-top:36px">Then and now</h3>
+    <div class="scroll"><table><thead><tr><th></th><th>ENIAC, 1945</th><th>A phone today</th></tr></thead><tbody>
+      <tr><td>Weight</td><td>About 27 tonnes</td><td>About 200 grams</td></tr>
+      <tr><td>Power</td><td>About 150 kilowatts</td><td>A few watts</td></tr>
+      <tr><td>Switches</td><td>About 18,000 vacuum tubes</td><td>Around 20 billion transistors</td></tr>
+      <tr><td>Speed</td><td>About 5,000 additions a second</td><td>Tens of billions of operations a second</td></tr>
+      <tr><td>Cost</td><td>About half a million dollars, in 1946</td><td>A few hundred dollars</td></tr>
+    </tbody></table></div>
+    <figure class="cell">
+      <svg viewBox="0 0 640 256" role="img" aria-label="Transistors on one chip, on a scale where each step is a thousand times more. From about 2,300 on the Intel 4004 in 1971, to 29,000 on the 8086 in 1978, 3 million on the Pentium in 1993, 42 million on the Pentium 4 in 2000, 16 billion on the Apple M1 in 2020 and 208 billion on Nvidia’s B200 in 2024: a nearly straight line, doubling about every two years">
+        <line class="faint" x1="80" y1="220.0" x2="600" y2="220.0"/>
+        <text x="72" y="224.0" text-anchor="end" class="dim">thousand</text>
+        <line class="faint" x1="80" y1="154.7" x2="600" y2="154.7"/>
+        <text x="72" y="158.7" text-anchor="end" class="dim">million</text>
+        <line class="faint" x1="80" y1="89.3" x2="600" y2="89.3"/>
+        <text x="72" y="93.3" text-anchor="end" class="dim">billion</text>
+        <line class="faint" x1="80" y1="24.0" x2="600" y2="24.0"/>
+        <text x="72" y="28.0" text-anchor="end" class="dim">trillion</text>
+        <line x1="80" y1="220" x2="600" y2="220"/>
+        <line x1="80.0" y1="220" x2="80.0" y2="226"/>
+        <text x="80.0" y="242" text-anchor="middle" class="dim">1970</text>
+        <line x1="172.9" y1="220" x2="172.9" y2="226"/>
+        <text x="172.9" y="242" text-anchor="middle" class="dim">1980</text>
+        <line x1="265.7" y1="220" x2="265.7" y2="226"/>
+        <text x="265.7" y="242" text-anchor="middle" class="dim">1990</text>
+        <line x1="358.6" y1="220" x2="358.6" y2="226"/>
+        <text x="358.6" y="242" text-anchor="middle" class="dim">2000</text>
+        <line x1="451.4" y1="220" x2="451.4" y2="226"/>
+        <text x="451.4" y="242" text-anchor="middle" class="dim">2010</text>
+        <line x1="544.3" y1="220" x2="544.3" y2="226"/>
+        <text x="544.3" y="242" text-anchor="middle" class="dim">2020</text>
+        <path class="ai-curve" d="M89.3,212.1 L154.3,188.2 L219.3,166.9 L293.6,144.0 L358.6,119.3 L414.3,101.0 L470.0,86.2 L544.3,63.1 L562.9,47.9 L581.4,38.9"/>
+        <circle class="node" cx="89.3" cy="212.1" r="4"><title>4004, 1971: about 2,300 transistors</title></circle>
+        <text x="97.3" y="216.1" text-anchor="start" class="dim">4004</text>
+        <circle class="node" cx="154.3" cy="188.2" r="4"><title>8086, 1978: about 29,000 transistors</title></circle>
+        <text x="162.3" y="192.2" text-anchor="start" class="dim">8086</text>
+        <circle class="node" cx="219.3" cy="166.9" r="4"><title>386, 1985: about 275,000 transistors</title></circle>
+        <text x="227.3" y="170.9" text-anchor="start" class="dim">386</text>
+        <circle class="node" cx="293.6" cy="144.0" r="4"><title>Pentium, 1993: about 3,100,000 transistors</title></circle>
+        <text x="301.6" y="148.0" text-anchor="start" class="dim">Pentium</text>
+        <circle class="node" cx="358.6" cy="119.3" r="4"><title>Pentium 4, 2000: about 42,000,000 transistors</title></circle>
+        <text x="366.6" y="123.3" text-anchor="start" class="dim">Pentium 4</text>
+        <circle class="node" cx="414.3" cy="101.0" r="4"><title>Core 2, 2006: about 291,000,000 transistors</title></circle>
+        <text x="422.3" y="105.0" text-anchor="start" class="dim">Core 2</text>
+        <circle class="node" cx="470.0" cy="86.2" r="4"><title>a 2012 chip, 2012: about 1,400,000,000 transistors</title></circle>
+        <circle class="node" cx="544.3" cy="63.1" r="4"><title>Apple M1, 2020: about 16,000,000,000 transistors</title></circle>
+        <text x="552.3" y="79.1" text-anchor="start" class="dim">Apple M1</text>
+        <circle class="node" cx="562.9" cy="47.9" r="4"><title>Nvidia H100, 2022: about 80,000,000,000 transistors</title></circle>
+        <circle class="node" cx="581.4" cy="38.9" r="4"><title>Nvidia B200, 2024: about 208,000,000,000 transistors</title></circle>
+        <text x="571.4" y="32.9" text-anchor="end" class="dim">Nvidia B200</text>
+        <text x="80" y="14" text-anchor="start" class="dim">Transistors on one chip (each line is a thousand times more)</text>
+      </svg>
+      <figcaption>Each grid line is a thousand times more. Hover over a point for its chip.</figcaption>
+    </figure>
+    <div class="together"><h3>Moore&rsquo;s law</h3>
+      <p>In 1965 Gordon Moore, later a founder of Intel, noticed the number of parts on a chip doubled about every year; in 1975 he revised it to every two years. It held for fifty years. Now transistors are only tens of atoms across, a leading chip factory costs over $20 billion, and the doubling has slowed.</p></div>
+    </div>
+    <div class="subpanel" id="basics-history" role="tabpanel">
+    <h2 class="part">A short history</h2>
+    <p class="part-lede">From beads and gears to chips in every pocket, and the people who imagined what computers were for.</p>
+    <div class="subtabs inner" role="tablist" aria-label="Eras"><button type="button" role="tab" data-sub="hist-gears" aria-controls="hist-gears">Counting machines, to 1900</button><button type="button" role="tab" data-sub="hist-war" aria-controls="hist-war">The first computers, 1930s and 40s</button><button type="button" role="tab" data-sub="hist-chips" aria-controls="hist-chips">Transistors and chips, 1947 to the 70s</button><button type="button" role="tab" data-sub="hist-personal" aria-controls="hist-personal">Personal computers, 1970s to 90s</button><button type="button" role="tab" data-sub="hist-everywhere" aria-controls="hist-everywhere">Everywhere, 2000s on</button><button type="button" role="tab" data-sub="hist-future" aria-controls="hist-future">What they thought would come</button></div>
+    <div class="subpanel" id="hist-gears" role="tabpanel">
+    <h2 class="part">Counting machines, to 1900</h2>
+      <div class="cards four">
+        <section class="section"><h3>The abacus</h3><span class="who">Ancient</span>
+          <p>Beads on rods, used for thousands of years and still in use. Skilled users can beat a calculator at adding.</p></section>
+        <section class="section"><h3>John Napier</h3><span class="who">1614</span>
+          <p>Invented logarithms, which turn multiplying into adding, and &ldquo;Napier&rsquo;s bones&rdquo; for working sums by hand. The slide rule followed.</p></section>
+        <section class="section"><h3>Pascal and Leibniz</h3><span class="who">1642 and 1670s</span>
+          <p>Pascal&rsquo;s machine added; Leibniz&rsquo;s could multiply. Leibniz also wrote on binary in 1703, seeing all numbers in 1 and 0.</p></section>
+        <section class="section"><h3>Joseph Marie Jacquard</h3><span class="who">1804 &middot; punched cards</span>
+          <p>A loom that wove patterns from a chain of punched cards: a hole or no hole, a thread up or down. Programs, of a kind, for cloth.</p></section>
+        <section class="section"><h3>Charles Babbage</h3><span class="who">1822 and 1837</span>
+          <p>Designed a Difference Engine to print error-free tables, then the Analytical Engine: a mill to calculate, a store to remember, programmed by Jacquard&rsquo;s cards. A computer in all but metal.</p></section>
+        <section class="section"><h3>Ada Lovelace</h3><span class="who">1843</span>
+          <p>Saw that the Engine could work on any symbols, not just numbers: it &ldquo;weaves algebraical patterns just as the Jacquard loom weaves flowers and leaves.&rdquo;</p></section>
+        <section class="section"><h3>George Boole</h3><span class="who">1854</span>
+          <p><i>The Laws of Thought</i> turned logic into algebra, with true and false as 1 and 0. See <a href="#logic">Logic</a>.</p></section>
+        <section class="section"><h3>Herman Hollerith</h3><span class="who">1890</span>
+          <p>Counted the US census with punched cards and electric tabulators, in months instead of years. His firm became part of IBM.</p></section>
+      </div>
+    </div>
+    <div class="subpanel" id="hist-war" role="tabpanel">
+    <h2 class="part">The first computers, 1930s and 40s</h2>
+      <div class="cards four">
+        <section class="section"><h3>Alan Turing</h3><span class="who">1936</span>
+          <p>Imagined a machine reading and writing symbols on a tape, and showed one &ldquo;universal&rdquo; machine could do the work of any other. Every computer is one.</p></section>
+        <section class="section"><h3>Claude Shannon</h3><span class="who">1937</span>
+          <p>In his master&rsquo;s thesis, showed that relay circuits could carry out Boole&rsquo;s logic, and so do arithmetic. Switches became thought.</p></section>
+        <section class="section"><h3>Konrad Zuse</h3><span class="who">1941</span>
+          <p>Built the Z3 in his parents&rsquo; flat in Berlin, programmable, in binary, from relays. It was destroyed in a bombing raid in 1943.</p></section>
+        <section class="section"><h3>Tommy Flowers</h3><span class="who">1944</span>
+          <p>A post office engineer who built Colossus at Bletchley Park to break German codes, trusting vacuum tubes when others thought them too unreliable. Kept secret for thirty years.</p></section>
+        <section class="section"><h3>ENIAC and its programmers</h3><span class="who">1945</span>
+          <p>Built by John Mauchly and J. Presper Eckert for the US Army. Six women, Kathleen McNulty, Jean Jennings, Betty Snyder, Marlyn Wescoff, Frances Bilas and Ruth Lichterman, worked out how to program it, by hand, from wiring diagrams.</p></section>
+        <section class="section"><h3>John von Neumann</h3><span class="who">1945</span>
+          <p>His report on the EDVAC set out the stored-program design: instructions kept in memory alongside data. In 1948 the Manchester &ldquo;Baby&rdquo; ran the first such program.</p></section>
+      </div>
+    </div>
+    <div class="subpanel" id="hist-chips" role="tabpanel">
+    <h2 class="part">Transistors and chips, 1947 to the 70s</h2>
+      <div class="cards four">
+        <section class="section"><h3>Bardeen, Brattain and Shockley</h3><span class="who">1947 &middot; the transistor</span>
+          <p>At Bell Labs, a switch made of crystal: no glow, no heat, no moving parts.</p></section>
+        <section class="section"><h3>Grace Hopper</h3><span class="who">1952 and 1959</span>
+          <p>Wrote one of the first compilers, which turn words into machine code, and shaped COBOL, a language for business still running banks today.</p></section>
+        <section class="section"><h3>Kilby and Noyce</h3><span class="who">1958 and 1959 &middot; the chip</span>
+          <p>Each found how to make many parts on one piece of semiconductor. Noyce&rsquo;s silicon method won out, and he co-founded Intel.</p></section>
+        <section class="section"><h3>Gordon Moore</h3><span class="who">1965</span>
+          <p>Predicted chips would keep doubling in parts. The prediction became a target the industry worked to.</p></section>
+        <section class="section"><h3>Douglas Engelbart</h3><span class="who">1968 &middot; the mother of all demos</span>
+          <p>In ninety minutes showed the mouse, windows, linked text, shared editing and a video call, decades early.</p></section>
+        <section class="section"><h3>Thompson and Ritchie</h3><span class="who">1969 and 1972</span>
+          <p>Wrote Unix and the C language at Bell Labs. Their ideas run inside Linux, Android, macOS and iPhones today.</p></section>
+        <section class="section"><h3>The 4004</h3><span class="who">1971</span>
+          <p>Federico Faggin, Ted Hoff, Stanley Mazor and Masatoshi Shima put a whole processor on one chip, for a Japanese calculator.</p></section>
+      </div>
+    </div>
+    <div class="subpanel" id="hist-personal" role="tabpanel">
+    <h2 class="part">Personal computers, 1970s to 90s</h2>
+      <div class="cards four">
+        <section class="section"><h3>Alan Kay</h3><span class="who">1972 &middot; the Dynabook</span>
+          <p>Imagined a book-sized computer for children to learn by making things. At Xerox, his team built windows and icons on the Alto, in 1973.</p></section>
+        <section class="section"><h3>Steve Wozniak</h3><span class="who">1976 and 1977</span>
+          <p>Designed the Apple I and II, among the first computers people could buy and use at home. Shared his designs freely at a hobbyists&rsquo; club.</p></section>
+        <section class="section"><h3>The IBM PC</h3><span class="who">1981</span>
+          <p>Built from parts anyone could buy, so others could copy it. Its descendants filled the world&rsquo;s offices.</p></section>
+        <section class="section"><h3>Richard Stallman</h3><span class="who">1983 &middot; free software</span>
+          <p>Began GNU, a free operating system, and argued users should be free to run, study, share and change their software. See <a href="foss.html">FOSS</a>.</p></section>
+        <section class="section"><h3>Tim Berners-Lee</h3><span class="who">1989 to 1991 &middot; the web</span>
+          <p>Invented the web at CERN and gave it away, unpatented. At the London Olympics of 2012 he typed: &ldquo;This is for everyone.&rdquo;</p></section>
+        <section class="section"><h3>Linus Torvalds</h3><span class="who">1991 &middot; Linux</span>
+          <p>A Finnish student shared a small kernel. With GNU and thousands of helpers, it now runs most servers, every Android phone and all the fastest supercomputers.</p></section>
+      </div>
+    </div>
+    <div class="subpanel" id="hist-everywhere" role="tabpanel">
+    <h2 class="part">Everywhere, 2000s on</h2>
+      <div class="cards four">
+        <section class="section"><h3>Sophie Wilson and Steve Furber</h3><span class="who">1985 &middot; ARM</span>
+          <p>Designed a small, frugal processor at Acorn in Cambridge. Its descendants are in nearly every phone.</p></section>
+        <section class="section"><h3>The cloud</h3><span class="who">2006 on</span>
+          <p>Amazon began renting computing by the hour. Much of the world&rsquo;s software now runs in a few companies&rsquo; data centres.</p></section>
+        <section class="section"><h3>The smartphone</h3><span class="who">2007 on</span>
+          <p>A computer, camera, map and phone in one, carried by most adults on Earth.</p></section>
+        <section class="section"><h3>Hitting the wall</h3><span class="who">About 2005</span>
+          <p>Chips could no longer run faster without melting, so speeds stalled near 3 to 4 gigahertz. Makers put many processors, &ldquo;cores&rdquo;, on each chip instead.</p></section>
+        <section class="section"><h3>Graphics chips</h3><span class="who">2007 on</span>
+          <p>Chips with thousands of simple cores, made for games, turned out to suit science and then AI. See <a href="ai.html#learning-back">AI</a>.</p></section>
+        <section class="section"><h3>Permacomputing</h3><span class="who">2020s</span>
+          <p>A small movement to make computing last: old machines kept running, software that needs little, power from the sun. See <a href="#vision">Vision</a>.</p></section>
+      </div>
+    </div>
+    <div class="subpanel" id="hist-future" role="tabpanel">
+    <h2 class="part">What they thought would come</h2>
+      <figure class="cell">
+        <svg viewBox="0 0 640 296" role="img" aria-label="A rough map of thinkers about computers. Across: who they think computers are for, from institutions to every person. Up: how hopeful they are. Kay, Engelbart, Licklider and Moore high; Wozniak, Berners-Lee, Stallman to the right; Weizenbaum, Postman, Zuboff, Turkle and Illich low">
+          <line x1="60" y1="250" x2="610" y2="250"/>
+          <line x1="60" y1="250" x2="60" y2="20"/>
+          <text x="335" y="282" text-anchor="middle" class="dim">Who is it for?  institutions and experts → every person</text>
+          <text x="30" y="135" text-anchor="middle" class="dim" transform="rotate(-90 30 135)">How hopeful?  wary → hopeful</text>
+          <circle class="node" cx="100" cy="150" r="4"/>
+          <text x="108" y="154" text-anchor="start" class="dim">Babbage</text>
+          <circle class="node" cx="130" cy="100" r="4"/>
+          <text x="138" y="104" text-anchor="start" class="dim">Lovelace</text>
+          <circle class="node" cx="300" cy="120" r="4"/>
+          <text x="308" y="124" text-anchor="start" class="dim">Bush</text>
+          <circle class="node" cx="350" cy="70" r="4"/>
+          <text x="358" y="74" text-anchor="start" class="dim">Licklider</text>
+          <circle class="node" cx="420" cy="58" r="4"/>
+          <text x="428" y="62" text-anchor="start" class="dim">Engelbart</text>
+          <circle class="node" cx="520" cy="40" r="4"/>
+          <text x="528" y="44" text-anchor="start" class="dim">Kay</text>
+          <circle class="node" cx="560" cy="96" r="4"/>
+          <text x="568" y="100" text-anchor="start" class="dim">Wozniak</text>
+          <circle class="node" cx="540" cy="145" r="4"/>
+          <text x="548" y="149" text-anchor="start" class="dim">Stallman</text>
+          <circle class="node" cx="500" cy="118" r="4"/>
+          <text x="508" y="122" text-anchor="start" class="dim">Berners-Lee</text>
+          <circle class="node" cx="210" cy="60" r="4"/>
+          <text x="218" y="64" text-anchor="start" class="dim">Moore</text>
+          <circle class="node" cx="260" cy="226" r="4"/>
+          <text x="268" y="230" text-anchor="start" class="dim">Weizenbaum</text>
+          <circle class="node" cx="470" cy="220" r="4"/>
+          <text x="478" y="224" text-anchor="start" class="dim">Illich</text>
+          <circle class="node" cx="150" cy="214" r="4"/>
+          <text x="158" y="218" text-anchor="start" class="dim">Postman</text>
+          <circle class="node" cx="330" cy="238" r="4"/>
+          <text x="338" y="242" text-anchor="start" class="dim">Zuboff</text>
+          <circle class="node" cx="420" cy="200" r="4"/>
+          <text x="428" y="204" text-anchor="start" class="dim">Turkle</text>
+        </svg>
+        <figcaption>Our rough reading of where each stands, not their own words. Across: who they think computers are for. Up: how hopeful they are.</figcaption>
+      </figure>
+      <div class="cards four">
+        <section class="section"><h3>Engines of thought</h3><span class="who">Babbage, Lovelace, Moore</span>
+          <p>Machines to take the drudgery out of calculation, and to keep getting faster and cheaper.</p></section>
+        <section class="section"><h3>Mind amplifiers</h3><span class="who">Bush, Licklider, Engelbart, Kay</span>
+          <p>Not machines that think for us, but tools to think with. &ldquo;The best way to predict the future is to invent it,&rdquo; said Kay.</p></section>
+        <section class="section"><h3>For everyone</h3><span class="who">Wozniak, Stallman, Berners-Lee</span>
+          <p>Computers, software and the web as things every person can own, understand, share and change.</p></section>
+        <section class="section"><h3>Use with care</h3><span class="who">Weizenbaum, Illich, Postman, Turkle, Zuboff</span>
+          <p>Tools shape their users. Computers can deskill us, isolate us, and watch us for profit. Ivan Illich asked for &ldquo;convivial&rdquo; tools, that serve people rather than manage them.</p></section>
+      </div>
+      <div class="together"><h3>Notice the pattern</h3>
+        <p>The hopeful built the machines; the wary described what happened when they were owned by a few. Both were right. Which future we get depends less on the switches than on who holds them.</p></div>
+    </div>
+    </div>
     <div class="subpanel" id="basics-book" role="tabpanel">
     <h2 class="part">The book</h2>
     <div class="together"><h3>Code, by Charles Petzold</h3>
       <p>Code: The Hidden Language of Computer Hardware and Software (1999, second edition 2022) starts with two children signalling across a street with flashlights, and climbs, one small step at a time, to a working computer. No step needs more than the one before it. These tabs follow the same path in brief. For the full climb, read the book; its companion site lets you play with each circuit.</p></div>
-    </div>
-    <div class="subpanel" id="basics-ladder" role="tabpanel">
-    <h2 class="part">The ladder</h2>
-    <div class="flow"><div class="node"><b>Codes</b>Anything can be said with two signals</div><i></i><div class="node"><b>Switches</b>Electricity can flip a switch</div><i></i><div class="node"><b>Logic</b>Switches together can decide</div><i></i><div class="node"><b>Binary</b>Two signals can count</div><i></i><div class="node"><b>Adding</b>Logic can do arithmetic</div><i></i><div class="node"><b>Memory</b>A loop can remember</div><i></i><div class="node"><b>Processor</b>Numbers can be instructions</div><i></i><div class="node"><b>Software</b>Instructions can build worlds</div></div>
+    <figure class="cell">
+      <svg viewBox="0 0 640 296" role="img" aria-label="A ladder of eight rungs, from the bottom: codes, switches, logic, binary, adding, memory, processor, software. Each needs only the one below">
+        <line x1="200" y1="20" x2="200" y2="284"/>
+        <line x1="440" y1="20" x2="440" y2="284"/>
+        <line x1="200" y1="270" x2="440" y2="270"/>
+        <text x="190" y="274" text-anchor="end">Codes</text>
+        <text x="450" y="274" text-anchor="start" class="dim">two signals say anything</text>
+        <line x1="200" y1="236" x2="440" y2="236"/>
+        <text x="190" y="240" text-anchor="end">Switches</text>
+        <text x="450" y="240" text-anchor="start" class="dim">electricity flips a switch</text>
+        <line x1="200" y1="202" x2="440" y2="202"/>
+        <text x="190" y="206" text-anchor="end">Logic</text>
+        <text x="450" y="206" text-anchor="start" class="dim">switches decide</text>
+        <line x1="200" y1="168" x2="440" y2="168"/>
+        <text x="190" y="172" text-anchor="end">Binary</text>
+        <text x="450" y="172" text-anchor="start" class="dim">two states count</text>
+        <line x1="200" y1="134" x2="440" y2="134"/>
+        <text x="190" y="138" text-anchor="end">Adding</text>
+        <text x="450" y="138" text-anchor="start" class="dim">logic does sums</text>
+        <line x1="200" y1="100" x2="440" y2="100"/>
+        <text x="190" y="104" text-anchor="end">Memory</text>
+        <text x="450" y="104" text-anchor="start" class="dim">a loop remembers</text>
+        <line x1="200" y1="66" x2="440" y2="66"/>
+        <text x="190" y="70" text-anchor="end">Processor</text>
+        <text x="450" y="70" text-anchor="start" class="dim">numbers become instructions</text>
+        <line x1="200" y1="32" x2="440" y2="32"/>
+        <text x="190" y="36" text-anchor="end">Software</text>
+        <text x="450" y="36" text-anchor="start" class="dim">instructions build worlds</text>
+      </svg>
+      <figcaption>The ladder these tabs climb. Each rung needs only the one below.</figcaption>
+    </figure>
     </div>
   </section>
 
@@ -54,14 +336,76 @@
     <section class="panel" id="codes" role="tabpanel">
       <h2 class="part" id="codes-big">Codes</h2>
       <p class="part-lede">Before electronics, people learned that anything can be said with just two kinds of signal, if you combine enough of them.</p>
-      <div class="cards">
+      <div class="subtabs" role="tablist" aria-label="Sections"><button type="button" role="tab" data-sub="codes-signals" aria-controls="codes-signals">Two signals</button><button type="button" role="tab" data-sub="codes-doubling" aria-controls="codes-doubling">The doubling</button><button type="button" role="tab" data-sub="codes-bit" aria-controls="codes-bit">Bits and bytes</button></div>
+      <div class="subpanel" id="codes-signals" role="tabpanel">
+      <h2 class="part">Two signals</h2>
+      <div class="cards four">
         <section class="section"><h3>Morse code</h3><span class="who">1830s and 40s</span>
-          <p>Short and long: dot and dash. Letters are patterns of them. A flashlight, a drum or a wire will carry it.</p></section>
+          <p>Short and long: dot and dash. Letters are patterns of them. A flashlight, a drum or a wire will carry it. The first long telegraph line, in 1844, sent &ldquo;What hath God wrought&rdquo;.</p></section>
         <section class="section"><h3>Braille</h3><span class="who">1824</span>
           <p>Louis Braille&rsquo;s six dots, each raised or flat: 64 patterns, enough for letters, numbers and more.</p></section>
+        <section class="section"><h3>Punched cards</h3><span class="who">1804 on</span>
+          <p>A hole or no hole. They steered looms, counted censuses, and fed programs to computers into the 1970s.</p></section>
+        <section class="section"><h3>Barcodes</h3><span class="who">1974</span>
+          <p>Thick and thin bars, read by a laser. The first scanned in a shop was a packet of chewing gum.</p></section>
       </div>
-      <h2 class="part" id="codes-doubling">The doubling</h2>
+      </div>
+      <div class="subpanel" id="codes-doubling" role="tabpanel">
+      <h2 class="part">The doubling</h2>
       <p class="part-lede">Each extra two-way signal doubles what you can say.</p>
+      <figure class="cell">
+        <svg viewBox="0 0 640 240" role="img" aria-label="A branching tree. One two-way choice gives 2 patterns, two give 4, three give 8: 000, 001, 010, 011, 100, 101, 110 and 111">
+          <circle class="hub" cx="320" cy="30" r="5"/>
+          <line x1="320" y1="30" x2="180.0" y2="90"/>
+          <text x="242.0" y="60.0" text-anchor="end" class="loop-acc dim">0</text>
+          <line x1="320" y1="30" x2="460.0" y2="90"/>
+          <text x="398.0" y="60.0" text-anchor="start" class="loop-acc dim">1</text>
+          <line x1="180.0" y1="90" x2="110.0" y2="150"/>
+          <text x="137.0" y="120.0" text-anchor="end" class="loop-acc dim">0</text>
+          <line x1="180.0" y1="90" x2="250.0" y2="150"/>
+          <text x="223.0" y="120.0" text-anchor="start" class="loop-acc dim">1</text>
+          <line x1="460.0" y1="90" x2="390.0" y2="150"/>
+          <text x="417.0" y="120.0" text-anchor="end" class="loop-acc dim">0</text>
+          <line x1="460.0" y1="90" x2="530.0" y2="150"/>
+          <text x="503.0" y="120.0" text-anchor="start" class="loop-acc dim">1</text>
+          <line x1="110.0" y1="150" x2="75.0" y2="210"/>
+          <text x="84.5" y="180.0" text-anchor="end" class="loop-acc dim">0</text>
+          <line x1="110.0" y1="150" x2="145.0" y2="210"/>
+          <text x="135.5" y="180.0" text-anchor="start" class="loop-acc dim">1</text>
+          <line x1="250.0" y1="150" x2="215.0" y2="210"/>
+          <text x="224.5" y="180.0" text-anchor="end" class="loop-acc dim">0</text>
+          <line x1="250.0" y1="150" x2="285.0" y2="210"/>
+          <text x="275.5" y="180.0" text-anchor="start" class="loop-acc dim">1</text>
+          <line x1="390.0" y1="150" x2="355.0" y2="210"/>
+          <text x="364.5" y="180.0" text-anchor="end" class="loop-acc dim">0</text>
+          <line x1="390.0" y1="150" x2="425.0" y2="210"/>
+          <text x="415.5" y="180.0" text-anchor="start" class="loop-acc dim">1</text>
+          <line x1="530.0" y1="150" x2="495.0" y2="210"/>
+          <text x="504.5" y="180.0" text-anchor="end" class="loop-acc dim">0</text>
+          <line x1="530.0" y1="150" x2="565.0" y2="210"/>
+          <text x="555.5" y="180.0" text-anchor="start" class="loop-acc dim">1</text>
+          <circle class="node" cx="75.0" cy="210" r="4"/>
+          <text x="75.0" y="230" text-anchor="middle" class="mono dim">000</text>
+          <circle class="node" cx="145.0" cy="210" r="4"/>
+          <text x="145.0" y="230" text-anchor="middle" class="mono dim">001</text>
+          <circle class="node" cx="215.0" cy="210" r="4"/>
+          <text x="215.0" y="230" text-anchor="middle" class="mono dim">010</text>
+          <circle class="node" cx="285.0" cy="210" r="4"/>
+          <text x="285.0" y="230" text-anchor="middle" class="mono dim">011</text>
+          <circle class="node" cx="355.0" cy="210" r="4"/>
+          <text x="355.0" y="230" text-anchor="middle" class="mono dim">100</text>
+          <circle class="node" cx="425.0" cy="210" r="4"/>
+          <text x="425.0" y="230" text-anchor="middle" class="mono dim">101</text>
+          <circle class="node" cx="495.0" cy="210" r="4"/>
+          <text x="495.0" y="230" text-anchor="middle" class="mono dim">110</text>
+          <circle class="node" cx="565.0" cy="210" r="4"/>
+          <text x="565.0" y="230" text-anchor="middle" class="mono dim">111</text>
+          <text x="628" y="94" text-anchor="end" class="dim">1 bit: 2</text>
+          <text x="628" y="154" text-anchor="end" class="dim">2 bits: 4</text>
+          <text x="628" y="214" text-anchor="end" class="dim">3 bits: 8</text>
+        </svg>
+        <figcaption>Every extra choice doubles the patterns. Ten choices give 1,024; thirty, over a billion.</figcaption>
+      </figure>
       <div class="scroll"><table><thead><tr><th>Two-way signals</th><th>Patterns</th><th>Enough for</th></tr></thead><tbody>
         <tr><td>1</td><td>2</td><td>Yes or no</td></tr>
         <tr><td>3</td><td>8</td><td>The days of the week, nearly</td></tr>
@@ -69,12 +413,29 @@
         <tr><td>8</td><td>256</td><td>Every letter, digit and mark on a keyboard: one byte</td></tr>
         <tr><td>32</td><td>About 4 billion</td><td>Every color your screen can show, many times over</td></tr>
       </tbody></table></div>
+      </div>
+      <div class="subpanel" id="codes-bit" role="tabpanel">
+      <h2 class="part">Bits and bytes</h2>
       <div class="together"><h3>The bit</h3>
         <p>One two-way choice is a bit: a binary digit. In 1948 Claude Shannon showed that all information, words, pictures and sound, can be measured in bits.</p></div>
+      <div class="scroll"><table><thead><tr><th>Unit</th><th>Size</th><th>About enough for</th></tr></thead><tbody>
+        <tr><td>Bit</td><td>One 0 or 1</td><td>Yes or no</td></tr>
+        <tr><td>Byte</td><td>8 bits</td><td>One letter</td></tr>
+        <tr><td>Kilobyte</td><td>A thousand bytes</td><td>Half a page of text</td></tr>
+        <tr><td>Megabyte</td><td>A million bytes</td><td>A long novel, or a minute of music</td></tr>
+        <tr><td>Gigabyte</td><td>A billion bytes</td><td>An hour of video</td></tr>
+        <tr><td>Terabyte</td><td>A trillion bytes</td><td>Hundreds of hours of video</td></tr>
+      </tbody></table></div>
+      <div class="together"><h3>A thousand, or 1,024?</h3>
+        <p>Computers like powers of two, so memory comes in 1,024s. Strictly, 1,024 bytes is a kibibyte. That is why a drive sold as a terabyte shows as about 931 &ldquo;gigabytes&rdquo; on some computers.</p></div>
+      </div>
     </section>
     <section class="panel" id="switches" role="tabpanel" hidden>
       <h2 class="part" id="switches-big">Switches</h2>
       <p class="part-lede">A battery, a wire, a lamp and a switch. Closed, the lamp lights: a one. Open, it is dark: a zero.</p>
+      <div class="subtabs" role="tablist" aria-label="Sections"><button type="button" role="tab" data-sub="switches-circuit" aria-controls="switches-circuit">Wiring decides</button><button type="button" role="tab" data-sub="switches-relay" aria-controls="switches-relay">The relay</button><button type="button" role="tab" data-sub="switches-transistor" aria-controls="switches-transistor">The transistor</button></div>
+      <div class="subpanel" id="switches-circuit" role="tabpanel">
+      <h2 class="part">Wiring decides</h2>
       <figure class="cell">
         <svg viewBox="0 0 640 230" role="img" aria-label="Two circuits. In the first, two switches in a row must both close to light the lamp. In the second, two switches side by side: either one lights the lamp.">
           <path class="wire" d="M40 125V180H280V136M280 104V60H210M170 60H140M100 60H40V115"/>
@@ -92,14 +453,96 @@
         </svg>
         <figcaption>Already, wiring decides. This is logic made of copper.</figcaption>
       </figure>
-      <h2 class="part" id="switches-relay">A switch flipped by electricity</h2>
+      <div class="cards">
+        <section class="section"><h3>In a row</h3><span class="who">AND</span>
+          <p>Two switches one after another: the lamp lights only if both are closed.</p></section>
+        <section class="section"><h3>Side by side</h3><span class="who">OR</span>
+          <p>Two switches on parallel paths: either one lights it.</p></section>
+        <section class="section"><h3>Automatic</h3><span class="who">The next step</span>
+          <p>A switch you press by hand cannot compute. A switch flipped by another circuit can.</p></section>
+      </div>
+      </div>
+      <div class="subpanel" id="switches-relay" role="tabpanel">
+      <h2 class="part">The relay</h2>
+      <figure class="cell">
+        <svg viewBox="0 0 640 214" role="img" aria-label="A relay. Current in a control circuit flows through a coil, which becomes a magnet and pulls an iron arm down to touch a contact, closing a second circuit and lighting a lamp. With no current, a spring lifts the arm and the lamp goes out">
+          <rect class="ai-chip" x="110" y="120" width="80" height="50" rx="4"/>
+          <text x="150" y="150" text-anchor="middle">coil</text>
+          <path class="wire" d="M116,120 q7,-9 14,0"/>
+          <path class="wire" d="M130,120 q7,-9 14,0"/>
+          <path class="wire" d="M144,120 q7,-9 14,0"/>
+          <path class="wire" d="M158,120 q7,-9 14,0"/>
+          <path class="wire" d="M172,120 q7,-9 14,0"/>
+          <line x1="30" y1="135" x2="110" y2="135"/>
+          <line x1="30" y1="155" x2="110" y2="155"/>
+          <text x="30" y="128" text-anchor="start" class="dim">control</text>
+          <circle class="hub" cx="90" cy="80" r="5"/>
+          <path class="ai-curve" d="M90,80 L300,80"/>
+          <text x="195" y="66" text-anchor="middle" class="dim">iron arm, pulled down by the magnet</text>
+          <line class="faint" x1="150" y1="116" x2="150.0" y2="92.0"/><polygon class="loop-ah" points="150,88 153.0,94.3 147.0,94.3"/>
+          <circle class="hub" cx="300" cy="80" r="5"/>
+          <line x1="300" y1="80" x2="470" y2="80"/>
+          <circle class="ai-on" cx="490" cy="80" r="16"/>
+          <text x="490" y="116" text-anchor="middle" class="dim">lamp lights</text>
+          <text x="385" y="98" text-anchor="middle" class="dim">second circuit closes</text>
+          <text x="320" y="200" text-anchor="middle" class="dim">Cut the control current and a spring lifts the arm: the lamp goes out. One circuit switches another.</text>
+        </svg>
+        <figcaption>A relay: one circuit flipping another, with a click.</figcaption>
+      </figure>
       <div class="together"><h3>The relay</h3>
         <p>Telegraph signals faded over long wires. The fix was the relay: a coil of wire becomes a magnet when current flows, and pulls a metal arm that closes another switch. Now one circuit can control another. That is the heart of every computer.</p></div>
-      <div class="flow"><div class="node"><b>Relays</b>1930s and 40s: clicking machines</div><i></i><div class="node"><b>Vacuum tubes</b>1940s: ENIAC used about 18,000 and filled a room</div><i></i><div class="node"><b>Transistors</b>1947: a switch with no moving parts</div><i></i><div class="node"><b>Chips</b>From 1959: many transistors etched on one piece of silicon</div><i></i><div class="node"><b>Today</b>Tens of billions on a chip the size of a fingernail</div></div>
+      <div class="scroll"><table><thead><tr><th>Switch</th><th>Years</th><th>How it switches</th><th>Trouble</th></tr></thead><tbody>
+        <tr><td>Relay</td><td>1930s and 40s</td><td>A magnet pulls a metal arm</td><td>Slow, loud, wears out</td></tr>
+        <tr><td>Vacuum tube</td><td>1940s and 50s</td><td>A charged grid lets electrons through a hot vacuum</td><td>Hot, power-hungry, burns out</td></tr>
+        <tr><td>Transistor</td><td>From 1947</td><td>A voltage opens a path in crystal</td><td>Very little</td></tr>
+        <tr><td>Chip</td><td>From 1959</td><td>Billions of transistors etched together</td><td>Heat, and costly factories</td></tr>
+      </tbody></table></div>
+      </div>
+      <div class="subpanel" id="switches-transistor" role="tabpanel">
+      <h2 class="part">The transistor</h2>
+      <figure class="cell">
+        <svg viewBox="0 0 640 216" role="img" aria-label="A transistor as a switch, twice. Left: with the gate off, there is no path between source and drain. Right: with a voltage on the gate, a channel opens and current flows from source to drain">
+          <rect class="ai-chip" x="30" y="90" width="260" height="60" rx="4"/>
+          <rect class="ai-chip" x="40" y="100" width="60" height="40" rx="4"/>
+          <text x="70" y="125" text-anchor="middle" class="dim">source</text>
+          <rect class="ai-chip" x="220" y="100" width="60" height="40" rx="4"/>
+          <text x="250" y="125" text-anchor="middle" class="dim">drain</text>
+          <rect class="ai-off" x="110" y="50" width="100" height="30" rx="4"/>
+          <text x="160" y="70" text-anchor="middle">gate</text>
+          <text x="160" y="180" text-anchor="middle">gate off: no path</text>
+          <rect class="ai-chip" x="340" y="90" width="260" height="60" rx="4"/>
+          <rect class="ai-chip" x="350" y="100" width="60" height="40" rx="4"/>
+          <text x="380" y="125" text-anchor="middle" class="dim">source</text>
+          <rect class="ai-chip" x="530" y="100" width="60" height="40" rx="4"/>
+          <text x="560" y="125" text-anchor="middle" class="dim">drain</text>
+          <rect class="ai-on" x="420" y="50" width="100" height="30" rx="4"/>
+          <text x="470" y="70" text-anchor="middle">gate</text>
+          <rect class="ai-bar" x="410" y="112" width="120" height="16" rx="2" style="opacity:.6"/>
+          <line x1="420" y1="120" x2="516.0" y2="120.0"/><polygon class="loop-ah" points="520,120 513.7,123.0 513.7,117.0"/>
+          <text x="470" y="180" text-anchor="middle">gate on: current flows</text>
+          <text x="320" y="22" text-anchor="middle" class="dim">A voltage on the gate opens a channel in the silicon. No moving parts: billions of times a second.</text>
+          <text x="320" y="206" text-anchor="middle" class="dim">Today’s transistors are a few tens of atoms across.</text>
+        </svg>
+        <figcaption>The switch inside every chip.</figcaption>
+      </figure>
+      <div class="cards four">
+        <section class="section"><h3>Silicon</h3><span class="who">The material</span>
+          <p>Pure silicon barely conducts. Add a trace of other atoms and it becomes a semiconductor: a voltage can turn it on and off.</p></section>
+        <section class="section"><h3>Tiny</h3><span class="who">Tens of atoms</span>
+          <p>Today&rsquo;s smallest features are a few tens of atoms wide. Names like &ldquo;3 nanometre&rdquo; are labels for a generation, not real sizes.</p></section>
+        <section class="section"><h3>Factories</h3><span class="who">Few and costly</span>
+          <p>A leading chip factory costs over $20 billion. Most of the most advanced chips are made by one company, TSMC, in Taiwan.</p></section>
+        <section class="section"><h3>Doubling</h3><span class="who">Moore&rsquo;s law</span>
+          <p>For fifty years, the number on a chip doubled about every two years. See <a href="#basics-then">Then and now</a>.</p></section>
+      </div>
+      </div>
     </section>
     <section class="panel" id="logic" role="tabpanel" hidden>
       <h2 class="part" id="logic-big">Logic</h2>
       <p class="part-lede">In 1854, George Boole wrote an algebra of true and false. In 1937, Claude Shannon showed relay circuits could do it. Switches became gates.</p>
+      <div class="subtabs" role="tablist" aria-label="Sections"><button type="button" role="tab" data-sub="logic-gates" aria-controls="logic-gates">Try the gates</button><button type="button" role="tab" data-sub="logic-nand" aria-controls="logic-nand">One gate</button><button type="button" role="tab" data-sub="logic-decide" aria-controls="logic-decide">Gates decide</button></div>
+      <div class="subpanel" id="logic-gates" role="tabpanel">
+      <h2 class="part">Try the gates</h2>
       <div class="calc" id="gates">
         <div class="switches"><button type="button" class="sw" data-in="a" aria-pressed="false">A = 0</button><button type="button" class="sw" data-in="b" aria-pressed="false">B = 0</button></div>
         <div class="gates">
@@ -110,17 +553,75 @@
           <div class="gate" data-g="not"><b>1</b>NOT A<br><span class="dim">the opposite</span></div>
         </div>
       </div>
+      <div class="scroll"><table><thead><tr><th>A</th><th>B</th><th>AND</th><th>OR</th><th>XOR</th><th>NAND</th></tr></thead><tbody>
+        <tr><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td></tr>
+        <tr><td>0</td><td>1</td><td>0</td><td>1</td><td>1</td><td>1</td></tr>
+        <tr><td>1</td><td>0</td><td>0</td><td>1</td><td>1</td><td>1</td></tr>
+        <tr><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td><td>0</td></tr>
+      </tbody></table></div>
+      </div>
+      <div class="subpanel" id="logic-nand" role="tabpanel">
+      <h2 class="part">One gate</h2>
+      <figure class="cell">
+        <svg viewBox="0 0 640 180" role="img" aria-label="Gates built only from NAND. NOT: one NAND with its two inputs joined. AND: a NAND, then a second NAND used as NOT. OR takes three NANDs">
+          <rect class="ai-step" x="110" y="50" width="80" height="44" rx="4"/>
+          <text x="150" y="77" text-anchor="middle">NAND</text>
+          <line x1="40" y1="72" x2="80" y2="72"/>
+          <line x1="80" y1="72" x2="110" y2="62"/>
+          <line x1="80" y1="72" x2="110" y2="82"/>
+          <circle class="hub" cx="80" cy="72" r="3"/>
+          <text x="34" y="76" text-anchor="end">A</text>
+          <line x1="190" y1="72" x2="230" y2="72"/>
+          <text x="236" y="76" text-anchor="start">NOT A</text>
+          <text x="150" y="140" text-anchor="middle" class="dim">NOT: one NAND, its inputs joined</text>
+          <rect class="ai-step" x="360" y="50" width="80" height="44" rx="4"/>
+          <text x="400" y="77" text-anchor="middle">NAND</text>
+          <rect class="ai-step" x="490" y="50" width="80" height="44" rx="4"/>
+          <text x="530" y="77" text-anchor="middle">NAND</text>
+          <line x1="330" y1="62" x2="360" y2="62"/>
+          <line x1="330" y1="82" x2="360" y2="82"/>
+          <text x="324" y="66" text-anchor="end">A</text>
+          <text x="324" y="86" text-anchor="end">B</text>
+          <line x1="440" y1="72" x2="465" y2="72"/>
+          <line x1="465" y1="72" x2="490" y2="62"/>
+          <line x1="465" y1="72" x2="490" y2="82"/>
+          <circle class="hub" cx="465" cy="72" r="3"/>
+          <line x1="570" y1="72" x2="600" y2="72"/>
+          <text x="604" y="76" text-anchor="start">AND</text>
+          <text x="470" y="140" text-anchor="middle" class="dim">AND: a NAND, then a NAND as NOT</text>
+          <text x="320" y="22" text-anchor="middle" class="dim">NAND gives 1 unless both inputs are 1. From it, any gate can be wired.</text>
+          <text x="320" y="166" text-anchor="middle" class="dim">OR takes three: NOT A and NOT B, into a NAND.</text>
+        </svg>
+        <figcaption>Any circuit can be built from NAND gates alone.</figcaption>
+      </figure>
       <div class="together"><h3>One gate to build them all</h3>
-        <p>NAND alone can be wired to make every other gate, and so every circuit in a computer. Whole processors could be built from nothing else.</p></div>
+        <p>NAND alone can be wired to make every other gate, and so every circuit in a computer. Whole processors could be built from nothing else. The Apollo guidance computer, which flew to the Moon, was built almost entirely from one kind of NOR gate, which can do the same.</p></div>
+      </div>
+      <div class="subpanel" id="logic-decide" role="tabpanel">
+      <h2 class="part">Gates decide</h2>
+      <div class="cards four">
+        <section class="section"><h3>George Boole</h3><span class="who">1854</span>
+          <p>Showed that reasoning, such as &ldquo;if this and not that&rdquo;, follows rules like algebra, with 1 for true and 0 for false.</p></section>
+        <section class="section"><h3>Claude Shannon</h3><span class="who">1937</span>
+          <p>Saw that relay circuits follow the same rules. Any logical statement could be wired, and wiring could be designed on paper.</p></section>
+        <section class="section"><h3>A burglar alarm</h3><span class="who">An example</span>
+          <p>Ring if the alarm is set AND (the door is open OR the window is open). Three gates, and a decision.</p></section>
+        <section class="section"><h3>Billions</h3><span class="who">In a chip</span>
+          <p>A processor holds billions of gates. Each answers a tiny question; together, any question that can be put precisely.</p></section>
+      </div>
+      </div>
     </section>
     <section class="panel" id="binary" role="tabpanel" hidden>
       <h2 class="part" id="binary-big">Binary</h2>
       <p class="part-lede">We count in tens because we have ten fingers. A switch has two positions, so a computer counts in twos. Each place is worth double the one to its right.</p>
+      <div class="subtabs" role="tablist" aria-label="Sections"><button type="button" role="tab" data-sub="binary-count" aria-controls="binary-count">Count in twos</button><button type="button" role="tab" data-sub="binary-media" aria-controls="binary-media">Letters, pictures, sound</button><button type="button" role="tab" data-sub="binary-limits" aria-controls="binary-limits">When bits run out</button></div>
+      <div class="subpanel" id="binary-count" role="tabpanel">
+      <h2 class="part">Count in twos</h2>
       <div class="calc">
         <div class="bits" id="bits"></div>
         <output id="bits-out"></output>
       </div>
-      <div class="cards" style="margin-top:20px">
+      <div class="cards">
         <section class="section"><h3>Numbers</h3><span class="who">Decimal</span>
           <p>Add the place values of the switches that are on.</p></section>
         <section class="section"><h3>Hexadecimal</h3><span class="who">Shorthand</span>
@@ -128,17 +629,161 @@
         <section class="section"><h3>Letters</h3><span class="who">ASCII, 1963</span>
           <p>An agreed table: 65 is A, 97 is a. Unicode now extends it to every script on Earth.</p></section>
       </div>
+      </div>
+      <div class="subpanel" id="binary-media" role="tabpanel">
+      <h2 class="part">Letters, pictures, sound</h2>
+      <figure class="cell">
+        <svg viewBox="0 0 640 224" role="img" aria-label="Left: the letters H, i and exclamation mark become the numbers 72, 105 and 33, and then the bits 01001000, 01101001 and 00100001. Right: a grid of coloured pixels; each pixel is three numbers for red, green and blue, each from 0 to 255">
+          <text x="160" y="22" text-anchor="middle" class="dim">Letters</text>
+          <text x="480" y="22" text-anchor="middle" class="dim">Pictures</text>
+          <rect class="ai-chip" x="30" y="38" width="40" height="36" rx="4"/>
+          <text x="50" y="62" text-anchor="middle" class="head">H</text>
+          <line class="faint" x1="74" y1="56" x2="94.0" y2="56.0"/><polygon class="loop-ah" points="98,56 91.7,59.0 91.7,53.0"/>
+          <text x="118" y="61" text-anchor="middle">72</text>
+          <line class="faint" x1="140" y1="56" x2="160.0" y2="56.0"/><polygon class="loop-ah" points="164,56 157.7,59.0 157.7,53.0"/>
+          <text x="172" y="61" text-anchor="start" class="mono loop-acc">01001000</text>
+          <rect class="ai-chip" x="30" y="90" width="40" height="36" rx="4"/>
+          <text x="50" y="114" text-anchor="middle" class="head">i</text>
+          <line class="faint" x1="74" y1="108" x2="94.0" y2="108.0"/><polygon class="loop-ah" points="98,108 91.7,111.0 91.7,105.0"/>
+          <text x="118" y="113" text-anchor="middle">105</text>
+          <line class="faint" x1="140" y1="108" x2="160.0" y2="108.0"/><polygon class="loop-ah" points="164,108 157.7,111.0 157.7,105.0"/>
+          <text x="172" y="113" text-anchor="start" class="mono loop-acc">01101001</text>
+          <rect class="ai-chip" x="30" y="142" width="40" height="36" rx="4"/>
+          <text x="50" y="166" text-anchor="middle" class="head">!</text>
+          <line class="faint" x1="74" y1="160" x2="94.0" y2="160.0"/><polygon class="loop-ah" points="98,160 91.7,163.0 91.7,157.0"/>
+          <text x="118" y="165" text-anchor="middle">33</text>
+          <line class="faint" x1="140" y1="160" x2="160.0" y2="160.0"/><polygon class="loop-ah" points="164,160 157.7,163.0 157.7,157.0"/>
+          <text x="172" y="165" text-anchor="start" class="mono loop-acc">00100001</text>
+          <text x="160" y="212" text-anchor="middle" class="dim">Each character is a number; each number is bits.</text>
+          <rect x="330" y="40" width="32" height="32" style="fill:rgb(214, 196, 160)"/>
+          <rect x="364" y="40" width="32" height="32" style="fill:rgb(190, 170, 130)"/>
+          <rect x="398" y="40" width="32" height="32" style="fill:rgb(120, 150, 90)"/>
+          <rect x="330" y="74" width="32" height="32" style="fill:rgb(200, 180, 140)"/>
+          <rect x="364" y="74" width="32" height="32" style="fill:rgb(130, 160, 100)"/>
+          <rect x="398" y="74" width="32" height="32" style="fill:rgb(90, 130, 70)"/>
+          <rect x="330" y="108" width="32" height="32" style="fill:rgb(110, 140, 85)"/>
+          <rect x="364" y="108" width="32" height="32" style="fill:rgb(80, 120, 60)"/>
+          <rect x="398" y="108" width="32" height="32" style="fill:rgb(60, 100, 50)"/>
+          <line class="faint" x1="432" y1="57" x2="452" y2="57"/>
+          <text x="458" y="50" text-anchor="start" class="dim">one pixel: three numbers</text>
+          <text x="458" y="66" text-anchor="start" class="dim">red, green and blue</text>
+          <text x="458" y="100" text-anchor="start" class="dim">each 0 to 255: a byte</text>
+          <text x="458" y="116" text-anchor="start" class="dim">a phone photo has</text>
+          <text x="458" y="132" text-anchor="start" class="dim">about 12 million pixels</text>
+          <text x="480" y="212" text-anchor="middle" class="dim">Sound, too: the height of the wave, 44,100 times a second.</text>
+        </svg>
+        <figcaption>Everything a computer holds is numbers, and every number is bits.</figcaption>
+      </figure>
+      <div class="cards four">
+        <section class="section"><h3>Letters</h3><span class="who">Unicode</span>
+          <p>ASCII had 128 characters, for English. Unicode, from 1991, now has over 150,000, for every script, and emoji.</p></section>
+        <section class="section"><h3>Pictures</h3><span class="who">Pixels</span>
+          <p>A grid of dots, each three numbers for red, green and blue light.</p></section>
+        <section class="section"><h3>Sound</h3><span class="who">Samples</span>
+          <p>The height of a sound wave, measured 44,100 times a second on a CD.</p></section>
+        <section class="section"><h3>Squeezing</h3><span class="who">Compression</span>
+          <p>Photos, music and video are shrunk by leaving out what we barely notice. That is how a film fits through a phone line.</p></section>
+      </div>
+      </div>
+      <div class="subpanel" id="binary-limits" role="tabpanel">
+      <h2 class="part">When bits run out</h2>
+      <p class="part-lede">A number in a computer has a fixed number of bits. Go past the end, and strange things happen.</p>
+      <div class="cards four">
+        <section class="section"><h3>Rounding</h3><span class="who">0.1 + 0.2</span>
+          <p>Most computers cannot store 0.1 exactly in binary, as we cannot write a third exactly in decimal. Ask many programs for 0.1 + 0.2 and they say 0.30000000000000004.</p></section>
+        <section class="section"><h3>Overflow</h3><span class="who">Ariane 5, 1996</span>
+          <p>A rocket&rsquo;s software squeezed a large number into 16 bits. It overflowed, the guidance failed, and the rocket destroyed itself 37 seconds after launch.</p></section>
+        <section class="section"><h3>The year 2000</h3><span class="who">Two digits</span>
+          <p>Years stored as two digits would turn 1999 into 1900. Years of work fixed most systems in time.</p></section>
+        <section class="section"><h3>2038</h3><span class="who">Next</span>
+          <p>Many systems count seconds from 1970 in 32 bits. On 19 January 2038, the count runs out. Most are being moved to 64 bits.</p></section>
+      </div>
+      </div>
     </section>
     <section class="panel" id="adding" role="tabpanel" hidden>
       <h2 class="part" id="adding-big">Adding</h2>
       <p class="part-lede">Add two bits: 0+0 is 0, 0+1 is 1, and 1+1 is 10, which is two in binary. Look at the gates: the sum digit is XOR, the carry is AND.</p>
+      <div class="subtabs" role="tablist" aria-label="Sections"><button type="button" role="tab" data-sub="adding-half" aria-controls="adding-half">Two bits</button><button type="button" role="tab" data-sub="adding-chain" aria-controls="adding-chain">A row of adders</button><button type="button" role="tab" data-sub="adding-more" aria-controls="adding-more">Everything else</button></div>
+      <div class="subpanel" id="adding-half" role="tabpanel">
+      <h2 class="part">Two bits</h2>
       <div class="calc" id="adder">
         <div class="switches"><button type="button" class="sw" data-in="a" aria-pressed="false">A = 0</button><button type="button" class="sw" data-in="b" aria-pressed="false">B = 0</button></div>
         <output id="adder-out"></output>
       </div>
-      <div class="flow" style="margin-top:20px"><div class="node"><b>Half adder</b>XOR for the sum, AND for the carry</div><i></i><div class="node"><b>Full adder</b>Two half adders take in a carry from the column before</div><i></i><div class="node"><b>Eight in a row</b>Each passes its carry left: two whole bytes added at once</div><i></i><div class="node"><b>Everything else</b>Subtract by adding a flipped number; multiply by adding and shifting</div></div>
+      <div class="together"><h3>A half adder</h3>
+        <p>Two gates are enough: XOR gives the sum digit, AND gives the carry. It is called a half adder because it cannot take in a carry from the column before.</p></div>
+      </div>
+      <div class="subpanel" id="adding-chain" role="tabpanel">
+      <h2 class="part">A row of adders</h2>
+      <figure class="cell">
+        <svg viewBox="0 0 640 216" role="img" aria-label="Four full adders in a row. Each adds two bits and a carry from the adder to its right, outputs a sum bit, and passes its carry to the left">
+          <rect class="ai-step" x="470" y="70" width="100" height="60" rx="4"/>
+          <text x="520" y="98" text-anchor="middle">full adder</text>
+          <text x="520" y="116" text-anchor="middle" class="dim">column 1</text>
+          <text x="500" y="52" text-anchor="middle" class="dim">A1  B1</text>
+          <line x1="500" y1="56" x2="500" y2="70"/>
+          <line x1="530" y1="56" x2="530" y2="70"/>
+          <line x1="520" y1="130" x2="520.0" y2="156.0"/><polygon class="loop-ah" points="520,160 517.0,153.7 523.0,153.7"/>
+          <text x="520" y="176" text-anchor="middle" class="dim">sum 1</text>
+          <line x1="470" y1="100" x2="436.0" y2="100.0"/><polygon class="loop-ah" points="432,100 438.3,97.0 438.3,103.0"/>
+          <text x="450" y="92" text-anchor="middle" class="dim">carry</text>
+          <rect class="ai-step" x="330" y="70" width="100" height="60" rx="4"/>
+          <text x="380" y="98" text-anchor="middle">full adder</text>
+          <text x="380" y="116" text-anchor="middle" class="dim">column 2</text>
+          <text x="360" y="52" text-anchor="middle" class="dim">A2  B2</text>
+          <line x1="360" y1="56" x2="360" y2="70"/>
+          <line x1="390" y1="56" x2="390" y2="70"/>
+          <line x1="380" y1="130" x2="380.0" y2="156.0"/><polygon class="loop-ah" points="380,160 377.0,153.7 383.0,153.7"/>
+          <text x="380" y="176" text-anchor="middle" class="dim">sum 2</text>
+          <line x1="330" y1="100" x2="296.0" y2="100.0"/><polygon class="loop-ah" points="292,100 298.3,97.0 298.3,103.0"/>
+          <text x="310" y="92" text-anchor="middle" class="dim">carry</text>
+          <rect class="ai-step" x="190" y="70" width="100" height="60" rx="4"/>
+          <text x="240" y="98" text-anchor="middle">full adder</text>
+          <text x="240" y="116" text-anchor="middle" class="dim">column 3</text>
+          <text x="220" y="52" text-anchor="middle" class="dim">A3  B3</text>
+          <line x1="220" y1="56" x2="220" y2="70"/>
+          <line x1="250" y1="56" x2="250" y2="70"/>
+          <line x1="240" y1="130" x2="240.0" y2="156.0"/><polygon class="loop-ah" points="240,160 237.0,153.7 243.0,153.7"/>
+          <text x="240" y="176" text-anchor="middle" class="dim">sum 3</text>
+          <line x1="190" y1="100" x2="156.0" y2="100.0"/><polygon class="loop-ah" points="152,100 158.3,97.0 158.3,103.0"/>
+          <text x="170" y="92" text-anchor="middle" class="dim">carry</text>
+          <rect class="ai-step" x="50" y="70" width="100" height="60" rx="4"/>
+          <text x="100" y="98" text-anchor="middle">full adder</text>
+          <text x="100" y="116" text-anchor="middle" class="dim">column 4</text>
+          <text x="80" y="52" text-anchor="middle" class="dim">A4  B4</text>
+          <line x1="80" y1="56" x2="80" y2="70"/>
+          <line x1="110" y1="56" x2="110" y2="70"/>
+          <line x1="100" y1="130" x2="100.0" y2="156.0"/><polygon class="loop-ah" points="100,160 97.0,153.7 103.0,153.7"/>
+          <text x="100" y="176" text-anchor="middle" class="dim">sum 4</text>
+          <text x="320" y="22" text-anchor="middle" class="dim">Each column adds its two bits and the carry from its right, and passes its own carry left.</text>
+          <text x="320" y="206" text-anchor="middle" class="dim">Wire 64 in a row and the processor adds two numbers of up to 18 billion billion at once.</text>
+        </svg>
+        <figcaption>Adding long numbers, column by column, as you learned at school.</figcaption>
+      </figure>
+      <div class="cards">
+        <section class="section"><h3>Full adder</h3><span class="who">Three in</span>
+          <p>Two half adders and an OR gate add two bits and an incoming carry.</p></section>
+        <section class="section"><h3>In a row</h3><span class="who">The carry ripples</span>
+          <p>Each column passes its carry to the next, like carrying the one by hand.</p></section>
+        <section class="section"><h3>Faster</h3><span class="who">Looking ahead</span>
+          <p>Waiting for a carry to ripple across 64 columns is slow, so real chips use extra gates to work out the carries in advance.</p></section>
+      </div>
+      </div>
+      <div class="subpanel" id="adding-more" role="tabpanel">
+      <h2 class="part">Everything else</h2>
+      <div class="cards four">
+        <section class="section"><h3>Subtract</h3><span class="who">Add a flipped number</span>
+          <p>Flip every bit of a number and add one, and you have its negative. Then subtracting is just adding.</p></section>
+        <section class="section"><h3>Multiply</h3><span class="who">Shift and add</span>
+          <p>As in long multiplication: shift one number left a place for each digit, and add up the rows.</p></section>
+        <section class="section"><h3>Compare</h3><span class="who">Subtract and look</span>
+          <p>Is A bigger? Subtract and see if the result is negative.</p></section>
+        <section class="section"><h3>The ALU</h3><span class="who">All in one</span>
+          <p>The arithmetic logic unit holds all of these; a few control bits pick which one runs.</p></section>
+      </div>
       <div class="together"><h3>Arithmetic from switches</h3>
         <p>Nothing here knows what a number is. Switches open and close, and the pattern that comes out happens to be the sum. That is the whole trick of computing.</p></div>
+      </div>
     </section>
   </section>
 
@@ -152,29 +797,278 @@
     <section class="panel" id="memory" role="tabpanel">
       <h2 class="part" id="memory-big">Memory</h2>
       <p class="part-lede">So far, circuits forget the moment the switches change. Feed a gate&rsquo;s output back into its own input and it can hold a state: it remembers.</p>
-      <div class="flow"><div class="node"><b>Feedback</b>Two gates wired to feed each other</div><i></i><div class="node"><b>Flip-flop</b>A pulse on one wire sets it to 1; on the other, resets it to 0. It stays put between</div><i></i><div class="node"><b>A byte</b>Eight flip-flops side by side</div><i></i><div class="node"><b>Addresses</b>A decoder picks which byte to read or write by its number</div><i></i><div class="node"><b>RAM</b>Billions of bytes, each with its own address</div></div>
+      <div class="subtabs" role="tablist" aria-label="Sections"><button type="button" role="tab" data-sub="memory-loop" aria-controls="memory-loop">A loop remembers</button><button type="button" role="tab" data-sub="memory-ram" aria-controls="memory-ram">Memory chips</button><button type="button" role="tab" data-sub="memory-clock" aria-controls="memory-clock">The clock</button><button type="button" role="tab" data-sub="memory-levels" aria-controls="memory-levels">Fast and slow</button></div>
+      <div class="subpanel" id="memory-loop" role="tabpanel">
+      <h2 class="part">A loop remembers</h2>
+      <figure class="cell">
+        <svg viewBox="0 0 640 250" role="img" aria-label="A latch made of two NOR gates. A set wire and a reset wire come in; each gate’s output loops back to the other gate’s input. The output Q holds 1 after set and 0 after reset, and keeps its value between pulses">
+          <rect class="ai-step" x="220" y="40" width="90" height="50" rx="4"/>
+          <text x="265" y="70" text-anchor="middle">NOR</text>
+          <rect class="ai-step" x="220" y="140" width="90" height="50" rx="4"/>
+          <text x="265" y="170" text-anchor="middle">NOR</text>
+          <line x1="120" y1="55" x2="220" y2="55"/>
+          <text x="110" y="59" text-anchor="end">set</text>
+          <line x1="120" y1="175" x2="220" y2="175"/>
+          <text x="110" y="179" text-anchor="end">reset</text>
+          <line x1="310" y1="65" x2="420" y2="65"/>
+          <text x="430" y="69" text-anchor="start" class="loop-acc">Q: the stored bit</text>
+          <line x1="310" y1="165" x2="360" y2="165"/>
+          <line x1="380" y1="65" x2="380" y2="110"/>
+          <line x1="380" y1="110" x2="200" y2="130"/>
+          <line x1="200" y1="130" x2="200" y2="155"/>
+          <line x1="200" y1="155" x2="220" y2="155"/>
+          <line x1="360" y1="165" x2="360" y2="125"/>
+          <line x1="360" y1="125" x2="190" y2="105"/>
+          <line x1="190" y1="105" x2="190" y2="75"/>
+          <line x1="190" y1="75" x2="220" y2="75"/>
+          <text x="320" y="222" text-anchor="middle" class="dim">Each gate’s output feeds the other’s input. Pulse set and it holds 1;</text>
+          <text x="320" y="238" text-anchor="middle" class="dim">pulse reset and it holds 0; leave both alone, and it remembers.</text>
+        </svg>
+        <figcaption>A latch: the simplest memory, one bit.</figcaption>
+      </figure>
+      <div class="cards four">
+        <section class="section"><h3>Feedback</h3><span class="who">The loop</span>
+          <p>Two gates wired to feed each other settle into one of two steady states.</p></section>
+        <section class="section"><h3>Flip-flop</h3><span class="who">On the tick</span>
+          <p>Add a clock, so the latch changes only when the clock ticks, and every part changes in step.</p></section>
+        <section class="section"><h3>A byte</h3><span class="who">Eight in a row</span>
+          <p>Eight flip-flops side by side hold one byte.</p></section>
+        <section class="section"><h3>Registers</h3><span class="who">The fastest store</span>
+          <p>A processor holds a few dozen of these rows, for what it is working on right now.</p></section>
+      </div>
+      </div>
+      <div class="subpanel" id="memory-ram" role="tabpanel">
+      <h2 class="part">Memory chips</h2>
+      <div class="cards four">
+        <section class="section"><h3>Addresses</h3><span class="who">Finding a byte</span>
+          <p>A decoder takes a number and switches on just one row of memory, so any byte can be read or written by its address.</p></section>
+        <section class="section"><h3>RAM</h3><span class="who">Leaky buckets</span>
+          <p>Main memory stores each bit as a tiny charge that leaks away, so it is topped up thousands of times a second.</p></section>
+        <section class="section"><h3>Forgetful</h3><span class="who">Volatile</span>
+          <p>Turn off the power and RAM forgets. That is why unsaved work is lost.</p></section>
+        <section class="section"><h3>Flash</h3><span class="who">Remembering</span>
+          <p>Phones and SSDs trap charge behind an insulator, so it stays put for years without power.</p></section>
+      </div>
+      </div>
+      <div class="subpanel" id="memory-clock" role="tabpanel">
+      <h2 class="part">The clock</h2>
       <div class="together"><h3>The clock</h3>
         <p>Wire a NOT gate&rsquo;s output to its own input and it flips forever: an oscillator. Its steady tick, now billions of times a second, keeps every part of the computer in step. Count the ticks with flip-flops and you have a counter.</p></div>
+      <div class="cards">
+        <section class="section"><h3>Gigahertz</h3><span class="who">Ticks a second</span>
+          <p>A 3 gigahertz chip ticks three billion times a second.</p></section>
+        <section class="section"><h3>Light is slow</h3><span class="who">Ten centimetres</span>
+          <p>In one such tick, light travels about ten centimetres. Distance on a chip matters.</p></section>
+        <section class="section"><h3>Quartz</h3><span class="who">The heartbeat</span>
+          <p>The tick comes from a quartz crystal that vibrates at a steady rate, as in a watch.</p></section>
+      </div>
+      </div>
+      <div class="subpanel" id="memory-levels" role="tabpanel">
+      <h2 class="part">Fast and slow</h2>
+      <figure class="cell">
+        <svg viewBox="0 0 640 252" role="img" aria-label="Levels of memory, from fast and small to slow and large: registers, cache, RAM, SSD and hard disk, with rough sizes and times to reach each, and what those times would be if reaching a register took one second">
+          <text x="56" y="22" text-anchor="start" class="dim">Kind</text>
+          <text x="250" y="22" text-anchor="middle" class="dim">Holds</text>
+          <text x="390" y="22" text-anchor="middle" class="dim">Reaching it takes</text>
+          <text x="560" y="22" text-anchor="middle" class="dim">if a register took one second</text>
+          <rect class="ai-step" x="40" y="32" width="140" height="28" rx="4"/>
+          <text x="110" y="51" text-anchor="middle">Registers</text>
+          <text x="250" y="51" text-anchor="middle" class="dim">a few hundred bytes</text>
+          <text x="390" y="51" text-anchor="middle" class="dim">under a nanosecond</text>
+          <text x="560" y="51" text-anchor="middle" class="loop-acc dim">a heartbeat</text>
+          <rect class="ai-chip" x="40" y="68" width="140" height="28" rx="4"/>
+          <text x="110" y="87" text-anchor="middle">Cache</text>
+          <text x="250" y="87" text-anchor="middle" class="dim">megabytes</text>
+          <text x="390" y="87" text-anchor="middle" class="dim">a few nanoseconds</text>
+          <text x="560" y="87" text-anchor="middle" class="loop-acc dim">a few seconds</text>
+          <rect class="ai-chip" x="40" y="104" width="140" height="28" rx="4"/>
+          <text x="110" y="123" text-anchor="middle">RAM</text>
+          <text x="250" y="123" text-anchor="middle" class="dim">gigabytes</text>
+          <text x="390" y="123" text-anchor="middle" class="dim">about 100 nanoseconds</text>
+          <text x="560" y="123" text-anchor="middle" class="loop-acc dim">a few minutes</text>
+          <rect class="ai-chip" x="40" y="140" width="140" height="28" rx="4"/>
+          <text x="110" y="159" text-anchor="middle">SSD</text>
+          <text x="250" y="159" text-anchor="middle" class="dim">terabytes</text>
+          <text x="390" y="159" text-anchor="middle" class="dim">about 100 microseconds</text>
+          <text x="560" y="159" text-anchor="middle" class="loop-acc dim">a few days</text>
+          <rect class="ai-chip" x="40" y="176" width="140" height="28" rx="4"/>
+          <text x="110" y="195" text-anchor="middle">Hard disk</text>
+          <text x="250" y="195" text-anchor="middle" class="dim">terabytes</text>
+          <text x="390" y="195" text-anchor="middle" class="dim">about 10 milliseconds</text>
+          <text x="560" y="195" text-anchor="middle" class="loop-acc dim">about a year</text>
+          <text x="320" y="240" text-anchor="middle" class="dim">Rough figures. The fast stores are small and dear; the big stores are slow and cheap. Computers juggle all five.</text>
+        </svg>
+        <figcaption>The memory hierarchy, in rough figures.</figcaption>
+      </figure>
+      <div class="together"><h3>Keep it close</h3>
+        <p>Most of a processor&rsquo;s time would be spent waiting for memory. So it keeps copies of what it is using in small, fast caches beside it, and guesses what it will need next. Much of a modern chip is cache.</p></div>
+      </div>
     </section>
     <section class="panel" id="processor" role="tabpanel" hidden>
       <h2 class="part" id="processor-big">The processor</h2>
       <p class="part-lede">The great idea: store the instructions in memory too, as numbers. A circuit reads a number, does what it says, and moves to the next.</p>
-      <div class="flow"><div class="node"><b>Fetch</b>Read the next instruction from memory, at the address the counter holds</div><i></i><div class="node"><b>Decode</b>Logic gates work out what the number means: load, add, store, jump</div><i></i><div class="node"><b>Execute</b>The adder and memory do it</div><i></i><div class="node"><b>Next</b>Move the counter on, and tick again</div></div>
-      <div class="cards">
+      <div class="subtabs" role="tablist" aria-label="Sections"><button type="button" role="tab" data-sub="processor-cycle" aria-controls="processor-cycle">The cycle</button><button type="button" role="tab" data-sub="processor-program" aria-controls="processor-program">A tiny program</button><button type="button" role="tab" data-sub="processor-parts" aria-controls="processor-parts">The parts</button><button type="button" role="tab" data-sub="processor-modern" aria-controls="processor-modern">Modern tricks</button></div>
+      <div class="subpanel" id="processor-cycle" role="tabpanel">
+      <h2 class="part">The cycle</h2>
+      <figure class="cell">
+        <svg viewBox="0 0 640 268" role="img" aria-label="The processor’s cycle around a circle: fetch the next instruction, decode it, execute it, step the counter on, and fetch again. In the middle: tick, billions of times a second">
+          <path class="wire" d="M415.0,60.3 A190,92 0 0 1 496.2,105.5"/>
+          <polygon class="loop-ah" points="497.4,107.1 488.0,102.0 494.1,96.8"/>
+          <path class="wire" d="M496.2,174.5 A190,92 0 0 1 415.0,219.7"/>
+          <polygon class="loop-ah" points="413.1,220.2 421.6,213.7 423.8,221.4"/>
+          <path class="wire" d="M225.0,219.7 A190,92 0 0 1 143.8,174.5"/>
+          <polygon class="loop-ah" points="142.6,172.9 152.0,178.0 145.9,183.2"/>
+          <path class="wire" d="M143.8,105.5 A190,92 0 0 1 225.0,60.3"/>
+          <polygon class="loop-ah" points="226.9,59.8 218.4,66.3 216.2,58.6"/>
+          <rect class="ai-step" x="246.0" y="22.0" width="148" height="52" rx="4"/>
+          <text x="320.0" y="44.0" text-anchor="middle" class="head loop-acc">Fetch</text>
+          <text x="320.0" y="62.0" text-anchor="middle" class="dim">read the next instruction</text>
+          <rect class="ai-step" x="436.0" y="114.0" width="148" height="52" rx="4"/>
+          <text x="510.0" y="136.0" text-anchor="middle" class="head loop-acc">Decode</text>
+          <text x="510.0" y="154.0" text-anchor="middle" class="dim">work out what it means</text>
+          <rect class="ai-step" x="246.0" y="206.0" width="148" height="52" rx="4"/>
+          <text x="320.0" y="228.0" text-anchor="middle" class="head loop-acc">Execute</text>
+          <text x="320.0" y="246.0" text-anchor="middle" class="dim">add, compare or jump</text>
+          <rect class="ai-step" x="56.0" y="114.0" width="148" height="52" rx="4"/>
+          <text x="130.0" y="136.0" text-anchor="middle" class="head loop-acc">Next</text>
+          <text x="130.0" y="154.0" text-anchor="middle" class="dim">step the counter on</text>
+          <text x="320" y="138" text-anchor="middle" class="head">tick</text>
+          <text x="320" y="156" text-anchor="middle" class="dim">billions of times a second</text>
+        </svg>
+        <figcaption>Fetch, decode, execute, next: the beat of every processor since 1945.</figcaption>
+      </figure>
+      </div>
+      <div class="subpanel" id="processor-program" role="tabpanel">
+      <h2 class="part">A tiny program</h2>
+      <p class="part-lede">A program that counts down from three. Each line is one instruction, stored at an address in memory.</p>
+      <div class="scroll"><table><thead><tr><th>Address</th><th>Instruction</th><th>What it does</th></tr></thead><tbody>
+        <tr><td>0</td><td>LOAD 3</td><td>Put 3 in the register</td></tr>
+        <tr><td>1</td><td>SUBTRACT 1</td><td>Take one away: now 2, then 1, then 0</td></tr>
+        <tr><td>2</td><td>JUMP IF ZERO to 4</td><td>If the register is 0, go to address 4</td></tr>
+        <tr><td>3</td><td>JUMP to 1</td><td>Otherwise, go back to address 1</td></tr>
+        <tr><td>4</td><td>STOP</td><td>Done</td></tr>
+      </tbody></table></div>
+      <div class="together"><h3>Loops and choices</h3>
+        <p>Addresses 1 to 3 run three times. The conditional jump is what lets a machine repeat and decide. Everything from spreadsheets to games is built from instructions this simple, billions of them a second.</p></div>
+      </div>
+      <div class="subpanel" id="processor-parts" role="tabpanel">
+      <h2 class="part">The parts</h2>
+      <div class="cards four">
         <section class="section"><h3>Registers</h3><span class="who">Hands</span>
           <p>A few flip-flop stores inside the processor, holding what it is working on.</p></section>
+        <section class="section"><h3>The ALU</h3><span class="who">Arithmetic</span>
+          <p>The adder and its cousins. See <a href="#adding">Adding</a>.</p></section>
+        <section class="section"><h3>Control unit</h3><span class="who">Decoding</span>
+          <p>Gates that turn each instruction&rsquo;s number into signals: open this path, run that sum.</p></section>
+        <section class="section"><h3>Program counter</h3><span class="who">Where am I?</span>
+          <p>A register holding the address of the next instruction.</p></section>
         <section class="section"><h3>Jumps</h3><span class="who">Decisions</span>
           <p>&ldquo;If the last result was zero, go to address 40.&rdquo; With this, a machine can loop and choose.</p></section>
         <section class="section"><h3>Universal</h3><span class="who">Turing, 1936</span>
           <p>With memory, arithmetic and conditional jumps, a machine can compute anything computable, given time.</p></section>
       </div>
+      </div>
+      <div class="subpanel" id="processor-modern" role="tabpanel">
+      <h2 class="part">Modern tricks</h2>
+      <div class="cards four">
+        <section class="section"><h3>Pipelining</h3><span class="who">An assembly line</span>
+          <p>While one instruction executes, the next is decoded and the one after fetched.</p></section>
+        <section class="section"><h3>Many cores</h3><span class="who">Since about 2005</span>
+          <p>Speeds stopped rising, so chips hold many processors working side by side.</p></section>
+        <section class="section"><h3>Graphics chips</h3><span class="who">Thousands at once</span>
+          <p>Thousands of simple cores doing the same sum on different numbers: pictures, science and AI.</p></section>
+        <section class="section"><h3>Specialists</h3><span class="who">Built for one job</span>
+          <p>Phones hold separate circuits for video, security and AI, each far more efficient at its task.</p></section>
+      </div>
+      <div class="scroll"><table><thead><tr><th></th><th>A main processor</th><th>A graphics chip</th></tr></thead><tbody>
+        <tr><td>Cores</td><td>A few to a few dozen, each clever</td><td>Thousands, each simple</td></tr>
+        <tr><td>Best at</td><td>Varied tasks, one after another</td><td>The same sum on millions of numbers</td></tr>
+        <tr><td>Used for</td><td>Running programs and the system</td><td>Games, video, science, AI</td></tr>
+      </tbody></table></div>
+      </div>
     </section>
     <section class="panel" id="software" role="tabpanel" hidden>
       <h2 class="part" id="software-big">Software</h2>
       <p class="part-lede">Writing numbers by hand is slow. So people wrote programs that write programs, layer upon layer.</p>
-      <div class="flow"><div class="node"><b>Machine code</b>The raw numbers the processor runs</div><i></i><div class="node"><b>Assembly</b>Short words for each number: ADD, JMP</div><i></i><div class="node"><b>Languages</b>Fortran 1957, C 1972, Python 1991: closer to human thought</div><i></i><div class="node"><b>Operating system</b>Shares the machine between programs, files and devices</div><i></i><div class="node"><b>Apps</b>Words, pictures, sound and video: all numbers, all switches</div></div>
+      <div class="subtabs" role="tablist" aria-label="Sections"><button type="button" role="tab" data-sub="software-layers" aria-controls="software-layers">Layers</button><button type="button" role="tab" data-sub="software-languages" aria-controls="software-languages">Languages</button><button type="button" role="tab" data-sub="software-os" aria-controls="software-os">The operating system</button><button type="button" role="tab" data-sub="software-all" aria-controls="software-all">All the way down</button></div>
+      <div class="subpanel" id="software-layers" role="tabpanel">
+      <h2 class="part">Layers</h2>
+      <figure class="cell">
+        <svg viewBox="0 0 640 268" role="img" aria-label="Layers of software, from top to bottom: apps, programming languages, the operating system, assembly, machine code, and the hardware: switches">
+          <rect class="ai-chip" x="40.0" y="20" width="560" height="34" rx="4"/>
+          <text x="56.0" y="42" text-anchor="start">Apps</text>
+          <text x="320" y="42" text-anchor="middle" class="dim">what you use</text>
+          <text x="584.0" y="42" text-anchor="end" class="mono dim">a browser, a game</text>
+          <rect class="ai-chip" x="58.0" y="60" width="524" height="34" rx="4"/>
+          <text x="74.0" y="82" text-anchor="start">Languages</text>
+          <text x="320" y="82" text-anchor="middle" class="dim">what most code is written in</text>
+          <text x="566.0" y="82" text-anchor="end" class="mono dim">Python, C, JavaScript</text>
+          <rect class="ai-chip" x="76.0" y="100" width="488" height="34" rx="4"/>
+          <text x="92.0" y="122" text-anchor="start">Operating system</text>
+          <text x="320" y="122" text-anchor="middle" class="dim">shares the machine</text>
+          <text x="548.0" y="122" text-anchor="end" class="mono dim">Linux, Windows, Android</text>
+          <rect class="ai-chip" x="94.0" y="140" width="452" height="34" rx="4"/>
+          <text x="110.0" y="162" text-anchor="start">Assembly</text>
+          <text x="320" y="162" text-anchor="middle" class="dim">short words for instructions</text>
+          <text x="530.0" y="162" text-anchor="end" class="mono dim">ADD, MOV, JMP</text>
+          <rect class="ai-chip" x="112.0" y="180" width="416" height="34" rx="4"/>
+          <text x="128.0" y="202" text-anchor="start">Machine code</text>
+          <text x="320" y="202" text-anchor="middle" class="dim"></text>
+          <text x="512.0" y="202" text-anchor="end" class="mono dim">10110000 01100001</text>
+          <rect class="ai-step" x="130.0" y="220" width="380" height="34" rx="4"/>
+          <text x="146.0" y="242" text-anchor="start">Hardware</text>
+          <text x="320" y="242" text-anchor="middle" class="dim"></text>
+          <text x="494.0" y="242" text-anchor="end" class="mono dim">billions of transistors</text>
+        </svg>
+        <figcaption>Each layer is built on the one below, and hides it.</figcaption>
+      </figure>
+      </div>
+      <div class="subpanel" id="software-languages" role="tabpanel">
+      <h2 class="part">Languages</h2>
+      <p class="part-lede">The same sum, two plus three, at four levels.</p>
+      <div class="scroll"><table><thead><tr><th>Level</th><th>Written as</th><th>Read by</th></tr></thead><tbody>
+        <tr><td>Machine code</td><td><span class="mono">B8 02 00 00 00 83 C0 03</span></td><td>The processor</td></tr>
+        <tr><td>Assembly</td><td><span class="mono">mov eax, 2 / add eax, 3</span></td><td>An assembler</td></tr>
+        <tr><td>C, 1972</td><td><span class="mono">int x = 2 + 3;</span></td><td>A compiler</td></tr>
+        <tr><td>Python, 1991</td><td><span class="mono">x = 2 + 3</span></td><td>An interpreter</td></tr>
+      </tbody></table></div>
+      <div class="cards">
+        <section class="section"><h3>Compilers</h3><span class="who">Translate once</span>
+          <p>Turn a whole program into machine code before it runs. Grace Hopper built one of the first, in 1952.</p></section>
+        <section class="section"><h3>Interpreters</h3><span class="who">Translate as you go</span>
+          <p>Read and run a program line by line: slower, but quick to try things.</p></section>
+        <section class="section"><h3>Thousands of languages</h3><span class="who">Each for something</span>
+          <p>Fortran for science, COBOL for banks, C for systems, JavaScript for the web, Python for nearly everything.</p></section>
+      </div>
+      </div>
+      <div class="subpanel" id="software-os" role="tabpanel">
+      <h2 class="part">The operating system</h2>
+      <div class="cards four">
+        <section class="section"><h3>Taking turns</h3><span class="who">Processes</span>
+          <p>Switches between programs many times a second, so they seem to run at once.</p></section>
+        <section class="section"><h3>Fences</h3><span class="who">Memory</span>
+          <p>Gives each program its own memory, so one crash does not bring down the rest.</p></section>
+        <section class="section"><h3>Files</h3><span class="who">Storage</span>
+          <p>Turns blocks on a disk into named files and folders.</p></section>
+        <section class="section"><h3>Drivers</h3><span class="who">Devices</span>
+          <p>Speaks to keyboards, screens and networks, so programs need not.</p></section>
+      </div>
+      <div class="together"><h3>Free to read</h3>
+        <p>Linux, which runs most of the internet, can be read and changed by anyone. So can much of what runs on top of it. See <a href="foss.html">FOSS &amp; Privacy</a>.</p></div>
+      </div>
+      <div class="subpanel" id="software-all" role="tabpanel">
+      <h2 class="part">All the way down</h2>
       <div class="together"><h3>Nothing hidden</h3>
         <p>A photo is a grid of numbers for colors. A song is a list of numbers for air pressure. This page is numbers for letters. From flashlights to the internet, it is the same idea all the way down: patterns of two states, and switches that act on them.</p></div>
+      <div class="cards">
+        <section class="section"><h3>Bugs</h3><span class="who">Mistakes</span>
+          <p>Programs do exactly what they say, not what was meant. In 1947, a real moth was found in a relay of the Harvard Mark II and taped into the logbook.</p></section>
+        <section class="section"><h3>Networks</h3><span class="who">Machines talking</span>
+          <p>Computers send each other bits in small packets, each finding its own way. The internet is that, worldwide.</p></section>
+        <section class="section"><h3>Understandable</h3><span class="who">Every step</span>
+          <p>None of it is magic. Each layer is simple; there are just a great many of them.</p></section>
+      </div>
+      </div>
     </section>
     <section class="panel" id="quantum" role="tabpanel" hidden>
       <h2 class="part" id="quantum-big">Quantum</h2>
@@ -182,6 +1076,28 @@
       <div class="subtabs" role="tablist" aria-label="Sections"><button type="button" role="tab" data-sub="quantum-qubit" aria-controls="quantum-qubit">The qubit</button><button type="button" role="tab" data-sub="quantum-try" aria-controls="quantum-try">Measure one</button><button type="button" role="tab" data-sub="quantum-good" aria-controls="quantum-good">What it is good for</button><button type="button" role="tab" data-sub="quantum-build" aria-controls="quantum-build">Building them</button><button type="button" role="tab" data-sub="quantum-crypto" aria-controls="quantum-crypto">Encryption</button><button type="button" role="tab" data-sub="quantum-honest" aria-controls="quantum-honest">An honest look</button></div>
       <div class="subpanel" id="quantum-qubit" role="tabpanel">
       <h2 class="part">The qubit</h2>
+      <figure class="cell">
+        <svg viewBox="0 0 640 212" role="img" aria-label="Left: a bit is either 1 or 0. Right: a qubit drawn as a sphere, with 0 at the top and 1 at the bottom; its state is an arrow that can point anywhere, a blend of both until it is measured">
+          <text x="150" y="22" text-anchor="middle" class="head">A bit</text>
+          <circle class="ai-on" cx="110" cy="110" r="26"/>
+          <text x="110" y="115" text-anchor="middle">1</text>
+          <circle class="ai-off" cx="190" cy="110" r="26"/>
+          <text x="190" y="115" text-anchor="middle">0</text>
+          <text x="150" y="170" text-anchor="middle" class="dim">one or the other</text>
+          <text x="440" y="22" text-anchor="middle" class="head">A qubit</text>
+          <ellipse class="faint" cx="440" cy="116" rx="64" ry="64"/>
+          <ellipse class="faint" cx="440" cy="116" rx="64" ry="16"/>
+          <circle class="hub" cx="440" cy="52" r="4"/>
+          <text x="452" y="50" text-anchor="start" class="dim">0</text>
+          <circle class="hub" cx="440" cy="180" r="4"/>
+          <text x="452" y="194" text-anchor="start" class="dim">1</text>
+          <line x1="440" y1="116" x2="482.8" y2="82.5"/><polygon class="loop-ah" points="486,80 482.9,86.3 479.2,81.5"/>
+          <circle class="hub" cx="440" cy="116" r="3"/>
+          <text x="520" y="110" text-anchor="start" class="dim">a blend of both,</text>
+          <text x="520" y="126" text-anchor="start" class="dim">until measured</text>
+        </svg>
+        <figcaption>A bit is a switch; a qubit is more like an arrow that can point anywhere on a sphere, until it is measured.</figcaption>
+      </figure>
       <div class="cards">
         <section class="section"><h3>Superposition</h3><span class="who">Both, until looked at</span>
           <p>A qubit holds a blend of 0 and 1, each with an amplitude. Measure it and it becomes one or the other, with chances set by the blend.</p></section>
@@ -258,7 +1174,64 @@
   <!-- opened by Sources and Readings beneath the line -->
   <section class="fw-extra" id="sources" hidden>
     <h2 class="part">Sources</h2>
-    <h3 class="sub">Basics</h3>
+    <h3 class="sub">History</h3>
+    <ul class="refs">
+    <li><a href="https://en.wikipedia.org/wiki/Pascal%27s_calculator" target="_blank" rel="noopener">Pascal’s calculator</a>
+      <span>1642.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Jacquard_machine" target="_blank" rel="noopener">Jacquard machine</a>
+      <span>Punched cards, 1804.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Analytical_engine" target="_blank" rel="noopener">Analytical Engine</a>
+      <span>Babbage, 1837.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Herman_Hollerith" target="_blank" rel="noopener">Herman Hollerith</a>
+      <span>The 1890 census.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Z3_(computer)" target="_blank" rel="noopener">Z3</a>
+      <span>Zuse, 1941.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Colossus_computer" target="_blank" rel="noopener">Colossus</a>
+      <span>Flowers, 1944.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/ENIAC" target="_blank" rel="noopener">ENIAC</a>
+      <span>1945, and its programmers.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Manchester_Baby" target="_blank" rel="noopener">Manchester Baby</a>
+      <span>The first stored program, 1948.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Transistor" target="_blank" rel="noopener">Transistor</a>
+      <span>Bell Labs, 1947.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Integrated_circuit" target="_blank" rel="noopener">Integrated circuit</a>
+      <span>Kilby and Noyce.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Grace_Hopper" target="_blank" rel="noopener">Grace Hopper</a>
+      <span>Compilers and COBOL.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Moore%27s_law" target="_blank" rel="noopener">Moore’s law</a>
+      <span>1965 and 1975.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Intel_4004" target="_blank" rel="noopener">Intel 4004</a>
+      <span>1971.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Transistor_count" target="_blank" rel="noopener">Transistor count</a>
+      <span>The figures in the chart.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/The_Mother_of_All_Demos" target="_blank" rel="noopener">The Mother of All Demos</a>
+      <span>Engelbart, 1968.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Unix" target="_blank" rel="noopener">Unix</a>
+      <span>Thompson and Ritchie.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Dynabook" target="_blank" rel="noopener">Dynabook</a>
+      <span>Kay, 1972.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Apple_II" target="_blank" rel="noopener">Apple II</a>
+      <span>Wozniak, 1977.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/GNU_Project" target="_blank" rel="noopener">GNU Project</a>
+      <span>Stallman, 1983.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/History_of_the_World_Wide_Web" target="_blank" rel="noopener">History of the World Wide Web</a>
+      <span>Berners-Lee.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Linux" target="_blank" rel="noopener">Linux</a>
+      <span>Torvalds, 1991.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/ARM_architecture_family" target="_blank" rel="noopener">ARM</a>
+      <span>Wilson and Furber, 1985.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/As_We_May_Think" target="_blank" rel="noopener">As We May Think</a>
+      <span>Bush, 1945.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Man-Computer_Symbiosis" target="_blank" rel="noopener">Man-Computer Symbiosis</a>
+      <span>Licklider, 1960.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Tools_for_Conviviality" target="_blank" rel="noopener">Tools for Conviviality</a>
+      <span>Illich, 1973.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Technopoly" target="_blank" rel="noopener">Technopoly</a>
+      <span>Postman, 1992.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Surveillance_capitalism" target="_blank" rel="noopener">Surveillance capitalism</a>
+      <span>Zuboff, 2019.</span></li>
+    </ul>
+    <h3 class="sub">Codes and switches</h3>
     <ul class="refs">
     <li><a href="https://www.charlespetzold.com/code/" target="_blank" rel="noopener">Code</a>
       <span>Charles Petzold&rsquo;s book page.</span></li>
@@ -273,6 +1246,41 @@
       <span>The gates and their tables.</span></li>
     <li><a href="https://en.wikipedia.org/wiki/A_Symbolic_Analysis_of_Relay_and_Switching_Circuits" target="_blank" rel="noopener">A Symbolic Analysis of Relay and Switching Circuits</a>
       <span>Shannon&rsquo;s 1937 thesis.</span></li>
+    </ul>
+    <h3 class="sub">Foundations and the Machine</h3>
+    <ul class="refs">
+    <li><a href="https://en.wikipedia.org/wiki/Relay" target="_blank" rel="noopener">Relay</a>
+      <span>How it works.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/MOSFET" target="_blank" rel="noopener">MOSFET</a>
+      <span>The transistor in every chip.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/NAND_logic" target="_blank" rel="noopener">NAND logic</a>
+      <span>Every gate from one.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Apollo_Guidance_Computer" target="_blank" rel="noopener">Apollo Guidance Computer</a>
+      <span>Built from NOR gates.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Unicode" target="_blank" rel="noopener">Unicode</a>
+      <span>Every script.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Floating-point_arithmetic" target="_blank" rel="noopener">Floating-point arithmetic</a>
+      <span>Why 0.1 + 0.2 is not 0.3.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Ariane_flight_V88" target="_blank" rel="noopener">Ariane flight V88</a>
+      <span>The 1996 overflow.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Year_2038_problem" target="_blank" rel="noopener">Year 2038 problem</a>
+      <span>The next deadline.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Adder_(electronics)" target="_blank" rel="noopener">Adder</a>
+      <span>Half, full and ripple.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Flip-flop_(electronics)" target="_blank" rel="noopener">Flip-flop</a>
+      <span>A loop that remembers.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Dynamic_random-access_memory" target="_blank" rel="noopener">DRAM</a>
+      <span>Leaky buckets.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Memory_hierarchy" target="_blank" rel="noopener">Memory hierarchy</a>
+      <span>Fast and slow.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Instruction_cycle" target="_blank" rel="noopener">Instruction cycle</a>
+      <span>Fetch, decode, execute.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Graphics_processing_unit" target="_blank" rel="noopener">Graphics processing unit</a>
+      <span>Thousands of cores.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Operating_system" target="_blank" rel="noopener">Operating system</a>
+      <span>Sharing the machine.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Software_bug" target="_blank" rel="noopener">Software bug</a>
+      <span>And the 1947 moth.</span></li>
     </ul>
     <h3 class="sub">Quantum</h3>
     <ul class="refs">
