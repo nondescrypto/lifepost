@@ -295,9 +295,58 @@
     <section class="panel" id="neurons" role="tabpanel">
       <h2 class="part" id="neurons-big">Neurons</h2>
       <p class="part-lede">A neural network is made of tiny, simple parts, loosely inspired by brain cells. Each one does almost nothing. Billions together do a great deal.</p>
-      <h2 class="part" id="neurons-one">One neuron</h2>
-      <div class="flow"><div class="node"><b>Inputs</b>A few numbers come in</div><i></i><div class="node"><b>Weights</b>Each is multiplied by a weight: how much it matters</div><i></i><div class="node"><b>Add</b>The results are summed</div><i></i><div class="node"><b>Squash</b>A simple rule decides how strongly to fire</div><i></i><div class="node"><b>Output</b>One number goes on to the next layer</div></div>
-      <h2 class="part" id="neurons-net">A network</h2>
+      <div class="subtabs" role="tablist" aria-label="Sections"><button type="button" role="tab" data-sub="neurons-one" aria-controls="neurons-one">One neuron</button><button type="button" role="tab" data-sub="neurons-net" aria-controls="neurons-net">A network</button><button type="button" role="tab" data-sub="neurons-kinds" aria-controls="neurons-kinds">Kinds of network</button><button type="button" role="tab" data-sub="neurons-brain" aria-controls="neurons-brain">Brains and networks</button></div>
+      <div class="subpanel" id="neurons-one" role="tabpanel">
+      <h2 class="part">One neuron</h2>
+      <p class="part-lede">Each neuron does one small sum. Here is one, worked through with real numbers.</p>
+      <figure class="cell">
+        <svg viewBox="0 0 640 246" role="img" aria-label="One neuron worked through. Inputs 0.5, 0.8 and 0.2 are multiplied by weights 0.9, minus 0.4 and 1.5, giving 0.45, minus 0.32 and 0.30. These add to 0.43, plus a bias of 0.1 makes 0.53. The squash rule turns anything below zero into zero, so 0.53 passes through as the output">
+          <line x1="76" y1="50" x2="300" y2="107.4"/>
+          <circle class="ai-in" cx="60" cy="50" r="16"/>
+          <text x="60" y="54" text-anchor="middle">0.5</text>
+          <text x="196" y="70.7" text-anchor="middle" class="loop-acc">× 0.9  = 0.45</text>
+          <line x1="76" y1="120" x2="300" y2="120.0"/>
+          <circle class="ai-in" cx="60" cy="120" r="16"/>
+          <text x="60" y="124" text-anchor="middle">0.8</text>
+          <text x="196" y="112.0" text-anchor="middle" class="loop-acc">× −0.4  = −0.32</text>
+          <line x1="76" y1="190" x2="300" y2="132.6"/>
+          <circle class="ai-in" cx="60" cy="190" r="16"/>
+          <text x="60" y="194" text-anchor="middle">0.2</text>
+          <text x="196" y="153.3" text-anchor="middle" class="loop-acc">× 1.5  = 0.30</text>
+          <text x="60" y="232" text-anchor="middle" class="dim">inputs</text>
+          <text x="180" y="232" text-anchor="middle" class="dim">weights</text>
+          <circle class="ai-sum" cx="330" cy="120" r="30"/>
+          <text x="330" y="116" text-anchor="middle">add</text>
+          <text x="330" y="132" text-anchor="middle" class="dim">+ bias 0.1</text>
+          <text x="330" y="232" text-anchor="middle" class="dim">0.43 + 0.1 = 0.53</text>
+          <line x1="360" y1="120" x2="420.0" y2="120.0"/><polygon class="loop-ah" points="424,120 417.7,123.0 417.7,117.0"/>
+          <rect class="ai-step" x="430" y="80" width="90" height="80" rx="4"/>
+          <line x1="440" y1="140" x2="510" y2="140"/>
+          <line x1="475" y1="90" x2="475" y2="150"/>
+          <path class="ai-curve" d="M440,140 L475,140 L510,102"/>
+          <text x="475" y="232" text-anchor="middle" class="dim">if below zero, give zero</text>
+          <text x="475" y="72" text-anchor="middle" class="dim">squash</text>
+          <line x1="520" y1="120" x2="580.0" y2="120.0"/><polygon class="loop-ah" points="584,120 577.7,123.0 577.7,117.0"/>
+          <text x="606" y="124" text-anchor="middle" class="head loop-acc">0.53</text>
+          <text x="600" y="232" text-anchor="middle" class="dim">output</text>
+        </svg>
+        <figcaption>Multiply each input by its weight, add them up with a bias, and squash the result. That is all one neuron does.</figcaption>
+      </figure>
+      <div class="cards four">
+        <section class="section"><h3>Inputs</h3><span class="who">Numbers in</span>
+          <p>Numbers from the world, such as the brightness of pixels, or the outputs of the neurons in the layer before.</p></section>
+        <section class="section"><h3>Weights</h3><span class="who">How much each matters</span>
+          <p>A weight above zero passes a signal on, below zero pushes against it, near zero ignores it. Training changes the weights, and nothing else.</p></section>
+        <section class="section"><h3>Bias</h3><span class="who">A starting lean</span>
+          <p>One more number added to the sum, so a neuron can lean towards firing, or away from it, before any input arrives.</p></section>
+        <section class="section"><h3>Squash</h3><span class="who">The activation</span>
+          <p>A simple rule bends the sum, here: anything below zero becomes zero. Without that bend, a stack of layers would add up to one plain sum, and could only draw straight lines.</p></section>
+      </div>
+      <div class="together"><h3>Loosely like a brain cell</h3>
+        <p>A real neuron is a living cell that gathers signals through thousands of branches and fires in spikes over time, shaped by chemistry. The artificial neuron borrows only the outline: many inputs, weighed, one output. It is a few lines of arithmetic.</p></div>
+      </div>
+      <div class="subpanel" id="neurons-net" role="tabpanel">
+      <h2 class="part">A network</h2>
       <figure class="cell">
         <svg viewBox="0 0 640 300" role="img" aria-label="A small neural network: three inputs, two hidden layers of five, two outputs, every node joined to every node in the next layer">
           <line x1="80" y1="80" x2="240" y2="60"/><line x1="80" y1="80" x2="240" y2="100"/><line x1="80" y1="80" x2="240" y2="140"/><line x1="80" y1="80" x2="240" y2="180"/><line x1="80" y1="80" x2="240" y2="220"/><line x1="80" y1="140" x2="240" y2="60"/><line x1="80" y1="140" x2="240" y2="100"/><line x1="80" y1="140" x2="240" y2="140"/><line x1="80" y1="140" x2="240" y2="180"/><line x1="80" y1="140" x2="240" y2="220"/><line x1="80" y1="200" x2="240" y2="60"/><line x1="80" y1="200" x2="240" y2="100"/><line x1="80" y1="200" x2="240" y2="140"/><line x1="80" y1="200" x2="240" y2="180"/><line x1="80" y1="200" x2="240" y2="220"/><line x1="240" y1="60" x2="400" y2="60"/><line x1="240" y1="60" x2="400" y2="100"/><line x1="240" y1="60" x2="400" y2="140"/><line x1="240" y1="60" x2="400" y2="180"/><line x1="240" y1="60" x2="400" y2="220"/><line x1="240" y1="100" x2="400" y2="60"/><line x1="240" y1="100" x2="400" y2="100"/><line x1="240" y1="100" x2="400" y2="140"/><line x1="240" y1="100" x2="400" y2="180"/><line x1="240" y1="100" x2="400" y2="220"/><line x1="240" y1="140" x2="400" y2="60"/><line x1="240" y1="140" x2="400" y2="100"/><line x1="240" y1="140" x2="400" y2="140"/><line x1="240" y1="140" x2="400" y2="180"/><line x1="240" y1="140" x2="400" y2="220"/><line x1="240" y1="180" x2="400" y2="60"/><line x1="240" y1="180" x2="400" y2="100"/><line x1="240" y1="180" x2="400" y2="140"/><line x1="240" y1="180" x2="400" y2="180"/><line x1="240" y1="180" x2="400" y2="220"/><line x1="240" y1="220" x2="400" y2="60"/><line x1="240" y1="220" x2="400" y2="100"/><line x1="240" y1="220" x2="400" y2="140"/><line x1="240" y1="220" x2="400" y2="180"/><line x1="240" y1="220" x2="400" y2="220"/><line x1="400" y1="60" x2="560" y2="100"/><line x1="400" y1="60" x2="560" y2="180"/><line x1="400" y1="100" x2="560" y2="100"/><line x1="400" y1="100" x2="560" y2="180"/><line x1="400" y1="140" x2="560" y2="100"/><line x1="400" y1="140" x2="560" y2="180"/><line x1="400" y1="180" x2="560" y2="100"/><line x1="400" y1="180" x2="560" y2="180"/><line x1="400" y1="220" x2="560" y2="100"/><line x1="400" y1="220" x2="560" y2="180"/>
@@ -306,13 +355,54 @@
         </svg>
         <figcaption>Every line is a weight. Learning means adjusting them. Large models have billions to trillions of weights.</figcaption>
       </figure>
+      <div class="cards">
+        <section class="section"><h3>Input layer</h3><span class="who">What it is given</span>
+          <p>One neuron for each number fed in: every pixel of a picture, or every number that stands for a word.</p></section>
+        <section class="section"><h3>Hidden layers</h3><span class="who">Where the work happens</span>
+          <p>Each layer takes the last one&rsquo;s outputs as its inputs. &ldquo;Deep&rdquo; learning just means many hidden layers: tens, sometimes over a hundred.</p></section>
+        <section class="section"><h3>Output layer</h3><span class="who">Its answer</span>
+          <p>One neuron per possible answer, each giving a score: cat or dog, spam or not, or every word that could come next.</p></section>
+      </div>
       <div class="together"><h3>Layers find layers of meaning</h3>
-        <p>In a network that looks at pictures, early layers come to detect edges, middle layers shapes, later layers faces or wheels. Nobody tells them to. It emerges from training.</p></div>
+        <p>In a network that looks at pictures, early layers come to detect edges, middle layers textures and shapes, later layers eyes, wheels or faces. Nobody tells them to. It emerges from training, and researchers can see it by asking what makes each part fire.</p></div>
+      </div>
+      <div class="subpanel" id="neurons-kinds" role="tabpanel">
+      <h2 class="part">Kinds of network</h2>
+      <p class="part-lede">The neurons are much the same. What differs is how they are wired, and that suits each kind to a kind of task.</p>
+      <div class="cards four">
+        <section class="section"><h3>Feed-forward</h3><span class="who">The simplest</span>
+          <p>Each layer feeds the next, from input to output, as in the drawing. Still a part of almost every larger design.</p></section>
+        <section class="section"><h3>Convolutional</h3><span class="who">For pictures</span>
+          <p>Slides small pattern-finders across an image, so an edge or an eye is found wherever it appears. Behind face unlock and medical scans.</p></section>
+        <section class="section"><h3>Recurrent</h3><span class="who">For sequences</span>
+          <p>Reads one piece at a time, carrying a memory forward. Was used for speech and translation, but forgets over long passages and cannot be run in parallel.</p></section>
+        <section class="section"><h3>Transformer</h3><span class="who">For language, and more</span>
+          <p>Every piece looks at every other piece at once, through attention. Trains fast on many chips; now used for text, images, sound and code. See <a href="#llm">Language Models</a>.</p></section>
+        <section class="section"><h3>Diffusion</h3><span class="who">For making images</span>
+          <p>Learns to remove noise from pictures. To make a new one, it starts from pure static and cleans it step by step towards a description.</p></section>
+        <section class="section"><h3>Mixture of experts</h3><span class="who">For size</span>
+          <p>Splits a big network into many smaller &ldquo;experts&rdquo; and sends each word to only a few, so a huge model costs less to run.</p></section>
+      </div>
+      </div>
+      <div class="subpanel" id="neurons-brain" role="tabpanel">
+      <h2 class="part">Brains and networks</h2>
+      <p class="part-lede">The comparison is everywhere, and it is only partly true.</p>
+      <div class="scroll"><table><thead><tr><th></th><th>A human brain</th><th>A large network</th></tr></thead><tbody>
+        <tr><td>Parts</td><td>About 86 billion neurons</td><td>Millions of artificial neurons</td></tr>
+        <tr><td>Connections</td><td>Perhaps 100 trillion synapses</td><td>Billions to trillions of weights</td></tr>
+        <tr><td>Power</td><td>About 20 watts</td><td>Training uses data centres drawing millions of watts for months</td></tr>
+        <tr><td>Learning</td><td>All the time, often from a few examples</td><td>Mostly once, from vast data; then the weights are frozen</td></tr>
+        <tr><td>Signals</td><td>Spikes in time, chemistry, timing</td><td>Numbers passed through in one sweep</td></tr>
+        <tr><td>Knows it is learning</td><td>Yes</td><td>No</td></tr>
+      </tbody></table></div>
+      <div class="together"><h3>Inspired by, not a copy</h3>
+        <p>Counting weights against synapses flatters the machine: a single real neuron may do the work of a small network on its own. Brains learn from little, run on a meal, and live in a body. Networks learn from far more than any person could read, and are good in different ways.</p></div>
+      </div>
     </section>
     <section class="panel" id="learning" role="tabpanel" hidden>
       <h2 class="part" id="learning-big">Learning</h2>
       <p class="part-lede">A new network starts with random weights and guesses badly. Training nudges every weight, a tiny bit, billions of times, toward better guesses.</p>
-      <div class="subtabs" role="tablist" aria-label="Sections"><button type="button" role="tab" data-sub="learning-loop" aria-controls="learning-loop">The loop</button><button type="button" role="tab" data-sub="learning-back" aria-controls="learning-back">Backpropagation</button><button type="button" role="tab" data-sub="learning-hill" aria-controls="learning-hill">Walking downhill</button></div>
+      <div class="subtabs" role="tablist" aria-label="Sections"><button type="button" role="tab" data-sub="learning-loop" aria-controls="learning-loop">The loop</button><button type="button" role="tab" data-sub="learning-back" aria-controls="learning-back">Backpropagation</button><button type="button" role="tab" data-sub="learning-hill" aria-controls="learning-hill">Walking downhill</button><button type="button" role="tab" data-sub="learning-data" aria-controls="learning-data">Data and overfitting</button><button type="button" role="tab" data-sub="learning-kinds" aria-controls="learning-kinds">Kinds of learning</button></div>
       <div class="subpanel" id="learning-loop" role="tabpanel">
       <h2 class="part">The loop</h2>
       <figure class="cell">
@@ -349,43 +439,486 @@
       </div>
       <div class="subpanel" id="learning-back" role="tabpanel">
       <h2 class="part">Backpropagation</h2>
+      <p class="part-lede">How does a network know which of its billions of weights to blame for a wrong answer?</p>
+      <figure class="cell">
+        <svg viewBox="0 0 640 264" role="img" aria-label="A network of four layers. Above, an arrow runs forward from inputs to outputs: the example makes a guess. The guess is compared with the answer to give an error. Below, an arrow runs backward from outputs to inputs: the error is shared back, so each weight learns its part of the blame">
+          <line class="faint" x1="110" y1="70" x2="250" y2="45"/>
+          <line class="faint" x1="110" y1="70" x2="250" y2="95"/>
+          <line class="faint" x1="110" y1="70" x2="250" y2="145"/>
+          <line class="faint" x1="110" y1="70" x2="250" y2="195"/>
+          <line class="faint" x1="110" y1="120" x2="250" y2="45"/>
+          <line class="faint" x1="110" y1="120" x2="250" y2="95"/>
+          <line class="faint" x1="110" y1="120" x2="250" y2="145"/>
+          <line class="faint" x1="110" y1="120" x2="250" y2="195"/>
+          <line class="faint" x1="110" y1="170" x2="250" y2="45"/>
+          <line class="faint" x1="110" y1="170" x2="250" y2="95"/>
+          <line class="faint" x1="110" y1="170" x2="250" y2="145"/>
+          <line class="faint" x1="110" y1="170" x2="250" y2="195"/>
+          <line class="faint" x1="250" y1="45" x2="390" y2="45"/>
+          <line class="faint" x1="250" y1="45" x2="390" y2="95"/>
+          <line class="faint" x1="250" y1="45" x2="390" y2="145"/>
+          <line class="faint" x1="250" y1="45" x2="390" y2="195"/>
+          <line class="faint" x1="250" y1="95" x2="390" y2="45"/>
+          <line class="faint" x1="250" y1="95" x2="390" y2="95"/>
+          <line class="faint" x1="250" y1="95" x2="390" y2="145"/>
+          <line class="faint" x1="250" y1="95" x2="390" y2="195"/>
+          <line class="faint" x1="250" y1="145" x2="390" y2="45"/>
+          <line class="faint" x1="250" y1="145" x2="390" y2="95"/>
+          <line class="faint" x1="250" y1="145" x2="390" y2="145"/>
+          <line class="faint" x1="250" y1="145" x2="390" y2="195"/>
+          <line class="faint" x1="250" y1="195" x2="390" y2="45"/>
+          <line class="faint" x1="250" y1="195" x2="390" y2="95"/>
+          <line class="faint" x1="250" y1="195" x2="390" y2="145"/>
+          <line class="faint" x1="250" y1="195" x2="390" y2="195"/>
+          <line class="faint" x1="390" y1="45" x2="530" y2="95"/>
+          <line class="faint" x1="390" y1="45" x2="530" y2="145"/>
+          <line class="faint" x1="390" y1="95" x2="530" y2="95"/>
+          <line class="faint" x1="390" y1="95" x2="530" y2="145"/>
+          <line class="faint" x1="390" y1="145" x2="530" y2="95"/>
+          <line class="faint" x1="390" y1="145" x2="530" y2="145"/>
+          <line class="faint" x1="390" y1="195" x2="530" y2="95"/>
+          <line class="faint" x1="390" y1="195" x2="530" y2="145"/>
+          <circle class="node" cx="110" cy="70" r="8"/>
+          <circle class="node" cx="110" cy="120" r="8"/>
+          <circle class="node" cx="110" cy="170" r="8"/>
+          <circle class="node" cx="250" cy="45" r="8"/>
+          <circle class="node" cx="250" cy="95" r="8"/>
+          <circle class="node" cx="250" cy="145" r="8"/>
+          <circle class="node" cx="250" cy="195" r="8"/>
+          <circle class="node" cx="390" cy="45" r="8"/>
+          <circle class="node" cx="390" cy="95" r="8"/>
+          <circle class="node" cx="390" cy="145" r="8"/>
+          <circle class="node" cx="390" cy="195" r="8"/>
+          <circle class="node" cx="530" cy="95" r="8"/>
+          <circle class="node" cx="530" cy="145" r="8"/>
+          <line x1="110" y1="16" x2="526.0" y2="16.0"/><polygon class="loop-ah" points="530,16 523.7,19.0 523.7,13.0"/>
+          <text x="320" y="10" text-anchor="middle" class="dim">forward: the example flows through and makes a guess</text>
+          <line class="badline" x1="530" y1="232" x2="114.0" y2="232.0"/><polygon class="loop-ah" points="110,232 116.3,229.0 116.3,235.0"/>
+          <text x="320" y="252" text-anchor="middle" class="dim">backward: the error flows back, and each weight learns its share of the blame</text>
+          <text x="572" y="99" text-anchor="start" class="dim">guess</text>
+          <text x="572" y="149" text-anchor="start" class="dim">vs answer</text>
+          <text x="572" y="164" text-anchor="start" class="bad">= error</text>
+        </svg>
+        <figcaption>Forward to guess, backward to learn. One pass each way, for every batch of examples.</figcaption>
+      </figure>
       <div class="together"><h3>Passing the blame backwards</h3>
-        <p>The output is wrong by some amount. Backpropagation uses the chain rule from calculus to share that error back through the layers: this weight pushed the answer too high by this much, that one too low. Each weight learns which way to move. It is one clean idea that makes training deep networks possible.</p></div>
+        <p>The output is wrong by some amount. Backpropagation uses the chain rule from calculus to share that error back through the layers: this weight pushed the answer too high by this much, that one too low. Each weight learns which way to move, and how far. It is one clean idea that makes training deep networks possible.</p></div>
+      <div class="cards">
+        <section class="section"><h3>The chain rule</h3><span class="who">Like gears</span>
+          <p>If one gear turns the next twice as fast, and that one turns a third three times as fast, the first turns the third six times as fast. Multiplying along the chain, layer by layer, tells each weight how much it moved the final answer.</p></section>
+        <section class="section"><h3>All at once</h3><span class="who">Why it is fast</span>
+          <p>One backward pass works out the blame for every weight together, not one at a time. That is what lets billions of weights be trained.</p></section>
+        <section class="section"><h3>Graphics chips</h3><span class="who">Why it took off</span>
+          <p>The sums are mostly multiplying large grids of numbers, the same work chips for video games were built for. From 2012 they made deep networks practical.</p></section>
+      </div>
       </div>
       <div class="subpanel" id="learning-hill" role="tabpanel">
       <h2 class="part">Walking downhill</h2>
-      <div class="cards">
+      <p class="part-lede">Once each weight knows which way is downhill, training takes a step. This is gradient descent.</p>
+      <figure class="cell">
+        <svg viewBox="0 0 640 256" role="img" aria-label="Two valleys showing error. Left: a ball takes small steps down the slope and settles near the bottom. Right: with too large a step it leaps from one side of the valley to the other and never settles">
+          <path class="wire" d="M40.0,50.0 L46.5,64.6 L53.0,78.5 L59.5,91.6 L66.0,104.0 L72.5,115.6 L79.0,126.5 L85.5,136.6 L92.0,146.0 L98.5,154.6 L105.0,162.5 L111.5,169.6 L118.0,176.0 L124.5,181.6 L131.0,186.5 L137.5,190.6 L144.0,194.0 L150.5,196.6 L157.0,198.5 L163.5,199.6 L170.0,200.0 L176.5,199.6 L183.0,198.5 L189.5,196.6 L196.0,194.0 L202.5,190.6 L209.0,186.5 L215.5,181.6 L222.0,176.0 L228.5,169.6 L235.0,162.5 L241.5,154.6 L248.0,146.0 L254.5,136.6 L261.0,126.5 L267.5,115.6 L274.0,104.0 L280.5,91.6 L287.0,78.5 L293.5,64.6 L300.0,50.0"/>
+          <line class="faint" x1="55.6" y1="77.8" x2="90.0" y2="136.5"/><polygon class="loop-ah" points="92.0,140.0 86.2,136.1 91.4,133.0"/>
+          <line class="faint" x1="92.0" y1="140.0" x2="118.0" y2="169.3"/><polygon class="loop-ah" points="120.6,172.3 114.1,169.6 118.7,165.6"/>
+          <line class="faint" x1="120.6" y1="172.3" x2="138.1" y2="184.5"/><polygon class="loop-ah" points="141.4,186.7 134.5,185.7 138.0,180.6"/>
+          <line class="faint" x1="141.4" y1="186.7" x2="150.7" y2="190.4"/><polygon class="loop-ah" points="154.4,191.8 147.4,192.4 149.6,186.7"/>
+          <line class="faint" x1="154.4" y1="191.8" x2="158.3" y2="192.6"/><polygon class="loop-ah" points="162.2,193.5 155.4,195.2 156.6,189.2"/>
+          <line class="faint" x1="162.2" y1="193.5" x2="163.4" y2="193.6"/><polygon class="loop-ah" points="167.4,193.9 160.8,196.4 161.4,190.3"/>
+          <circle class="node" cx="55.6" cy="77.8" r="5"/>
+          <circle class="node" cx="92.0" cy="140.0" r="5"/>
+          <circle class="node" cx="120.6" cy="172.3" r="5"/>
+          <circle class="node" cx="141.4" cy="186.7" r="5"/>
+          <circle class="node" cx="154.4" cy="191.8" r="5"/>
+          <circle class="node" cx="162.2" cy="193.5" r="5"/>
+          <circle class="node" cx="167.4" cy="193.9" r="5"/>
+          <text x="170" y="226" text-anchor="middle">A good step</text>
+          <text x="170" y="244" text-anchor="middle" class="dim">each step a little lower</text>
+          <path class="wire" d="M360.0,50.0 L366.5,64.6 L373.0,78.5 L379.5,91.6 L386.0,104.0 L392.5,115.6 L399.0,126.5 L405.5,136.6 L412.0,146.0 L418.5,154.6 L425.0,162.5 L431.5,169.6 L438.0,176.0 L444.5,181.6 L451.0,186.5 L457.5,190.6 L464.0,194.0 L470.5,196.6 L477.0,198.5 L483.5,199.6 L490.0,200.0 L496.5,199.6 L503.0,198.5 L509.5,196.6 L516.0,194.0 L522.5,190.6 L529.0,186.5 L535.5,181.6 L542.0,176.0 L548.5,169.6 L555.0,162.5 L561.5,154.6 L568.0,146.0 L574.5,136.6 L581.0,126.5 L587.5,115.6 L594.0,104.0 L600.5,91.6 L607.0,78.5 L613.5,64.6 L620.0,50.0"/>
+          <line class="faint" x1="438.0" y1="170.0" x2="548.4" y2="159.8"/><polygon class="loop-ah" points="552.4,159.4 546.4,163.1 545.8,157.0"/>
+          <line class="faint" x1="552.4" y1="159.4" x2="416.0" y2="140.5"/><polygon class="loop-ah" points="412.0,140.0 418.7,137.8 417.8,143.9"/>
+          <line class="faint" x1="412.0" y1="140.0" x2="574.4" y2="125.0"/><polygon class="loop-ah" points="578.4,124.6 572.4,128.3 571.8,122.2"/>
+          <line class="faint" x1="578.4" y1="124.6" x2="390.0" y2="98.5"/><polygon class="loop-ah" points="386.0,98.0 392.7,95.8 391.8,101.9"/>
+          <line class="faint" x1="386.0" y1="98.0" x2="597.8" y2="83.3"/><polygon class="loop-ah" points="601.8,83.1 595.7,86.5 595.3,80.5"/>
+          <circle class="node" cx="438.0" cy="170.0" r="5"/>
+          <circle class="node" cx="552.4" cy="159.4" r="5"/>
+          <circle class="node" cx="412.0" cy="140.0" r="5"/>
+          <circle class="node" cx="578.4" cy="124.6" r="5"/>
+          <circle class="node" cx="386.0" cy="98.0" r="5"/>
+          <circle class="node" cx="601.8" cy="83.1" r="5"/>
+          <text x="490" y="226" text-anchor="middle">Too big a step</text>
+          <text x="490" y="244" text-anchor="middle" class="dim">overshoots, and can climb out</text>
+          <text x="24" y="30" text-anchor="start" class="dim">height = error</text>
+        </svg>
+        <figcaption>Height is error. The aim is the bottom of the valley; the step size, the learning rate, decides whether you get there.</figcaption>
+      </figure>
+      <div class="cards four">
         <section class="section"><h3>The landscape</h3><span class="who">Error</span>
           <p>Picture every possible setting of the weights as a landscape, with height as error.</p></section>
         <section class="section"><h3>In fog</h3><span class="who">Gradient descent</span>
           <p>You cannot see the valley, only the slope under your feet. Step downhill, again and again.</p></section>
         <section class="section"><h3>Step size</h3><span class="who">Learning rate</span>
-          <p>Too big and you leap over the valley. Too small and you never arrive.</p></section>
+          <p>Too big and you leap over the valley, or climb out of it. Too small and you never arrive.</p></section>
+        <section class="section"><h3>A few at a time</h3><span class="who">Batches</span>
+          <p>Measuring the slope over all the data would take too long, so each step uses a small batch of examples. The slope is rough, but steps are quick, and the roughness can even help.</p></section>
       </div>
+      <div class="together"><h3>Billions of directions</h3>
+        <p>A real landscape has one direction for every weight: billions of them, impossible to picture. It was feared training would get stuck in small dips. In very large networks it seldom does: there is almost always some direction that still leads down.</p></div>
+      </div>
+      <div class="subpanel" id="learning-data" role="tabpanel">
+      <h2 class="part">Data and overfitting</h2>
+      <p class="part-lede">A network can learn the pattern, or just memorise the examples. Only the first is useful.</p>
+      <figure class="cell">
+        <svg viewBox="0 0 640 230" role="img" aria-label="The same nine points fitted three ways. Too simple: a straight line misses the curve. About right: a smooth curve follows the trend. Too exact: a wiggly line passes through every point, memorising the noise, and will guess badly on new points">
+          <rect class="box" x="16" y="28" width="188" height="150" style="stroke-opacity:.35"/>
+          <path class="ai-curve" d="M16,110.5 L204,58.0"/>
+          <circle class="hub" cx="25.4" cy="85.0" r="4"/>
+          <circle class="hub" cx="48.0" cy="118.0" r="4"/>
+          <circle class="hub" cx="68.6" cy="124.0" r="4"/>
+          <circle class="hub" cx="91.2" cy="103.0" r="4"/>
+          <circle class="hub" cx="113.8" cy="115.0" r="4"/>
+          <circle class="hub" cx="134.4" cy="79.0" r="4"/>
+          <circle class="hub" cx="157.0" cy="73.0" r="4"/>
+          <circle class="hub" cx="181.4" cy="43.0" r="4"/>
+          <circle class="hub" cx="196.5" cy="55.0" r="4"/>
+          <text x="110.0" y="200" text-anchor="middle">Too simple</text>
+          <text x="110.0" y="216" text-anchor="middle" class="dim">misses the pattern</text>
+          <rect class="box" x="226" y="28" width="188" height="150" style="stroke-opacity:.35"/>
+          <path class="ai-curve" d="M226.0,106.0 L232.3,110.6 L238.5,115.0 L244.8,119.2 L251.1,122.9 L257.3,126.3 L263.6,129.2 L269.9,131.5 L276.1,133.2 L282.4,134.3 L288.7,134.7 L294.9,134.4 L301.2,133.3 L307.5,131.6 L313.7,129.1 L320.0,125.9 L326.3,122.0 L332.5,117.4 L338.8,112.2 L345.1,106.4 L351.3,100.0 L357.6,93.2 L363.9,85.9 L370.1,78.3 L376.4,70.4 L382.7,62.3 L388.9,54.0 L395.2,45.6 L401.5,37.3 L407.7,29.1 L414.0,21.0"/>
+          <circle class="hub" cx="235.4" cy="85.0" r="4"/>
+          <circle class="hub" cx="258.0" cy="118.0" r="4"/>
+          <circle class="hub" cx="278.6" cy="124.0" r="4"/>
+          <circle class="hub" cx="301.2" cy="103.0" r="4"/>
+          <circle class="hub" cx="323.8" cy="115.0" r="4"/>
+          <circle class="hub" cx="344.4" cy="79.0" r="4"/>
+          <circle class="hub" cx="367.0" cy="73.0" r="4"/>
+          <circle class="hub" cx="391.4" cy="43.0" r="4"/>
+          <circle class="hub" cx="406.5" cy="55.0" r="4"/>
+          <text x="320.0" y="200" text-anchor="middle">About right</text>
+          <text x="320.0" y="216" text-anchor="middle" class="dim">catches the trend</text>
+          <rect class="box" x="436" y="28" width="188" height="150" style="stroke-opacity:.35"/>
+          <path class="ai-curve" d="M436.0,73.0 L436.9,73.3 L437.9,74.1 L438.8,75.5 L439.8,77.1 L440.7,79.0 L441.6,80.9 L442.6,82.5 L443.5,83.9 L444.5,84.7 L445.4,85.0 L445.4,85.0 L447.7,85.8 L449.9,88.2 L452.2,91.8 L454.4,96.4 L456.7,101.5 L458.9,106.6 L461.2,111.2 L463.4,114.8 L465.7,117.2 L468.0,118.0 L468.0,118.0 L470.0,118.1 L472.1,118.6 L474.2,119.2 L476.2,120.1 L478.3,121.0 L480.4,121.9 L482.4,122.8 L484.5,123.4 L486.6,123.9 L488.6,124.0 L488.6,124.0 L490.9,123.5 L493.2,122.0 L495.4,119.7 L497.7,116.7 L499.9,113.5 L502.2,110.3 L504.4,107.3 L506.7,105.0 L508.9,103.5 L511.2,103.0 L511.2,103.0 L513.5,103.3 L515.7,104.1 L518.0,105.5 L520.2,107.1 L522.5,109.0 L524.7,110.9 L527.0,112.5 L529.2,113.9 L531.5,114.7 L533.8,115.0 L533.8,115.0 L535.8,114.1 L537.9,111.6 L540.0,107.6 L542.0,102.6 L544.1,97.0 L546.2,91.4 L548.2,86.4 L550.3,82.4 L552.4,79.9 L554.4,79.0 L554.4,79.0 L556.7,78.9 L559.0,78.4 L561.2,77.8 L563.5,76.9 L565.7,76.0 L568.0,75.1 L570.2,74.2 L572.5,73.6 L574.7,73.1 L577.0,73.0 L577.0,73.0 L579.4,72.3 L581.9,70.1 L584.3,66.8 L586.8,62.6 L589.2,58.0 L591.7,53.4 L594.1,49.2 L596.6,45.9 L599.0,43.7 L601.4,43.0 L601.4,43.0 L602.9,43.3 L604.4,44.1 L606.0,45.5 L607.5,47.1 L609.0,49.0 L610.5,50.9 L612.0,52.5 L613.5,53.9 L615.0,54.7 L616.5,55.0 L616.5,55.0 L617.2,55.3 L618.0,56.0 L618.7,57.2 L619.5,58.6 L620.2,60.2 L621.0,61.9 L621.7,63.3 L622.5,64.5 L623.2,65.2 L624.0,65.5"/>
+          <circle class="hub" cx="445.4" cy="85.0" r="4"/>
+          <circle class="hub" cx="468.0" cy="118.0" r="4"/>
+          <circle class="hub" cx="488.6" cy="124.0" r="4"/>
+          <circle class="hub" cx="511.2" cy="103.0" r="4"/>
+          <circle class="hub" cx="533.8" cy="115.0" r="4"/>
+          <circle class="hub" cx="554.4" cy="79.0" r="4"/>
+          <circle class="hub" cx="577.0" cy="73.0" r="4"/>
+          <circle class="hub" cx="601.4" cy="43.0" r="4"/>
+          <circle class="hub" cx="616.5" cy="55.0" r="4"/>
+          <text x="530.0" y="200" text-anchor="middle">Too exact</text>
+          <text x="530.0" y="216" text-anchor="middle" class="dim">memorises the noise</text>
+        </svg>
+        <figcaption>Too simple, about right, too exact. The wiggly line scores perfectly on these points and guesses badly on the next.</figcaption>
+      </figure>
+      <div class="cards four">
+        <section class="section"><h3>Training set</h3><span class="who">What it learns from</span>
+          <p>The examples whose answers it sees, over and over.</p></section>
+        <section class="section"><h3>Test set</h3><span class="who">What it is judged on</span>
+          <p>Examples kept back and never trained on. Only these show whether it has learned the pattern or memorised the answers.</p></section>
+        <section class="section"><h3>Overfitting</h3><span class="who">Learning the noise</span>
+          <p>Like a student who memorises last year&rsquo;s exam: perfect on old questions, lost on new ones. More data, and stopping early, are the usual cures.</p></section>
+        <section class="section"><h3>In, out</h3><span class="who">Data decides</span>
+          <p>A network learns whatever is in its examples, including gaps and prejudice. If past hiring favoured men, a model trained on it will too. See <a href="#honest">An Honest Look</a>.</p></section>
+      </div>
+      </div>
+      <div class="subpanel" id="learning-kinds" role="tabpanel">
+      <h2 class="part">Kinds of learning</h2>
+      <p class="part-lede">The loop is the same. What changes is where the right answers come from.</p>
+      <div class="scroll"><table><thead><tr><th>Kind</th><th>Where the answers come from</th><th>Used for</th></tr></thead><tbody>
+        <tr><td>Supervised</td><td>People label examples: this photo is a cat</td><td>Sorting photos, spam, reading scans</td></tr>
+        <tr><td>Self-supervised</td><td>The data marks itself: hide the next word, then guess it</td><td>Training language models on the written web</td></tr>
+        <tr><td>Reinforcement</td><td>Rewards for good outcomes, after trying</td><td>Games such as Go, robots, practising problems with checkable answers</td></tr>
+        <tr><td>Unsupervised</td><td>None: it finds groups and shapes on its own</td><td>Grouping customers, spotting the unusual</td></tr>
+      </tbody></table></div>
+      <div class="together"><h3>Why self-supervised changed everything</h3>
+        <p>Labelling by hand is slow and costly, so labelled data was always scarce. Text labels itself: every sentence is a lesson in what word comes next. That opened the whole written web as training data, and made today&rsquo;s language models possible.</p></div>
       </div>
     </section>
     <section class="panel" id="llm" role="tabpanel" hidden>
       <h2 class="part" id="llm-big">Language models</h2>
-      <p class="part-lede">A large language model is a very big network trained on one task: given some text, predict what comes next.</p>
-      <div class="subtabs" role="tablist" aria-label="Sections"><button type="button" role="tab" data-sub="llm-how" aria-controls="llm-how">How it works</button><button type="button" role="tab" data-sub="llm-train" aria-controls="llm-train">How it is trained</button><button type="button" role="tab" data-sub="llm-patterns" aria-controls="llm-patterns">Patterns, not lookup</button></div>
+      <p class="part-lede">A large language model is a very big network trained on one task: given some text, predict what comes next. Nearly everything else follows from that.</p>
+      <div class="subtabs" role="tablist" aria-label="Sections"><button type="button" role="tab" data-sub="llm-how" aria-controls="llm-how">How it works</button><button type="button" role="tab" data-sub="llm-tokens" aria-controls="llm-tokens">Tokens</button><button type="button" role="tab" data-sub="llm-attention" aria-controls="llm-attention">Attention</button><button type="button" role="tab" data-sub="llm-train" aria-controls="llm-train">How it is trained</button><button type="button" role="tab" data-sub="llm-patterns" aria-controls="llm-patterns">Patterns, not lookup</button><button type="button" role="tab" data-sub="llm-tools" aria-controls="llm-tools">Reasoning and tools</button></div>
       <div class="subpanel" id="llm-how" role="tabpanel">
       <h2 class="part">How it works</h2>
-      <div class="flow"><div class="node"><b>Tokens</b>Text is cut into pieces: words and parts of words</div><i></i><div class="node"><b>Embeddings</b>Each piece becomes a long list of numbers; similar meanings sit close together</div><i></i><div class="node"><b>Attention</b>Layer after layer, each piece looks at all the others to decide what matters to it</div><i></i><div class="node"><b>Probabilities</b>A score for every possible next token</div><i></i><div class="node"><b>Pick one</b>Add it to the text, and go round again</div></div>
-      <div class="together"><h3>Attention</h3>
-        <p>In &ldquo;the farmer fed the goats because they were hungry&rdquo;, the word &ldquo;they&rdquo; must look back to &ldquo;goats&rdquo;, not &ldquo;farmer&rdquo;. Attention lets every word weigh every other word. Stacked dozens of times, it captures grammar, facts, style and reasoning patterns. This was the key idea of the 2017 transformer.</p></div>
+      <p class="part-lede">Four steps, from your words to its next word, then round again.</p>
+      <figure class="cell">
+        <svg viewBox="0 0 640 236" role="img" aria-label="How a language model reads. One: the text the goats ate the is cut into tokens. Two: each token becomes a long list of numbers. Three: the lists pass through dozens of layers of attention and feed-forward. Four: out comes a score for every possible next token, here grass 41 percent, hay 22, leaves 12, fence 5. Illustrative numbers">
+          <rect class="ai-chip" x="24" y="56" width="92" height="24" rx="4"/>
+          <text x="70" y="73" text-anchor="middle">The</text>
+          <rect class="ai-chip" x="24" y="90" width="92" height="24" rx="4"/>
+          <text x="70" y="107" text-anchor="middle">·goats</text>
+          <rect class="ai-chip" x="24" y="124" width="92" height="24" rx="4"/>
+          <text x="70" y="141" text-anchor="middle">·ate</text>
+          <rect class="ai-chip" x="24" y="158" width="92" height="24" rx="4"/>
+          <text x="70" y="175" text-anchor="middle">·the</text>
+          <rect class="ai-cellsq" x="158" y="61" width="9" height="14" style="opacity:0.30"/>
+          <rect class="ai-cellsq" x="169" y="61" width="9" height="14" style="opacity:0.63"/>
+          <rect class="ai-cellsq" x="180" y="61" width="9" height="14" style="opacity:0.37"/>
+          <rect class="ai-cellsq" x="191" y="61" width="9" height="14" style="opacity:0.70"/>
+          <rect class="ai-cellsq" x="202" y="61" width="9" height="14" style="opacity:0.43"/>
+          <rect class="ai-cellsq" x="213" y="61" width="9" height="14" style="opacity:0.77"/>
+          <line class="faint" x1="118" y1="68" x2="148.0" y2="68.0"/><polygon class="loop-ah" points="152,68 145.7,71.0 145.7,65.0"/>
+          <rect class="ai-cellsq" x="158" y="95" width="9" height="14" style="opacity:0.77"/>
+          <rect class="ai-cellsq" x="169" y="95" width="9" height="14" style="opacity:0.50"/>
+          <rect class="ai-cellsq" x="180" y="95" width="9" height="14" style="opacity:0.83"/>
+          <rect class="ai-cellsq" x="191" y="95" width="9" height="14" style="opacity:0.57"/>
+          <rect class="ai-cellsq" x="202" y="95" width="9" height="14" style="opacity:0.30"/>
+          <rect class="ai-cellsq" x="213" y="95" width="9" height="14" style="opacity:0.63"/>
+          <line class="faint" x1="118" y1="102" x2="148.0" y2="102.0"/><polygon class="loop-ah" points="152,102 145.7,105.0 145.7,99.0"/>
+          <rect class="ai-cellsq" x="158" y="129" width="9" height="14" style="opacity:0.63"/>
+          <rect class="ai-cellsq" x="169" y="129" width="9" height="14" style="opacity:0.37"/>
+          <rect class="ai-cellsq" x="180" y="129" width="9" height="14" style="opacity:0.70"/>
+          <rect class="ai-cellsq" x="191" y="129" width="9" height="14" style="opacity:0.43"/>
+          <rect class="ai-cellsq" x="202" y="129" width="9" height="14" style="opacity:0.77"/>
+          <rect class="ai-cellsq" x="213" y="129" width="9" height="14" style="opacity:0.50"/>
+          <line class="faint" x1="118" y1="136" x2="148.0" y2="136.0"/><polygon class="loop-ah" points="152,136 145.7,139.0 145.7,133.0"/>
+          <rect class="ai-cellsq" x="158" y="163" width="9" height="14" style="opacity:0.50"/>
+          <rect class="ai-cellsq" x="169" y="163" width="9" height="14" style="opacity:0.83"/>
+          <rect class="ai-cellsq" x="180" y="163" width="9" height="14" style="opacity:0.57"/>
+          <rect class="ai-cellsq" x="191" y="163" width="9" height="14" style="opacity:0.30"/>
+          <rect class="ai-cellsq" x="202" y="163" width="9" height="14" style="opacity:0.63"/>
+          <rect class="ai-cellsq" x="213" y="163" width="9" height="14" style="opacity:0.37"/>
+          <line class="faint" x1="118" y1="170" x2="148.0" y2="170.0"/><polygon class="loop-ah" points="152,170 145.7,173.0 145.7,167.0"/>
+          <rect class="ai-step" x="266" y="40" width="112" height="128" rx="4"/>
+          <rect class="ai-step" x="272" y="46" width="112" height="128" rx="4"/>
+          <rect class="ai-step" x="278" y="52" width="112" height="128" rx="4"/>
+          <text x="328" y="110" text-anchor="middle">attention</text>
+          <text x="328" y="126" text-anchor="middle">feed-forward</text>
+          <text x="328" y="154" text-anchor="middle" class="dim">× dozens of layers</text>
+          <line class="faint" x1="232" y1="120" x2="258.0" y2="120.0"/><polygon class="loop-ah" points="262,120 255.7,123.0 255.7,117.0"/>
+          <line class="faint" x1="390" y1="120" x2="416.0" y2="120.0"/><polygon class="loop-ah" points="420,120 413.7,123.0 413.7,117.0"/>
+          <text x="470" y="66" text-anchor="end">grass</text>
+          <rect class="ai-bar" x="478" y="55" width="106.6" height="12"/>
+          <text x="590.6" y="66" text-anchor="start" class="dim">41%</text>
+          <text x="470" y="94" text-anchor="end">hay</text>
+          <rect class="ai-bar" x="478" y="83" width="57.2" height="12"/>
+          <text x="541.2" y="94" text-anchor="start" class="dim">22%</text>
+          <text x="470" y="122" text-anchor="end">leaves</text>
+          <rect class="ai-bar" x="478" y="111" width="31.2" height="12"/>
+          <text x="515.2" y="122" text-anchor="start" class="dim">12%</text>
+          <text x="470" y="150" text-anchor="end">fence</text>
+          <rect class="ai-bar" x="478" y="139" width="13.0" height="12"/>
+          <text x="497.0" y="150" text-anchor="start" class="dim">5%</text>
+          <text x="470" y="178" text-anchor="end">…</text>
+          <rect class="ai-bar" x="478" y="167" width="7.8" height="12"/>
+          <text x="491.8" y="178" text-anchor="start" class="dim">3%</text>
+          <text x="70" y="22" text-anchor="middle" class="dim">1 · tokens</text>
+          <text x="190" y="22" text-anchor="middle" class="dim">2 · numbers</text>
+          <text x="330" y="22" text-anchor="middle" class="dim">3 · layers</text>
+          <text x="520" y="22" text-anchor="middle" class="dim">4 · next-token scores</text>
+          <text x="70" y="222" text-anchor="middle" class="dim">cut into pieces</text>
+          <text x="190" y="222" text-anchor="middle" class="dim">each a long list</text>
+          <text x="330" y="222" text-anchor="middle" class="dim">each piece looks at the others</text>
+          <text x="520" y="222" text-anchor="middle" class="dim">one score for every token it knows</text>
+        </svg>
+        <figcaption>Illustrative numbers. A real model scores every token it knows, often over a hundred thousand of them.</figcaption>
+      </figure>
+      <div class="cards four">
+        <section class="section"><h3>1 &middot; Tokens</h3><span class="who">Cut</span>
+          <p>Text is cut into pieces: words and parts of words. See <a href="#llm-tokens">Tokens</a>.</p></section>
+        <section class="section"><h3>2 &middot; Numbers</h3><span class="who">Embed</span>
+          <p>Each piece becomes a long list of numbers, thousands long, where pieces with similar meanings sit close together.</p></section>
+        <section class="section"><h3>3 &middot; Layers</h3><span class="who">Attend and think</span>
+          <p>Dozens of layers, each with attention, where pieces look at one another, and a feed-forward part, where much of what it knows is stored.</p></section>
+        <section class="section"><h3>4 &middot; Scores</h3><span class="who">Predict</span>
+          <p>The last layer gives a score to every possible next token. One is picked; see <a href="#next">The Next Word</a>.</p></section>
+      </div>
+      <div class="together"><h3>One token at a time</h3>
+        <p>The chosen token is added to the text, and the whole thing runs again to choose the next. A page-long answer is that loop run hundreds of times. The model never plans the whole reply in advance in words; any plan lives only in its numbers.</p></div>
+      </div>
+      <div class="subpanel" id="llm-tokens" role="tabpanel">
+      <h2 class="part">Tokens</h2>
+      <p class="part-lede">A model does not see letters or words. It sees tokens.</p>
+      <figure class="cell">
+        <svg viewBox="0 0 640 150" role="img" aria-label="The sentence the farmer’s unbelievably patient goats, cut into tokens: The, farmer, apostrophe s, un, believ, ably, patient, goats, full stop. Each has a number. Illustrative: every model cuts text its own way">
+          <rect class="ai-chip" x="20" y="30" width="41" height="32" rx="4"/>
+          <text x="40.5" y="51" text-anchor="middle">The</text>
+          <text x="40.5" y="84" text-anchor="middle" class="dim">464</text>
+          <rect class="ai-chip" x="67" y="30" width="77" height="32" rx="4"/>
+          <text x="105.5" y="51" text-anchor="middle">·farmer</text>
+          <text x="105.5" y="84" text-anchor="middle" class="dim">2945</text>
+          <rect class="ai-chip" x="150" y="30" width="40" height="32" rx="4"/>
+          <text x="170.0" y="51" text-anchor="middle">'s</text>
+          <text x="170.0" y="84" text-anchor="middle" class="dim">596</text>
+          <rect class="ai-chip" x="196" y="30" width="41" height="32" rx="4"/>
+          <text x="216.5" y="51" text-anchor="middle">·un</text>
+          <text x="216.5" y="84" text-anchor="middle" class="dim">555</text>
+          <rect class="ai-chip" x="243" y="30" width="68" height="32" rx="4"/>
+          <text x="277.0" y="51" text-anchor="middle">believ</text>
+          <text x="277.0" y="84" text-anchor="middle" class="dim">33783</text>
+          <rect class="ai-chip" x="317" y="30" width="50" height="32" rx="4"/>
+          <text x="342.0" y="51" text-anchor="middle">ably</text>
+          <text x="342.0" y="84" text-anchor="middle" class="dim">2925</text>
+          <rect class="ai-chip" x="373" y="30" width="86" height="32" rx="4"/>
+          <text x="416.0" y="51" text-anchor="middle">·patient</text>
+          <text x="416.0" y="84" text-anchor="middle" class="dim">8500</text>
+          <rect class="ai-chip" x="465" y="30" width="68" height="32" rx="4"/>
+          <text x="499.0" y="51" text-anchor="middle">·goats</text>
+          <text x="499.0" y="84" text-anchor="middle" class="dim">30361</text>
+          <rect class="ai-chip" x="539" y="30" width="40" height="32" rx="4"/>
+          <text x="559.0" y="51" text-anchor="middle">.</text>
+          <text x="559.0" y="84" text-anchor="middle" class="dim">13</text>
+          <text x="20" y="118" text-anchor="start" class="dim">· marks a space. Common words are one token; rare words are cut into parts.</text>
+          <text x="20" y="136" text-anchor="start" class="dim">Each token is a number in the model’s vocabulary, which holds tens of thousands to a few hundred thousand pieces.</text>
+        </svg>
+        <figcaption>Illustrative: every model cuts text its own way, and the numbers here are made up.</figcaption>
+      </figure>
+      <div class="cards four">
+        <section class="section"><h3>Why pieces</h3><span class="who">A fixed vocabulary</span>
+          <p>With a set list of common pieces, any word, name or typo can still be spelled out, without a dictionary of every word.</p></section>
+        <section class="section"><h3>How long</h3><span class="who">About three quarters of a word</span>
+          <p>In English, a token is on average about four letters. A thousand tokens is roughly 750 words.</p></section>
+        <section class="section"><h3>Not all languages alike</h3><span class="who">Fair cost</span>
+          <p>Languages less common in the training text are cut into more pieces, so the same message can cost several times as many tokens, and so more time and money.</p></section>
+        <section class="section"><h3>Blind to letters</h3><span class="who">Why it miscounts</span>
+          <p>Seeing <i>strawberry</i> as two or three pieces, not ten letters, is why models long stumbled when asked how many r&rsquo;s it has.</p></section>
+      </div>
+      </div>
+      <div class="subpanel" id="llm-attention" role="tabpanel">
+      <h2 class="part">Attention</h2>
+      <p class="part-lede">The key idea of the 2017 transformer: let every word look at every other word.</p>
+      <figure class="cell">
+        <svg viewBox="0 0 640 206" role="img" aria-label="The sentence the farmer fed the goats because they were hungry. From the word they, curved lines reach back to each earlier word. The thickest goes to goats, about two thirds of its attention; a thinner one to farmer; the rest are faint. Illustrative numbers">
+          <path class="ai-att" d="M445.5,150 Q248.9,-99.3 52.3,150" style="stroke-width:1.2;stroke-opacity:0.3"/>
+          <path class="ai-att" d="M445.5,150 Q281.3,-66.1 117.1,150" style="stroke-width:3.2;stroke-opacity:0.4"/>
+          <path class="ai-att" d="M445.5,150 Q313.8,-32.9 182.0,150" style="stroke-width:1.5;stroke-opacity:0.3"/>
+          <path class="ai-att" d="M445.5,150 Q340.1,-5.9 234.7,150" style="stroke-width:1.4;stroke-opacity:0.3"/>
+          <path class="ai-att" d="M445.5,150 Q370.5,25.2 295.5,150" style="stroke-width:8.9;stroke-opacity:0.9"/>
+          <path class="ai-att" d="M445.5,150 Q409.0,64.6 372.5,150" style="stroke-width:1.5;stroke-opacity:0.3"/>
+          <text x="52.3" y="172" text-anchor="middle">The</text>
+          <text x="117.1" y="172" text-anchor="middle">farmer</text>
+          <text x="182.0" y="172" text-anchor="middle">fed</text>
+          <text x="234.7" y="172" text-anchor="middle">the</text>
+          <text x="295.5" y="172" text-anchor="middle" class="loop-acc">goats</text>
+          <text x="372.5" y="172" text-anchor="middle">because</text>
+          <text x="445.5" y="172" text-anchor="middle" class="loop-acc">they</text>
+          <text x="506.3" y="172" text-anchor="middle">were</text>
+          <text x="575.2" y="172" text-anchor="middle">hungry</text>
+          <text x="295.5" y="192" text-anchor="middle" class="dim">66%</text>
+          <text x="117.1" y="192" text-anchor="middle" class="dim">18%</text>
+          <text x="445.5" y="192" text-anchor="middle" class="dim">looking back</text>
+        </svg>
+        <figcaption>Illustrative. One attention head in one layer: &ldquo;they&rdquo; looks back and gives most of its attention to &ldquo;goats&rdquo;.</figcaption>
+      </figure>
+      <div class="together"><h3>Who are &ldquo;they&rdquo;?</h3>
+        <p>In &ldquo;the farmer fed the goats because they were hungry&rdquo;, the word &ldquo;they&rdquo; must look back to &ldquo;goats&rdquo;, not &ldquo;farmer&rdquo;. Attention lets each word weigh every other word and take in what it needs from them. Stacked dozens of times, it captures grammar, facts, style and patterns of reasoning.</p></div>
+      <div class="cards">
+        <section class="section"><h3>Many heads</h3><span class="who">Many questions at once</span>
+          <p>Each layer has many attention heads. One may track who &ldquo;they&rdquo; is, another the tense, another a bracket left open many lines ago.</p></section>
+        <section class="section"><h3>Meaning shifts</h3><span class="who">Context</span>
+          <p>The same token starts with the same numbers, but after attention &ldquo;bank&rdquo; by a river and &ldquo;bank&rdquo; with money carry different meanings.</p></section>
+        <section class="section"><h3>Context window</h3><span class="who">How much it can see</span>
+          <p>Everything it attends to must fit in its window. GPT-3, in 2020, saw about 2,000 tokens; many models now take hundreds of thousands, and some a million. Each new token looks at all before it, so long texts cost more.</p></section>
+      </div>
       </div>
       <div class="subpanel" id="llm-train" role="tabpanel">
       <h2 class="part">How it is trained</h2>
+      <p class="part-lede">A modern assistant is made in stages. The first is enormous; the rest shape how it behaves.</p>
+      <figure class="cell">
+        <svg viewBox="0 0 640 192" role="img" aria-label="Four stages of training a language model. Pretraining: predict the next word across trillions of tokens, which takes by far the most computing and gives knowledge of language but no manners. Fine-tuning: copy thousands of examples of good answers, so it follows instructions. Feedback: people or another model rate answers, making it more helpful and careful. Practice: solve problems whose answers can be checked, so it reasons through harder tasks">
+          <rect class="ai-step ai-big" x="16" y="30" width="138" height="110" rx="4"/>
+          <text x="85" y="58" text-anchor="middle" class="head">Pretraining</text>
+          <text x="85" y="82" text-anchor="middle" class="dim">predict the next word</text>
+          <text x="85" y="98" text-anchor="middle" class="dim">trillions of tokens</text>
+          <text x="85" y="164" text-anchor="middle" class="dim">knows language,</text>
+          <text x="85" y="178" text-anchor="middle" class="dim">no manners</text>
+          <line x1="156" y1="85" x2="168.0" y2="85.0"/><polygon class="loop-ah" points="172,85 165.7,88.0 165.7,82.0"/>
+          <rect class="ai-step" x="174" y="30" width="138" height="110" rx="4"/>
+          <text x="243" y="58" text-anchor="middle" class="head">Fine-tuning</text>
+          <text x="243" y="82" text-anchor="middle" class="dim">copy good answers</text>
+          <text x="243" y="98" text-anchor="middle" class="dim">thousands of examples</text>
+          <text x="243" y="164" text-anchor="middle" class="dim">follows</text>
+          <text x="243" y="178" text-anchor="middle" class="dim">instructions</text>
+          <line x1="314" y1="85" x2="326.0" y2="85.0"/><polygon class="loop-ah" points="330,85 323.7,88.0 323.7,82.0"/>
+          <rect class="ai-step" x="332" y="30" width="138" height="110" rx="4"/>
+          <text x="401" y="58" text-anchor="middle" class="head">Feedback</text>
+          <text x="401" y="82" text-anchor="middle" class="dim">learn which is better</text>
+          <text x="401" y="98" text-anchor="middle" class="dim">people or a model rate</text>
+          <text x="401" y="164" text-anchor="middle" class="dim">more helpful,</text>
+          <text x="401" y="178" text-anchor="middle" class="dim">more careful</text>
+          <line x1="472" y1="85" x2="484.0" y2="85.0"/><polygon class="loop-ah" points="488,85 481.7,88.0 481.7,82.0"/>
+          <rect class="ai-step" x="490" y="30" width="138" height="110" rx="4"/>
+          <text x="559" y="58" text-anchor="middle" class="head">Practice</text>
+          <text x="559" y="82" text-anchor="middle" class="dim">solve and check</text>
+          <text x="559" y="98" text-anchor="middle" class="dim">problems with answers</text>
+          <text x="559" y="164" text-anchor="middle" class="dim">reasons through</text>
+          <text x="559" y="178" text-anchor="middle" class="dim">harder tasks</text>
+          <text x="16" y="20" text-anchor="start" class="dim loop-acc">by far the most computing</text>
+          <text x="332" y="20" text-anchor="start" class="dim">smaller, but shapes how it behaves</text>
+        </svg>
+        <figcaption>The stages vary between companies, and the later ones are often repeated and mixed.</figcaption>
+      </figure>
       <div class="scroll"><table><thead><tr><th>Stage</th><th>What happens</th><th>Gives</th></tr></thead><tbody>
-        <tr><td>Pretraining</td><td>Predict the next token across trillions of tokens of books, websites and code</td><td>Knowledge of language and the world, but no manners</td></tr>
-        <tr><td>Fine-tuning</td><td>Learn from examples of good questions and answers</td><td>An assistant that follows instructions</td></tr>
-        <tr><td>Feedback</td><td>People, or other models, rate answers; the model learns to prefer the better ones</td><td>More helpful, more careful</td></tr>
+        <tr><td>Pretraining</td><td>Predict the next token across trillions of tokens of books, websites and code</td><td>Knowledge of language and the world, but no manners: it continues text rather than answering</td></tr>
+        <tr><td>Fine-tuning</td><td>Learn from many thousands of examples of good questions and answers</td><td>An assistant that follows instructions</td></tr>
+        <tr><td>Feedback</td><td>People, or other models following written principles, compare answers; the model learns to prefer the better ones</td><td>More helpful, more honest, more careful</td></tr>
+        <tr><td>Practice</td><td>Reinforcement learning on problems whose answers can be checked, such as maths and code</td><td>Working through harder problems step by step</td></tr>
       </tbody></table></div>
+      <div class="cards">
+        <section class="section"><h3>The scale</h3><span class="who">Then</span>
+          <p>GPT-3, in 2020, had 175 billion weights and was trained on about 300 billion tokens.</p></section>
+        <section class="section"><h3>The scale</h3><span class="who">Now</span>
+          <p>Meta&rsquo;s Llama 3, in 2024, was trained on over 15 trillion tokens. The largest training runs are reported to cost over a hundred million dollars.</p></section>
+        <section class="section"><h3>Scaling laws</h3><span class="who">Why so big</span>
+          <p>Researchers found error falls steadily as weights, data and computing grow together. That finding drove the race to build ever larger models.</p></section>
+      </div>
       </div>
       <div class="subpanel" id="llm-patterns" role="tabpanel">
       <h2 class="part">Patterns, not lookup</h2>
+      <p class="part-lede">What is inside, and why it can be both brilliant and wrong.</p>
       <div class="together"><h3>It does not search its memory</h3>
         <p>There is no database of sentences inside. Everything it learned is spread across its weights as patterns: how words follow words, how arguments run, how code fits together. When it writes, it is generating the most fitting continuation of the patterns it has seen, one token at a time. That is why it can write things no one has written, and why it can state falsehoods fluently.</p></div>
+      <div class="cards">
+        <section class="section"><h3>Hallucination</h3><span class="who">Fluent, and false</span>
+          <p>It was trained to sound right, which is not the same as being right. Asked for a source it does not know, it may invent one that looks real. Check anything that matters.</p></section>
+        <section class="section"><h3>Knowledge cutoff</h3><span class="who">Frozen in time</span>
+          <p>It knows nothing that happened after its training text was gathered, unless it is told, or given search.</p></section>
+        <section class="section"><h3>Can we see inside?</h3><span class="who">Interpretability</span>
+          <p>Researchers are learning to find &ldquo;features&rdquo; in the numbers, such as one for the Golden Gate Bridge in an Anthropic model, in 2024. Turned up, the model talked of little else. It is early work: most of what happens inside is still not understood.</p></section>
+      </div>
+      </div>
+      <div class="subpanel" id="llm-tools" role="tabpanel">
+      <h2 class="part">Reasoning and tools</h2>
+      <p class="part-lede">On its own, a model only predicts text. Much of what assistants now do comes from what is built around it.</p>
+      <figure class="cell">
+        <svg viewBox="0 0 640 244" role="img" aria-label="A question goes to the model, which decides what it needs. It can call out to tools such as search, a calculator or running code, read what comes back, and then answer">
+          <rect class="ai-step" x="250" y="70" width="140" height="70" rx="4"/>
+          <text x="320" y="100" text-anchor="middle" class="head">the model</text>
+          <text x="320" y="120" text-anchor="middle" class="dim">decides what it needs</text>
+          <rect class="ai-chip" x="16" y="82" width="150" height="46" rx="4"/>
+          <text x="91" y="110" text-anchor="middle">your question</text>
+          <line x1="168" y1="105" x2="242.0" y2="105.0"/><polygon class="loop-ah" points="246,105 239.7,108.0 239.7,102.0"/>
+          <rect class="ai-chip" x="474" y="82" width="150" height="46" rx="4"/>
+          <text x="549" y="110" text-anchor="middle">an answer</text>
+          <line x1="392" y1="105" x2="466.0" y2="105.0"/><polygon class="loop-ah" points="470,105 463.7,108.0 463.7,102.0"/>
+          <rect class="ai-chip" x="135" y="196" width="110" height="34" rx="4"/>
+          <text x="190" y="218" text-anchor="middle">search</text>
+          <line class="faint" x1="281.5" y1="142" x2="187.6" y2="190.2"/><polygon class="loop-ah" points="184,192 188.2,186.4 191.0,191.8"/>
+          <line class="faint" x1="196" y1="192" x2="289.9" y2="143.8"/><polygon class="loop-ah" points="293.5,142 289.3,147.6 286.5,142.2"/>
+          <rect class="ai-chip" x="265" y="196" width="110" height="34" rx="4"/>
+          <text x="320" y="218" text-anchor="middle">calculator</text>
+          <line class="faint" x1="314.0" y1="142" x2="314.0" y2="188.0"/><polygon class="loop-ah" points="314,192 311.0,185.7 317.0,185.7"/>
+          <line class="faint" x1="326" y1="192" x2="326.0" y2="146.0"/><polygon class="loop-ah" points="326.0,142 329.0,148.3 323.0,148.3"/>
+          <rect class="ai-chip" x="395" y="196" width="110" height="34" rx="4"/>
+          <text x="450" y="218" text-anchor="middle">run code</text>
+          <line class="faint" x1="346.5" y1="142" x2="440.4" y2="190.2"/><polygon class="loop-ah" points="444,192 437.0,191.8 439.8,186.4"/>
+          <line class="faint" x1="456" y1="192" x2="362.1" y2="143.8"/><polygon class="loop-ah" points="358.5,142 365.5,142.2 362.7,147.6"/>
+          <text x="320" y="26" text-anchor="middle" class="dim">Without tools, it can only use what is in its weights.</text>
+          <text x="320" y="42" text-anchor="middle" class="dim">With them, it can look things up and check its own work.</text>
+        </svg>
+        <figcaption>The model writes a request, a program runs the tool, and the result is added to its text before it carries on.</figcaption>
+      </figure>
+      <div class="cards four">
+        <section class="section"><h3>Thinking out loud</h3><span class="who">Reasoning</span>
+          <p>Writing out working before the answer helps, as it does for people. &ldquo;Reasoning&rdquo; models are trained in the practice stage to do this at length, and do far better at maths and code.</p></section>
+        <section class="section"><h3>Tools</h3><span class="who">Search, sums, code</span>
+          <p>A model is unreliable at long arithmetic and does not know today&rsquo;s news. Given tools, it can look things up, calculate exactly, and run code to test it.</p></section>
+        <section class="section"><h3>Bringing documents</h3><span class="who">Retrieval</span>
+          <p>Your own files can be searched and the relevant parts placed in its window, so it answers from them rather than memory.</p></section>
+        <section class="section"><h3>Agents</h3><span class="who">Many steps</span>
+          <p>Run in a loop, plan, act, look at the result, act again, a model can carry out long tasks. Each step can go wrong, and errors add up, so people still need to check.</p></section>
+      </div>
       </div>
     </section>
     <section class="panel" id="next" role="tabpanel" hidden>
@@ -404,6 +937,17 @@
           <p>Unlikely words get a real chance. Creative, sometimes nonsense.</p></section>
         <section class="section"><h3>Over and over</h3><span class="who">A whole answer</span>
           <p>A long reply is this step repeated thousands of times, each word chosen in the light of all before it.</p></section>
+      </div>
+      <h3 class="sub" id="next-ways" style="margin-top:36px">Ways to choose</h3>
+      <div class="cards four">
+        <section class="section"><h3>Greedy</h3><span class="who">Always the top</span>
+          <p>Take the highest score every time. Repeatable, but prone to dull loops of the same phrase.</p></section>
+        <section class="section"><h3>Temperature</h3><span class="who">Sharpen or flatten</span>
+          <p>Divide the scores before turning them into chances. Below 1 the favourite grows stronger; above 1 the long shots catch up.</p></section>
+        <section class="section"><h3>Top-p</h3><span class="who">Cut the long tail</span>
+          <p>Keep only the likeliest words that together make up, say, 90% of the chance, and pick among those. Bold, without picking nonsense.</p></section>
+        <section class="section"><h3>Same question, new answer</h3><span class="who">Why it varies</span>
+          <p>Because a word is drawn by chance at each step, one early difference leads the whole reply down another path. Ask twice, and you may get two answers.</p></section>
       </div>
     </section>
   </section>
@@ -529,12 +1073,26 @@
     <li><a href="https://en.wikipedia.org/wiki/Eliezer_Yudkowsky" target="_blank" rel="noopener">Eliezer Yudkowsky</a>
       <span>AI risk.</span></li>
     </ul>
-    <h3 class="sub">Basics</h3>
+    <h3 class="sub">Neurons</h3>
     <ul class="refs">
     <li><a href="https://en.wikipedia.org/wiki/History_of_artificial_intelligence" target="_blank" rel="noopener">History of artificial intelligence</a>
       <span>From the 1950s on.</span></li>
     <li><a href="https://www.3blue1brown.com/topics/neural-networks" target="_blank" rel="noopener">Neural networks</a>
       <span>3Blue1Brown&rsquo;s visual series. The best place to go deeper.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Artificial_neuron" target="_blank" rel="noopener">Artificial neuron</a>
+      <span>Inputs, weights, bias, activation.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Activation_function" target="_blank" rel="noopener">Activation function</a>
+      <span>The squash, and why it is needed.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Convolutional_neural_network" target="_blank" rel="noopener">Convolutional neural network</a>
+      <span>For images.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Recurrent_neural_network" target="_blank" rel="noopener">Recurrent neural network</a>
+      <span>For sequences.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Diffusion_model" target="_blank" rel="noopener">Diffusion model</a>
+      <span>Images from noise.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Mixture_of_experts" target="_blank" rel="noopener">Mixture of experts</a>
+      <span>Sending each token to a few parts.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Human_brain" target="_blank" rel="noopener">Human brain</a>
+      <span>Neurons, synapses and power.</span></li>
     </ul>
     <h3 class="sub">Learning</h3>
     <ul class="refs">
@@ -542,6 +1100,16 @@
       <span>The method and its history.</span></li>
     <li><a href="https://en.wikipedia.org/wiki/Gradient_descent" target="_blank" rel="noopener">Gradient descent</a>
       <span>Walking downhill on error.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Stochastic_gradient_descent" target="_blank" rel="noopener">Stochastic gradient descent</a>
+      <span>Steps from small batches.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Overfitting" target="_blank" rel="noopener">Overfitting</a>
+      <span>Memorising the noise.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Training,_validation,_and_test_data_sets" target="_blank" rel="noopener">Training and test sets</a>
+      <span>Keeping examples back.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Self-supervised_learning" target="_blank" rel="noopener">Self-supervised learning</a>
+      <span>Data that labels itself.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Reinforcement_learning" target="_blank" rel="noopener">Reinforcement learning</a>
+      <span>Learning from rewards.</span></li>
     </ul>
     <h3 class="sub">Language Models</h3>
     <ul class="refs">
@@ -551,6 +1119,26 @@
       <span>Overview.</span></li>
     <li><a href="https://bbycroft.net/llm" target="_blank" rel="noopener">LLM visualisation</a>
       <span>Brendan Bycroft&rsquo;s 3D walk-through of a small model.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Byte_pair_encoding" target="_blank" rel="noopener">Byte pair encoding</a>
+      <span>How text is cut into tokens.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/GPT-3" target="_blank" rel="noopener">GPT-3</a>
+      <span>175 billion weights, 2020.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Llama_(language_model)" target="_blank" rel="noopener">Llama</a>
+      <span>Llama 3 and its 15 trillion tokens.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Neural_scaling_law" target="_blank" rel="noopener">Neural scaling law</a>
+      <span>Bigger, better, predictably.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Reinforcement_learning_from_human_feedback" target="_blank" rel="noopener">Reinforcement learning from human feedback</a>
+      <span>The feedback stage.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Reasoning_language_model" target="_blank" rel="noopener">Reasoning language model</a>
+      <span>Trained to think out loud.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Hallucination_(artificial_intelligence)" target="_blank" rel="noopener">Hallucination</a>
+      <span>Fluent and false.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Retrieval-augmented_generation" target="_blank" rel="noopener">Retrieval-augmented generation</a>
+      <span>Bringing documents in.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Mechanistic_interpretability" target="_blank" rel="noopener">Mechanistic interpretability</a>
+      <span>Looking inside.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Top-p_sampling" target="_blank" rel="noopener">Top-p sampling</a>
+      <span>Cutting the long tail.</span></li>
     </ul>
     <h3 class="sub">An Honest Look</h3>
     <ul class="refs">

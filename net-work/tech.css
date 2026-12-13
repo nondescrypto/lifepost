@@ -86,3 +86,4 @@
 .calc .picks button[aria-pressed="true"],.calc .picks button:hover{border-color:var(--accent);color:var(--accent)}
 /* AI history */
 .cell .ai-step{fill:var(--panel);stroke:var(--accent);stroke-width:1.5}.cell .ai-winter{fill:#d9785f;fill-opacity:.14}.cell .ai-curve{fill:none;stroke:var(--accent);stroke-width:2}
+.cell .ai-in,.cell .ai-sum{fill:var(--panel);stroke:var(--accent);stroke-width:1.5}.cell .ai-chip{fill:var(--panel);stroke:var(--paper);stroke-opacity:.4}.cell .ai-cellsq,.cell .ai-bar{fill:var(--accent)}.cell .ai-att{fill:none;stroke:var(--accent)}.cell .ai-big{stroke-width:3}
