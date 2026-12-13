@@ -13,6 +13,16 @@
   .jump a{text-decoration:none;border-bottom:1px solid var(--hair)}.jump a:hover{border-color:var(--accent)}
   @media (max-width:700px){.tabs{position:static}.tabs button{padding:9px 12px;letter-spacing:.12em}}   /* too many rows to keep on screen */
   .cards + .cards,.cards + .flow,.together + .cards,.scroll + .flow,.together + .together{margin-top:20px}
+  .cell{margin:0 0 24px;border:1px solid var(--hair);background:var(--panel);padding:20px}
+  .cell svg{display:block;width:100%;max-width:640px;margin:0 auto;font-family:var(--sans);font-size:13px}
+  .cell text{fill:var(--paper)}.cell .dim{opacity:.6;font-size:11px}
+  .cell path{fill:none;stroke-width:2}.cell marker path{stroke:none}
+  .cell .n{fill:#33506b}.cell .p{fill:#4a3a2c}.cell .sign{fill:#0a0a0b;font-weight:700}
+  @media (max-width:600px){.cell{padding:14px 8px}.cell svg{font-size:20px}.cell .dim{font-size:17px}}
+  .cell figcaption{text-align:center;font-size:.85rem;opacity:.7;margin-top:10px}
+  .quote{max-width:640px;margin:22px auto;padding:4px 0 4px 20px;border-left:2px solid var(--accent);font-family:var(--serif);font-size:1.12rem;line-height:1.6}
+  .quote cite{display:block;margin-top:8px;font-family:var(--sans);font-size:.8rem;font-style:normal;opacity:.7}
+  .cards + h3.sub,.cell + .cards,.cell + .scroll,.cell + .together,.together + h3.sub,.scroll + .quote,.quote + h3.sub,.cards + .quote,.cards + .cell{margin-top:24px}
 </style>
 </head>
 <body class="ground">
@@ -25,7 +35,7 @@
   <div class="fw-tabs fw-line fw-below" aria-label="Regeneration">
     <button type="button" class="fw-side" data-extra="sources" aria-pressed="false">Sources</button>
     <div class="fw-mid" role="tablist" aria-label="Regeneration">
-      <button type="button" role="tab" data-fw="basics" aria-controls="basics">Basics</button>
+      <button type="button" role="tab" data-fw="basics" aria-controls="basics">Science</button>
       <button type="button" role="tab" data-fw="principles" aria-controls="principles">Principles</button>
       <button type="button" role="tab" data-fw="process" aria-controls="process">Process</button>
     </div>
@@ -33,31 +43,224 @@
   </div>
 
   <section class="fw" id="basics" role="tabpanel">
-    <h2 class="part" id="basics-big">The big picture</h2>
-    <p class="part-lede">The UN&rsquo;s land agency estimates that up to 40% of the world&rsquo;s land is degraded. Most of it can come back, and often faster than people expect.</p>
-    <div class="subtabs" role="tablist" aria-label="Sections"><button type="button" role="tab" data-sub="basics-how" aria-controls="basics-how">How land is lost</button><button type="button" role="tab" data-sub="basics-spiral" aria-controls="basics-spiral">The spiral</button><button type="button" role="tab" data-sub="basics-hope" aria-controls="basics-hope">The hope</button></div>
-    <div class="subpanel" id="basics-how" role="tabpanel">
-    <h2 class="part">How land is lost</h2>
+    <h2 class="part" id="basics-big">How land comes back</h2>
+    <p class="part-lede">The UN&rsquo;s land agency estimates that up to 40% of the world&rsquo;s land is degraded. Yet forests are not only planted. Left a chance, they arise on their own, spread, and bring the rest of life back with them.</p>
+    <div class="subtabs" role="tablist" aria-label="Sections"><button type="button" role="tab" data-sub="basics-grow" aria-controls="basics-grow">How forests grow</button><button type="button" role="tab" data-sub="basics-spread" aria-controls="basics-spread">How trees spread</button><button type="button" role="tab" data-sub="basics-spiral" aria-controls="basics-spiral">Spirals</button><button type="button" role="tab" data-sub="basics-hope" aria-controls="basics-hope">The hope</button></div>
+    <div class="subpanel" id="basics-grow" role="tabpanel">
+    <h2 class="part">How forests grow</h2>
+    <p class="part-lede">Bare ground does not jump to forest. It heals in stages, called succession, and each stage builds the soil, shade and shelter the next one needs.</p>
+    <figure class="cell">
+      <svg viewBox="8 8 624 300" role="img" aria-label="Five stages of a forest returning, left to right: bare ground; pioneers in the first years; shrubs after a few years; young forest after one or two decades; mature forest after fifty to two hundred years or more. The dark topsoil beneath grows deeper at each stage.">
+        <rect x="8" y="230" width="624" height="70" style="fill:#6a5440"/>
+        <path d="M8 230H130V234H8Z" style="fill:#3a2c20"/><rect x="130" y="230" width="120" height="10" style="fill:#3a2c20"/><rect x="250" y="230" width="120" height="18" style="fill:#3a2c20"/><rect x="370" y="230" width="130" height="28" style="fill:#3a2c20"/><rect x="500" y="230" width="132" height="42" style="fill:#3a2c20"/>
+        <path d="M30 230l8 -6l6 6M70 230l10 -4l4 4M100 230l6 -5l8 5" style="stroke:#8a6a3a"/>
+        <path d="M144 230l4-12l4 12M164 230l4-16l4 16M186 230l4-10l4 10M206 230l4-14l4 14M226 230l4-12l4 12" style="stroke:#8fb36b"/><circle cx="176" cy="216" r="6" style="fill:#d1a24e"/>
+        <circle cx="276" cy="214" r="16" style="fill:#5f7f4a"/><circle cx="310" cy="208" r="22" style="fill:#6f8f5a"/><circle cx="346" cy="216" r="14" style="fill:#5f7f4a"/>
+        <path d="M398 230V168M436 230V150M474 230V172" style="stroke:#7a5a2c;stroke-width:4"/><ellipse cx="398" cy="160" rx="16" ry="22" style="fill:#6f8f5a"/><ellipse cx="436" cy="140" rx="18" ry="26" style="fill:#7f9f6a"/><ellipse cx="474" cy="164" rx="15" ry="20" style="fill:#6f8f5a"/><circle cx="418" cy="220" r="10" style="fill:#5f7f4a"/>
+        <path d="M530 230V110M598 230V96" style="stroke:#7a5a2c;stroke-width:7"/><circle cx="530" cy="96" r="36" style="fill:#5f7f4a"/><circle cx="598" cy="84" r="34" style="fill:#6f8f5a"/><circle cx="564" cy="208" r="16" style="fill:#4f6f3a"/><path d="M548 230l4-10l4 10M612 230l4-10l4 10" style="stroke:#8fb36b"/>
+        <text x="69" y="30" text-anchor="middle">Bare</text><text x="69" y="46" text-anchor="middle" class="dim">year 0</text>
+        <text x="190" y="30" text-anchor="middle">Pioneers</text><text x="190" y="46" text-anchor="middle" class="dim">1&ndash;3 years</text>
+        <text x="310" y="30" text-anchor="middle">Shrubs</text><text x="310" y="46" text-anchor="middle" class="dim">3&ndash;15 years</text>
+        <text x="435" y="30" text-anchor="middle">Young forest</text><text x="435" y="46" text-anchor="middle" class="dim">15&ndash;50 years</text>
+        <text x="566" y="30" text-anchor="middle">Old forest</text><text x="566" y="46" text-anchor="middle" class="dim">50&ndash;200+ years</text>
+        <text x="190" y="290" text-anchor="middle" class="dim">topsoil, thin</text><text x="566" y="290" text-anchor="middle" class="dim">topsoil, deep</text>
+      </svg>
+
+      <figcaption>Times vary hugely with climate and soil. In wet tropics a young forest can stand in ten years. In dry or cold places, each stage takes far longer.</figcaption>
+    </figure>
     <div class="cards">
+      <section class="section"><h3>Pioneers</h3><span class="who">The first to arrive</span>
+        <p>Grasses, &ldquo;weeds&rdquo; and nitrogen fixers like clover, gorse and alder. Tough, fast and short-lived, they cover bare soil, feed it, and die back into it.</p></section>
+      <section class="section"><h3>Nurses</h3><span class="who">Shrubs and thorns</span>
+        <p>Brambles and thorny shrubs shade seedlings and guard them from grazers. Many oaks in Europe began life inside a thicket of thorns.</p></section>
+      <section class="section"><h3>Fast trees</h3><span class="who">Birch, aspen, pine, acacia</span>
+        <p>They need full sun and grow quickly, making the shade that slower, longer-lived trees need to start.</p></section>
+      <section class="section"><h3>Old forest</h3><span class="who">Slow and deep</span>
+        <p>Oak, beech, cedar and their kin, with dead wood, layers of plants and a deep web of fungi. Some trees live many centuries.</p></section>
+    </div>
+    <h3 class="sub">What a forest brings</h3>
+    <div class="cards">
+      <section class="section"><h3>Soil</h3><span class="who">From its own litter</span>
+        <p>Every fallen leaf and log feeds fungi and worms, which build dark topsoil. Roots hold it in place.</p></section>
+      <section class="section"><h3>Water</h3><span class="who">Sunk and lifted</span>
+        <p>Roots and litter let rain soak in, feeding springs. Leaves breathe water back to the sky, and inland forests help make their own rain. See <a href="water.html#basics-cycle">the water cycle</a>.</p></section>
+      <section class="section"><h3>Cool</h3><span class="who">Shade and evaporation</span>
+        <p>Forests are markedly cooler than cleared land on hot days, from shade and from the water their leaves evaporate.</p></section>
+      <section class="section"><h3>Life</h3><span class="who">Most land species</span>
+        <p>Forests are home to about 80% of amphibian species, 75% of bird species and 68% of mammal species, by UN figures.</p></section>
+      <section class="section"><h3>Carbon</h3><span class="who">A net sink</span>
+        <p>The world&rsquo;s forests take in, on balance, about 7.6 billion tonnes of carbon dioxide a year, by one 2021 estimate.</p></section>
+      <section class="section"><h3>Connection</h3><span class="who">Fungi between roots</span>
+        <p>Fungal threads link the roots of many trees. How much trees share through them is still argued over by scientists.</p></section>
+    </div>
+    <blockquote class="quote">&ldquo;All flourishing is mutual.&rdquo;<cite>Robin Wall Kimmerer, <i>Braiding Sweetgrass</i></cite></blockquote>
+    <h3 class="sub">It has happened before</h3>
+    <div class="cards">
+      <section class="section"><h3>New England</h3><span class="who">USA</span>
+        <p>Cleared for farms by the mid 1800s, then left as farmers went west. Most of it is forest again today, grown back on its own around old stone walls.</p></section>
+      <section class="section"><h3>Costa Rica</h3><span class="who">Central America</span>
+        <p>Forest cover fell to around a quarter of the country by the 1980s. With cattle subsidies ended and landowners paid to protect forest, it has climbed back to about half.</p></section>
+      <section class="section"><h3>Europe</h3><span class="who">Abandoned farmland</span>
+        <p>Forest area has grown for decades as hill farms are given up, much of it by natural regeneration rather than planting.</p></section>
+    </div>
+    </div>
+    <div class="subpanel" id="basics-spread" role="tabpanel">
+    <h2 class="part">How trees spread</h2>
+    <p class="part-lede">A tree cannot walk, so it sends its children away on wind, water and animals, or grows new trunks from its own roots. Knowing how a tree travels shows how to help it.</p>
+    <figure class="cell">
+      <svg viewBox="8 8 624 324" role="img" aria-label="A tree spreads in six ways: birds carry its berries far away; wind carries winged seeds; heavy fruit falls and rolls; jays and squirrels bury nuts and forget some; water carries floating seeds along rivers; and roots send up new trunks nearby.">
+        <defs><marker id="sd-m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:#b9b4a8"/></marker><marker id="sd-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:#8fb8e0"/></marker></defs>
+        <rect x="8" y="250" width="624" height="82" class="p"/><path d="M470 250H632V282H470Z" class="n"/>
+        <path d="M320 252V160" style="stroke:#7a5a2c;stroke-width:10"/><circle cx="320" cy="116" r="60" style="fill:#6f8f5a"/>
+        <path d="M262 98C220 80 190 74 166 74" style="stroke:#b9b4a8;marker-end:url(#sd-m)"/><path d="M134 70q8-8 14 0q6-8 14 0" style="stroke:var(--paper)"/>
+        <text x="24" y="34" text-anchor="start">birds</text><text x="24" y="50" text-anchor="start" class="dim">berries eaten, seeds dropped far away</text>
+        <path d="M380 100C440 70 500 62 556 66" style="stroke:#b9b4a8;stroke-dasharray:5 5;marker-end:url(#sd-m)"/><circle cx="566" cy="67" r="5" style="fill:#a07c4a"/><ellipse cx="584" cy="62" rx="15" ry="5" transform="rotate(-15 584 62)" style="fill:#d1a24e"/>
+        <text x="470" y="34" text-anchor="middle">wind</text><text x="470" y="50" text-anchor="middle" class="dim">winged and fluffy seeds</text>
+        <path d="M364 170L378 238" style="stroke:#b9b4a8;marker-end:url(#sd-m)"/><circle cx="384" cy="244" r="6" style="fill:#a07c4a"/>
+        <text x="392" y="200" text-anchor="start">gravity</text><text x="392" y="216" text-anchor="start" class="dim">heavy fruit falls and rolls</text>
+        <path d="M286 236C240 230 190 236 150 252" style="stroke:#b9b4a8;marker-end:url(#sd-m)"/><g style="fill:#a07c4a"><circle cx="130" cy="270" r="5"/><circle cx="150" cy="278" r="5"/><circle cx="114" cy="282" r="5"/></g>
+        <text x="24" y="196" text-anchor="start">jays and squirrels</text><text x="24" y="212" text-anchor="start" class="dim">bury nuts, and forget some</text>
+        <path d="M360 254C400 262 440 268 482 268" style="stroke:#8fb8e0;marker-end:url(#sd-b)"/><text x="490" y="300" text-anchor="start">water</text><text x="490" y="316" text-anchor="start" class="dim">floating seeds, down rivers</text>
+        <path d="M320 262C290 270 250 270 214 266M320 262C346 272 380 276 420 276" style="stroke:#a07c4a;stroke-width:2"/><path d="M226 266V246M408 276V256" style="stroke:#8fb36b;stroke-width:3"/>
+        <text x="300" y="300" text-anchor="middle">roots and suckers</text><text x="300" y="316" text-anchor="middle" class="dim">new trunks from old roots</text>
+      </svg>
+
+      <figcaption>Most seed falls close to the parent. The few carried far are what let a forest move across a landscape.</figcaption>
+    </figure>
+    <div class="scroll"><table><thead><tr><th>How</th><th>Examples</th><th>How far</th></tr></thead><tbody>
+      <tr><td>Wind</td><td>Maple, ash and sycamore wings, pine seed, willow and poplar fluff</td><td>Metres to kilometres</td></tr>
+      <tr><td>Birds</td><td>Cherry, holly, rowan, fig, juniper: eaten, then dropped in droppings</td><td>Often hundreds of metres, sometimes far more</td></tr>
+      <tr><td>Hoarders</td><td>Oaks, hazel, pines with big seeds: buried by jays, squirrels and nutcrackers, and some never dug up. One jay can bury thousands of acorns in an autumn</td><td>Up to a few kilometres</td></tr>
+      <tr><td>Other animals</td><td>Fruit eaten by bats, monkeys, elephants, deer and foxes, or seed carried in fur</td><td>Up to kilometres</td></tr>
+      <tr><td>Water</td><td>Alder, willow, mangrove, coconut</td><td>Along rivers, and across seas</td></tr>
+      <tr><td>Gravity</td><td>Chestnut, walnut, apple, horse chestnut</td><td>Under the parent, or downhill</td></tr>
+      <tr><td>Ants</td><td>Thousands of plants put a small food parcel on each seed, so ants carry it home</td><td>A few metres, into good soil</td></tr>
+      <tr><td>Roots and stumps</td><td>Aspen, poplar, elm, many acacias; most broadleaf trees resprout from a cut stump</td><td>The Pando aspen in Utah is one root system with tens of thousands of trunks</td></tr>
+      <tr><td>Fire</td><td>Some pines and banksias keep cones shut until fire opens them</td><td>Onto fresh, open ash</td></tr>
+      <tr><td>The seed bank</td><td>Seeds already lying asleep in the soil, some for decades</td><td>Already there</td></tr>
+    </tbody></table></div>
+    <blockquote class="quote">&ldquo;If one tree fruits, they all fruit&mdash;there are no soloists.&rdquo;<cite>Robin Wall Kimmerer, <i>Braiding Sweetgrass</i>, on mast years, when whole forests fruit at once and leave more nuts than the animals can eat</cite></blockquote>
+    <h3 class="sub">Helping them along</h3>
+    <div class="cards">
+      <section class="section"><h3>Perches</h3><span class="who">For birds</span>
+        <p>A dead branch, a post or a lone tree in a bare field gathers birds, and seedlings sprout beneath it.</p></section>
+      <section class="section"><h3>Islands, not rows</h3><span class="who">Applied nucleation</span>
+        <p>Plant small clusters with gaps between and let them spread. Trials in Central America found this restores forest about as well as planting everything, for less cost.</p></section>
+      <section class="section"><h3>Keep the sources</h3><span class="who">Hedges and old trees</span>
+        <p>Every remnant tree, hedge and patch of woods is a seed source. Lose them and the forest cannot walk back.</p></section>
+      <section class="section"><h3>Protect what sprouts</h3><span class="who">Stumps and seedlings</span>
+        <p>Keep browsers off, and prune the regrowth from living stumps. See <a href="#forest">Reforestation</a>.</p></section>
+    </div>
+    </div>
+    <div class="subpanel" id="basics-spiral" role="tabpanel">
+    <h2 class="part">Spirals</h2>
+    <p class="part-lede">Land runs like a flywheel. Each turn feeds the next, for worse or for better. Regeneration is the same wheel turned the other way.</p>
+    <h3 class="sub">The downward spiral</h3>
+    <figure class="cell">
+      <svg viewBox="8 8 624 344" role="img" aria-label="A spiral winding inward. Land is cleared or overgrazed, bare ground crusts, rain runs off, soil erodes, springs dry, the land heats, life dwindles, leaving more bare ground, and each turn is tighter than the last.">
+        <defs><marker id="sp-n" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:#e0a37f"/></marker></defs>
+        <path d="M186.0 30.0 L196.2 30.9 L206.2 32.4 L216.1 34.7 L225.8 37.6 L235.2 41.1 L244.3 45.3 L253.1 50.0 L261.5 55.3 L269.5 61.2 L277.0 67.6 L284.1 74.4 L290.7 81.7 L296.7 89.4 L302.2 97.4 L307.1 105.8 L311.4 114.5 L315.0 123.4 L318.1 132.4 L320.5 141.7 L322.3 151.0 L323.4 160.4 L323.9 169.9 L323.7 179.3 L322.9 188.6 L321.5 197.8 L319.4 206.9 L316.8 215.8 L313.6 224.4 L309.7 232.8 L305.4 240.8 L300.5 248.5 L295.2 255.9 L289.3 262.8 L283.1 269.3 L276.4 275.3 L269.4 280.8 L262.0 285.8 L254.4 290.3 L246.5 294.2 L238.3 297.5 L230.0 300.3 L221.6 302.5 L213.1 304.1 L204.5 305.2 L195.9 305.6 L187.3 305.5 L178.8 304.7 L170.4 303.4 L162.2 301.5 L154.1 299.1 L146.2 296.2 L138.6 292.7 L131.3 288.8 L124.3 284.3 L117.7 279.4 L111.4 274.1 L105.5 268.5 L100.1 262.4 L95.1 256.0 L90.5 249.4 L86.5 242.4 L82.9 235.3 L79.9 227.9 L77.4 220.4 L75.4 212.8 L74.0 205.0 L73.0 197.3 L72.7 189.5 L72.8 181.8 L73.5 174.1 L74.7 166.5 L76.4 159.1 L78.6 151.8 L81.2 144.7 L84.4 137.9 L87.9 131.3 L91.9 125.0 L96.3 119.1 L101.1 113.4 L106.2 108.2 L111.7 103.3 L117.4 98.8 L123.4 94.8 L129.6 91.2 L136.1 88.0 L142.7 85.3 L149.4 83.1 L156.2 81.3 L163.1 80.1 L170.0 79.3 L177.0 78.9 L183.9 79.1 L190.7 79.7 L197.5 80.8 L204.1 82.3 L210.6 84.3 L216.9 86.7 L222.9 89.5 L228.8 92.7 L234.3 96.3 L239.6 100.2 L244.6 104.5 L249.2 109.0 L253.5 113.9 L257.5 119.0 L261.0 124.3 L264.2 129.8 L267.0 135.5 L269.3 141.3 L271.3 147.3 L272.8 153.3 L273.9 159.4 L274.6 165.5 L274.8 171.6 L274.6 177.7 L274.1 183.7 L273.1 189.6 L271.7 195.4 L269.9 201.1 L267.8 206.6 L265.3 211.9 L262.5 217.0 L259.3 221.8 L255.9 226.4 L252.1 230.7 L248.1 234.8 L243.9 238.5 L239.4 241.9 L234.8 244.9 L229.9 247.7 L225.0 250.0 L219.9 252.0 L214.7 253.7 L209.5 254.9 L204.2 255.8 L198.9 256.4 L193.6 256.6 L188.4 256.4 L183.2 255.8 L178.1 254.9 L173.1 253.7 L168.3 252.1 L163.6 250.2 L159.1 248.1 L154.7 245.6 L150.6 242.8 L146.7 239.8 L143.0 236.6 L139.6 233.2 L136.5 229.5 L133.7 225.7 L131.1 221.7 L128.8 217.6 L126.9 213.3 L125.2 209.0 L123.9 204.6 L122.9 200.1 L122.2 195.7 L121.8 191.2 L121.7 186.8 L121.9 182.4 L122.4 178.0 L123.2 173.7 L124.3 169.6 L125.7 165.5 L127.3 161.6 L129.2 157.9 L131.3 154.3 L133.7 150.9 L136.2 147.7 L139.0 144.7 L141.9 141.9 L145.0 139.4 L148.2 137.1 L151.5 135.0 L154.9 133.2 L158.5 131.7 L162.0 130.4 L165.7 129.4 L169.3 128.6 L173.0 128.1 L176.6 127.9 L180.2 127.9 L183.8 128.2 L187.3 128.7 L190.8 129.4 L194.1 130.4 L197.4 131.6 L200.5 133.0 L203.4 134.6 L206.3 136.3 L208.9 138.3 L211.4 140.4 L213.7 142.6 L215.9 145.0 L217.8 147.5 L219.5 150.1 L221.1 152.8 L222.4 155.5 L223.5 158.3 L224.4 161.2 L225.1 164.0 L225.6 166.9 L225.9 169.8 L226.0 172.6 L225.9 175.4 L225.6 178.1 L225.1 180.8 L224.4 183.4 L223.5 185.9 L222.5 188.4 L221.4 190.7 L220.1 192.9 L218.6 194.9 L217.1 196.9 L215.4 198.6 L213.6 200.3 L211.8 201.8 L209.8 203.1 L207.9 204.3 L205.8 205.3 L203.8 206.1 L201.7 206.8 L199.6 207.3 L197.5 207.7 L195.4 207.9 L193.3 208.0 L191.3 207.9 L189.3 207.7 L187.4 207.3 L185.6 206.8 L183.8 206.2 L182.1 205.4 L180.5 204.6 L179.0 203.7 L177.6 202.6 L176.3 201.5 L175.1 200.3 L174.0 199.1 L173.1 197.8" style="stroke:#e0a37f;stroke-width:3;marker-end:url(#sp-n)"/>
+        <circle cx="307" cy="106" r="12" style="fill:#e0a37f"/><text x="307" y="110" text-anchor="middle" class="sign">1</text>
+        <circle cx="196" cy="306" r="12" style="fill:#e0a37f"/><text x="196" y="310" text-anchor="middle" class="sign">2</text>
+        <circle cx="84" cy="138" r="12" style="fill:#e0a37f"/><text x="84" y="142" text-anchor="middle" class="sign">3</text>
+        <circle cx="257" cy="119" r="12" style="fill:#e0a37f"/><text x="257" y="123" text-anchor="middle" class="sign">4</text>
+        <circle cx="204" cy="256" r="12" style="fill:#e0a37f"/><text x="204" y="260" text-anchor="middle" class="sign">5</text>
+        <circle cx="126" cy="166" r="12" style="fill:#e0a37f"/><text x="126" y="170" text-anchor="middle" class="sign">6</text>
+        <circle cx="216" cy="145" r="12" style="fill:#e0a37f"/><text x="216" y="150" text-anchor="middle" class="sign">7</text>
+        <circle cx="197" cy="208" r="12" style="fill:#e0a37f"/><text x="197" y="212" text-anchor="middle" class="sign">8</text>
+        <text x="186" y="184" text-anchor="middle" class="dim">dust</text>
+        <text x="382" y="54" text-anchor="start"><tspan style="fill:#e0a37f;font-weight:700">1</tspan>&#160;&#160;Cleared, overgrazed, ploughed</text><text x="400" y="69" text-anchor="start" class="dim">the harm comes in from outside</text>
+        <text x="382" y="90" text-anchor="start"><tspan style="fill:#e0a37f;font-weight:700">2</tspan>&#160;&#160;Bare ground</text><text x="400" y="105" text-anchor="start" class="dim">bakes in sun, crusts in rain</text>
+        <text x="382" y="126" text-anchor="start"><tspan style="fill:#e0a37f;font-weight:700">3</tspan>&#160;&#160;Runoff</text><text x="400" y="142" text-anchor="start" class="dim">rain runs off instead of soaking in</text>
+        <text x="382" y="163" text-anchor="start"><tspan style="fill:#e0a37f;font-weight:700">4</tspan>&#160;&#160;Erosion</text><text x="400" y="178" text-anchor="start" class="dim">topsoil washes and blows away</text>
+        <text x="382" y="199" text-anchor="start"><tspan style="fill:#e0a37f;font-weight:700">5</tspan>&#160;&#160;Drought</text><text x="400" y="214" text-anchor="start" class="dim">springs, wells and streams dry up</text>
+        <text x="382" y="235" text-anchor="start"><tspan style="fill:#e0a37f;font-weight:700">6</tspan>&#160;&#160;Heat</text><text x="400" y="250" text-anchor="start" class="dim">no shade, no transpiration to cool it</text>
+        <text x="382" y="272" text-anchor="start"><tspan style="fill:#e0a37f;font-weight:700">7</tspan>&#160;&#160;Less life</text><text x="400" y="286" text-anchor="start" class="dim">fewer plants, fewer roots, less seed</text>
+        <text x="382" y="308" text-anchor="start"><tspan style="fill:#e0a37f;font-weight:700">8</tspan>&#160;&#160;More bare ground</text><text x="400" y="323" text-anchor="start" class="dim">and the spiral turns again, tighter</text>
+        </svg>
+      <figcaption>Each turn leaves less soil, less water and less life to resist the next. Left alone, it ends in desert.</figcaption>
+    </figure>
+    <div class="cards four">
       <section class="section"><h3>Clearing</h3><span class="who">Forest cut</span>
         <p>Roots that held soil and drew rain into the ground are gone.</p></section>
       <section class="section"><h3>Overgrazing</h3><span class="who">Too many, too long</span>
         <p>Animals left in one place eat plants to the ground and pack the soil hard.</p></section>
       <section class="section"><h3>Ploughing and chemicals</h3><span class="who">Bare fields</span>
-        <p>Soil left bare blows and washes away; its life starves.</p></section>
+        <p>Soil left bare blows and washes away, and its life starves.</p></section>
       <section class="section"><h3>Mining, building, draining</h3><span class="who">Torn and sealed</span>
         <p>Topsoil stripped, wetlands drained, rivers straightened, poisons left behind.</p></section>
     </div>
-    </div>
-    <div class="subpanel" id="basics-spiral" role="tabpanel">
-    <h2 class="part">The spiral</h2>
-    <p class="part-lede">Damage feeds itself. Regeneration is turning the same spiral the other way.</p>
-    <div class="flow"><div class="node"><b>Bare ground</b>Heats in sun, crusts in rain</div><i></i><div class="node"><b>Runoff</b>Rain runs off instead of soaking in, taking soil</div><i></i><div class="node"><b>Drought</b>Springs and wells dry, plants struggle</div><i></i><div class="node"><b>Less life</b>Fewer plants, more bare ground</div></div>
+    <h3 class="sub">The upward spiral</h3>
+    <figure class="cell">
+      <svg viewBox="8 8 624 344" role="img" aria-label="A spiral widening outward. Harm stops, water is caught, pioneers cover the ground, roots and litter build soil, shrubs and birds bring seed, shade cools the ground, trees help make rain, and more life follows, each turn wider than the last.">
+        <defs><marker id="sp-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:#8fb36b"/></marker></defs>
+        <path d="M186.0 158.0 L187.5 157.5 L189.1 157.1 L190.8 156.9 L192.5 156.8 L194.2 156.7 L196.0 156.9 L197.8 157.1 L199.6 157.5 L201.4 158.1 L203.2 158.8 L205.0 159.6 L206.7 160.6 L208.4 161.7 L210.0 162.9 L211.6 164.3 L213.1 165.9 L214.4 167.5 L215.7 169.3 L216.9 171.2 L218.0 173.2 L218.9 175.3 L219.6 177.5 L220.3 179.8 L220.7 182.2 L221.0 184.6 L221.2 187.1 L221.1 189.6 L220.9 192.1 L220.5 194.7 L219.9 197.3 L219.1 199.8 L218.1 202.3 L216.9 204.8 L215.5 207.2 L214.0 209.5 L212.3 211.7 L210.4 213.9 L208.3 215.9 L206.0 217.8 L203.6 219.6 L201.1 221.2 L198.4 222.6 L195.6 223.9 L192.6 225.0 L189.6 225.9 L186.5 226.5 L183.3 227.0 L180.0 227.2 L176.7 227.2 L173.4 227.0 L170.1 226.5 L166.7 225.8 L163.4 224.9 L160.1 223.7 L156.9 222.3 L153.8 220.6 L150.7 218.8 L147.8 216.6 L145.0 214.3 L142.3 211.7 L139.8 209.0 L137.5 206.0 L135.3 202.9 L133.4 199.6 L131.7 196.1 L130.2 192.5 L128.9 188.7 L127.9 184.9 L127.2 180.9 L126.7 176.9 L126.6 172.8 L126.7 168.7 L127.1 164.5 L127.7 160.4 L128.7 156.3 L130.0 152.2 L131.5 148.2 L133.4 144.3 L135.5 140.4 L137.9 136.7 L140.6 133.2 L143.6 129.8 L146.8 126.6 L150.2 123.6 L153.9 120.8 L157.7 118.3 L161.8 116.0 L166.1 114.0 L170.5 112.3 L175.0 110.9 L179.7 109.7 L184.5 108.9 L189.4 108.5 L194.3 108.3 L199.2 108.6 L204.2 109.1 L209.2 110.0 L214.1 111.2 L218.9 112.8 L223.7 114.8 L228.3 117.0 L232.8 119.6 L237.2 122.6 L241.3 125.8 L245.3 129.3 L249.0 133.2 L252.5 137.3 L255.8 141.7 L258.7 146.3 L261.3 151.1 L263.6 156.1 L265.6 161.3 L267.2 166.7 L268.4 172.2 L269.3 177.8 L269.8 183.5 L269.9 189.3 L269.6 195.0 L268.9 200.8 L267.8 206.6 L266.3 212.3 L264.4 217.9 L262.1 223.4 L259.4 228.8 L256.3 234.0 L252.9 239.0 L249.1 243.8 L245.0 248.3 L240.5 252.6 L235.7 256.6 L230.7 260.3 L225.3 263.6 L219.8 266.6 L214.0 269.2 L207.9 271.4 L201.8 273.2 L195.4 274.6 L189.0 275.6 L182.5 276.1 L175.9 276.1 L169.3 275.8 L162.7 274.9 L156.1 273.6 L149.6 271.9 L143.2 269.7 L137.0 267.0 L130.9 263.9 L125.0 260.4 L119.3 256.5 L113.9 252.1 L108.7 247.4 L103.9 242.3 L99.4 236.9 L95.3 231.1 L91.5 225.1 L88.2 218.7 L85.3 212.1 L82.8 205.3 L80.8 198.4 L79.3 191.2 L78.2 184.0 L77.7 176.6 L77.6 169.2 L78.1 161.7 L79.0 154.3 L80.5 146.9 L82.5 139.7 L85.0 132.5 L88.0 125.5 L91.5 118.6 L95.5 112.0 L99.9 105.7 L104.8 99.6 L110.1 93.9 L115.8 88.5 L121.9 83.5 L128.3 78.9 L135.1 74.7 L142.2 71.0 L149.5 67.8 L157.1 65.0 L164.9 62.8 L172.9 61.1 L181.0 60.0 L189.2 59.4 L197.4 59.3 L205.7 59.9 L213.9 61.0 L222.1 62.6 L230.2 64.9 L238.2 67.6 L245.9 71.0 L253.5 74.9 L260.8 79.3 L267.8 84.2 L274.5 89.6 L280.9 95.5 L286.8 101.8 L292.4 108.5 L297.4 115.7 L302.0 123.2 L306.1 131.0 L309.7 139.1 L312.7 147.5 L315.1 156.1 L317.0 164.8 L318.3 173.8 L318.9 182.8 L318.9 191.9 L318.4 201.0 L317.1 210.0 L315.3 219.0 L312.8 227.9 L309.8 236.7 L306.1 245.2 L301.8 253.5 L297.0 261.5 L291.6 269.2 L285.7 276.6 L279.2 283.5 L272.3 290.1 L264.9 296.1 L257.1 301.7 L248.9 306.7 L240.3 311.2 L231.5 315.1 L222.3 318.4 L212.9 321.1 L203.3 323.1 L193.6 324.5 L183.7 325.2 L173.8 325.2 L163.9 324.6 L154.0 323.3 L144.2 321.3 L134.5 318.6 L124.9 315.3 L115.6 311.3 L106.6 306.6 L97.8 301.4" style="stroke:#8fb36b;stroke-width:3;marker-end:url(#sp-p)"/>
+        <circle cx="212" cy="164" r="12" style="fill:#8fb36b"/><text x="212" y="169" text-anchor="middle" class="sign">1</text>
+        <circle cx="190" cy="226" r="12" style="fill:#8fb36b"/><text x="190" y="230" text-anchor="middle" class="sign">2</text>
+        <circle cx="129" cy="156" r="12" style="fill:#8fb36b"/><text x="129" y="161" text-anchor="middle" class="sign">3</text>
+        <circle cx="245" cy="129" r="12" style="fill:#8fb36b"/><text x="245" y="134" text-anchor="middle" class="sign">4</text>
+        <circle cx="208" cy="271" r="12" style="fill:#8fb36b"/><text x="208" y="276" text-anchor="middle" class="sign">5</text>
+        <circle cx="79" cy="154" r="12" style="fill:#8fb36b"/><text x="79" y="159" text-anchor="middle" class="sign">6</text>
+        <circle cx="268" cy="84" r="12" style="fill:#8fb36b"/><text x="268" y="89" text-anchor="middle" class="sign">7</text>
+        <circle cx="240" cy="311" r="12" style="fill:#8fb36b"/><text x="240" y="316" text-anchor="middle" class="sign">8</text>
+        <text x="186" y="184" text-anchor="middle" class="dim">a seed</text>
+        <text x="382" y="54" text-anchor="start"><tspan style="fill:#8fb36b;font-weight:700">1</tspan>&#160;&#160;Stop the harm</text><text x="400" y="69" text-anchor="start" class="dim">fence, rest, stop the plough</text>
+        <text x="382" y="90" text-anchor="start"><tspan style="fill:#8fb36b;font-weight:700">2</tspan>&#160;&#160;Catch the water</text><text x="400" y="105" text-anchor="start" class="dim">pits, swales, half-moons, logs</text>
+        <text x="382" y="126" text-anchor="start"><tspan style="fill:#8fb36b;font-weight:700">3</tspan>&#160;&#160;Pioneers cover</text><text x="400" y="142" text-anchor="start" class="dim">grasses, weeds, nitrogen fixers</text>
+        <text x="382" y="163" text-anchor="start"><tspan style="fill:#8fb36b;font-weight:700">4</tspan>&#160;&#160;Roots and litter</text><text x="400" y="178" text-anchor="start" class="dim">build soil, which holds more water</text>
+        <text x="382" y="199" text-anchor="start"><tspan style="fill:#8fb36b;font-weight:700">5</tspan>&#160;&#160;Shrubs and birds</text><text x="400" y="214" text-anchor="start" class="dim">perches bring seed from the woods</text>
+        <text x="382" y="235" text-anchor="start"><tspan style="fill:#8fb36b;font-weight:700">6</tspan>&#160;&#160;Shade and cool</text><text x="400" y="250" text-anchor="start" class="dim">the ground stops baking</text>
+        <text x="382" y="272" text-anchor="start"><tspan style="fill:#8fb36b;font-weight:700">7</tspan>&#160;&#160;Trees</text><text x="400" y="286" text-anchor="start" class="dim">transpire, and help make rain</text>
+        <text x="382" y="308" text-anchor="start"><tspan style="fill:#8fb36b;font-weight:700">8</tspan>&#160;&#160;More life</text><text x="400" y="323" text-anchor="start" class="dim">and the spiral widens again</text>
+        </svg>
+      <figcaption>Each turn leaves more soil, more water and more life, which makes the next turn easier. The work is in the first turns.</figcaption>
+    </figure>
+    <div class="together"><h3>Small starts, wide turns</h3>
+      <p>The upward spiral begins small: one fenced corner, one row of zai pits, one beaver dam. Each turn holds more water, which grows more plants, which hold more water. Projects that began with a few people and bare land are now forests. See <a href="#basics-hope">The hope</a>.</p></div>
     </div>
     <div class="subpanel" id="basics-hope" role="tabpanel">
     <h2 class="part">The hope</h2>
-    <div class="together"><h3>Land wants to heal</h3>
-      <p>Seeds lie in the soil, roots live under stumps, birds carry seed from the nearest wood. Much of restoration is removing what keeps nature down, then helping it where it is stuck. The UN has named 2021&ndash;2030 the Decade on Ecosystem Restoration.</p></div>
+    <p class="part-lede">Land wants to heal. Seeds lie in the soil, roots live under stumps, birds carry seed from the nearest wood. Much of restoration is removing what keeps nature down, then helping where it is stuck.</p>
+    <blockquote class="quote">&ldquo;Water will continue to exist here in the biosphere and slowly regenerate because rivers have that gift.&rdquo;<cite>Ailton Krenak, <i>Ancestral Future</i> (2022, English 2024)</cite></blockquote>
+    <h3 class="sub">What is already there</h3>
+    <div class="cards four">
+      <section class="section"><h3>Seeds in the soil</h3><span class="who">Waiting</span>
+        <p>A seed bank of thousands of seeds per square metre in many soils, ready for light and water.</p></section>
+      <section class="section"><h3>Living roots</h3><span class="who">Under the stumps</span>
+        <p>In Niger, what looked like bushes in cleared fields were living tree stumps, ready to regrow.</p></section>
+      <section class="section"><h3>Birds and animals</h3><span class="who">Planting for free</span>
+        <p>Every jay, thrush and bat is a planter, if there is somewhere for them to come from.</p></section>
+      <section class="section"><h3>A decade for it</h3><span class="who">2021&ndash;2030</span>
+        <p>The UN has named this the Decade on Ecosystem Restoration, and countries have pledged hundreds of millions of hectares.</p></section>
+    </div>
+    <h3 class="sub">Who has done it</h3>
+    <div class="cards">
+      <section class="section"><h3>Sadhana Forest</h3><span class="who">Tamil Nadu, India</span>
+        <p>From 2003, trenches and native trees on 70 eroded acres. The water table rose by about six metres. <a href="#projects-sadhana">More</a></p></section>
+      <section class="section"><h3>Auroville</h3><span class="who">Tamil Nadu, India</span>
+        <p>A bare plateau in 1968, planted with millions of trees, and native forest regrown at Pitchandikulam. <a href="#projects-more">More</a></p></section>
+      <section class="section"><h3>Niger&rsquo;s farmers</h3><span class="who">The Sahel</span>
+        <p>Protecting and pruning tree stumps brought trees back on around 5 million hectares. <a href="#forest">More</a></p></section>
+      <section class="section"><h3>Yacouba Sawadogo</h3><span class="who">Burkina Faso</span>
+        <p>Through the 1980s droughts, improved zai pits grew a forest on bare ground. <a href="#water-proof">More</a></p></section>
+      <section class="section"><h3>The Loess Plateau</h3><span class="who">China</span>
+        <p>Terraces, check dams and an end to free grazing across a vast eroded region. <a href="#water-proof">More</a></p></section>
+      <section class="section"><h3>Instituto Terra</h3><span class="who">Minas Gerais, Brazil</span>
+        <p>A bare cattle ranch in 1998, Atlantic forest again, with springs returned. <a href="#projects-more">More</a></p></section>
+      <section class="section"><h3>Fazenda Olhos d&rsquo;&Aacute;gua</h3><span class="who">Bahia, Brazil</span>
+        <p>Ernst G&ouml;tsch&rsquo;s worn farmland turned to productive forest. Dried springs returned. <a href="#projects-more">More</a></p></section>
+      <section class="section"><h3>Tarun Bharat Sangh</h3><span class="who">Rajasthan, India</span>
+        <p>Village earth dams that brought dry rivers back to flowing. <a href="#projects-more">More</a></p></section>
+      <section class="section"><h3>Tamera</h3><span class="who">Alentejo, Portugal</span>
+        <p>Lakes and terraces that hold the rain on dry, worn land. <a href="#projects-more">More</a></p></section>
+      <section class="section"><h3>Bridge Creek</h3><span class="who">Oregon, USA</span>
+        <p>Beaver dam analogues brought a cut-down stream back toward its floodplain. <a href="#rivers-beaver">More</a></p></section>
+      <section class="section"><h3>Knepp</h3><span class="who">Sussex, England</span>
+        <p>A struggling farm left to free-roaming animals. Nightingales, turtle doves and storks returned. <a href="#rewilding-proof">More</a></p></section>
+      <section class="section"><h3>Costa Rica</h3><span class="who">A whole country</span>
+        <p>From about a quarter forested to about half, mostly by letting it grow back. <a href="#basics-grow">More</a></p></section>
+    </div>
+    <blockquote class="quote">&ldquo;Let us listen to the voices of the rivers, for they speak.&rdquo;<cite>Ailton Krenak, <i>Ancestral Future</i>, translated by Jamille Pinheiro Dias and Alex Brostoff</cite></blockquote>
     </div>
   </section>
 
@@ -325,10 +528,38 @@
   <!-- opened by Sources and Readings at either end of the line -->
   <section class="fw-extra" id="sources" hidden>
     <h2 class="part">Sources</h2>
-    <h3 class="sub">Basics</h3>
+    <h3 class="sub">Science</h3>
     <ul class="refs">
     <li><a href="https://www.unccd.int/resources/global-land-outlook" target="_blank" rel="noopener">Global Land Outlook</a>
       <span>UN Convention to Combat Desertification.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Ecological_succession" target="_blank" rel="noopener">Ecological succession</a>
+      <span>How life returns in stages.</span></li>
+    <li><a href="https://doi.org/10.4060/ca8642en" target="_blank" rel="noopener">The State of the World&rsquo;s Forests</a>
+      <span>UN Food and Agriculture Organization, 2020. The shares of species living in forests.</span></li>
+    <li><a href="https://doi.org/10.1038/s41558-020-00976-6" target="_blank" rel="noopener">Global maps of twenty-first century forest carbon fluxes</a>
+      <span>Harris and others, 2021.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Forest_transition" target="_blank" rel="noopener">Forest transition</a>
+      <span>How countries such as Costa Rica regrew their forests.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Mycorrhizal_network" target="_blank" rel="noopener">Mycorrhizal network</a>
+      <span>The fungal links between trees, and the debate over them.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Seed_dispersal" target="_blank" rel="noopener">Seed dispersal</a>
+      <span>Wind, water, animals and more.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Myrmecochory" target="_blank" rel="noopener">Myrmecochory</a>
+      <span>Seeds carried by ants.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Pando_(tree)" target="_blank" rel="noopener">Pando</a>
+      <span>The aspen clone in Utah.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Mast_(botany)" target="_blank" rel="noopener">Mast</a>
+      <span>Years when whole forests fruit at once.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Soil_seed_bank" target="_blank" rel="noopener">Soil seed bank</a>
+      <span>Seeds waiting in the ground.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Assisted_natural_regeneration" target="_blank" rel="noopener">Assisted natural regeneration</a>
+      <span>Helping forests regrow on their own, including tree islands.</span></li>
+    <li><a href="https://milkweed.org/book/braiding-sweetgrass" target="_blank" rel="noopener">Braiding Sweetgrass</a>
+      <span>Robin Wall Kimmerer, 2013.</span></li>
+    <li><a href="https://www.resilience.org/stories/2024-08-02/ancestral-future-excerpt/" target="_blank" rel="noopener">Ancestral Future: excerpt</a>
+      <span>Ailton Krenak, reposted by Resilience.org with the publisher&rsquo;s permission. The source of the quotations.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Ailton_Krenak" target="_blank" rel="noopener">Ailton Krenak</a>
+      <span>Indigenous leader, writer and environmentalist.</span></li>
     <li><a href="https://www.decadeonrestoration.org/" target="_blank" rel="noopener">UN Decade on Ecosystem Restoration</a>
       <span>2021&ndash;2030.</span></li>
     <li><a href="https://en.wikipedia.org/wiki/Land_degradation" target="_blank" rel="noopener">Land degradation</a>
@@ -410,6 +641,12 @@
   <section class="fw-extra" id="further-reading" hidden>
     <h2 class="part">Readings</h2>
     <ul class="refs">
+      <li><a href="https://openlibrary.org/search?q=braiding+sweetgrass+kimmerer" target="_blank" rel="noopener"><em>Braiding Sweetgrass</em></a>
+        <span>Robin Wall Kimmerer, 2013. A botanist and Potawatomi writer on the gifts of plants and land.</span></li>
+      <li><a href="https://openlibrary.org/search?q=ancestral+future+krenak" target="_blank" rel="noopener"><em>Ancestral Future</em></a>
+        <span>Ailton Krenak, 2022, English 2024. Rivers, forests and a future that is already here.</span></li>
+      <li><a href="https://openlibrary.org/search?q=ideas+to+postpone+the+end+of+the+world" target="_blank" rel="noopener"><em>Ideas to Postpone the End of the World</em></a>
+        <span>Ailton Krenak, 2019, English 2020. Against the idea of humanity apart from nature.</span></li>
       <li><a href="https://openlibrary.org/works/OL22684164W" target="_blank" rel="noopener"><em>Water for Every Farm</em></a>
         <span>P. A. Yeomans. The Keyline plan: shaping land to keep its water.</span></li>
       <li><a href="https://openlibrary.org/works/OL20171211W" target="_blank" rel="noopener"><em>Dirt to Soil</em></a>
