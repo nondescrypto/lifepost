@@ -16,6 +16,7 @@
 .cell .lamp{fill:rgba(209,162,78,.25);stroke:var(--gold);stroke-width:2}
 @media (max-width:600px){.cell{padding:14px 8px}.cell svg{font-size:19px}.cell .dim{font-size:14px}.cell .head{font-size:22px}}
 .cell figcaption{text-align:center;font-size:.85rem;opacity:.7;margin-top:10px}
+.cell .loop-ah{fill:var(--paper);opacity:.6}.cell .loop-acc{fill:var(--accent)}
 
 /* hands-on boxes */
 .calc{border:1px solid var(--accent);padding:22px;display:grid;gap:16px}

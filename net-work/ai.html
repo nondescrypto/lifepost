@@ -77,7 +77,37 @@
       <div class="subtabs" role="tablist" aria-label="Sections"><button type="button" role="tab" data-sub="learning-loop" aria-controls="learning-loop">The loop</button><button type="button" role="tab" data-sub="learning-back" aria-controls="learning-back">Backpropagation</button><button type="button" role="tab" data-sub="learning-hill" aria-controls="learning-hill">Walking downhill</button></div>
       <div class="subpanel" id="learning-loop" role="tabpanel">
       <h2 class="part">The loop</h2>
-      <div class="flow"><div class="node"><b>Guess</b>Run an example through the network</div><i></i><div class="node"><b>Compare</b>Measure how wrong it was: the loss</div><i></i><div class="node"><b>Blame</b>Work backwards to find how much each weight caused the error</div><i></i><div class="node"><b>Nudge</b>Move each weight slightly to shrink the error</div><i></i><div class="node"><b>Repeat</b>Over millions of examples</div></div>
+      <figure class="cell">
+        <svg viewBox="0 0 640 312" role="img" aria-label="A loop of four steps around a circle: guess, compare, blame, nudge, and back to guess. In the middle: repeat, over millions of examples">
+          <path class="wire" d="M426.2,69.8 A190,104 0 0 1 493.6,113.7"/>
+          <polygon class="loop-ah" points="494.8,115.3 485.4,110.0 491.6,105.0"/>
+          <path class="wire" d="M493.6,198.3 A190,104 0 0 1 426.2,242.2"/>
+          <polygon class="loop-ah" points="424.4,242.9 432.4,235.7 435.1,243.2"/>
+          <path class="wire" d="M213.8,242.2 A190,104 0 0 1 146.4,198.3"/>
+          <polygon class="loop-ah" points="145.2,196.7 154.6,202.0 148.4,207.0"/>
+          <path class="wire" d="M146.4,113.7 A190,104 0 0 1 213.8,69.8"/>
+          <polygon class="loop-ah" points="215.6,69.1 207.6,76.3 204.9,68.8"/>
+          <rect class="box" x="242.0" y="20.0" width="156" height="64" rx="4" style="fill:var(--panel,#16181c)"/>
+          <text x="320.0" y="44.0" text-anchor="middle" class="head loop-acc">Guess</text>
+          <text x="320.0" y="62.0" text-anchor="middle" class="dim">Run an example</text>
+          <text x="320.0" y="75.0" text-anchor="middle" class="dim">through the network</text>
+          <rect class="box" x="432.0" y="124.0" width="156" height="64" rx="4" style="fill:var(--panel,#16181c)"/>
+          <text x="510.0" y="148.0" text-anchor="middle" class="head loop-acc">Compare</text>
+          <text x="510.0" y="166.0" text-anchor="middle" class="dim">Measure how wrong</text>
+          <text x="510.0" y="179.0" text-anchor="middle" class="dim">it was: the loss</text>
+          <rect class="box" x="242.0" y="228.0" width="156" height="64" rx="4" style="fill:var(--panel,#16181c)"/>
+          <text x="320.0" y="252.0" text-anchor="middle" class="head loop-acc">Blame</text>
+          <text x="320.0" y="270.0" text-anchor="middle" class="dim">Find how much each</text>
+          <text x="320.0" y="283.0" text-anchor="middle" class="dim">weight caused it</text>
+          <rect class="box" x="52.0" y="124.0" width="156" height="64" rx="4" style="fill:var(--panel,#16181c)"/>
+          <text x="130.0" y="148.0" text-anchor="middle" class="head loop-acc">Nudge</text>
+          <text x="130.0" y="166.0" text-anchor="middle" class="dim">Move each weight</text>
+          <text x="130.0" y="179.0" text-anchor="middle" class="dim">a little, to shrink it</text>
+          <text x="320" y="154" text-anchor="middle" class="head">Repeat</text>
+          <text x="320" y="172" text-anchor="middle" class="dim">over millions of examples</text>
+        </svg>
+        <figcaption>Training is one small loop, run again and again until the network&rsquo;s guesses are good.</figcaption>
+      </figure>
       </div>
       <div class="subpanel" id="learning-back" role="tabpanel">
       <h2 class="part">Backpropagation</h2>
