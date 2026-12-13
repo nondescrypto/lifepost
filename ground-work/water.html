@@ -18,6 +18,15 @@
   .calc input{display:block;box-sizing:border-box;width:100%;margin-top:6px;font:inherit;font-size:1rem;color:var(--paper);background:var(--black);border:1px solid var(--hair);padding:10px 12px}
   .calc output{grid-column:1/-1;text-align:center;font-family:var(--serif);font-size:1.1rem}
   .calc output b{display:block;font-weight:500;font-size:1.9rem;color:var(--accent)}
+  .cell{margin:0 0 24px;border:1px solid var(--hair);background:var(--panel);padding:20px}
+  .cell svg{display:block;width:100%;max-width:640px;margin:0 auto;font-family:var(--sans);font-size:13px}
+  .cell text{fill:var(--paper)}.cell .dim{opacity:.6;font-size:11px}
+  .cell path{fill:none;stroke-width:2}.cell marker path{stroke:none}
+  .cell .n{fill:#33506b}.cell .p{fill:#4a3a2c}.cell .m{fill:#b9b4a8}.cell .e{fill:#8fb8e0}.cell .j{stroke:var(--paper);stroke-dasharray:5 5;opacity:.6}
+  .cell .sign{fill:#0a0a0b;font-weight:700}
+  @media (max-width:600px){.cell{padding:14px 8px}.cell svg{font-size:20px}.cell .dim{font-size:17px}}
+  .cell figcaption{text-align:center;font-size:.85rem;opacity:.7;margin-top:10px}
+  .cards + h3.sub,.cell + .cards,.together + h3.sub{margin-top:28px}
 </style>
 </head>
 <body class="ground">
@@ -30,7 +39,7 @@
   <div class="fw-tabs fw-line fw-below" aria-label="Water">
     <button type="button" class="fw-side" data-extra="sources" aria-pressed="false">Sources</button>
     <div class="fw-mid" role="tablist" aria-label="Water">
-      <button type="button" role="tab" data-fw="basics" aria-controls="basics">Basics</button>
+      <button type="button" role="tab" data-fw="basics" aria-controls="basics">Science</button>
       <button type="button" role="tab" data-fw="conservation" aria-controls="conservation">Conservation</button>
       <button type="button" role="tab" data-fw="sourcing" aria-controls="sourcing">Sourcing</button>
       <button type="button" role="tab" data-fw="cycling" aria-controls="cycling">Cycling</button>
@@ -39,15 +48,147 @@
   </div>
 
   <section class="fw" id="basics" role="tabpanel">
-    <h2 class="part" id="basics-big">The big picture</h2>
-    <p class="part-lede">Water is the first need of any home and any piece of land. Begin with what you use, then where it comes from, then where it goes.</p>
-    <div class="subtabs" role="tablist" aria-label="Sections"><button type="button" role="tab" data-sub="basics-cycle" aria-controls="basics-cycle">The cycle</button><button type="button" role="tab" data-sub="basics-need" aria-controls="basics-need">How much</button><button type="button" role="tab" data-sub="basics-order" aria-controls="basics-order">In what order</button></div>
+    <h2 class="part" id="basics-big">Life needs water</h2>
+    <p class="part-lede">Every living thing is mostly water, and every cell runs on it. Begin with what water is and how it moves, then what you use and where it goes.</p>
+    <div class="subtabs" role="tablist" aria-label="Sections"><button type="button" role="tab" data-sub="basics-science" aria-controls="basics-science">The science</button><button type="button" role="tab" data-sub="basics-cycle" aria-controls="basics-cycle">The cycle</button><button type="button" role="tab" data-sub="basics-need" aria-controls="basics-need">How much</button><button type="button" role="tab" data-sub="basics-order" aria-controls="basics-order">In what order</button></div>
+    <div class="subpanel" id="basics-science" role="tabpanel">
+    <h2 class="part">The science</h2>
+    <p class="part-lede">Two hydrogen atoms and one oxygen, bent at an angle. That small, lopsided shape makes water unlike any other liquid, and makes life possible.</p>
+    <figure class="cell">
+      <svg viewBox="8 8 624 304" role="img" aria-label="A water molecule: one oxygen atom with two hydrogen atoms at an angle of 104.5 degrees. The oxygen end is slightly negative and the hydrogen ends slightly positive. Dashed hydrogen bonds join it to neighbouring molecules.">
+        <g style="opacity:.55"><circle cx="128" cy="290" r="16" class="m"/><circle cx="180" cy="282" r="16" class="m"/><circle cx="150" cy="262" r="28" class="e"/><circle cx="474" cy="100" r="16" class="m"/><circle cx="540" cy="96" r="16" class="m"/><circle cx="506" cy="80" r="28" class="e"/></g>
+        <path d="M242 206L174 248M364 136L459 105" class="j"/>
+        <circle cx="320" cy="150" r="46" class="e"/><circle cx="264.6" cy="192.8" r="26" class="m"/><circle cx="375.4" cy="192.8" r="26" class="m"/>
+        <text x="320" y="156" text-anchor="middle" class="sign">O</text><text x="264.6" y="198" text-anchor="middle" class="sign">H</text><text x="375.4" y="198" text-anchor="middle" class="sign">H</text>
+        <text x="320" y="86" text-anchor="middle">slightly negative (&delta;&minus;)</text>
+        <text x="320" y="216" text-anchor="middle" class="dim">104.5&deg;</text>
+        <text x="264.6" y="244" text-anchor="middle">&delta;+</text><text x="375.4" y="244" text-anchor="middle">&delta;+</text>
+        <text x="320" y="268" text-anchor="middle" class="dim">slightly positive ends</text>
+        <text x="210" y="212" text-anchor="end" class="dim">hydrogen bond</text><text x="424" y="146" text-anchor="start" class="dim">hydrogen bond</text>
+      </svg>
+      <figcaption>Oxygen pulls the shared electrons towards itself. Each molecule becomes a tiny magnet that clings to its neighbours.</figcaption>
+    </figure>
+    <div class="cards">
+      <section class="section"><h3>Polar</h3><span class="who">Charged ends</span>
+        <p>One end slightly negative, the other slightly positive. Almost everything else on this list follows from that.</p></section>
+      <section class="section"><h3>Sticky</h3><span class="who">Hydrogen bonds</span>
+        <p>Each molecule holds up to four neighbours. Hydrogen sulphide, a heavier cousin, boils at &minus;60&deg;C. Water holds on until 100&deg;C, so Earth has seas instead of steam.</p></section>
+      <section class="section"><h3>Dissolves</h3><span class="who">The great solvent</span>
+        <p>Its charged ends pull salts and sugars apart, so blood, sap and soil water can carry food to every cell, and carry waste away.</p></section>
+      <section class="section"><h3>Holds heat</h3><span class="who">Slow to warm, slow to cool</span>
+        <p>It takes about five times the energy to warm water as stone. Seas steady the climate and blood steadies the body. Sweat cools you because evaporation carries heat off.</p></section>
+      <section class="section"><h3>Ice floats</h3><span class="who">Densest at 4&deg;C</span>
+        <p>Ice is about 9% lighter than water. Ponds freeze from the top down, and the ice is a lid that keeps the life below alive through winter.</p></section>
+      <section class="section"><h3>Climbs</h3><span class="who">Cohesion</span>
+        <p>Molecules pull on each other in a chain. Leaves draw that chain up through the wood, over a hundred metres in the tallest trees, with no pump.</p></section>
+    </div>
+    <h3 class="sub">Why life is built on it</h3>
+    <div class="cards">
+      <section class="section"><h3>The setting</h3><span class="who">About 60% of you</span>
+        <p>A cell is mostly water. Proteins fold and cell walls form because their oily parts hide from it. Without water, the machinery of life has no shape.</p></section>
+      <section class="section"><h3>The ingredient</h3><span class="who">Taken apart and made</span>
+        <p>Plants split water with sunlight to make sugar, and the oxygen you breathe comes from that water. Digestion breaks food apart by adding water back.</p></section>
+      <section class="section"><h3>The carrier</h3><span class="who">Blood and sap</span>
+        <p>Blood plasma is about nine-tenths water. It carries food, salts, warmth and messages, and the kidneys use it to wash waste out.</p></section>
+    </div>
+    <div class="together"><h3>Old water</h3>
+      <p>Its hydrogen was made in the Big Bang, its oxygen inside stars. Most of Earth&rsquo;s water was likely here as the planet formed, with some from asteroids. The earliest signs of life, more than three and a half billion years old, come from water, and every living thing known still needs it. That is why the search for life elsewhere begins by looking for water.</p></div>
+    </div>
     <div class="subpanel" id="basics-cycle" role="tabpanel">
     <h2 class="part">The cycle</h2>
-    <p class="part-lede">Every drop on your land arrives as rain or snow, and leaves in one of four ways.</p>
-    <div class="flow"><div class="node"><b>Rain</b>Falls on roof, field and forest</div><i></i><div class="pair"><div class="node"><b>Runs off</b>Fast, taking soil with it</div><div class="node"><b>Soaks in</b>Into soil, roots and the ground below</div></div><i></i><div class="pair"><div class="node"><b>Rises</b>Through plants and back to the sky</div><div class="node"><b>Sinks</b>To the groundwater that feeds wells and springs</div></div></div>
+    <p class="part-lede">The same water has gone round for billions of years. The sun lifts it, gravity brings it down, and life borrows it on the way.</p>
+    <figure class="cell">
+      <svg viewBox="8 8 624 324" role="img" aria-label="The water cycle. The sun evaporates water from the sea. It condenses into clouds, wind carries them inland, and rain and snow fall on a mountain. Plants breathe water back into the air. Water runs off in rivers to the sea, and soaks down into groundwater that flows slowly back to the sea.">
+        <defs><marker id="wc-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:#8fb8e0"/></marker><marker id="wc-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:#8fb36b"/></marker><marker id="wc-m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:#b9b4a8"/></marker></defs>
+        <circle cx="600" cy="44" r="20" style="fill:#d1a24e"/>
+        <rect x="400" y="250" width="232" height="82" class="n"/>
+        <path d="M8 332V170L90 90L170 170L250 200L400 250V332Z" class="p"/>
+        <path d="M90 90L72 108L82 104L90 112L100 104L108 108Z" style="fill:#e8e6df"/>
+        <path d="M8 288L400 280V332H8Z" style="fill:#33506b;opacity:.75"/>
+        <path d="M230 192V176M266 205V186" style="stroke:#7a5a2c;stroke-width:4"/><circle cx="230" cy="166" r="14" style="fill:#6f8f5a"/><circle cx="266" cy="176" r="14" style="fill:#6f8f5a"/>
+        <g style="fill:#b9b4a8"><circle cx="458" cy="96" r="18"/><circle cx="480" cy="86" r="24"/><circle cx="504" cy="96" r="18"/><circle cx="130" cy="52" r="18"/><circle cx="152" cy="42" r="24"/><circle cx="176" cy="52" r="18"/></g>
+        <path d="M560 242V128" style="stroke:#8fb8e0;marker-end:url(#wc-b)"/><path d="M600 242V150" style="stroke:#8fb8e0;marker-end:url(#wc-b)"/>
+        <text x="548" y="182" text-anchor="end">evaporation</text><text x="548" y="198" text-anchor="end" class="dim">413,000 km&sup3; a year</text>
+        <text x="480" y="56" text-anchor="middle">condensation</text>
+        <path d="M430 74L210 54" style="stroke:#b9b4a8;marker-end:url(#wc-m)"/>
+        <text x="320" y="44" text-anchor="middle" class="dim">wind carries 40,000 km&sup3; inland</text>
+        <path d="M130 76V124M152 76V144M174 76V164" style="stroke:#8fb8e0;stroke-dasharray:4 6"/>
+        <text x="16" y="70" text-anchor="start">precipitation</text><text x="16" y="86" text-anchor="start" class="dim">113,000 km&sup3;</text>
+        <path d="M230 148V104" style="stroke:#8fb36b;marker-end:url(#wc-g)"/><path d="M266 158V114" style="stroke:#8fb36b;marker-end:url(#wc-g)"/>
+        <text x="282" y="128" text-anchor="start">transpiration</text><text x="282" y="144" text-anchor="start" class="dim">73,000 km&sup3; back up</text>
+        <path d="M150 150L170 170L250 200L398 249" style="stroke:#8fb8e0;stroke-width:4;marker-end:url(#wc-b)"/>
+        <text x="320" y="252" text-anchor="middle">runoff and rivers</text><text x="320" y="268" text-anchor="middle" class="dim">40,000 km&sup3; back to sea</text>
+        <path d="M120 132V278M210 198V278" style="stroke:#8fb8e0;stroke-dasharray:4 6"/>
+        <text x="128" y="230" text-anchor="start">infiltration</text>
+        <path d="M30 318L392 310" style="stroke:#8fb8e0;marker-end:url(#wc-b)"/><text x="210" y="304" text-anchor="middle" class="dim">groundwater</text>
+        <text x="516" y="294" text-anchor="middle">sea</text><text x="516" y="312" text-anchor="middle" class="dim">97% of all water</text>
+      </svg>
+      <figcaption>Yearly flows for the whole world, roughly. What wind carries inland returns as rivers and groundwater, so the books balance.</figcaption>
+    </figure>
+    <div class="cards">
+      <section class="section"><h3>Evaporation</h3><span class="who">The sun lifts it</span>
+        <p>Mostly from the sea. The salt stays behind, so every rain cloud is freshly distilled water.</p></section>
+      <section class="section"><h3>Transpiration</h3><span class="who">Plants breathe it out</span>
+        <p>Roots drink, leaves exhale. A big tree can lift hundreds of litres on a hot day.</p></section>
+      <section class="section"><h3>Condensation</h3><span class="who">Clouds</span>
+        <p>Rising air cools, and vapour gathers on specks of dust and salt into droplets too small to fall.</p></section>
+      <section class="section"><h3>Precipitation</h3><span class="who">Rain, snow, hail, dew</span>
+        <p>Droplets bump and join. A raindrop holds about a million cloud droplets. Snow on mountains is water held back for summer.</p></section>
+      <section class="section"><h3>Runoff</h3><span class="who">Fast and visible</span>
+        <p>What the ground cannot take runs over it, into streams and rivers, carrying soil with it.</p></section>
+      <section class="section"><h3>Infiltration</h3><span class="who">Slow and hidden</span>
+        <p>What soaks in feeds roots, then sinks to groundwater, which creeps for years or millennia before it rises in a spring, river or well.</p></section>
+    </div>
+    <div class="together"><h3>Rain makes rain</h3>
+      <p>Over land, about four raindrops in ten were last evaporated from land, not sea: forests and fields hand water on, inland, from one storm to the next. Clear a forest and the land downwind can grow drier.</p></div>
+    <h3 class="sub">Where it is</h3>
+    <p class="part-lede">If all the water on Earth were 100 litres:</p>
+    <div class="scroll"><table><thead><tr><th>Where</th><th>Share</th><th>Of 100 litres</th></tr></thead><tbody>
+      <tr><td>Sea</td><td>96.5%</td><td>96.5 litres, salty</td></tr>
+      <tr><td>Ice caps and glaciers</td><td>1.7%</td><td>1.7 litres</td></tr>
+      <tr><td>Groundwater</td><td>1.7%</td><td>1.7 litres, about half of it salty</td></tr>
+      <tr><td>Fresh lakes</td><td>0.007%</td><td>about a teaspoon and a half</td></tr>
+      <tr><td>The air</td><td>0.001%</td><td>about 20 drops</td></tr>
+      <tr><td>Rivers</td><td>0.0002%</td><td>about 4 drops</td></tr>
+      <tr><td>All living things</td><td>0.0001%</td><td>about 2 drops</td></tr>
+    </tbody></table></div>
+    <h3 class="sub">How long it stays</h3>
+    <div class="scroll"><table><thead><tr><th>Where</th><th>A drop stays, on average</th></tr></thead><tbody>
+      <tr><td>The air</td><td>about 9 days</td></tr>
+      <tr><td>Soil</td><td>1&ndash;2 months</td></tr>
+      <tr><td>Rivers</td><td>2&ndash;6 months</td></tr>
+      <tr><td>Lakes</td><td>50&ndash;100 years</td></tr>
+      <tr><td>Shallow groundwater</td><td>100&ndash;200 years</td></tr>
+      <tr><td>The sea</td><td>about 3,200 years</td></tr>
+      <tr><td>Deep groundwater</td><td>up to 10,000 years</td></tr>
+      <tr><td>Antarctic ice</td><td>about 20,000 years</td></tr>
+    </tbody></table></div>
+    <h3 class="sub">On your land</h3>
+    <p class="part-lede">Every drop on your land arrives as rain or snow, and leaves by running off, rising through plants, or sinking to groundwater. The land decides which.</p>
+    <figure class="cell">
+      <svg viewBox="8 8 624 284" role="img" aria-label="The same rain on two slopes. On bare, packed soil most of it runs off fast. On covered, living soil it soaks in, rises through plants and raises the groundwater.">
+        <defs><marker id="wl-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:#8fb8e0"/></marker><marker id="wl-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:#8fb36b"/></marker></defs>
+        <text x="164" y="24" text-anchor="middle">Bare, packed soil</text><text x="480" y="24" text-anchor="middle">Covered, living soil</text>
+        <path d="M40 36V84M100 36V84M160 36V84M220 36V84M280 36V84M360 36V84M400 36V84M440 36V84M480 36V84M520 36V84M600 36V84" style="stroke:#8fb8e0;stroke-dasharray:4 6"/>
+        <path d="M8 120L312 190V292H8Z" class="p"/><path d="M328 120L632 190V292H328Z" class="p"/>
+        <path d="M8 250H312V292H8Z" style="fill:#33506b;opacity:.75"/><path d="M328 214H632V292H328Z" style="fill:#33506b;opacity:.75"/>
+        <path d="M320 20V292" class="j"/>
+        <path d="M30 112L300 174" style="stroke:#8fb8e0;stroke-width:4;marker-end:url(#wl-b)"/>
+        <path d="M60 138V242" style="stroke:#8fb8e0;stroke-dasharray:4 6"/>
+        <text x="190" y="216" text-anchor="middle">runs off fast, taking soil</text>
+        <text x="164" y="276" text-anchor="middle" class="dim">groundwater</text>
+        <path d="M352 130l4-10l4 10M382 137l4-10l4 10M430 148l4-10l4 10M500 164l4-10l4 10M600 186l4-10l4 10" style="stroke:#8fb36b"/>
+        <path d="M560 173V142" style="stroke:#7a5a2c;stroke-width:4"/><circle cx="560" cy="128" r="18" style="fill:#6f8f5a"/>
+        <path d="M560 106V58" style="stroke:#8fb36b;marker-end:url(#wl-g)"/>
+        <text x="546" y="96" text-anchor="end">rises through plants</text>
+        <path d="M400 146V206" style="stroke:#8fb8e0;marker-end:url(#wl-b)"/><path d="M470 162V206" style="stroke:#8fb8e0;marker-end:url(#wl-b)"/>
+        <text x="408" y="190" text-anchor="start">soaks in</text>
+        <text x="480" y="256" text-anchor="middle" class="dim">groundwater, higher</text>
+      </svg>
+      <figcaption>The same storm on two slopes. Cover, roots and life in the soil turn runoff into groundwater.</figcaption>
+    </figure>
     <div class="together"><h3>The one idea</h3>
-      <p>Damaged land sheds water. Healthy land holds it. Almost everything on this page is a way of moving water from the first box to the others: slower, cleaner and closer to home.</p></div>
+      <p>Damaged land sheds water. Healthy land holds it. Almost everything on this page is a way of moving water from running off to soaking in and rising: slower, cleaner and closer to home.</p></div>
     </div>
     <div class="subpanel" id="basics-need" role="tabpanel">
     <h2 class="part">How much</h2>
@@ -502,8 +643,16 @@
   <!-- opened by Sources and Readings at either end of the line -->
   <section class="fw-extra" id="sources" hidden>
     <h2 class="part">Sources</h2>
-    <h3 class="sub">Basics</h3>
+    <h3 class="sub">Science</h3>
     <ul class="refs">
+    <li><a href="https://en.wikipedia.org/wiki/Properties_of_water" target="_blank" rel="noopener">Properties of water</a>
+      <span>Shape, hydrogen bonds, heat and density.</span></li>
+    <li><a href="https://www.usgs.gov/special-topics/water-science-school/science/where-earths-water" target="_blank" rel="noopener">Where is Earth&rsquo;s water?</a>
+      <span>USGS Water Science School.</span></li>
+    <li><a href="https://doi.org/10.1175/JHM600.1" target="_blank" rel="noopener">Estimates of the global water budget</a>
+      <span>Trenberth and others, 2007. The yearly flows in the diagram.</span></li>
+    <li><a href="https://doi.org/10.1029/2010WR009127" target="_blank" rel="noopener">Origin and fate of atmospheric moisture over continents</a>
+      <span>van der Ent and others, 2010. How much rain over land comes from land.</span></li>
     <li><a href="https://en.wikipedia.org/wiki/Water_cycle" target="_blank" rel="noopener">Water cycle</a>
       <span>How water moves between sky, land and sea.</span></li>
     <li><a href="https://spherestandards.org/handbook/" target="_blank" rel="noopener">The Sphere Handbook</a>
