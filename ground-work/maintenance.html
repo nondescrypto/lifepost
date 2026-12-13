@@ -262,57 +262,114 @@
   </section>
 
   <section class="fw" id="bathroom" role="tabpanel" hidden>
-    <h2 class="part" id="bathroom-big">Bathroom and body</h2>
-    <p class="part-lede">The bathroom is where most throwaway products live. Most have an old, cheap answer that works as well or better.</p>
-    <div class="subtabs" role="tablist" aria-label="Sections"><button type="button" role="tab" data-sub="bidet" aria-controls="bidet">Bidets</button><button type="button" role="tab" data-sub="bidet-cost" aria-controls="bidet-cost">What it saves</button><button type="button" role="tab" data-sub="body" aria-controls="body">Body care</button></div>
-    <div class="subpanel" id="bidet" role="tabpanel">
-    <h2 class="part">Bidets</h2>
-    <p class="part-lede">Washing with water is cleaner than wiping with paper, gentler on skin, and ends the need to keep buying toilet paper. Most of the world already does it.</p>
-    <div class="cards four">
-      <section class="section"><h3>Jug or lota</h3><span class="who">Free</span>
-        <p>A small jug of water and the left hand. The oldest way, across South Asia, the Middle East and beyond.</p></section>
-      <section class="section"><h3>Handheld sprayer</h3><span class="who">About $20&ndash;40</span>
-        <p>A small hose by the toilet, fed from the cistern pipe. Common across Southeast Asia and the Middle East.</p></section>
-      <section class="section"><h3>Seat attachment</h3><span class="who">About $30&ndash;80</span>
-        <p>Fits under an ordinary seat in twenty minutes with no plumber. A lever sends a jet of water.</p></section>
-      <section class="section"><h3>Electric seat</h3><span class="who">Hundreds</span>
-        <p>Warm water and drying, as in Japan. Comfortable, but needs power and costs more.</p></section>
+    <p class="fw-lede">The bathroom is where most throwaway products live. Most have an old, cheap answer that works as well or better.</p>
+    <div class="tabs" role="tablist" aria-label="Bathroom and body">
+      <button type="button" role="tab" data-view="bidets" aria-controls="bidets">Bidets</button>
+      <button type="button" role="tab" data-view="toilets" aria-controls="toilets">Compost Toilets</button>
+      <button type="button" role="tab" data-view="body" aria-controls="body">Body Care</button>
     </div>
-    <div class="cards">
-      <section class="section"><h3>Cleaner</h3><span class="who">Water, not smearing</span>
-        <p>Water washes. Paper mostly spreads. You would not clean anything else in the house with dry paper.</p></section>
-      <section class="section"><h3>Quicker</h3><span class="who">Less to deal with</span>
-        <p>A rinse and a pat dry, no running out of rolls, no shopping trips for them, no blocked pipes.</p></section>
-      <section class="section"><h3>Lighter on the world</h3><span class="who">Trees and water</span>
-        <p>Americans alone use about 36 billion rolls a year, by one estimate some 15 million trees. A bidet uses about half a litre per wash, far less than it takes to make a roll.</p></section>
-    </div>
-    <div class="together"><h3>Drying</h3>
-      <p>Pat dry with a small cotton cloth, one per person, washed hot with the towels, or a single square of paper. Keep the water pressure moderate: strong jets used too often can irritate.</p></div>
-    </div>
-    <div class="subpanel" id="bidet-cost" role="tabpanel">
-    <h2 class="part">What it saves</h2>
-    <p class="part-lede">Put in your own household&rsquo;s numbers.</p>
-    <form class="calc" id="bd-calc" onsubmit="return false">
-      <label>Rolls used a week<input type="number" id="bd-rolls" value="4" min="0" max="100" step="0.5"></label>
-      <label>Price of a roll<input type="number" id="bd-price" value="0.75" min="0" max="20" step="0.05"></label>
-      <label>Cost of the bidet<input type="number" id="bd-cost" value="40" min="0" max="5000" step="1"></label>
-      <label>Paper still used, %<input type="number" id="bd-left" value="10" min="0" max="100" step="5"></label>
-      <output for="bd-rolls bd-price bd-cost bd-left" id="bd-out" aria-live="polite"></output>
-    </form>
-    <p class="part-lede" style="margin-top:20px">Any currency works. A family of four in the US uses roughly two to three rolls a person each month.</p>
-    </div>
-    <div class="subpanel" id="body" role="tabpanel">
-    <h2 class="part">Body care</h2>
-    <div class="scroll"><table><thead><tr><th>Instead of</th><th>Try</th><th>Notes</th></tr></thead><tbody>
-      <tr><td>Liquid soap and shower gel</td><td>A bar of soap</td><td>No bottle, no pump, and lasts much longer per wash</td></tr>
-      <tr><td>Shampoo</td><td>Shampoo bars, or soap nut and shikakai</td><td>Shikakai and reetha have washed hair in India for centuries</td></tr>
-      <tr><td>Plastic toothbrush</td><td>Bamboo brush, or a neem or miswak twig</td><td>The World Health Organization has recognised miswak for cleaning teeth</td></tr>
-      <tr><td>Disposable razors</td><td>A safety razor</td><td>One handle for life. Blades cost cents and are pure steel</td></tr>
-      <tr><td>Pads and tampons</td><td>A menstrual cup or cloth pads</td><td>A cup lasts up to ten years. A 2019 review in The Lancet Public Health found cups as safe and leak-proof as pads and tampons</td></tr>
-      <tr><td>Cotton pads and wipes</td><td>Washable cotton rounds or a flannel</td><td>Wash with the towels</td></tr>
-      <tr><td>Deodorant spray</td><td>Washing, and baking soda or alum</td><td>Test baking soda on a small patch first, it irritates some skin</td></tr>
-    </tbody></table></div>
-    </div>
+    <section class="panel" id="bidets" role="tabpanel">
+      <h2 class="part" id="bidets-big">Bidets</h2>
+      <p class="part-lede">Washing with water is cleaner than wiping with paper, and ends the need to keep buying toilet paper.</p>
+      <div class="subtabs" role="tablist" aria-label="Sections"><button type="button" role="tab" data-sub="bidet" aria-controls="bidet">The kinds</button><button type="button" role="tab" data-sub="bidet-cost" aria-controls="bidet-cost">What it saves</button></div>
+      <div class="subpanel" id="bidet" role="tabpanel">
+      <h2 class="part">The kinds</h2>
+      <p class="part-lede">Gentler on skin than paper, and most of the world already does it.</p>
+      <div class="cards four">
+        <section class="section"><h3>Jug or lota</h3><span class="who">Free</span>
+          <p>A small jug of water and the left hand. The oldest way, across South Asia, the Middle East and beyond.</p></section>
+        <section class="section"><h3>Handheld sprayer</h3><span class="who">About $20&ndash;40</span>
+          <p>A small hose by the toilet, fed from the cistern pipe. Common across Southeast Asia and the Middle East.</p></section>
+        <section class="section"><h3>Seat attachment</h3><span class="who">About $30&ndash;80</span>
+          <p>Fits under an ordinary seat in twenty minutes with no plumber. A lever sends a jet of water.</p></section>
+        <section class="section"><h3>Electric seat</h3><span class="who">Hundreds</span>
+          <p>Warm water and drying, as in Japan. Comfortable, but needs power and costs more.</p></section>
+      </div>
+      <div class="cards">
+        <section class="section"><h3>Cleaner</h3><span class="who">Water, not smearing</span>
+          <p>Water washes. Paper mostly spreads. You would not clean anything else in the house with dry paper.</p></section>
+        <section class="section"><h3>Quicker</h3><span class="who">Less to deal with</span>
+          <p>A rinse and a pat dry, no running out of rolls, no shopping trips for them, no blocked pipes.</p></section>
+        <section class="section"><h3>Lighter on the world</h3><span class="who">Trees and water</span>
+          <p>Americans alone use about 36 billion rolls a year, by one estimate some 15 million trees. A bidet uses about half a litre per wash, far less than it takes to make a roll.</p></section>
+      </div>
+      <div class="together"><h3>Drying</h3>
+        <p>Pat dry with a small cotton cloth, one per person, washed hot with the towels, or a single square of paper. Keep the water pressure moderate: strong jets used too often can irritate.</p></div>
+      </div>
+      <div class="subpanel" id="bidet-cost" role="tabpanel">
+      <h2 class="part">What it saves</h2>
+      <p class="part-lede">Put in your own household&rsquo;s numbers.</p>
+      <form class="calc" id="bd-calc" onsubmit="return false">
+        <label>Rolls used a week<input type="number" id="bd-rolls" value="4" min="0" max="100" step="0.5"></label>
+        <label>Price of a roll<input type="number" id="bd-price" value="0.75" min="0" max="20" step="0.05"></label>
+        <label>Cost of the bidet<input type="number" id="bd-cost" value="40" min="0" max="5000" step="1"></label>
+        <label>Paper still used, %<input type="number" id="bd-left" value="10" min="0" max="100" step="5"></label>
+        <output for="bd-rolls bd-price bd-cost bd-left" id="bd-out" aria-live="polite"></output>
+      </form>
+      <p class="part-lede" style="margin-top:20px">Any currency works. A family of four in the US uses roughly two to three rolls a person each month.</p>
+      </div>
+    </section>
+    <section class="panel" id="toilets" role="tabpanel" hidden>
+      <h2 class="part" id="toilets-big">Compost toilets</h2>
+      <p class="part-lede">No water, no sewer, and in a year or two, soil.</p>
+      <div class="subtabs" role="tablist" aria-label="Sections"><button type="button" role="tab" data-sub="toilets-how" aria-controls="toilets-how">How it works</button><button type="button" role="tab" data-sub="toilets-kinds" aria-controls="toilets-kinds">The kinds</button><button type="button" role="tab" data-sub="toilets-build" aria-controls="toilets-build">What it takes</button><button type="button" role="tab" data-sub="toilets-yard" aria-controls="toilets-yard">At home</button></div>
+      <div class="subpanel" id="toilets-how" role="tabpanel">
+      <h2 class="part">How it works</h2>
+      <p class="part-lede">Cover every deposit with carbon, keep it from getting soggy, then give it heat or time.</p>
+      <div class="flow"><div class="node"><b>Deposit</b>Into a bucket or chamber</div><i></i><div class="node"><b>Cover</b>Sawdust, leaves, rice husk or straw. No smell</div><i></i><div class="node"><b>Compost</b>A hot heap, or a sealed chamber left to rest</div><i></i><div class="node"><b>Age</b>A year or more</div><i></i><div class="node"><b>Soil</b>For trees and ornamentals</div></div>
+      <div class="together"><h3>Heat or time</h3>
+        <p>A heap that holds over 50&deg;C for a week kills most germs. Without that heat, time does the work: the WHO guidelines suggest 1.5 to 2 years of storage in warm climates, longer in cool ones. Worm eggs are the hardest to kill, so be patient.</p></div>
+      </div>
+      <div class="subpanel" id="toilets-kinds" role="tabpanel">
+      <h2 class="part">The kinds</h2>
+      <div class="cards">
+        <section class="section"><h3>Bucket and heap</h3><span class="who">The humanure method</span>
+          <p>A bucket under a seat, emptied into a covered outdoor heap. Build one heap for a year, let it rest another.</p></section>
+        <section class="section"><h3>Two chambers</h3><span class="who">Batch</span>
+          <p>Use one side until full, then switch. Empty the first after a year or more.</p></section>
+        <section class="section"><h3>Urine diverting</h3><span class="who">UDDT</span>
+          <p>A split bowl keeps urine apart. The solids dry fast, smell less and are lighter.</p></section>
+        <section class="section"><h3>Arborloo</h3><span class="who">Plant a tree</span>
+          <p>A shallow pit with a movable shelter. When full, move the shelter, top up with soil, and plant a fruit tree.</p></section>
+      </div>
+      </div>
+      <div class="subpanel" id="toilets-build" role="tabpanel">
+      <h2 class="part">What it takes</h2>
+      <div class="scroll"><table><thead><tr><th>Part</th><th>Material</th><th>Note</th></tr></thead><tbody>
+        <tr><td>Box and seat</td><td>Wood</td><td>Fits a 20-litre bucket</td></tr>
+        <tr><td>Cover</td><td>Sawdust, leaf mould, coir</td><td>A full scoop every time</td></tr>
+        <tr><td>Bins</td><td>Pallets or wire, with a lid</td><td>Two or three, on soil, away from water</td></tr>
+        <tr><td>Thermometer</td><td>A long compost probe</td><td>To know the heap got hot</td></tr>
+        <tr><td>Vent</td><td>Pipe up past the roof</td><td>For built-in chambers</td></tr>
+      </tbody></table></div>
+      </div>
+      <div class="subpanel" id="toilets-yard" role="tabpanel">
+      <h2 class="part">At home</h2>
+      <div class="cards">
+        <section class="section"><h3>A bucket loo</h3><span class="who">A weekend</span>
+          <p>For a cabin, a camp, or when the water is off.</p></section>
+        <section class="section"><h3>A urine bottle</h3><span class="who">Today</span>
+          <p>Diluted, it feeds the compost or the lemon tree.</p></section>
+        <section class="section"><h3>A built-in toilet</h3><span class="who">A season</span>
+          <p>Two chambers under the bathroom floor, emptied from outside.</p></section>
+      </div>
+      <div class="together"><h3>Safety</h3>
+        <p>Wash hands every time. Keep heaps at least 30 m from wells and streams, and above the water table. Use finished compost on trees, not on vegetables eaten raw, unless you are sure it got hot. People on long courses of medicine may pass it on; leave that compost longer. Rules vary: some places welcome compost toilets, others need approval or still require a sewer connection.</p></div>
+      </div>
+    </section>
+    <section class="panel" id="body" role="tabpanel" hidden>
+      <h2 class="part" id="body-big">Body care</h2>
+      <p class="part-lede">Bars, cups, twigs and steel: things that last, in place of things that are thrown away.</p>
+      <div class="scroll"><table><thead><tr><th>Instead of</th><th>Try</th><th>Notes</th></tr></thead><tbody>
+        <tr><td>Liquid soap and shower gel</td><td>A bar of soap</td><td>No bottle, no pump, and lasts much longer per wash</td></tr>
+        <tr><td>Shampoo</td><td>Shampoo bars, or soap nut and shikakai</td><td>Shikakai and reetha have washed hair in India for centuries</td></tr>
+        <tr><td>Plastic toothbrush</td><td>Bamboo brush, or a neem or miswak twig</td><td>The World Health Organization has recognised miswak for cleaning teeth</td></tr>
+        <tr><td>Disposable razors</td><td>A safety razor</td><td>One handle for life. Blades cost cents and are pure steel</td></tr>
+        <tr><td>Pads and tampons</td><td>A menstrual cup or cloth pads</td><td>A cup lasts up to ten years. A 2019 review in The Lancet Public Health found cups as safe and leak-proof as pads and tampons</td></tr>
+        <tr><td>Cotton pads and wipes</td><td>Washable cotton rounds or a flannel</td><td>Wash with the towels</td></tr>
+        <tr><td>Deodorant spray</td><td>Washing, and baking soda or alum</td><td>Test baking soda on a small patch first, it irritates some skin</td></tr>
+      </tbody></table></div>
+    </section>
   </section>
 
   <!-- opened by Sources and Readings at either end of the line -->
@@ -376,6 +433,17 @@
     <li><a href="https://en.wikipedia.org/wiki/Shikakai" target="_blank" rel="noopener">Shikakai</a>
       <span>A traditional hair wash.</span></li>
     </ul>
+    <h3 class="sub">Compost Toilets</h3>
+    <ul class="refs">
+    <li><a href="https://humanurehandbook.com/" target="_blank" rel="noopener">The Humanure Handbook</a>
+      <span>Joseph Jenkins.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Composting_toilet" target="_blank" rel="noopener">Composting toilet</a>
+      <span>Kinds and how they work.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Urine-diverting_dry_toilet" target="_blank" rel="noopener">Urine-diverting dry toilet</a>
+      <span>Design and use.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Arborloo" target="_blank" rel="noopener">Arborloo</a>
+      <span>The toilet that becomes a tree.</span></li>
+    </ul>
   </section>
   <section class="fw-extra" id="further-reading" hidden>
     <h2 class="part">Readings</h2>
@@ -386,6 +454,8 @@
         <span>James Hamblin, 2020. A doctor on how much washing we really need.</span></li>
       <li><a href="https://openlibrary.org/search?q=toilet+papers+van+der+ryn" target="_blank" rel="noopener"><em>The Toilet Papers</em></a>
         <span>Sim Van der Ryn, 1978. Rethinking the bathroom from the ground up.</span></li>
+      <li><a href="https://openlibrary.org/works/OL12078342W" target="_blank" rel="noopener"><em>The Humanure Handbook</em></a>
+        <span>Joseph Jenkins, 1994. Composting toilets, and the science behind them.</span></li>
     </ul>
   </section>
 </main>
