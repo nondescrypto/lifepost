@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maintenance</title>
+<link rel="stylesheet" href="../infra/subpage.css?v=6">
+<script src="../infra/nav.js?v=81" defer></script>
+<link rel="stylesheet" href="../self-work/body/body.css">
+<link rel="stylesheet" href="../self-work/body/fw.css?v=10">
+<style>
+  .jump{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;margin:0;padding:0}
+  .jump a{text-decoration:none;border-bottom:1px solid var(--hair)}.jump a:hover{border-color:var(--accent)}
+  @media (max-width:700px){.tabs{position:static}.tabs button{padding:9px 12px;letter-spacing:.12em}}   /* too many rows to keep on screen */
+  .cards + .cards,.cards + .flow,.together + .cards,.scroll + .flow,.together + .together{margin-top:20px}
+  .calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px;border:1px solid var(--accent);padding:22px;align-items:end}
+  .calc label{font-size:.8rem;opacity:.9}
+  .calc input{display:block;box-sizing:border-box;width:100%;margin-top:6px;font:inherit;font-size:1rem;color:var(--paper);background:var(--black);border:1px solid var(--hair);padding:10px 12px}
+  .calc output{grid-column:1/-1;text-align:center;font-family:var(--serif);font-size:1.1rem}
+  .calc output b{display:block;font-weight:500;font-size:1.9rem;color:var(--accent)}
+  .cell{margin:0 0 24px;border:1px solid var(--hair);background:var(--panel);padding:20px}
+  .cell svg{display:block;width:100%;max-width:640px;margin:0 auto;font-family:var(--sans);font-size:13px}
+  .cell text{fill:var(--paper)}.cell .dim{opacity:.6;font-size:11px}
+  .cell path{fill:none;stroke-width:2}.cell marker path{stroke:none}
+  .cell .e{fill:#8fb8e0}.cell .sign{fill:#0a0a0b;font-weight:700}
+  @media (max-width:600px){.cell{padding:14px 8px}.cell svg{font-size:20px}.cell .dim{font-size:17px}}
+  .cell figcaption{text-align:center;font-size:.85rem;opacity:.7;margin-top:10px}
+  .cards + .together,.scroll + .together,.flow + .cards{margin-top:24px}
+</style>
+</head>
+<body class="ground">
+<nav class="wrap crumbs" aria-label="Breadcrumb"><a href="../index.html" class="crumb-home" aria-label="Home"><svg class="sun-mark" viewBox="0 0 20 20" width="1em" height="1em" aria-hidden="true" style="width:2.2em;height:2.2em;vertical-align:-.75em;overflow:visible"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="10" cy="10" r="2.6" fill="currentColor"/></svg></a> <span>/</span> <a href="index.html">Ground Work</a> <span>/</span> <a href="shelter.html">Shelter</a> <span>/</span> <span style="margin:0;opacity:.9">Maintenance</span></nav>
+<header class="wrap page-head">
+  <h1>Maintenance</h1>
+  <p class="lede">Keeping a home and a body clean with simple things that work, cost little and leave little behind.</p>
+</header>
+<main class="wrap">
+  <div class="fw-tabs fw-line fw-below" aria-label="Maintenance">
+    <button type="button" class="fw-side" data-extra="sources" aria-pressed="false">Sources</button>
+    <div class="fw-mid" role="tablist" aria-label="Maintenance">
+      <button type="button" role="tab" data-fw="basics" aria-controls="basics">Science</button>
+      <button type="button" role="tab" data-fw="cleaning" aria-controls="cleaning">Cleaning</button>
+      <button type="button" role="tab" data-fw="table" aria-controls="table">Kitchen and Table</button>
+      <button type="button" role="tab" data-fw="bathroom" aria-controls="bathroom">Bathroom and Body</button>
+    </div>
+    <button type="button" class="fw-side" data-extra="further-reading" aria-pressed="false">Readings</button>
+  </div>
+
+  <section class="fw" id="basics" role="tabpanel">
+    <h2 class="part" id="basics-big">How clean works</h2>
+    <p class="part-lede">Most dirt is one of three things: grease, minerals or germs. Each has a simple answer, and most of them are already in the kitchen.</p>
+    <div class="subtabs" role="tablist" aria-label="Sections"><button type="button" role="tab" data-sub="basics-kinds" aria-controls="basics-kinds">Three kinds of dirt</button><button type="button" role="tab" data-sub="basics-ph" aria-controls="basics-ph">Acid and alkali</button><button type="button" role="tab" data-sub="basics-soap" aria-controls="basics-soap">How soap works</button><button type="button" role="tab" data-sub="basics-mix" aria-controls="basics-mix">Never mix</button></div>
+    <div class="subpanel" id="basics-kinds" role="tabpanel">
+    <h2 class="part">Three kinds of dirt</h2>
+    <p class="part-lede">Match the cleaner to the dirt, and add a little scrubbing. Rubbing does more of the work than most products.</p>
+    <div class="cards">
+      <section class="section"><h3>Grease</h3><span class="who">Oils, fats, skin, food</span>
+        <p>Does not mix with water. Soap or an alkali, like ash or washing soda, breaks it up so water can carry it off.</p></section>
+      <section class="section"><h3>Minerals</h3><span class="who">Scale, rust, soap scum</span>
+        <p>Chalky deposits from hard water. An acid, like lemon or vinegar, dissolves them.</p></section>
+      <section class="section"><h3>Germs</h3><span class="who">Bacteria, viruses, moulds</span>
+        <p>Most are washed away with the dirt. The rest are killed by heat, drying, sunlight, alcohol or peroxide, given enough time.</p></section>
+    </div>
+    <div class="together"><h3>Clean, then disinfect, and only where it matters</h3>
+      <p>Cleaning removes dirt and most germs. Disinfecting kills what is left, and only works on a surface already clean. Most of a home needs only cleaning. Save disinfecting for chopping boards after raw meat, the toilet, and times when someone is ill.</p></div>
+    </div>
+    <div class="subpanel" id="basics-ph" role="tabpanel">
+    <h2 class="part">Acid and alkali</h2>
+    <p class="part-lede">The pH scale runs from 0, strong acid, to 14, strong alkali. Pure water sits at 7. Each step is ten times stronger than the last.</p>
+    <figure class="cell">
+      <svg viewBox="8 8 624 192" role="img" aria-label="The pH scale from 0 to 14. Lemon juice is about 2 and vinegar about 2.5, both acid. Pure water is 7. Baking soda is about 8, washing soda about 11, and lye from wood ash about 12 to 13, all alkaline.">
+        <defs><linearGradient id="ph-g" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#e0a37f"/><stop offset=".5" stop-color="#b9b4a8"/><stop offset="1" stop-color="#8fb8e0"/></linearGradient></defs>
+        <rect x="40" y="80" width="560" height="24" style="fill:url(#ph-g)"/>
+        <text x="40" y="122" text-anchor="middle" class="dim">0</text><text x="600" y="122" text-anchor="middle" class="dim">14</text>
+        <path d="M128 70V80M372 70V80M530 70V80M140 104V116M320 104V116M496 104V116" style="stroke:var(--paper)"/>
+        <text x="128" y="48" text-anchor="middle">lemon</text><text x="128" y="64" text-anchor="middle" class="dim">pH 2</text>
+        <text x="372" y="48" text-anchor="middle">baking soda</text><text x="372" y="64" text-anchor="middle" class="dim">pH 8</text>
+        <text x="530" y="48" text-anchor="middle">ash lye</text><text x="530" y="64" text-anchor="middle" class="dim">pH 12&ndash;13</text>
+        <text x="140" y="134" text-anchor="middle">vinegar</text><text x="140" y="150" text-anchor="middle" class="dim">pH 2.5</text>
+        <text x="320" y="134" text-anchor="middle">pure water</text><text x="320" y="150" text-anchor="middle" class="dim">pH 7</text>
+        <text x="496" y="134" text-anchor="middle">washing soda</text><text x="496" y="150" text-anchor="middle" class="dim">pH 11</text>
+        <text x="40" y="184" text-anchor="start">acid: dissolves scale and rust</text><text x="600" y="184" text-anchor="end">alkali: cuts grease, makes soap</text>
+      </svg>
+      <figcaption>Strong ends of either side burn skin. Gloves for anything past washing soda.</figcaption>
+    </figure>
+    <div class="together"><h3>Why they cancel</h3>
+      <p>Mixing an acid and an alkali, like vinegar and baking soda, makes them neutralise each other. The fizz is carbon dioxide, and what is left is mostly salty water. Use them one after the other, not together.</p></div>
+    </div>
+    <div class="subpanel" id="basics-soap" role="tabpanel">
+    <h2 class="part">How soap works</h2>
+    <p class="part-lede">A soap molecule has two ends. One loves water, the other loves grease. That is the whole trick.</p>
+    <figure class="cell">
+      <svg viewBox="8 8 624 240" role="img" aria-label="A soap molecule has a water-loving head and a grease-loving tail. Many of them surround a drop of grease, tails in, heads out, so the water can carry it away.">
+        <defs><marker id="sp-m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:#b9b4a8"/></marker></defs>
+        <circle cx="70" cy="124" r="12" class="e"/><path d="M82 124l12-8l12 8l12-8l12 8l12-8l12 8l12-8l12 8" style="stroke:#e8e6df"/>
+        <text x="70" y="94" text-anchor="middle">head</text><text x="70" y="160" text-anchor="middle" class="dim">loves water</text>
+        <text x="142" y="94" text-anchor="middle">tail</text><text x="142" y="160" text-anchor="middle" class="dim">loves grease</text>
+        <path d="M250 124H362" style="stroke:#b9b4a8;marker-end:url(#sp-m)"/>
+        <circle cx="470" cy="124" r="40" style="fill:#d1a24e;opacity:.85"/>
+        <path d="M538 124L504 124" style="stroke:#e8e6df"/><circle cx="548" cy="124" r="9" class="e"/><path d="M529 158L499 141" style="stroke:#e8e6df"/><circle cx="538" cy="163" r="9" class="e"/><path d="M504 183L487 153" style="stroke:#e8e6df"/><circle cx="509" cy="192" r="9" class="e"/><path d="M470 192L470 158" style="stroke:#e8e6df"/><circle cx="470" cy="202" r="9" class="e"/><path d="M436 183L453 153" style="stroke:#e8e6df"/><circle cx="431" cy="192" r="9" class="e"/><path d="M411 158L441 141" style="stroke:#e8e6df"/><circle cx="402" cy="163" r="9" class="e"/><path d="M402 124L436 124" style="stroke:#e8e6df"/><circle cx="392" cy="124" r="9" class="e"/><path d="M411 90L441 107" style="stroke:#e8e6df"/><circle cx="402" cy="85" r="9" class="e"/><path d="M436 65L453 95" style="stroke:#e8e6df"/><circle cx="431" cy="56" r="9" class="e"/><path d="M470 56L470 90" style="stroke:#e8e6df"/><circle cx="470" cy="46" r="9" class="e"/><path d="M504 65L487 95" style="stroke:#e8e6df"/><circle cx="509" cy="56" r="9" class="e"/><path d="M529 90L499 107" style="stroke:#e8e6df"/><circle cx="538" cy="85" r="9" class="e"/>
+        <text x="470" y="129" text-anchor="middle" class="sign">grease</text>
+        <text x="470" y="234" text-anchor="middle" class="dim">a micelle: tails in, heads out</text>
+      </svg>
+      <figcaption>The tails bury themselves in the grease, the heads face the water, and the rinse carries the whole bundle away. The same happens to the fatty skin of many viruses, which is why soap and water work so well on hands.</figcaption>
+    </figure>
+    <div class="together"><h3>Soap from ash</h3>
+      <p>Soap is fat boiled with a strong alkali. For most of history that alkali came from wood ash soaked in water. See <a href="#ash">Ash</a>.</p></div>
+    </div>
+    <div class="subpanel" id="basics-mix" role="tabpanel">
+    <h2 class="part">Never mix</h2>
+    <p class="part-lede">Simple cleaners are safe on their own. A few pairs are not.</p>
+    <div class="scroll"><table><thead><tr><th>Never mix</th><th>What it makes</th></tr></thead><tbody>
+      <tr><td>Bleach and vinegar, or any acid</td><td>Chlorine gas</td></tr>
+      <tr><td>Bleach and ammonia</td><td>Chloramine gas</td></tr>
+      <tr><td>Bleach and alcohol</td><td>Chloroform and other harmful compounds</td></tr>
+      <tr><td>Hydrogen peroxide and vinegar, in one bottle</td><td>Peracetic acid, which burns skin, eyes and lungs</td></tr>
+    </tbody></table></div>
+    <div class="together"><h3>Surfaces to spare</h3>
+      <p>Keep acids off marble, limestone, grout you care about, and waxed or oiled wood: they etch and dull. Keep strong alkalis off aluminium and wool.</p></div>
+    </div>
+  </section>
+
+  <section class="fw" id="cleaning" role="tabpanel" hidden>
+    <div class="tabs" role="tablist" aria-label="Cleaning">
+      <button type="button" role="tab" data-view="swaps" aria-controls="swaps">The Swaps</button>
+      <button type="button" role="tab" data-view="ash" aria-controls="ash">Ash</button>
+      <button type="button" role="tab" data-view="acids" aria-controls="acids">Lemon and Vinegar</button>
+      <button type="button" role="tab" data-view="sodas" aria-controls="sodas">Sodas</button>
+      <button type="button" role="tab" data-view="sun" aria-controls="sun">Sun, Heat and Air</button>
+      <button type="button" role="tab" data-view="laundry" aria-controls="laundry">Laundry</button>
+    </div>
+    <section class="panel" id="swaps" role="tabpanel">
+      <h2 class="part" id="swaps-big">The swaps</h2>
+      <p class="part-lede">A handful of cheap, simple things replaces most of the cleaning aisle. How well each works, honestly.</p>
+      <div class="scroll"><table><thead><tr><th>Instead of</th><th>Try</th><th>How well</th></tr></thead><tbody>
+        <tr><td>Dish soap</td><td>Bar soap, or wood ash on a scrubber</td><td>Good on grease. Rinse ash well</td></tr>
+        <tr><td>Limescale remover</td><td>Vinegar or lemon, left to sit</td><td>Very good</td></tr>
+        <tr><td>Glass cleaner</td><td>One part vinegar to one of water, and newspaper or a cloth</td><td>Very good</td></tr>
+        <tr><td>Scouring cream</td><td>Baking soda paste</td><td>Good, and gentle</td></tr>
+        <tr><td>Oven cleaner</td><td>Washing soda paste, left overnight</td><td>Good, with patience</td></tr>
+        <tr><td>Air freshener</td><td>An open window, baking soda in a dish</td><td>Very good. Fresh air beats scent</td></tr>
+        <tr><td>Disinfectant spray</td><td>3% hydrogen peroxide, or 70% alcohol</td><td>Very good. Registered disinfectants in many countries</td></tr>
+        <tr><td>Bleach for whites</td><td>Sunlight on the line</td><td>Good, and free</td></tr>
+        <tr><td>Paper towels</td><td>Cut-up old cotton, washed with the laundry</td><td>Very good</td></tr>
+        <tr><td>Plastic sponges</td><td>Grown loofah, coconut coir, cotton cloth</td><td>Good, and compostable</td></tr>
+      </tbody></table></div>
+      <div class="together"><h3>What it saves</h3>
+        <p>A bottle of vinegar, a box of baking soda, a bag of washing soda and a bar of soap cost a few dollars and last months. The cleaning aisle holds dozens of products that are mostly water, scent and packaging around the same few chemicals.</p></div>
+    </section>
+    <section class="panel" id="ash" role="tabpanel" hidden>
+      <h2 class="part" id="ash-big">Ash</h2>
+      <p class="part-lede">Wood ash is alkaline. Wet, it turns grease into a kind of soap on the spot. People have cleaned pots, clothes and hands with it for thousands of years.</p>
+      <div class="flow"><div class="node"><b>Ash</b>From clean hardwood, sifted fine</div><i></i><div class="node"><b>Soak</b>In rainwater for days, then drip it through straw or cloth</div><i></i><div class="node"><b>Lye water</b>Strong enough to float an egg</div><i></i><div class="node"><b>Boil with fat</b>Tallow, lard or oil, for hours</div><i></i><div class="node"><b>Soft soap</b>Brown and jelly-like. Add salt for a harder bar</div></div>
+      <div class="cards">
+        <section class="section"><h3>Pots and pans</h3><span class="who">Today</span>
+          <p>A pinch of ash on a damp scrubber cuts grease and polishes. Common in rural India and much of Africa.</p></section>
+        <section class="section"><h3>Hands</h3><span class="who">When there is no soap</span>
+          <p>WHO and UNICEF have suggested ash where soap is scarce. A 2020 Cochrane review found too little evidence to say how it compares with soap, so use soap when you can.</p></section>
+        <section class="section"><h3>Laundry</h3><span class="who">Bucking</span>
+          <p>Linen was once washed by pouring ash lye through it, a process called bucking. Strong, and hard on wool and silk.</p></section>
+      </div>
+      <div class="together"><h3>Safety</h3>
+        <p>Lye burns skin and blinds. Wear gloves and eye protection, keep children away, and add lye to water, never water to lye. Never use ash from painted, treated or plastic-laden wood, or from charcoal briquettes.</p></div>
+    </section>
+    <section class="panel" id="acids" role="tabpanel" hidden>
+      <h2 class="part" id="acids-big">Lemon and vinegar</h2>
+      <p class="part-lede">Two kitchen acids that dissolve scale, cut soap scum, shine glass and take away smells. Vinegar also kills many germs.</p>
+      <div class="cards">
+        <section class="section"><h3>Lemon</h3><span class="who">Citric acid, pH about 2</span>
+          <p>Half a lemon rubbed on a tap or a chopping board, then rinsed. Lemon water simmered in a microwave loosens the crust. Peels steeped in vinegar for two weeks make a scented cleaner.</p></section>
+        <section class="section"><h3>Vinegar</h3><span class="who">Acetic acid, about 5%</span>
+          <p>Neat on limescale, half and half with water on glass, a cupful in the rinse of a kettle. Its smell fades once dry.</p></section>
+        <section class="section"><h3>As a disinfectant</h3><span class="who">Good, not hospital-grade</span>
+          <p>A 2020 lab study found ordinary 5% vinegar cut several bacteria sharply, and killed a test virus in a minute, but some tests needed 10% to pass. It is not a registered disinfectant. Use it for everyday surfaces, and peroxide or alcohol where it matters.</p></section>
+      </div>
+    </section>
+    <section class="panel" id="sodas" role="tabpanel" hidden>
+      <h2 class="part" id="sodas-big">Sodas</h2>
+      <p class="part-lede">Two cheap alkalis, one gentle and one strong.</p>
+      <div class="cards">
+        <section class="section"><h3>Baking soda</h3><span class="who">Sodium bicarbonate, pH 8</span>
+          <p>A soft scouring powder for sinks, pans and stains, and it soaks up sour smells in the fridge, shoes and bins. Safe enough to eat.</p></section>
+        <section class="section"><h3>Washing soda</h3><span class="who">Sodium carbonate, pH 11</span>
+          <p>Much stronger. Softens hard water in the wash, strips grease from ovens and drains. Wear gloves. Heating baking soda in an oven at about 200&deg;C for an hour turns it into washing soda.</p></section>
+        <section class="section"><h3>Soap nuts</h3><span class="who">Reetha, Sapindus</span>
+          <p>Dried fruit shells full of saponins, natural soaps. A few in a cloth bag wash a load of laundry, and they grow on trees across India and Nepal.</p></section>
+      </div>
+    </section>
+    <section class="panel" id="sun" role="tabpanel" hidden>
+      <h2 class="part" id="sun-big">Sun, heat and air</h2>
+      <p class="part-lede">The oldest disinfectants, and still free.</p>
+      <div class="cards">
+        <section class="section"><h3>Sunlight</h3><span class="who">Ultraviolet and drying</span>
+          <p>Ultraviolet light and drying kill many germs, and bleach stains from whites. Bottles of water left in full sun for six hours are a method the World Health Organization recognises for making water safer.</p></section>
+        <section class="section"><h3>Heat</h3><span class="who">Boiling, hot washes</span>
+          <p>Boiling water kills nearly everything. A 60&deg;C wash is enough for towels and cloths. Pour a kettle down a drain once a week.</p></section>
+        <section class="section"><h3>Fresh air</h3><span class="who">Open windows</span>
+          <p>Moving air dries damp, which stops mould, and clears smells and indoor pollution that scented sprays only cover.</p></section>
+      </div>
+    </section>
+    <section class="panel" id="laundry" role="tabpanel" hidden>
+      <h2 class="part" id="laundry-big">Laundry</h2>
+      <p class="part-lede">Most of laundry&rsquo;s cost and energy is in heat and drying, not soap.</p>
+      <div class="cards four">
+        <section class="section"><h3>Wash cool</h3><span class="who">30&deg;C</span>
+          <p>Most of a washing machine&rsquo;s energy goes into heating water. Modern soaps work cold.</p></section>
+        <section class="section"><h3>Use less</h3><span class="who">Half the dose</span>
+          <p>Most people use far more detergent than needed. A little washing soda softens hard water so less soap does more.</p></section>
+        <section class="section"><h3>Dry on a line</h3><span class="who">Sun and wind</span>
+          <p>A tumble dryer can use more energy than the wash itself. A line costs nothing and the sun freshens.</p></section>
+        <section class="section"><h3>Wash less</h3><span class="who">Air it first</span>
+          <p>Jeans, jumpers and coats often need airing, not washing. Clothes last longer too.</p></section>
+      </div>
+    </section>
+  </section>
+
+  <section class="fw" id="table" role="tabpanel" hidden>
+    <h2 class="part" id="table-big">Kitchen and table</h2>
+    <p class="part-lede">Much of the washing, buying and throwing away in a kitchen comes from things we eat off and eat with. Much of the world gets by with less.</p>
+    <div class="subtabs" role="tablist" aria-label="Sections"><button type="button" role="tab" data-sub="table-leaves" aria-controls="table-leaves">Leaf plates</button><button type="button" role="tab" data-sub="table-hands" aria-controls="table-hands">Eating with hands</button><button type="button" role="tab" data-sub="table-kitchen" aria-controls="table-kitchen">In the kitchen</button></div>
+    <div class="subpanel" id="table-leaves" role="tabpanel">
+    <h2 class="part">Leaf plates</h2>
+    <p class="part-lede">A plate that grows on a tree, needs no washing, and turns back into soil in weeks.</p>
+    <div class="cards">
+      <section class="section"><h3>Banana leaf</h3><span class="who">South India, Southeast Asia</span>
+        <p>Large, waxy and waterproof, it holds hot rice and curry. Warmed by the food, it is said to add a little flavour. Fold it towards you to say the meal was good.</p></section>
+      <section class="section"><h3>Sal and siali leaves</h3><span class="who">Pattal and dona, India</span>
+        <p>Small leaves stitched together with twigs into plates and bowls. Made by forest communities, and sold for weddings and festivals in their millions.</p></section>
+      <section class="section"><h3>Areca palm</h3><span class="who">Fallen sheaths</span>
+        <p>The sheaths the palm drops are soaked and pressed under heat into firm plates, with no glue. Sturdy enough to wash and reuse a few times.</p></section>
+    </div>
+    <div class="together"><h3>Why it matters</h3>
+      <p>A leaf plate needs no water, soap or dishwasher, and when it is done it feeds the compost heap or a cow. A plastic or coated paper plate lasts one meal and then centuries. Where banana or sal leaves do not grow, large leaves of fig, grape, lotus or teak have served the same purpose.</p></div>
+    </div>
+    <div class="subpanel" id="table-hands" role="tabpanel">
+    <h2 class="part">Eating with hands</h2>
+    <p class="part-lede">Across India, much of Africa, the Middle East and Southeast Asia, people eat with their hands every day. Done well, it is clean, mindful and a pleasure.</p>
+    <div class="cards four">
+      <section class="section"><h3>Nothing to wash</h3><span class="who">Or buy</span>
+        <p>No forks, knives or spoons to buy, wash, dry or put away.</p></section>
+      <section class="section"><h3>You feel the food</h3><span class="who">Heat and texture</span>
+        <p>Fingers know when food is too hot before the mouth does, and mix rice and sauce just right.</p></section>
+      <section class="section"><h3>Slower</h3><span class="who">More attention</span>
+        <p>It is hard to eat quickly or absent-mindedly with your hands. The meal gets your attention.</p></section>
+      <section class="section"><h3>Shared</h3><span class="who">A common plate</span>
+        <p>Ethiopian injera, eaten from one tray, makes a meal something done together.</p></section>
+    </div>
+    <div class="together"><h3>The manners</h3>
+      <p>Wash hands with soap before and after. In many places only the right hand touches food. In South India the whole hand is used for rice. In the north, only the fingertips. Bread, injera and flatbreads become the spoon.</p></div>
+    </div>
+    <div class="subpanel" id="table-kitchen" role="tabpanel">
+    <h2 class="part">In the kitchen</h2>
+    <div class="scroll"><table><thead><tr><th>Instead of</th><th>Try</th><th>Why</th></tr></thead><tbody>
+      <tr><td>Non-stick pans</td><td>Cast iron or carbon steel</td><td>Last generations, and season themselves with use</td></tr>
+      <tr><td>Cling film</td><td>Beeswax cloth, a plate over a bowl, jars</td><td>Reusable for a year or more</td></tr>
+      <tr><td>Plastic sponges</td><td>Loofah grown in the garden, coconut coir</td><td>Compost when worn out</td></tr>
+      <tr><td>Paper napkins</td><td>Cloth napkins</td><td>Wash with the laundry</td></tr>
+      <tr><td>Bottled water</td><td>An unglazed clay pot</td><td>Water seeping through and evaporating keeps it cool, with no power</td></tr>
+      <tr><td>Fridge for everything</td><td>A cool cupboard, a root cellar, a clay pot cooler</td><td>Many vegetables keep better out of the fridge</td></tr>
+    </tbody></table></div>
+    </div>
+  </section>
+
+  <section class="fw" id="bathroom" role="tabpanel" hidden>
+    <h2 class="part" id="bathroom-big">Bathroom and body</h2>
+    <p class="part-lede">The bathroom is where most throwaway products live. Most have an old, cheap answer that works as well or better.</p>
+    <div class="subtabs" role="tablist" aria-label="Sections"><button type="button" role="tab" data-sub="bidet" aria-controls="bidet">Bidets</button><button type="button" role="tab" data-sub="bidet-cost" aria-controls="bidet-cost">What it saves</button><button type="button" role="tab" data-sub="body" aria-controls="body">Body care</button></div>
+    <div class="subpanel" id="bidet" role="tabpanel">
+    <h2 class="part">Bidets</h2>
+    <p class="part-lede">Washing with water is cleaner than wiping with paper, gentler on skin, and ends the need to keep buying toilet paper. Most of the world already does it.</p>
+    <div class="cards four">
+      <section class="section"><h3>Jug or lota</h3><span class="who">Free</span>
+        <p>A small jug of water and the left hand. The oldest way, across South Asia, the Middle East and beyond.</p></section>
+      <section class="section"><h3>Handheld sprayer</h3><span class="who">About $20&ndash;40</span>
+        <p>A small hose by the toilet, fed from the cistern pipe. Common across Southeast Asia and the Middle East.</p></section>
+      <section class="section"><h3>Seat attachment</h3><span class="who">About $30&ndash;80</span>
+        <p>Fits under an ordinary seat in twenty minutes with no plumber. A lever sends a jet of water.</p></section>
+      <section class="section"><h3>Electric seat</h3><span class="who">Hundreds</span>
+        <p>Warm water and drying, as in Japan. Comfortable, but needs power and costs more.</p></section>
+    </div>
+    <div class="cards">
+      <section class="section"><h3>Cleaner</h3><span class="who">Water, not smearing</span>
+        <p>Water washes. Paper mostly spreads. You would not clean anything else in the house with dry paper.</p></section>
+      <section class="section"><h3>Quicker</h3><span class="who">Less to deal with</span>
+        <p>A rinse and a pat dry, no running out of rolls, no shopping trips for them, no blocked pipes.</p></section>
+      <section class="section"><h3>Lighter on the world</h3><span class="who">Trees and water</span>
+        <p>Americans alone use about 36 billion rolls a year, by one estimate some 15 million trees. A bidet uses about half a litre per wash, far less than it takes to make a roll.</p></section>
+    </div>
+    <div class="together"><h3>Drying</h3>
+      <p>Pat dry with a small cotton cloth, one per person, washed hot with the towels, or a single square of paper. Keep the water pressure moderate: strong jets used too often can irritate.</p></div>
+    </div>
+    <div class="subpanel" id="bidet-cost" role="tabpanel">
+    <h2 class="part">What it saves</h2>
+    <p class="part-lede">Put in your own household&rsquo;s numbers.</p>
+    <form class="calc" id="bd-calc" onsubmit="return false">
+      <label>Rolls used a week<input type="number" id="bd-rolls" value="4" min="0" max="100" step="0.5"></label>
+      <label>Price of a roll<input type="number" id="bd-price" value="0.75" min="0" max="20" step="0.05"></label>
+      <label>Cost of the bidet<input type="number" id="bd-cost" value="40" min="0" max="5000" step="1"></label>
+      <label>Paper still used, %<input type="number" id="bd-left" value="10" min="0" max="100" step="5"></label>
+      <output for="bd-rolls bd-price bd-cost bd-left" id="bd-out" aria-live="polite"></output>
+    </form>
+    <p class="part-lede" style="margin-top:20px">Any currency works. A family of four in the US uses roughly two to three rolls a person each month.</p>
+    </div>
+    <div class="subpanel" id="body" role="tabpanel">
+    <h2 class="part">Body care</h2>
+    <div class="scroll"><table><thead><tr><th>Instead of</th><th>Try</th><th>Notes</th></tr></thead><tbody>
+      <tr><td>Liquid soap and shower gel</td><td>A bar of soap</td><td>No bottle, no pump, and lasts much longer per wash</td></tr>
+      <tr><td>Shampoo</td><td>Shampoo bars, or soap nut and shikakai</td><td>Shikakai and reetha have washed hair in India for centuries</td></tr>
+      <tr><td>Plastic toothbrush</td><td>Bamboo brush, or a neem or miswak twig</td><td>The World Health Organization has recognised miswak for cleaning teeth</td></tr>
+      <tr><td>Disposable razors</td><td>A safety razor</td><td>One handle for life. Blades cost cents and are pure steel</td></tr>
+      <tr><td>Pads and tampons</td><td>A menstrual cup or cloth pads</td><td>A cup lasts up to ten years. A 2019 review in The Lancet Public Health found cups as safe and leak-proof as pads and tampons</td></tr>
+      <tr><td>Cotton pads and wipes</td><td>Washable cotton rounds or a flannel</td><td>Wash with the towels</td></tr>
+      <tr><td>Deodorant spray</td><td>Washing, and baking soda or alum</td><td>Test baking soda on a small patch first, it irritates some skin</td></tr>
+    </tbody></table></div>
+    </div>
+  </section>
+
+  <!-- opened by Sources and Readings at either end of the line -->
+  <section class="fw-extra" id="sources" hidden>
+    <h2 class="part">Sources</h2>
+    <h3 class="sub">Science</h3>
+    <ul class="refs">
+    <li><a href="https://en.wikipedia.org/wiki/PH" target="_blank" rel="noopener">pH</a>
+      <span>The scale, and values for common substances.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Soap" target="_blank" rel="noopener">Soap</a>
+      <span>How it is made and how it works.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Micelle" target="_blank" rel="noopener">Micelle</a>
+      <span>How soap surrounds grease.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Disinfectant" target="_blank" rel="noopener">Disinfectant</a>
+      <span>Cleaning versus disinfecting, and the common kinds.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Bleach#Hazards" target="_blank" rel="noopener">Bleach hazards</a>
+      <span>What not to mix it with.</span></li>
+    </ul>
+    <h3 class="sub">Cleaning</h3>
+    <ul class="refs">
+    <li><a href="https://en.wikipedia.org/wiki/Potash" target="_blank" rel="noopener">Potash</a>
+      <span>Lye from wood ash, and its history.</span></li>
+    <li><a href="https://doi.org/10.1002/14651858.CD013597" target="_blank" rel="noopener">Hand cleaning with ash for reducing the spread of viral and bacterial infections</a>
+      <span>Paludan-M&uuml;ller and others, Cochrane, 2020.</span></li>
+    <li><a href="https://doi.org/10.1186/s12866-020-01948-8" target="_blank" rel="noopener">Did granny know best? Evaluating the antibacterial, antifungal and antiviral efficacy of acetic acid for home care procedures</a>
+      <span>Zinn and Bockm&uuml;hl, BMC Microbiology, 2020.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Sodium_carbonate" target="_blank" rel="noopener">Sodium carbonate</a>
+      <span>Washing soda, and making it from baking soda.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Sapindus" target="_blank" rel="noopener">Sapindus</a>
+      <span>Soap nuts.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Solar_water_disinfection" target="_blank" rel="noopener">Solar water disinfection</a>
+      <span>Sunlight in clear bottles.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Hydrogen_peroxide" target="_blank" rel="noopener">Hydrogen peroxide</a>
+      <span>As a disinfectant.</span></li>
+    </ul>
+    <h3 class="sub">Kitchen and Table</h3>
+    <ul class="refs">
+    <li><a href="https://en.wikipedia.org/wiki/Pattal" target="_blank" rel="noopener">Pattal</a>
+      <span>Leaf plates of India.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Banana_leaf" target="_blank" rel="noopener">Banana leaf</a>
+      <span>As plate and wrapper.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Etiquette_in_India" target="_blank" rel="noopener">Etiquette in India</a>
+      <span>Including eating with the hand.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Injera" target="_blank" rel="noopener">Injera</a>
+      <span>The Ethiopian bread that is also the spoon.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Pot-in-pot_refrigerator" target="_blank" rel="noopener">Pot-in-pot refrigerator</a>
+      <span>Cooling by evaporation.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Luffa" target="_blank" rel="noopener">Luffa</a>
+      <span>The sponge you can grow.</span></li>
+    </ul>
+    <h3 class="sub">Bathroom and Body</h3>
+    <ul class="refs">
+    <li><a href="https://www.scientificamerican.com/article/earth-talks-bidets/" target="_blank" rel="noopener">Wipe or wash? Do bidets save forest and water resources?</a>
+      <span>Scientific American.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Bidet" target="_blank" rel="noopener">Bidet</a>
+      <span>Kinds and history.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Miswak" target="_blank" rel="noopener">Miswak</a>
+      <span>The tooth-cleaning twig.</span></li>
+    <li><a href="https://doi.org/10.1016/S2468-2667(19)30111-2" target="_blank" rel="noopener">Menstrual cup use, leakage, acceptability, safety, and availability</a>
+      <span>van Eijk and others, The Lancet Public Health, 2019.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Shikakai" target="_blank" rel="noopener">Shikakai</a>
+      <span>A traditional hair wash.</span></li>
+    </ul>
+  </section>
+  <section class="fw-extra" id="further-reading" hidden>
+    <h2 class="part">Readings</h2>
+    <ul class="refs">
+      <li><a href="https://openlibrary.org/search?q=better+basics+for+the+home" target="_blank" rel="noopener"><em>Better Basics for the Home</em></a>
+        <span>Annie Berthold-Bond, 1999. Hundreds of simple recipes for cleaning and care.</span></li>
+      <li><a href="https://openlibrary.org/search?q=clean+james+hamblin" target="_blank" rel="noopener"><em>Clean: The New Science of Skin</em></a>
+        <span>James Hamblin, 2020. A doctor on how much washing we really need.</span></li>
+      <li><a href="https://openlibrary.org/search?q=toilet+papers+van+der+ryn" target="_blank" rel="noopener"><em>The Toilet Papers</em></a>
+        <span>Sim Van der Ryn, 1978. Rethinking the bathroom from the ground up.</span></li>
+    </ul>
+  </section>
+</main>
+<footer class="wrap"><a href="../index.html" aria-label="Back to home">&larr; <svg class="sun-mark" viewBox="0 0 20 20" width="1em" height="1em" aria-hidden="true" style="width:2.2em;height:2.2em;vertical-align:-.75em;overflow:visible"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="10" cy="10" r="2.6" fill="currentColor"/></svg></a></footer>
+<script src="../self-work/body/fw-tabs.js?v=5"></script>
+<script>
+/* Bidet: yearly paper spend before and after, and how soon it pays back */
+(() => {
+  const $ = id => document.getElementById(id), ids = ['bd-rolls', 'bd-price', 'bd-cost', 'bd-left'];
+  function run(){
+    const [r, p, c, l] = ids.map(id => parseFloat($(id).value));
+    if (![r, p, c, l].every(isFinite) || r < 0 || p < 0 || c < 0 || l < 0 || l > 100) { $('bd-out').textContent = 'Fill in all four numbers.'; return; }
+    const year = r * 52 * p, saved = year * (1 - l / 100), rolls = Math.round(r * 52 * (1 - l / 100));
+    if (saved <= 0) { $('bd-out').textContent = 'With these numbers there is nothing to save.'; return; }
+    const months = c / saved * 12;
+    $('bd-out').innerHTML = `<b>${saved.toFixed(0)} a year saved</b>${rolls} fewer rolls a year. ${c > 0 ? `It pays for itself in ${months < 1 ? 'under a month' : Math.ceil(months) + (Math.ceil(months) === 1 ? ' month' : ' months')}.` : ''}`;
+  }
+  ids.forEach(id => $(id).addEventListener('input', run));
+  run();
+})();
+</script>
+</body>
+</html>
