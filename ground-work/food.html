@@ -18,6 +18,17 @@
   .calc input{display:block;box-sizing:border-box;width:100%;margin-top:6px;font:inherit;font-size:1rem;color:var(--paper);background:var(--black);border:1px solid var(--hair);padding:10px 12px}
   .calc output{grid-column:1/-1;text-align:center;font-family:var(--serif);font-size:1.1rem}
   .calc output b{display:block;font-weight:500;font-size:1.9rem;color:var(--accent)}
+  .cell{margin:0 0 24px;border:1px solid var(--hair);background:var(--panel);padding:20px}
+  .cell svg{display:block;width:100%;max-width:640px;margin:0 auto;font-family:var(--sans);font-size:13px}
+  .cell text{fill:var(--paper)}.cell .dim{opacity:.6;font-size:11px}
+  .cell path{fill:none;stroke-width:2}.cell marker path{stroke:none}
+  .cell .n{fill:#33506b}.cell .p{fill:#4a3a2c}.cell .m{fill:#b9b4a8}.cell .e{fill:#8fb8e0}.cell .j{stroke:var(--paper);stroke-dasharray:5 5;opacity:.6}
+  .cell .sign{fill:#0a0a0b;font-weight:700}
+  @media (max-width:600px){.cell{padding:14px 8px}.cell svg{font-size:20px}.cell .dim{font-size:17px}}
+  .cell figcaption{text-align:center;font-size:.85rem;opacity:.7;margin-top:10px}
+  .quote{max-width:640px;margin:22px auto;padding:4px 0 4px 20px;border-left:2px solid var(--accent);font-family:var(--serif);font-size:1.12rem;line-height:1.6}
+  .quote cite{display:block;margin-top:8px;font-family:var(--sans);font-size:.8rem;font-style:normal;opacity:.7}
+  .cards + h3.sub,.cell + .cards,.together + h3.sub,.scroll + .cards,.scroll + h3.sub,.quote + .together,.cards + .quote,.scroll + .together,.cards + .together{margin-top:24px}
 </style>
 </head>
 <body class="ground">
@@ -30,98 +41,217 @@
   <div class="fw-tabs fw-line fw-below" aria-label="Food">
     <button type="button" class="fw-side" data-extra="sources" aria-pressed="false">Sources</button>
     <div class="fw-mid" role="tablist" aria-label="Food">
-      <button type="button" role="tab" data-fw="basics" aria-controls="basics">Basics</button>
+      <button type="button" role="tab" data-fw="basics" aria-controls="basics">Science</button>
+      <button type="button" role="tab" data-fw="foundations" aria-controls="foundations">Foundations</button>
       <button type="button" role="tab" data-fw="design" aria-controls="design">Design Principles</button>
-      <button type="button" role="tab" data-fw="concepts" aria-controls="concepts">Concepts</button>
     </div>
     <button type="button" class="fw-side" data-extra="further-reading" aria-pressed="false">Readings</button>
   </div>
 
   <section class="fw" id="basics" role="tabpanel">
-    <h2 class="part" id="basics-big">The big picture</h2>
-    <p class="part-lede">A field of one crop is simple to plant, spray and harvest by machine. It is also fragile, hungry for inputs, and empty of life. Nature never grows that way.</p>
-    <div class="subtabs" role="tablist" aria-label="Sections"><button type="button" role="tab" data-sub="basics-mono" aria-controls="basics-mono">Why not one crop</button><button type="button" role="tab" data-sub="basics-perma" aria-controls="basics-perma">Permaculture</button><button type="button" role="tab" data-sub="basics-honest" aria-controls="basics-honest">An honest look</button></div>
+    <h2 class="part" id="basics-big">How we grow food</h2>
+    <p class="part-lede">For ten thousand years, farming meant working with what a place gave. In the last hundred it became a kind of factory. It now grows more food than ever, at a cost to the soil, water and air it depends on.</p>
+    <div class="subtabs" role="tablist" aria-label="Sections"><button type="button" role="tab" data-sub="basics-old" aria-controls="basics-old">The old ways</button><button type="button" role="tab" data-sub="basics-mono" aria-controls="basics-mono">One crop</button><button type="button" role="tab" data-sub="basics-fert" aria-controls="basics-fert">Fertiliser</button><button type="button" role="tab" data-sub="basics-nature" aria-controls="basics-nature">Nature&rsquo;s way</button><button type="button" role="tab" data-sub="basics-honest" aria-controls="basics-honest">An honest look</button></div>
+    <div class="subpanel" id="basics-old" role="tabpanel">
+    <h2 class="part">The old ways</h2>
+    <p class="part-lede">Every farming system that lasted found a way to give back what the harvest took.</p>
+    <div class="cards">
+      <section class="section"><h3>Shifting fields</h3><span class="who">Forests everywhere</span>
+        <p>Clear a patch, grow for a few years, then let the forest return for decades to rebuild the soil. It works where people are few and the land is wide.</p></section>
+      <section class="section"><h3>Floods</h3><span class="who">The Nile, the Indus, the Mekong</span>
+        <p>Each year the river spread fresh silt over the fields. Egypt farmed its floodplain this way for about five thousand years.</p></section>
+      <section class="section"><h3>Terraces</h3><span class="who">Andes, Philippines, Yemen</span>
+        <p>Steps cut into hillsides hold soil and water where both would wash away. Many are still farmed after centuries.</p></section>
+      <section class="section"><h3>The milpa</h3><span class="who">Mexico and Central America</span>
+        <p>Corn, beans and squash grown together, and the field rested back to forest after a few years. Some milpas have been farmed for thousands of years.</p></section>
+      <section class="section"><h3>Rotation and fallow</h3><span class="who">Europe</span>
+        <p>From about the ninth century, a field grew grain, then beans or peas, then rested. The Norfolk rotation of the 1700s added clover and turnips, which fed both the soil and the animals.</p></section>
+      <section class="section"><h3>Return everything</h3><span class="who">China, Korea, Japan</span>
+        <p>Manure, ash, scraps, canal mud and human waste went back on the fields. F.&nbsp;H. King, an American soil scientist, described it in 1911 in <i>Farmers of Forty Centuries</i>.</p></section>
+    </div>
+    <div class="together"><h3>Then came the factory</h3>
+      <p>In 1909 Fritz Haber found how to make fertiliser from the nitrogen in the air, and Carl Bosch scaled it up. Tractors replaced horses. From the 1960s the Green Revolution spread high-yield wheat and rice, bred by Norman Borlaug and others, along with fertiliser, irrigation and sprays.</p>
+      <p>Since 1961 the world&rsquo;s cereal harvest has more than tripled, on only slightly more land. Famine fell. But the new system no longer needed to give anything back: what the harvest took could be bought in a bag.</p></div>
+    </div>
     <div class="subpanel" id="basics-mono" role="tabpanel">
-    <h2 class="part">Why not one crop</h2>
+    <h2 class="part">One crop</h2>
+    <p class="part-lede">The factory asks one question: how much of one thing for each hour of work? A field of one crop answers it well, and pays for it in other ways.</p>
+    <blockquote class="quote">&ldquo;Modern agriculture, with its big engines and fossil fuels, took the opposite approach&hellip;&rdquo;<cite>Robin Wall Kimmerer, <i>Braiding Sweetgrass</i>, &ldquo;The Three Sisters&rdquo;, contrasting the cornfield with the mixed garden</cite></blockquote>
     <div class="cards">
       <section class="section"><h3>Pests</h3><span class="who">A feast laid out</span>
-        <p>A pest that likes the crop finds endless food and nothing hunting it.</p></section>
+        <p>A pest that likes the crop finds endless food and nothing hunting it. So the field must be sprayed, which kills the hunters too.</p></section>
+      <section class="section"><h3>Disease</h3><span class="who">One gene, one failure</span>
+        <p>Ireland grew mostly one potato, the Lumper, when blight came in 1845. In 1970 a leaf blight took about 15% of the US corn crop, because most varieties shared one weak gene. The Gros Michel banana was wiped out by a soil fungus in the 1950s.</p></section>
       <section class="section"><h3>Soil</h3><span class="who">Bare and tired</span>
-        <p>The same roots take the same things each year, and bare ground washes and blows away.</p></section>
-      <section class="section"><h3>Risk</h3><span class="who">One bad year</span>
-        <p>One disease or one drought, and everything fails at once.</p></section>
+        <p>Ploughed fields lose soil ten to a hundred times faster than new soil forms, by one large review. The same roots take the same things each year.</p></section>
+      <section class="section"><h3>Inputs</h3><span class="who">Every year, bought</span>
+        <p>A field with nothing living in it but the crop needs fertiliser, sprays and often water brought in, every season, for good.</p></section>
+      <section class="section"><h3>Lost variety</h3><span class="who">A few crops feed the world</span>
+        <p>The UN estimates about three quarters of crop varieties were lost in the twentieth century. Rice, wheat and corn now give about half of the calories people get from plants.</p></section>
+      <section class="section"><h3>Efficiency, counted narrowly</h3><span class="who">Per worker, not per acre</span>
+        <p>Counted by food per hour of labour, the big single-crop farm wins. Counted by food per acre, or per unit of energy, or by what is left for next year, small mixed farms often do better.</p></section>
     </div>
     </div>
-    <div class="subpanel" id="basics-perma" role="tabpanel">
-    <h2 class="part">Permaculture</h2>
-    <p class="part-lede">Most of this page grows from permaculture: a way of designing, not a list of techniques. Its ethics, its principles and a guide to starting are on the <a href="#permaculture">Permaculture</a> tab.</p>
+    <div class="subpanel" id="basics-fert" role="tabpanel">
+    <h2 class="part">Fertiliser</h2>
+    <p class="part-lede">Synthetic nitrogen helps feed about half the people alive. Yet about half of what is spread never reaches the harvest.</p>
+    <figure class="cell">
+      <svg viewBox="8 8 624 304" role="img" aria-label="A factory makes fertiliser from air and natural gas. It is spread on a field. About half leaves in the crop. Some escapes to the air as ammonia and nitrous oxide, and some washes into rivers and groundwater, making dead zones at sea.">
+        <defs><marker id="nf-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:#d1a24e"/></marker><marker id="nf-m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:#b9b4a8"/></marker><marker id="nf-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:#8fb8e0"/></marker></defs>
+        <rect x="40" y="150" width="90" height="70" style="fill:#8d96a0"/><rect x="100" y="104" width="14" height="46" style="fill:#8d96a0"/><circle cx="110" cy="90" r="8" style="fill:#b9b4a8;opacity:.4"/><circle cx="122" cy="74" r="10" style="fill:#b9b4a8;opacity:.3"/>
+        <text x="85" y="244" text-anchor="middle">Haber&ndash;Bosch plant</text><text x="85" y="260" text-anchor="middle" class="dim">air + natural gas &rarr; ammonia</text>
+        <path d="M140 185H194" style="stroke:#d1a24e;marker-end:url(#nf-g)"/><text x="168" y="174" text-anchor="middle" class="dim">fertiliser</text>
+        <path d="M220 200V164M240 200V160M260 200V166M280 200V158M300 200V164M320 200V160M340 200V166M360 200V158M380 200V164M400 200V160M420 200V166M440 200V160" style="stroke:#6f8f5a;stroke-width:3"/>
+        <rect x="200" y="200" width="260" height="40" class="p"/><text x="330" y="225" text-anchor="middle">100 units of nitrogen spread</text>
+        <path d="M462 170L498 130" style="stroke:#d1a24e;marker-end:url(#nf-g)"/><text x="506" y="122" text-anchor="start">about half</text><text x="506" y="138" text-anchor="start" class="dim">leaves in the crop</text>
+        <path d="M330 150V64" style="stroke:#b9b4a8;marker-end:url(#nf-m)"/><text x="342" y="64" text-anchor="start">some to the air</text><text x="342" y="80" text-anchor="start" class="dim">ammonia, and nitrous oxide:</text><text x="342" y="94" text-anchor="start" class="dim">270 times as warming as CO&#8322;</text>
+        <rect x="200" y="270" width="432" height="34" class="n"/>
+        <path d="M400 240L436 268" style="stroke:#8fb8e0;marker-end:url(#nf-b)"/>
+        <text x="212" y="292" text-anchor="start">some washes into rivers and groundwater</text><text x="624" y="292" text-anchor="end" class="dim">dead zones at sea</text>
+      </svg>
+      <figcaption>Worldwide, only about half the nitrogen put on cropland ends up in the harvest (Lassaletta and others, 2014).</figcaption>
+    </figure>
+    <div class="cards">
+      <section class="section"><h3>Nitrogen</h3><span class="who">Made from air and gas</span>
+        <p>The Haber&ndash;Bosch process uses one to two percent of the world&rsquo;s energy. Without it, by one estimate, about half of today&rsquo;s people could not be fed.</p></section>
+      <section class="section"><h3>Into the water</h3><span class="who">Algae and dead zones</span>
+        <p>Nitrate leaks into wells and rivers. At sea it feeds blooms of algae that rot and use up the oxygen. Over four hundred such dead zones have been counted, the Gulf of Mexico&rsquo;s among the largest.</p></section>
+      <section class="section"><h3>Into the air</h3><span class="who">Nitrous oxide</span>
+        <p>Soil bacteria turn spare nitrogen into nitrous oxide, a strong greenhouse gas that also thins the ozone layer. Farming is its largest human source.</p></section>
+      <section class="section"><h3>Into the soil</h3><span class="who">Lazy roots</span>
+        <p>Given easy nutrients, plants feed their fungal partners less, and the partnership weakens. Heavy use of ammonium fertiliser also slowly acidifies soil.</p></section>
+      <section class="section"><h3>Phosphorus</h3><span class="who">Mined, and finite</span>
+        <p>Dug from rock, about seven tenths of known reserves in Morocco and Western Sahara. What washes off the fields is gone to the sea.</p></section>
+      <section class="section"><h3>Sprays</h3><span class="who">Pests, and everything else</span>
+        <p>Rachel Carson&rsquo;s <i>Silent Spring</i> (1962) showed what DDT did to birds. In 2018 the EU banned outdoor use of three neonicotinoids for harming bees.</p></section>
+    </div>
+    <div class="together"><h3>A circle became a line</h3>
+      <p>Fertiliser works. The problem is that it works so well that a farm no longer has to return anything. The old circle of soil, plant, animal and back to soil became a line: mine it, spread it, wash it away.</p></div>
+    </div>
+    <div class="subpanel" id="basics-nature" role="tabpanel">
+    <h2 class="part">Nature&rsquo;s way</h2>
+    <p class="part-lede">A forest grows tonnes of new life every year, with no one to plough, spray, water or weed it. It makes everything it needs from what falls.</p>
+    <figure class="cell">
+      <svg viewBox="8 8 624 304" role="img" aria-label="A tree drops leaves and sticks onto the ground. Below, a layer of litter covers humus full of fungi and soil life, above the mineral soil. Rain soaks through the litter and is held in the soil.">
+        <defs><marker id="fl-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:#8fb8e0"/></marker></defs>
+        <path d="M150 180V96" style="stroke:#7a5a2c;stroke-width:9"/><circle cx="150" cy="70" r="50" style="fill:#6f8f5a"/>
+        <g style="fill:#d1a24e"><ellipse cx="226" cy="112" rx="7" ry="4"/><ellipse cx="252" cy="148" rx="7" ry="4" transform="rotate(30 252 148)"/><ellipse cx="208" cy="160" rx="7" ry="4" transform="rotate(-20 208 160)"/></g>
+        <path d="M300 30V150M330 40V160M360 30V150M390 40V160" style="stroke:#8fb8e0;stroke-dasharray:4 6"/>
+        <rect x="8" y="236" width="412" height="68" style="fill:#5c4a36"/><rect x="8" y="196" width="412" height="40" class="p"/><rect x="8" y="176" width="412" height="20" style="fill:#8a6a3a"/>
+        <path d="M30 186l26-4M80 190l20 3M190 184l28-5M270 188l24 2M330 183l22 5M380 189l26-3" style="stroke:#3a2c20;stroke-width:3"/>
+        <path d="M20 216Q50 206 80 220T140 214T200 222T260 212T320 220T400 214" style="stroke:#e8e6df;stroke-width:1;opacity:.5"/><path d="M30 228Q70 220 110 230T190 226T270 232T350 224T410 230" style="stroke:#e8e6df;stroke-width:1;opacity:.4"/>
+        <path d="M150 196C140 230 110 250 90 286M150 196C160 240 190 260 222 292M150 196C150 240 150 260 156 296" style="stroke:#a07c4a;stroke-width:3"/>
+        <path d="M345 172V268" style="stroke:#8fb8e0;marker-end:url(#fl-b)"/>
+        <text x="432" y="60" text-anchor="start">rain soaks in</text><text x="432" y="76" text-anchor="start" class="dim">slowed by litter, held by humus</text>
+        <text x="432" y="130" text-anchor="start">weeds stay asleep</text><text x="432" y="146" text-anchor="start" class="dim">many seeds need light to sprout</text>
+        <text x="432" y="186" text-anchor="start">litter</text><text x="432" y="200" text-anchor="start" class="dim">leaves, sticks, dead grass</text>
+        <text x="432" y="218" text-anchor="start">humus and soil life</text><text x="432" y="232" text-anchor="start" class="dim">fungi, bacteria, worms</text>
+        <text x="432" y="266" text-anchor="start">mineral soil</text><text x="432" y="280" text-anchor="start" class="dim">water kept for dry weeks</text>
+      </svg>
+      <figcaption>A forest is never weeded, watered or fed. Its own litter does all three.</figcaption>
+    </figure>
+    <div class="cards">
+      <section class="section"><h3>Cover</h3><span class="who">Leaves, sticks, grass</span>
+        <p>Raindrops hitting bare soil smash its crumbs and seal the surface, so water runs off. Litter takes the blow, and the soil below stays open.</p></section>
+      <section class="section"><h3>Water</h3><span class="who">Slowed, sunk, kept</span>
+        <p>Litter slows the rain so it soaks in, and shades the ground so less dries out. Humus soaks up water like a sponge, though how much extra it holds in a field is smaller than often claimed.</p></section>
+      <section class="section"><h3>Weeds</h3><span class="who">A bandage, not an enemy</span>
+        <p>Weeds are nature&rsquo;s first cover for bare ground. Many of their seeds wait for light to sprout. Keep the ground covered and most never wake.</p></section>
+      <section class="section"><h3>Food</h3><span class="who">Slow release</span>
+        <p>Fungi, bacteria and worms break litter into humus, freeing nutrients a little at a time, about as fast as roots can use them.</p></section>
+      <section class="section"><h3>Nitrogen</h3><span class="who">From the air, free</span>
+        <p>Bacteria in the roots of beans, clover, alder and many others fix nitrogen from the air, and give it to the soil when they die.</p></section>
+      <section class="section"><h3>Balance</h3><span class="who">Hunters for every pest</span>
+        <p>Many kinds of plant host many kinds of insect, including ladybirds, hoverflies and tiny wasps that eat or lay eggs in pests.</p></section>
+    </div>
+    <div class="together"><h3>Copy the forest</h3>
+      <p>Mulch is fallen leaves, on purpose. A cover crop does what weeds do, by choice. Chop and drop is a tree shedding its branches. Ruth Stout grew her garden under a deep straw mulch for decades, and Masanobu Fukuoka grew rice and barley under their own straw without ploughing. Most of what is on <a href="#foundations">Foundations</a> and <a href="#design">Design Principles</a> comes from watching this.</p></div>
     </div>
     <div class="subpanel" id="basics-honest" role="tabpanel">
     <h2 class="part">An honest look</h2>
+    <p class="part-lede">Can farming like nature feed eight billion people? The evidence so far is encouraging, but not settled.</p>
     <div class="together"><h3>Does it feed people?</h3>
       <p>On average, organic farms yield about a fifth less than conventional ones, according to a 2015 analysis of over a hundred studies. But the gap fell to under a tenth on farms that grew several crops together and rotated them. A 2020 review of over five thousand studies found that diverse farms kept their yields while gaining wildlife, pollinators, pest control, soil health and clean water.</p>
       <p>Permaculture itself has been studied far less than its ideas suggest. Many claims are stories from good farms. The parts that are well tested, such as cover crops, mixed planting, trees on farms and building soil, are on this page.</p></div>
     </div>
   </section>
 
-  <section class="fw" id="design" role="tabpanel" hidden>
-    <h2 class="part" id="design-big">Design principles</h2>
-    <p class="part-lede">Put each thing where it does the most good, closest to where you need it, and build the soil it all grows in.</p>
-    <div class="subtabs" role="tablist" aria-label="Sections"><button type="button" role="tab" data-sub="design-zones" aria-controls="design-zones">Zones</button><button type="button" role="tab" data-sub="design-sectors" aria-controls="design-sectors">Sectors</button><button type="button" role="tab" data-sub="design-steps" aria-controls="design-steps">The steps</button><button type="button" role="tab" data-sub="soil" aria-controls="soil">Soil</button></div>
-    <div class="subpanel" id="design-zones" role="tabpanel">
-    <h2 class="part">Zones</h2>
-    <p class="part-lede">Rings out from the house, by how often you visit.</p>
-    <div class="scroll"><table><thead><tr><th>Zone</th><th>What</th><th>Visited</th></tr></thead><tbody>
-      <tr><td>0</td><td>The house</td><td>Always</td></tr>
-      <tr><td>1</td><td>Herbs, salads, seedlings, compost</td><td>Many times a day</td></tr>
-      <tr><td>2</td><td>Vegetable beds, small fruit, chickens</td><td>Daily</td></tr>
-      <tr><td>3</td><td>Orchard, main crops, larger animals</td><td>Weekly</td></tr>
-      <tr><td>4</td><td>Woodland, pasture, foraging</td><td>Seasonally</td></tr>
-      <tr><td>5</td><td>Wild, left alone</td><td>To learn</td></tr>
-    </tbody></table></div>
-    </div>
-    <div class="subpanel" id="design-sectors" role="tabpanel">
-    <h2 class="part">Sectors</h2>
-    <p class="part-lede">What comes onto the land from outside, and from which way.</p>
-    <div class="cards four">
-      <section class="section"><h3>Sun</h3><span class="who">Summer and winter arcs</span>
-        <p>Tall plants to the shady side, so they do not shade the short ones.</p></section>
-      <section class="section"><h3>Wind</h3><span class="who">Cold, hot, salty</span>
-        <p>A hedge or tree belt where the worst wind comes from.</p></section>
-      <section class="section"><h3>Water</h3><span class="who">Rain, runoff, flood</span>
-        <p>See <a href="water.html#landscape">Slow, Spread, Sink</a>.</p></section>
-      <section class="section"><h3>Fire, noise, views</h3><span class="who">And neighbours</span>
-        <p>A green, watered zone toward fire, screens toward noise.</p></section>
-    </div>
-    </div>
-    <div class="subpanel" id="design-steps" role="tabpanel">
-    <h2 class="part">The steps</h2>
-    <div class="flow"><div class="node"><b>Observe</b>A full year if you can</div><i></i><div class="node"><b>Map</b>Slope, water, sun, soil, what grows wild</div><i></i><div class="node"><b>Water first</b>Then access, then structures, then plants</div><i></i><div class="node"><b>Start small</b>Near the door, and do it well</div><i></i><div class="node"><b>Adjust</b>The land tells you what worked</div></div>
-    </div>
-    <div class="subpanel" id="soil" role="tabpanel">
-    <h2 class="part">Soil</h2>
-    <p class="part-lede">Feed the soil, and the soil feeds the plants. A spoonful of good soil holds more living things than there are people on Earth.</p>
-    <div class="subtabs" role="tablist" aria-label="Sections"><button type="button" role="tab" data-sub="soil-how" aria-controls="soil-how">How soil works</button><button type="button" role="tab" data-sub="soil-rules" aria-controls="soil-rules">The rules</button><button type="button" role="tab" data-sub="soil-yard" aria-controls="soil-yard">At home</button></div>
+  <section class="fw" id="foundations" role="tabpanel" hidden>
+    <h2 class="part" id="foundations-big">Foundations</h2>
+    <p class="part-lede">What a plant needs, how soil gives it, which plants help each other, and how to keep it going year after year.</p>
+    <div class="subtabs" role="tablist" aria-label="Sections"><button type="button" role="tab" data-sub="soil-how" aria-controls="soil-how">How soil works</button><button type="button" role="tab" data-sub="found-needs" aria-controls="found-needs">What plants need</button><button type="button" role="tab" data-sub="soil-rules" aria-controls="soil-rules">Keeping it healthy</button><button type="button" role="tab" data-sub="found-companions" aria-controls="found-companions">Companions</button><button type="button" role="tab" data-sub="found-reciprocity" aria-controls="found-reciprocity">Reciprocity</button><button type="button" role="tab" data-sub="found-chains" aria-controls="found-chains">Food chains</button></div>
     <div class="subpanel" id="soil-how" role="tabpanel">
     <h2 class="part">How soil works</h2>
-    <p class="part-lede">Plants trade sugar for nutrients. Roots feed fungi and bacteria; they bring back minerals and water.</p>
-    <div class="flow"><div class="node"><b>Sun</b>Leaves make sugar</div><i></i><div class="node"><b>Roots</b>Leak up to a third of it into the soil</div><i></i><div class="node"><b>Fungi and bacteria</b>Feed on it, and fetch minerals and water</div><i></i><div class="node"><b>Crumb</b>Their glues build soil that holds air and water</div></div>
+    <p class="part-lede">Soil is not dirt. It is rock ground fine, water, air, and the living and dead things that hold them together. There are more living things in a teaspoon of good soil than people on Earth.</p>
+    <figure class="cell">
+      <svg viewBox="8 8 624 170" role="img" aria-label="A good soil by volume: about 45% minerals, 25% water, 25% air and 5% organic matter.">
+        <rect x="40" y="40" width="252" height="50" style="fill:#8d6e4a"/><rect x="292" y="40" width="140" height="50" class="e"/><rect x="432" y="40" width="140" height="50" style="fill:#b9b4a8;opacity:.35"/><rect x="572" y="40" width="28" height="50" style="fill:#6f8f5a"/>
+        <text x="166" y="70" text-anchor="middle" class="sign" style="fill:#f4efe6">45%</text><text x="362" y="70" text-anchor="middle" class="sign">25%</text><text x="502" y="70" text-anchor="middle">25%</text>
+        <text x="166" y="114" text-anchor="middle">minerals</text><text x="166" y="130" text-anchor="middle" class="dim">sand, silt, clay</text>
+        <text x="362" y="114" text-anchor="middle">water</text><text x="362" y="130" text-anchor="middle" class="dim">in the small pores</text>
+        <text x="502" y="114" text-anchor="middle">air</text><text x="502" y="130" text-anchor="middle" class="dim">in the large pores</text>
+        <path d="M586 92V140" class="j"/><text x="596" y="34" text-anchor="end">5%</text><text x="596" y="156" text-anchor="end">organic matter</text><text x="596" y="172" text-anchor="end" class="dim">small, and it runs everything</text>
+      </svg>
+      <figcaption>A good soil, by volume. Half is space, for air and water. Organic matter is the smallest part and does the most.</figcaption>
+    </figure>
+    <div class="flow"><div class="node"><b>Sun</b>Leaves make sugar</div><i></i><div class="node"><b>Roots</b>Leak a tenth to a fifth of it, sometimes more, into the soil</div><i></i><div class="node"><b>Fungi and bacteria</b>Feed on it, and fetch minerals and water in return</div><i></i><div class="node"><b>Crumb</b>Their glues build soil that holds air and water</div></div>
+    <div class="cards four">
+      <section class="section"><h3>Fungi</h3><span class="who">The root&rsquo;s reach</span>
+        <p>Most land plants partner with mycorrhizal fungi, whose threads reach far past the roots and trade phosphorus and water for sugar.</p></section>
+      <section class="section"><h3>Bacteria</h3><span class="who">The kitchen</span>
+        <p>Billions in a handful, breaking down dead matter and freeing nutrients. Some fix nitrogen from the air.</p></section>
+      <section class="section"><h3>Worms and beetles</h3><span class="who">The ploughs</span>
+        <p>They drag litter down, mix the layers and leave channels for air and water. Darwin spent decades on earthworms and wrote a book on them in 1881.</p></section>
+      <section class="section"><h3>Crumb</h3><span class="who">The structure</span>
+        <p>Sticky root and fungal glues bind grains into crumbs, with spaces between. Good crumb lets rain in and roots through.</p></section>
+    </div>
+    </div>
+    <div class="subpanel" id="found-needs" role="tabpanel">
+    <h2 class="part">What plants need</h2>
+    <p class="part-lede">Light, water, air, and about fourteen elements from the soil. Whichever is shortest sets the limit for all the rest.</p>
+    <div class="scroll"><table><thead><tr><th>Element</th><th>What for</th><th>Signs of too little</th><th>Natural sources</th></tr></thead><tbody>
+      <tr><td>Nitrogen (N)</td><td>Leaves and growth</td><td>Pale, yellowing older leaves</td><td>Beans and clover, manure, compost, diluted urine</td></tr>
+      <tr><td>Phosphorus (P)</td><td>Roots, flowers, energy</td><td>Slow growth, purple tinge</td><td>Manure, bone meal, mycorrhizal fungi</td></tr>
+      <tr><td>Potassium (K)</td><td>Water control, fruit</td><td>Scorched leaf edges</td><td>Wood ash, comfrey, compost</td></tr>
+      <tr><td>Calcium (Ca)</td><td>Cell walls</td><td>Blossom-end rot on tomatoes</td><td>Lime, crushed shells, ash</td></tr>
+      <tr><td>Magnesium (Mg)</td><td>The heart of chlorophyll</td><td>Yellow between green veins</td><td>Dolomite lime, compost</td></tr>
+      <tr><td>Sulphur (S)</td><td>Proteins</td><td>Pale young leaves</td><td>Manure, compost</td></tr>
+      <tr><td>Trace elements</td><td>Iron, zinc, boron and others, in tiny amounts</td><td>Varied</td><td>Compost, seaweed, rock dust</td></tr>
+    </tbody></table></div>
+    <div class="cards">
+      <section class="section"><h3>The shortest stave</h3><span class="who">Law of the minimum</span>
+        <p>Carl Sprengel and Justus von Liebig showed in the 1800s that growth is held back by whatever is scarcest. More nitrogen does nothing if the plant is short of water.</p></section>
+      <section class="section"><h3>pH</h3><span class="who">Between 6 and 7</span>
+        <p>Most nutrients are easiest to reach in slightly acid soil. Too acid or too alkaline and they lock up, even when they are there.</p></section>
+      <section class="section"><h3>Test first</h3><span class="who">Before you add anything</span>
+        <p>A cheap soil test tells you pH and what is short. Adding what is not needed wastes money and can harm the soil.</p></section>
+    </div>
     </div>
     <div class="subpanel" id="soil-rules" role="tabpanel">
-    <h2 class="part">The rules</h2>
-    <div class="cards four">
+    <h2 class="part">Keeping it healthy</h2>
+    <p class="part-lede">Modern soil science has mostly confirmed what good farmers always did. Its advice comes down to five rules.</p>
+    <div class="cards">
+      <section class="section"><h3>Disturb it less</h3><span class="who">No-dig, no-till</span>
+        <p>Digging breaks fungal threads and lets carbon burn off. Add compost on top instead. Charles Dowding&rsquo;s side-by-side beds have shown no-dig yields equal or better for decades.</p></section>
       <section class="section"><h3>Keep it covered</h3><span class="who">Mulch, plants</span>
-        <p>Bare soil bakes, crusts and washes away.</p></section>
+        <p>Bare soil bakes, crusts and washes away. Straw, leaves, wood chip or living plants, always.</p></section>
       <section class="section"><h3>Keep roots in it</h3><span class="who">Cover crops</span>
-        <p>Something growing all year: rye, clover, vetch, beans, radish.</p></section>
-      <section class="section"><h3>Disturb it less</h3><span class="who">No-dig</span>
-        <p>Digging breaks the fungi and burns the carbon. Add compost on top instead.</p></section>
-      <section class="section"><h3>Feed it</h3><span class="who">Compost, manure</span>
-        <p>Return everything that left: scraps, leaves, manure, ash.</p></section>
+        <p>Something growing all year: rye, clover, vetch, beans, radish. A large review found cover crops add about a third of a tonne of carbon to each hectare of soil every year.</p></section>
+      <section class="section"><h3>Grow many kinds</h3><span class="who">Diversity</span>
+        <p>Different roots feed different soil life. Rotate crops and mix them, so no family returns to a bed for years.</p></section>
+      <section class="section"><h3>Bring in animals</h3><span class="who">Manure and grazing</span>
+        <p>Hens after a harvest, sheep on a cover crop, worms in a bin. Animals close the loop. See <a href="#animals">Natural helpers</a>.</p></section>
     </div>
-    </div>
-    <div class="subpanel" id="soil-yard" role="tabpanel">
-    <h2 class="part">At home</h2>
+    <h3 class="sub">Modern tools</h3>
+    <div class="scroll"><table><thead><tr><th>Tool</th><th>What</th><th>How well it works</th></tr></thead><tbody>
+      <tr><td>Compost</td><td>Scraps, leaves and manure, rotted</td><td>Well proven. Feeds soil life and builds crumb</td></tr>
+      <tr><td>Drip irrigation</td><td>Water to each root, slowly</td><td>Often uses a third to a half less water than sprinklers</td></tr>
+      <tr><td>Fleece and tunnels</td><td>Light covers over beds</td><td>Weeks more season at each end, and keeps off insects</td></tr>
+      <tr><td>Soil testing</td><td>A lab or kit reading</td><td>Cheap, and stops guessing</td></tr>
+      <tr><td>Biochar</td><td>Charcoal, charged with compost</td><td>Mixed. Helps most in poor, acid, tropical soils</td></tr>
+      <tr><td>Broadfork</td><td>Loosens without turning</td><td>Opens compacted ground while keeping the layers</td></tr>
+    </tbody></table></div>
+    <h3 class="sub">At home</h3>
     <div class="cards">
       <section class="section"><h3>A compost heap</h3><span class="who">Today</span>
         <p>Two parts brown (leaves, straw, card) to one part green (scraps, grass). Damp as a wrung sponge.</p></section>
@@ -133,11 +263,98 @@
     <div class="together"><h3>Safety</h3>
       <p>Test old town and roadside soil for lead before growing food. Wear gloves with manure and compost, and a mask when it is dusty. Ask whether bought manure, straw or hay was treated with persistent weedkillers, which survive composting and kill beans and tomatoes.</p></div>
     </div>
+    <div class="subpanel" id="found-companions" role="tabpanel">
+    <h2 class="part">Companions</h2>
+    <p class="part-lede">Plants that grow better together than apart. Some pairings are tested science. Others are garden lore.</p>
+    <h3 class="sub">The Three Sisters</h3>
+    <figure class="cell">
+      <svg viewBox="8 8 624 324" role="img" aria-label="The Three Sisters. Corn stands tall in the middle and takes the top light. A bean vine climbs it. Squash leaves spread low across the ground. Below ground, bacteria in the bean roots turn nitrogen from the air into fertiliser.">
+        <defs><marker id="ts-m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:#b9b4a8"/></marker></defs>
+        <circle cx="56" cy="50" r="22" style="fill:#d1a24e"/>
+        <path d="M80 58L296 66M78 66L300 170M72 72L206 226" style="stroke:#d1a24e;stroke-dasharray:3 7;opacity:.6"/>
+        <rect x="8" y="260" width="624" height="72" class="p"/><ellipse cx="320" cy="262" rx="120" ry="14" style="fill:#5c4a36"/>
+        <path d="M320 260V48" style="stroke:#8fb36b;stroke-width:5"/>
+        <path d="M320 50l-10-14M320 50l10-14M320 50V32" style="stroke:#d1a24e;stroke-width:2"/>
+        <path d="M320 230Q290 215 262 222M320 200Q350 180 382 190M320 150Q290 130 258 140M320 110Q350 92 378 100" style="stroke:#8fb36b;stroke-width:3"/>
+        <path d="M324 258C302 248 302 238 322 232S344 220 322 212S300 200 322 192S344 180 322 172S300 160 322 152S344 140 322 132S300 120 322 112" style="stroke:#6f8f5a;stroke-width:2"/>
+        <path d="M304 182l-6 14M340 160l6 14M302 222l-6 14" style="stroke:#a8c98a;stroke-width:4"/>
+        <circle cx="232" cy="246" r="28" style="fill:#6f8f5a"/><circle cx="200" cy="252" r="20" style="fill:#5f7f4a"/><circle cx="402" cy="246" r="28" style="fill:#6f8f5a"/><circle cx="430" cy="254" r="18" style="fill:#5f7f4a"/><circle cx="214" cy="234" r="6" style="fill:#d1a24e"/>
+        <path d="M320 262C310 280 296 292 286 304M320 262C330 282 344 292 356 306M320 262V312" style="stroke:#a07c4a;stroke-width:2"/>
+        <g style="fill:#e0a37f"><circle cx="292" cy="298" r="4"/><circle cx="304" cy="286" r="4"/><circle cx="346" cy="296" r="4"/><circle cx="320" cy="300" r="4"/></g>
+        <path d="M110 244C170 256 236 282 282 292" style="stroke:#b9b4a8;stroke-dasharray:5 5;marker-end:url(#ts-m)"/>
+        <text x="24" y="236" text-anchor="start">nitrogen from the air</text>
+        <text x="24" y="300" text-anchor="start">bacteria in bean nodules</text><text x="24" y="316" text-anchor="start" class="dim">turn it into fertiliser for all three</text>
+        <text x="456" y="64" text-anchor="start">corn</text><text x="456" y="80" text-anchor="start" class="dim">the pole, and the top light</text>
+        <text x="456" y="160" text-anchor="start">beans</text><text x="456" y="176" text-anchor="start" class="dim">climb the corn, feed the soil</text>
+        <text x="456" y="226" text-anchor="start">squash</text><text x="456" y="242" text-anchor="start" class="dim">shades weeds, keeps soil damp</text>
+      </svg>
+      <figcaption>Three heights share the sun: corn at the top, beans in the middle, squash in the shade below.</figcaption>
+    </figure>
+    <p class="part-lede">Grown together across the Americas for thousands of years, by the Haudenosaunee and many other nations. Robin Wall Kimmerer, a botanist and a member of the Citizen Potawatomi Nation, writes about them in <i>Braiding Sweetgrass</i>:</p>
+    <blockquote class="quote">&ldquo;For millennia, from Mexico to Montana, women have mounded up the earth and laid these three seeds in the ground&hellip;&rdquo;<cite>&ldquo;The Three Sisters&rdquo;</cite></blockquote>
+    <blockquote class="quote">&ldquo;The bean will grow an oxygen-free nodule to house the bacterium and, in return, the bacterium shares its nitrogen&hellip;&rdquo; &ldquo;Together, they create nitrogen fertilizer that enters the soil and fuels the growth of the corn and the squash, too.&rdquo;<cite>On the beans</cite></blockquote>
+    <blockquote class="quote">&ldquo;There are layers upon layers of reciprocity in this garden: between the bean and the bacterium, the bean and the corn&hellip;&rdquo;<cite>On the garden as a whole</cite></blockquote>
+    <div class="together"><h3>What the science says</h3>
+      <p>Jane Mt.&nbsp;Pleasant, a Cornell agronomist of Tuscarora descent, measured traditional Haudenosaunee mounds. They gave more food energy and more protein from each hectare than corn, beans or squash grown alone, without plough or fertiliser.</p></div>
+    <h3 class="sub">Other partners</h3>
+    <div class="scroll"><table><thead><tr><th>Partners</th><th>How it helps</th><th>Evidence</th></tr></thead><tbody>
+      <tr><td>Grain with beans or peas</td><td>The legume feeds the grain, the grain holds up the legume. Land equivalent ratio often 1.2 to 1.3</td><td>Strong</td></tr>
+      <tr><td>Push&ndash;pull: corn, desmodium, Napier grass</td><td>Desmodium between rows repels stem borers and stops striga weed. Grass at the edge lures the moths away. Used by over a quarter of a million farms in East Africa</td><td>Strong</td></tr>
+      <tr><td>Flower strips beside crops</td><td>Feed hoverflies, ladybirds and wasps that hunt pests</td><td>Strong</td></tr>
+      <tr><td>Rice, fish and ducks</td><td>Animals eat pests and weeds and fertilise the paddy. See <a href="#aqua">Water and fish</a></td><td>Strong</td></tr>
+      <tr><td>French marigold before tomatoes</td><td>Grown as a dense cover crop, it cuts root-knot nematodes</td><td>Moderate</td></tr>
+      <tr><td>Nothing under black walnut</td><td>Its roots release juglone, which stunts tomatoes and potatoes</td><td>Moderate</td></tr>
+      <tr><td>Carrots with onions</td><td>Scent may confuse carrot fly and onion fly</td><td>Weak</td></tr>
+      <tr><td>Basil with tomatoes</td><td>Said to improve flavour and keep pests off</td><td>Lore</td></tr>
+    </tbody></table></div>
+    </div>
+    <div class="subpanel" id="found-reciprocity" role="tabpanel">
+    <h2 class="part">Reciprocity</h2>
+    <p class="part-lede">In <i>Braiding Sweetgrass</i> (2013), Kimmerer joins plant science with Potawatomi teaching. Food, she argues, is a gift from the land, and a gift asks something back.</p>
+    <div class="cards">
+      <section class="section"><h3>The Honorable Harvest</h3><span class="who">Rules for taking</span>
+        <p>Her summary of an old teaching: know the ones who look after you, and look after them. Ask before you take. Never take the first one. Take only what you need, and never more than half. Use everything you take. Share, give thanks, and give something back.</p></section>
+      <section class="section"><h3>Harvest can heal</h3><span class="who">A study in the book</span>
+        <p>She tells of a student&rsquo;s experiment: sweetgrass picked the traditional way grew back thicker, while patches left alone declined. Some plants do better when people take care in taking.</p></section>
+      <section class="section"><h3>The gift economy</h3><span class="who">Not a market</span>
+        <p>A gift creates a bond and keeps moving. A thing bought ends the relationship at the till. A garden shared with neighbours and saved as seed works like a gift.</p></section>
+    </div>
+    <blockquote class="quote">&ldquo;Respect one another, support one another, bring your gift to the world and receive the gifts of others, and there will be enough for all.&rdquo;<cite>Robin Wall Kimmerer, &ldquo;The Three Sisters&rdquo;</cite></blockquote>
+    <div class="together"><h3>In a garden</h3>
+      <p>Leave some for the birds and the soil. Return what you take as compost. Save seed. Learn whose land it was, and the plants they grew there.</p></div>
+    </div>
+    <div class="subpanel" id="found-chains" role="tabpanel">
+    <h2 class="part">Food chains</h2>
+    <p class="part-lede">In <i>The Omnivore&rsquo;s Dilemma</i> (2006), Michael Pollan followed four meals back to where they came from. Each runs on a different source of energy.</p>
+    <div class="scroll"><table><thead><tr><th>Chain</th><th>Where it comes from</th><th>What it runs on</th></tr></thead><tbody>
+      <tr><td>Industrial</td><td>Corn grown on a vast scale, fed to cattle in feedlots and turned into sweeteners, oils and fillers</td><td>Fossil fuel, as fertiliser, diesel and transport</td></tr>
+      <tr><td>Industrial organic</td><td>Big organic farms supplying supermarkets</td><td>Fewer chemicals, much the same trucks and scale</td></tr>
+      <tr><td>Local pastoral</td><td>Polyface Farm in Virginia, where animals and grass work together</td><td>Sunlight, through grass</td></tr>
+      <tr><td>Hunted and gathered</td><td>A meal he foraged, hunted and grew himself</td><td>Sunlight, and a great deal of knowledge</td></tr>
+    </tbody></table></div>
+    <div class="cards">
+      <section class="section"><h3>Grass farming</h3><span class="who">Polyface Farm</span>
+        <p>Joel Salatin calls himself a grass farmer. Cattle graze a strip and move on daily. Hens follow, scratching dung for fly larvae. Pigs turn the winter bedding into compost. The farm makes its own fertility.</p></section>
+      <section class="section"><h3>Sun or oil</h3><span class="who">Counting energy</span>
+        <p>The US food system uses roughly seven to ten calories of fossil energy for each calorie of food eaten, by different counts. A grass farm runs mostly on this year&rsquo;s sun.</p></section>
+      <section class="section"><h3>Know your food</h3><span class="who">The dilemma</span>
+        <p>An omnivore can eat almost anything, so has to choose. Pollan&rsquo;s answer: the shorter and more visible the chain, the easier it is to choose well.</p></section>
+    </div>
+    <h3 class="sub">Other voices</h3>
+    <div class="scroll"><table><thead><tr><th>Book</th><th>The idea</th></tr></thead><tbody>
+      <tr><td><i>Farmers of Forty Centuries</i>, F.&nbsp;H. King, 1911</td><td>Asian farmers kept soil fertile for thousands of years by returning every scrap of waste</td></tr>
+      <tr><td><i>Silent Spring</i>, Rachel Carson, 1962</td><td>Pesticides travel up the food chain and kill far more than pests</td></tr>
+      <tr><td><i>The One-Straw Revolution</i>, Masanobu Fukuoka, 1975</td><td>No ploughing, no prepared fertiliser, no weeding, no sprays: let nature do the work</td></tr>
+      <tr><td><i>The Unsettling of America</i>, Wendell Berry, 1977</td><td>Industrial farming breaks the bond between people, land and community. Elsewhere he wrote that eating is an agricultural act</td></tr>
+      <tr><td><i>Dirt to Soil</i>, Gabe Brown, 2018</td><td>A North Dakota farmer rebuilt his soil with cover crops, grazing and no-till, and cut his inputs</td></tr>
+    </tbody></table></div>
     </div>
   </section>
 
-  <section class="fw" id="concepts" role="tabpanel" hidden>
-    <div class="tabs" role="tablist" aria-label="Concepts">
+  <section class="fw" id="design" role="tabpanel" hidden>
+    <p class="fw-lede">Ways of putting it all together, from a balcony to a farm.</p>
+    <div class="tabs" role="tablist" aria-label="Design principles">
+      <button type="button" role="tab" data-view="planning" aria-controls="planning">Planning</button>
       <button type="button" role="tab" data-view="forest" aria-controls="forest">Food Forests</button>
       <button type="button" role="tab" data-view="permaculture" aria-controls="permaculture">Permaculture</button>
       <button type="button" role="tab" data-view="market" aria-controls="market">Market Garden</button>
@@ -145,7 +362,44 @@
       <button type="button" role="tab" data-view="animals" aria-controls="animals">Natural Helpers</button>
       <button type="button" role="tab" data-view="seeds" aria-controls="seeds">Seeds</button>
     </div>
-    <section class="panel" id="forest" role="tabpanel">
+    <section class="panel" id="planning" role="tabpanel">
+      <h2 class="part" id="planning-big">Planning</h2>
+      <p class="part-lede">Put each thing where it does the most good, closest to where it is needed, and let the land show you where that is.</p>
+      <div class="subtabs" role="tablist" aria-label="Sections"><button type="button" role="tab" data-sub="design-zones" aria-controls="design-zones">Zones</button><button type="button" role="tab" data-sub="design-sectors" aria-controls="design-sectors">Sectors</button><button type="button" role="tab" data-sub="design-steps" aria-controls="design-steps">The steps</button></div>
+      <div class="subpanel" id="design-zones" role="tabpanel">
+      <h2 class="part">Zones</h2>
+      <p class="part-lede">Rings out from the house, by how often you visit.</p>
+      <div class="scroll"><table><thead><tr><th>Zone</th><th>What</th><th>Visited</th></tr></thead><tbody>
+        <tr><td>0</td><td>The house</td><td>Always</td></tr>
+        <tr><td>1</td><td>Herbs, salads, seedlings, compost</td><td>Many times a day</td></tr>
+        <tr><td>2</td><td>Vegetable beds, small fruit, chickens</td><td>Daily</td></tr>
+        <tr><td>3</td><td>Orchard, main crops, larger animals</td><td>Weekly</td></tr>
+        <tr><td>4</td><td>Woodland, pasture, foraging</td><td>Seasonally</td></tr>
+        <tr><td>5</td><td>Wild, left alone</td><td>To learn</td></tr>
+      </tbody></table></div>
+      </div>
+      <div class="subpanel" id="design-sectors" role="tabpanel">
+      <h2 class="part">Sectors</h2>
+      <p class="part-lede">What comes onto the land from outside, and from which way.</p>
+      <div class="cards four">
+        <section class="section"><h3>Sun</h3><span class="who">Summer and winter arcs</span>
+          <p>Tall plants to the shady side, so they do not shade the short ones.</p></section>
+        <section class="section"><h3>Wind</h3><span class="who">Cold, hot, salty</span>
+          <p>A hedge or tree belt where the worst wind comes from.</p></section>
+        <section class="section"><h3>Water</h3><span class="who">Rain, runoff, flood</span>
+          <p>See <a href="water.html#landscape">Slow, Spread, Sink</a>.</p></section>
+        <section class="section"><h3>Fire, noise, views</h3><span class="who">And neighbours</span>
+          <p>A green, watered zone toward fire, screens toward noise.</p></section>
+      </div>
+      </div>
+      <div class="subpanel" id="design-steps" role="tabpanel">
+      <h2 class="part">The steps</h2>
+      <div class="flow"><div class="node"><b>Observe</b>A full year if you can</div><i></i><div class="node"><b>Map</b>Slope, water, sun, soil, what grows wild</div><i></i><div class="node"><b>Water first</b>Then access, then structures, then plants</div><i></i><div class="node"><b>Start small</b>Near the door, and do it well</div><i></i><div class="node"><b>Adjust</b>The land tells you what worked</div></div>
+      </div>
+      <div class="together"><h3>Why it works</h3>
+        <p>Every trip costs time. A salad bed by the kitchen door gets picked and weeded on the way past. The same bed at the bottom of the garden gets forgotten. Zones put attention where it pays, and sectors turn sun, wind and water from problems into supplies.</p></div>
+    </section>
+    <section class="panel" id="forest" role="tabpanel" hidden>
       <h2 class="part" id="forest-big">Food forests</h2>
       <p class="part-lede">A garden built like a young woodland edge, where almost everything is edible or useful, and most of it comes back every year.</p>
       <div class="subtabs" role="tablist" aria-label="Sections"><button type="button" role="tab" data-sub="forest-layers" aria-controls="forest-layers">The layers</button><button type="button" role="tab" data-sub="forest-build" aria-controls="forest-build">What it takes</button><button type="button" role="tab" data-sub="forest-proof" aria-controls="forest-proof">Who has done it</button><button type="button" role="tab" data-sub="forest-yard" aria-controls="forest-yard">At home</button></div>
@@ -161,6 +415,8 @@
         <tr><td>Root</td><td>Garlic, Jerusalem artichoke</td><td>Cassava, taro, yam</td></tr>
         <tr><td>Climber</td><td>Grape, kiwi, hops</td><td>Passion fruit, pepper, vanilla</td></tr>
       </tbody></table></div>
+      <div class="together"><h3>Why it works</h3>
+        <p>Perennials keep roots in the ground and leaves over it all year, so the soil is never bare or dug. Layers catch light at every height, as a woodland edge does. The honest limit: food forests give plenty of fruit, nuts and greens, but fewer staple calories per acre than grain or potatoes, and few have been measured carefully.</p></div>
       </div>
       <div class="subpanel" id="forest-build" role="tabpanel">
       <h2 class="part">What it takes</h2>
@@ -229,7 +485,7 @@
       <div class="subpanel" id="perma-guide" role="tabpanel">
       <h2 class="part">A guide</h2>
       <p class="part-lede">A first year, for a garden of any size.</p>
-      <div class="flow"><div class="node"><b>Observe</b>Keep a notebook through four seasons: where sun falls, where water runs and pools, where wind comes from, what grows wild</div><i></i><div class="node"><b>Decide</b>What you want from the place, and how many hours a week you really have</div><i></i><div class="node"><b>Map</b>Draw the zones and sectors. See <a href="#design">Design principles</a></div><i></i><div class="node"><b>Water and soil</b>Shape the ground to hold rain, and start a compost heap. See <a href="#soil">Soil</a></div><i></i><div class="node"><b>Start at the door</b>A small bed of herbs and salad you pass every day</div><i></i><div class="node"><b>Stack</b>Then a guild, a hedge, a tree, each doing several jobs</div><i></i><div class="node"><b>Learn and share</b>Visit gardens near you. The 72-hour Permaculture Design Course is the usual next step</div></div>
+      <div class="flow"><div class="node"><b>Observe</b>Keep a notebook through four seasons: where sun falls, where water runs and pools, where wind comes from, what grows wild</div><i></i><div class="node"><b>Decide</b>What you want from the place, and how many hours a week you really have</div><i></i><div class="node"><b>Map</b>Draw the zones and sectors. See <a href="#planning">Planning</a></div><i></i><div class="node"><b>Water and soil</b>Shape the ground to hold rain, and start a compost heap. See <a href="#soil-how">How soil works</a></div><i></i><div class="node"><b>Start at the door</b>A small bed of herbs and salad you pass every day</div><i></i><div class="node"><b>Stack</b>Then a guild, a hedge, a tree, each doing several jobs</div><i></i><div class="node"><b>Learn and share</b>Visit gardens near you. The 72-hour Permaculture Design Course is the usual next step</div></div>
       <div class="together"><h3>Where to learn</h3>
         <p><b>Gaia&rsquo;s Garden</b>, Toby Hemenway (2001). The friendliest start for a home garden.</p>
         <p><b>Earth User&rsquo;s Guide to Permaculture</b>, Rosemary Morrow (1993). Clear and practical, written from years of teaching in poor and war-torn places.</p>
@@ -335,6 +591,8 @@
         <tr><td>Syntropic farming</td><td>Dense rows of many species in succession, heavily pruned for mulch</td><td>Fast soil building and many harvests</td></tr>
         <tr><td>Shade crops</td><td>Coffee, cacao or tea under trees</td><td>Better quality, birds, less disease</td></tr>
       </tbody></table></div>
+      <div class="together"><h3>How much more</h3>
+        <p>Trees and crops use light, water and soil at different depths and seasons. Long-running French trials of walnut trees with wheat between them estimated land equivalent ratios of about 1.3 to 1.4: a hundred hectares of the mix gave as much as 130 to 140 hectares of trees and wheat grown apart.</p></div>
       </div>
       <div class="subpanel" id="agroforestry-proof" role="tabpanel">
       <h2 class="part">Who has done it</h2>
@@ -367,6 +625,8 @@
         <tr><td>Cattle, sheep</td><td>Milk, wool, manure</td><td>Graze grass and build pasture soil</td></tr>
         <tr><td>Worms</td><td>Castings</td><td>Turn kitchen scraps into the richest compost</td></tr>
       </tbody></table></div>
+      <div class="together"><h3>Pollinators</h3>
+        <p>About three quarters of the world&rsquo;s leading food crops do better with animal pollination, mostly by bees, flies and other insects. Together they make up about a third of all food grown (Klein and others, 2007). Flowers in every bed and a few patches left wild keep them coming.</p></div>
       </div>
       <div class="subpanel" id="animals-moving" role="tabpanel">
       <h2 class="part">Keep them moving</h2>
@@ -421,6 +681,8 @@
         <section class="section"><h3>Landrace</h3><span class="who">Made for the place</span>
           <p>A varied mix, re-saved each year, slowly fitting itself to your soil and weather.</p></section>
       </div>
+      <div class="together"><h3>Why it matters</h3>
+        <p>The UN Food and Agriculture Organization estimates about three quarters of crop varieties were lost in the twentieth century, as farmers switched to a few uniform kinds. Every variety saved is a store of answers to pests, droughts and diseases not yet met. The Svalbard Global Seed Vault in Norway holds over a million samples as a backup for the world. A seed swap does the same job for a town.</p></div>
       </div>
       <div class="subpanel" id="seeds-easy" role="tabpanel">
       <h2 class="part">Easy and hard</h2>
@@ -440,29 +702,102 @@
   <!-- opened by Sources and Readings at either end of the line -->
   <section class="fw-extra" id="sources" hidden>
     <h2 class="part">Sources</h2>
-    <h3 class="sub">Basics</h3>
+    <h3 class="sub">Science</h3>
     <ul class="refs">
-    <li><a href="https://en.wikipedia.org/wiki/Permaculture" target="_blank" rel="noopener">Permaculture</a>
-      <span>History, ethics and principles.</span></li>
-    <li><a href="https://permacultureprinciples.com/" target="_blank" rel="noopener">Permaculture Principles</a>
-      <span>David Holmgren.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Green_Revolution" target="_blank" rel="noopener">Green Revolution</a>
+      <span>High-yield crops, fertiliser and irrigation from the 1960s.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Three-field_system" target="_blank" rel="noopener">Three-field system</a>
+      <span>Rotation and fallow in medieval Europe.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Milpa" target="_blank" rel="noopener">Milpa</a>
+      <span>The Mesoamerican field of corn, beans and squash.</span></li>
+    <li><a href="https://www.gutenberg.org/ebooks/search/?query=farmers+of+forty+centuries" target="_blank" rel="noopener">Farmers of Forty Centuries</a>
+      <span>F. H. King, 1911. Free to read.</span></li>
+    <li><a href="https://doi.org/10.1073/pnas.0611508104" target="_blank" rel="noopener">Soil erosion and agricultural sustainability</a>
+      <span>Montgomery, 2007. Ploughed fields lose soil far faster than it forms.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Southern_corn_leaf_blight" target="_blank" rel="noopener">Southern corn leaf blight</a>
+      <span>The 1970 epidemic and its single shared gene.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Great_Famine_(Ireland)" target="_blank" rel="noopener">The Great Famine</a>
+      <span>Ireland, 1845, and the Lumper potato.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Agricultural_biodiversity" target="_blank" rel="noopener">Agricultural biodiversity</a>
+      <span>Including the UN estimate that three quarters of crop varieties were lost.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Haber_process" target="_blank" rel="noopener">Haber process</a>
+      <span>How nitrogen fertiliser is made.</span></li>
+    <li><a href="https://doi.org/10.1038/ngeo325" target="_blank" rel="noopener">How a century of ammonia synthesis changed the world</a>
+      <span>Erisman and others, 2008.</span></li>
+    <li><a href="https://doi.org/10.1088/1748-9326/9/10/105011" target="_blank" rel="noopener">50 year trends in nitrogen use efficiency of world cropping systems</a>
+      <span>Lassaletta and others, 2014.</span></li>
+    <li><a href="https://doi.org/10.1126/science.1156401" target="_blank" rel="noopener">Spreading dead zones and consequences for marine ecosystems</a>
+      <span>Diaz and Rosenberg, 2008.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Nitrous_oxide#Environmental_impact" target="_blank" rel="noopener">Nitrous oxide</a>
+      <span>Its warming and ozone effects.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Peak_phosphorus" target="_blank" rel="noopener">Peak phosphorus</a>
+      <span>Where phosphate rock comes from.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Silent_Spring" target="_blank" rel="noopener">Silent Spring</a>
+      <span>Rachel Carson, 1962.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Mulch" target="_blank" rel="noopener">Mulch</a>
+      <span>What covering the soil does.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Ruth_Stout" target="_blank" rel="noopener">Ruth Stout</a>
+      <span>The deep straw mulch garden.</span></li>
+    <li><a href="https://doi.org/10.1111/ejss.12475" target="_blank" rel="noopener">Limited effect of organic matter on soil available water capacity</a>
+      <span>Minasny and McBratney, 2018.</span></li>
     <li><a href="https://royalsocietypublishing.org/doi/10.1098/rspb.2014.1396" target="_blank" rel="noopener">Diversification practices reduce organic to conventional yield gap</a>
       <span>Ponisio and others, 2015.</span></li>
     <li><a href="https://www.science.org/doi/10.1126/sciadv.aba1715" target="_blank" rel="noopener">Agricultural diversification promotes multiple ecosystem services without compromising yield</a>
       <span>Tamburini and others, 2020.</span></li>
     </ul>
-    <h3 class="sub">Design Principles</h3>
+    <h3 class="sub">Foundations</h3>
+    <ul class="refs">
+    <li><a href="https://en.wikipedia.org/wiki/Soil_food_web" target="_blank" rel="noopener">Soil food web</a>
+      <span>Who lives in soil and what they do.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Soil_health" target="_blank" rel="noopener">Soil health</a>
+      <span>The principles of soil health, as taught by the USDA and others.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Mycorrhiza" target="_blank" rel="noopener">Mycorrhiza</a>
+      <span>The partnership of roots and fungi.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Rhizosphere" target="_blank" rel="noopener">Rhizosphere</a>
+      <span>What roots release into the soil.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Plant_nutrition" target="_blank" rel="noopener">Plant nutrition</a>
+      <span>The essential elements and what they do.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Liebig%27s_law_of_the_minimum" target="_blank" rel="noopener">Liebig&rsquo;s law of the minimum</a>
+      <span>Growth is set by the scarcest need.</span></li>
+    <li><a href="https://charlesdowding.co.uk/" target="_blank" rel="noopener">Charles Dowding</a>
+      <span>No-dig gardening, with decades of side-by-side trials.</span></li>
+    <li><a href="https://doi.org/10.1016/j.agee.2014.10.024" target="_blank" rel="noopener">Carbon sequestration in agricultural soils via cultivation of cover crops</a>
+      <span>Poeplau and Don, 2015.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Biochar" target="_blank" rel="noopener">Biochar</a>
+      <span>Uses and mixed evidence.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Three_Sisters_(agriculture)" target="_blank" rel="noopener">Three Sisters</a>
+      <span>Corn, beans and squash.</span></li>
+    <li><a href="https://milkweed.org/book/braiding-sweetgrass" target="_blank" rel="noopener">Braiding Sweetgrass</a>
+      <span>Robin Wall Kimmerer, 2013. The source of the quotations.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Jane_Mt._Pleasant" target="_blank" rel="noopener">Jane Mt. Pleasant</a>
+      <span>Research on the productivity of Haudenosaunee farming.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Push%E2%80%93pull_agricultural_pest_management" target="_blank" rel="noopener">Push&ndash;pull</a>
+      <span>Pest control with desmodium and Napier grass.</span></li>
+    <li><a href="https://www.icipe.org/" target="_blank" rel="noopener">icipe</a>
+      <span>The research centre in Kenya behind it.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Companion_planting" target="_blank" rel="noopener">Companion planting</a>
+      <span>Which plants help which, and how well it is proven.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Intercropping" target="_blank" rel="noopener">Intercropping</a>
+      <span>Kinds and evidence.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Juglone" target="_blank" rel="noopener">Juglone</a>
+      <span>The black walnut&rsquo;s chemical.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/The_Omnivore%27s_Dilemma" target="_blank" rel="noopener">The Omnivore&rsquo;s Dilemma</a>
+      <span>Michael Pollan, 2006.</span></li>
+    <li><a href="https://www.polyfacefarms.com/" target="_blank" rel="noopener">Polyface Farm</a>
+      <span>Joel Salatin.</span></li>
+    <li><a href="https://css.umich.edu/sites/default/files/css_doc/CSS00-04.pdf" target="_blank" rel="noopener">Life cycle-based sustainability indicators for the US food system</a>
+      <span>Heller and Keoleian, 2000. Energy in and food out.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/The_One-Straw_Revolution" target="_blank" rel="noopener">The One-Straw Revolution</a>
+      <span>Masanobu Fukuoka.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/The_Unsettling_of_America" target="_blank" rel="noopener">The Unsettling of America</a>
+      <span>Wendell Berry, 1977.</span></li>
+    </ul>
+    <h3 class="sub">Planning</h3>
     <ul class="refs">
     <li><a href="https://en.wikipedia.org/wiki/Permaculture#Zones" target="_blank" rel="noopener">Zones and sectors</a>
       <span>The design tools.</span></li>
     <li><a href="https://en.wikipedia.org/wiki/Toby_Hemenway" target="_blank" rel="noopener">Toby Hemenway</a>
       <span>Author of Gaia&rsquo;s Garden, permaculture for a home-scale garden.</span></li>
-    <li><a href="https://en.wikipedia.org/wiki/Soil_food_web" target="_blank" rel="noopener">Soil food web</a>
-      <span>Who lives in soil and what they do.</span></li>
-    <li><a href="https://charlesdowding.co.uk/" target="_blank" rel="noopener">Charles Dowding</a>
-      <span>No-dig gardening, with decades of side-by-side trials.</span></li>
-    <li><a href="https://en.wikipedia.org/wiki/Cover_crop" target="_blank" rel="noopener">Cover crop</a>
-      <span>Kinds and benefits.</span></li>
     </ul>
     <h3 class="sub">Food Forests</h3>
     <ul class="refs">
@@ -470,6 +805,8 @@
       <span>History and layers.</span></li>
     <li><a href="https://www.agroforestry.co.uk/" target="_blank" rel="noopener">Agroforestry Research Trust</a>
       <span>Martin Crawford&rsquo;s forest garden.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Alley_cropping" target="_blank" rel="noopener">Alley cropping</a>
+      <span>Including the French walnut and wheat trials.</span></li>
     <li><a href="https://beaconfoodforest.org/" target="_blank" rel="noopener">Beacon Food Forest</a>
       <span>A public food forest in Seattle.</span></li>
     </ul>
@@ -522,6 +859,8 @@
       <span>Joel Salatin, rotational grazing with cattle and chickens.</span></li>
     <li><a href="https://en.wikipedia.org/wiki/Rotational_grazing" target="_blank" rel="noopener">Rotational grazing</a>
       <span>Methods and evidence.</span></li>
+    <li><a href="https://doi.org/10.1098/rspb.2006.3721" target="_blank" rel="noopener">Importance of pollinators in changing landscapes for world crops</a>
+      <span>Klein and others, 2007.</span></li>
     <li><a href="https://en.wikipedia.org/wiki/Chinampa" target="_blank" rel="noopener">Chinampa</a>
       <span>The floating gardens.</span></li>
     <li><a href="https://www.fao.org/giahs/" target="_blank" rel="noopener">Globally Important Agricultural Heritage Systems</a>
@@ -537,11 +876,25 @@
       <span>Locally adapted varieties.</span></li>
     <li><a href="https://www.navdanya.org/" target="_blank" rel="noopener">Navdanya</a>
       <span>Community seed banks in India.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Svalbard_Global_Seed_Vault" target="_blank" rel="noopener">Svalbard Global Seed Vault</a>
+      <span>The world&rsquo;s backup of crop seed.</span></li>
     </ul>
   </section>
   <section class="fw-extra" id="further-reading" hidden>
     <h2 class="part">Readings</h2>
     <ul class="refs">
+      <li><a href="https://openlibrary.org/search?q=braiding+sweetgrass+kimmerer" target="_blank" rel="noopener"><em>Braiding Sweetgrass</em></a>
+        <span>Robin Wall Kimmerer, 2013. Plant science and Indigenous teaching, on gifts and reciprocity.</span></li>
+      <li><a href="https://openlibrary.org/search?q=omnivore%27s+dilemma+pollan" target="_blank" rel="noopener"><em>The Omnivore&rsquo;s Dilemma</em></a>
+        <span>Michael Pollan, 2006. Four meals traced back to the land.</span></li>
+      <li><a href="https://openlibrary.org/search?q=one-straw+revolution+fukuoka" target="_blank" rel="noopener"><em>The One-Straw Revolution</em></a>
+        <span>Masanobu Fukuoka, 1975. Farming by doing less.</span></li>
+      <li><a href="https://openlibrary.org/search?q=dirt+to+soil+gabe+brown" target="_blank" rel="noopener"><em>Dirt to Soil</em></a>
+        <span>Gabe Brown, 2018. Rebuilding a farm&rsquo;s soil.</span></li>
+      <li><a href="https://openlibrary.org/search?q=teaming+with+microbes" target="_blank" rel="noopener"><em>Teaming with Microbes</em></a>
+        <span>Jeff Lowenfels and Wayne Lewis, 2006. The soil food web for gardeners.</span></li>
+      <li><a href="https://openlibrary.org/search?q=farmers+of+forty+centuries" target="_blank" rel="noopener"><em>Farmers of Forty Centuries</em></a>
+        <span>F. H. King, 1911. Four thousand years of returning everything.</span></li>
       <li><a href="https://openlibrary.org/works/OL16975983W" target="_blank" rel="noopener"><em>Permaculture: A Designers&rsquo; Manual</em></a>
         <span>Bill Mollison, 1988. The founding book of permaculture.</span></li>
       <li><a href="https://openlibrary.org/works/OL8908355W" target="_blank" rel="noopener"><em>Gaia&rsquo;s Garden</em></a>
