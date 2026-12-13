@@ -244,9 +244,9 @@ body.has-nav:not(.nav-home){padding-top:56px}\
     var age = 'About ' + Math.round(e / 360 * 29.53) + ' days since the new moon';
     // the bar: the mark alone; its name is there for a hover and for screen readers
     // both Moons lead to Charting Pathways, the birth chart
-    var path = url('self-work/charting-pathways.html'), onPath = isHere('self-work/charting-pathways.html');
+    var chart = url('self-work/charting-pathways.html'), onPath = isHere('self-work/charting-pathways.html');   // not 'path': that holds the Moon's shape
     var top = document.createElement('a');
-    top.className = 'sn-moon-top'; top.href = path; if (onPath) top.setAttribute('aria-current', 'page');
+    top.className = 'sn-moon-top'; top.href = chart; if (onPath) top.setAttribute('aria-current', 'page');
     top.setAttribute('aria-label', 'The Moon: ' + name + '. Charting Pathways'); top.title = name + '. ' + age + '. Charting Pathways';
     top.innerHTML = svg('30', 1.2);                         // about the size of the bar mark's sun and first ring (27px across), with a lighter line so it doesn't read heavier
     bar.appendChild(top);
@@ -276,7 +276,7 @@ body.has-nav:not(.nav-home){padding-top:56px}\
     document.head.appendChild(css);
     if (!foot) return;
     var el = document.createElement('a');
-    el.className = 'sn-moon'; el.href = path; el.title = age + '. Charting Pathways';
+    el.className = 'sn-moon'; el.href = chart; el.title = age + '. Charting Pathways';
     el.innerHTML = '<span>' + name + ' &middot; ' + Math.round(lit * 100) + '% lit</span>' + svg('2.2em');
     if (!foot.classList.contains('site-foot')) foot.classList.add('sn-has-moon');
     (foot.querySelector('.foot-row') || foot).appendChild(el);     // the home page keeps a row for it, beside the Sun
