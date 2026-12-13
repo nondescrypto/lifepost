@@ -32,6 +32,10 @@
   .cell .srv{fill:var(--paper)}.cell .dimk{fill:var(--black);font-size:11px}.cell .tw{fill:none;stroke:var(--paper);stroke-width:1.5}
   .cell .band{fill:var(--panel);stroke:var(--accent);stroke-opacity:.3}.cell .acc{fill:var(--accent);font-size:11px;letter-spacing:.1em}
   .cell .dot{fill:none;stroke:var(--accent);stroke-width:1.3}.cell .dot.on{fill:var(--accent)}
+  .cell .vr{fill:var(--panel);stroke:var(--accent);stroke-width:1.3}.cell .acc2{fill:var(--accent)}.cell .warm{stroke:#e0a37f}
+  .cell .seed{fill:var(--gold,#d1a24e)}.cell .seed.off{opacity:.25}.cell .vault{fill:none;stroke:var(--paper);stroke-width:1.5;opacity:.7}
+  .cell .bar{fill:var(--accent);opacity:.55}.cell .bar.pool{opacity:1}.cell .bar.low{fill:#e0a37f;opacity:.9}.cell .need{stroke-dasharray:4 3;opacity:.7}
+  .cell .core{fill:var(--accent);opacity:.85}.cell .sur{fill:var(--panel);stroke:var(--accent);stroke-opacity:.5}
   .section .mini{display:block;width:100%;max-width:300px;margin:10px auto 6px;font-family:var(--sans);overflow:visible}
   .mini .lb{fill:var(--paper);font-size:10px}.mini .dm{opacity:.6}.mini .dk{fill:var(--black)}
   .mini .ln{stroke:var(--paper);stroke-width:1.2;opacity:.45;fill:none}.mini .o3{opacity:.3}.mini .o6{opacity:.6}
@@ -808,16 +812,248 @@
     </div>
     <div class="subpanel" id="basics-shares" role="tabpanel">
     <h2 class="part">What a network shares</h2>
+    <p class="part-lede"><a href="#basics-shapes">Shapes of a network</a> asked how the links run. This asks what travels along them, and which shape suits each. Rarely one: a network of villages can be centralised in its voice, decentralised in its trade, and distributed in everything else.</p>
+    <figure class="cell">
+      <svg viewBox="0 0 640 340" role="img" aria-label="The same eight villages drawn three times. Voice: all linked to one council. Trade, tools and reserves: linked to two market towns. Seed, knowledge, people and care: each village linked to its neighbours">
+        <rect class="band" x="10" y="10" width="620" height="100" rx="4"/>
+        <text x="24" y="48" text-anchor="start">Voice</text>
+        <text x="24" y="68" text-anchor="start" class="acc">Centralised, lightly</text>
+        <text x="24" y="86" text-anchor="start" class="dim">One council speaks for all</text>
+        <rect class="band" x="10" y="120" width="620" height="100" rx="4"/>
+        <text x="24" y="158" text-anchor="start">Trade, tools, reserves</text>
+        <text x="24" y="178" text-anchor="start" class="acc">Decentralised</text>
+        <text x="24" y="196" text-anchor="start" class="dim">Market towns and shared machines</text>
+        <rect class="band" x="10" y="230" width="620" height="100" rx="4"/>
+        <text x="24" y="268" text-anchor="start">Seed, knowledge, people, care</text>
+        <text x="24" y="288" text-anchor="start" class="acc">Distributed</text>
+        <text x="24" y="306" text-anchor="start" class="dim">Neighbour to neighbour</text>
+        <line class="faint" x1="437" y1="36" x2="262" y2="84"/>
+        <line class="faint" x1="437" y1="36" x2="312" y2="84"/>
+        <line class="faint" x1="437" y1="36" x2="362" y2="84"/>
+        <line class="faint" x1="437" y1="36" x2="412" y2="84"/>
+        <line class="faint" x1="437" y1="36" x2="462" y2="84"/>
+        <line class="faint" x1="437" y1="36" x2="512" y2="84"/>
+        <line class="faint" x1="437" y1="36" x2="562" y2="84"/>
+        <line class="faint" x1="437" y1="36" x2="612" y2="84"/>
+        <rect class="srv" x="403" y="22" width="68" height="22" rx="3"/>
+        <text x="437" y="37" text-anchor="middle" class="dimk">council</text>
+        <circle class="vr" cx="262" cy="86" r="7"/><circle class="node" cx="262" cy="86" r="2.5"/>
+        <circle class="vr" cx="312" cy="86" r="7"/><circle class="node" cx="312" cy="86" r="2.5"/>
+        <circle class="vr" cx="362" cy="86" r="7"/><circle class="node" cx="362" cy="86" r="2.5"/>
+        <circle class="vr" cx="412" cy="86" r="7"/><circle class="node" cx="412" cy="86" r="2.5"/>
+        <circle class="vr" cx="462" cy="86" r="7"/><circle class="node" cx="462" cy="86" r="2.5"/>
+        <circle class="vr" cx="512" cy="86" r="7"/><circle class="node" cx="512" cy="86" r="2.5"/>
+        <circle class="vr" cx="562" cy="86" r="7"/><circle class="node" cx="562" cy="86" r="2.5"/>
+        <circle class="vr" cx="612" cy="86" r="7"/><circle class="node" cx="612" cy="86" r="2.5"/>
+        <line x1="337" y1="154" x2="537" y2="154"/>
+        <line class="faint" x1="337" y1="154" x2="262" y2="196"/>
+        <line class="faint" x1="337" y1="154" x2="312" y2="196"/>
+        <line class="faint" x1="337" y1="154" x2="362" y2="196"/>
+        <line class="faint" x1="337" y1="154" x2="412" y2="196"/>
+        <line class="faint" x1="537" y1="154" x2="462" y2="196"/>
+        <line class="faint" x1="537" y1="154" x2="512" y2="196"/>
+        <line class="faint" x1="537" y1="154" x2="562" y2="196"/>
+        <line class="faint" x1="537" y1="154" x2="612" y2="196"/>
+        <circle class="hub" cx="337" cy="154" r="9"/>
+        <circle class="hub" cx="537" cy="154" r="9"/>
+        <circle class="vr" cx="262" cy="196" r="7"/><circle class="node" cx="262" cy="196" r="2.5"/>
+        <circle class="vr" cx="312" cy="196" r="7"/><circle class="node" cx="312" cy="196" r="2.5"/>
+        <circle class="vr" cx="362" cy="196" r="7"/><circle class="node" cx="362" cy="196" r="2.5"/>
+        <circle class="vr" cx="412" cy="196" r="7"/><circle class="node" cx="412" cy="196" r="2.5"/>
+        <circle class="vr" cx="462" cy="196" r="7"/><circle class="node" cx="462" cy="196" r="2.5"/>
+        <circle class="vr" cx="512" cy="196" r="7"/><circle class="node" cx="512" cy="196" r="2.5"/>
+        <circle class="vr" cx="562" cy="196" r="7"/><circle class="node" cx="562" cy="196" r="2.5"/>
+        <circle class="vr" cx="612" cy="196" r="7"/><circle class="node" cx="612" cy="196" r="2.5"/>
+        <line class="faint" x1="262" y1="296" x2="312" y2="268"/>
+        <line class="faint" x1="262" y1="296" x2="362" y2="296"/>
+        <line class="faint" x1="312" y1="268" x2="362" y2="296"/>
+        <line class="faint" x1="312" y1="268" x2="412" y2="268"/>
+        <line class="faint" x1="362" y1="296" x2="412" y2="268"/>
+        <line class="faint" x1="362" y1="296" x2="462" y2="296"/>
+        <line class="faint" x1="412" y1="268" x2="462" y2="296"/>
+        <line class="faint" x1="412" y1="268" x2="512" y2="268"/>
+        <line class="faint" x1="462" y1="296" x2="512" y2="268"/>
+        <line class="faint" x1="462" y1="296" x2="562" y2="296"/>
+        <line class="faint" x1="512" y1="268" x2="562" y2="296"/>
+        <line class="faint" x1="512" y1="268" x2="612" y2="268"/>
+        <line class="faint" x1="562" y1="296" x2="612" y2="268"/>
+        <circle class="vr" cx="262" cy="296" r="7"/><circle class="node" cx="262" cy="296" r="2.5"/>
+        <circle class="vr" cx="312" cy="268" r="7"/><circle class="node" cx="312" cy="268" r="2.5"/>
+        <circle class="vr" cx="362" cy="296" r="7"/><circle class="node" cx="362" cy="296" r="2.5"/>
+        <circle class="vr" cx="412" cy="268" r="7"/><circle class="node" cx="412" cy="268" r="2.5"/>
+        <circle class="vr" cx="462" cy="296" r="7"/><circle class="node" cx="462" cy="296" r="2.5"/>
+        <circle class="vr" cx="512" cy="268" r="7"/><circle class="node" cx="512" cy="268" r="2.5"/>
+        <circle class="vr" cx="562" cy="296" r="7"/><circle class="node" cx="562" cy="296" r="2.5"/>
+        <circle class="vr" cx="612" cy="268" r="7"/><circle class="node" cx="612" cy="268" r="2.5"/>
+        <line class="dash" x1="437" y1="106" x2="437" y2="124"/>
+        <line class="dash" x1="437" y1="216" x2="437" y2="234"/>
+      </svg>
+      <figcaption>One network of eight villages, seen three ways. Each flow takes the shape that suits it.</figcaption>
+    </figure>
+    <h3 class="sub" id="shares-distributed" style="margin-top:36px">Seed, knowledge, people and care</h3>
+    <p class="part-lede">Distributed: what must never be lost, or cut off, belongs in many hands.</p>
+    <figure class="cell">
+      <svg viewBox="0 0 640 260" role="img" aria-label="Left: nine seeds in one store, crossed out. Right: one seed shared to three villages and on to nine; one branch is lost, but six copies remain">
+        <rect class="vault" x="70" y="60" width="140" height="110" rx="6"/>
+        <ellipse class="seed" cx="105" cy="88" rx="6" ry="4"/>
+        <ellipse class="seed" cx="105" cy="116" rx="6" ry="4"/>
+        <ellipse class="seed" cx="105" cy="144" rx="6" ry="4"/>
+        <ellipse class="seed" cx="140" cy="88" rx="6" ry="4"/>
+        <ellipse class="seed" cx="140" cy="116" rx="6" ry="4"/>
+        <ellipse class="seed" cx="140" cy="144" rx="6" ry="4"/>
+        <ellipse class="seed" cx="175" cy="88" rx="6" ry="4"/>
+        <ellipse class="seed" cx="175" cy="116" rx="6" ry="4"/>
+        <ellipse class="seed" cx="175" cy="144" rx="6" ry="4"/>
+        <line class="xx" x1="60" y1="50" x2="220" y2="180"/>
+        <line class="xx" x1="220" y1="50" x2="60" y2="180"/>
+        <text x="140" y="222" text-anchor="middle">Kept in one place</text>
+        <text x="140" y="242" text-anchor="middle" class="dim">One fire or flood, and all is lost</text>
+        <line x1="380" y1="115" x2="470" y2="55"/>
+        <line x1="380" y1="115" x2="470" y2="115"/>
+        <line x1="380" y1="115" x2="470" y2="175"/>
+        <line x1="470" y1="55" x2="570" y2="33"/>
+        <line x1="470" y1="55" x2="570" y2="55"/>
+        <line x1="470" y1="55" x2="570" y2="77"/>
+        <line class="gone" x1="470" y1="115" x2="570" y2="93"/>
+        <line class="gone" x1="470" y1="115" x2="570" y2="115"/>
+        <line class="gone" x1="470" y1="115" x2="570" y2="137"/>
+        <line x1="470" y1="175" x2="570" y2="153"/>
+        <line x1="470" y1="175" x2="570" y2="175"/>
+        <line x1="470" y1="175" x2="570" y2="197"/>
+        <ellipse class="seed" cx="380" cy="115" rx="6" ry="4"/>
+        <ellipse class="seed" cx="470" cy="55" rx="6" ry="4"/>
+        <ellipse class="seed off" cx="470" cy="115" rx="6" ry="4"/>
+        <ellipse class="seed" cx="470" cy="175" rx="6" ry="4"/>
+        <ellipse class="seed" cx="570" cy="33" rx="6" ry="4"/>
+        <ellipse class="seed" cx="570" cy="55" rx="6" ry="4"/>
+        <ellipse class="seed" cx="570" cy="77" rx="6" ry="4"/>
+        <ellipse class="seed off" cx="570" cy="93" rx="6" ry="4"/>
+        <ellipse class="seed off" cx="570" cy="115" rx="6" ry="4"/>
+        <ellipse class="seed off" cx="570" cy="137" rx="6" ry="4"/>
+        <ellipse class="seed" cx="570" cy="153" rx="6" ry="4"/>
+        <ellipse class="seed" cx="570" cy="175" rx="6" ry="4"/>
+        <ellipse class="seed" cx="570" cy="197" rx="6" ry="4"/>
+        <line class="xx" x1="460" y1="105" x2="480" y2="125"/>
+        <line class="xx" x1="460" y1="125" x2="480" y2="105"/>
+        <text x="480" y="222" text-anchor="middle">Kept in many hands</text>
+        <text x="480" y="242" text-anchor="middle" class="dim">Lose one, and the rest still grow</text>
+      </svg>
+      <figcaption>The same rule as the phones in Shapes of a network: no single place whose loss takes everything with it.</figcaption>
+    </figure>
     <div class="cards">
-      <section class="section"><h3>Seed and knowledge</h3><span class="who">Learning</span>
-        <p>Seed banks, skill exchanges, visiting teachers, shared courses.</p></section>
-      <section class="section"><h3>Trade</h3><span class="who">Value</span>
-        <p>Surplus from one village meets need in another. Mutual credit and local currencies. See <a href="money.html#credit">Exchange</a>.</p></section>
-      <section class="section"><h3>People</h3><span class="who">Movement</span>
-        <p>Volunteers, young people, elders and specialists moving between places.</p></section>
-      <section class="section"><h3>Voice and defence</h3><span class="who">Together</span>
-        <p>Legal help, land rights, a shared voice to government, aid after disasters.</p></section>
+      <section class="section"><h3>Seed and knowledge</h3><span class="who">Keep many copies</span>
+        <p>Seed libraries and seed swaps in every village, skill exchanges, visiting teachers, open courses. Norway&rsquo;s Svalbard vault keeps duplicates of the world&rsquo;s seed collections: a backup, not the only copy.</p></section>
+      <section class="section"><h3>People</h3><span class="who">Move freely</span>
+        <p>Volunteers, apprentices, elders and specialists travelling between places, carrying skills with them. WWOOF, begun in England in 1971, links travellers with organic farms that host them.</p></section>
+      <section class="section"><h3>Care and mutual aid</h3><span class="who">Neighbour to neighbour</span>
+        <p>When something goes wrong, the first help comes from nearby. Neighbours who already help each other need no one&rsquo;s permission to act.</p></section>
     </div>
+    <h3 class="sub" id="shares-decentral" style="margin-top:36px">Trade, tools and reserves</h3>
+    <p class="part-lede">Decentralised: what needs gathering, scale or a meeting place works best through a few hubs.</p>
+    <figure class="cell">
+      <svg viewBox="0 0 640 330" role="img" aria-label="Bars of harvest over eight years for three villages and for all three shared. Each village alone falls below what it needs in two or three years; shared, no year falls short">
+        <text x="320" y="18" text-anchor="middle" class="dim">Harvest each year, against what a village needs</text>
+        <text x="24" y="72" text-anchor="start">Village A</text>
+        <rect class="bar" x="140" y="35" width="24" height="45"/>
+        <rect class="bar low" x="176" y="60" width="24" height="20"/>
+        <rect class="bar" x="212" y="40" width="24" height="40"/>
+        <rect class="bar" x="248" y="30" width="24" height="50"/>
+        <rect class="bar low" x="284" y="65" width="24" height="15"/>
+        <rect class="bar" x="320" y="35" width="24" height="45"/>
+        <rect class="bar" x="356" y="45" width="24" height="35"/>
+        <rect class="bar" x="392" y="40" width="24" height="40"/>
+        <line class="need" x1="132" y1="50" x2="428" y2="50"/>
+        <text x="450" y="72" text-anchor="start" class="dim">2 hungry years</text>
+        <text x="24" y="136" text-anchor="start">Village B</text>
+        <rect class="bar low" x="140" y="119" width="24" height="25"/>
+        <rect class="bar" x="176" y="99" width="24" height="45"/>
+        <rect class="bar" x="212" y="109" width="24" height="35"/>
+        <rect class="bar low" x="248" y="129" width="24" height="15"/>
+        <rect class="bar" x="284" y="99" width="24" height="45"/>
+        <rect class="bar" x="320" y="104" width="24" height="40"/>
+        <rect class="bar low" x="356" y="124" width="24" height="20"/>
+        <rect class="bar" x="392" y="99" width="24" height="45"/>
+        <line class="need" x1="132" y1="114" x2="428" y2="114"/>
+        <text x="450" y="136" text-anchor="start" class="dim">3 hungry years</text>
+        <text x="24" y="200" text-anchor="start">Village C</text>
+        <rect class="bar" x="140" y="168" width="24" height="40"/>
+        <rect class="bar" x="176" y="173" width="24" height="35"/>
+        <rect class="bar low" x="212" y="193" width="24" height="15"/>
+        <rect class="bar" x="248" y="163" width="24" height="45"/>
+        <rect class="bar" x="284" y="168" width="24" height="40"/>
+        <rect class="bar low" x="320" y="188" width="24" height="20"/>
+        <rect class="bar" x="356" y="163" width="24" height="45"/>
+        <rect class="bar low" x="392" y="183" width="24" height="25"/>
+        <line class="need" x1="132" y1="178" x2="428" y2="178"/>
+        <text x="450" y="200" text-anchor="start" class="dim">3 hungry years</text>
+        <text x="24" y="264" text-anchor="start" class="acc2">Shared</text>
+        <rect class="bar pool" x="140" y="235.5" width="24" height="36.5"/>
+        <rect class="bar pool" x="176" y="238.5" width="24" height="33.5"/>
+        <rect class="bar pool" x="212" y="242.0" width="24" height="30.0"/>
+        <rect class="bar pool" x="248" y="235.5" width="24" height="36.5"/>
+        <rect class="bar pool" x="284" y="238.5" width="24" height="33.5"/>
+        <rect class="bar pool" x="320" y="237.0" width="24" height="35.0"/>
+        <rect class="bar pool" x="356" y="238.5" width="24" height="33.5"/>
+        <rect class="bar pool" x="392" y="235.5" width="24" height="36.5"/>
+        <line class="need" x1="132" y1="242" x2="428" y2="242"/>
+        <text x="450" y="264" text-anchor="start" class="acc2">no hungry years</text>
+        <text x="450" y="40" text-anchor="start" class="dim">dashed line: enough</text>
+      </svg>
+      <figcaption>Illustrative numbers. Three villages whose bad years fall at different times. Alone, each goes hungry two or three years in eight; sharing a store between them, none does.</figcaption>
+    </figure>
+    <div class="cards">
+      <section class="section"><h3>Trade</h3><span class="who">Market towns</span>
+        <p>Surplus from one village meets need in another, at markets in a few towns. Mutual credit and local currencies let villages trade without much money. See <a href="money.html#credit">Credit and Hours</a>.</p></section>
+      <section class="section"><h3>Tools and machines</h3><span class="who">Small here, big shared</span>
+        <p>Hand tools in every village, through a tool library. Bigger machines, such as a mill, a seed cleaner or a sawmill, kept at a hub and shared by several.</p></section>
+      <section class="section"><h3>Reserves</h3><span class="who">Pool the risk</span>
+        <p>A shared grain store, or a fund that pays out to whichever village has the bad year. Every village puts in; whichever is struck draws out.</p></section>
+    </div>
+    <h3 class="sub" id="shares-voice" style="margin-top:36px">Voice and defence</h3>
+    <p class="part-lede">Centralised, lightly: the one place a network should speak as one.</p>
+    <div class="cards">
+      <section class="section"><h3>One voice outward</h3><span class="who">Together</span>
+        <p>Legal help, land rights, a voice to government and to markets. La Via Campesina, founded in 1993, joins peasant and small-farmer groups around the world in this way.</p></section>
+      <section class="section"><h3>Decided below</h3><span class="who">Lightly</span>
+        <p>Delegates carry the villages&rsquo; decisions up; the council coordinates rather than commands, as Bookchin proposed. See <a href="#basics-small">Network design</a>.</p></section>
+    </div>
+    <h3 class="sub" id="shares-core" style="margin-top:36px">Keep the core, share the surplus</h3>
+    <p class="part-lede">A network makes each village stronger only if each can still stand alone.</p>
+    <figure class="cell">
+      <svg viewBox="0 0 640 270" role="img" aria-label="Left: a village keeps enough to live at its core and sends only its surplus outward. Right: a village sends away even its core, and depends on the network">
+        <circle class="sur" cx="160" cy="120" r="80"/>
+        <circle class="core" cx="160" cy="120" r="46"/>
+        <circle class="sur" cx="480" cy="120" r="80"/>
+        <circle class="core" cx="480" cy="120" r="22"/>
+        <text x="160" y="124" text-anchor="middle" class="dimk">enough to live</text>
+        <text x="160" y="58" text-anchor="middle" class="dim">surplus</text>
+        <line class="arr" x1="231.0" y1="79.0" x2="253.5" y2="66.0"/><polygon class="ah" points="257.0,64.0 253.1,69.8 250.0,64.5"/>
+        <line class="arr" x1="231.0" y1="161.0" x2="253.5" y2="174.0"/><polygon class="ah" points="257.0,176.0 250.0,175.5 253.1,170.2"/>
+        <line class="arr" x1="89.0" y1="161.0" x2="66.5" y2="174.0"/><polygon class="ah" points="63.0,176.0 66.9,170.2 70.0,175.5"/>
+        <line class="arr" x1="89.0" y1="79.0" x2="66.5" y2="66.0"/><polygon class="ah" points="63.0,64.0 70.0,64.5 66.9,69.8"/>
+        <text x="160" y="236" text-anchor="middle">Share the surplus</text>
+        <text x="160" y="256" text-anchor="middle" class="dim">The village can still stand alone</text>
+        <text x="480" y="58" text-anchor="middle" class="dim">all sent away</text>
+        <text x="480" y="160" text-anchor="middle" class="dim">too little left</text>
+        <line class="arr warm" x1="502.5" y1="107.0" x2="573.5" y2="66.0"/><polygon class="ah" points="577.0,64.0 573.1,69.8 570.0,64.5"/>
+        <line class="arr warm" x1="506.0" y1="120.0" x2="588.0" y2="120.0"/><polygon class="ah" points="592.0,120.0 585.7,123.0 585.7,117.0"/>
+        <line class="arr warm" x1="502.5" y1="133.0" x2="573.5" y2="174.0"/><polygon class="ah" points="577.0,176.0 570.0,175.5 573.1,170.2"/>
+        <line class="arr warm" x1="457.5" y1="133.0" x2="386.5" y2="174.0"/><polygon class="ah" points="383.0,176.0 386.9,170.2 390.0,175.5"/>
+        <line class="arr warm" x1="454.0" y1="120.0" x2="372.0" y2="120.0"/><polygon class="ah" points="368.0,120.0 374.3,117.0 374.3,123.0"/>
+        <line class="arr warm" x1="457.5" y1="107.0" x2="386.5" y2="66.0"/><polygon class="ah" points="383.0,64.0 390.0,64.5 386.9,69.8"/>
+        <text x="480" y="236" text-anchor="middle">Share the core</text>
+        <text x="480" y="256" text-anchor="middle" class="dim">It hangs on the network</text>
+      </svg>
+      <figcaption>Gandhi&rsquo;s and Schumacher&rsquo;s rule again: each village meets its own needs first, and the network carries the rest. See <a href="#basics-circle">The oceanic circle</a>.</figcaption>
+    </figure>
+    <div class="scroll"><table><thead><tr><th>What flows</th><th>Shape</th><th>Why</th></tr></thead><tbody>
+      <tr><td>Seed and knowledge</td><td>Distributed</td><td>Must never be lost in one place</td></tr>
+      <tr><td>People and care</td><td>Distributed</td><td>Help comes fastest from nearby</td></tr>
+      <tr><td>Trade</td><td>Decentralised</td><td>Needs places to meet</td></tr>
+      <tr><td>Tools and machines</td><td>Decentralised</td><td>Big machines are worth sharing; small ones belong at home</td></tr>
+      <tr><td>Reserves</td><td>Decentralised</td><td>Pooled, they even out bad years</td></tr>
+      <tr><td>Voice and defence</td><td>Centralised, lightly</td><td>Strength in one voice, decided below</td></tr>
+    </tbody></table></div>
     </div>
   </section>
 
@@ -1012,6 +1248,22 @@
       <span>The thirteen addresses at the top of the internet&rsquo;s names.</span></li>
     <li><a href="https://en.wikipedia.org/wiki/Distributed_generation" target="_blank" rel="noopener">Distributed generation</a>
       <span>Power made close to where it is used.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Seed_library" target="_blank" rel="noopener">Seed library</a>
+      <span>Seeds lent and returned each season.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Community_seed_bank" target="_blank" rel="noopener">Community seed bank</a>
+      <span>Seed kept by and for a community.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Svalbard_Global_Seed_Vault" target="_blank" rel="noopener">Svalbard Global Seed Vault</a>
+      <span>Backup duplicates of the world&rsquo;s seed collections.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/WWOOF" target="_blank" rel="noopener">WWOOF</a>
+      <span>Begun in England in 1971.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Mutual_aid_(organization_theory)" target="_blank" rel="noopener">Mutual aid</a>
+      <span>Neighbours meeting each other&rsquo;s needs.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Tool_library" target="_blank" rel="noopener">Tool library</a>
+      <span>Tools lent like books.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Risk_pool" target="_blank" rel="noopener">Risk pool</a>
+      <span>Sharing the cost of bad luck.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Via_Campesina" target="_blank" rel="noopener">La Via Campesina</a>
+      <span>Peasant and small-farmer movement, founded 1993.</span></li>
     <li><a href="https://en.wikipedia.org/wiki/Small_Is_Beautiful" target="_blank" rel="noopener">Small Is Beautiful</a>
       <span>E. F. Schumacher, 1973.</span></li>
     <li><a href="https://en.wikipedia.org/wiki/E._F._Schumacher" target="_blank" rel="noopener">E. F. Schumacher</a>
