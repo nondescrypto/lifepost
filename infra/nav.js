@@ -28,7 +28,7 @@
     {name: 'Net Work', href: 'net-work/index.html', accent: '#8193d0', groups: [
       {name: 'Community', href: 'net-work/community.html', items: [['Village design', 'net-work/village-design.html'], ['Network design', 'net-work/network-design.html'], ['Virtual states', 'net-work/virtual-states.html']]},
       {name: 'Technology', href: 'net-work/technology.html', button: ['Sharing Tech', 'net-work/sharing-tech.html'], items: [['AI', 'net-work/ai.html'], ['Blockchain', 'net-work/blockchain.html'], ['Compute', 'net-work/compute.html'], ['FOSS & Privacy', 'net-work/foss.html']]},
-      {name: 'Exchange', href: 'net-work/exchange.html', items: [['Money', 'net-work/money.html'], ['Markets', 'net-work/markets.html'], ['Circular economy', 'net-work/circular-economy.html']]}
+      {name: 'Exchange', href: 'net-work/exchange.html', items: [['Money', 'net-work/money.html'], ['Markets', 'net-work/markets.html'], ['Circular economy', 'net-work/circular-economy.html'], ['Alternatives', 'net-work/alternatives.html']]}
     ]}
   ];
   var EXTRA = [['Writing', 'index.html#writing'], ['Connect', 'consult.html']];
