@@ -22,6 +22,7 @@
     <button type="button" class="fw-side" data-extra="sources" aria-pressed="false">Sources</button>
     <div class="fw-mid" role="tablist" aria-label="Circular Economy">
       <button type="button" role="tab" data-fw="basics" aria-controls="basics">Basics</button>
+      <button type="button" role="tab" data-fw="past" aria-controls="past">History</button>
       <button type="button" role="tab" data-fw="the-loops" aria-controls="the-loops">The Loops</button>
       <button type="button" role="tab" data-fw="in-practice" aria-controls="in-practice">In Practice</button>
       <button type="button" role="tab" data-fw="vision" aria-controls="vision">Vision</button>
@@ -32,6 +33,9 @@
   <section class="fw" id="basics" role="tabpanel">
     <h2 class="part" id="basics-big">Basics</h2>
     <p class="part-lede">Most of the economy runs in a straight line: take, make, use, throw away. A circular economy bends the line into loops, so what is left over becomes the input for something else.</p>
+    <div class="subtabs" role="tablist" aria-label="Sections"><button type="button" role="tab" data-sub="basics-what" aria-controls="basics-what">From line to loop</button><button type="button" role="tab" data-sub="basics-gap" aria-controls="basics-gap">The gap</button><button type="button" role="tab" data-sub="basics-ladder" aria-controls="basics-ladder">Ten Rs</button></div>
+    <div class="subpanel" id="basics-what" role="tabpanel">
+    <h2 class="part">From line to loop</h2>
     <figure class="cell">
       <svg viewBox="0 0 640 340" role="img" aria-label="Top: a straight line from take to make to use to waste. Bottom: a loop from make to use to repair and reuse to recover and back to make.">
         <defs><marker id="ce-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:#8193d0"/></marker></defs>
@@ -61,6 +65,197 @@
       <section class="section"><h3>Older than the name</h3><span class="who">Mottainai</span>
         <p>Japanese has a word for regret at waste. Most villages in history were circular because they had to be: mending, handing down, composting.</p></section>
     </div>
+    </div>
+    <div class="subpanel" id="basics-gap" role="tabpanel">
+    <h2 class="part">The gap</h2>
+    <p class="part-lede">The world uses more material every year, and a shrinking share of it comes back. That is the circularity gap.</p>
+    <figure class="cell">
+      <svg viewBox="0 0 640 266" role="img" aria-label="Bars of the global circularity rate from the Circularity Gap Reports: 9.1% in the 2018 report, 8.6% in the 2022 report, 7.2% in the 2024 report and 6.9% in the 2025 report">
+        <text x="320" y="20" text-anchor="middle" class="dim">Share of materials entering the world economy that are recycled</text>
+        <rect class="ai-bar" x="80" y="75.3" width="80" height="154.7" rx="2"><title>2018 report: 9.1%</title></rect>
+        <text x="120" y="69.3" text-anchor="middle" class="head">9.1%</text>
+        <text x="120" y="250" text-anchor="middle" class="dim">2018 report</text>
+        <rect class="ai-bar" x="210" y="83.8" width="80" height="146.2" rx="2"><title>2022 report: 8.6%</title></rect>
+        <text x="250" y="77.8" text-anchor="middle" class="head">8.6%</text>
+        <text x="250" y="250" text-anchor="middle" class="dim">2022 report</text>
+        <rect class="ai-bar" x="340" y="107.6" width="80" height="122.4" rx="2"><title>2024 report: 7.2%</title></rect>
+        <text x="380" y="101.6" text-anchor="middle" class="head">7.2%</text>
+        <text x="380" y="250" text-anchor="middle" class="dim">2024 report</text>
+        <rect class="ai-bar" x="470" y="112.7" width="80" height="117.3" rx="2"><title>2025 report: 6.9%</title></rect>
+        <text x="510" y="106.7" text-anchor="middle" class="head">6.9%</text>
+        <text x="510" y="250" text-anchor="middle" class="dim">2025 report</text>
+        <line x1="60" y1="230" x2="600" y2="230"/>
+      </svg>
+      <figcaption>Circle Economy&rsquo;s Circularity Gap Reports. Recycling grows, but use grows faster, so the share falls.</figcaption>
+    </figure>
+    <div class="cards four">
+      <section class="section"><h3>Tripled</h3><span class="who">Since 1970</span>
+        <p>The extraction of materials from the earth tripled in fifty years, the UN&rsquo;s International Resource Panel found in 2024. Without change, it could rise another 60% by 2060.</p></section>
+      <section class="section"><h3>Unequal</h3><span class="who">Who uses it</span>
+        <p>People in high-income countries use six times more materials than those in low-income ones, and cause ten times the climate impact.</p></section>
+      <section class="section"><h3>The climate link</h3><span class="who">Over 60%</span>
+        <p>Extracting and processing materials causes over 60% of the gases that warm the planet. Clean energy alone cannot close that gap.</p></section>
+      <section class="section"><h3>The ceiling</h3><span class="who">25%</span>
+        <p>Even if everything recyclable were recycled, without using less, the world would reach only about 25% circular. Using less has to come first.</p></section>
+    </div>
+    </div>
+    <div class="subpanel" id="basics-ladder" role="tabpanel">
+    <h2 class="part">Ten Rs</h2>
+    <p class="part-lede">Not all loops are equal. Researchers rank them as a ladder of &ldquo;Rs&rdquo;: the higher the rung, the more value and energy is kept.</p>
+    <figure class="cell">
+      <svg viewBox="0 0 640 300" role="img" aria-label="The ten Rs as a ladder, most circular at the top: R0 refuse, R1 rethink, R2 reduce, R3 reuse, R4 repair, R5 refurbish, R6 remanufacture, R7 repurpose, R8 recycle, R9 recover energy">
+        <rect class="ai-step" x="110.0" y="14" width="500" height="24" rx="4"/>
+        <text x="122.0" y="30" text-anchor="start" class="dim">R0</text>
+        <text x="154.0" y="30" text-anchor="start">Refuse</text>
+        <text x="598.0" y="30" text-anchor="end" class="dim">do without it</text>
+        <rect class="ai-step" x="123.0" y="42" width="474" height="24" rx="4"/>
+        <text x="135.0" y="58" text-anchor="start" class="dim">R1</text>
+        <text x="167.0" y="58" text-anchor="start">Rethink</text>
+        <text x="585.0" y="58" text-anchor="end" class="dim">share it, use it more</text>
+        <rect class="ai-step" x="136.0" y="70" width="448" height="24" rx="4"/>
+        <text x="148.0" y="86" text-anchor="start" class="dim">R2</text>
+        <text x="180.0" y="86" text-anchor="start">Reduce</text>
+        <text x="572.0" y="86" text-anchor="end" class="dim">make it with less</text>
+        <rect class="ai-chip" x="149.0" y="98" width="422" height="24" rx="4"/>
+        <text x="161.0" y="114" text-anchor="start" class="dim">R3</text>
+        <text x="193.0" y="114" text-anchor="start">Reuse</text>
+        <text x="559.0" y="114" text-anchor="end" class="dim">pass it on as it is</text>
+        <rect class="ai-chip" x="162.0" y="126" width="396" height="24" rx="4"/>
+        <text x="174.0" y="142" text-anchor="start" class="dim">R4</text>
+        <text x="206.0" y="142" text-anchor="start">Repair</text>
+        <text x="546.0" y="142" text-anchor="end" class="dim">fix it</text>
+        <rect class="ai-chip" x="175.0" y="154" width="370" height="24" rx="4"/>
+        <text x="187.0" y="170" text-anchor="start" class="dim">R5</text>
+        <text x="219.0" y="170" text-anchor="start">Refurbish</text>
+        <text x="533.0" y="170" text-anchor="end" class="dim">bring it up to date</text>
+        <rect class="ai-chip" x="188.0" y="182" width="344" height="24" rx="4"/>
+        <text x="200.0" y="198" text-anchor="start" class="dim">R6</text>
+        <text x="232.0" y="198" text-anchor="start">Remanufacture</text>
+        <text x="520.0" y="198" text-anchor="end" class="dim">rebuild it as new</text>
+        <rect class="ai-chip" x="201.0" y="210" width="318" height="24" rx="4"/>
+        <text x="213.0" y="226" text-anchor="start" class="dim">R7</text>
+        <text x="245.0" y="226" text-anchor="start">Repurpose</text>
+        <text x="507.0" y="226" text-anchor="end" class="dim">use its parts for something else</text>
+        <rect class="ai-chip" x="214.0" y="238" width="292" height="24" rx="4"/>
+        <text x="226.0" y="254" text-anchor="start" class="dim">R8</text>
+        <text x="258.0" y="254" text-anchor="start">Recycle</text>
+        <text x="494.0" y="254" text-anchor="end" class="dim">melt or shred it</text>
+        <rect class="ai-chip" x="227.0" y="266" width="266" height="24" rx="4"/>
+        <text x="239.0" y="282" text-anchor="start" class="dim">R9</text>
+        <text x="271.0" y="282" text-anchor="start">Recover</text>
+        <text x="481.0" y="282" text-anchor="end" class="dim">burn it for energy</text>
+        <text x="20" y="28" text-anchor="start" class="loop-acc">most</text>
+        <text x="20" y="42" text-anchor="start" class="loop-acc">circular</text>
+        <text x="20" y="272" text-anchor="start" class="dim">least</text>
+        <text x="20" y="286" text-anchor="start" class="dim">circular</text>
+        <line class="faint" x1="40" y1="52" x2="40.0" y2="252.0"/><polygon class="loop-ah" points="40,256 37.0,249.7 43.0,249.7"/>
+      </svg>
+      <figcaption>After Potting and colleagues, Netherlands Environmental Assessment Agency, 2017. Recycling is near the bottom.</figcaption>
+    </figure>
+    <div class="together"><h3>Up the ladder</h3>
+      <p>Most effort and money still goes to the bottom rungs, recycling and burning, because they fit the old system: buy, use, throw. The top rungs, refusing, sharing and reducing, change the system itself, and earn no one a sale.</p></div>
+    </div>
+  </section>
+
+  <section class="fw" id="past" role="tabpanel" hidden>
+    <div class="tabs" role="tablist" aria-label="History">
+      <button type="button" role="tab" data-view="ideas" aria-controls="ideas">Ideas and Thinkers</button>
+      <button type="button" role="tab" data-view="before" aria-controls="before">Before the Name</button>
+    </div>
+    <section class="panel" id="ideas" role="tabpanel">
+      <h2 class="part" id="ideas-big">Ideas and thinkers</h2>
+      <p class="part-lede">The idea that an economy should run in loops grew from ecology, engineering and economics over sixty years.</p>
+      <figure class="cell">
+        <svg viewBox="0 0 640 486" role="img" aria-label="Timeline of circular ideas: 1966 Boulding’s Spaceship Earth; 1972 The Limits to Growth; 1976 Stahel and Reday on keeping products in use; 1989 industrial ecology; 1990 Pearce and Turner name the circular economy; 1997 Biomimicry; 2002 Cradle to Cradle; 2009 China’s circular economy law; 2010 the Ellen MacArthur Foundation; 2015 the EU action plan; 2017 Doughnut Economics">
+          <line x1="130" y1="16" x2="130" y2="478"/>
+          <circle class="node" cx="130" cy="24" r="6"/>
+          <text x="115" y="29" text-anchor="end" class="dim">1966</text>
+          <text x="150" y="24" text-anchor="start">Spaceship Earth</text>
+          <text x="150" y="41" text-anchor="start" class="dim">Boulding: a closed system, not an open range</text>
+          <circle class="node" cx="130" cy="66" r="6"/>
+          <text x="115" y="71" text-anchor="end" class="dim">1972</text>
+          <text x="150" y="66" text-anchor="start">The Limits to Growth</text>
+          <text x="150" y="83" text-anchor="start" class="dim">Endless growth on a finite planet</text>
+          <circle class="node" cx="130" cy="108" r="6"/>
+          <text x="115" y="113" text-anchor="end" class="dim">1976</text>
+          <text x="150" y="108" text-anchor="start">From cradle back to cradle</text>
+          <text x="150" y="125" text-anchor="start" class="dim">Stahel and Reday: keep products in use</text>
+          <circle class="node" cx="130" cy="150" r="6"/>
+          <text x="115" y="155" text-anchor="end" class="dim">1989</text>
+          <text x="150" y="150" text-anchor="start">Industrial ecology</text>
+          <text x="150" y="167" text-anchor="start" class="dim">Frosch and Gallopoulos: factories as ecosystems</text>
+          <circle class="node" cx="130" cy="192" r="6"/>
+          <text x="115" y="197" text-anchor="end" class="dim">1990</text>
+          <text x="150" y="192" text-anchor="start">“Circular economy”</text>
+          <text x="150" y="209" text-anchor="start" class="dim">Pearce and Turner name it</text>
+          <circle class="node" cx="130" cy="234" r="6"/>
+          <text x="115" y="239" text-anchor="end" class="dim">1997</text>
+          <text x="150" y="234" text-anchor="start">Biomimicry</text>
+          <text x="150" y="251" text-anchor="start" class="dim">Benyus: learn from how nature makes things</text>
+          <circle class="node" cx="130" cy="276" r="6"/>
+          <text x="115" y="281" text-anchor="end" class="dim">2002</text>
+          <text x="150" y="276" text-anchor="start">Cradle to Cradle</text>
+          <text x="150" y="293" text-anchor="start" class="dim">McDonough and Braungart: waste equals food</text>
+          <circle class="node" cx="130" cy="318" r="6"/>
+          <text x="115" y="323" text-anchor="end" class="dim">2009</text>
+          <text x="150" y="318" text-anchor="start">China’s law</text>
+          <text x="150" y="335" text-anchor="start" class="dim">The first national circular economy law</text>
+          <circle class="node" cx="130" cy="360" r="6"/>
+          <text x="115" y="365" text-anchor="end" class="dim">2010</text>
+          <text x="150" y="360" text-anchor="start">Ellen MacArthur Foundation</text>
+          <text x="150" y="377" text-anchor="start" class="dim">The idea goes to business</text>
+          <circle class="node" cx="130" cy="402" r="6"/>
+          <text x="115" y="407" text-anchor="end" class="dim">2015</text>
+          <text x="150" y="402" text-anchor="start">EU action plan</text>
+          <text x="150" y="419" text-anchor="start" class="dim">Circular economy becomes policy</text>
+          <circle class="node" cx="130" cy="444" r="6"/>
+          <text x="115" y="449" text-anchor="end" class="dim">2017</text>
+          <text x="150" y="444" text-anchor="start">Doughnut Economics</text>
+          <text x="150" y="461" text-anchor="start" class="dim">Raworth: within the planet’s limits</text>
+        </svg>
+        <figcaption>The idea took about fifty years to travel from essays to laws.</figcaption>
+      </figure>
+      <div class="cards four">
+        <section class="section"><h3>Kenneth Boulding</h3><span class="who">1966</span>
+          <p>The &ldquo;cowboy economy&rdquo; of open plains and endless frontier must give way to a &ldquo;spaceman economy&rdquo;, where everything is recycled because the ship is closed.</p></section>
+        <section class="section"><h3>Walter Stahel</h3><span class="who">1976, 1982</span>
+          <p>With Geneviève Reday, a report for the European Commission argued that extending the life of products would save energy and create work. <i>The Product-Life Factor</i> followed: sell performance, not things.</p></section>
+        <section class="section"><h3>Frosch and Gallopoulos</h3><span class="who">1989</span>
+          <p>Two General Motors researchers asked, in <i>Scientific American</i>, why factories could not work like ecosystems, each one&rsquo;s waste another&rsquo;s food.</p></section>
+        <section class="section"><h3>Pearce and Turner</h3><span class="who">1990</span>
+          <p>Two British environmental economists gave the &ldquo;circular economy&rdquo; its name, in a textbook on natural resources.</p></section>
+        <section class="section"><h3>Janine Benyus</h3><span class="who">1997</span>
+          <p><i>Biomimicry</i>: nature has no waste. Copy how a forest or a reef handles materials.</p></section>
+        <section class="section"><h3>McDonough and Braungart</h3><span class="who">2002</span>
+          <p><i>Cradle to Cradle</i>: design every product so it is either safe food for the soil or a material for industry forever.</p></section>
+        <section class="section"><h3>Gunter Pauli</h3><span class="who">2010</span>
+          <p><i>The Blue Economy</i>: hundreds of cases where one industry&rsquo;s waste, like coffee grounds for growing mushrooms, starts another.</p></section>
+        <section class="section"><h3>Kate Raworth</h3><span class="who">2017</span>
+          <p><i>Doughnut Economics</i>: an economy between a social floor and an ecological ceiling. Amsterdam adopted it as policy in 2020.</p></section>
+      </div>
+      <div class="together"><h3>A crowded word</h3>
+        <p>By 2017, researchers led by Julian Kirchherr found 114 definitions of &ldquo;circular economy&rdquo;. Most described it as reduce, reuse, recycle; few said it needs the whole system to change. The word is now so popular that it can mean almost anything.</p></div>
+    </section>
+    <section class="panel" id="before" role="tabpanel" hidden>
+      <h2 class="part" id="before-big">Before the name</h2>
+      <p class="part-lede">Long before the name, most people lived circularly, because new things were dear and labour was cheap.</p>
+      <div class="cards">
+        <section class="section"><h3>Mottainai</h3><span class="who">Japan</span>
+          <p>A word for regret at waste. In Edo Japan, human waste from cities was bought by farmers as fertiliser, and old cloth passed through many uses.</p></section>
+        <section class="section"><h3>Rag-and-bone men</h3><span class="who">Britain</span>
+          <p>Collectors bought rags for paper, bones for glue and fertiliser, and scrap metal for the foundry. Victorian &ldquo;dust-yards&rdquo; sorted a city&rsquo;s ash and rubbish for sale.</p></section>
+        <section class="section"><h3>Make Do and Mend</h3><span class="who">1943</span>
+          <p>Wartime Britain issued booklets on mending clothes. Rationing turned thrift into a duty.</p></section>
+        <section class="section"><h3>Kabadiwala</h3><span class="who">India</span>
+          <p>Door-to-door buyers of paper, metal and plastic still feed a vast informal recycling trade, much of it run by the poorest.</p></section>
+        <section class="section"><h3>Cuba</h3><span class="who">1990s</span>
+          <p>Cut off from imports in the &ldquo;Special Period&rdquo;, Cubans kept 1950s cars, fridges and fans running for decades by repairing and remaking.</p></section>
+        <section class="section"><h3>Deposit bottles</h3><span class="who">Everywhere</span>
+          <p>Milk and beer bottles were collected, washed and refilled as a matter of course for most of the twentieth century.</p></section>
+      </div>
+      <div class="together"><h3>What changed</h3>
+        <p>Cheap energy, cheap materials and dear labour made it cheaper to throw away and buy new than to repair. The circular economy is partly an attempt to make the old habits pay again.</p></div>
+    </section>
   </section>
 
   <section class="fw" id="the-loops" role="tabpanel" hidden>
@@ -159,12 +354,59 @@
 
   <section class="fw" id="in-practice" role="tabpanel" hidden>
     <div class="tabs" role="tablist" aria-label="In Practice">
+      <button type="button" role="tab" data-view="world" aria-controls="world">Around the World</button>
       <button type="button" role="tab" data-view="works" aria-controls="works">What Works</button>
+      <button type="button" role="tab" data-view="experiments" aria-controls="experiments">Experiments</button>
       <button type="button" role="tab" data-view="fails" aria-controls="fails">What Fails</button>
       <button type="button" role="tab" data-view="takes" aria-controls="takes">What It Takes</button>
       <button type="button" role="tab" data-view="home" aria-controls="home">At Home</button>
     </div>
-    <section class="panel" id="works" role="tabpanel">
+    <section class="panel" id="world" role="tabpanel">
+      <h2 class="part" id="world-big">Around the world</h2>
+      <p class="part-lede">Countries, cities and towns have closed real loops. The successes share a pattern: a clear incentive, a simple system, and trust.</p>
+      <figure class="cell">
+        <svg viewBox="0 0 640 212" role="img" aria-label="Bars of the circular material use rate in 2024: the Netherlands 32.7%, Belgium 22.7%, Italy 21.6%, the EU average 12.2%, Romania 1.3%">
+          <text x="320" y="20" text-anchor="middle" class="dim">Share of materials used that came from recycling, 2024</text>
+          <text x="150" y="53" text-anchor="end">Netherlands</text>
+          <rect class="ai-bar" x="160" y="36" width="373.7" height="24" rx="2"><title>Netherlands: 32.7%</title></rect>
+          <text x="541.7" y="53" text-anchor="start">32.7%</text>
+          <text x="150" y="87" text-anchor="end">Belgium</text>
+          <rect class="ai-bar" x="160" y="70" width="259.4" height="24" rx="2"><title>Belgium: 22.7%</title></rect>
+          <text x="427.4" y="87" text-anchor="start">22.7%</text>
+          <text x="150" y="121" text-anchor="end">Italy</text>
+          <rect class="ai-bar" x="160" y="104" width="246.9" height="24" rx="2"><title>Italy: 21.6%</title></rect>
+          <text x="414.9" y="121" text-anchor="start">21.6%</text>
+          <text x="150" y="155" text-anchor="end">EU average</text>
+          <rect class="ai-bar" x="160" y="138" width="139.4" height="24" rx="2" style="opacity:.55"><title>EU average: 12.2%</title></rect>
+          <text x="307.4" y="155" text-anchor="start">12.2%</text>
+          <text x="150" y="189" text-anchor="end">Romania</text>
+          <rect class="ai-bar" x="160" y="172" width="14.9" height="24" rx="2"><title>Romania: 1.3%</title></rect>
+          <text x="182.9" y="189" text-anchor="start">1.3%</text>
+        </svg>
+        <figcaption>Eurostat&rsquo;s circular material use rate. The Netherlands leads Europe; its rate is lifted partly by the waste it imports and recycles for its neighbours.</figcaption>
+      </figure>
+      <div class="scroll"><table><thead><tr><th>Where</th><th>What they did</th><th>What came of it</th></tr></thead><tbody>
+        <tr><td>The Netherlands</td><td>A national plan in 2016: half the new raw materials by 2030, fully circular by 2050</td><td>The highest share of recycled material in Europe, about a third</td></tr>
+        <tr><td>Amsterdam</td><td>Adopted the Doughnut model as city policy in 2020</td><td>Circular rules for city building tenders, and a goal to halve new materials by 2030</td></tr>
+        <tr><td>South Korea</td><td>Pay-as-you-throw food waste, weighed at the bin and charged by card, since 2013</td><td>About 96% of food waste recycled, into feed, compost and biogas, up from 2% in 1995</td></tr>
+        <tr><td>Germany and Norway</td><td>Deposits on drink containers</td><td>Over 90% returned; Germany&rsquo;s 25 cent deposit brings back about 98%</td></tr>
+        <tr><td>Kamikatsu, Japan</td><td>Declared zero waste in 2003; 45 sorting categories</td><td>About 80% recycled, and a free shop where residents swap goods</td></tr>
+        <tr><td>Ljubljana, Slovenia</td><td>The first EU capital to adopt a zero waste goal, in 2014</td><td>Now sorts most of its waste for reuse and recycling, one of the best records of any EU capital</td></tr>
+        <tr><td>Seoul</td><td>Declared a &ldquo;Sharing City&rdquo; in 2012</td><td>Shared cars, tools, rooms and books, backed by the city</td></tr>
+        <tr><td>Kalundborg, Denmark</td><td>Firms trading leftovers since the 1970s</td><td>See <a href="#food">Waste as Food</a></td></tr>
+        <tr><td>China</td><td>The first national circular economy law, in force since 2009</td><td>Eco-industrial parks across the country, with mixed results</td></tr>
+        <tr><td>Rwanda</td><td>Banned plastic bags in 2008</td><td>Some of Africa&rsquo;s cleanest streets</td></tr>
+      </tbody></table></div>
+      <div class="cards">
+        <section class="section"><h3>Companies</h3><span class="who">Selling use</span>
+          <p>Philips sells Schiphol airport light, not lamps. Interface leases and recycles carpet. MUD Jeans leases jeans and takes them back. See <a href="#works">What Works</a>.</p></section>
+        <section class="section"><h3>Shops</h3><span class="who">Second life</span>
+          <p>ReTuna in Eskilstuna, Sweden, opened in 2015 as a shopping centre selling only repaired and reused goods.</p></section>
+        <section class="section"><h3>Factories</h3><span class="who">Rebuilt</span>
+          <p>Renault turned its Flins car plant into a &ldquo;Re-Factory&rdquo; in 2021, to refurbish cars and recycle batteries.</p></section>
+      </div>
+    </section>
+    <section class="panel" id="works" role="tabpanel" hidden>
       <h2 class="part" id="works-big">What works</h2>
       <p class="part-lede">The successes share a pattern: a clear incentive, a simple system, and people close enough to trust each other.</p>
       <div class="cards">
@@ -181,6 +423,64 @@
         <section class="section"><h3>Repairable phones</h3><span class="who">Fairphone</span>
           <p>A phone you can open with a screwdriver, with parts sold for years. Europe&rsquo;s right-to-repair law of 2024 pushes others the same way.</p></section>
       </div>
+    </section>
+    <section class="panel" id="experiments" role="tabpanel" hidden>
+      <h2 class="part" id="experiments-big">Experiments</h2>
+      <p class="part-lede">Many of the loops now in law began as small experiments, often by a few people with a workshop and an idea.</p>
+      <figure class="cell">
+        <svg viewBox="0 0 640 210" role="img" aria-label="Three stages: experiments a few people try, such as the first Repair Café in 2009, Precious Plastic in 2013 and the Library of Things in 2014; ideas that spread, such as 3,800 repair cafés, plastic workshops and tool libraries; and rules written into law, such as the EU right to repair in 2024, deposit laws and France’s ban on destroying unsold goods, in force from 2022">
+          <rect class="ai-step" x="20" y="20" width="190" height="46" rx="4"/>
+          <text x="115" y="40" text-anchor="middle">Experiment</text>
+          <text x="115" y="57" text-anchor="middle" class="dim">a few people try it</text>
+          <rect class="ai-chip" x="20" y="82" width="190" height="32" rx="4"/>
+          <text x="115" y="103" text-anchor="middle" class="dim">Repair Café, 2009</text>
+          <rect class="ai-chip" x="20" y="122" width="190" height="32" rx="4"/>
+          <text x="115" y="143" text-anchor="middle" class="dim">Precious Plastic, 2013</text>
+          <rect class="ai-chip" x="20" y="162" width="190" height="32" rx="4"/>
+          <text x="115" y="183" text-anchor="middle" class="dim">Library of Things, 2014</text>
+          <line x1="212" y1="43" x2="224.0" y2="43.0"/><polygon class="loop-ah" points="228,43 221.7,46.0 221.7,40.0"/>
+          <rect class="ai-step" x="230" y="20" width="190" height="46" rx="4"/>
+          <text x="325" y="40" text-anchor="middle">Spreads</text>
+          <text x="325" y="57" text-anchor="middle" class="dim">copied and adapted</text>
+          <rect class="ai-chip" x="230" y="82" width="190" height="32" rx="4"/>
+          <text x="325" y="103" text-anchor="middle" class="dim">3,800 repair cafés</text>
+          <rect class="ai-chip" x="230" y="122" width="190" height="32" rx="4"/>
+          <text x="325" y="143" text-anchor="middle" class="dim">Plastic workshops worldwide</text>
+          <rect class="ai-chip" x="230" y="162" width="190" height="32" rx="4"/>
+          <text x="325" y="183" text-anchor="middle" class="dim">Tool libraries in many towns</text>
+          <line x1="422" y1="43" x2="434.0" y2="43.0"/><polygon class="loop-ah" points="438,43 431.7,46.0 431.7,40.0"/>
+          <rect class="ai-step" x="440" y="20" width="190" height="46" rx="4"/>
+          <text x="535" y="40" text-anchor="middle">Rule</text>
+          <text x="535" y="57" text-anchor="middle" class="dim">written into law</text>
+          <rect class="ai-chip" x="440" y="82" width="190" height="32" rx="4"/>
+          <text x="535" y="103" text-anchor="middle" class="dim">EU right to repair, 2024</text>
+          <rect class="ai-chip" x="440" y="122" width="190" height="32" rx="4"/>
+          <text x="535" y="143" text-anchor="middle" class="dim">Deposit laws</text>
+          <rect class="ai-chip" x="440" y="162" width="190" height="32" rx="4"/>
+          <text x="535" y="183" text-anchor="middle" class="dim">France: no binning unsold goods</text>
+        </svg>
+        <figcaption>From a few people to a law: the path many circular ideas have taken.</figcaption>
+      </figure>
+      <div class="cards four">
+        <section class="section"><h3>Precious Plastic</h3><span class="who">Netherlands, 2013</span>
+          <p>Dave Hakkens published open designs for machines to shred, melt and mould plastic. Workshops around the world now build them and turn waste into goods.</p></section>
+        <section class="section"><h3>Open Source Ecology</h3><span class="who">US, 2003</span>
+          <p>Marcin Jakubowski&rsquo;s open blueprints for the 50 machines a small civilisation needs, from tractors to brick presses, built to be repaired.</p></section>
+        <section class="section"><h3>Brummen town hall</h3><span class="who">Netherlands, 2013</span>
+          <p>Designed by Thomas Rau to stand for twenty years, with every material listed so it can be taken apart and reused. His idea became Madaster, a register of materials in buildings.</p></section>
+        <section class="section"><h3>De Ceuvel</h3><span class="who">Amsterdam, 2014</span>
+          <p>Old houseboats on poisoned shipyard land, cleaned by plants, with compost toilets and nutrient recovery: a test bed for a circular neighbourhood.</p></section>
+        <section class="section"><h3>Fab City</h3><span class="who">Barcelona, 2014</span>
+          <p>A pledge, since joined by many cities, to make most of what a city uses within it by 2054, importing data instead of goods.</p></section>
+        <section class="section"><h3>Library of Things</h3><span class="who">London, 2014</span>
+          <p>Borrow a drill, a sewing machine or a carpet cleaner for a few pounds a day. Now in many cities.</p></section>
+        <section class="section"><h3>Toast Ale</h3><span class="who">UK, 2016</span>
+          <p>Beer brewed from surplus bread, by the food-waste campaigner Tristram Stuart.</p></section>
+        <section class="section"><h3>Grown packaging</h3><span class="who">US, 2007</span>
+          <p>Ecovative grows packaging from mushroom roots and farm waste, which composts in weeks.</p></section>
+      </div>
+      <div class="together"><h3>Not every experiment works</h3>
+        <p>Loop, a service delivering brand-name goods in reusable containers, launched with fanfare in 2019; supermarkets in Britain and the US later ended their trials. Reuse at scale needs washing, return and logistics as convenient as the bin.</p></div>
     </section>
     <section class="panel" id="fails" role="tabpanel" hidden>
       <h2 class="part" id="fails-big">What fails</h2>
@@ -224,6 +524,46 @@
 
   <section class="fw" id="vision" role="tabpanel" hidden>
     <h2 class="part" id="vision-big">Vision</h2>
+    <div class="subtabs" role="tablist" aria-label="Sections"><button type="button" role="tab" data-sub="vision-research" aria-controls="vision-research">What research says</button><button type="button" role="tab" data-sub="vision-village" aria-controls="vision-village">A circular village</button></div>
+    <div class="subpanel" id="vision-research" role="tabpanel">
+    <h2 class="part">What research says</h2>
+    <p class="part-lede">What the research says the circular economy can and cannot do.</p>
+    <div class="cards four">
+      <section class="section"><h3>Products are half the problem</h3><span class="who">Ellen MacArthur Foundation, 2019</span>
+        <p>Clean energy can tackle about 55% of the gases that warm the planet. The other 45% come from how we make and use products and food, which only a change in materials can reach.</p></section>
+      <section class="section"><h3>A peak is possible</h3><span class="who">UN, 2024</span>
+        <p>The International Resource Panel found that with efficiency, sharing and less waste, material use could peak by 2040 and end only 20% above 2020 levels by 2060, rather than 60%.</p></section>
+      <section class="section"><h3>Recycling is not enough</h3><span class="who">Circularity Gap, 2025</span>
+        <p>Even perfect recycling would leave the world about a quarter circular. Most material goes into buildings, roads and fuel, which cannot come back soon.</p></section>
+      <section class="section"><h3>The rebound</h3><span class="who">Zink and Geyer, 2017</span>
+        <p>A circular product saves only if it replaces a new one. Cheap second-hand goods can add to buying rather than replace it.</p></section>
+    </div>
+    <figure class="cell">
+      <svg viewBox="0 0 640 260" role="img" aria-label="The rebound loop: a circular product, reused or refurbished, is cheaper or seen as green; so more is bought, often on top of new things rather than instead; so less is saved than hoped">
+        <rect class="ai-chip" x="230" y="16" width="180" height="48" rx="4"/>
+        <text x="320" y="38" text-anchor="middle">A circular product</text>
+        <text x="320" y="55" text-anchor="middle" class="dim">reused, refurbished</text>
+        <rect class="ai-chip" x="450" y="106" width="180" height="48" rx="4"/>
+        <text x="540" y="128" text-anchor="middle">Cheaper</text>
+        <text x="540" y="145" text-anchor="middle" class="dim">or seen as green</text>
+        <rect class="ai-chip" x="230" y="196" width="180" height="48" rx="4"/>
+        <text x="320" y="218" text-anchor="middle">More is bought</text>
+        <text x="320" y="235" text-anchor="middle" class="dim">often on top, not instead</text>
+        <rect class="ai-step" x="10" y="106" width="180" height="48" rx="4"/>
+        <text x="100" y="128" text-anchor="middle">Less saved</text>
+        <text x="100" y="145" text-anchor="middle" class="dim">than hoped</text>
+        <line x1="412.4" y1="77.8" x2="448.3" y2="92.5"/><polygon class="loop-ah" points="452.0,94.0 445.0,94.4 447.3,88.8"/>
+        <line x1="447.6" y1="167.8" x2="411.7" y2="182.5"/><polygon class="loop-ah" points="408.0,184.0 412.7,178.8 415.0,184.4"/>
+        <line x1="227.6" y1="182.2" x2="191.7" y2="167.5"/><polygon class="loop-ah" points="188.0,166.0 195.0,165.6 192.7,171.2"/>
+        <line x1="192.4" y1="92.2" x2="228.3" y2="77.5"/><polygon class="loop-ah" points="232.0,76.0 227.3,81.2 225.0,75.6"/>
+      </svg>
+      <figcaption>The rebound: why circular can still mean more.</figcaption>
+    </figure>
+    <div class="together"><h3>Circular and less</h3>
+      <p>Research keeps reaching the same point: loops help most when the total flow shrinks. A circular economy that keeps growing its use of stuff is a faster treadmill, not a way off it. See <a href="../ground-work/modest-living.html">Modest Living</a>.</p></div>
+    </div>
+    <div class="subpanel" id="vision-village" role="tabpanel">
+    <h2 class="part">A circular village</h2>
     <p class="part-lede">A village where the word &ldquo;rubbish&rdquo; falls out of use, because everything has somewhere to go.</p>
     <div class="cards four">
       <section class="section"><h3>Every output an input</h3><span class="who">Design</span>
@@ -234,6 +574,7 @@
         <p>Whoever makes a thing takes it back. Durability becomes good business.</p></section>
       <section class="section"><h3>Soil as the end</h3><span class="who">Return</span>
         <p>Choose natural materials where you can, so the last loop goes back to the land. See <a href="../ground-work/regeneration.html">Regeneration</a>.</p></section>
+    </div>
     </div>
   </section>
 
@@ -290,6 +631,90 @@
     <li><a href="https://en.wikipedia.org/wiki/Product-service_system" target="_blank" rel="noopener">Product-service system</a>
       <span>Selling use, not things.</span></li>
     </ul>
+    <h3 class="sub">The Gap and the Ladder</h3>
+    <ul class="refs">
+    <li><a href="https://circularity-gap.world/updates-collection/global-circularity-rate-fell-to-6-9---despite-growing-recycling" target="_blank" rel="noopener">Global circularity rate fell to 6.9%</a>
+      <span>Circle Economy, 2025.</span></li>
+    <li><a href="https://www.unep.org/resources/global-resource-outlook-2024" target="_blank" rel="noopener">Global Resources Outlook 2024</a>
+      <span>UN International Resource Panel.</span></li>
+    <li><a href="https://www.unep.org/news-and-stories/press-release/rich-countries-use-six-times-more-resources-generate-10-times" target="_blank" rel="noopener">Rich countries use six times more resources</a>
+      <span>UNEP, 2024.</span></li>
+    <li><a href="https://www.pbl.nl/en/publications/circular-economy-measuring-innovation-in-product-chains" target="_blank" rel="noopener">Circular economy: measuring innovation in the product chain</a>
+      <span>Potting and others, PBL, 2017: the R ladder.</span></li>
+    </ul>
+    <h3 class="sub">History</h3>
+    <ul class="refs">
+    <li><a href="https://en.wikipedia.org/wiki/Spaceship_Earth" target="_blank" rel="noopener">Spaceship Earth</a>
+      <span>Boulding, 1966.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/The_Limits_to_Growth" target="_blank" rel="noopener">The Limits to Growth</a>
+      <span>1972.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Walter_R._Stahel" target="_blank" rel="noopener">Walter Stahel</a>
+      <span>Product-life extension.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Industrial_ecology" target="_blank" rel="noopener">Industrial ecology</a>
+      <span>Frosch and Gallopoulos, 1989.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Circular_economy" target="_blank" rel="noopener">Circular economy</a>
+      <span>Pearce and Turner, and the history of the term.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Biomimicry" target="_blank" rel="noopener">Biomimicry</a>
+      <span>Benyus, 1997.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Cradle-to-cradle_design" target="_blank" rel="noopener">Cradle-to-cradle design</a>
+      <span>McDonough and Braungart, 2002.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Blue_economy" target="_blank" rel="noopener">Blue economy</a>
+      <span>Pauli, 2010.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Doughnut_(economic_model)" target="_blank" rel="noopener">Doughnut economics</a>
+      <span>Raworth, 2017.</span></li>
+    <li><a href="https://ideas.repec.org/a/eee/recore/v127y2017icp221-232.html" target="_blank" rel="noopener">Conceptualizing the circular economy: an analysis of 114 definitions</a>
+      <span>Kirchherr, Reike and Hekkert, 2017.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Mottainai" target="_blank" rel="noopener">Mottainai</a>
+      <span>Regret at waste.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Rag-and-bone_man" target="_blank" rel="noopener">Rag-and-bone man</a>
+      <span>Britain.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Make_Do_and_Mend" target="_blank" rel="noopener">Make Do and Mend</a>
+      <span>1943.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Special_Period" target="_blank" rel="noopener">Special Period</a>
+      <span>Cuba, 1990s.</span></li>
+    </ul>
+    <h3 class="sub">Around the World and Experiments</h3>
+    <ul class="refs">
+    <li><a href="https://circulareconomy.europa.eu/platform/en/news-and-events/all-news/circular-material-use-rate-eu-reached-highest-level-yet-2024" target="_blank" rel="noopener">EU circular material use rate, 2024</a>
+      <span>European Circular Economy Stakeholder Platform.</span></li>
+    <li><a href="https://www.eea.europa.eu/en/analysis/indicators/circular-material-use-rate-in-europe" target="_blank" rel="noopener">Circular material use rate in Europe</a>
+      <span>European Environment Agency.</span></li>
+    <li><a href="https://www.weforum.org/stories/2019/04/south-korea-recycling-food-waste/" target="_blank" rel="noopener">South Korea once recycled 2% of its food waste</a>
+      <span>World Economic Forum.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Kamikatsu,_Tokushima" target="_blank" rel="noopener">Kamikatsu</a>
+      <span>Zero waste since 2003.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Ljubljana" target="_blank" rel="noopener">Ljubljana</a>
+      <span>European Green Capital, 2016.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Rwanda" target="_blank" rel="noopener">Rwanda</a>
+      <span>The plastic bag ban.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Kalundborg_Eco-industrial_Park" target="_blank" rel="noopener">Kalundborg Symbiosis</a>
+      <span>Denmark.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Precious_Plastic" target="_blank" rel="noopener">Precious Plastic</a>
+      <span>Open-source recycling machines.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Open_Source_Ecology" target="_blank" rel="noopener">Open Source Ecology</a>
+      <span>The Global Village Construction Set.</span></li>
+    <li><a href="https://madaster.com/" target="_blank" rel="noopener">Madaster</a>
+      <span>A register of materials in buildings.</span></li>
+    <li><a href="https://deceuvel.nl/en/" target="_blank" rel="noopener">De Ceuvel</a>
+      <span>Amsterdam.</span></li>
+    <li><a href="https://fab.city/" target="_blank" rel="noopener">Fab City</a>
+      <span>Barcelona, 2014.</span></li>
+    <li><a href="https://www.libraryofthings.co.uk/" target="_blank" rel="noopener">Library of Things</a>
+      <span>London.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Toast_Ale" target="_blank" rel="noopener">Toast Ale</a>
+      <span>Beer from bread.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Ecovative_Design" target="_blank" rel="noopener">Ecovative</a>
+      <span>Mushroom packaging.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/TerraCycle" target="_blank" rel="noopener">TerraCycle and Loop</a>
+      <span>Reusable packaging trials.</span></li>
+    </ul>
+    <h3 class="sub">What Research Says</h3>
+    <ul class="refs">
+    <li><a href="https://www.ellenmacarthurfoundation.org/completing-the-picture" target="_blank" rel="noopener">Completing the Picture</a>
+      <span>Ellen MacArthur Foundation, 2019.</span></li>
+    <li><a href="https://doi.org/10.1111/jiec.12545" target="_blank" rel="noopener">Circular Economy Rebound</a>
+      <span>Zink and Geyer, <i>Journal of Industrial Ecology</i>, 2017.</span></li>
+    </ul>
     <h3 class="sub">Vision</h3>
     <ul class="refs">
     <li><a href="https://en.wikipedia.org/wiki/Library_of_things" target="_blank" rel="noopener">Library of things</a>
@@ -305,6 +730,10 @@
         <span>William McDonough and Michael Braungart, 2002. Making things so that waste becomes food.</span></li>
       <li><a href="https://openlibrary.org/works/OL19651110W" target="_blank" rel="noopener"><em>Doughnut Economics</em></a>
         <span>Kate Raworth, 2017. An economy that meets everyone&rsquo;s needs within what the planet can give.</span></li>
+      <li><a href="https://openlibrary.org/search?q=the+performance+economy+stahel" target="_blank" rel="noopener"><em>The Performance Economy</em></a>
+        <span>Walter Stahel, 2006. Selling the use of things, not the things.</span></li>
+      <li><a href="https://openlibrary.org/search?q=biomimicry+benyus" target="_blank" rel="noopener"><em>Biomimicry</em></a>
+        <span>Janine Benyus, 1997. Learning from how nature makes things.</span></li>
     </ul>
   </section>
 </main>
