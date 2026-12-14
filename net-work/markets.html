@@ -21,8 +21,9 @@
     <button type="button" class="fw-side" data-extra="sources" aria-pressed="false">Sources</button>
     <div class="fw-mid" role="tablist" aria-label="Markets">
       <button type="button" role="tab" data-fw="basics" aria-controls="basics">Basics</button>
+      <button type="button" role="tab" data-fw="past" aria-controls="past">History</button>
       <button type="button" role="tab" data-fw="how-they-work" aria-controls="how-they-work">How They Work</button>
-      <button type="button" role="tab" data-fw="in-practice" aria-controls="in-practice">In Practice</button>
+      <button type="button" role="tab" data-fw="thinkers" aria-controls="thinkers">Thinkers</button>
       <button type="button" role="tab" data-fw="vision" aria-controls="vision">Vision</button>
     </div>
     <button type="button" class="fw-side" data-extra="further-reading" aria-pressed="false">Readings</button>
@@ -31,6 +32,9 @@
   <section class="fw" id="basics" role="tabpanel">
     <h2 class="part" id="basics-big">Basics</h2>
     <p class="part-lede">A market is any place where people who have something meet people who want it, and agree a price. Money is how they carry the deal, and the price is how they speak.</p>
+    <div class="subtabs" role="tablist" aria-label="Sections"><button type="button" role="tab" data-sub="basics-what" aria-controls="basics-what">What a market is</button><button type="button" role="tab" data-sub="basics-kinds" aria-controls="basics-kinds">Kinds of market</button><button type="button" role="tab" data-sub="basics-price" aria-controls="basics-price">How a price is made</button></div>
+    <div class="subpanel" id="basics-what" role="tabpanel">
+    <h2 class="part">What a market is</h2>
     <div class="flow"><div class="node"><b>Ideas</b>What people think something is worth, now and in future</div><i></i><div class="node"><b>Emotion</b>Hope, fear, envy and the wish not to miss out</div><i></i><div class="node"><b>Results</b>Harvests, profits, inventions and failures</div><i></i><div class="node"><b>Price</b>All three blended into one number, changing by the second</div></div>
     <div class="cards">
       <section class="section"><h3>Prices carry news</h3><span class="who">Signal</span>
@@ -40,15 +44,81 @@
       <section class="section"><h3>Markets are made</h3><span class="who">Rules</span>
         <p>No market is natural. Each needs rules: weights, contracts, courts, who may sell what. Those rules decide who gains.</p></section>
     </div>
+    </div>
+    <div class="subpanel" id="basics-kinds" role="tabpanel">
+    <h2 class="part">Kinds of market</h2>
+    <div class="scroll"><table><thead><tr><th>Market</th><th>What changes hands</th></tr></thead><tbody>
+        <tr><td>Stocks</td><td>Shares in companies</td></tr>
+        <tr><td>Bonds</td><td>Loans to governments and companies</td></tr>
+        <tr><td>Commodities</td><td>Wheat, oil, copper, coffee: often promises to deliver them later</td></tr>
+        <tr><td>Currencies</td><td>Money for money: about $9.6 trillion a day in April 2025, by the Bank for International Settlements&rsquo; count, the largest market of all</td></tr>
+        <tr><td>Derivatives</td><td>Bets on the prices of all the above</td></tr>
+      </tbody></table></div>
+    <div class="cards">
+      <section class="section"><h3>Exchanges</h3><span class="who">In the open</span>
+        <p>Stocks and futures mostly trade on exchanges, where every price is public and the exchange stands behind each deal.</p></section>
+      <section class="section"><h3>Over the counter</h3><span class="who">Between banks</span>
+        <p>Most currency and derivative deals are made directly between banks and funds, out of public view, which is where the 2008 crisis hid.</p></section>
+      <section class="section"><h3>Primary and secondary</h3><span class="who">New and used</span>
+        <p>A company raising money sells new shares once. Almost all trading after that is in second-hand shares.</p></section>
+    </div>
+    </div>
+    <div class="subpanel" id="basics-price" role="tabpanel">
+    <h2 class="part">How a price is made</h2>
+    <p class="part-lede">Every market price is made the same way: people saying what they will pay, others saying what they will take, and a trade wherever the two meet.</p>
+    <figure class="cell">
+      <svg viewBox="0 0 640 308" role="img" aria-label="An order book. Sellers’ asks above: 800 shares at 101.00, 500 at 100.80 and more higher up. Buyers’ bids below: 600 at 100.60, 900 at 100.40 and more lower down. Between them, a spread of 0.20. A trade happens when someone crosses the gap">
+        <text x="160" y="24" text-anchor="middle" class="loop-acc">Buyers: bids</text>
+        <text x="480" y="24" text-anchor="middle" class="dim">Sellers: asks</text>
+        <rect class="ai-chip" x="340" y="40" width="67" height="20"/>
+        <text x="330" y="55" text-anchor="end">101.50</text>
+        <text x="346" y="55" text-anchor="start" class="dim">300 to sell</text>
+        <rect class="ai-chip" x="340" y="66" width="100" height="20"/>
+        <text x="330" y="81" text-anchor="end">101.20</text>
+        <text x="346" y="81" text-anchor="start" class="dim">450 to sell</text>
+        <rect class="ai-chip" x="340" y="92" width="178" height="20"/>
+        <text x="330" y="107" text-anchor="end">101.00</text>
+        <text x="346" y="107" text-anchor="start" class="dim">800 to sell</text>
+        <rect class="ai-chip" x="340" y="118" width="111" height="20"/>
+        <text x="330" y="133" text-anchor="end">100.80</text>
+        <text x="346" y="133" text-anchor="start" class="dim">500 to sell</text>
+        <text x="320" y="160" text-anchor="middle" class="bad">the spread: 0.20</text>
+        <line class="faint" x1="200" y1="148" x2="440" y2="148"/>
+        <line class="faint" x1="200" y1="168" x2="440" y2="168"/>
+        <rect class="ai-bar" x="167" y="178" width="133" height="20" style="opacity:.7"/>
+        <text x="310" y="193" text-anchor="start">100.60</text>
+        <text x="294" y="193" text-anchor="end" class="pv-ink">600 to buy</text>
+        <rect class="ai-bar" x="100" y="204" width="200" height="20" style="opacity:.7"/>
+        <text x="310" y="219" text-anchor="start">100.40</text>
+        <text x="294" y="219" text-anchor="end" class="pv-ink">900 to buy</text>
+        <rect class="ai-bar" x="211" y="230" width="89" height="20" style="opacity:.7"/>
+        <text x="310" y="245" text-anchor="start">100.20</text>
+        <text x="294" y="245" text-anchor="end" class="pv-ink">400 to buy</text>
+        <rect class="ai-bar" x="144" y="256" width="156" height="20" style="opacity:.7"/>
+        <text x="310" y="271" text-anchor="start">100.00</text>
+        <text x="294" y="271" text-anchor="end" class="pv-ink">700 to buy</text>
+        <text x="320" y="296" text-anchor="middle" class="dim">A trade happens only when someone crosses the gap: a buyer pays the ask, or a seller takes the bid.</text>
+      </svg>
+      <figcaption>The order book: every offer waiting to be filled. The price you see is simply the last trade.</figcaption>
+    </figure>
+    <div class="cards four">
+      <section class="section"><h3>Bid and ask</h3><span class="who">Two prices</span>
+        <p>There is never one price: the best offer to buy, and the best offer to sell. The gap between them, the spread, is the cost of trading now.</p></section>
+      <section class="section"><h3>Market makers</h3><span class="who">Always there</span>
+        <p>Firms paid to quote both sides at all times, so you can always trade. They earn the spread.</p></section>
+      <section class="section"><h3>Liquidity</h3><span class="who">Depth</span>
+        <p>A deep market has many offers near the price, so big trades barely move it. In a panic, offers vanish, and prices fall through the gaps.</p></section>
+      <section class="section"><h3>News moves it</h3><span class="who">Information</span>
+        <p>When news arrives, offers are pulled and re-posted at new prices within thousandths of a second, mostly by machines.</p></section>
+    </div>
+    </div>
   </section>
 
-  <section class="fw" id="how-they-work" role="tabpanel" hidden>
-    <div class="tabs" role="tablist" aria-label="How They Work">
+  <section class="fw" id="past" role="tabpanel" hidden>
+    <div class="tabs" role="tablist" aria-label="History">
       <button type="button" role="tab" data-view="history" aria-controls="history">A Short History</button>
-      <button type="button" role="tab" data-view="shares" aria-controls="shares">Shares</button>
-      <button type="button" role="tab" data-view="always" aria-controls="always">Always Open</button>
-      <button type="button" role="tab" data-view="emotion" aria-controls="emotion">Fear and Greed</button>
-      <button type="button" role="tab" data-view="crowd" aria-controls="crowd">Try a Crowd</button>
+      <button type="button" role="tab" data-view="climb" aria-controls="climb">The Long Climb</button>
+      <button type="button" role="tab" data-view="crashes" aria-controls="crashes">Bubbles and Crashes</button>
     </div>
     <section class="panel" id="history" role="tabpanel">
       <h2 class="part" id="history-big">A short history</h2>
@@ -73,74 +143,216 @@
       <div class="together"><h3>From the edge to the centre</h3>
         <p>Karl Polanyi argued that markets were once &ldquo;embedded&rdquo; in social life, and that the modern change was to turn land, labour and money themselves into things for sale. That is the shift from having markets to being a market society.</p></div>
     </section>
-    <section class="panel" id="shares" role="tabpanel" hidden>
-      <h2 class="part" id="shares-big">Shares</h2>
-      <p class="part-lede">A share is a slice of a company. Shares let many people pool money for ventures too big or risky for one, and split the gains and losses.</p>
-      <div class="flow"><div class="node"><b>A venture needs money</b>Ships to Asia in 1602; a factory or a software company today</div><i></i><div class="node"><b>It sells slices</b>Investors pay in and own a share of future profits</div><i></i><div class="node"><b>Slices are traded</b>On an exchange, so owners can sell without the company paying them back</div><i></i><div class="node"><b>The price moves</b>With every belief about the company&rsquo;s future</div></div>
-      <div class="scroll"><table><thead><tr><th>Market</th><th>What changes hands</th></tr></thead><tbody>
-        <tr><td>Stocks</td><td>Shares in companies</td></tr>
-        <tr><td>Bonds</td><td>Loans to governments and companies</td></tr>
-        <tr><td>Commodities</td><td>Wheat, oil, copper, coffee: often promises to deliver them later</td></tr>
-        <tr><td>Currencies</td><td>Money for money: about $9.5 trillion a day in 2025, the largest market of all</td></tr>
-        <tr><td>Derivatives</td><td>Bets on the prices of all the above</td></tr>
-      </tbody></table></div>
-      <div class="together"><h3>From building to betting</h3>
-        <p>Only a small part of trading puts new money into companies. Most is buying and selling existing slices, often by computers holding them for seconds. The market both funds the real economy and floats far above it.</p></div>
-    </section>
-    <section class="panel" id="always" role="tabpanel" hidden>
-      <h2 class="part" id="always-big">Always open</h2>
-      <p class="part-lede">The market used to close. Traders went home; news waited for the opening bell. Now it follows the sun around the world, and in places never stops.</p>
+    <section class="panel" id="climb" role="tabpanel" hidden>
+      <h2 class="part" id="climb-big">The long climb</h2>
+      <p class="part-lede">Over a long life, the market has climbed. But the line is far from smooth, and people live through the flat and falling parts, not the average.</p>
       <figure class="cell">
-        <svg viewBox="0 0 640 210" role="img" aria-label="A 24-hour clock band: Tokyo and Sydney trade first, then London, then New York, overlapping so currencies trade around the clock on weekdays, and crypto trades every hour of every day.">
-          <text x="20" y="22" class="dim">Hours, London time</text>
-          <g class="dim"><text x="40" y="190" text-anchor="middle">0</text><text x="185" y="190" text-anchor="middle">6</text><text x="330" y="190" text-anchor="middle">12</text><text x="475" y="190" text-anchor="middle">18</text><text x="620" y="190" text-anchor="middle">24</text></g>
-          <rect x="40" y="38" width="218" height="22" style="fill:rgba(129,147,208,.3)"/><text x="50" y="54">Tokyo, Sydney</text>
-          <rect x="233" y="68" width="218" height="22" style="fill:rgba(129,147,208,.5)"/><text x="243" y="84">London</text>
-          <rect x="354" y="98" width="218" height="22" style="fill:rgba(129,147,208,.7)"/><text x="364" y="114">New York</text>
-          <rect x="40" y="132" width="580" height="22" class="lamp"/><text x="50" y="148">Crypto: every hour, every day</text>
+        <svg viewBox="0 0 640 300" role="img" aria-label="Log-scale line through the Dow Jones Industrial Average at turning points: 100 in 1906, 381 at the 1929 peak, 41 at the 1932 low, back to 382 in 1954, about 1,000 from 1966 to 1982 with lows of 578 and 777, 1,739 after Black Monday in 1987, 10,000 in 1999, 7,286 in 2002, 14,165 in 2007, 6,547 in 2009, 20,000 in 2017, 18,592 at the Covid low in 2020, 30,000 later that year, 40,000 in 2024 and 50,000 in February 2026">
+          <line class="faint" x1="70" y1="270.0" x2="610" y2="270.0"/>
+          <text x="62" y="274.0" text-anchor="end" class="dim">10</text>
+          <line class="faint" x1="70" y1="210.0" x2="610" y2="210.0"/>
+          <text x="62" y="214.0" text-anchor="end" class="dim">100</text>
+          <line class="faint" x1="70" y1="150.0" x2="610" y2="150.0"/>
+          <text x="62" y="154.0" text-anchor="end" class="dim">1,000</text>
+          <line class="faint" x1="70" y1="90.0" x2="610" y2="90.0"/>
+          <text x="62" y="94.0" text-anchor="end" class="dim">10,000</text>
+          <line class="faint" x1="70" y1="30.0" x2="610" y2="30.0"/>
+          <text x="62" y="34.0" text-anchor="end" class="dim">100,000</text>
+          <line x1="70.0" y1="270" x2="70.0" y2="275"/>
+          <text x="70.0" y="290" text-anchor="middle" class="dim">1900</text>
+          <line x1="193.3" y1="270" x2="193.3" y2="275"/>
+          <text x="193.3" y="290" text-anchor="middle" class="dim">1929</text>
+          <line x1="350.6" y1="270" x2="350.6" y2="275"/>
+          <text x="350.6" y="290" text-anchor="middle" class="dim">1966</text>
+          <line x1="418.7" y1="270" x2="418.7" y2="275"/>
+          <text x="418.7" y="290" text-anchor="middle" class="dim">1982</text>
+          <line x1="495.2" y1="270" x2="495.2" y2="275"/>
+          <text x="495.2" y="290" text-anchor="middle" class="dim">2000</text>
+          <line x1="605.7" y1="270" x2="605.7" y2="275"/>
+          <text x="605.7" y="290" text-anchor="middle" class="dim">2026</text>
+          <rect class="ai-winter" x="351.1" y="30" width="70.2" height="240"/>
+          <text x="386.1" y="262" text-anchor="middle" class="dim">16 flat years</text>
+          <path class="ai-curve" d="M95.5,210.0 L196.2,175.1 L208.3,233.2 L303.4,175.1 L351.1,150.1 L379.8,149.9 L388.6,164.3 L421.2,156.6 L443.3,135.6 L492.0,90.0 L507.0,98.3 L528.2,80.9 L534.2,101.0 L567.8,71.8 L581.2,73.8 L584.1,61.3 L598.9,53.9 L606.2,48.0"/>
+          <circle class="node" cx="95.5" cy="210.0" r="3.5"><title>1906: Dow 100 · first close above 100</title></circle>
+          <text x="103.5" y="224.0" text-anchor="start" class="dim">first close above 100</text>
+          <circle class="node" cx="196.2" cy="175.1" r="3.5"><title>1929: Dow 381 · 1929 peak</title></circle>
+          <text x="190.2" y="165.1" text-anchor="end" class="dim">1929 peak</text>
+          <circle class="node" cx="208.3" cy="233.2" r="3.5"><title>1932: Dow 41 · 1932 low: −89%</title></circle>
+          <text x="214.3" y="249.2" text-anchor="start" class="dim">1932 low: −89%</text>
+          <circle class="node" cx="303.4" cy="175.1" r="3.5"><title>1954: Dow 382 · back at the 1929 peak, 25 years on</title></circle>
+          <circle class="node" cx="351.1" cy="150.1" r="3.5"><title>1966: Dow 995</title></circle>
+          <circle class="node" cx="379.8" cy="149.9" r="3.5"><title>1972: Dow 1,003 · 1,000</title></circle>
+          <text x="375.8" y="139.9" text-anchor="end" class="dim">1,000</text>
+          <circle class="node" cx="388.6" cy="164.3" r="3.5"><title>1974: Dow 578</title></circle>
+          <circle class="node" cx="421.2" cy="156.6" r="3.5"><title>1982: Dow 777 · 1982 low</title></circle>
+          <circle class="node" cx="443.3" cy="135.6" r="3.5"><title>1987: Dow 1,739 · Black Monday</title></circle>
+          <text x="449.3" y="151.6" text-anchor="start" class="dim">Black Monday</text>
+          <circle class="node" cx="492.0" cy="90.0" r="3.5"><title>1999: Dow 10,006 · 10,000</title></circle>
+          <text x="486.0" y="82.0" text-anchor="end" class="dim">10,000</text>
+          <circle class="node" cx="507.0" cy="98.3" r="3.5"><title>2002: Dow 7,286</title></circle>
+          <circle class="node" cx="528.2" cy="80.9" r="3.5"><title>2007: Dow 14,165</title></circle>
+          <circle class="node" cx="534.2" cy="101.0" r="3.5"><title>2009: Dow 6,547 · 2009 low</title></circle>
+          <text x="538.2" y="117.0" text-anchor="start" class="dim">2009 low</text>
+          <circle class="node" cx="567.8" cy="71.8" r="3.5"><title>2017: Dow 20,068 · 20,000</title></circle>
+          <circle class="node" cx="581.2" cy="73.8" r="3.5"><title>2020: Dow 18,592 · Covid low</title></circle>
+          <circle class="node" cx="584.1" cy="61.3" r="3.5"><title>2020: Dow 30,046 · 30,000</title></circle>
+          <text x="578.1" y="53.3" text-anchor="end" class="dim">30,000</text>
+          <circle class="node" cx="598.9" cy="53.9" r="3.5"><title>2024: Dow 40,004 · 40,000</title></circle>
+          <circle class="node" cx="606.2" cy="48.0" r="3.5"><title>2026: Dow 50,116 · 50,000</title></circle>
+          <text x="604.2" y="38.0" text-anchor="end" class="dim">50,000</text>
+          <text x="320" y="18" text-anchor="middle" class="dim">The Dow Jones Industrial Average at turning points, 1906–2026 (log scale)</text>
         </svg>
-        <figcaption>Currencies pass from city to city all week. Crypto never stops. US stock exchanges are moving to near round-the-clock weekdays.</figcaption>
+        <figcaption>Turning points joined by straight lines; the real path is far more jagged. Each step on the scale is ten times the last, so equal heights are equal percentage moves. Prices only, before inflation and dividends.</figcaption>
       </figure>
-      <div class="cards">
-        <section class="section"><h3>Machines</h3><span class="who">Speed</span>
-          <p>Most share trading is now done by algorithms, some reacting in millionths of a second. On 6 May 2010 they helped knock almost a trillion dollars off US shares in minutes, then put it back.</p></section>
-        <section class="section"><h3>Phones</h3><span class="who">Reach</span>
-          <p>Free trading apps brought millions in. In 2021, people talking online drove the price of GameStop up many times over, squeezing big funds that had bet against it.</p></section>
-        <section class="section"><h3>No rest</h3><span class="who">Cost</span>
-          <p>A market that never closes is a market you can always check. For many, that becomes a worry that never closes either.</p></section>
+      <div class="cards four">
+        <section class="section"><h3>25 years</h3><span class="who">1929 to 1954</span>
+          <p>Someone who bought at the 1929 peak waited until November 1954 to see the Dow at that level again.</p></section>
+        <section class="section"><h3>16 flat years</h3><span class="who">1966 to 1982</span>
+          <p>The Dow first neared 1,000 in 1966 and was below 800 in 1982. With inflation, shares lost most of their real value.</p></section>
+        <section class="section"><h3>The long climb</h3><span class="who">1982 onwards</span>
+          <p>From 777 in August 1982 to 50,000 in February 2026: about sixty-fold, through four crashes.</p></section>
+        <section class="section"><h3>What the chart hides</h3><span class="who">Dividends and inflation</span>
+          <p>Counting dividends reinvested, shares have done far better than the line. Counting inflation, worse. A dollar of 1929 buys about 5 cents now.</p></section>
+      </div>
+      <div class="together"><h3>Survivors</h3>
+        <p>The Dow is a list of winners: companies that fail are dropped and replaced. The US was also the century&rsquo;s great success. Investors in Russia in 1917 or China in 1949 lost everything; Japan&rsquo;s Nikkei took 34 years, from 1989 to 2024, to regain its peak.</p></div>
+    </section>
+    <section class="panel" id="crashes" role="tabpanel" hidden>
+      <h2 class="part" id="crashes-big">Bubbles and crashes</h2>
+      <p class="part-lede">Every generation meets a bubble and a crash. The economist Charles Kindleberger found the same pattern in each, from tulips to dot-coms.</p>
+      <figure class="cell">
+        <svg viewBox="0 0 640 296" role="img" aria-label="Seven crashes, each with how far prices fell and how long they took to regain their peak: 1929 to 1932, the Dow fell 89% and took 25 years to regain its peak; 1973 to 1974, the S&amp;P 500 fell 48% and took seven and a half years; 1987, the Dow fell 36% and took 2 years; 2000 to 2002, the Nasdaq fell 78% and took 15 years; 2007 to 2009, the S&amp;P 500 fell 57% and took five and a half years; 2020, it fell 34% and took 6 months; 2022, it fell 25% and took 2 years">
+          <text x="250" y="22" text-anchor="middle" class="dim">How far it fell</text>
+          <text x="500" y="22" text-anchor="middle" class="dim">Years from the old peak to regaining it</text>
+          <text x="150" y="54" text-anchor="end">1929–32</text>
+          <text x="150" y="67" text-anchor="end" class="dim">US shares (Dow)</text>
+          <rect class="bad" x="160" y="40" width="160.2" height="20" rx="2" style="opacity:.8"><title>1929–32, US shares (Dow): fell 89%</title></rect>
+          <text x="326.2" y="55" text-anchor="start">−89%</text>
+          <rect class="ai-bar" x="410" y="40" width="170.0" height="20" rx="2"><title>1929–32, US shares (Dow): 25 years to regain its peak</title></rect>
+          <text x="586.0" y="55" text-anchor="start">25 years</text>
+          <text x="150" y="86" text-anchor="end">1973–74</text>
+          <text x="150" y="99" text-anchor="end" class="dim">S&amp;P 500</text>
+          <rect class="bad" x="160" y="72" width="86.4" height="20" rx="2" style="opacity:.8"><title>1973–74, S&amp;P 500: fell 48%</title></rect>
+          <text x="252.4" y="87" text-anchor="start">−48%</text>
+          <rect class="ai-bar" x="410" y="72" width="51.0" height="20" rx="2"><title>1973–74, S&amp;P 500: 7½ years to regain its peak</title></rect>
+          <text x="467.0" y="87" text-anchor="start">7½ years</text>
+          <text x="150" y="118" text-anchor="end">1987</text>
+          <text x="150" y="131" text-anchor="end" class="dim">Dow, Black Monday</text>
+          <rect class="bad" x="160" y="104" width="64.8" height="20" rx="2" style="opacity:.8"><title>1987, Dow, Black Monday: fell 36%</title></rect>
+          <text x="230.8" y="119" text-anchor="start">−36%</text>
+          <rect class="ai-bar" x="410" y="104" width="13.6" height="20" rx="2"><title>1987, Dow, Black Monday: 2 years to regain its peak</title></rect>
+          <text x="429.6" y="119" text-anchor="start">2 years</text>
+          <text x="150" y="150" text-anchor="end">2000–02</text>
+          <text x="150" y="163" text-anchor="end" class="dim">Nasdaq</text>
+          <rect class="bad" x="160" y="136" width="140.4" height="20" rx="2" style="opacity:.8"><title>2000–02, Nasdaq: fell 78%</title></rect>
+          <text x="306.4" y="151" text-anchor="start">−78%</text>
+          <rect class="ai-bar" x="410" y="136" width="102.0" height="20" rx="2"><title>2000–02, Nasdaq: 15 years to regain its peak</title></rect>
+          <text x="518.0" y="151" text-anchor="start">15 years</text>
+          <text x="150" y="182" text-anchor="end">2007–09</text>
+          <text x="150" y="195" text-anchor="end" class="dim">S&amp;P 500</text>
+          <rect class="bad" x="160" y="168" width="102.6" height="20" rx="2" style="opacity:.8"><title>2007–09, S&amp;P 500: fell 57%</title></rect>
+          <text x="268.6" y="183" text-anchor="start">−57%</text>
+          <rect class="ai-bar" x="410" y="168" width="37.4" height="20" rx="2"><title>2007–09, S&amp;P 500: 5½ years to regain its peak</title></rect>
+          <text x="453.4" y="183" text-anchor="start">5½ years</text>
+          <text x="150" y="214" text-anchor="end">2020</text>
+          <text x="150" y="227" text-anchor="end" class="dim">S&amp;P 500, Covid</text>
+          <rect class="bad" x="160" y="200" width="61.2" height="20" rx="2" style="opacity:.8"><title>2020, S&amp;P 500, Covid: fell 34%</title></rect>
+          <text x="227.2" y="215" text-anchor="start">−34%</text>
+          <rect class="ai-bar" x="410" y="200" width="3.4" height="20" rx="2"><title>2020, S&amp;P 500, Covid: 6 months to regain its peak</title></rect>
+          <text x="419.4" y="215" text-anchor="start">6 months</text>
+          <text x="150" y="246" text-anchor="end">2022</text>
+          <text x="150" y="259" text-anchor="end" class="dim">S&amp;P 500</text>
+          <rect class="bad" x="160" y="232" width="45.0" height="20" rx="2" style="opacity:.8"><title>2022, S&amp;P 500: fell 25%</title></rect>
+          <text x="211.0" y="247" text-anchor="start">−25%</text>
+          <rect class="ai-bar" x="410" y="232" width="13.6" height="20" rx="2"><title>2022, S&amp;P 500: 2 years to regain its peak</title></rect>
+          <text x="429.6" y="247" text-anchor="start">2 years</text>
+          <line x1="160" y1="34" x2="160" y2="264"/>
+          <line x1="410" y1="34" x2="410" y2="264"/>
+          <text x="320" y="284" text-anchor="middle" class="dim">Prices only, before inflation and dividends</text>
+        </svg>
+        <figcaption>The deeper the fall, the longer the wait. And the faster the recovery, the more a central bank stepped in.</figcaption>
+      </figure>
+      <div class="scroll"><table><thead><tr><th>Stage</th><th>What happens</th><th>Example: the dot-com boom</th></tr></thead><tbody>
+        <tr><td>Displacement</td><td>Something genuinely new: a railway, a technology, a shift in money</td><td>The web, from the mid-1990s</td></tr>
+        <tr><td>Boom</td><td>Prices rise; money and credit pour in</td><td>Internet shares double, then double again</td></tr>
+        <tr><td>Euphoria</td><td>&ldquo;This time is different.&rdquo; Prices lose touch with earnings</td><td>Companies with no profits worth billions; Pets.com</td></tr>
+        <tr><td>Distress</td><td>Insiders sell; the smart money leaves</td><td>Early 2000: the peak, on 10 March</td></tr>
+        <tr><td>Panic</td><td>Everyone runs for the same exit</td><td>Nasdaq falls 78% by October 2002</td></tr>
+      </tbody></table></div>
+      <div class="cards four">
+        <section class="section"><h3>Tulips</h3><span class="who">1637</span>
+          <p>Dutch bulb contracts soared and collapsed within weeks. Historians now think the damage was smaller than legend says, but the story stuck.</p></section>
+        <section class="section"><h3>Railways</h3><span class="who">1840s</span>
+          <p>Britain&rsquo;s railway mania ruined many investors, and left the country a railway network.</p></section>
+        <section class="section"><h3>Japan</h3><span class="who">1989</span>
+          <p>At the peak, the land under Tokyo&rsquo;s Imperial Palace was said to be worth more than all of California.</p></section>
+        <section class="section"><h3>Housing</h3><span class="who">2007</span>
+          <p>US house prices fell by about a quarter, and loans built on them brought down banks across the world.</p></section>
       </div>
     </section>
-    <section class="panel" id="emotion" role="tabpanel" hidden>
+  </section>
+
+  <section class="fw" id="how-they-work" role="tabpanel" hidden>
+    <div class="tabs" role="tablist" aria-label="How They Work">
+      <button type="button" role="tab" data-view="emotion" aria-controls="emotion">Fear and Greed</button>
+      <button type="button" role="tab" data-view="crowd" aria-controls="crowd">Try a Crowd</button>
+      <button type="button" role="tab" data-view="shares" aria-controls="shares">Shares</button>
+      <button type="button" role="tab" data-view="always" aria-controls="always">Always Open</button>
+      <button type="button" role="tab" data-view="capitalism" aria-controls="capitalism">Capitalism in Action</button>
+      <button type="button" role="tab" data-view="wisely" aria-controls="wisely">Taking Part Wisely</button>
+    </div>
+    <section class="panel" id="emotion" role="tabpanel">
       <h2 class="part" id="emotion-big">Fear and greed</h2>
-      <p class="part-lede">Prices are made by people, and people feel. A well-known chart from the trading floor traces the cycle.</p>
+      <p class="part-lede">Prices are made by people, and people feel. A well-known chart from the trading floor traces the cycle of emotions an investor rides, and the swings in price that come with them.</p>
       <figure class="cell">
-        <svg viewBox="0 0 640 350" role="img" aria-label="The cycle of market emotions: optimism, excitement, euphoria at the peak where risk is highest, then anxiety, denial, fear, panic, despondency at the bottom where opportunity is greatest, then hope and relief.">
-          <path class="wire" d="M30,170.0 L34,164.4 L38,158.9 L42,153.4 L46,147.9 L50,142.5 L54,137.1 L58,131.8 L62,126.6 L66,121.5 L70,116.6 L74,111.7 L78,107.0 L82,102.4 L86,98.0 L90,93.7 L94,89.7 L98,85.8 L102,82.1 L106,78.6 L110,75.4 L114,72.3 L118,69.5 L122,66.9 L126,64.6 L130,62.5 L134,60.6 L138,59.0 L142,57.7 L146,56.6 L150,55.8 L154,55.3 L158,55.0 L162,55.0 L166,55.3 L170,55.8 L174,56.6 L178,57.7 L182,59.0 L186,60.6 L190,62.5 L194,64.6 L198,66.9 L202,69.5 L206,72.3 L210,75.4 L214,78.6 L218,82.1 L222,85.8 L226,89.7 L230,93.7 L234,98.0 L238,102.4 L242,107.0 L246,111.7 L250,116.6 L254,121.5 L258,126.6 L262,131.8 L266,137.1 L270,142.5 L274,147.9 L278,153.4 L282,158.9 L286,164.4 L290,170.0 L294,175.6 L298,181.1 L302,186.6 L306,192.1 L310,197.5 L314,202.9 L318,208.2 L322,213.4 L326,218.5 L330,223.4 L334,228.3 L338,233.0 L342,237.6 L346,242.0 L350,246.3 L354,250.3 L358,254.2 L362,257.9 L366,261.4 L370,264.6 L374,267.7 L378,270.5 L382,273.1 L386,275.4 L390,277.5 L394,279.4 L398,281.0 L402,282.3 L406,283.4 L410,284.2 L414,284.7 L418,285.0 L422,285.0 L426,284.7 L430,284.2 L434,283.4 L438,282.3 L442,281.0 L446,279.4 L450,277.5 L454,275.4 L458,273.1 L462,270.5 L466,267.7 L470,264.6 L474,261.4 L478,257.9 L482,254.2 L486,250.3 L490,246.3 L494,242.0 L498,237.6 L502,233.0 L506,228.3 L510,223.4 L514,218.5 L518,213.4 L522,208.2 L526,202.9 L530,197.5 L534,192.1 L538,186.6 L542,181.1 L546,175.6 L550,170.0 L554,164.4 L558,158.9 L562,153.4 L566,147.9 L570,142.5 L574,137.1 L578,131.8 L582,126.6 L586,121.5 L590,116.6 L594,111.7 L598,107.0 L602,102.4 L606,98.0 L610,93.7" style="stroke-opacity:.8;stroke:#8193d0;stroke-width:2.5"/>
-          <circle class="node" cx="60" cy="129.2" r="4"/>
-          <text x="68" y="151.2">Optimism</text>
-          <circle class="node" cx="110" cy="75.4" r="4"/>
-          <text x="102" y="69.4" text-anchor="end">Excitement</text>
-          <circle class="node" cx="160" cy="55.0" r="4"/>
-          <text x="160" y="41.0" text-anchor="middle">Euphoria</text>
-          <circle class="node" cx="222" cy="85.8" r="4"/>
-          <text x="232" y="79.8">Anxiety</text>
-          <circle class="node" cx="262" cy="131.8" r="4"/>
-          <text x="272" y="125.8">Denial</text>
-          <circle class="node" cx="302" cy="186.6" r="4"/>
-          <text x="312" y="180.6">Fear</text>
-          <circle class="node" cx="350" cy="246.3" r="4"/>
-          <text x="360" y="240.3">Panic</text>
-          <circle class="node" cx="420" cy="285.0" r="4"/>
-          <text x="420" y="313.0" text-anchor="middle">Despondency</text>
-          <circle class="node" cx="495" cy="240.9" r="4"/>
-          <text x="503" y="262.9">Hope</text>
-          <circle class="node" cx="560" cy="156.1" r="4"/>
-          <text x="568" y="178.1">Relief</text>
-          <text x="160" y="83.0" text-anchor="middle" class="dim" style="fill:#d9785f;opacity:1">Most risk</text>
-          <text x="420" y="338" text-anchor="middle" class="dim">Most opportunity</text>
+        <svg viewBox="0 0 640 374" role="img" aria-label="The cycle of market emotions, with price drawn jagged where volatility is high. Prices rise through optimism, excitement and thrill to euphoria at the top, the point of most risk, then fall through anxiety, denial, fear, desperation, panic and capitulation to despondency at the bottom, the point of most opportunity, then rise through depression, hope and relief back to optimism. A band below shows volatility: low in the rise, higher near euphoria, highest at panic and capitulation">
+          <path class="ai-curve" d="M30,149.8 L33,146.8 L36,143.1 L39,139.5 L42,135.5 L45,132.3 L48,129.9 L51,126.7 L54,123.8 L57,120.3 L60,117.0 L63,113.7 L66,109.2 L69,107.0 L72,104.2 L75,101.4 L78,97.1 L81,93.3 L84,90.6 L87,88.2 L90,86.4 L93,84.0 L96,82.2 L99,79.2 L102,77.4 L105,75.6 L108,72.6 L111,73.0 L114,71.3 L117,70.7 L120,66.9 L123,63.7 L126,61.8 L129,60.6 L132,61.2 L135,60.5 L138,57.9 L141,54.5 L144,53.3 L147,57.8 L150,54.1 L153,55.2 L156,56.5 L159,50.7 L162,52.6 L165,58.2 L168,50.5 L171,51.9 L174,53.8 L177,53.1 L180,56.9 L183,58.0 L186,55.7 L189,60.5 L192,63.3 L195,65.9 L198,68.8 L201,69.2 L204,69.8 L207,69.1 L210,72.1 L213,73.3 L216,75.2 L219,76.5 L222,78.6 L225,81.3 L228,85.5 L231,86.4 L234,88.5 L237,92.3 L240,96.5 L243,99.6 L246,100.9 L249,102.4 L252,106.7 L255,109.7 L258,112.5 L261,117.1 L264,121.5 L267,124.6 L270,128.0 L273,131.6 L276,136.6 L279,140.0 L282,143.4 L285,147.0 L288,146.4 L291,153.1 L294,158.4 L297,162.1 L300,157.8 L303,160.1 L306,168.5 L309,163.6 L312,168.7 L315,179.7 L318,174.7 L321,190.7 L324,195.6 L327,194.9 L330,199.1 L333,205.7 L336,206.5 L339,217.3 L342,208.5 L345,206.3 L348,219.8 L351,219.2 L354,211.2 L357,224.6 L360,238.0 L363,229.2 L366,217.0 L369,221.5 L372,224.8 L375,226.4 L378,240.3 L381,231.8 L384,242.6 L387,233.6 L390,232.1 L393,239.6 L396,246.5 L399,249.3 L402,248.6 L405,247.5 L408,247.0 L411,248.6 L414,246.5 L417,247.1 L420,248.6 L423,247.1 L426,249.0 L429,249.1 L432,254.2 L435,250.6 L438,245.4 L441,242.2 L444,241.1 L447,242.9 L450,239.5 L453,239.0 L456,241.5 L459,231.7 L462,229.0 L465,229.6 L468,229.2 L471,227.8 L474,225.0 L477,224.0 L480,221.8 L483,218.6 L486,218.8 L489,215.5 L492,211.7 L495,208.8 L498,205.8 L501,202.9 L504,198.0 L507,195.6 L510,193.9 L513,190.1 L516,187.3 L519,185.1 L522,182.3 L525,179.7 L528,174.7 L531,171.2 L534,167.8 L537,165.0 L540,162.3 L543,156.7 L546,154.5 L549,150.2 L552,147.6 L555,143.2 L558,140.3 L561,137.9 L564,134.2 L567,130.9 L570,127.9 L573,124.4 L576,120.9 L579,118.5 L582,115.6 L585,111.6 L588,110.1 L591,105.4 L594,102.8 L597,99.3 L600,96.4 L603,93.9 L606,91.1 L609,88.6 L612,84.7 L615,81.5"/>
+          <path class="ai-bar" style="opacity:.35" d="M30,360 L30,357.4 L33,357.4 L36,357.4 L39,357.4 L42,357.4 L45,357.4 L48,357.4 L51,357.4 L54,357.4 L57,357.3 L60,357.3 L63,357.3 L66,357.3 L69,357.3 L72,357.3 L75,357.2 L78,357.2 L81,357.1 L84,357.1 L87,357.0 L90,356.8 L93,356.7 L96,356.5 L99,356.3 L102,356.0 L105,355.7 L108,355.3 L111,354.9 L114,354.4 L117,353.9 L120,353.3 L123,352.7 L126,352.0 L129,351.3 L132,350.6 L135,349.9 L138,349.2 L141,348.6 L144,348.0 L147,347.5 L150,347.0 L153,346.7 L156,346.5 L159,346.4 L162,346.4 L165,346.5 L168,346.8 L171,347.2 L174,347.6 L177,348.2 L180,348.8 L183,349.5 L186,350.2 L189,350.9 L192,351.6 L195,352.2 L198,352.9 L201,353.5 L204,354.1 L207,354.6 L210,355.1 L213,355.5 L216,355.8 L219,356.1 L222,356.4 L225,356.6 L228,356.7 L231,356.9 L234,357.0 L237,357.0 L240,357.1 L243,357.1 L246,357.1 L249,357.1 L252,357.0 L255,356.9 L258,356.8 L261,356.6 L264,356.4 L267,356.2 L270,355.9 L273,355.5 L276,355.0 L279,354.4 L282,353.8 L285,353.0 L288,352.1 L291,351.1 L294,349.9 L297,348.6 L300,347.1 L303,345.5 L306,343.8 L309,342.0 L312,340.1 L315,338.1 L318,336.1 L321,334.1 L324,332.1 L327,330.2 L330,328.4 L333,326.8 L336,325.4 L339,324.1 L342,323.2 L345,322.5 L348,322.1 L351,322.0 L354,322.1 L357,322.6 L360,323.3 L363,324.3 L366,325.5 L369,326.8 L372,328.3 L375,329.8 L378,331.4 L381,333.0 L384,334.5 L387,336.0 L390,337.3 L393,338.6 L396,339.6 L399,340.6 L402,341.4 L405,342.0 L408,342.5 L411,343.0 L414,343.3 L417,343.6 L420,343.9 L423,344.2 L426,344.4 L429,344.8 L432,345.1 L435,345.5 L438,346.0 L441,346.6 L444,347.2 L447,347.8 L450,348.5 L453,349.3 L456,350.0 L459,350.8 L462,351.5 L465,352.2 L468,352.9 L471,353.5 L474,354.1 L477,354.6 L480,355.0 L483,355.5 L486,355.8 L489,356.1 L492,356.4 L495,356.6 L498,356.7 L501,356.9 L504,357.0 L507,357.1 L510,357.2 L513,357.2 L516,357.3 L519,357.3 L522,357.3 L525,357.3 L528,357.3 L531,357.3 L534,357.3 L537,357.4 L540,357.4 L543,357.4 L546,357.4 L549,357.4 L552,357.4 L555,357.4 L558,357.4 L561,357.4 L564,357.4 L567,357.4 L570,357.4 L573,357.4 L576,357.4 L579,357.4 L582,357.4 L585,357.4 L588,357.4 L591,357.4 L594,357.4 L597,357.4 L600,357.4 L603,357.4 L606,357.4 L609,357.4 L612,357.4 L615,357.4 L615,360 Z"/>
+          <line x1="30" y1="360" x2="615" y2="360"/>
+          <text x="34" y="352" text-anchor="start" class="dim">volatility</text>
+          <circle class="node" cx="40" cy="139.5" r="3.5"/>
+          <text x="48" y="154.5" text-anchor="start" class="dim">Optimism</text>
+          <circle class="node" cx="90" cy="86.4" r="3.5"/>
+          <text x="82" y="83.0" text-anchor="end" class="dim">Excitement</text>
+          <circle class="node" cx="125" cy="61.8" r="3.5"/>
+          <text x="117" y="55.4" text-anchor="end" class="dim">Thrill</text>
+          <circle class="node" cx="160" cy="50.7" r="3.5"/>
+          <text x="160" y="39.0" text-anchor="middle" class="dim">Euphoria</text>
+          <circle class="node" cx="215" cy="75.2" r="3.5"/>
+          <text x="205" y="79.2" text-anchor="end" class="dim">Anxiety</text>
+          <circle class="node" cx="250" cy="102.4" r="3.5"/>
+          <text x="240" y="109.9" text-anchor="end" class="dim">Denial</text>
+          <circle class="node" cx="285" cy="147.0" r="3.5"/>
+          <text x="275" y="148.3" text-anchor="end" class="dim">Fear</text>
+          <circle class="node" cx="318" cy="174.7" r="3.5"/>
+          <text x="308" y="185.5" text-anchor="end" class="dim">Desperation</text>
+          <circle class="node" cx="345" cy="206.3" r="3.5"/>
+          <text x="335" y="212.6" text-anchor="end" class="dim">Panic</text>
+          <circle class="node" cx="380" cy="231.8" r="3.5"/>
+          <text x="370" y="240.1" text-anchor="end" class="dim">Capitulation</text>
+          <circle class="node" cx="420" cy="248.6" r="3.5"/>
+          <text x="420" y="269.0" text-anchor="middle" class="dim">Despondency</text>
+          <circle class="node" cx="455" cy="241.5" r="3.5"/>
+          <text x="465" y="248.6" text-anchor="start" class="dim">Depression</text>
+          <circle class="node" cx="500" cy="202.9" r="3.5"/>
+          <text x="510" y="212.0" text-anchor="start" class="dim">Hope</text>
+          <circle class="node" cx="555" cy="143.2" r="3.5"/>
+          <text x="565" y="152.3" text-anchor="start" class="dim">Relief</text>
+          <circle class="node" cx="605" cy="91.1" r="3.5"/>
+          <text x="597" y="81.4" text-anchor="end" class="dim">Optimism</text>
+          <text x="160" y="24" text-anchor="middle" class="bad">Most risk</text>
+          <text x="420" y="292" text-anchor="middle" class="loop-acc">Most opportunity</text>
+          <line id="cy-mark" x1="160" y1="30" x2="160" y2="360" style="stroke:#ece6da;stroke-opacity:.6;stroke-dasharray:3 3"/>
         </svg>
-        <figcaption>The crowd feels best at the top, when risk is highest, and worst at the bottom, when prices are cheapest.</figcaption>
+        <figcaption>Move through the cycle. The price line is jagged where volatility is high; the band below shows how violently prices swing at each stage.</figcaption>
       </figure>
+      <div class="calc">
+        <label>Where in the cycle: <b id="cy-name"></b><input type="range" id="cy-t" min="0" max="100" value="22"></label>
+        <output id="cy-out"></output>
+        <p class="note" id="cy-note"></p>
+      </div>
+      <div class="together"><h3>Fear moves faster than greed</h3>
+        <p>Markets tend to climb slowly and fall fast. Volatility is low in calm rises and leaps in a panic: the VIX, Wall Street&rsquo;s &ldquo;fear gauge&rdquo;, hit record closes of about 80 in late 2008 and again in March 2020. No one rings a bell at the top or bottom; the cycle is only clear looking back.</p></div>
       <div class="cards four">
         <section class="section"><h3>Losses hurt more</h3><span class="who">Kahneman and Tversky, 1979</span>
           <p>Losing a sum feels about twice as bad as winning it feels good. So people sell in panic and hold losers too long.</p></section>
@@ -164,14 +376,39 @@
       <div class="together"><h3>What you just saw</h3>
         <p>With little herding, the price wobbles around its worth. With a lot, the same small news turns into booms and crashes far from any real value. Nothing about the thing changed, only the mood.</p></div>
     </section>
-  </section>
-
-  <section class="fw" id="in-practice" role="tabpanel" hidden>
-    <div class="tabs" role="tablist" aria-label="In Practice">
-      <button type="button" role="tab" data-view="capitalism" aria-controls="capitalism">Capitalism in Action</button>
-      <button type="button" role="tab" data-view="wisely" aria-controls="wisely">Taking Part Wisely</button>
-    </div>
-    <section class="panel" id="capitalism" role="tabpanel">
+    <section class="panel" id="shares" role="tabpanel" hidden>
+      <h2 class="part" id="shares-big">Shares</h2>
+      <p class="part-lede">A share is a slice of a company. Shares let many people pool money for ventures too big or risky for one, and split the gains and losses.</p>
+      <div class="flow"><div class="node"><b>A venture needs money</b>Ships to Asia in 1602; a factory or a software company today</div><i></i><div class="node"><b>It sells slices</b>Investors pay in and own a share of future profits</div><i></i><div class="node"><b>Slices are traded</b>On an exchange, so owners can sell without the company paying them back</div><i></i><div class="node"><b>The price moves</b>With every belief about the company&rsquo;s future</div></div>
+      <div class="together"><h3>Many markets</h3>
+        <p>Shares are one market among many. See <a href="#basics-kinds">Kinds of market</a>.</p></div>
+      <div class="together"><h3>From building to betting</h3>
+        <p>Only a small part of trading puts new money into companies. Most is buying and selling existing slices, often by computers holding them for seconds. The market both funds the real economy and floats far above it.</p></div>
+    </section>
+    <section class="panel" id="always" role="tabpanel" hidden>
+      <h2 class="part" id="always-big">Always open</h2>
+      <p class="part-lede">The market used to close. Traders went home; news waited for the opening bell. Now it follows the sun around the world, and in places never stops.</p>
+      <figure class="cell">
+        <svg viewBox="0 0 640 210" role="img" aria-label="A 24-hour clock band: Tokyo and Sydney trade first, then London, then New York, overlapping so currencies trade around the clock on weekdays, and crypto trades every hour of every day.">
+          <text x="20" y="22" class="dim">Hours, London time</text>
+          <g class="dim"><text x="40" y="190" text-anchor="middle">0</text><text x="185" y="190" text-anchor="middle">6</text><text x="330" y="190" text-anchor="middle">12</text><text x="475" y="190" text-anchor="middle">18</text><text x="620" y="190" text-anchor="middle">24</text></g>
+          <rect x="40" y="38" width="218" height="22" style="fill:rgba(129,147,208,.3)"/><text x="50" y="54">Tokyo, Sydney</text>
+          <rect x="233" y="68" width="218" height="22" style="fill:rgba(129,147,208,.5)"/><text x="243" y="84">London</text>
+          <rect x="354" y="98" width="218" height="22" style="fill:rgba(129,147,208,.7)"/><text x="364" y="114">New York</text>
+          <rect x="40" y="132" width="580" height="22" class="lamp"/><text x="50" y="148">Crypto: every hour, every day</text>
+        </svg>
+        <figcaption>Currencies pass from city to city all week. Crypto never stops. Since 6 December 2026, Nasdaq and NYSE Arca trade US shares 23 hours a weekday.</figcaption>
+      </figure>
+      <div class="cards">
+        <section class="section"><h3>Machines</h3><span class="who">Speed</span>
+          <p>Most share trading is now done by algorithms, some reacting in millionths of a second. On 6 May 2010 they helped knock almost a trillion dollars off US shares in minutes, then put it back.</p></section>
+        <section class="section"><h3>Phones</h3><span class="who">Reach</span>
+          <p>Free trading apps brought millions in. In 2021, people talking online drove the price of GameStop up many times over, squeezing big funds that had bet against it.</p></section>
+        <section class="section"><h3>No rest</h3><span class="who">Cost</span>
+          <p>A market that never closes is a market you can always check. For many, that becomes a worry that never closes either.</p></section>
+      </div>
+    </section>
+    <section class="panel" id="capitalism" role="tabpanel" hidden>
       <h2 class="part" id="capitalism-big">Capitalism in action</h2>
       <p class="part-lede">Private ownership, markets and profit together are a powerful engine. It has made goods abundant, and it has its own blind spots.</p>
       <div class="scroll"><table><thead><tr><th>For better</th><th>For worse</th></tr></thead><tbody>
@@ -214,8 +451,144 @@
     </section>
   </section>
 
+  <section class="fw" id="thinkers" role="tabpanel" hidden>
+    <h2 class="part" id="thinkers-big">Thinkers</h2>
+    <p class="part-lede">Why do markets move? Three schools of answers, from the rational to the wild, and the people behind them.</p>
+    <div class="subtabs" role="tablist" aria-label="Sections"><button type="button" role="tab" data-sub="thinkers-map" aria-controls="thinkers-map">A map</button><button type="button" role="tab" data-sub="thinkers-rational" aria-controls="thinkers-rational">The rational market</button><button type="button" role="tab" data-sub="thinkers-human" aria-controls="thinkers-human">The human market</button><button type="button" role="tab" data-sub="thinkers-wild" aria-controls="thinkers-wild">The wild market</button></div>
+    <div class="subpanel" id="thinkers-map" role="tabpanel">
+    <h2 class="part">A map</h2>
+      <figure class="cell">
+        <svg viewBox="0 0 640 296" role="img" aria-label="A map of market thinkers. Bottom left, rational markets and tame risk: Fama, Markowitz, Bachelier, Malkiel. Middle: Graham, Buffett, Lo, Marks, Kahneman, Shiller, Keynes. Top, wild risk: Mandelbrot, Taleb, Das, Minsky and Soros">
+          <line x1="60" y1="250" x2="610" y2="250"/>
+          <line x1="60" y1="250" x2="60" y2="20"/>
+          <text x="335" y="282" text-anchor="middle" class="dim">markets are rational  →  markets are human</text>
+          <text x="30" y="135" text-anchor="middle" class="dim" transform="rotate(-90 30 135)">risk is tame  →  risk is wild</text>
+          <circle class="node" cx="130" cy="195" r="4"/>
+          <text x="138" y="199" text-anchor="start" class="dim">Bachelier</text>
+          <circle class="node" cx="100" cy="222" r="4"/>
+          <text x="108" y="226" text-anchor="start" class="dim">Markowitz</text>
+          <circle class="node" cx="75" cy="250" r="4"/>
+          <text x="83" y="254" text-anchor="start" class="dim">Fama</text>
+          <circle class="node" cx="200" cy="245" r="4"/>
+          <text x="208" y="249" text-anchor="start" class="dim">Malkiel</text>
+          <circle class="node" cx="300" cy="180" r="4"/>
+          <text x="308" y="184" text-anchor="start" class="dim">Graham</text>
+          <circle class="node" cx="350" cy="160" r="4"/>
+          <text x="358" y="164" text-anchor="start" class="dim">Buffett</text>
+          <circle class="node" cx="410" cy="200" r="4"/>
+          <text x="418" y="204" text-anchor="start" class="dim">Kahneman</text>
+          <circle class="node" cx="450" cy="170" r="4"/>
+          <text x="458" y="174" text-anchor="start" class="dim">Shiller</text>
+          <circle class="node" cx="470" cy="120" r="4"/>
+          <text x="478" y="124" text-anchor="start" class="dim">Keynes</text>
+          <circle class="node" cx="290" cy="130" r="4"/>
+          <text x="298" y="134" text-anchor="start" class="dim">Lo</text>
+          <circle class="node" cx="400" cy="135" r="4"/>
+          <text x="408" y="139" text-anchor="start" class="dim">Marks</text>
+          <circle class="node" cx="230" cy="60" r="4"/>
+          <text x="238" y="64" text-anchor="start" class="dim">Mandelbrot</text>
+          <circle class="node" cx="520" cy="90" r="4"/>
+          <text x="528" y="94" text-anchor="start" class="dim">Minsky</text>
+          <circle class="node" cx="560" cy="72" r="4"/>
+          <text x="552" y="76" text-anchor="end" class="dim">Soros</text>
+          <circle class="node" cx="470" cy="52" r="4"/>
+          <text x="478" y="56" text-anchor="start" class="dim">Das</text>
+          <circle class="node" cx="360" cy="36" r="4"/>
+          <text x="368" y="40" text-anchor="start" class="dim">Taleb</text>
+        </svg>
+        <figcaption>Where each stands: are prices rational, and is risk tame or wild? Placements are a rough guide.</figcaption>
+      </figure>
+      <p class="part-lede">Ask two questions of any market thinker: are prices set by reason or by people, and is risk tame, like the height of a crowd, or wild, like the wealth of one?</p>
+    </div>
+    <div class="subpanel" id="thinkers-rational" role="tabpanel">
+    <h2 class="part">The rational market</h2>
+      <p class="part-lede">One school holds that prices already reflect what is known, so they move at random, and beating the market is mostly luck.</p>
+      <div class="cards four">
+        <section class="section"><h3>Louis Bachelier</h3><span class="who">1900</span>
+          <p>A French student modelled Paris bond prices as a random walk, decades ahead of his time. His thesis became the root of modern finance.</p></section>
+        <section class="section"><h3>Harry Markowitz</h3><span class="who">1952</span>
+          <p>Showed how to combine investments so their risks partly cancel: the maths of not putting all your eggs in one basket.</p></section>
+        <section class="section"><h3>Eugene Fama</h3><span class="who">1970</span>
+          <p>The efficient market hypothesis: prices reflect all available information, so no one can reliably beat the market. Nobel Prize, 2013.</p></section>
+        <section class="section"><h3>Burton Malkiel</h3><span class="who">1973</span>
+          <p><i>A Random Walk Down Wall Street</i>: a blindfolded monkey throwing darts at the stock pages could pick as well as the experts. Buy the whole market cheaply.</p></section>
+      </div>
+      <div class="together"><h3>What it got right</h3>
+        <p>Most professional funds do trail a simple index fund over time, and that finding built the index-fund industry. What it missed is how wild the random walk can be.</p></div>
+    </div>
+    <div class="subpanel" id="thinkers-human" role="tabpanel">
+    <h2 class="part">The human market</h2>
+      <p class="part-lede">Another school says markets are people, and people herd, panic and hope. Prices can stray far from worth, for years.</p>
+      <div class="cards four">
+        <section class="section"><h3>Charles Mackay</h3><span class="who">1841</span>
+          <p>&ldquo;Men, it has been well said, think in herds; it will be seen that they go mad in herds, while they only recover their senses slowly, and one by one.&rdquo;</p></section>
+        <section class="section"><h3>John Maynard Keynes</h3><span class="who">1936</span>
+          <p>Investing is like a newspaper beauty contest: you win by picking not the face you find prettiest, but the one you think others will pick.</p></section>
+        <section class="section"><h3>Benjamin Graham</h3><span class="who">1949</span>
+          <p>Imagine a partner, Mr. Market, who offers each day to buy or sell, sometimes euphoric, sometimes gloomy. Use his moods; never share them.</p></section>
+        <section class="section"><h3>J. K. Galbraith</h3><span class="who">1955</span>
+          <p><i>The Great Crash, 1929</i>: speculation feeds on itself. He later added that financial memory is short, so each generation repeats it.</p></section>
+        <section class="section"><h3>Kahneman and Tversky</h3><span class="who">1979</span>
+          <p>Losses hurt about twice as much as gains please. Investors sell winners too soon and cling to losers.</p></section>
+        <section class="section"><h3>Robert Shiller</h3><span class="who">2000</span>
+          <p><i>Irrational Exuberance</i>, published in March 2000 at the dot-com peak, warned prices had left earnings far behind. Nobel Prize, 2013, shared with Fama.</p></section>
+        <section class="section"><h3>Warren Buffett</h3><span class="who">1986</span>
+          <p>&ldquo;Our goal is more modest: we simply attempt to be fearful when others are greedy and to be greedy only when others are fearful.&rdquo;</p></section>
+        <section class="section"><h3>Howard Marks</h3><span class="who">2018</span>
+          <p><i>Mastering the Market Cycle</i>: mood swings like a pendulum, from euphoria to depression, and rarely rests in the sensible middle.</p></section>
+      </div>
+    </div>
+    <div class="subpanel" id="thinkers-wild" role="tabpanel">
+    <h2 class="part">The wild market</h2>
+      <p class="part-lede">A third school says the danger is not in ordinary days but in rare, enormous ones, which the standard models say almost never happen, and which keep happening.</p>
+      <div class="cards four">
+        <section class="section"><h3>Nassim Nicholas Taleb</h3><span class="who">2001, 2007, 2012</span>
+          <p><i>Fooled by Randomness</i>: we mistake luck for skill. <i>The Black Swan</i>: rare, extreme events, unpredictable, yet explained after the fact, drive history and markets. <i>Antifragile</i>: build things that gain from shocks.</p></section>
+        <section class="section"><h3>The turkey</h3><span class="who">Taleb&rsquo;s parable</span>
+          <p>A turkey is fed every day for a thousand days, each day more sure that people are kind, until the day before Thanksgiving. Long calm is not proof of safety.</p></section>
+        <section class="section"><h3>Satyajit Das</h3><span class="who">2006</span>
+          <p><i>Traders, Guns and Money</i>: an insider&rsquo;s account of derivatives, sold to buyers who did not understand them, with risks and fees hidden in complexity. It anticipated much of the 2008 crisis.</p></section>
+        <section class="section"><h3>Warren Buffett</h3><span class="who">2002</span>
+          <p>Called derivatives &ldquo;financial weapons of mass destruction&rdquo;, dangers latent now but potentially lethal. Six years later, they were.</p></section>
+        <section class="section"><h3>Benoit Mandelbrot</h3><span class="who">1963, 2004</span>
+          <p>Cotton prices did not follow the bell curve: huge moves came far more often than it allowed. <i>The (Mis)Behavior of Markets</i>.</p></section>
+        <section class="section"><h3>Hyman Minsky</h3><span class="who">1986</span>
+          <p>Stability breeds instability: calm years lead to borrowing, borrowing to fragility, and a sudden collapse, now called a Minsky moment.</p></section>
+        <section class="section"><h3>George Soros</h3><span class="who">1987</span>
+          <p>Reflexivity: beliefs move prices, and prices change the facts they were about. In 1992 he bet against the pound and made about a billion dollars.</p></section>
+        <section class="section"><h3>Andrew Lo</h3><span class="who">2004</span>
+          <p>Adaptive markets: efficient in calm times, wild when the environment shifts, like a species meeting a new climate.</p></section>
+      </div>
+      <div class="together"><h3>The lesson of 1998</h3>
+        <p>Long-Term Capital Management, a fund whose partners included two Nobel laureates, Myron Scholes and Robert Merton, lost about $4.6 billion in a few months when markets moved in ways its models treated as nearly impossible. The US Federal Reserve organised a rescue by banks. Taleb&rsquo;s point, made flesh.</p></div>
+    </div>
+  </section>
+
   <section class="fw" id="vision" role="tabpanel" hidden>
     <h2 class="part" id="vision-big">Vision</h2>
+    <div class="subtabs" role="tablist" aria-label="Sections"><button type="button" role="tab" data-sub="vision-going" aria-controls="vision-going">Where it is going</button><button type="button" role="tab" data-sub="vision-better" aria-controls="vision-better">A better market</button></div>
+    <div class="subpanel" id="vision-going" role="tabpanel">
+    <h2 class="part">Where it is going</h2>
+    <p class="part-lede">Where markets are heading, on the evidence of the last few years.</p>
+    <div class="scroll"><table><thead><tr><th>Trend</th><th>Where it stands</th></tr></thead><tbody>
+      <tr><td>Passive money</td><td>Index funds, which simply buy the whole market, passed actively managed funds in US fund assets in early 2024</td></tr>
+      <tr><td>A few giants</td><td>The ten largest companies made up about 40% of the S&amp;P 500 in 2025, about double their share in 2015 and the most since at least the 1960s</td></tr>
+      <tr><td>Never closed</td><td>US exchanges now trade 23 hours a weekday, from December 2026; crypto never stops</td></tr>
+      <tr><td>Machines</td><td>Most trades are made by algorithms; AI now writes research, reads news and places orders</td></tr>
+      <tr><td>Everything tradable</td><td>Prediction markets let people bet on elections and weather; shares, bonds and buildings are being turned into blockchain tokens</td></tr>
+      <tr><td>Bigger flows</td><td>Currency trading reached $9.6 trillion a day in 2025, up 28% in three years</td></tr>
+    </tbody></table></div>
+    <div class="cards">
+      <section class="section"><h3>The optimistic view</h3><span class="who">Cheaper, open</span>
+        <p>Trading costs have fallen to almost nothing, and anyone with a phone can own a slice of the world&rsquo;s companies.</p></section>
+      <section class="section"><h3>The worried view</h3><span class="who">Fragile</span>
+        <p>When everyone owns the same index, the same few giants and the same algorithms, the next shock may hit everything at once. The kind of risk Taleb and Das warn of.</p></section>
+      <section class="section"><h3>The open question</h3><span class="who">Who is it for</span>
+        <p>Markets now trade more, faster, than the real economy needs. Whether that serves savers and builders, or mostly traders, is a choice of rules.</p></section>
+    </div>
+    </div>
+    <div class="subpanel" id="vision-better" role="tabpanel">
+    <h2 class="part">A better market</h2>
     <p class="part-lede">Markets as one tool among several, kept in their place, serving life rather than steering it.</p>
     <div class="cards four">
       <section class="section"><h3>Honest prices</h3><span class="who">True cost</span>
@@ -226,6 +599,7 @@
         <p>Weekly markets where buyer and grower meet. Trust grows; money stays in the village.</p></section>
       <section class="section"><h3>Not everything for sale</h3><span class="who">Limits</span>
         <p>Water, land, health and care held as commons, beyond the market&rsquo;s reach. See <a href="network-design.html#commons">The Commons</a>.</p></section>
+    </div>
     </div>
   </section>
 
@@ -289,6 +663,97 @@
     <li><a href="https://en.wikipedia.org/wiki/Cooperative" target="_blank" rel="noopener">Cooperative</a>
       <span>Businesses owned by their members.</span></li>
     </ul>
+    <h3 class="sub">History: The Long Climb and Crashes</h3>
+    <ul class="refs">
+    <li><a href="https://en.wikipedia.org/wiki/Dow_Jones_Industrial_Average" target="_blank" rel="noopener">Dow Jones Industrial Average</a>
+      <span>Milestones and history.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Closing_milestones_of_the_Dow_Jones_Industrial_Average" target="_blank" rel="noopener">Closing milestones of the Dow</a>
+      <span>100 to 50,000.</span></li>
+    <li><a href="https://www.bloomberg.com/news/articles/2026-02-06/dow-jones-industrial-average-rises-past-50-000-for-first-time" target="_blank" rel="noopener">Dow exceeds 50,000 for first time</a>
+      <span>Bloomberg, February 2026.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Wall_Street_crash_of_1929" target="_blank" rel="noopener">Wall Street crash of 1929</a>
+      <span>And the long recovery.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/1973%E2%80%931974_stock_market_crash" target="_blank" rel="noopener">1973–74 stock market crash</a>
+      <span>The bear market.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Black_Monday_(1987)" target="_blank" rel="noopener">Black Monday</a>
+      <span>1987.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Dot-com_bubble" target="_blank" rel="noopener">Dot-com bubble</a>
+      <span>2000–2002.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/2008_financial_crisis" target="_blank" rel="noopener">2008 financial crisis</a>
+      <span>Housing and banks.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/2020_stock_market_crash" target="_blank" rel="noopener">2020 stock market crash</a>
+      <span>Covid.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Japanese_asset_price_bubble" target="_blank" rel="noopener">Japanese asset price bubble</a>
+      <span>1989.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Railway_Mania" target="_blank" rel="noopener">Railway Mania</a>
+      <span>1840s Britain.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Tulip_mania" target="_blank" rel="noopener">Tulip mania</a>
+      <span>1637.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Charles_P._Kindleberger" target="_blank" rel="noopener">Charles P. Kindleberger</a>
+      <span><i>Manias, Panics, and Crashes</i>, 1978.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/VIX" target="_blank" rel="noopener">VIX</a>
+      <span>The fear gauge.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Order_book" target="_blank" rel="noopener">Order book</a>
+      <span>How prices are made.</span></li>
+    <li><a href="https://www.bis.org/press/p250930.htm" target="_blank" rel="noopener">Global FX trading hits $9.6 trillion a day</a>
+      <span>BIS, 2025.</span></li>
+    <li><a href="https://www.euronews.com/business/2026/08/18/nasdaq-confirms-23-hour-trading-from-december-with-new-overnight-session" target="_blank" rel="noopener">Nasdaq confirms 23-hour trading</a>
+      <span>Euronews, 2026.</span></li>
+    </ul>
+    <h3 class="sub">Thinkers</h3>
+    <ul class="refs">
+    <li><a href="https://en.wikipedia.org/wiki/Louis_Bachelier" target="_blank" rel="noopener">Louis Bachelier</a>
+      <span>1900.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Modern_portfolio_theory" target="_blank" rel="noopener">Modern portfolio theory</a>
+      <span>Markowitz, 1952.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Efficient-market_hypothesis" target="_blank" rel="noopener">Efficient-market hypothesis</a>
+      <span>Fama, 1970.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/A_Random_Walk_Down_Wall_Street" target="_blank" rel="noopener">A Random Walk Down Wall Street</a>
+      <span>Malkiel, 1973.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Extraordinary_Popular_Delusions_and_the_Madness_of_Crowds" target="_blank" rel="noopener">Extraordinary Popular Delusions</a>
+      <span>Mackay, 1841.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Keynesian_beauty_contest" target="_blank" rel="noopener">Keynesian beauty contest</a>
+      <span>1936.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Mr._Market" target="_blank" rel="noopener">Mr. Market</a>
+      <span>Graham, 1949.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/The_Great_Crash,_1929" target="_blank" rel="noopener">The Great Crash, 1929</a>
+      <span>Galbraith, 1955.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Prospect_theory" target="_blank" rel="noopener">Prospect theory</a>
+      <span>Kahneman and Tversky, 1979.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Irrational_Exuberance_(book)" target="_blank" rel="noopener">Irrational Exuberance</a>
+      <span>Shiller, 2000.</span></li>
+    <li><a href="https://www.berkshirehathaway.com/letters/1986.html" target="_blank" rel="noopener">Berkshire Hathaway letter, 1986</a>
+      <span>Buffett: fearful and greedy.</span></li>
+    <li><a href="https://www.berkshirehathaway.com/letters/2002pdf.pdf" target="_blank" rel="noopener">Berkshire Hathaway letter, 2002</a>
+      <span>Buffett: weapons of mass destruction.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Nassim_Nicholas_Taleb" target="_blank" rel="noopener">Nassim Nicholas Taleb</a>
+      <span>Black swans.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Black_swan_theory" target="_blank" rel="noopener">Black swan theory</a>
+      <span>The rare and extreme.</span></li>
+    <li><a href="https://www.npr.org/sections/money/2011/01/28/129708297/deep-read-traders-guns-money" target="_blank" rel="noopener">Traders, Guns and Money</a>
+      <span>Satyajit Das, interviewed by NPR.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Benoit_Mandelbrot" target="_blank" rel="noopener">Benoit Mandelbrot</a>
+      <span>Fat tails.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Financial_instability_hypothesis" target="_blank" rel="noopener">Financial instability hypothesis</a>
+      <span>Minsky.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Reflexivity_(social_theory)" target="_blank" rel="noopener">Reflexivity</a>
+      <span>Soros.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Adaptive_market_hypothesis" target="_blank" rel="noopener">Adaptive market hypothesis</a>
+      <span>Lo, 2004.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Long-Term_Capital_Management" target="_blank" rel="noopener">Long-Term Capital Management</a>
+      <span>1998.</span></li>
+    </ul>
+    <h3 class="sub">Where It Is Going</h3>
+    <ul class="refs">
+    <li><a href="https://www.morningstar.com/columns/rekenthaler-report/index-funds-have-officially-won" target="_blank" rel="noopener">Index Funds Have Officially Won</a>
+      <span>Morningstar, 2024.</span></li>
+    <li><a href="https://www.spglobal.com/spdji/en/research/article/in-the-shadows-of-giants/" target="_blank" rel="noopener">In the Shadows of Giants</a>
+      <span>S&amp;P Dow Jones Indices, 2025.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Prediction_market" target="_blank" rel="noopener">Prediction market</a>
+      <span>Betting on events.</span></li>
+    <li><a href="https://en.wikipedia.org/wiki/Security_token" target="_blank" rel="noopener">Security token</a>
+      <span>Shares and assets as tokens.</span></li>
+    </ul>
     <h3 class="sub">Vision</h3>
     <ul class="refs">
     <li><a href="https://en.wikipedia.org/wiki/Mondragon_Corporation" target="_blank" rel="noopener">Mondragon Corporation</a>
@@ -304,6 +769,14 @@
         <span>Burton G. Malkiel, 1973. Why prices are so hard to beat, and what to do instead.</span></li>
       <li><a href="https://openlibrary.org/works/OL2987334W" target="_blank" rel="noopener"><em>Extraordinary Popular Delusions and the Madness of Crowds</em></a>
         <span>Charles Mackay, 1841. Tulips, bubbles and the crowd.</span></li>
+      <li><a href="https://openlibrary.org/search?q=the+black+swan+taleb" target="_blank" rel="noopener"><em>The Black Swan</em></a>
+        <span>Nassim Nicholas Taleb, 2007. The rare events that matter most.</span></li>
+      <li><a href="https://openlibrary.org/search?q=traders+guns+and+money+das" target="_blank" rel="noopener"><em>Traders, Guns and Money</em></a>
+        <span>Satyajit Das, 2006. Inside the derivatives business.</span></li>
+      <li><a href="https://openlibrary.org/search?q=manias+panics+and+crashes" target="_blank" rel="noopener"><em>Manias, Panics, and Crashes</em></a>
+        <span>Charles Kindleberger, 1978. Every bubble, one pattern.</span></li>
+      <li><a href="https://openlibrary.org/search?q=mastering+the+market+cycle" target="_blank" rel="noopener"><em>Mastering the Market Cycle</em></a>
+        <span>Howard Marks, 2018. The pendulum of mood.</span></li>
     </ul>
   </section>
 </main>
@@ -337,6 +810,25 @@
   $('cr-h').addEventListener('input', run);
   $('cr-go').addEventListener('click', newYear);
   newYear();
+})();
+</script>
+<script>
+/* The emotion cycle: scrub through it to see the mood, the volatility and the risk at each point */
+(() => {
+  const $ = id => document.getElementById(id);
+  const P = [["Optimism", 40, 1.2, "Prices are climbing from a low. &ldquo;Things are looking up.&rdquo; A few begin to buy."], ["Excitement", 90, 1.43, "Gains are real and people talk about them. &ldquo;I was right.&rdquo; More buy."], ["Thrill", 125, 3.53, "&ldquo;I&rsquo;m good at this.&rdquo; People borrow to buy more."], ["Euphoria", 160, 6.2, "&ldquo;This time is different.&rdquo; Everyone is in, and no one is left to buy. The point of greatest risk."], ["Anxiety", 215, 1.96, "A dip. &ldquo;It&rsquo;s just a correction.&rdquo; Most hold."], ["Denial", 250, 1.35, "&ldquo;Good companies always come back.&rdquo; Some buy more."], ["Fear", 285, 3.19, "The falls keep coming. &ldquo;Maybe I should sell.&rdquo;"], ["Desperation", 318, 10.85, "&ldquo;How do I get out without losing everything?&rdquo;"], ["Panic", 345, 17.06, "Selling in a rush, at any price. Swings are at their wildest."], ["Capitulation", 380, 12.51, "&ldquo;I give up.&rdquo; The last holders sell, often near the bottom."], ["Despondency", 420, 7.32, "&ldquo;I&rsquo;ll never buy again.&rdquo; Few are buying. The point of greatest opportunity."], ["Depression", 455, 4.65, "&ldquo;How could I have been so foolish?&rdquo; Prices have quietly started to rise."], ["Hope", 500, 1.43, "&ldquo;Maybe it&rsquo;s turning.&rdquo;"], ["Relief", 555, 1.2, "&ldquo;I&rsquo;ve got some back.&rdquo;"], ["Optimism", 605, 1.2, "Prices climbing again, and the cycle begins once more."]];
+  const vol = x => 1.2 + 5 * Math.exp(-(((x - 160) / 40) ** 2)) + 16 * Math.exp(-(((x - 350) / 45) ** 2)) + 5 * Math.exp(-(((x - 430) / 40) ** 2));
+  const level = v => v < 3 ? 'low' : v < 7 ? 'rising' : v < 12 ? 'high' : 'extreme';
+  function draw(){
+    const x = 30 + +$('cy-t').value / 100 * 585;
+    let k = 0; P.forEach((p, i) => { if (Math.abs(p[1] - x) < Math.abs(P[k][1] - x)) k = i; });
+    const m = $('cy-mark'); m.setAttribute('x1', x); m.setAttribute('x2', x);
+    const risk = Math.round(50 + 50 * Math.sin((x - 30) / 260 * Math.PI));
+    $('cy-name').textContent = P[k][0];
+    $('cy-out').innerHTML = `<b>${P[k][0]}</b>${P[k][3]}`;
+    $('cy-note').textContent = `Volatility: ${level(vol(x))}. Risk ${risk}% of the way from the bottom to the top of the cycle.`;
+  }
+  $('cy-t').addEventListener('input', draw); draw();
 })();
 </script>
 </body>
