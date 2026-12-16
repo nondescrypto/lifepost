@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visualizing Connections</title>
+<link rel="stylesheet" href="../infra/subpage.css?v=7">
+<script src="../infra/nav.js?v=92" defer></script>
+<style>
+  main.wrap{max-width:1040px;padding-bottom:72px}
+  .vc-intro{max-width:640px;margin:0 auto 26px;text-align:center;opacity:.85}
+  /* the thinkers */
+  .vc-strip{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:0 0 22px}
+  .vc-strip button{display:flex;gap:10px;align-items:center;text-align:left;font:inherit;color:var(--paper);background:var(--panel);border:1px solid var(--hair);padding:10px 11px;cursor:pointer;transition:border-color .2s}
+  .vc-strip button:hover{border-color:var(--accent)}
+  .vc-strip button[aria-pressed="true"]{border-color:#8193d0;box-shadow:inset 0 0 0 1px #8193d0}
+  .vc-strip button.you{border-style:dashed}
+  .vc-strip b{display:block;font-family:var(--serif);font-weight:500;font-size:.98rem;line-height:1.2;color:#8193d0}
+  .vc-strip small{display:block;font-size:.7rem;line-height:1.35;opacity:.65;margin-top:3px}
+  .print{flex:none}
+  /* the card */
+  .vc-card{display:grid;grid-template-columns:1fr 280px;gap:6px 28px;border:1px solid var(--hair);background:var(--panel);padding:22px 24px;margin:0 0 22px}
+  .vc-card > *{grid-column:1}
+  .vc-card .vc-mini{grid-column:2;grid-row:1 / span 3;margin:0;align-self:center}
+  .vc-mini svg{display:block;width:100%;font-family:var(--sans);overflow:visible}
+  .vc-mini figcaption{text-align:center;font-size:.75rem;opacity:.6;margin-top:6px}
+  .vc-who{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}
+  .vc-who h2{font-family:var(--serif);font-weight:500;font-size:1.7rem;margin:0;color:#8193d0}
+  .vc-who span{font-size:.85rem;opacity:.7}
+  .vc-card p{margin:8px 0 0}
+  .quote{margin:14px 0 4px;padding:2px 0 2px 18px;border-left:2px solid #8193d0;font-family:var(--serif);font-size:1.08rem;line-height:1.55}
+  .quote cite{display:block;margin-top:6px;font-family:var(--sans);font-size:.78rem;font-style:normal;opacity:.7}
+  .vc-mix{display:flex;height:26px;margin:16px 0 0;gap:2px}
+  .vc-mix i{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:.72rem;color:#0a0a0b;white-space:nowrap;overflow:hidden;transition:flex .5s}
+  .vc-score{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0 0}
+  .vc-score div{font-size:.78rem;line-height:1.35;opacity:.85}
+  .vc-score b{display:block;font-family:var(--serif);font-weight:500;font-size:1.6rem;color:#8193d0;line-height:1.1}
+  @media (max-width:640px){.vc-mix .w{display:none}}
+  @media (max-width:760px){.vc-card{grid-template-columns:1fr}.vc-card .vc-mini{grid-column:1;grid-row:auto;max-width:300px;margin:12px auto 0}}
+  /* views */
+  .vc-views{display:flex;justify-content:center;gap:0;margin:0 0 18px;border-bottom:1px solid var(--hair)}
+  .vc-views button{font:inherit;font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;color:var(--paper);opacity:.65;background:none;border:0;border-bottom:2px solid transparent;padding:12px 18px;cursor:pointer;margin-bottom:-1px}
+  .vc-views button:hover{opacity:1}
+  .vc-views button[aria-selected="true"]{opacity:1;color:#8193d0;border-color:#8193d0}
+  .vc-stage{border:1px solid var(--hair);background:var(--panel);padding:20px}
+  @media (max-width:600px){.vc-stage{padding:12px 6px}.vc-views button{padding:10px 10px;letter-spacing:.1em}}
+  .vc-hint{text-align:center;font-size:.85rem;opacity:.7;margin:4px 0 14px}
+  /* networks, in the marks of Network Design: blue dots are people, rings are groups, lines are links */
+  .net .ed{stroke:var(--paper);stroke-width:1.5;stroke-opacity:0;transition:stroke-opacity .6s,stroke .3s}
+  .net .ed.on{stroke-opacity:.42}.net .ed.on.dash{stroke-dasharray:5 4}
+  .net .ed.cut{stroke:#e0a37f;stroke-opacity:.35;stroke-dasharray:2 5}
+  .net .ed.lit{stroke:#d1a24e;stroke-opacity:1;stroke-width:2.6}
+  .net .vr{fill:#111113;stroke:var(--accent);stroke-width:1.5;transition:stroke .3s,opacity .4s}
+  .net .pp{fill:var(--accent);transition:fill .3s}
+  .net .hub .solid{fill:var(--paper);opacity:0;transition:opacity .6s}
+  .net .hub .hollow{fill:#111113;fill-opacity:.6;stroke:#8193d0;stroke-width:1.5;stroke-dasharray:4 3;opacity:0;transition:opacity .6s}
+  .net .hub.dot .solid{opacity:1}.net .hub.ring .hollow{opacity:1}.net .hub.ring .solid{opacity:.0}
+  .net .hit{fill:transparent}
+  .net .hub.off{pointer-events:none}
+  .net.small .vr{stroke-width:2}
+  .flows .fl{stroke:#8193d0;stroke-width:2.2;stroke-dasharray:2 16;stroke-linecap:round;animation:vc-flow 1.8s linear infinite;opacity:.9}
+  @keyframes vc-flow{from{stroke-dashoffset:18}to{stroke-dashoffset:0}}
+  @media (prefers-reduced-motion:reduce){.flows .fl{animation:none;opacity:0}}
+  .hurt .flows,.sending .flows{opacity:0}
+  .net .down .vr,.net .down .hollow{stroke:#e0a37f;stroke-dasharray:2 3}.net .down .pp,.net .down .solid{fill:#e0a37f}
+  .net .down{opacity:.55}
+  .net .alone .vr{stroke:#e0a37f;opacity:.7}.net .alone .pp{fill:#e0a37f}
+  .net .lit .vr{stroke:#d1a24e;stroke-width:2.5}.net .lit .pp,.net .lit .solid{fill:#d1a24e}.net .lit .hollow{stroke:#d1a24e}
+  #vc-big .vil,#vc-big .hub{cursor:pointer}
+  #vc-big .vil:hover .vr,#vc-big .vil:focus .vr{stroke:var(--paper)}
+  #vc-big .vil:focus,#vc-big .hub:focus,.plane:focus{outline:none}
+  .ov-ring{fill:none;stroke:#8193d0;stroke-opacity:.18;stroke-width:1.2}
+  .ov-earth{fill:#8fc07a;fill-opacity:.04;stroke:#8fc07a;stroke-opacity:.35;stroke-width:1.2;stroke-dasharray:6 5}
+  .ov-bound{fill:none;stroke:var(--paper);stroke-opacity:.2;stroke-width:1.2;stroke-dasharray:3 4}
+  .ov-common{fill:#8193d0;fill-opacity:.25;stroke:#8193d0;stroke-opacity:.5}
+  .ov-shop{fill:none;stroke:#8193d0;stroke-opacity:.55;stroke-width:1.1}.ov-row{stroke:var(--paper);stroke-opacity:.25}
+  .ov-lb{fill:var(--paper);opacity:.55;font-size:11px}
+  /* the stack */
+  #vc-stack{display:block;width:100%;max-width:640px;margin:0 auto;font-family:var(--sans);overflow:visible}
+  .plane{cursor:pointer}
+  .plane .pl{fill:#16161a;fill-opacity:.86;stroke:var(--paper);stroke-opacity:.2;stroke-width:1;transition:stroke .2s,fill .2s}
+  .plane:hover .pl,.plane:focus .pl{stroke:#8193d0;stroke-opacity:1;fill:#1b1c24}
+  .plane .tick{stroke:var(--paper);stroke-opacity:.25}
+  .pname{fill:var(--paper);font-family:var(--serif);font-size:19px}
+  .pshape{font-size:12.5px;letter-spacing:.08em;text-transform:uppercase}
+  .pq{fill:var(--paper);opacity:.55;font-size:11.5px}
+  .plane:hover .pname,.plane:focus .pname{fill:#8193d0}
+  @media (max-width:600px){.pname{font-size:24px}.pshape{font-size:16px}.pq{display:none}}
+  /* the rows */
+  .vc-rows{margin:20px 0 0;border-top:1px solid var(--hair)}
+  .vc-row{display:grid;grid-template-columns:170px auto 1fr;gap:6px 18px;align-items:center;padding:14px 4px;border-bottom:1px solid var(--hair);border-left:3px solid var(--sc);padding-left:14px;transition:border-color .4s}
+  .vc-rname b{display:block;font-family:var(--serif);font-weight:500;font-size:1.15rem}
+  .vc-rname span{display:block;font-size:.75rem;opacity:.65}
+  .vc-open{font:inherit;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:#8193d0;background:none;border:0;padding:4px 0 0;cursor:pointer}
+  .vc-open:hover{text-decoration:underline}
+  .vc-seg{display:flex;gap:4px}
+  .vc-seg button{display:flex;flex-direction:column;align-items:center;gap:2px;font:inherit;color:var(--paper);background:none;border:1px solid var(--hair);padding:5px 2px 4px;width:78px;cursor:pointer;opacity:.6;transition:opacity .2s,border-color .2s}
+  .vc-seg button span{font-size:.54rem;letter-spacing:.02em;text-transform:uppercase}
+  .vc-seg button:hover{opacity:1}
+  .vc-seg button[aria-checked="true"]{opacity:1;border-color:var(--c);box-shadow:inset 0 0 0 1px var(--c)}
+  .vc-rtext{margin:0;font-size:.9rem;line-height:1.5}
+  .vc-rtext em{display:block;font-style:normal;color:#8193d0;margin-top:3px}
+  .vc-tech{display:block;font-size:.78rem;opacity:.6;margin-top:3px}
+  @media (max-width:820px){.vc-row{grid-template-columns:1fr auto}.vc-rtext{grid-column:1/-1}}
+  @media (max-width:480px){.vc-row{grid-template-columns:1fr}.vc-seg button{width:auto;flex:1}}
+  /* one layer up close */
+  .vc-ltabs{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:0 0 14px}
+  .vc-ltabs button{font:inherit;font-size:.82rem;color:var(--paper);background:none;border:1px solid var(--hair);border-bottom:3px solid var(--c);padding:7px 13px;cursor:pointer;opacity:.7}
+  .vc-ltabs button:hover{opacity:1}
+  .vc-ltabs button[aria-selected="true"]{opacity:1;border-color:var(--c);color:var(--c)}
+  .vc-lhead{text-align:center;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;margin:0 0 4px}
+  .vc-lhead b{font-family:var(--serif);font-size:1.05rem;letter-spacing:0;text-transform:none;font-weight:500}
+  #vc-big{display:block;width:100%;max-width:640px;margin:0 auto;font-family:var(--sans);touch-action:manipulation}
+  .vc-lseg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px auto 0;max-width:720px}
+  .vc-lseg button{display:flex;align-items:center;gap:10px;text-align:left;font:inherit;font-size:.92rem;font-family:var(--serif);color:var(--paper);background:none;border:1px solid var(--hair);padding:8px 10px;cursor:pointer;transition:border-color .2s}
+  .vc-lseg button small{display:block;font-family:var(--sans);font-size:.68rem;opacity:.6}
+  .vc-lseg button:hover{border-color:var(--c)}
+  .vc-lseg button[aria-pressed="true"]{border-color:var(--c);box-shadow:inset 0 0 0 1px var(--c);color:var(--c)}
+  .vc-lseg button[aria-pressed="true"] small{color:var(--paper)}
+  @media (max-width:640px){.vc-lseg{grid-template-columns:1fr 1fr}}
+  .vc-tools{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:16px 0 0}
+  .vc-tools button{font:inherit;font-size:.8rem;color:var(--paper);background:none;border:1px solid var(--hair);padding:8px 14px;cursor:pointer}
+  .vc-tools button:hover{border-color:#8193d0}
+  .vc-tools button[aria-pressed="true"]{background:#8193d0;border-color:#8193d0;color:#0a0a0b}
+  .vc-tools .sep{width:1px;background:var(--hair);margin:0 4px}
+  .vc-wave{text-align:center;min-height:1.6em;margin:12px 0 0;font-size:.92rem}
+  .vc-wave b{color:#d1a24e;font-weight:500}
+  .vc-read{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0 0;text-align:center}
+  .vc-read div{border:1px solid var(--hair);padding:10px 6px;font-size:.74rem;line-height:1.35;opacity:.9}
+  .vc-read b{display:block;font-family:var(--serif);font-weight:500;font-size:1.7rem;color:#8193d0;line-height:1.1}
+  .vc-read b small{font-size:.9rem;opacity:.6}
+  .vc-read .warn{border-color:#e0a37f}.vc-read .warn b{color:#e0a37f}
+  @media (max-width:560px){.vc-read{grid-template-columns:1fr 1fr}}
+  .vc-ltext{max-width:640px;margin:16px auto 0;text-align:center}
+  .vc-ltext em{display:block;font-style:normal;color:#8193d0;margin-top:4px}
+  .vc-ltech,.vc-ov{max-width:640px;margin:6px auto 0;text-align:center;font-size:.82rem;opacity:.65}
+  /* everyone */
+  .vc-gridwrap{overflow-x:auto}
+  #vc-grid{border-collapse:collapse;margin:0 auto;font-size:.85rem}
+  #vc-grid th,#vc-grid td{padding:6px 8px;text-align:center;border-bottom:1px solid var(--hair)}
+  #vc-grid thead th{font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;opacity:.7;font-weight:500}
+  #vc-grid tbody th{text-align:left;white-space:nowrap}
+  #vc-grid tbody th button{font:inherit;font-family:var(--serif);font-size:1rem;color:var(--paper);background:none;border:0;padding:0;cursor:pointer}
+  #vc-grid tbody tr:hover th button,#vc-grid tr.on th button{color:#8193d0}
+  #vc-grid tr.on{background:rgba(129,147,208,.08)}
+  #vc-grid .glyph{display:block;margin:0 auto}
+  /* the legend */
+  .vc-legend{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:28px 0 0}
+  .vc-lg{border:1px solid var(--hair);border-top:3px solid var(--c);background:var(--panel);padding:16px 14px}
+  .vc-lg .glyph{display:block;margin:0 auto 6px}
+  .vc-lg h3{margin:0 0 8px;text-align:center;font-family:var(--serif);font-weight:500;font-size:1.15rem;color:var(--c)}
+  .vc-lg dl{margin:0;font-size:.8rem;line-height:1.4}
+  .vc-lg dt{font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;opacity:.55;margin-top:8px}
+  .vc-lg dd{margin:2px 0 0}
+  .vc-lgs{margin:12px 0 0;font-size:.72rem;opacity:.75;border-top:1px solid var(--hair);padding-top:8px}
+  .vc-lgs b{color:var(--c);font-weight:500}
+  @media (max-width:820px){.vc-legend{grid-template-columns:1fr 1fr}}
+  .vc-h{font-family:var(--serif);font-weight:500;font-size:1.5rem;color:#8193d0;text-align:center;margin:44px 0 6px}
+  .vc-sub{text-align:center;opacity:.75;max-width:620px;margin:0 auto}
+  .vc-note{text-align:center;font-size:.82rem;opacity:.6;max-width:640px;margin:26px auto 0}
+  /* Network Design's drawings of each thinker, reused */
+  .mini .lb{fill:var(--paper);font-size:10px}.mini .dm{opacity:.6}.mini .dk{fill:var(--black)}
+  .mini .ln{stroke:var(--paper);stroke-width:1.2;opacity:.45;fill:none}.mini .o3{opacity:.3}.mini .o6{opacity:.6}
+  .mini .ds{stroke:var(--paper);stroke-width:1.2;opacity:.55;fill:none;stroke-dasharray:3 3}
+  .mini .nd{fill:var(--accent)}.mini .hb{fill:var(--paper)}.mini .cm{fill:var(--accent);opacity:.85}
+  .mini .rg{fill:none;stroke:var(--accent);stroke-width:1.3}.mini circle.rg.o3{opacity:.35}.mini circle.rg.o6{opacity:.6}
+  .mini .ah{fill:var(--paper);opacity:.6}.mini .cv{fill:none;stroke:var(--accent);stroke-width:1.5}
+  .mini .fd{fill:none;stroke:var(--paper);stroke-width:1.2;opacity:.6}.mini .ws,.mini .tl{fill:none;stroke:var(--accent);stroke-width:1.3}
+  [hidden]{display:none !important}
+</style>
+</head>
+<body class="world">
+<nav class="wrap crumbs" aria-label="Breadcrumb"><a href="../index.html" class="crumb-home" aria-label="Home"><svg class="sun-mark" viewBox="0 0 20 20" width="1em" height="1em" aria-hidden="true" style="width:2.2em;height:2.2em;vertical-align:-.75em;overflow:visible"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="10" cy="10" r="2.6" fill="currentColor"/></svg></a> <span>/</span> <a href="index.html">Net Work</a> <span>/</span> <span style="margin:0;opacity:.9">Visualizing Connections</span></nav>
+<header class="wrap page-head">
+  <h1>Visualizing Connections</h1>
+  <p class="lede">One community of nine villages, drawn the way each thinker would build it, layer by layer.</p>
+</header>
+<main class="wrap">
+  <p class="vc-intro">Every community has layers: who decides, the rules, trade, tools, knowledge, care, and the land itself. Each layer can be held at one centre, by a few hubs, in circles within circles, or by everyone. Pick a thinker to see their shape, open a layer and break it, or make your own.</p>
+
+  <div class="vc-strip" id="vc-strip" aria-label="Thinkers"></div>
+  <div class="vc-card" id="vc-card" aria-live="polite"></div>
+
+  <div class="vc-views" role="tablist" aria-label="Views">
+    <button type="button" role="tab" data-view="stack">The layers</button>
+    <button type="button" role="tab" data-view="layer">Up close</button>
+    <button type="button" role="tab" data-view="grid">Everyone</button>
+  </div>
+  <div class="vc-stage" id="vc-stage">
+    <div id="vc-v-stack">
+      <p class="vc-hint">The same nine villages on every layer. Click a layer to open it up close.</p>
+      <svg id="vc-stack" viewBox="0 0 640 700" role="img" aria-label="Seven layers of one community stacked, each drawn as a network in its shape"></svg>
+      <div class="vc-rows" id="vc-rows"></div>
+    </div>
+    <div id="vc-v-layer" hidden>
+      <div class="vc-ltabs" id="vc-ltabs" role="tablist" aria-label="Layers"></div>
+      <p class="vc-lhead" id="vc-lhead"></p>
+      <svg id="vc-big" viewBox="0 0 640 460" role="img" aria-label="Nine villages, each a ring of people, linked in the shape of this layer. Click a village or hub to break it"></svg>
+      <div class="vc-lseg" id="vc-lseg" aria-label="Shape of this layer"></div>
+      <div class="vc-tools">
+        <button type="button" data-mode="break">Break a part</button>
+        <button type="button" data-mode="send">Send news</button>
+        <span class="sep" aria-hidden="true"></span>
+        <button type="button" id="vc-lose-centre">Lose the centre</button>
+        <button type="button" id="vc-lose-three">Lose every hub</button>
+        <button type="button" id="vc-send">Send from the top</button>
+        <button type="button" id="vc-reset">Mend all</button>
+      </div>
+      <p class="vc-wave" id="vc-wave" aria-live="polite"></p>
+      <div class="vc-read" id="vc-read"></div>
+      <p class="vc-ltext" id="vc-ltext"></p>
+      <p class="vc-ltech" id="vc-ltech"></p>
+      <p class="vc-ov" id="vc-ov"></p>
+    </div>
+    <div id="vc-v-grid" hidden>
+      <p class="vc-hint">Each thinker&rsquo;s shape on every layer. Click a name to open them.</p>
+      <div class="vc-gridwrap"><table id="vc-grid"></table></div>
+    </div>
+  </div>
+
+  <h2 class="vc-h">The same four shapes, in any system</h2>
+  <p class="vc-sub">Internet, software and hardware are built from the same shapes as a community. Paul Baran drew the first three in 1964; the fourth, nested, is how the internet itself is joined: networks of networks.</p>
+  <div class="vc-legend" id="vc-legend"></div>
+
+  <p class="vc-note">The shapes are a reading of each thinker&rsquo;s work, not their own words, and most of them wrote more about some layers than others. The counts come from the same nine villages drawn in each shape. For the ideas themselves, see <a href="network-design.html">Network Design</a> and <a href="village-design.html">Village Design</a>; for the tools, <a href="sharing-tech.html">Sharing Tech</a>.</p>
+</main>
+<div id="vc-minis" hidden>
+<svg class="mini" data-who="Gandhi and J. C. Kumarappa" viewBox="0 0 240 112" role="img" aria-label="Concentric rings around a village of people: each wider ring serves the one inside"><circle class="rg o3" cx="120" cy="52" r="40"/><circle class="rg o6" cx="120" cy="52" r="28"/><circle class="rg" cx="120" cy="52" r="16"/><circle class="nd" cx="120.0" cy="42.0" r="2.4"/><circle class="nd" cx="129.5" cy="48.9" r="2.4"/><circle class="nd" cx="125.9" cy="60.1" r="2.4"/><circle class="nd" cx="114.1" cy="60.1" r="2.4"/><circle class="nd" cx="110.5" cy="48.9" r="2.4"/><text class="lb" x="120" y="104" text-anchor="middle">village at the centre, rings that serve</text></svg>
+<svg class="mini" data-who="Leopold Kohr" viewBox="0 0 240 112" role="img" aria-label="One large circle marked too big, with an arrow to many small circles"><circle class="rg o3" cx="50" cy="50" r="34"/><text class="lb dm" x="50" y="54" text-anchor="middle">too big</text><line class="ln" x1="92" y1="50" x2="125.0" y2="50.0"/><polygon class="ah" points="128,50 122.6,52.6 122.6,47.4"/><circle class="rg" cx="150" cy="30" r="10"/><circle class="rg" cx="176" cy="30" r="10"/><circle class="rg" cx="202" cy="30" r="10"/><circle class="rg" cx="150" cy="56" r="10"/><circle class="rg" cx="176" cy="56" r="10"/><circle class="rg" cx="202" cy="56" r="10"/><circle class="rg" cx="163" cy="80" r="10"/><circle class="rg" cx="189" cy="80" r="10"/><text class="lb" x="176" y="104" text-anchor="middle">many small states</text></svg>
+<svg class="mini" data-who="Peter Kropotkin" viewBox="0 0 240 112" role="img" aria-label="Three clusters, each a ploughed field beside a small workshop, linked in a line"><rect class="fd" x="12" y="38" width="30" height="26"/><line class="ln o3" x1="16" y1="43" x2="38" y2="43"/><line class="ln o3" x1="16" y1="49" x2="38" y2="49"/><line class="ln o3" x1="16" y1="55" x2="38" y2="55"/><line class="ln o3" x1="16" y1="61" x2="38" y2="61"/><rect class="ws" x="46" y="44" width="18" height="20"/><polygon class="ws" points="44,44 55,34 66,44"/><rect class="fd" x="92" y="38" width="30" height="26"/><line class="ln o3" x1="96" y1="43" x2="118" y2="43"/><line class="ln o3" x1="96" y1="49" x2="118" y2="49"/><line class="ln o3" x1="96" y1="55" x2="118" y2="55"/><line class="ln o3" x1="96" y1="61" x2="118" y2="61"/><rect class="ws" x="126" y="44" width="18" height="20"/><polygon class="ws" points="124,44 135,34 146,44"/><rect class="fd" x="172" y="38" width="30" height="26"/><line class="ln o3" x1="176" y1="43" x2="198" y2="43"/><line class="ln o3" x1="176" y1="49" x2="198" y2="49"/><line class="ln o3" x1="176" y1="55" x2="198" y2="55"/><line class="ln o3" x1="176" y1="61" x2="198" y2="61"/><rect class="ws" x="206" y="44" width="18" height="20"/><polygon class="ws" points="204,44 215,34 226,44"/><line class="ln" x1="70" y1="52" x2="90" y2="52"/><line class="ln" x1="150" y1="52" x2="170" y2="52"/><text class="lb" x="120" y="96" text-anchor="middle">field and workshop, side by side</text></svg>
+<svg class="mini" data-who="Lewis Mumford" viewBox="0 0 240 112" role="img" aria-label="Left, one large hub with many people on its spokes; right, four people each with a small tool of their own"><circle class="hb" cx="55" cy="48" r="11"/><line class="ln" x1="55" y1="48" x2="55.0" y2="12.0"/><line class="ln" x1="55" y1="48" x2="76.2" y2="18.9"/><line class="ln" x1="55" y1="48" x2="89.2" y2="36.9"/><line class="ln" x1="55" y1="48" x2="89.2" y2="59.1"/><line class="ln" x1="55" y1="48" x2="76.2" y2="77.1"/><line class="ln" x1="55" y1="48" x2="55.0" y2="84.0"/><line class="ln" x1="55" y1="48" x2="33.8" y2="77.1"/><line class="ln" x1="55" y1="48" x2="20.8" y2="59.1"/><line class="ln" x1="55" y1="48" x2="20.8" y2="36.9"/><line class="ln" x1="55" y1="48" x2="33.8" y2="18.9"/><circle class="nd" cx="55.0" cy="12.0" r="3"/><circle class="nd" cx="76.2" cy="18.9" r="3"/><circle class="nd" cx="89.2" cy="36.9" r="3"/><circle class="nd" cx="89.2" cy="59.1" r="3"/><circle class="nd" cx="76.2" cy="77.1" r="3"/><circle class="nd" cx="55.0" cy="84.0" r="3"/><circle class="nd" cx="33.8" cy="77.1" r="3"/><circle class="nd" cx="20.8" cy="59.1" r="3"/><circle class="nd" cx="20.8" cy="36.9" r="3"/><circle class="nd" cx="33.8" cy="18.9" r="3"/><circle class="nd" cx="150" cy="30" r="4"/><rect class="tl" x="157" y="25" width="10" height="10"/><circle class="nd" cx="196" cy="30" r="4"/><rect class="tl" x="203" y="25" width="10" height="10"/><circle class="nd" cx="150" cy="66" r="4"/><rect class="tl" x="157" y="61" width="10" height="10"/><circle class="nd" cx="196" cy="66" r="4"/><rect class="tl" x="203" y="61" width="10" height="10"/><text class="lb" x="55" y="104" text-anchor="middle">authoritarian</text><text class="lb" x="176" y="104" text-anchor="middle">democratic</text></svg>
+<svg class="mini" data-who="Ivan Illich" viewBox="0 0 240 112" role="img" aria-label="A curve of usefulness rising then falling as tools grow, with two dashed watersheds; the convivial range sits between them"><path class="cv" d="M 20,82 C 60,82 70,24 110,22 C 150,20 160,80 220,84"/><line class="ln o6" x1="20" y1="86" x2="220" y2="86"/><line class="ds" x1="74" y1="14" x2="74" y2="86"/><line class="ds" x1="146" y1="14" x2="146" y2="86"/><text class="lb dm" x="46" y="104" text-anchor="middle">too little</text><text class="lb" x="110" y="104" text-anchor="middle">convivial</text><text class="lb dm" x="184" y="104" text-anchor="middle">tools rule us</text></svg>
+<svg class="mini" data-who="Murray Bookchin" viewBox="0 0 240 112" role="img" aria-label="Four assemblies of people below, each linked by a dashed line to a small council above"><circle class="rg" cx="120" cy="26" r="13"/><circle class="nd" cx="120.0" cy="20.0" r="2.4"/><circle class="nd" cx="126.0" cy="26.0" r="2.4"/><circle class="nd" cx="120.0" cy="32.0" r="2.4"/><circle class="nd" cx="114.0" cy="26.0" r="2.4"/><circle class="rg" cx="36" cy="74" r="12"/><circle class="nd" cx="36.0" cy="68.0" r="2.2"/><circle class="nd" cx="41.7" cy="72.1" r="2.2"/><circle class="nd" cx="39.5" cy="78.9" r="2.2"/><circle class="nd" cx="32.5" cy="78.9" r="2.2"/><circle class="nd" cx="30.3" cy="72.1" r="2.2"/><line class="ds" x1="36" y1="62" x2="120" y2="39"/><circle class="rg" cx="92" cy="74" r="12"/><circle class="nd" cx="92.0" cy="68.0" r="2.2"/><circle class="nd" cx="97.7" cy="72.1" r="2.2"/><circle class="nd" cx="95.5" cy="78.9" r="2.2"/><circle class="nd" cx="88.5" cy="78.9" r="2.2"/><circle class="nd" cx="86.3" cy="72.1" r="2.2"/><line class="ds" x1="92" y1="62" x2="120" y2="39"/><circle class="rg" cx="148" cy="74" r="12"/><circle class="nd" cx="148.0" cy="68.0" r="2.2"/><circle class="nd" cx="153.7" cy="72.1" r="2.2"/><circle class="nd" cx="151.5" cy="78.9" r="2.2"/><circle class="nd" cx="144.5" cy="78.9" r="2.2"/><circle class="nd" cx="142.3" cy="72.1" r="2.2"/><line class="ds" x1="148" y1="62" x2="120" y2="39"/><circle class="rg" cx="204" cy="74" r="12"/><circle class="nd" cx="204.0" cy="68.0" r="2.2"/><circle class="nd" cx="209.7" cy="72.1" r="2.2"/><circle class="nd" cx="207.5" cy="78.9" r="2.2"/><circle class="nd" cx="200.5" cy="78.9" r="2.2"/><circle class="nd" cx="198.3" cy="72.1" r="2.2"/><line class="ds" x1="204" y1="62" x2="120" y2="39"/><text class="lb" x="120" y="104" text-anchor="middle">assemblies send delegates up</text></svg>
+<svg class="mini" data-who="Kirkpatrick Sale" viewBox="0 0 240 112" role="img" aria-label="A dashed boundary holding a neighbourhood and a town, with a much larger city outside it, faded"><circle class="ds" cx="100" cy="52" r="42"/><circle class="rg" cx="76" cy="60" r="10"/><circle class="rg" cx="112" cy="48" r="18"/><circle class="rg o3" cx="204" cy="50" r="30"/><text class="lb dm" x="204" y="54" text-anchor="middle">too big</text><text class="lb" x="100" y="104" text-anchor="middle">within human scale</text><circle class="nd" cx="76.0" cy="55.0" r="2.2"/><circle class="nd" cx="80.3" cy="62.5" r="2.2"/><circle class="nd" cx="71.7" cy="62.5" r="2.2"/><circle class="nd" cx="112.0" cy="38.0" r="2.2"/><circle class="nd" cx="120.7" cy="43.0" r="2.2"/><circle class="nd" cx="120.7" cy="53.0" r="2.2"/><circle class="nd" cx="112.0" cy="58.0" r="2.2"/><circle class="nd" cx="103.3" cy="53.0" r="2.2"/><circle class="nd" cx="103.3" cy="43.0" r="2.2"/></svg>
+<svg class="mini" data-who="Wendell Berry" viewBox="0 0 240 112" role="img" aria-label="A farm and a town joined by two curved arrows: food one way, care and trade the other"><rect class="fd" x="22" y="34" width="44" height="34"/><line class="ln o3" x1="26" y1="40" x2="62" y2="40"/><line class="ln o3" x1="26" y1="46" x2="62" y2="46"/><line class="ln o3" x1="26" y1="52" x2="62" y2="52"/><line class="ln o3" x1="26" y1="58" x2="62" y2="58"/><line class="ln o3" x1="26" y1="64" x2="62" y2="64"/><rect class="ws" x="168" y="40" width="16" height="22"/><rect class="ws" x="188" y="32" width="16" height="30"/><rect class="ws" x="208" y="44" width="12" height="18"/><path class="cv" d="M 72,40 C 105,18 135,18 162,40"/><polygon class="ah" points="164,42 155,39 160,33"/><path class="cv" d="M 162,64 C 135,86 105,86 72,64"/><polygon class="ah" points="70,62 79,65 74,71"/><text class="lb dm" x="117" y="12" text-anchor="middle">food</text><text class="lb dm" x="117" y="90" text-anchor="middle">care, trade</text><text class="lb" x="44" y="82" text-anchor="middle">farm</text><text class="lb" x="194" y="76" text-anchor="middle">town</text><text class="lb" x="120" y="106" text-anchor="middle">a local economy</text></svg>
+<svg class="mini" data-who="Herman Daly" viewBox="0 0 240 112" role="img" aria-label="A fixed box for the economy inside the circle of the earth, with energy coming in and waste going out"><circle class="rg o6" cx="120" cy="52" r="44"/><rect class="tl" x="90" y="40" width="60" height="24"/><text class="lb dm" x="120" y="56" text-anchor="middle">economy</text><line class="ln" x1="120" y1="2" x2="120.0" y2="34.0"/><polygon class="ah" points="120,37 117.4,31.6 122.6,31.6"/><line class="ln" x1="152" y1="58" x2="183.4" y2="76.5"/><polygon class="ah" points="186,78 180.0,77.5 182.7,73.0"/><text class="lb dm" x="58" y="14" text-anchor="middle">sun, resources</text><text class="lb dm" x="200" y="94" text-anchor="middle">waste, heat</text><text class="lb" x="60" y="104" text-anchor="middle">the earth</text></svg>
+<svg class="mini" data-who="Elinor Ostrom" viewBox="0 0 240 112" role="img" aria-label="A shared resource at the centre, eight users around it, all inside a dashed boundary"><circle class="ds" cx="120" cy="52" r="44"/><line class="ln o3" x1="120" y1="52" x2="120.0" y2="26.0"/><line class="ln o3" x1="120" y1="52" x2="138.4" y2="33.6"/><line class="ln o3" x1="120" y1="52" x2="146.0" y2="52.0"/><line class="ln o3" x1="120" y1="52" x2="138.4" y2="70.4"/><line class="ln o3" x1="120" y1="52" x2="120.0" y2="78.0"/><line class="ln o3" x1="120" y1="52" x2="101.6" y2="70.4"/><line class="ln o3" x1="120" y1="52" x2="94.0" y2="52.0"/><line class="ln o3" x1="120" y1="52" x2="101.6" y2="33.6"/><circle class="cm" cx="120" cy="52" r="20"/><circle class="nd" cx="120.0" cy="22.0" r="3.6"/><circle class="nd" cx="141.2" cy="30.8" r="3.6"/><circle class="nd" cx="150.0" cy="52.0" r="3.6"/><circle class="nd" cx="141.2" cy="73.2" r="3.6"/><circle class="nd" cx="120.0" cy="82.0" r="3.6"/><circle class="nd" cx="98.8" cy="73.2" r="3.6"/><circle class="nd" cx="90.0" cy="52.0" r="3.6"/><circle class="nd" cx="98.8" cy="30.8" r="3.6"/><text class="lb dk" x="120" y="56" text-anchor="middle">shared</text><text class="lb" x="120" y="108" text-anchor="middle">clear bounds, rules made by its users</text></svg>
+</div>
+<footer class="wrap"><a href="../index.html" aria-label="Back to home">&larr; <svg class="sun-mark" viewBox="0 0 20 20" width="1em" height="1em" aria-hidden="true" style="width:2.2em;height:2.2em;vertical-align:-.75em;overflow:visible"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="10" cy="10" r="2.6" fill="currentColor"/></svg></a></footer>
+<script src="connections.js?v=1"></script>
+</body>
+</html>
