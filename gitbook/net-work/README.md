@@ -1,28 +1,30 @@
+---
+description: >-
+  Networking within and without our local communities. How is modern technology assisting our global effort, and how is it disconnecting us?
+---
+
 # Net Work
 
-Networking within and without our local communities. How is modern technology assisting our global effort, and how is it disconnecting us?
-
-## [Community](community.md)
+## Community
 
 How we live together, near and far.
 
-- [Village design](village-design.md)
-- [Network design](network-design.md)
-- [Virtual states](virtual-states.md)
+{% content-ref url="community.md" %}
+[Community](community.md)
+{% endcontent-ref %}
 
-## [Technology](technology.md)
+## Technology
 
 Tools that can connect us, and the ways they can pull us apart.
 
-- [AI](ai.md)
-- [Blockchain](blockchain.md)
-- [Compute](compute.md)
-- [FOSS & Privacy](foss.md)
+{% content-ref url="technology.md" %}
+[Technology](technology.md)
+{% endcontent-ref %}
 
-## [Exchange](exchange.md)
+## Exchange
 
 How value moves between people.
 
-- [Money](money.md)
-- [Markets](markets.md)
-- [Circular economy](circular-economy.md)
+{% content-ref url="exchange.md" %}
+[Exchange](exchange.md)
+{% endcontent-ref %}

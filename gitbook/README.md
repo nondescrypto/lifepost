@@ -1,24 +1,33 @@
-# Living by design
+---
+description: >-
+  Designing work not to be burdensome, but to serve both nature and self
+---
 
-Designing work not to be burdensome, but to serve both nature and self
+# Living by design
 
 ## Self Work
 
 Lasting and meaningful change across any discipline begins internally, and in harmony with nature.
 
-[Explore Self Work](self-work/README.md)
+{% content-ref url="self-work/README.md" %}
+[Self Work](self-work/README.md)
+{% endcontent-ref %}
 
 ## Ground Work
 
 Building a home and serving the land with a sense of service, sovereignty and interdependence.
 
-[Explore Ground Work](ground-work/README.md)
+{% content-ref url="ground-work/README.md" %}
+[Ground Work](ground-work/README.md)
+{% endcontent-ref %}
 
 ## Net Work
 
 Networking within and without our local communities. How is modern technology assisting our global effort, and how is it disconnecting us?
 
-[Explore Net Work](net-work/README.md)
+{% content-ref url="net-work/README.md" %}
+[Net Work](net-work/README.md)
+{% endcontent-ref %}
 
 ## Writing
 

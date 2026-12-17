@@ -1,6 +1,9 @@
-# Connect
+---
+description: >-
+  Reach out about any of these topics.
+---
 
-Reach out about any of these topics.
+# Connect
 
 - [Self Work](self-work/README.md)
 - [Ground Work](ground-work/README.md)

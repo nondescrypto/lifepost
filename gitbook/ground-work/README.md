@@ -1,27 +1,30 @@
+---
+description: >-
+  Building a home and serving the land with a sense of service, sovereignty and interdependence.
+---
+
 # Ground Work
 
-Building a home and serving the land with a sense of service, sovereignty and interdependence.
-
-## [Energy](energy.md)
+## Energy
 
 Generating, storing and using power without depending on the grid.
 
-- [Power generation](power-generation.md)
-- [Energy storage](energy-storage.md)
-- [Heat](heat.md)
+{% content-ref url="energy.md" %}
+[Energy](energy.md)
+{% endcontent-ref %}
 
-## [Land](land.md)
+## Land
 
 Finding and caring for water, growing food, and healing the places we live.
 
-- [Water](water.md)
-- [Food](food.md)
-- [Regeneration](regeneration.md)
+{% content-ref url="land.md" %}
+[Land](land.md)
+{% endcontent-ref %}
 
-## [Shelter](shelter.md)
+## Shelter
 
 Designing smaller homes and shared spaces, and building them with the best of old and new.
 
-- [Modest living](modest-living.md)
-- [Materials](materials.md)
-- [Maintenance](maintenance.md)
+{% content-ref url="shelter.md" %}
+[Shelter](shelter.md)
+{% endcontent-ref %}

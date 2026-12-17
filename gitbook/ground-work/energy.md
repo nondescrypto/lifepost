@@ -1,55 +1,40 @@
+---
+description: >-
+  Generating, storing and using power without depending on the grid.
+---
+
 # Energy
 
-Generating, storing and using power without depending on the grid.
+{% content-ref url="home-design.md" %}
+[Home Design](home-design.md)
+{% endcontent-ref %}
 
-## [Power generation](power-generation.md)
+## Power generation
 
 Making your own electricity from what the place you live provides.
 
-- [Electricity](power-generation.md)
-- [Magnetism](power-generation.md)
-
 Generation methods
 
-- [Solar](power-generation.md)
-- [Wind](power-generation.md)
-- [Hydro](power-generation.md)
-- [Fossil Fuels](power-generation.md)
-- [Nuclear](power-generation.md)
-- [Geothermal](power-generation.md)
-- [Human Power](power-generation.md)
-- [Hydrogen Cells](power-generation.md)
-- [More](power-generation.md)
+{% content-ref url="power-generation/README.md" %}
+[Power generation](power-generation/README.md)
+{% endcontent-ref %}
 
-## [Energy storage](energy-storage.md)
+## Energy storage
 
 Keeping power for when the sun is down.
 
-- [Science](energy-storage.md)
-- [Build](energy-storage.md)
-
 Materials
 
-- [Lead-Acid](energy-storage.md)
-- [Lithium](energy-storage.md)
-- [Sodium](energy-storage.md)
-- [Nickel-Iron](energy-storage.md)
-- [Flow and Air](energy-storage.md)
-- [Heat, Water, Motion](energy-storage.md)
+{% content-ref url="energy-storage/README.md" %}
+[Energy storage](energy-storage/README.md)
+{% endcontent-ref %}
 
-## [Heat](heat.md)
+## Heat
 
 The biggest need of all: making warmth, moving it, and keeping it in.
 
-- [Science](heat.md)
-- [Sourcing and Retention](heat.md)
-
 Heating methods
 
-- [Wood Stoves](heat.md)
-- [Rocket Mass Heaters](heat.md)
-- [Passive Sun](heat.md)
-- [Solar Hot Water](heat.md)
-- [Heat Pumps](heat.md)
-- [Biogas](heat.md)
-- [Compost](heat.md)
+{% content-ref url="heat/README.md" %}
+[Heat](heat/README.md)
+{% endcontent-ref %}

@@ -1,56 +1,42 @@
+---
+description: >-
+  Finding and caring for water, growing food, and healing the places we live.
+---
+
 # Land
 
-Finding and caring for water, growing food, and healing the places we live.
+{% content-ref url="home-design.md" %}
+[Home Design](home-design.md)
+{% endcontent-ref %}
 
-## [Water](water.md)
+## Water
 
 Using less, finding your own, making it safe, and giving it back clean.
 
-- [Science](water.md)
-- [Conservation](water.md)
-
 Sourcing
-
-- [Rain](water.md)
-- [Finding Water](water.md)
-- [Wells and Springs](water.md)
 
 Cycling
 
-- [Purifying](water.md)
-- [Greywater](water.md)
-- [Sewage](water.md)
+{% content-ref url="water/README.md" %}
+[Water](water/README.md)
+{% endcontent-ref %}
 
-## [Food](food.md)
+## Food
 
 Permaculture, and many ways to grow a great deal of food without growing one thing.
 
-- [Science](food.md)
-- [Foundations](food.md)
-
 Design principles
 
-- [Planning](food.md)
-- [Food Forests](food.md)
-- [Permaculture](food.md)
-- [Market Garden](food.md)
-- [Agroforestry](food.md)
-- [Natural Helpers](food.md)
-- [Seeds](food.md)
+{% content-ref url="food/README.md" %}
+[Food](food/README.md)
+{% endcontent-ref %}
 
-## [Regeneration](regeneration.md)
+## Regeneration
 
 Healing land that people have damaged, and helping it back toward what it was meant to be.
 
-- [Science](regeneration.md)
-- [Principles](regeneration.md)
-
 Process
 
-- [Water First](regeneration.md)
-- [Reforestation](regeneration.md)
-- [Soil](regeneration.md)
-- [Grazing](regeneration.md)
-- [Rivers and Wetlands](regeneration.md)
-- [Rewilding](regeneration.md)
-- [Projects](regeneration.md)
+{% content-ref url="regeneration/README.md" %}
+[Regeneration](regeneration/README.md)
+{% endcontent-ref %}

@@ -1,10 +1,9 @@
+---
+description: >-
+  How do we properly use technology to support real life?
+---
+
 # Ancestral Future
-
-20 February 2025
-
-# Ancestral Future
-
-How do we properly use technology to support real life?
 
 This writing was largely inspired by seeing some of Ailton Krenak’s work on display in Mexico City and subsequently reading his book *Ancestral Future*, which has clearly moved me...
 

@@ -1,29 +1,30 @@
+---
+description: >-
+  Lasting and meaningful change across any discipline begins internally, and in harmony with nature.
+---
+
 # Self Work
 
-Lasting and meaningful change across any discipline begins internally, and in harmony with nature.
-
-## [Mind](mind.md)
+## Mind
 
 Frameworks for self-reflection and inquiry on who you really are. No calculation or words can ever tell you that. These are tools, not shackles.
 
-- [Psychology](psychology.md)
-- [Symbolism](symbolism.md)
-- [Astrology](astrology.md)
-- [Syntheses](syntheses.md)
+{% content-ref url="mind.md" %}
+[Mind](mind.md)
+{% endcontent-ref %}
 
-## [Body](body.md)
+## Body
 
 Worldviews on the origin of the universe and the human’s role within it.
 
-- [Flowing Body](flowing-body.md)
-- [Tempered Body](tempered-body.md)
-- [Given Body](given-body.md)
-- [Measured Body](measured-body.md)
+{% content-ref url="body.md" %}
+[Body](body.md)
+{% endcontent-ref %}
 
-## [Path](path.md)
+## Path
 
 Practices for developing mental clarity, seeing reality as it is, and/or connecting with one’s faith. Peace and understanding will trickle down from pure awareness.
 
-- [Meditation](meditation.md)
-- [Retreat](retreat.md)
-- [Service](service.md)
+{% content-ref url="path.md" %}
+[Path](path.md)
+{% endcontent-ref %}
