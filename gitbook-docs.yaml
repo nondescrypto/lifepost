@@ -1,0 +1,15 @@
+$schema: https://api.gitbook.com/gitbook-docs.yaml
+version: 1
+site:
+  title: Lifepost
+  structure:
+    # One book: gitbook/ holds README.md, SUMMARY.md and every page, with the
+    # diagrams in gitbook/.gitbook/assets shared across all of its folders.
+    - type: space
+      key: space-lifepost
+      title: Lifepost
+      path: lifepost
+      default: true
+      content:
+        directory: /gitbook
+        language: en
