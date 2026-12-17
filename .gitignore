@@ -2,3 +2,6 @@
 
 # source text, not ours to publish
 Complete Enneagram/
+
+# GitBook build tools
+.venv-gitbook/
