@@ -86,41 +86,31 @@ expands. This leans Route B, with a thin Why layer at the very top.
 4. Research: my-own-inquiry-made-public vs curated-evidence-library vs both
    (investigation *through* the existing literature).
 
-## Build status (existing code)
-Single self-contained `index.html` (no deps) + `practices/` (5 sub-pages from a
-shared template) + this brief. Dark, line-art aesthetic on black.
+## Build status (current implementation)
+The site is a static, dependency-free set of HTML pages with shared navigation
+and styles. There is no npm/package build step.
 
-**Hero visuals (built):**
-- A "sun" (filled gold orb + wavy corona) rising as a half-circle cut at the
-  hero's bottom edge, stable across viewport ratios.
-- 3 concentric rings = the spheres of influence, now color-coded:
-  **gold = self (inner), sage = home (mid), indigo = world (outer)**, each with
-  a node sitting on it.
-- One enclosing dashed teal arc (the world's edge).
-- A large partial elliptical orbit wrapping around the headline + the sun's lower
-  edge; never crosses the words at any screen ratio (tested ultrawide→phone).
+- `index.html` is the home page. Its current hero reads “Living by design” and
+  “Designing work not to be burdensome, but to serve both nature and self.”
+- The main sections are **Self Work**, **Ground Work**, and **Net Work**, with
+  topic pages in `self-work/`, `ground-work/`, and `net-work/`.
+- The hero animation uses a 9-second inside-out relay: the sun/fire reaches the
+  Self ring, an earth-like quake reaches Home, air gusts travel outward, and a
+  water-like ripple forms a falling drop that crystallises.
+- `infra/nav.js` supplies the shared desktop and mobile navigation, footer links,
+  and Moon-phase mark. `infra/subpage.css` styles the topic pages.
+- `consult.html` is the contact page; the email link is `michael@lifepost.xyz`.
+- Writing pages are in `writings/`. **Ancestral Future** has content;
+  **From Self to World** and **Designed Disconnection** are empty drafts and are
+  marked “Coming soon” on the home page rather than linked as finished articles.
+- `sitemap.xml` lists the finished public pages, not those two empty draft pages.
+- `gitbook/` contains the GitBook edition. `infra/gitbook/build.sh` and its
+  Python helpers rebuild it from the site pages.
 
-**Hero animation — NOW enacts inside→out (DONE this session):**
-- Sun *breathes* at center (pure awareness, the source).
-- *Pulses ripple outward* from the sun continuously, staggered so the drip never
-  stops (CSS `emanate` keyframe; 3 pulses, 6s cycle, 2s offsets).
-- Each ring + node *lights up in sequence* as the wave reaches it: self → home →
-  world (`receive`/`arrive` keyframes, ~1.1s stagger).
-- Replaced the old idle orbit-spin. Reduced-motion stills it all cleanly.
+The former `practices/` structure and the old five-practice model are not in the
+current codebase. Treat earlier notes about the “Baba / works in cycles” hero,
+dummy contact links, and `practices/*.html` as historical, not current
+implementation guidance.
 
-**STALE — predates the reframe, needs rework:**
-- Hero copy: eyebrow still "Markets · Shelter · Breath · Motion · Notes",
-  headline "Baba / works in cycles", old lede. Undersells the self→home→world
-  story — rewrite to match the frame.
-- 5 sub-pages (self-development, home-community, systems-notes, trading, dancing)
-  are the OLD "five parallel practices" model. New model is 3 spheres + awareness
-  center + research (connective) + writing (coming soon). Restructure.
-- About/contact: placeholder copy; contact links are dummies
-  (you@example.com, Instagram/Notes → #). GitHub → nondescrypto.
-- Ring colors (gold/sage/indigo) are a first pass — retune if a self/home/world
-  palette is chosen.
-
-**Key files:**
-- `index.html` — home (hero animation current; copy + grid stale)
-- `practices/*.html` — 5 old-model pages, shared template
-- `site-brief.md` — this doc
+**Key files:** `index.html`, `infra/nav.js`, `infra/subpage.css`,
+`self-work/`, `ground-work/`, `net-work/`, `writings/`, and `gitbook/`.

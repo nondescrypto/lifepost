@@ -145,6 +145,8 @@ body.has-nav:not(.nav-home){padding-top:56px}\
     '<button class="sn-menu" type="button" aria-expanded="false" aria-controls="sn-sheet" aria-label="Menu">' + icon + '</button>';
   var sheet = document.createElement('div');
   sheet.className = 'sn-sheet'; sheet.id = 'sn-sheet';
+  sheet.setAttribute('role', 'navigation');
+  sheet.setAttribute('aria-label', 'Mobile navigation');
   sheet.innerHTML = NAV.map(function (s) {
     return '<section style="--acc:' + s.accent + '"><a class="sn-sphere" href="' + url(s.href) + '">' + esc(s.name) + '</a><div class="sn-groups">' +
       s.groups.map(function (g) { return groupHTML(g); }).join('') + wideHTML(s) + '</div></section>';
@@ -177,18 +179,54 @@ body.has-nav:not(.nav-home){padding-top:56px}\
 
   // the Menu button (touch and narrow screens)
   var btn = bar.querySelector('.sn-menu');
+  var homeHero = isHome ? document.querySelector('.hero') : null;
+  var tone = function () {
+    if (isHome) bar.classList.toggle('clear', scrollY < (homeHero ? homeHero.offsetHeight * .6 : 40) && !sheet.classList.contains('open'));
+  };
+  var setMenuOpen = function (open) {
+    sheet.classList.toggle('open', open);
+    btn.setAttribute('aria-expanded', open);
+    btn.setAttribute('aria-label', open ? 'Close menu' : 'Menu');
+    document.documentElement.style.overflow = open ? 'hidden' : '';
+    tone();
+  };
   btn.addEventListener('click', function () {
-    var o = !sheet.classList.contains('open');
-    sheet.classList.toggle('open', o); btn.setAttribute('aria-expanded', o); btn.setAttribute('aria-label', o ? 'Close menu' : 'Menu');
-    document.documentElement.style.overflow = o ? 'hidden' : '';
+    setMenuOpen(!sheet.classList.contains('open'));
   });
-  sheet.addEventListener('click', function (e) { if (e.target.closest('a')) { sheet.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-label', 'Menu'); document.documentElement.style.overflow = ''; } });
+  sheet.addEventListener('click', function (e) { if (e.target.closest('a')) setMenuOpen(false); });
+  document.addEventListener('keydown', function (e) {
+    if (!sheet.classList.contains('open')) return;
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      setMenuOpen(false);
+      btn.focus();
+      return;
+    }
+    if (e.key !== 'Tab') return;
+    var links = sheet.querySelectorAll('a[href]');
+    var first = links[0], last = links[links.length - 1], active = document.activeElement;
+    if (e.shiftKey && active === first) {
+      e.preventDefault();
+      btn.focus();
+    } else if (e.shiftKey && active === btn) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && active === last) {
+      e.preventDefault();
+      btn.focus();
+    }
+  });
+  addEventListener('resize', function () {
+    if (sheet.classList.contains('open') && matchMedia('(min-width:861px) and (hover:hover)').matches) {
+      setMenuOpen(false);
+      btn.focus();
+    }
+  });
 
   // home: clear over the hero, solid once you've scrolled into the page
   if (isHome) {
-    var hero = document.querySelector('.hero');
-    var tone = function () { bar.classList.toggle('clear', scrollY < (hero ? hero.offsetHeight * .6 : 40) && !sheet.classList.contains('open')); };
-    addEventListener('scroll', tone, {passive: true}); btn.addEventListener('click', tone); tone();
+    addEventListener('scroll', tone, {passive: true});
+    tone();
   }
 
   /* The footer, as on the home page: the Sun on the left (home, or back to the top there), email and

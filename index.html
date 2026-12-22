@@ -600,6 +600,10 @@
   .posts a{display:flex;justify-content:space-between;align-items:baseline;gap:16px;
     padding:18px 4px;text-decoration:none;font-family:var(--serif);font-size:1.25rem;
     transition:color .2s,padding .2s}
+  .posts .post-soon{display:flex;justify-content:space-between;align-items:baseline;gap:16px;
+    padding:18px 4px;font-family:var(--serif);font-size:1.25rem}
+  .posts .post-status{flex:none;font-family:var(--sans);font-size:.68rem;letter-spacing:.16em;
+    text-transform:uppercase;color:var(--gold);opacity:.8}
   .posts a::after{content:"→";font-family:var(--sans);font-size:.95rem;opacity:.45;transition:opacity .2s}
   .posts a:hover{color:var(--gold);padding-left:10px}
   .posts a:hover::after{opacity:1}
@@ -1315,8 +1319,8 @@
     </header>
     <ul class="posts">
       <li><a href="writings/ancestral-future.html">Ancestral Future</a></li>
-      <li><a href="writings/from-self-to-world.html">From Self to World</a></li>
-      <li><a href="writings/designed-disconnection.html">Designed Disconnection</a></li>
+      <li><div class="post-soon"><span>From Self to World</span><span class="post-status">Coming soon</span></div></li>
+      <li><div class="post-soon"><span>Designed Disconnection</span><span class="post-status">Coming soon</span></div></li>
     </ul>
   </section>
 </main>
