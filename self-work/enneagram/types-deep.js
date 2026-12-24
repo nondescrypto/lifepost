@@ -1,7 +1,7 @@
 /* The nine types in depth, from Beatrice Chestnut, The Complete Enneagram: 27 Paths to Greater
    Self-Knowledge (She Writes Press, 2013). Every passage here is quoted from her book, and the
    pages that show them say so; the section names follow her chapters. Shared by the Enneagram of
-   Personality page and the Charting Pathways calculator. */
+   Personality page and the Maps of Self calculator. */
 window.EnneagramDeep = {
  "1": {
   "intro": "Type one represents the archetype of the person who seeks to be good and do “the right thing” to satisfy an urgent need to be virtuous and responsible and to avoid fault and blame. This drive provides a defensive protection in a world that demands and rewards good behavior and punishes bad behavior. This archetype also exists as the “superego,” that part of the psyche that stands in for the parental voice of authority.",

@@ -5,8 +5,8 @@ description: >-
 
 # Mind
 
-{% content-ref url="charting-pathways.md" %}
-[Charting Pathways](charting-pathways.md)
+{% content-ref url="maps-of-self.md" %}
+[Maps of Self](maps-of-self.md)
 {% endcontent-ref %}
 
 ## Psychology

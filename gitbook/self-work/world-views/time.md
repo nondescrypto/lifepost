@@ -12,7 +12,7 @@ Every pillar’s great spans, on one scale. Each step to the right is ten times 
 
 [Flowing](../flowing-body/README.md) India, the Buddha, China · [Tempered](../tempered-body/README.md) Greece, Rome · [Given](../given-body/README.md) Judaism, Christianity, Islam · [Measured](../measured-body/README.md) Science, Capital, Liberty
 
-<figure><img src="../../.gitbook/assets/finding-commons/finding-commons-01.svg" alt="Spans of time across the four pillars, on one scale"><figcaption><p>Hover or tap a row for what it is; click it to go to its page. The shaded columns mark where old and new counts land close together.</p></figcaption></figure>
+<figure><img src="../../.gitbook/assets/world-views/world-views-01.svg" alt="Spans of time across the four pillars, on one scale"><figcaption><p>Hover or tap a row for what it is; click it to go to its page. The shaded columns mark where old and new counts land close together.</p></figcaption></figure>
 
 Show as a table
 
@@ -65,7 +65,7 @@ Show as a table
 
 The yugas, old and new, against the astrological ages and the record of the last fifteen thousand years: the end of the last ice age, the floods people remember, and where every count puts us now, in December 2026.
 
-<figure><img src="../../.gitbook/assets/finding-commons/finding-commons-02.svg" alt="Fifteen thousand years on three clocks"><figcaption><p>Brighter is a better age: Satya brightest, Kali darkest. Hesiod gave no dates for his first three ages, so they are drawn dashed. The ages of stone and metal are dated for the Near East; they began later elsewhere. Oil and data are not standard ages, only the popular names for what powers our own time. The astrological ages follow one common reckoning, with Pisces beginning near year 0; astrologers disagree by centuries. The pale wash is the last ice age, ending in the Younger Dryas. Floods remembered are marked where a tradition dates them; Gurdjieff dated his Atlantis only from its sinking, so his span is hung on Plato’s date; Manu’s flood, in the Satapatha Brahmana, is told without a date.</p></figcaption></figure>
+<figure><img src="../../.gitbook/assets/world-views/world-views-02.svg" alt="Fifteen thousand years on three clocks"><figcaption><p>Brighter is a better age: Satya brightest, Kali darkest. Hesiod gave no dates for his first three ages, so they are drawn dashed. The ages of stone and metal are dated for the Near East; they began later elsewhere. Oil and data are not standard ages, only the popular names for what powers our own time. The astrological ages follow one common reckoning, with Pisces beginning near year 0; astrologers disagree by centuries. The pale wash is the last ice age, ending in the Younger Dryas. Floods remembered are marked where a tradition dates them; Gurdjieff dated his Atlantis only from its sinking, so his span is hung on Plato’s date; Manu’s flood, in the Satapatha Brahmana, is told without a date.</p></figcaption></figure>
 
 **Yugas, traditional** · *Manu, the Puranas*  
 Four ages in the proportion 4 : 3 : 2 : 1, falling from truth to strife over 4.32 million years. We are early in Kali: 5,127 years in, with about 427,000 to go.
@@ -121,9 +121,9 @@ Flowing
 
 The ages people name, from bronze and iron to oil and the digital: the metals of myth and of archaeology, the ages of Islam, and the ages we say we are living in now.
 
-<figure><img src="../../.gitbook/assets/finding-commons/finding-commons-03.svg" alt="Fifty-seven centuries of named ages"><figcaption><p>Fifty-seven centuries. Dashed spans have no dates in their own telling. The periods after the Iron Age are Europe’s; other regions count differently.</p></figcaption></figure>
+<figure><img src="../../.gitbook/assets/world-views/world-views-03.svg" alt="Fifty-seven centuries of named ages"><figcaption><p>Fifty-seven centuries. Dashed spans have no dates in their own telling. The periods after the Iron Age are Europe’s; other regions count differently.</p></figcaption></figure>
 
-<figure><img src="../../.gitbook/assets/finding-commons/finding-commons-04.svg" alt="The last four centuries: coal, oil and the digital age"><figcaption><p>The last four centuries, closer. The ages overlap: each names the newest thing, not the only one.</p></figcaption></figure>
+<figure><img src="../../.gitbook/assets/world-views/world-views-04.svg" alt="The last four centuries: coal, oil and the digital age"><figcaption><p>The last four centuries, closer. The ages overlap: each names the newest thing, not the only one.</p></figcaption></figure>
 
 **Hesiod’s metals** · *Works and Days, c. 700 BCE*  
 Gold, silver, bronze, the heroes, iron: each race worse than the one before. Only the heroes and his own iron age can be dated, and the iron one has no end.

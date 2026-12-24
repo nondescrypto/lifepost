@@ -156,26 +156,6 @@ Deliberate or careless, to people or to animals.
 **Superstition**  
 Clinging to forms and fears in place of understanding.
 
-## Astrology & Symbols
-
-His view of the systems on this site follows from his one refusal: anything that tells you who you are from outside keeps you from seeing for yourself.
-
-**Astrology** · *An outside authority*  
-Astrology falls under the same refusal as every other system of prediction and guidance, which he left behind with Theosophy, a movement steeped in it.
-
-**Symbols** · *The word is not the thing*  
-A symbol, an image or an ideal stands between us and what is. Worship of the symbol replaces seeing.
-
-**Systems** · *Maps of the self*  
-Any map of the psyche becomes one more thing to conform to. Watch yourself directly instead.
-
-> The word is not the thing; the description is not the described.
->
->   
-> — A phrase that runs through his talks
-
-He read no theology and no psychology, he said, and asked his listeners not to accept anything he said either.
-
 ## Meditation
 
 He rejected every method of meditation, because a method is practice toward a goal, and so more time, effort and conditioning. What he meant by meditation was attention without a center.
@@ -281,6 +261,27 @@ The plainest forms, quoted above: you are the world and the world is you.
 It echoes the Upanishads’ “Thou art That”, the Buddha’s dependent arising and Thich Nhat Hanh’s interbeing, but he would not accept the comparison: for him it was not a doctrine to believe, but something to see for yourself, now.
 
 {% endhint %}
+
+### Astrology
+
+His view of the systems on this site follows from his one refusal: anything that tells you who you are from outside keeps you from seeing for yourself.
+
+An outside authority, astrology falls under the same refusal as every other system of prediction and guidance, which he left behind with Theosophy, a movement steeped in it.
+
+### Symbols
+
+A symbol, an image or an ideal stands between us and what is. Worship of the symbol replaces seeing.
+
+> The word is not the thing; the description is not the described.
+>
+>   
+> — A phrase that runs through his talks
+
+### Systems
+
+Maps of the self: any map of the psyche becomes one more thing to conform to. Watch yourself directly instead.
+
+He read no theology and no psychology, he said, and asked his listeners not to accept anything he said either.
 
 ## What It Became
 

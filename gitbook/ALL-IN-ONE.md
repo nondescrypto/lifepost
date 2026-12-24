@@ -81,8 +81,8 @@ Practices for developing mental clarity, seeing reality as it is, and/or connect
 
 ## Mind
 
-{% content-ref url="self-work/charting-pathways.md" %}
-[Charting Pathways](self-work/charting-pathways.md)
+{% content-ref url="self-work/maps-of-self.md" %}
+[Maps of Self](self-work/maps-of-self.md)
 {% endcontent-ref %}
 
 ### Psychology
@@ -122,7 +122,12 @@ Ideas from the past and present, woven together to deliver timeless wisdom in a 
 
 ---
 
-### Charting Pathways
+### Maps of Self
+
+> Any map of the psyche becomes one more thing to conform to. Watch yourself directly instead.
+>
+>   
+> — After Krishnamurti
 
 Every part is optional: fill in what you know. A date of birth gives the astrology, tarot and syntheses;
 a time and place make them exact. Your Enneagram type and Ayurvedic constitution give their own maps. Everything is calculated in your browser.
@@ -142,7 +147,7 @@ a time and place make them exact. Your Enneagram type and Ayurvedic constitution
 
 {% hint style="info" %}
 
-Charting Pathways is an interactive tool. [Open it on lifepost.xyz](https://lifepost.xyz/self-work/charting-pathways.html).
+Maps of Self is an interactive tool. [Open it on lifepost.xyz](https://lifepost.xyz/self-work/maps-of-self.html).
 
 {% endhint %}
 
@@ -480,7 +485,7 @@ See [the I Ching](self-work/symbolism/i-ching.md) on Symbolism.
 
 He drew up horoscopes of patients and, for the synchronicity essay, compared the charts of hundreds of married couples. The results matched what the researchers hoped for, and he read that as synchronicity rather than proof that the planets cause anything.
 
-See [Astrology](self-work/astrology/README.md), and your own chart in [Charting Pathways](self-work/charting-pathways.md).
+See [Astrology](self-work/astrology/README.md), and your own chart in [Maps of Self](self-work/maps-of-self.md).
 
 *Freud and Jung, from 1900: most of the mind is out of sight, and it shapes what we do.*
 
@@ -1882,7 +1887,7 @@ Sexual Ones can travel the path from anger to serenity through being clearer abo
 
 The passages set off with a gold rule in the description, instinct and growth path are quoted from Beatrice Chestnut, *The Complete Enneagram* (2013).
 
-[Take type 1 to Charting Pathways](self-work/charting-pathways.md)
+[Take type 1 to Maps of Self](self-work/maps-of-self.md)
 
 ###### 2 Helper
 
@@ -2177,7 +2182,7 @@ Sexual Twos can travel the path from pride to humility by actively developing as
 
 The passages set off with a gold rule in the description, instinct and growth path are quoted from Beatrice Chestnut, *The Complete Enneagram* (2013).
 
-[Take type 2 to Charting Pathways](self-work/charting-pathways.md)
+[Take type 2 to Maps of Self](self-work/maps-of-self.md)
 
 ###### 3 Achiever
 
@@ -2469,7 +2474,7 @@ Sexual Threes can travel the path from vanity to hope by learning to live for th
 
 The passages set off with a gold rule in the description, instinct and growth path are quoted from Beatrice Chestnut, *The Complete Enneagram* (2013).
 
-[Take type 3 to Charting Pathways](self-work/charting-pathways.md)
+[Take type 3 to Maps of Self](self-work/maps-of-self.md)
 
 ###### 4 Individualist
 
@@ -2761,7 +2766,7 @@ Sexual Fours can travel the path from envy to equanimity by strengthening their 
 
 The passages set off with a gold rule in the description, instinct and growth path are quoted from Beatrice Chestnut, *The Complete Enneagram* (2013).
 
-[Take type 4 to Charting Pathways](self-work/charting-pathways.md)
+[Take type 4 to Maps of Self](self-work/maps-of-self.md)
 
 ###### 5 Investigator
 
@@ -3053,7 +3058,7 @@ Sexual Fives can travel the path from avarice to nonattachment by noticing and w
 
 The passages set off with a gold rule in the description, instinct and growth path are quoted from Beatrice Chestnut, *The Complete Enneagram* (2013).
 
-[Take type 5 to Charting Pathways](self-work/charting-pathways.md)
+[Take type 5 to Maps of Self](self-work/maps-of-self.md)
 
 ###### 6 Loyalist
 
@@ -3349,7 +3354,7 @@ Sexual Sixs can travel the path from fear to courage by learning how to be more 
 
 The passages set off with a gold rule in the description, instinct and growth path are quoted from Beatrice Chestnut, *The Complete Enneagram* (2013).
 
-[Take type 6 to Charting Pathways](self-work/charting-pathways.md)
+[Take type 6 to Maps of Self](self-work/maps-of-self.md)
 
 ###### 7 Enthusiast
 
@@ -3641,7 +3646,7 @@ Sexual Sevens can travel the path from gluttony to sobriety by noticing when the
 
 The passages set off with a gold rule in the description, instinct and growth path are quoted from Beatrice Chestnut, *The Complete Enneagram* (2013).
 
-[Take type 7 to Charting Pathways](self-work/charting-pathways.md)
+[Take type 7 to Maps of Self](self-work/maps-of-self.md)
 
 ###### 8 Challenger
 
@@ -3941,7 +3946,7 @@ Sexual Eights can travel the path from lust to innocence by reminding themselves
 
 The passages set off with a gold rule in the description, instinct and growth path are quoted from Beatrice Chestnut, *The Complete Enneagram* (2013).
 
-[Take type 8 to Charting Pathways](self-work/charting-pathways.md)
+[Take type 8 to Maps of Self](self-work/maps-of-self.md)
 
 ###### 9 Peacemaker
 
@@ -4227,7 +4232,7 @@ Sexual Nines can travel the path from laziness to right action by recognizing an
 
 The passages set off with a gold rule in the description, instinct and growth path are quoted from Beatrice Chestnut, *The Complete Enneagram* (2013).
 
-[Take type 9 to Charting Pathways](self-work/charting-pathways.md)
+[Take type 9 to Maps of Self](self-work/maps-of-self.md)
 
 ###### The three centres
 
@@ -5017,7 +5022,7 @@ For a fuller picture, these established tests go further. The first three are pa
 
 ### Astrology
 
-[← Charting Pathways](self-work/charting-pathways.md)
+[← Maps of Self](self-work/maps-of-self.md)
 
 {% content-ref url="self-work/astrology/tropical.md" %}
 [Tropical](self-work/astrology/tropical.md)
@@ -5342,7 +5347,7 @@ The *orb* is how far from exact an aspect can be and still count. Tighter aspect
 | ⚹︎ Sextile | 60° | 3°45′ | Opportunity | Compatible energies that reward a little effort. A door that opens if you knock. |
 | ⚻︎ Quincunx | 150° | 2°15′ | Adjustment | Two planets with nothing in common. An awkward fit that asks for ongoing fine-tuning. |
 
-These are the birth chart’s starting orbs. They widen by 1°30′ for the Sun and Moon and narrow by 2°15′ for the angles, node, Lilith and Chiron. The dial in Keeping Time makes them all tighter or wider.
+These are the birth chart’s starting orbs. They widen by 1°30′ for the Sun and Moon and narrow by 2°15′ for the angles, node, Lilith and Chiron.
 
 ##### Degree theory
 
@@ -6698,7 +6703,7 @@ can bridge for you. None: a Reflector.
 The four gates of your Personality and Design Sun and Earth. Together they are said to describe your life’s purpose,
 and the angle (right, left or juxtaposition) follows from your profile.
 
-[Calculate your design →](self-work/charting-pathways.md)
+[Calculate your design →](self-work/maps-of-self.md)
 
 *A synthesis of many systems for understanding one’s constitution and method of moving through the world.*
 
@@ -7190,34 +7195,6 @@ The work, in this picture, is in manas. Turned toward kama it serves the persona
 
 {% endhint %}
 
-##### Astrology & Symbols
-
-Blavatsky read the symbols of every people as fragments of one ancient picture-language.
-
-##### The first symbols
-
-The Secret Doctrine opens with a series of archaic figures, each a stage of the universe coming into being.
-
-<figure><img src=".gitbook/assets/syntheses/syntheses-03.svg" alt="The archaic symbols with which Blavatsky opens The Secret Doctrine: an empty white disk, the boundless before anything is; a point within the disk, the first stirring; a horizontal diameter, nature still undivided; and a cross within the circle, spirit and matter, as the world begins."><figcaption><p>The archaic symbols with which Blavatsky opens The Secret Doctrine: an empty white disk, the boundless before…</p></figcaption></figure>
-
-**The seal** · *The Society’s emblem*  
-A snake eating its tail, around two interlaced triangles, with an ankh at the center and a swastika, the ancient Indian sign of good fortune, above, crowned by Om, and the motto below.
-
-**As above, so below** · *Correspondences*  
-Planets, colors, sounds and principles all answer to one another in sevens.
-
-##### Theosophy and astrology
-
-Blavatsky treated the zodiac as ancient knowledge of cosmic cycles. Her followers turned it into the modern Western astrology of character and soul.
-
-**Alan Leo** · *1860–1917*  
-A Theosophist who made astrology about the character and spiritual growth of the person rather than fortune-telling; his magazine *Modern Astrology* started in 1895. “Character is destiny” was his watchword.
-
-**Alice Bailey** · *1880–1949*  
-A later Theosophist whose *Esoteric Astrology* (1951) read the signs and planets as stages of the soul’s path.
-
-Much of today’s psychological astrology descends from them. See [Astrology](self-work/astrology/README.md).
-
 ##### The Path
 
 For Blavatsky the way was ethical before it was occult: the conquest of the lower self and a life given to others.
@@ -7235,6 +7212,22 @@ Theosophy was one of the first doors through which Westerners met meditation, yo
 
 **The Masters** · *Morya and Koot Hoomi*  
 Adepts said to guide humanity from hiding; their letters to A. P. Sinnett are still debated.
+
+##### Fragments of one story
+
+Blavatsky read the symbols of every people as fragments of one ancient picture-language.
+
+##### The first symbols
+
+The Secret Doctrine opens with a series of archaic figures, each a stage of the universe coming into being.
+
+<figure><img src=".gitbook/assets/syntheses/syntheses-03.svg" alt="The archaic symbols with which Blavatsky opens The Secret Doctrine: an empty white disk, the boundless before anything is; a point within the disk, the first stirring; a horizontal diameter, nature still undivided; and a cross within the circle, spirit and matter, as the world begins."><figcaption><p>The archaic symbols with which Blavatsky opens The Secret Doctrine: an empty white disk, the boundless before…</p></figcaption></figure>
+
+**The seal** · *The Society’s emblem*  
+A snake eating its tail, around two interlaced triangles, with an ankh at the center and a swastika, the ancient Indian sign of good fortune, above, crowned by Om, and the motto below.
+
+**As above, so below** · *Correspondences*  
+Planets, colors, sounds and principles all answer to one another in sevens.
 
 ##### Opinions
 
@@ -7258,6 +7251,18 @@ Those characteristics, she held, are of the animal it came from, and the one who
 
 **Worse than meat** · *Drink and drugs*  
 In the same section she ranks the dangers: alcohol does more harm than meat, and drugs more harm than alcohol.
+
+###### Theosophy and astrology
+
+Blavatsky treated the zodiac as ancient knowledge of cosmic cycles. Her followers turned it into the modern Western astrology of character and soul.
+
+**Alan Leo** · *1860–1917*  
+A Theosophist who made astrology about the character and spiritual growth of the person rather than fortune-telling; his magazine *Modern Astrology* started in 1895. “Character is destiny” was his watchword.
+
+**Alice Bailey** · *1880–1949*  
+A later Theosophist whose *Esoteric Astrology* (1951) read the signs and planets as stages of the soul’s path.
+
+Much of today’s psychological astrology descends from them. See [Astrology](self-work/astrology/README.md).
 
 ##### What It Became
 
@@ -7342,35 +7347,6 @@ Heart and lungs, breath and pulse: dreaming.
 **Willing** · *Metabolism and limbs*  
 Digestion and movement: asleep, yet always doing.
 
-##### Cosmos & Astrology
-
-Steiner told the evolution of the world as a series of great planetary conditions, each adding a member to the human being.
-
-<figure><img src=".gitbook/assets/syntheses/syntheses-06.svg" alt="Steiner’s seven conditions of the cosmos, in an arc: Old Saturn, warmth, the seed of the physical body; Old Sun, light and air, where the etheric body was added; Old Moon, water, where the astral body was added; Earth, the present, where the I is added; then three to come, Jupiter, Venus and Vulcan."><figcaption><p>Steiner’s seven conditions of the cosmos, in an arc: Old Saturn, warmth, the seed of the physical body; Old…</p></figcaption></figure>
-
-##### Planets and metals
-
-His medicine takes up the old link between the seven classical planets and seven metals.
-
-| Planet | Metal | Organ |
-| --- | --- | --- |
-| Saturn | Lead | Spleen |
-| Jupiter | Tin | Liver |
-| Mars | Iron | Gallbladder |
-| Sun | Gold | Heart |
-| Venus | Copper | Kidneys |
-| Mercury | Quicksilver | Lungs |
-| Moon | Silver | Brain |
-
-**A new star wisdom** · *Astrosophy*  
-Steiner held that the astrology of his day was a decayed remnant. His followers Elisabeth Vreede and Willi Sucher worked out a renewed “astrosophy,” using the stars as they actually stand in the sky.
-
-**The sowing calendar** · *Biodynamics*  
-Following hints in his 1924 farming course, Maria Thun from the 1950s timed sowing and harvest by the Moon’s place among the constellations.
-
-**Twelve Moods** · *1915*  
-A poem with one verse for each sign of the zodiac, spoken in eurythmy.
-
 ##### Inner Work
 
 Steiner taught a path of training open to anyone, without a guru: clear thinking first, then inner exercises.
@@ -7406,6 +7382,35 @@ Practice all five together.
 >
 >   
 > — Steiner, The Philosophy of Freedom, 1894, chapter 9
+
+##### Cosmos & Astrology
+
+Steiner told the evolution of the world as a series of great planetary conditions, each adding a member to the human being.
+
+<figure><img src=".gitbook/assets/syntheses/syntheses-06.svg" alt="Steiner’s seven conditions of the cosmos, in an arc: Old Saturn, warmth, the seed of the physical body; Old Sun, light and air, where the etheric body was added; Old Moon, water, where the astral body was added; Earth, the present, where the I is added; then three to come, Jupiter, Venus and Vulcan."><figcaption><p>Steiner’s seven conditions of the cosmos, in an arc: Old Saturn, warmth, the seed of the physical body; Old…</p></figcaption></figure>
+
+##### Planets and metals
+
+His medicine takes up the old link between the seven classical planets and seven metals.
+
+| Planet | Metal | Organ |
+| --- | --- | --- |
+| Saturn | Lead | Spleen |
+| Jupiter | Tin | Liver |
+| Mars | Iron | Gallbladder |
+| Sun | Gold | Heart |
+| Venus | Copper | Kidneys |
+| Mercury | Quicksilver | Lungs |
+| Moon | Silver | Brain |
+
+**A new star wisdom** · *Astrosophy*  
+Steiner held that the astrology of his day was a decayed remnant. His followers Elisabeth Vreede and Willi Sucher worked out a renewed “astrosophy,” using the stars as they actually stand in the sky.
+
+**The sowing calendar** · *Biodynamics*  
+Following hints in his 1924 farming course, Maria Thun from the 1950s timed sowing and harvest by the Moon’s place among the constellations.
+
+**Twelve Moods** · *1915*  
+A poem with one verse for each sign of the zodiac, spoken in eurythmy.
 
 ##### Opinions
 
@@ -7519,6 +7524,64 @@ Essence is what we are born with; personality is what we have acquired. The work
 
 Behind it lay a synthesis he never fully named: Eastern Christian monasticism, Sufi dances and teaching stories, Central Asian music, and his own cosmology.
 
+##### Practice
+
+The work: efforts to wake up within ordinary life, usually in a group with a teacher.
+
+**Self-remembering** · *Divided attention*  
+To be aware of oneself while aware of what one is doing: “I am here” in the midst of action.
+
+**Self-observation** · *Without judging*  
+Watching one’s own machine at work, its habits, postures and moods, without trying to change it at first.
+
+**Intentional suffering** · *Conscious labor*  
+Doing what the machine resists; not expressing negative emotions.
+
+**The Movements** · *Sacred dances*  
+Exact sequences of gestures, each limb in a different rhythm, that demand the whole of attention.
+
+##### Aphorisms
+
+Painted in an invented script on the walls of the study house at the Prieuré.
+
+> Remember yourself always and everywhere.
+>
+>   
+> — Gurdjieff, aphorism, Views from the Real World
+
+> By teaching others you will learn yourself.
+>
+>   
+> — Gurdjieff, aphorism, Views from the Real World
+
+> Like what “it” does not like.
+>
+>   
+> — Gurdjieff, aphorism, Views from the Real World
+
+> The highest that a man can attain is to be able to do.
+>
+>   
+> — Gurdjieff, aphorism, Views from the Real World
+
+##### The Enneagram
+
+<figure><img src=".gitbook/assets/symbolism/symbolism-71.svg" alt="The Enneagram: a circle, a triangle within it, and a six-pointed figure drawn through it"><figcaption><p>The Enneagram: a circle, a triangle within it, and a six-pointed figure drawn through it</p></figcaption></figure>
+
+The two laws joined in one figure: a circle, the triangle of the three forces, and the six-sided figure of the octave.
+
+> All knowledge can be put into the enneagram, and with its help it can be understood.
+>
+>   
+> — Gurdjieff, in Ouspensky, In Search of the Miraculous
+
+> A man alone in the desert could trace the enneagram in the sand, and read in it the eternal laws of the universe.
+>
+>   
+> — Gurdjieff, in Ouspensky, In Search of the Miraculous
+
+For the symbol, its laws and its octave in full, see [the Enneagram](self-work/symbolism/enneagram.md) on Symbolism. The nine personality types were added later, by Oscar Ichazo and Claudio Naranjo, not by Gurdjieff.
+
 ##### The Cabby
 
 His best-known image of the human being: a hired carriage, a horse, a driver, and a master who has not yet arrived.
@@ -7609,97 +7672,11 @@ And so, to sum up everything that has been said, we must willy-nilly acknowledge
 
 Here it will not be superfluous to point out that the Institute for the Harmonious Development of Man has among its fundamental tasks the aim, on the one hand, of educating in its pupils each of the independent personalities I spoke of, first separately and then in their reciprocal relationships, according to the needs of their subjective life in the future, and on the other hand, of begetting and fostering in each of its pupils what every bearer of the name of “man without quotation marks” should have—his own “I.”
 
-##### Laws & the Enneagram
-
-Two laws, he taught, govern everything that happens.
-
-**The Law of Three** · *Three forces*  
-Every event needs an active force, a passive force and a neutralizing one; we usually see only two.
-
-**The Law of Seven** · *The octave*  
-Every process unfolds like a musical scale, with two places where it slows and needs a shock from outside to go on.
-
 ##### The Ray of Creation
 
 The Law of Seven written across the cosmos: an octave descending from the Absolute to the Moon.
 
 <figure><img src=".gitbook/assets/syntheses/syntheses-07.svg" alt="Gurdjieff’s Ray of Creation, an octave descending from the Absolute: do, the Absolute, under one law; si, all worlds, under three; la, all suns, six; sol, the Sun, twelve; fa, all planets, twenty-four; mi, the Earth, forty-eight; re, the Moon, ninety-six. Organic life on earth fills the interval between fa and mi, as a shock that lets the octave continue."><figcaption><p>Gurdjieff’s Ray of Creation, an octave descending from the Absolute: do, the Absolute, under one law; si, all…</p></figcaption></figure>
-
-##### The Enneagram
-
-The two laws joined in one figure: a circle, the triangle of the three forces, and the six-sided figure of the octave.
-
-> All knowledge can be put into the enneagram, and with its help it can be understood.
->
->   
-> — Gurdjieff, in Ouspensky, In Search of the Miraculous
-
-> A man alone in the desert could trace the enneagram in the sand, and read in it the eternal laws of the universe.
->
->   
-> — Gurdjieff, in Ouspensky, In Search of the Miraculous
-
-For the symbol, its laws and its octave in full, see [the Enneagram](self-work/symbolism/enneagram.md) on Symbolism. The nine personality types were added later, by Oscar Ichazo and Claudio Naranjo, not by Gurdjieff.
-
-##### Astrology
-
-Gurdjieff took planetary influence seriously, but not the way horoscopes do. For him the planets act on the whole mass of mechanical humanity, which is why people can be moved by them at all.
-
-> Two or three planets come too close to each other; a tension results, and people start killing one another for years, and think it is their own idea.
->
->   
-> — Gurdjieff on war, in Ouspensky, In Search of the Miraculous
-
-**Influence** · *On the asleep*  
-The more mechanical a person is, the more they live under planetary influence. Waking up means coming under fewer laws.
-
-**Food for the Moon** · *A strange cosmology*  
-Everything living on the earth, he said, is food for the Moon: at death, its energy feeds the Moon’s growth.
-
-**Organic life** · *A transmitter*  
-Life on earth is a thin sensitive film that receives planetary influences and passes them on: the shock between all planets and the Earth.
-
-So his astrology is cosmic rather than personal. It says that we are moved, not what will happen to us; the work is to be moved less.
-
-##### Practice
-
-The work: efforts to wake up within ordinary life, usually in a group with a teacher.
-
-**Self-remembering** · *Divided attention*  
-To be aware of oneself while aware of what one is doing: “I am here” in the midst of action.
-
-**Self-observation** · *Without judging*  
-Watching one’s own machine at work, its habits, postures and moods, without trying to change it at first.
-
-**Intentional suffering** · *Conscious labor*  
-Doing what the machine resists; not expressing negative emotions.
-
-**The Movements** · *Sacred dances*  
-Exact sequences of gestures, each limb in a different rhythm, that demand the whole of attention.
-
-##### Aphorisms
-
-Painted in an invented script on the walls of the study house at the Prieuré.
-
-> Remember yourself always and everywhere.
->
->   
-> — Gurdjieff, aphorism, Views from the Real World
-
-> By teaching others you will learn yourself.
->
->   
-> — Gurdjieff, aphorism, Views from the Real World
-
-> Like what “it” does not like.
->
->   
-> — Gurdjieff, aphorism, Views from the Real World
-
-> The highest that a man can attain is to be able to do.
->
->   
-> — Gurdjieff, aphorism, Views from the Real World
 
 ##### Opinions
 
@@ -7726,6 +7703,26 @@ The trouble is not the meat but the company. For people “who do not consume me
 
 **Teaching stories** · *Told of him*  
 Later teachers, Osho among them, said he made vegetarian pupils eat meat and meat-eaters go without, to break the attachment either way. These stories are secondhand.
+
+###### Astrology
+
+Gurdjieff took planetary influence seriously, but not the way horoscopes do. For him the planets act on the whole mass of mechanical humanity, which is why people can be moved by them at all.
+
+> Two or three planets come too close to each other; a tension results, and people start killing one another for years, and think it is their own idea.
+>
+>   
+> — Gurdjieff on war, in Ouspensky, In Search of the Miraculous
+
+**Influence** · *On the asleep*  
+The more mechanical a person is, the more they live under planetary influence. Waking up means coming under fewer laws.
+
+**Food for the Moon** · *A strange cosmology*  
+Everything living on the earth, he said, is food for the Moon: at death, its energy feeds the Moon’s growth.
+
+**Organic life** · *A transmitter*  
+Life on earth is a thin sensitive film that receives planetary influences and passes them on: the shock between all planets and the Earth.
+
+So his astrology is cosmic rather than personal. It says that we are moved, not what will happen to us; the work is to be moved less.
 
 ##### What It Became
 
@@ -7906,26 +7903,6 @@ Deliberate or careless, to people or to animals.
 **Superstition**  
 Clinging to forms and fears in place of understanding.
 
-##### Astrology & Symbols
-
-His view of the systems on this site follows from his one refusal: anything that tells you who you are from outside keeps you from seeing for yourself.
-
-**Astrology** · *An outside authority*  
-Astrology falls under the same refusal as every other system of prediction and guidance, which he left behind with Theosophy, a movement steeped in it.
-
-**Symbols** · *The word is not the thing*  
-A symbol, an image or an ideal stands between us and what is. Worship of the symbol replaces seeing.
-
-**Systems** · *Maps of the self*  
-Any map of the psyche becomes one more thing to conform to. Watch yourself directly instead.
-
-> The word is not the thing; the description is not the described.
->
->   
-> — A phrase that runs through his talks
-
-He read no theology and no psychology, he said, and asked his listeners not to accept anything he said either.
-
 ##### Meditation
 
 He rejected every method of meditation, because a method is practice toward a goal, and so more time, effort and conditioning. What he meant by meditation was attention without a center.
@@ -8032,6 +8009,27 @@ It echoes the Upanishads’ “Thou art That”, the Buddha’s dependent arisin
 
 {% endhint %}
 
+###### Astrology
+
+His view of the systems on this site follows from his one refusal: anything that tells you who you are from outside keeps you from seeing for yourself.
+
+An outside authority, astrology falls under the same refusal as every other system of prediction and guidance, which he left behind with Theosophy, a movement steeped in it.
+
+###### Symbols
+
+A symbol, an image or an ideal stands between us and what is. Worship of the symbol replaces seeing.
+
+> The word is not the thing; the description is not the described.
+>
+>   
+> — A phrase that runs through his talks
+
+###### Systems
+
+Maps of the self: any map of the psyche becomes one more thing to conform to. Watch yourself directly instead.
+
+He read no theology and no psychology, he said, and asked his listeners not to accept anything he said either.
+
 ##### What It Became
 
 He insisted he left no successors and no doctrine to be interpreted.
@@ -8107,6 +8105,33 @@ Many readers take the books the way Gurdjieff’s pupils took his tales: true or
 >   
 > — Castaneda, Journey to Ixtlan, 1972
 
+##### The warrior’s way
+
+The ordinary person takes everything as a blessing or a curse; the warrior, don Juan said, takes everything as a challenge.
+
+> A warrior chooses a path with heart, any path with heart, and follows it; and then he rejoices and laughs.
+>
+>   
+> — Castaneda, A Separate Reality, 1971
+
+**A path with heart** · *The one question*  
+All paths lead nowhere; the only question is whether this one has a heart. If it does, it makes you strong; if not, it makes you curse your life.
+
+**Death as an adviser** · *Over the left shoulder*  
+Death walks always an arm’s length behind. Asked for its advice, it cuts pettiness short. “Death is the only wise adviser that a warrior has.”
+
+**Erasing personal history** · *Fog*  
+Dropping the story others hold you to, so that you are free of their expectations, and of your own.
+
+**Stopping the world** · *Not-doing*  
+Ending the internal dialogue that keeps the description of the world in place. “Stopping the internal dialogue is the only way to accomplish it.”
+
+**Dreaming** · *Journey to Ixtlan*  
+Find your hands in a dream, and hold the dream steady by looking at them: the first step in waking within sleep.
+
+**Recapitulation** · *The later books*  
+Recalling one’s whole life, person by person, with a sweeping breath, to take back energy left in old events. In the 1990s, Tensegrity’s magical passes added movement.
+
 ##### The luminous being
 
 Seen as a seer sees, don Juan said, a person is not a body but a luminous egg of fibers of light, and what we call the world is one way of perceiving among many.
@@ -8154,37 +8179,6 @@ A passage left open: a being who gathers enough energy may slip past and keep it
 
 **Allies and Mescalito** · *The first books*  
 Powers met through plants: Mescalito, the teacher in peyote, and the “allies” in datura and mushrooms. Later don Juan said the plants were only to shake a stubborn apprentice loose.
-
-##### Symbols
-
-He had no use for astrology or tarot. The only symbols that mattered were omens: a crow, a gust of wind, an act of the spirit to be read in the moment.
-
-##### The warrior’s way
-
-The ordinary person takes everything as a blessing or a curse; the warrior, don Juan said, takes everything as a challenge.
-
-> A warrior chooses a path with heart, any path with heart, and follows it; and then he rejoices and laughs.
->
->   
-> — Castaneda, A Separate Reality, 1971
-
-**A path with heart** · *The one question*  
-All paths lead nowhere; the only question is whether this one has a heart. If it does, it makes you strong; if not, it makes you curse your life.
-
-**Death as an adviser** · *Over the left shoulder*  
-Death walks always an arm’s length behind. Asked for its advice, it cuts pettiness short. “Death is the only wise adviser that a warrior has.”
-
-**Erasing personal history** · *Fog*  
-Dropping the story others hold you to, so that you are free of their expectations, and of your own.
-
-**Stopping the world** · *Not-doing*  
-Ending the internal dialogue that keeps the description of the world in place. “Stopping the internal dialogue is the only way to accomplish it.”
-
-**Dreaming** · *Journey to Ixtlan*  
-Find your hands in a dream, and hold the dream steady by looking at them: the first step in waking within sleep.
-
-**Recapitulation** · *The later books*  
-Recalling one’s whole life, person by person, with a sweeping breath, to take back energy left in old events. In the 1990s, Tensegrity’s magical passes added movement.
 
 ##### Opinions
 
@@ -8265,6 +8259,10 @@ So he chooses: a path with heart, and he walks it as if his life depended on it,
 It is close to the Gita’s action without attachment to its fruits, to the Daoist sage who acts without forcing, and to Krishnamurti’s refusal to make any act a means to an end. Its own flavour is the laughter: the warrior knows the play is a play, and plays it well.
 
 {% endhint %}
+
+###### Symbols
+
+He had no use for astrology or tarot. The only symbols that mattered were omens: a crow, a gust of wind, an act of the spirit to be read in the moment.
 
 ##### What It Became
 
@@ -9150,11 +9148,11 @@ What will you add?
 
 ## Body
 
-{% content-ref url="self-work/finding-commons/README.md" %}
-[Finding Commons](self-work/finding-commons/README.md)
+{% content-ref url="self-work/world-views/README.md" %}
+[World Views](self-work/world-views/README.md)
 {% endcontent-ref %}
 
-Every worldview here is laid out in the same six parts, so they can be read side by side: **World** · **Body** · **Healing** · **Inner way** · **Conduct** · **Time**. [Finding Commons](self-work/finding-commons/README.md) sets them side by side: the elements, the body, the inner way and time.
+Every worldview here is laid out in the same six parts, so they can be read side by side: **World** · **Body** · **Healing** · **Inner way** · **Conduct** · **Time**. [World Views](self-work/world-views/README.md) sets them side by side: the elements, the body, the inner way and time.
 
 ### Flowing Body
 
@@ -9195,28 +9193,28 @@ This is educational material, not medical advice. Talk to a qualified practition
 
 ---
 
-### Finding Commons
+### World Views
 
 This is educational material, not medical advice. Talk to a qualified practitioner before making changes to your health.
 
-{% content-ref url="self-work/finding-commons/universe.md" %}
-[Universe](self-work/finding-commons/universe.md)
+{% content-ref url="self-work/world-views/universe.md" %}
+[Universe](self-work/world-views/universe.md)
 {% endcontent-ref %}
 
-{% content-ref url="self-work/finding-commons/body.md" %}
-[Body](self-work/finding-commons/body.md)
+{% content-ref url="self-work/world-views/body.md" %}
+[Body](self-work/world-views/body.md)
 {% endcontent-ref %}
 
-{% content-ref url="self-work/finding-commons/inner-way.md" %}
-[Inner Way](self-work/finding-commons/inner-way.md)
+{% content-ref url="self-work/world-views/inner-way.md" %}
+[Inner Way](self-work/world-views/inner-way.md)
 {% endcontent-ref %}
 
-{% content-ref url="self-work/finding-commons/time.md" %}
-[Time](self-work/finding-commons/time.md)
+{% content-ref url="self-work/world-views/time.md" %}
+[Time](self-work/world-views/time.md)
 {% endcontent-ref %}
 
-{% content-ref url="self-work/finding-commons/sources.md" %}
-[Sources and readings](self-work/finding-commons/sources.md)
+{% content-ref url="self-work/world-views/sources.md" %}
+[Sources and readings](self-work/world-views/sources.md)
 {% endcontent-ref %}
 
 *What life is, how to be, and what time is, from different sources: where they overlap and where they differ.*
@@ -9738,7 +9736,7 @@ Every pillar’s great spans, on one scale. Each step to the right is ten times 
 
 [Flowing](self-work/flowing-body/README.md) India, the Buddha, China · [Tempered](self-work/tempered-body/README.md) Greece, Rome · [Given](self-work/given-body/README.md) Judaism, Christianity, Islam · [Measured](self-work/measured-body/README.md) Science, Capital, Liberty
 
-<figure><img src=".gitbook/assets/finding-commons/finding-commons-01.svg" alt="Spans of time across the four pillars, on one scale"><figcaption><p>Hover or tap a row for what it is; click it to go to its page. The shaded columns mark where old and new counts land close together.</p></figcaption></figure>
+<figure><img src=".gitbook/assets/world-views/world-views-01.svg" alt="Spans of time across the four pillars, on one scale"><figcaption><p>Hover or tap a row for what it is; click it to go to its page. The shaded columns mark where old and new counts land close together.</p></figcaption></figure>
 
 Show as a table
 
@@ -9791,7 +9789,7 @@ Show as a table
 
 The yugas, old and new, against the astrological ages and the record of the last fifteen thousand years: the end of the last ice age, the floods people remember, and where every count puts us now, in December 2026.
 
-<figure><img src=".gitbook/assets/finding-commons/finding-commons-02.svg" alt="Fifteen thousand years on three clocks"><figcaption><p>Brighter is a better age: Satya brightest, Kali darkest. Hesiod gave no dates for his first three ages, so they are drawn dashed. The ages of stone and metal are dated for the Near East; they began later elsewhere. Oil and data are not standard ages, only the popular names for what powers our own time. The astrological ages follow one common reckoning, with Pisces beginning near year 0; astrologers disagree by centuries. The pale wash is the last ice age, ending in the Younger Dryas. Floods remembered are marked where a tradition dates them; Gurdjieff dated his Atlantis only from its sinking, so his span is hung on Plato’s date; Manu’s flood, in the Satapatha Brahmana, is told without a date.</p></figcaption></figure>
+<figure><img src=".gitbook/assets/world-views/world-views-02.svg" alt="Fifteen thousand years on three clocks"><figcaption><p>Brighter is a better age: Satya brightest, Kali darkest. Hesiod gave no dates for his first three ages, so they are drawn dashed. The ages of stone and metal are dated for the Near East; they began later elsewhere. Oil and data are not standard ages, only the popular names for what powers our own time. The astrological ages follow one common reckoning, with Pisces beginning near year 0; astrologers disagree by centuries. The pale wash is the last ice age, ending in the Younger Dryas. Floods remembered are marked where a tradition dates them; Gurdjieff dated his Atlantis only from its sinking, so his span is hung on Plato’s date; Manu’s flood, in the Satapatha Brahmana, is told without a date.</p></figcaption></figure>
 
 **Yugas, traditional** · *Manu, the Puranas*  
 Four ages in the proportion 4 : 3 : 2 : 1, falling from truth to strife over 4.32 million years. We are early in Kali: 5,127 years in, with about 427,000 to go.
@@ -9847,9 +9845,9 @@ Flowing
 
 The ages people name, from bronze and iron to oil and the digital: the metals of myth and of archaeology, the ages of Islam, and the ages we say we are living in now.
 
-<figure><img src=".gitbook/assets/finding-commons/finding-commons-03.svg" alt="Fifty-seven centuries of named ages"><figcaption><p>Fifty-seven centuries. Dashed spans have no dates in their own telling. The periods after the Iron Age are Europe’s; other regions count differently.</p></figcaption></figure>
+<figure><img src=".gitbook/assets/world-views/world-views-03.svg" alt="Fifty-seven centuries of named ages"><figcaption><p>Fifty-seven centuries. Dashed spans have no dates in their own telling. The periods after the Iron Age are Europe’s; other regions count differently.</p></figcaption></figure>
 
-<figure><img src=".gitbook/assets/finding-commons/finding-commons-04.svg" alt="The last four centuries: coal, oil and the digital age"><figcaption><p>The last four centuries, closer. The ages overlap: each names the newest thing, not the only one.</p></figcaption></figure>
+<figure><img src=".gitbook/assets/world-views/world-views-04.svg" alt="The last four centuries: coal, oil and the digital age"><figcaption><p>The last four centuries, closer. The ages overlap: each names the newest thing, not the only one.</p></figcaption></figure>
 
 **Hesiod’s metals** · *Works and Days, c. 700 BCE*  
 Gold, silver, bronze, the heroes, iron: each race worse than the one before. Only the heroes and his own iron age can be dated, and the iron one has no end.
@@ -10461,7 +10459,7 @@ Each of us is born with our own balance of the three: our *prakruti*. For each l
 
 Vata **0** · Pitta **0** · Kapha **0**
 
-[Use in Maps of self](self-work/charting-pathways.md)
+[Use in Maps of Self](self-work/maps-of-self.md)
 
 Where how you are now differs from how you have always been, the dosha behind the change may be out of balance.
 
@@ -16558,10 +16556,6 @@ The passages are our own short renderings, cited by work and year. The drawings 
 
 ## Path
 
-{% content-ref url="self-work/keeping-time.md" %}
-[Keeping Time](self-work/keeping-time.md)
-{% endcontent-ref %}
-
 ### Meditation
 
 Training attention and cultivating awareness: the practices and prayers of every tradition.
@@ -16587,24 +16581,6 @@ Living the practice every moment, sharing inner harmony outwardly.
 {% endcontent-ref %}
 
 *Practices for developing mental clarity, seeing reality as it is, and/or connecting with one’s faith. Peace and understanding will trickle down from pure awareness.*
-
-
----
-
-### Keeping Time
-
-#### What it covers
-
-- **Meditation**: A Vipassana sitting. Three bells to begin, three bells to end.
-- **Work**: Work in measure: focused stretches, with rests between.
-
-{% hint style="info" %}
-
-Keeping Time is an interactive tool. [Open it on lifepost.xyz](https://lifepost.xyz/self-work/keeping-time.html).
-
-{% endhint %}
-
-*Timers as a call for stillness or to take rest.*
 
 
 ---

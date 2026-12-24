@@ -19,7 +19,7 @@
 <link rel="stylesheet" href="../infra/subpage.css?v=6">
 <link rel="stylesheet" href="body/body.css?v=3">
 <link rel="stylesheet" href="body/fw.css?v=10">
-<script src="../infra/nav.js?v=94" defer></script>
+<script src="../infra/nav.js?v=96" defer></script>
 <style>
   .zq{margin:18px auto 22px;max-width:640px;padding:4px 0 4px 18px;border-left:2px solid var(--accent)}
   .zq p{margin:0;font-family:var(--serif);font-size:1.15rem;line-height:1.55}
@@ -2020,7 +2020,7 @@
     const t = TYPES[n], d = DEEP[n], g = d.path, [wa, wb] = wings(n), W = WORD[n];
     const head = `<header class="thead"><span class="n ${t.center}">${n}</span><div><h2>${t.name}</h2>
       <p class="meta">${CENTER_NAME[t.center]} · Wings ${n}w${wa} / ${n}w${wb} · ${g.vice} to ${g.virtue}</p></div></header>`;
-    // the same layout as the Enneagram view in Charting Pathways, with no wing or instinct chosen
+    // the same layout as the Enneagram view in Maps of Self, with no wing or instinct chosen
     const box = (h, sub, html, cls = '') => `<div class="tbl enn-box ${cls}"><h4>${h}</h4>${sub ? `<p class="enn-q">${sub}</p>` : ''}${html}</div>`;
     const cq = x => `<p class="enn-cq">${x}</p>`;
     const extra = `
@@ -2033,7 +2033,7 @@
     window.EnneagramView.render(document.getElementById('type-' + n + '-desc'), {type: n, wing: null, instinct: null},
       {page: 'desc', head, extra, foot: credit});
     window.EnneagramView.render(document.getElementById('type-' + n + '-growth'), {type: n, wing: null, instinct: null},
-      {page: 'growth', head, foot: `<p class="tgo"><a href="charting-pathways.html?view=enneagram&amp;e=${n}#chart">Take type ${n} to Charting Pathways</a></p>`});
+      {page: 'growth', head, foot: `<p class="tgo"><a href="maps-of-self.html?view=enneagram&amp;e=${n}#chart">Take type ${n} to Maps of Self</a></p>`});
   }
 
   // the nine-paragraph finder: our own portraits, in the manner of Daniels and Price's Essential Enneagram
@@ -2122,7 +2122,7 @@
           <p class="dim">Wings ${wa} and ${wb}${others.some(k => wings(n).includes(k)) ? `; your list also had ${others.filter(k => wings(n).includes(k)).join(' and ')}, which may be your wing` : ''}.
             Live with it for a while: read the description, notice yourself under stress and at ease, and see whether it still fits.</p>
           <div class="pf-go"><a class="pf-btn" href="#type-${n}-desc">Type ${n} in full</a><a class="pf-btn ghost" href="#type-${n}-growth">Growth path</a>
-            <a class="pf-btn ghost" href="charting-pathways.html?view=enneagram&amp;e=${n}#chart">Take it to Charting Pathways</a></div></div>
+            <a class="pf-btn ghost" href="maps-of-self.html?view=enneagram&amp;e=${n}#chart">Take it to Maps of Self</a></div></div>
         <div class="pf-nav"><button type="button" class="pf-btn ghost" id="pfBack4">Compare again</button><button type="button" class="pf-btn ghost" id="pfAgain">Start over</button></div>`;
       document.getElementById('pfBack4').addEventListener('click', step3);
       document.getElementById('pfAgain').addEventListener('click', () => { Object.keys(rate).forEach(k => delete rate[k]); pick = []; step1(); box.scrollIntoView({behavior: 'smooth'}); });
@@ -2156,11 +2156,11 @@
   // the instinct sorter: questions 1 and 2 point to the leading instinct, 3 to the weakest
   const INST = {sp: 'Self-preservation', so: 'Social', sx: 'Sexual'};
   const iOut = document.getElementById('instinctResult');
-  const take = k => `<a href="charting-pathways.html?view=enneagram&amp;e=${k}${sortedType ? '+' + sortedType : ''}#chart">${INST[k]}${sortedType ? ' ' + sortedType : ''}</a>`;
+  const take = k => `<a href="maps-of-self.html?view=enneagram&amp;e=${k}${sortedType ? '+' + sortedType : ''}#chart">${INST[k]}${sortedType ? ' ' + sortedType : ''}</a>`;
   function sortInstinct(){
     const [a, b, low] = ['i1', 'i2', 'i3'].map(q => (document.querySelector(`input[name="${q}"]:checked`) || {}).value);
     if (!a || !b || !low) return;
-    const carry = '<p class="dim">Follow the link to take it to Charting Pathways.</p>';
+    const carry = '<p class="dim">Follow the link to take it to Maps of Self.</p>';
     if (a === b && low === a){
       iOut.innerHTML = `<p class="t">Not clear yet</p><p>You lead with the ${INST[a].toLowerCase()} instinct in two answers and neglect it in the third.
         It may be on your mind because it is hard for you, or the third answer may need another look.</p>`;

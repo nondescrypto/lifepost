@@ -292,7 +292,7 @@ The *orb* is how far from exact an aspect can be and still count. Tighter aspect
 | ⚹︎ Sextile | 60° | 3°45′ | Opportunity | Compatible energies that reward a little effort. A door that opens if you knock. |
 | ⚻︎ Quincunx | 150° | 2°15′ | Adjustment | Two planets with nothing in common. An awkward fit that asks for ongoing fine-tuning. |
 
-These are the birth chart’s starting orbs. They widen by 1°30′ for the Sun and Moon and narrow by 2°15′ for the angles, node, Lilith and Chiron. The dial in Keeping Time makes them all tighter or wider.
+These are the birth chart’s starting orbs. They widen by 1°30′ for the Sun and Moon and narrow by 2°15′ for the angles, node, Lilith and Chiron.
 
 ## Degree theory
 

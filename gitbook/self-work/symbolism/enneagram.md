@@ -373,7 +373,7 @@ Sexual Ones can travel the path from anger to serenity through being clearer abo
 
 The passages set off with a gold rule in the description, instinct and growth path are quoted from Beatrice Chestnut, *The Complete Enneagram* (2013).
 
-[Take type 1 to Charting Pathways](../charting-pathways.md)
+[Take type 1 to Maps of Self](../maps-of-self.md)
 
 #### 2 Helper
 
@@ -668,7 +668,7 @@ Sexual Twos can travel the path from pride to humility by actively developing as
 
 The passages set off with a gold rule in the description, instinct and growth path are quoted from Beatrice Chestnut, *The Complete Enneagram* (2013).
 
-[Take type 2 to Charting Pathways](../charting-pathways.md)
+[Take type 2 to Maps of Self](../maps-of-self.md)
 
 #### 3 Achiever
 
@@ -960,7 +960,7 @@ Sexual Threes can travel the path from vanity to hope by learning to live for th
 
 The passages set off with a gold rule in the description, instinct and growth path are quoted from Beatrice Chestnut, *The Complete Enneagram* (2013).
 
-[Take type 3 to Charting Pathways](../charting-pathways.md)
+[Take type 3 to Maps of Self](../maps-of-self.md)
 
 #### 4 Individualist
 
@@ -1252,7 +1252,7 @@ Sexual Fours can travel the path from envy to equanimity by strengthening their 
 
 The passages set off with a gold rule in the description, instinct and growth path are quoted from Beatrice Chestnut, *The Complete Enneagram* (2013).
 
-[Take type 4 to Charting Pathways](../charting-pathways.md)
+[Take type 4 to Maps of Self](../maps-of-self.md)
 
 #### 5 Investigator
 
@@ -1544,7 +1544,7 @@ Sexual Fives can travel the path from avarice to nonattachment by noticing and w
 
 The passages set off with a gold rule in the description, instinct and growth path are quoted from Beatrice Chestnut, *The Complete Enneagram* (2013).
 
-[Take type 5 to Charting Pathways](../charting-pathways.md)
+[Take type 5 to Maps of Self](../maps-of-self.md)
 
 #### 6 Loyalist
 
@@ -1840,7 +1840,7 @@ Sexual Sixs can travel the path from fear to courage by learning how to be more 
 
 The passages set off with a gold rule in the description, instinct and growth path are quoted from Beatrice Chestnut, *The Complete Enneagram* (2013).
 
-[Take type 6 to Charting Pathways](../charting-pathways.md)
+[Take type 6 to Maps of Self](../maps-of-self.md)
 
 #### 7 Enthusiast
 
@@ -2132,7 +2132,7 @@ Sexual Sevens can travel the path from gluttony to sobriety by noticing when the
 
 The passages set off with a gold rule in the description, instinct and growth path are quoted from Beatrice Chestnut, *The Complete Enneagram* (2013).
 
-[Take type 7 to Charting Pathways](../charting-pathways.md)
+[Take type 7 to Maps of Self](../maps-of-self.md)
 
 #### 8 Challenger
 
@@ -2432,7 +2432,7 @@ Sexual Eights can travel the path from lust to innocence by reminding themselves
 
 The passages set off with a gold rule in the description, instinct and growth path are quoted from Beatrice Chestnut, *The Complete Enneagram* (2013).
 
-[Take type 8 to Charting Pathways](../charting-pathways.md)
+[Take type 8 to Maps of Self](../maps-of-self.md)
 
 #### 9 Peacemaker
 
@@ -2718,7 +2718,7 @@ Sexual Nines can travel the path from laziness to right action by recognizing an
 
 The passages set off with a gold rule in the description, instinct and growth path are quoted from Beatrice Chestnut, *The Complete Enneagram* (2013).
 
-[Take type 9 to Charting Pathways](../charting-pathways.md)
+[Take type 9 to Maps of Self](../maps-of-self.md)
 
 ### The three centres
 

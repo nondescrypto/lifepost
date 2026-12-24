@@ -5,11 +5,11 @@ description: >-
 
 # Body
 
-{% content-ref url="finding-commons/README.md" %}
-[Finding Commons](finding-commons/README.md)
+{% content-ref url="world-views/README.md" %}
+[World Views](world-views/README.md)
 {% endcontent-ref %}
 
-Every worldview here is laid out in the same six parts, so they can be read side by side: **World** · **Body** · **Healing** · **Inner way** · **Conduct** · **Time**. [Finding Commons](finding-commons/README.md) sets them side by side: the elements, the body, the inner way and time.
+Every worldview here is laid out in the same six parts, so they can be read side by side: **World** · **Body** · **Healing** · **Inner way** · **Conduct** · **Time**. [World Views](world-views/README.md) sets them side by side: the elements, the body, the inner way and time.
 
 ## Flowing Body
 

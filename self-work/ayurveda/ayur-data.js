@@ -1,4 +1,4 @@
-/* Ayurveda, as data for the suggestions in Charting Pathways. Every item and every effect comes from the
+/* Ayurveda, as data for the suggestions in Maps of Self. Every item and every effect comes from the
    Ayurveda section of Flowing Body (flowing-body.html), where each is described in full; only names and
    effects are kept here. An effect is three letters, for vata, pitta and kapha:
    "-" calms, "+" raises, "x" can raise, "o" suits or has no marked effect.

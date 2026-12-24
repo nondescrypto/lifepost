@@ -114,34 +114,6 @@ The work, in this picture, is in manas. Turned toward kama it serves the persona
 
 {% endhint %}
 
-## Astrology & Symbols
-
-Blavatsky read the symbols of every people as fragments of one ancient picture-language.
-
-## The first symbols
-
-The Secret Doctrine opens with a series of archaic figures, each a stage of the universe coming into being.
-
-<figure><img src="../../.gitbook/assets/syntheses/syntheses-03.svg" alt="The archaic symbols with which Blavatsky opens The Secret Doctrine: an empty white disk, the boundless before anything is; a point within the disk, the first stirring; a horizontal diameter, nature still undivided; and a cross within the circle, spirit and matter, as the world begins."><figcaption><p>The archaic symbols with which Blavatsky opens The Secret Doctrine: an empty white disk, the boundless before…</p></figcaption></figure>
-
-**The seal** · *The Society’s emblem*  
-A snake eating its tail, around two interlaced triangles, with an ankh at the center and a swastika, the ancient Indian sign of good fortune, above, crowned by Om, and the motto below.
-
-**As above, so below** · *Correspondences*  
-Planets, colors, sounds and principles all answer to one another in sevens.
-
-## Theosophy and astrology
-
-Blavatsky treated the zodiac as ancient knowledge of cosmic cycles. Her followers turned it into the modern Western astrology of character and soul.
-
-**Alan Leo** · *1860–1917*  
-A Theosophist who made astrology about the character and spiritual growth of the person rather than fortune-telling; his magazine *Modern Astrology* started in 1895. “Character is destiny” was his watchword.
-
-**Alice Bailey** · *1880–1949*  
-A later Theosophist whose *Esoteric Astrology* (1951) read the signs and planets as stages of the soul’s path.
-
-Much of today’s psychological astrology descends from them. See [Astrology](../astrology/README.md).
-
 ## The Path
 
 For Blavatsky the way was ethical before it was occult: the conquest of the lower self and a life given to others.
@@ -159,6 +131,22 @@ Theosophy was one of the first doors through which Westerners met meditation, yo
 
 **The Masters** · *Morya and Koot Hoomi*  
 Adepts said to guide humanity from hiding; their letters to A. P. Sinnett are still debated.
+
+## Fragments of one story
+
+Blavatsky read the symbols of every people as fragments of one ancient picture-language.
+
+## The first symbols
+
+The Secret Doctrine opens with a series of archaic figures, each a stage of the universe coming into being.
+
+<figure><img src="../../.gitbook/assets/syntheses/syntheses-03.svg" alt="The archaic symbols with which Blavatsky opens The Secret Doctrine: an empty white disk, the boundless before anything is; a point within the disk, the first stirring; a horizontal diameter, nature still undivided; and a cross within the circle, spirit and matter, as the world begins."><figcaption><p>The archaic symbols with which Blavatsky opens The Secret Doctrine: an empty white disk, the boundless before…</p></figcaption></figure>
+
+**The seal** · *The Society’s emblem*  
+A snake eating its tail, around two interlaced triangles, with an ankh at the center and a swastika, the ancient Indian sign of good fortune, above, crowned by Om, and the motto below.
+
+**As above, so below** · *Correspondences*  
+Planets, colors, sounds and principles all answer to one another in sevens.
 
 ## Opinions
 
@@ -182,6 +170,18 @@ Those characteristics, she held, are of the animal it came from, and the one who
 
 **Worse than meat** · *Drink and drugs*  
 In the same section she ranks the dangers: alcohol does more harm than meat, and drugs more harm than alcohol.
+
+### Theosophy and astrology
+
+Blavatsky treated the zodiac as ancient knowledge of cosmic cycles. Her followers turned it into the modern Western astrology of character and soul.
+
+**Alan Leo** · *1860–1917*  
+A Theosophist who made astrology about the character and spiritual growth of the person rather than fortune-telling; his magazine *Modern Astrology* started in 1895. “Character is destiny” was his watchword.
+
+**Alice Bailey** · *1880–1949*  
+A later Theosophist whose *Esoteric Astrology* (1951) read the signs and planets as stages of the soul’s path.
+
+Much of today’s psychological astrology descends from them. See [Astrology](../astrology/README.md).
 
 ## What It Became
 

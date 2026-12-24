@@ -53,6 +53,33 @@ Many readers take the books the way Gurdjieff’s pupils took his tales: true or
 >   
 > — Castaneda, Journey to Ixtlan, 1972
 
+## The warrior’s way
+
+The ordinary person takes everything as a blessing or a curse; the warrior, don Juan said, takes everything as a challenge.
+
+> A warrior chooses a path with heart, any path with heart, and follows it; and then he rejoices and laughs.
+>
+>   
+> — Castaneda, A Separate Reality, 1971
+
+**A path with heart** · *The one question*  
+All paths lead nowhere; the only question is whether this one has a heart. If it does, it makes you strong; if not, it makes you curse your life.
+
+**Death as an adviser** · *Over the left shoulder*  
+Death walks always an arm’s length behind. Asked for its advice, it cuts pettiness short. “Death is the only wise adviser that a warrior has.”
+
+**Erasing personal history** · *Fog*  
+Dropping the story others hold you to, so that you are free of their expectations, and of your own.
+
+**Stopping the world** · *Not-doing*  
+Ending the internal dialogue that keeps the description of the world in place. “Stopping the internal dialogue is the only way to accomplish it.”
+
+**Dreaming** · *Journey to Ixtlan*  
+Find your hands in a dream, and hold the dream steady by looking at them: the first step in waking within sleep.
+
+**Recapitulation** · *The later books*  
+Recalling one’s whole life, person by person, with a sweeping breath, to take back energy left in old events. In the 1990s, Tensegrity’s magical passes added movement.
+
 ## The luminous being
 
 Seen as a seer sees, don Juan said, a person is not a body but a luminous egg of fibers of light, and what we call the world is one way of perceiving among many.
@@ -100,37 +127,6 @@ A passage left open: a being who gathers enough energy may slip past and keep it
 
 **Allies and Mescalito** · *The first books*  
 Powers met through plants: Mescalito, the teacher in peyote, and the “allies” in datura and mushrooms. Later don Juan said the plants were only to shake a stubborn apprentice loose.
-
-## Symbols
-
-He had no use for astrology or tarot. The only symbols that mattered were omens: a crow, a gust of wind, an act of the spirit to be read in the moment.
-
-## The warrior’s way
-
-The ordinary person takes everything as a blessing or a curse; the warrior, don Juan said, takes everything as a challenge.
-
-> A warrior chooses a path with heart, any path with heart, and follows it; and then he rejoices and laughs.
->
->   
-> — Castaneda, A Separate Reality, 1971
-
-**A path with heart** · *The one question*  
-All paths lead nowhere; the only question is whether this one has a heart. If it does, it makes you strong; if not, it makes you curse your life.
-
-**Death as an adviser** · *Over the left shoulder*  
-Death walks always an arm’s length behind. Asked for its advice, it cuts pettiness short. “Death is the only wise adviser that a warrior has.”
-
-**Erasing personal history** · *Fog*  
-Dropping the story others hold you to, so that you are free of their expectations, and of your own.
-
-**Stopping the world** · *Not-doing*  
-Ending the internal dialogue that keeps the description of the world in place. “Stopping the internal dialogue is the only way to accomplish it.”
-
-**Dreaming** · *Journey to Ixtlan*  
-Find your hands in a dream, and hold the dream steady by looking at them: the first step in waking within sleep.
-
-**Recapitulation** · *The later books*  
-Recalling one’s whole life, person by person, with a sweeping breath, to take back energy left in old events. In the 1990s, Tensegrity’s magical passes added movement.
 
 ## Opinions
 
@@ -211,6 +207,10 @@ So he chooses: a path with heart, and he walks it as if his life depended on it,
 It is close to the Gita’s action without attachment to its fruits, to the Daoist sage who acts without forcing, and to Krishnamurti’s refusal to make any act a means to an end. Its own flavour is the laughter: the warrior knows the play is a play, and plays it well.
 
 {% endhint %}
+
+### Symbols
+
+He had no use for astrology or tarot. The only symbols that mattered were omens: a crow, a gust of wind, an act of the spirit to be read in the moment.
 
 ## What It Became
 

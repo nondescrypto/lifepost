@@ -1,4 +1,4 @@
-/* The Ayurveda view of Charting Pathways: suggestions chosen from the site's own Ayurveda tables
+/* The Ayurveda view of Maps of Self: suggestions chosen from the site's own Ayurveda tables
    (window.AyurData) for a constitution and for what is out of balance now.
    An answer is {counts, con, kind, now, hem}:
      counts  the Vata, Pitta and Kapha counts from the constitution questionnaire, if given

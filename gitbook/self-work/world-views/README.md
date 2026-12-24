@@ -3,7 +3,7 @@ description: >-
   What life is, how to be, and what time is, from different sources: where they overlap and where they differ.
 ---
 
-# Finding Commons
+# World Views
 
 This is educational material, not medical advice. Talk to a qualified practitioner before making changes to your health.
 

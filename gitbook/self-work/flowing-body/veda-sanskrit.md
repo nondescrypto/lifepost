@@ -374,7 +374,7 @@ Each of us is born with our own balance of the three: our *prakruti*. For each l
 
 Vata **0** · Pitta **0** · Kapha **0**
 
-[Use in Maps of self](../charting-pathways.md)
+[Use in Maps of Self](../maps-of-self.md)
 
 Where how you are now differs from how you have always been, the dosha behind the change may be out of balance.
 

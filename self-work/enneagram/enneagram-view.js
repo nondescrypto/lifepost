@@ -1,4 +1,4 @@
-/* The Enneagram view of the Charting Pathways calculator: shows the type chosen in the
+/* The Enneagram view of the Maps of Self calculator: shows the type chosen in the
    form, with its wings, its lines of growth and stress drawn on a small symbol, its full
    description and growth path from Chestnut, and the subtype when an instinct is chosen.
    A choice is {type, wing, instinct}, kept in links as text such as "so 7w8". */

@@ -5,10 +5,6 @@ description: >-
 
 # Path
 
-{% content-ref url="keeping-time.md" %}
-[Keeping Time](keeping-time.md)
-{% endcontent-ref %}
-
 ## Meditation
 
 Training attention and cultivating awareness: the practices and prayers of every tradition.

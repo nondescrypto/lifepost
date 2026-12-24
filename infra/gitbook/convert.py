@@ -22,9 +22,9 @@ SITE_URL = 'https://lifepost.xyz/'
 
 NAV = [
   ('Self Work', 'self-work/index.html', [
-    ('Mind', 'self-work/mind.html', [('Charting Pathways', 'self-work/charting-pathways.html'), ('Psychology', 'self-work/psychology.html'), ('Symbolism', 'self-work/symbolism.html'), ('Astrology', 'self-work/astrology.html'), ('Syntheses', 'self-work/syntheses.html')]),
-    ('Body', 'self-work/body.html', [('Finding Commons', 'self-work/finding-commons.html'), ('Flowing Body', 'self-work/flowing-body.html'), ('Tempered Body', 'self-work/tempered-body.html'), ('Given Body', 'self-work/given-body.html'), ('Measured Body', 'self-work/measured-body.html')]),
-    ('Path', 'self-work/path.html', [('Keeping Time', 'self-work/keeping-time.html'), ('Meditation', 'self-work/meditation.html'), ('Retreat', 'self-work/retreat.html'), ('Service', 'self-work/service.html')]),
+    ('Mind', 'self-work/mind.html', [('Maps of Self', 'self-work/maps-of-self.html'), ('Psychology', 'self-work/psychology.html'), ('Symbolism', 'self-work/symbolism.html'), ('Astrology', 'self-work/astrology.html'), ('Syntheses', 'self-work/syntheses.html')]),
+    ('Body', 'self-work/body.html', [('World Views', 'self-work/world-views.html'), ('Flowing Body', 'self-work/flowing-body.html'), ('Tempered Body', 'self-work/tempered-body.html'), ('Given Body', 'self-work/given-body.html'), ('Measured Body', 'self-work/measured-body.html')]),
+    ('Path', 'self-work/path.html', [('Meditation', 'self-work/meditation.html'), ('Retreat', 'self-work/retreat.html'), ('Service', 'self-work/service.html')]),
   ]),
   ('Ground Work', 'ground-work/index.html', [
     ('Home Design', 'ground-work/home-design.html', []),
@@ -49,7 +49,7 @@ NAV = [
 ]
 
 # Pages that are mostly an interactive tool: the book describes them and links to the live one.
-TOOLS = {'self-work/charting-pathways.html', 'self-work/keeping-time.html',
+TOOLS = {'self-work/maps-of-self.html',
          'ground-work/home-design.html', 'net-work/visualizing-connections.html'}
 SOURCE_EXTRAS = ('sources', 'further-reading')
 HEADING = re.compile(r'^h[1-6]$')

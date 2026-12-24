@@ -223,4 +223,4 @@ can bridge for you. None: a Reflector.
 The four gates of your Personality and Design Sun and Earth. Together they are said to describe your life’s purpose,
 and the angle (right, left or juxtaposition) follows from your profile.
 
-[Calculate your design →](../charting-pathways.md)
+[Calculate your design →](../maps-of-self.md)

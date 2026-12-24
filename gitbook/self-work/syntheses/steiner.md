@@ -58,35 +58,6 @@ Heart and lungs, breath and pulse: dreaming.
 **Willing** · *Metabolism and limbs*  
 Digestion and movement: asleep, yet always doing.
 
-## Cosmos & Astrology
-
-Steiner told the evolution of the world as a series of great planetary conditions, each adding a member to the human being.
-
-<figure><img src="../../.gitbook/assets/syntheses/syntheses-06.svg" alt="Steiner’s seven conditions of the cosmos, in an arc: Old Saturn, warmth, the seed of the physical body; Old Sun, light and air, where the etheric body was added; Old Moon, water, where the astral body was added; Earth, the present, where the I is added; then three to come, Jupiter, Venus and Vulcan."><figcaption><p>Steiner’s seven conditions of the cosmos, in an arc: Old Saturn, warmth, the seed of the physical body; Old…</p></figcaption></figure>
-
-## Planets and metals
-
-His medicine takes up the old link between the seven classical planets and seven metals.
-
-| Planet | Metal | Organ |
-| --- | --- | --- |
-| Saturn | Lead | Spleen |
-| Jupiter | Tin | Liver |
-| Mars | Iron | Gallbladder |
-| Sun | Gold | Heart |
-| Venus | Copper | Kidneys |
-| Mercury | Quicksilver | Lungs |
-| Moon | Silver | Brain |
-
-**A new star wisdom** · *Astrosophy*  
-Steiner held that the astrology of his day was a decayed remnant. His followers Elisabeth Vreede and Willi Sucher worked out a renewed “astrosophy,” using the stars as they actually stand in the sky.
-
-**The sowing calendar** · *Biodynamics*  
-Following hints in his 1924 farming course, Maria Thun from the 1950s timed sowing and harvest by the Moon’s place among the constellations.
-
-**Twelve Moods** · *1915*  
-A poem with one verse for each sign of the zodiac, spoken in eurythmy.
-
 ## Inner Work
 
 Steiner taught a path of training open to anyone, without a guru: clear thinking first, then inner exercises.
@@ -122,6 +93,35 @@ Practice all five together.
 >
 >   
 > — Steiner, The Philosophy of Freedom, 1894, chapter 9
+
+## Cosmos & Astrology
+
+Steiner told the evolution of the world as a series of great planetary conditions, each adding a member to the human being.
+
+<figure><img src="../../.gitbook/assets/syntheses/syntheses-06.svg" alt="Steiner’s seven conditions of the cosmos, in an arc: Old Saturn, warmth, the seed of the physical body; Old Sun, light and air, where the etheric body was added; Old Moon, water, where the astral body was added; Earth, the present, where the I is added; then three to come, Jupiter, Venus and Vulcan."><figcaption><p>Steiner’s seven conditions of the cosmos, in an arc: Old Saturn, warmth, the seed of the physical body; Old…</p></figcaption></figure>
+
+## Planets and metals
+
+His medicine takes up the old link between the seven classical planets and seven metals.
+
+| Planet | Metal | Organ |
+| --- | --- | --- |
+| Saturn | Lead | Spleen |
+| Jupiter | Tin | Liver |
+| Mars | Iron | Gallbladder |
+| Sun | Gold | Heart |
+| Venus | Copper | Kidneys |
+| Mercury | Quicksilver | Lungs |
+| Moon | Silver | Brain |
+
+**A new star wisdom** · *Astrosophy*  
+Steiner held that the astrology of his day was a decayed remnant. His followers Elisabeth Vreede and Willi Sucher worked out a renewed “astrosophy,” using the stars as they actually stand in the sky.
+
+**The sowing calendar** · *Biodynamics*  
+Following hints in his 1924 farming course, Maria Thun from the 1950s timed sowing and harvest by the Moon’s place among the constellations.
+
+**Twelve Moods** · *1915*  
+A poem with one verse for each sign of the zodiac, spoken in eurythmy.
 
 ## Opinions
 

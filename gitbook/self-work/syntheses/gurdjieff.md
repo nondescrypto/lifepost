@@ -66,6 +66,64 @@ Essence is what we are born with; personality is what we have acquired. The work
 
 Behind it lay a synthesis he never fully named: Eastern Christian monasticism, Sufi dances and teaching stories, Central Asian music, and his own cosmology.
 
+## Practice
+
+The work: efforts to wake up within ordinary life, usually in a group with a teacher.
+
+**Self-remembering** · *Divided attention*  
+To be aware of oneself while aware of what one is doing: “I am here” in the midst of action.
+
+**Self-observation** · *Without judging*  
+Watching one’s own machine at work, its habits, postures and moods, without trying to change it at first.
+
+**Intentional suffering** · *Conscious labor*  
+Doing what the machine resists; not expressing negative emotions.
+
+**The Movements** · *Sacred dances*  
+Exact sequences of gestures, each limb in a different rhythm, that demand the whole of attention.
+
+## Aphorisms
+
+Painted in an invented script on the walls of the study house at the Prieuré.
+
+> Remember yourself always and everywhere.
+>
+>   
+> — Gurdjieff, aphorism, Views from the Real World
+
+> By teaching others you will learn yourself.
+>
+>   
+> — Gurdjieff, aphorism, Views from the Real World
+
+> Like what “it” does not like.
+>
+>   
+> — Gurdjieff, aphorism, Views from the Real World
+
+> The highest that a man can attain is to be able to do.
+>
+>   
+> — Gurdjieff, aphorism, Views from the Real World
+
+## The Enneagram
+
+<figure><img src="../../.gitbook/assets/symbolism/symbolism-71.svg" alt="The Enneagram: a circle, a triangle within it, and a six-pointed figure drawn through it"><figcaption><p>The Enneagram: a circle, a triangle within it, and a six-pointed figure drawn through it</p></figcaption></figure>
+
+The two laws joined in one figure: a circle, the triangle of the three forces, and the six-sided figure of the octave.
+
+> All knowledge can be put into the enneagram, and with its help it can be understood.
+>
+>   
+> — Gurdjieff, in Ouspensky, In Search of the Miraculous
+
+> A man alone in the desert could trace the enneagram in the sand, and read in it the eternal laws of the universe.
+>
+>   
+> — Gurdjieff, in Ouspensky, In Search of the Miraculous
+
+For the symbol, its laws and its octave in full, see [the Enneagram](../symbolism/enneagram.md) on Symbolism. The nine personality types were added later, by Oscar Ichazo and Claudio Naranjo, not by Gurdjieff.
+
 ## The Cabby
 
 His best-known image of the human being: a hired carriage, a horse, a driver, and a master who has not yet arrived.
@@ -156,97 +214,11 @@ And so, to sum up everything that has been said, we must willy-nilly acknowledge
 
 Here it will not be superfluous to point out that the Institute for the Harmonious Development of Man has among its fundamental tasks the aim, on the one hand, of educating in its pupils each of the independent personalities I spoke of, first separately and then in their reciprocal relationships, according to the needs of their subjective life in the future, and on the other hand, of begetting and fostering in each of its pupils what every bearer of the name of “man without quotation marks” should have—his own “I.”
 
-## Laws & the Enneagram
-
-Two laws, he taught, govern everything that happens.
-
-**The Law of Three** · *Three forces*  
-Every event needs an active force, a passive force and a neutralizing one; we usually see only two.
-
-**The Law of Seven** · *The octave*  
-Every process unfolds like a musical scale, with two places where it slows and needs a shock from outside to go on.
-
 ## The Ray of Creation
 
 The Law of Seven written across the cosmos: an octave descending from the Absolute to the Moon.
 
 <figure><img src="../../.gitbook/assets/syntheses/syntheses-07.svg" alt="Gurdjieff’s Ray of Creation, an octave descending from the Absolute: do, the Absolute, under one law; si, all worlds, under three; la, all suns, six; sol, the Sun, twelve; fa, all planets, twenty-four; mi, the Earth, forty-eight; re, the Moon, ninety-six. Organic life on earth fills the interval between fa and mi, as a shock that lets the octave continue."><figcaption><p>Gurdjieff’s Ray of Creation, an octave descending from the Absolute: do, the Absolute, under one law; si, all…</p></figcaption></figure>
-
-## The Enneagram
-
-The two laws joined in one figure: a circle, the triangle of the three forces, and the six-sided figure of the octave.
-
-> All knowledge can be put into the enneagram, and with its help it can be understood.
->
->   
-> — Gurdjieff, in Ouspensky, In Search of the Miraculous
-
-> A man alone in the desert could trace the enneagram in the sand, and read in it the eternal laws of the universe.
->
->   
-> — Gurdjieff, in Ouspensky, In Search of the Miraculous
-
-For the symbol, its laws and its octave in full, see [the Enneagram](../symbolism/enneagram.md) on Symbolism. The nine personality types were added later, by Oscar Ichazo and Claudio Naranjo, not by Gurdjieff.
-
-## Astrology
-
-Gurdjieff took planetary influence seriously, but not the way horoscopes do. For him the planets act on the whole mass of mechanical humanity, which is why people can be moved by them at all.
-
-> Two or three planets come too close to each other; a tension results, and people start killing one another for years, and think it is their own idea.
->
->   
-> — Gurdjieff on war, in Ouspensky, In Search of the Miraculous
-
-**Influence** · *On the asleep*  
-The more mechanical a person is, the more they live under planetary influence. Waking up means coming under fewer laws.
-
-**Food for the Moon** · *A strange cosmology*  
-Everything living on the earth, he said, is food for the Moon: at death, its energy feeds the Moon’s growth.
-
-**Organic life** · *A transmitter*  
-Life on earth is a thin sensitive film that receives planetary influences and passes them on: the shock between all planets and the Earth.
-
-So his astrology is cosmic rather than personal. It says that we are moved, not what will happen to us; the work is to be moved less.
-
-## Practice
-
-The work: efforts to wake up within ordinary life, usually in a group with a teacher.
-
-**Self-remembering** · *Divided attention*  
-To be aware of oneself while aware of what one is doing: “I am here” in the midst of action.
-
-**Self-observation** · *Without judging*  
-Watching one’s own machine at work, its habits, postures and moods, without trying to change it at first.
-
-**Intentional suffering** · *Conscious labor*  
-Doing what the machine resists; not expressing negative emotions.
-
-**The Movements** · *Sacred dances*  
-Exact sequences of gestures, each limb in a different rhythm, that demand the whole of attention.
-
-## Aphorisms
-
-Painted in an invented script on the walls of the study house at the Prieuré.
-
-> Remember yourself always and everywhere.
->
->   
-> — Gurdjieff, aphorism, Views from the Real World
-
-> By teaching others you will learn yourself.
->
->   
-> — Gurdjieff, aphorism, Views from the Real World
-
-> Like what “it” does not like.
->
->   
-> — Gurdjieff, aphorism, Views from the Real World
-
-> The highest that a man can attain is to be able to do.
->
->   
-> — Gurdjieff, aphorism, Views from the Real World
 
 ## Opinions
 
@@ -273,6 +245,26 @@ The trouble is not the meat but the company. For people “who do not consume me
 
 **Teaching stories** · *Told of him*  
 Later teachers, Osho among them, said he made vegetarian pupils eat meat and meat-eaters go without, to break the attachment either way. These stories are secondhand.
+
+### Astrology
+
+Gurdjieff took planetary influence seriously, but not the way horoscopes do. For him the planets act on the whole mass of mechanical humanity, which is why people can be moved by them at all.
+
+> Two or three planets come too close to each other; a tension results, and people start killing one another for years, and think it is their own idea.
+>
+>   
+> — Gurdjieff on war, in Ouspensky, In Search of the Miraculous
+
+**Influence** · *On the asleep*  
+The more mechanical a person is, the more they live under planetary influence. Waking up means coming under fewer laws.
+
+**Food for the Moon** · *A strange cosmology*  
+Everything living on the earth, he said, is food for the Moon: at death, its energy feeds the Moon’s growth.
+
+**Organic life** · *A transmitter*  
+Life on earth is a thin sensitive film that receives planetary influences and passes them on: the shock between all planets and the Earth.
+
+So his astrology is cosmic rather than personal. It says that we are moved, not what will happen to us; the work is to be moved less.
 
 ## What It Became
 

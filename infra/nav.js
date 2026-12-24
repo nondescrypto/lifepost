@@ -14,11 +14,11 @@
   var url = function (href) { return new URL(href, root).href; };
 
   var NAV = [
-    {name: 'Self Work', href: 'self-work/index.html', accent: '#d1a24e', groups: [
-      {name: 'Mind', href: 'self-work/mind.html', button: ['Charting Pathways', 'self-work/charting-pathways.html'], items: [['Psychology', 'self-work/psychology.html'], ['Symbolism', 'self-work/symbolism.html'], ['Astrology', 'self-work/astrology.html'],
+    {name: 'Self Work', href: 'self-work/index.html', accent: '#d1a24e', wide: [['Maps of Self', 'self-work/maps-of-self.html'], ['World Views', 'self-work/world-views.html']], groups: [
+      {name: 'Mind', href: 'self-work/mind.html', items: [['Psychology', 'self-work/psychology.html'], ['Symbolism', 'self-work/symbolism.html'], ['Astrology', 'self-work/astrology.html'],
         ['Syntheses', 'self-work/syntheses.html']]},
-      {name: 'Body', href: 'self-work/body.html', button: ['Finding Commons', 'self-work/finding-commons.html'], items: [['Flowing Body', 'self-work/flowing-body.html'], ['Tempered Body', 'self-work/tempered-body.html'], ['Given Body', 'self-work/given-body.html'], ['Measured Body', 'self-work/measured-body.html']]},
-      {name: 'Path', href: 'self-work/path.html', button: ['Keeping Time', 'self-work/keeping-time.html'], items: [['Meditation', 'self-work/meditation.html'], ['Retreat', 'self-work/retreat.html'], ['Service', 'self-work/service.html']]}
+      {name: 'Body', href: 'self-work/body.html', items: [['Flowing Body', 'self-work/flowing-body.html'], ['Tempered Body', 'self-work/tempered-body.html'], ['Given Body', 'self-work/given-body.html'], ['Measured Body', 'self-work/measured-body.html']]},
+      {name: 'Path', href: 'self-work/path.html', items: [['Meditation', 'self-work/meditation.html'], ['Retreat', 'self-work/retreat.html'], ['Service', 'self-work/service.html']]}
     ]},
     {name: 'Ground Work', href: 'ground-work/index.html', accent: '#7c9a6a', wide: [['Home Design', 'ground-work/home-design.html'], ['Blueprints', 'ground-work/blueprints.html']], groups: [
       {name: 'Energy', href: 'ground-work/energy.html', items: [['Power generation', 'ground-work/power-generation.html'], ['Energy storage', 'ground-work/energy-storage.html'], ['Heat', 'ground-work/heat.html']]},
@@ -72,7 +72,7 @@
   font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;font-size:.95rem;line-height:1.4;color:var(--acc);border:1px solid var(--acc) !important;transition:background .2s,color .2s}\
 .sn-group .sn-btn:hover,.sn-group .sn-btn[aria-current],.sn-sheet .sn-group a.sn-btn:hover,.sn-sheet .sn-group a.sn-btn[aria-current]{background:var(--acc);color:#0a0a0b}\
 .sn-wide,.sn-panel .sn-group.sn-wide{grid-column:1/-1;display:flex;flex-direction:row;flex-wrap:wrap;align-items:flex-start;gap:0 16px}\
-.sn-panel .sn-group.sn-wide{margin-top:-28px}  /* sit as close under the lists as the Self Work buttons do */\
+.sn-panel .sn-group.sn-wide{margin-top:-28px}  /* sit as close under the lists as the columns allow */\
 .sn-panel .sn-group.sn-wide .sn-btn{margin-top:6px}\
 .sn-group.sn-wide .sn-btn,.sn-sheet .sn-group.sn-wide a.sn-btn,.sn-sheet .sn-group.sn-wide a.sn-btn:hover{flex:1 1 0;min-width:0;text-align:center}\
 .sn-group ul{list-style:none;margin:0;padding:0}\
@@ -282,11 +282,11 @@ body.has-nav:not(.nav-home){padding-top:56px}\
     };
     var age = 'About ' + Math.round(e / 360 * 29.53) + ' days since the new moon';
     // the bar: the mark alone; its name is there for a hover and for screen readers
-    // both Moons lead to Charting Pathways, the birth chart
-    var chart = url('self-work/charting-pathways.html'), onPath = isHere('self-work/charting-pathways.html');   // not 'path': that holds the Moon's shape
+    // both Moons lead to Maps of Self, the birth chart
+    var chart = url('self-work/maps-of-self.html'), onPath = isHere('self-work/maps-of-self.html');   // not 'path': that holds the Moon's shape
     var top = document.createElement('a');
     top.className = 'sn-moon-top'; top.href = chart; if (onPath) top.setAttribute('aria-current', 'page');
-    top.setAttribute('aria-label', 'The Moon: ' + name + '. Charting Pathways'); top.title = name + '. ' + age + '. Charting Pathways';
+    top.setAttribute('aria-label', 'The Moon: ' + name + '. Maps of Self'); top.title = name + '. ' + age + '. Maps of Self';
     top.innerHTML = svg('30', 1.2);                         // about the size of the bar mark's sun and first ring (27px across), with a lighter line so it doesn't read heavier
     bar.appendChild(top);
     var css = document.createElement('style');
@@ -315,7 +315,7 @@ body.has-nav:not(.nav-home){padding-top:56px}\
     document.head.appendChild(css);
     if (!foot) return;
     var el = document.createElement('a');
-    el.className = 'sn-moon'; el.href = chart; el.title = age + '. Charting Pathways';
+    el.className = 'sn-moon'; el.href = chart; el.title = age + '. Maps of Self';
     el.innerHTML = '<span>' + name + ' &middot; ' + Math.round(lit * 100) + '% lit</span>' + svg('2.2em');
     if (!foot.classList.contains('site-foot')) foot.classList.add('sn-has-moon');
     (foot.querySelector('.foot-row') || foot).appendChild(el);     // the home page keeps a row for it, beside the Sun

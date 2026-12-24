@@ -19,11 +19,15 @@
 <link rel="stylesheet" href="../infra/subpage.css?v=6">
 <link rel="stylesheet" href="body/body.css?v=3">
 <link rel="stylesheet" href="body/fw.css?v=10">
-<script src="../infra/nav.js?v=94" defer></script>
+<script src="../infra/nav.js?v=96" defer></script>
 <style>
   .zq{margin:18px auto 22px;max-width:640px;padding:4px 0 4px 18px;border-left:2px solid var(--accent)}
   .zq p{margin:0;font-family:var(--serif);font-size:1.15rem;line-height:1.55}
   .zq cite{display:block;margin-top:8px;font-family:var(--sans);font-style:normal;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;opacity:.6}
+  /* the Enneagram symbol, as on the Symbolism page */
+  #gurdjieff-way .symbol{display:block;width:min(440px,90vw);height:auto;margin:8px auto 20px}
+  #gurdjieff-way .symbol *{fill:none;stroke:var(--accent);stroke-width:2;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+  #gurdjieff-way .symbol .ring{stroke-width:2.4}
   .qfig{max-width:560px;margin:10px auto 28px}.qfig.wide{max-width:820px}.qfig svg{display:block;width:100%}
   .qfig figcaption{font-size:.85rem;opacity:.7;text-align:center;margin-top:10px}
   .qfig text{font-family:var(--serif)}
@@ -540,7 +544,7 @@
   </div>
   </section>
 
-  <p class="next"><a href="charting-pathways.html?view=humandesign#chart">Calculate your design &rarr;</a></p>
+  <p class="next"><a href="maps-of-self.html?view=humandesign#chart">Calculate your design &rarr;</a></p>
   </section>
 
   <section class="fw" id="gene-keys" role="tabpanel" hidden>
@@ -745,7 +749,7 @@
       <button type="button" role="tab" data-view="leibniz-life" aria-controls="leibniz-life">Life</button>
       <button type="button" role="tab" data-view="leibniz-perennial" aria-controls="leibniz-perennial">Synthesis</button>
       <button type="button" role="tab" data-view="leibniz-monads" aria-controls="leibniz-monads">Human Being</button>
-      <button type="button" role="tab" data-view="leibniz-binary" aria-controls="leibniz-binary">Cosmos &amp; Symbols</button>
+      <button type="button" role="tab" data-view="leibniz-binary" aria-controls="leibniz-binary">Cosmology</button>
       <button type="button" role="tab" data-view="leibniz-opinions" aria-controls="leibniz-opinions">Opinions</button>
     </div>
 
@@ -856,9 +860,7 @@
     <div class="tabs" role="tablist" aria-label="Blavatsky topics">
       <button type="button" role="tab" data-view="blavatsky-life" aria-controls="blavatsky-life">Life</button>
       <button type="button" role="tab" data-view="blavatsky-synthesis" aria-controls="blavatsky-synthesis">Synthesis</button>
-      <button type="button" role="tab" data-view="blavatsky-human" aria-controls="blavatsky-human">Human Being</button>
-      <button type="button" role="tab" data-view="blavatsky-symbols" aria-controls="blavatsky-symbols">Cosmos &amp; Symbols</button>
-      <button type="button" role="tab" data-view="blavatsky-path" aria-controls="blavatsky-path">Practice</button>
+      <button type="button" role="tab" data-view="blavatsky-symbols" aria-controls="blavatsky-symbols">Cosmology</button>
       <button type="button" role="tab" data-view="blavatsky-opinions" aria-controls="blavatsky-opinions">Opinions</button>
       <button type="button" role="tab" data-view="blavatsky-after" aria-controls="blavatsky-after">Legacy</button>
     </div>
@@ -917,9 +919,6 @@
       <section class="section"><h3>Hidden powers</h3><span class="who">The third</span>
         <p>The investigation of unexplained laws of nature and the powers latent in the human being.</p></section>
     </div>
-    </section>
-
-    <section class="panel" id="blavatsky-human" role="tabpanel" hidden>
     <h2 class="part" id="blavatsky-human-what">The Human Being</h2>
     <p class="part-lede">She counted seven principles in a person, building on Hindu and Buddhist terms: four that pass at death, three that go on from life to life.</p>
     <figure class="qfig wfig wide">
@@ -968,10 +967,21 @@
     </div>
     <div class="together"><h3>Mind is the hinge</h3>
       <p>The work, in this picture, is in manas. Turned toward kama it serves the personality; turned toward buddhi it joins the lasting self. Compare Gurdjieff&rsquo;s <a href="#gurdjieff-cabby">cabby</a>, waking up on the box.</p></div>
+    <h2 class="part" id="blavatsky-path-what">The Path</h2>
+    <p class="part-lede">For Blavatsky the way was ethical before it was occult: the conquest of the lower self and a life given to others.</p>
+    <blockquote class="zq"><p>The Mind is the great Slayer of the Real. Let the Disciple slay the Slayer.</p><cite>Blavatsky, The Voice of the Silence, 1889</cite></blockquote>
+    <div class="cards">
+      <section class="section"><h3>The Voice of the Silence</h3><span class="who">1889</span>
+        <p>Short precepts she said she translated from a Tibetan “Book of the Golden Precepts”: the path of the bodhisattva, who renounces liberation to help others.</p></section>
+      <section class="section"><h3>Meditation</h3><span class="who">East to West</span>
+        <p>Theosophy was one of the first doors through which Westerners met meditation, yoga and the idea of a teacher who had gone before.</p></section>
+      <section class="section"><h3>The Masters</h3><span class="who">Morya and Koot Hoomi</span>
+        <p>Adepts said to guide humanity from hiding; their letters to A. P. Sinnett are still debated.</p></section>
+    </div>
     </section>
 
     <section class="panel" id="blavatsky-symbols" role="tabpanel" hidden>
-    <h2 class="part" id="blavatsky-symbols-what">Astrology &amp; Symbols</h2>
+    <h2 class="part" id="blavatsky-symbols-what">Fragments of one story</h2>
     <p class="part-lede">Blavatsky read the symbols of every people as fragments of one ancient picture-language.</p>
     <h2 class="part" id="blavatsky-proem">The first symbols</h2>
     <p class="part-lede">The Secret Doctrine opens with a series of archaic figures, each a stage of the universe coming into being.</p>
@@ -998,34 +1008,12 @@
       <section class="section"><h3>As above, so below</h3><span class="who">Correspondences</span>
         <p>Planets, colors, sounds and principles all answer to one another in sevens.</p></section>
     </div>
-    <h2 class="part" id="blavatsky-astrology">Theosophy and astrology</h2>
-    <p class="part-lede">Blavatsky treated the zodiac as ancient knowledge of cosmic cycles. Her followers turned it into the modern Western astrology of character and soul.</p>
-    <div class="cards">
-      <section class="section"><h3>Alan Leo</h3><span class="who">1860–1917</span>
-        <p>A Theosophist who made astrology about the character and spiritual growth of the person rather than fortune-telling; his magazine <em>Modern Astrology</em> started in 1895. “Character is destiny” was his watchword.</p></section>
-      <section class="section"><h3>Alice Bailey</h3><span class="who">1880–1949</span>
-        <p>A later Theosophist whose <em>Esoteric Astrology</em> (1951) read the signs and planets as stages of the soul’s path.</p></section>
-    </div>
-    <p class="part-lede after">Much of today’s psychological astrology descends from them. See <a href="astrology.html">Astrology</a>.</p>
-    </section>
-
-    <section class="panel" id="blavatsky-path" role="tabpanel" hidden>
-    <h2 class="part" id="blavatsky-path-what">The Path</h2>
-    <p class="part-lede">For Blavatsky the way was ethical before it was occult: the conquest of the lower self and a life given to others.</p>
-    <blockquote class="zq"><p>The Mind is the great Slayer of the Real. Let the Disciple slay the Slayer.</p><cite>Blavatsky, The Voice of the Silence, 1889</cite></blockquote>
-    <div class="cards">
-      <section class="section"><h3>The Voice of the Silence</h3><span class="who">1889</span>
-        <p>Short precepts she said she translated from a Tibetan “Book of the Golden Precepts”: the path of the bodhisattva, who renounces liberation to help others.</p></section>
-      <section class="section"><h3>Meditation</h3><span class="who">East to West</span>
-        <p>Theosophy was one of the first doors through which Westerners met meditation, yoga and the idea of a teacher who had gone before.</p></section>
-      <section class="section"><h3>The Masters</h3><span class="who">Morya and Koot Hoomi</span>
-        <p>Adepts said to guide humanity from hiding; their letters to A. P. Sinnett are still debated.</p></section>
-    </div>
     </section>
 
     <section class="panel" id="blavatsky-opinions" role="tabpanel" hidden>
       <div class="subtabs" role="tablist" aria-label="Opinions">
         <button type="button" role="tab" data-sub="blavatsky-food" aria-controls="blavatsky-food">Food</button>
+        <button type="button" role="tab" data-sub="blavatsky-astro" aria-controls="blavatsky-astro">Astrology</button>
       </div>
       <div class="subpanel" id="blavatsky-food" role="tabpanel">
     <h2 class="part" id="blavatsky-food-what">Food</h2>
@@ -1041,6 +1029,17 @@
       <section class="section"><h3>Worse than meat</h3><span class="who">Drink and drugs</span>
         <p>In the same section she ranks the dangers: alcohol does more harm than meat, and drugs more harm than alcohol.</p></section>
     </div>
+      </div>
+      <div class="subpanel" id="blavatsky-astro" role="tabpanel" hidden>
+    <h2 class="part" id="blavatsky-astrology">Theosophy and astrology</h2>
+    <p class="part-lede">Blavatsky treated the zodiac as ancient knowledge of cosmic cycles. Her followers turned it into the modern Western astrology of character and soul.</p>
+    <div class="cards">
+      <section class="section"><h3>Alan Leo</h3><span class="who">1860–1917</span>
+        <p>A Theosophist who made astrology about the character and spiritual growth of the person rather than fortune-telling; his magazine <em>Modern Astrology</em> started in 1895. “Character is destiny” was his watchword.</p></section>
+      <section class="section"><h3>Alice Bailey</h3><span class="who">1880–1949</span>
+        <p>A later Theosophist whose <em>Esoteric Astrology</em> (1951) read the signs and planets as stages of the soul’s path.</p></section>
+    </div>
+    <p class="part-lede after">Much of today’s psychological astrology descends from them. See <a href="astrology.html">Astrology</a>.</p>
       </div>
     </section>
 
@@ -1110,8 +1109,7 @@
     <div class="tabs" role="tablist" aria-label="Steiner topics">
       <button type="button" role="tab" data-view="steiner-life" aria-controls="steiner-life">Life</button>
       <button type="button" role="tab" data-view="steiner-synthesis" aria-controls="steiner-synthesis">Synthesis</button>
-      <button type="button" role="tab" data-view="steiner-cosmos" aria-controls="steiner-cosmos">Cosmos &amp; Symbols</button>
-      <button type="button" role="tab" data-view="steiner-inner" aria-controls="steiner-inner">Practice</button>
+      <button type="button" role="tab" data-view="steiner-cosmos" aria-controls="steiner-cosmos">Cosmology</button>
       <button type="button" role="tab" data-view="steiner-opinions" aria-controls="steiner-opinions">Opinions</button>
       <button type="button" role="tab" data-view="steiner-after" aria-controls="steiner-after">Legacy</button>
     </div>
@@ -1175,6 +1173,26 @@
       <section class="section"><h3>Willing</h3><span class="who">Metabolism and limbs</span>
         <p>Digestion and movement: asleep, yet always doing.</p></section>
     </div>
+    <h2 class="part" id="steiner-inner-what">Inner Work</h2>
+    <p class="part-lede">Steiner taught a path of training open to anyone, without a guru: clear thinking first, then inner exercises.</p>
+    <blockquote class="zq"><p>In every human being there slumber faculties by which they can come to know the higher worlds for themselves.</p><cite>Steiner, How to Know Higher Worlds, 1904, the opening</cite></blockquote>
+    <h2 class="part" id="steiner-six">The six exercises</h2>
+    <p class="part-lede">Basic exercises, each practiced for a month, to steady the soul.</p>
+    <div class="cards">
+      <section class="section"><h3>Control of thought</h3><span class="who">First</span>
+        <p>Hold one simple thought, a pin or a pencil, for five minutes.</p></section>
+      <section class="section"><h3>Control of will</h3><span class="who">Second</span>
+        <p>Do one small, useless act at a set time each day.</p></section>
+      <section class="section"><h3>Equanimity</h3><span class="who">Third</span>
+        <p>Feel joy and sorrow fully, without being swept away.</p></section>
+      <section class="section"><h3>Positivity</h3><span class="who">Fourth</span>
+        <p>Find the good in everything, even the ugly.</p></section>
+      <section class="section"><h3>Open-mindedness</h3><span class="who">Fifth</span>
+        <p>Meet each new thing without prejudice.</p></section>
+      <section class="section"><h3>Harmony</h3><span class="who">Sixth</span>
+        <p>Practice all five together.</p></section>
+    </div>
+    <blockquote class="zq"><p>To live in love of the deed, and let others live in understanding of their will: this is the basic maxim of free human beings.</p><cite>Steiner, The Philosophy of Freedom, 1894, chapter 9</cite></blockquote>
     </section>
 
     <section class="panel" id="steiner-cosmos" role="tabpanel" hidden>
@@ -1237,29 +1255,6 @@
     </div>
     </section>
 
-    <section class="panel" id="steiner-inner" role="tabpanel" hidden>
-    <h2 class="part" id="steiner-inner-what">Inner Work</h2>
-    <p class="part-lede">Steiner taught a path of training open to anyone, without a guru: clear thinking first, then inner exercises.</p>
-    <blockquote class="zq"><p>In every human being there slumber faculties by which they can come to know the higher worlds for themselves.</p><cite>Steiner, How to Know Higher Worlds, 1904, the opening</cite></blockquote>
-    <h2 class="part" id="steiner-six">The six exercises</h2>
-    <p class="part-lede">Basic exercises, each practiced for a month, to steady the soul.</p>
-    <div class="cards">
-      <section class="section"><h3>Control of thought</h3><span class="who">First</span>
-        <p>Hold one simple thought, a pin or a pencil, for five minutes.</p></section>
-      <section class="section"><h3>Control of will</h3><span class="who">Second</span>
-        <p>Do one small, useless act at a set time each day.</p></section>
-      <section class="section"><h3>Equanimity</h3><span class="who">Third</span>
-        <p>Feel joy and sorrow fully, without being swept away.</p></section>
-      <section class="section"><h3>Positivity</h3><span class="who">Fourth</span>
-        <p>Find the good in everything, even the ugly.</p></section>
-      <section class="section"><h3>Open-mindedness</h3><span class="who">Fifth</span>
-        <p>Meet each new thing without prejudice.</p></section>
-      <section class="section"><h3>Harmony</h3><span class="who">Sixth</span>
-        <p>Practice all five together.</p></section>
-    </div>
-    <blockquote class="zq"><p>To live in love of the deed, and let others live in understanding of their will: this is the basic maxim of free human beings.</p><cite>Steiner, The Philosophy of Freedom, 1894, chapter 9</cite></blockquote>
-    </section>
-
     <section class="panel" id="steiner-opinions" role="tabpanel" hidden>
       <div class="subtabs" role="tablist" aria-label="Opinions">
         <button type="button" role="tab" data-sub="steiner-food" aria-controls="steiner-food">Food</button>
@@ -1306,9 +1301,8 @@
     <div class="tabs" role="tablist" aria-label="Gurdjieff topics">
       <button type="button" role="tab" data-view="gurdjieff-life" aria-controls="gurdjieff-life">Life</button>
       <button type="button" role="tab" data-view="gurdjieff-way" aria-controls="gurdjieff-way">Synthesis</button>
-      <button type="button" role="tab" data-view="gurdjieff-cabby" aria-controls="gurdjieff-cabby">Human Being</button>
-      <button type="button" role="tab" data-view="gurdjieff-laws" aria-controls="gurdjieff-laws">Cosmos &amp; Symbols</button>
-      <button type="button" role="tab" data-view="gurdjieff-practice" aria-controls="gurdjieff-practice">Practice</button>
+      <button type="button" role="tab" data-view="gurdjieff-cabby" aria-controls="gurdjieff-cabby">Analogy for Man</button>
+      <button type="button" role="tab" data-view="gurdjieff-cosmology" aria-controls="gurdjieff-cosmology">Cosmology</button>
       <button type="button" role="tab" data-view="gurdjieff-opinions" aria-controls="gurdjieff-opinions">Opinions</button>
       <button type="button" role="tab" data-view="gurdjieff-after" aria-controls="gurdjieff-after">Legacy</button>
     </div>
@@ -1360,6 +1354,34 @@
         <p>Essence is what we are born with; personality is what we have acquired. The work feeds essence.</p></section>
     </div>
     <p class="part-lede after">Behind it lay a synthesis he never fully named: Eastern Christian monasticism, Sufi dances and teaching stories, Central Asian music, and his own cosmology.</p>
+    <h2 class="part" id="gurdjieff-practice-what">Practice</h2>
+    <p class="part-lede">The work: efforts to wake up within ordinary life, usually in a group with a teacher.</p>
+    <div class="cards">
+      <section class="section"><h3>Self-remembering</h3><span class="who">Divided attention</span>
+        <p>To be aware of oneself while aware of what one is doing: “I am here” in the midst of action.</p></section>
+      <section class="section"><h3>Self-observation</h3><span class="who">Without judging</span>
+        <p>Watching one’s own machine at work, its habits, postures and moods, without trying to change it at first.</p></section>
+      <section class="section"><h3>Intentional suffering</h3><span class="who">Conscious labor</span>
+        <p>Doing what the machine resists; not expressing negative emotions.</p></section>
+      <section class="section"><h3>The Movements</h3><span class="who">Sacred dances</span>
+        <p>Exact sequences of gestures, each limb in a different rhythm, that demand the whole of attention.</p></section>
+    </div>
+    <h2 class="part" id="gurdjieff-aphorisms">Aphorisms</h2>
+    <p class="part-lede">Painted in an invented script on the walls of the study house at the Prieuré.</p>
+    <blockquote class="zq"><p>Remember yourself always and everywhere.</p><cite>Gurdjieff, aphorism, Views from the Real World</cite></blockquote>
+    <blockquote class="zq"><p>By teaching others you will learn yourself.</p><cite>Gurdjieff, aphorism, Views from the Real World</cite></blockquote>
+    <blockquote class="zq"><p>Like what “it” does not like.</p><cite>Gurdjieff, aphorism, Views from the Real World</cite></blockquote>
+    <blockquote class="zq"><p>The highest that a man can attain is to be able to do.</p><cite>Gurdjieff, aphorism, Views from the Real World</cite></blockquote>
+    <h2 class="part" id="gurdjieff-enneagram">The Enneagram</h2>
+    <svg class="symbol" viewBox="0 0 400 400" role="img" aria-label="The Enneagram: a circle, a triangle within it, and a six-pointed figure drawn through it">
+      <circle class="ring" cx="200" cy="200" r="170"/>
+      <polygon points="200.00,30.00 347.22,285.00 52.78,285.00"/>
+      <polygon points="309.27,69.77 258.14,359.75 367.42,170.48 90.73,69.77 141.86,359.75 32.58,170.48"/>
+    </svg>
+    <p class="part-lede">The two laws joined in one figure: a circle, the triangle of the three forces, and the six-sided figure of the octave.</p>
+    <blockquote class="zq"><p>All knowledge can be put into the enneagram, and with its help it can be understood.</p><cite>Gurdjieff, in Ouspensky, In Search of the Miraculous</cite></blockquote>
+    <blockquote class="zq"><p>A man alone in the desert could trace the enneagram in the sand, and read in it the eternal laws of the universe.</p><cite>Gurdjieff, in Ouspensky, In Search of the Miraculous</cite></blockquote>
+    <p class="part-lede">For the symbol, its laws and its octave in full, see <a href="symbolism.html#enneagram-symbol">the Enneagram</a> on Symbolism. The nine personality types were added later, by Oscar Ichazo and Claudio Naranjo, not by Gurdjieff.</p>
     </section>
 
     <section class="panel" id="gurdjieff-cabby" role="tabpanel" hidden>
@@ -1432,15 +1454,7 @@
       </section>
     </section>
 
-    <section class="panel" id="gurdjieff-laws" role="tabpanel" hidden>
-    <h2 class="part" id="gurdjieff-laws-what">Laws &amp; the Enneagram</h2>
-    <p class="part-lede">Two laws, he taught, govern everything that happens.</p>
-    <div class="cards">
-      <section class="section"><h3>The Law of Three</h3><span class="who">Three forces</span>
-        <p>Every event needs an active force, a passive force and a neutralizing one; we usually see only two.</p></section>
-      <section class="section"><h3>The Law of Seven</h3><span class="who">The octave</span>
-        <p>Every process unfolds like a musical scale, with two places where it slows and needs a shock from outside to go on.</p></section>
-    </div>
+    <section class="panel" id="gurdjieff-cosmology" role="tabpanel" hidden>
     <h2 class="part" id="gurdjieff-ray">The Ray of Creation</h2>
     <p class="part-lede">The Law of Seven written across the cosmos: an octave descending from the Absolute to the Moon.</p>
     <figure class="qfig wfig wide">
@@ -1472,52 +1486,12 @@
         <path class="ar" marker-end="url(#gr-a)" d="M600,30 L600,464"/><text class="sb it st" x="612" y="250">the octave descends;</text><text class="sb it st" x="612" y="266">each step more mechanical</text>
       </svg>
     </figure>
-    <h2 class="part" id="gurdjieff-enneagram">The Enneagram</h2>
-    <p class="part-lede">The two laws joined in one figure: a circle, the triangle of the three forces, and the six-sided figure of the octave.</p>
-    <blockquote class="zq"><p>All knowledge can be put into the enneagram, and with its help it can be understood.</p><cite>Gurdjieff, in Ouspensky, In Search of the Miraculous</cite></blockquote>
-    <blockquote class="zq"><p>A man alone in the desert could trace the enneagram in the sand, and read in it the eternal laws of the universe.</p><cite>Gurdjieff, in Ouspensky, In Search of the Miraculous</cite></blockquote>
-    <p class="part-lede after">For the symbol, its laws and its octave in full, see <a href="symbolism.html#enneagram-symbol">the Enneagram</a> on Symbolism. The nine personality types were added later, by Oscar Ichazo and Claudio Naranjo, not by Gurdjieff.</p>
-
-    <div id="gurdjieff-astro">
-    <h2 class="part" id="gurdjieff-astro-what">Astrology</h2>
-    <p class="part-lede">Gurdjieff took planetary influence seriously, but not the way horoscopes do. For him the planets act on the whole mass of mechanical humanity, which is why people can be moved by them at all.</p>
-    <blockquote class="zq"><p>Two or three planets come too close to each other; a tension results, and people start killing one another for years, and think it is their own idea.</p><cite>Gurdjieff on war, in Ouspensky, In Search of the Miraculous</cite></blockquote>
-    <div class="cards">
-      <section class="section"><h3>Influence</h3><span class="who">On the asleep</span>
-        <p>The more mechanical a person is, the more they live under planetary influence. Waking up means coming under fewer laws.</p></section>
-      <section class="section"><h3>Food for the Moon</h3><span class="who">A strange cosmology</span>
-        <p>Everything living on the earth, he said, is food for the Moon: at death, its energy feeds the Moon’s growth.</p></section>
-      <section class="section"><h3>Organic life</h3><span class="who">A transmitter</span>
-        <p>Life on earth is a thin sensitive film that receives planetary influences and passes them on: the shock between all planets and the Earth.</p></section>
-    </div>
-    <p class="part-lede after">So his astrology is cosmic rather than personal. It says that we are moved, not what will happen to us; the work is to be moved less.</p>
-    </div>
-    </section>
-
-    <section class="panel" id="gurdjieff-practice" role="tabpanel" hidden>
-    <h2 class="part" id="gurdjieff-practice-what">Practice</h2>
-    <p class="part-lede">The work: efforts to wake up within ordinary life, usually in a group with a teacher.</p>
-    <div class="cards">
-      <section class="section"><h3>Self-remembering</h3><span class="who">Divided attention</span>
-        <p>To be aware of oneself while aware of what one is doing: “I am here” in the midst of action.</p></section>
-      <section class="section"><h3>Self-observation</h3><span class="who">Without judging</span>
-        <p>Watching one’s own machine at work, its habits, postures and moods, without trying to change it at first.</p></section>
-      <section class="section"><h3>Intentional suffering</h3><span class="who">Conscious labor</span>
-        <p>Doing what the machine resists; not expressing negative emotions.</p></section>
-      <section class="section"><h3>The Movements</h3><span class="who">Sacred dances</span>
-        <p>Exact sequences of gestures, each limb in a different rhythm, that demand the whole of attention.</p></section>
-    </div>
-    <h2 class="part" id="gurdjieff-aphorisms">Aphorisms</h2>
-    <p class="part-lede">Painted in an invented script on the walls of the study house at the Prieuré.</p>
-    <blockquote class="zq"><p>Remember yourself always and everywhere.</p><cite>Gurdjieff, aphorism, Views from the Real World</cite></blockquote>
-    <blockquote class="zq"><p>By teaching others you will learn yourself.</p><cite>Gurdjieff, aphorism, Views from the Real World</cite></blockquote>
-    <blockquote class="zq"><p>Like what “it” does not like.</p><cite>Gurdjieff, aphorism, Views from the Real World</cite></blockquote>
-    <blockquote class="zq"><p>The highest that a man can attain is to be able to do.</p><cite>Gurdjieff, aphorism, Views from the Real World</cite></blockquote>
     </section>
 
     <section class="panel" id="gurdjieff-opinions" role="tabpanel" hidden>
       <div class="subtabs" role="tablist" aria-label="Opinions">
         <button type="button" role="tab" data-sub="gurdjieff-food" aria-controls="gurdjieff-food">Food</button>
+        <button type="button" role="tab" data-sub="gurdjieff-astro" aria-controls="gurdjieff-astro">Astrology</button>
       </div>
       <div class="subpanel" id="gurdjieff-food" role="tabpanel">
     <h2 class="part" id="gurdjieff-foods">Three foods</h2>
@@ -1551,6 +1525,20 @@
         <p>Later teachers, Osho among them, said he made vegetarian pupils eat meat and meat-eaters go without, to break the attachment either way. These stories are secondhand.</p></section>
     </div>
       </div>
+      <div class="subpanel" id="gurdjieff-astro" role="tabpanel" hidden>
+    <h2 class="part" id="gurdjieff-astro-what">Astrology</h2>
+    <p class="part-lede">Gurdjieff took planetary influence seriously, but not the way horoscopes do. For him the planets act on the whole mass of mechanical humanity, which is why people can be moved by them at all.</p>
+    <blockquote class="zq"><p>Two or three planets come too close to each other; a tension results, and people start killing one another for years, and think it is their own idea.</p><cite>Gurdjieff on war, in Ouspensky, In Search of the Miraculous</cite></blockquote>
+    <div class="cards">
+      <section class="section"><h3>Influence</h3><span class="who">On the asleep</span>
+        <p>The more mechanical a person is, the more they live under planetary influence. Waking up means coming under fewer laws.</p></section>
+      <section class="section"><h3>Food for the Moon</h3><span class="who">A strange cosmology</span>
+        <p>Everything living on the earth, he said, is food for the Moon: at death, its energy feeds the Moon’s growth.</p></section>
+      <section class="section"><h3>Organic life</h3><span class="who">A transmitter</span>
+        <p>Life on earth is a thin sensitive film that receives planetary influences and passes them on: the shock between all planets and the Earth.</p></section>
+    </div>
+    <p class="part-lede after">So his astrology is cosmic rather than personal. It says that we are moved, not what will happen to us; the work is to be moved less.</p>
+      </div>
     </section>
 
     <section class="panel" id="gurdjieff-after" role="tabpanel" hidden>
@@ -1580,7 +1568,6 @@
     <div class="tabs" role="tablist" aria-label="Krishnamurti topics">
       <button type="button" role="tab" data-view="krishnamurti-life" aria-controls="krishnamurti-life">Life</button>
       <button type="button" role="tab" data-view="krishnamurti-feet" aria-controls="krishnamurti-feet">Synthesis</button>
-      <button type="button" role="tab" data-view="krishnamurti-views" aria-controls="krishnamurti-views">Cosmos &amp; Symbols</button>
       <button type="button" role="tab" data-view="krishnamurti-meditation" aria-controls="krishnamurti-meditation">Practice</button>
       <button type="button" role="tab" data-view="krishnamurti-opinions" aria-controls="krishnamurti-opinions">Opinions</button>
       <button type="button" role="tab" data-view="krishnamurti-after" aria-controls="krishnamurti-after">Legacy</button>
@@ -1727,21 +1714,6 @@
         </section>
     </section>
 
-    <section class="panel" id="krishnamurti-views" role="tabpanel" hidden>
-    <h2 class="part" id="krishnamurti-views-what">Astrology &amp; Symbols</h2>
-    <p class="part-lede">His view of the systems on this site follows from his one refusal: anything that tells you who you are from outside keeps you from seeing for yourself.</p>
-    <div class="cards">
-      <section class="section"><h3>Astrology</h3><span class="who">An outside authority</span>
-        <p>Astrology falls under the same refusal as every other system of prediction and guidance, which he left behind with Theosophy, a movement steeped in it.</p></section>
-      <section class="section"><h3>Symbols</h3><span class="who">The word is not the thing</span>
-        <p>A symbol, an image or an ideal stands between us and what is. Worship of the symbol replaces seeing.</p></section>
-      <section class="section"><h3>Systems</h3><span class="who">Maps of the self</span>
-        <p>Any map of the psyche becomes one more thing to conform to. Watch yourself directly instead.</p></section>
-    </div>
-    <blockquote class="zq"><p>The word is not the thing; the description is not the described.</p><cite>A phrase that runs through his talks</cite></blockquote>
-    <p class="part-lede after">He read no theology and no psychology, he said, and asked his listeners not to accept anything he said either.</p>
-    </section>
-
     <section class="panel" id="krishnamurti-meditation" role="tabpanel" hidden>
     <h2 class="part" id="krishnamurti-meditation-what">Meditation</h2>
     <p class="part-lede">He rejected every method of meditation, because a method is practice toward a goal, and so more time, effort and conditioning. What he meant by meditation was attention without a center.</p>
@@ -1762,6 +1734,9 @@
       <div class="subtabs" role="tablist" aria-label="Opinions">
         <button type="button" role="tab" data-sub="krishnamurti-food" aria-controls="krishnamurti-food">Food</button>
         <button type="button" role="tab" data-sub="krishnamurti-world" aria-controls="krishnamurti-world">I Am the World</button>
+        <button type="button" role="tab" data-sub="krishnamurti-astro" aria-controls="krishnamurti-astro">Astrology</button>
+        <button type="button" role="tab" data-sub="krishnamurti-symbols" aria-controls="krishnamurti-symbols">Symbols</button>
+        <button type="button" role="tab" data-sub="krishnamurti-systems" aria-controls="krishnamurti-systems">Systems</button>
       </div>
       <div class="subpanel" id="krishnamurti-food" role="tabpanel">
     <h2 class="part" id="krishnamurti-food-what">Food</h2>
@@ -1813,6 +1788,21 @@
     <div class="together"><h3>Beside the other traditions</h3>
       <p>It echoes the Upanishads&rsquo; &ldquo;Thou art That&rdquo;, the Buddha&rsquo;s dependent arising and Thich Nhat Hanh&rsquo;s interbeing, but he would not accept the comparison: for him it was not a doctrine to believe, but something to see for yourself, now.</p></div>
       </div>
+      <div class="subpanel" id="krishnamurti-astro" role="tabpanel" hidden>
+    <h2 class="part" id="krishnamurti-astro-what">Astrology</h2>
+    <p class="part-lede">His view of the systems on this site follows from his one refusal: anything that tells you who you are from outside keeps you from seeing for yourself.</p>
+    <p class="part-lede">An outside authority, astrology falls under the same refusal as every other system of prediction and guidance, which he left behind with Theosophy, a movement steeped in it.</p>
+      </div>
+      <div class="subpanel" id="krishnamurti-symbols" role="tabpanel" hidden>
+    <h2 class="part" id="krishnamurti-symbols-what">Symbols</h2>
+    <p class="part-lede">A symbol, an image or an ideal stands between us and what is. Worship of the symbol replaces seeing.</p>
+    <blockquote class="zq"><p>The word is not the thing; the description is not the described.</p><cite>A phrase that runs through his talks</cite></blockquote>
+      </div>
+      <div class="subpanel" id="krishnamurti-systems" role="tabpanel" hidden>
+    <h2 class="part" id="krishnamurti-systems-what">Systems</h2>
+    <p class="part-lede">Maps of the self: any map of the psyche becomes one more thing to conform to. Watch yourself directly instead.</p>
+    <p class="part-lede after">He read no theology and no psychology, he said, and asked his listeners not to accept anything he said either.</p>
+      </div>
     </section>
 
     <section class="panel" id="krishnamurti-after" role="tabpanel" hidden>
@@ -1839,9 +1829,7 @@
     <div class="tabs" role="tablist" aria-label="Castaneda topics">
       <button type="button" role="tab" data-view="castaneda-life" aria-controls="castaneda-life">Life</button>
       <button type="button" role="tab" data-view="castaneda-synthesis" aria-controls="castaneda-synthesis">Synthesis</button>
-      <button type="button" role="tab" data-view="castaneda-human" aria-controls="castaneda-human">Human Being</button>
-      <button type="button" role="tab" data-view="castaneda-cosmos" aria-controls="castaneda-cosmos">Cosmos &amp; Symbols</button>
-      <button type="button" role="tab" data-view="castaneda-practice" aria-controls="castaneda-practice">Practice</button>
+      <button type="button" role="tab" data-view="castaneda-cosmos" aria-controls="castaneda-cosmos">Cosmology</button>
       <button type="button" role="tab" data-view="castaneda-opinions" aria-controls="castaneda-opinions">Opinions</button>
       <button type="button" role="tab" data-view="castaneda-after" aria-controls="castaneda-after">Legacy</button>
     </div>
@@ -1883,9 +1871,23 @@
         <p>Many readers take the books the way Gurdjieff&rsquo;s pupils took his tales: true or not, they teach. Castaneda himself never answered his critics.</p></section>
     </div>
     <blockquote class="zq"><p>A warrior doesn&rsquo;t need personal history. One day, he finds it is no longer necessary for him, and he drops it.</p><cite>Castaneda, Journey to Ixtlan, 1972</cite></blockquote>
-    </section>
-
-    <section class="panel" id="castaneda-human" role="tabpanel" hidden>
+    <h2 class="part" id="castaneda-practice-what">The warrior&rsquo;s way</h2>
+    <p class="part-lede">The ordinary person takes everything as a blessing or a curse; the warrior, don Juan said, takes everything as a challenge.</p>
+    <blockquote class="zq"><p>A warrior chooses a path with heart, any path with heart, and follows it; and then he rejoices and laughs.</p><cite>Castaneda, A Separate Reality, 1971</cite></blockquote>
+    <div class="cards">
+      <section class="section"><h3>A path with heart</h3><span class="who">The one question</span>
+        <p>All paths lead nowhere; the only question is whether this one has a heart. If it does, it makes you strong; if not, it makes you curse your life.</p></section>
+      <section class="section"><h3>Death as an adviser</h3><span class="who">Over the left shoulder</span>
+        <p>Death walks always an arm&rsquo;s length behind. Asked for its advice, it cuts pettiness short. &ldquo;Death is the only wise adviser that a warrior has.&rdquo;</p></section>
+      <section class="section"><h3>Erasing personal history</h3><span class="who">Fog</span>
+        <p>Dropping the story others hold you to, so that you are free of their expectations, and of your own.</p></section>
+      <section class="section"><h3>Stopping the world</h3><span class="who">Not-doing</span>
+        <p>Ending the internal dialogue that keeps the description of the world in place. &ldquo;Stopping the internal dialogue is the only way to accomplish it.&rdquo;</p></section>
+      <section class="section"><h3>Dreaming</h3><span class="who">Journey to Ixtlan</span>
+        <p>Find your hands in a dream, and hold the dream steady by looking at them: the first step in waking within sleep.</p></section>
+      <section class="section"><h3>Recapitulation</h3><span class="who">The later books</span>
+        <p>Recalling one&rsquo;s whole life, person by person, with a sweeping breath, to take back energy left in old events. In the 1990s, Tensegrity&rsquo;s magical passes added movement.</p></section>
+    </div>
     <h2 class="part" id="castaneda-human-what">The luminous being</h2>
     <p class="part-lede">Seen as a seer sees, don Juan said, a person is not a body but a luminous egg of fibers of light, and what we call the world is one way of perceiving among many.</p>
     <div class="cards">
@@ -1921,34 +1923,13 @@
       <section class="section"><h3>Allies and Mescalito</h3><span class="who">The first books</span>
         <p>Powers met through plants: Mescalito, the teacher in peyote, and the &ldquo;allies&rdquo; in datura and mushrooms. Later don Juan said the plants were only to shake a stubborn apprentice loose.</p></section>
     </div>
-    <h2 class="part" id="castaneda-symbols">Symbols</h2>
-    <p class="part-lede">He had no use for astrology or tarot. The only symbols that mattered were omens: a crow, a gust of wind, an act of the spirit to be read in the moment.</p>
-    </section>
-
-    <section class="panel" id="castaneda-practice" role="tabpanel" hidden>
-    <h2 class="part" id="castaneda-practice-what">The warrior&rsquo;s way</h2>
-    <p class="part-lede">The ordinary person takes everything as a blessing or a curse; the warrior, don Juan said, takes everything as a challenge.</p>
-    <blockquote class="zq"><p>A warrior chooses a path with heart, any path with heart, and follows it; and then he rejoices and laughs.</p><cite>Castaneda, A Separate Reality, 1971</cite></blockquote>
-    <div class="cards">
-      <section class="section"><h3>A path with heart</h3><span class="who">The one question</span>
-        <p>All paths lead nowhere; the only question is whether this one has a heart. If it does, it makes you strong; if not, it makes you curse your life.</p></section>
-      <section class="section"><h3>Death as an adviser</h3><span class="who">Over the left shoulder</span>
-        <p>Death walks always an arm&rsquo;s length behind. Asked for its advice, it cuts pettiness short. &ldquo;Death is the only wise adviser that a warrior has.&rdquo;</p></section>
-      <section class="section"><h3>Erasing personal history</h3><span class="who">Fog</span>
-        <p>Dropping the story others hold you to, so that you are free of their expectations, and of your own.</p></section>
-      <section class="section"><h3>Stopping the world</h3><span class="who">Not-doing</span>
-        <p>Ending the internal dialogue that keeps the description of the world in place. &ldquo;Stopping the internal dialogue is the only way to accomplish it.&rdquo;</p></section>
-      <section class="section"><h3>Dreaming</h3><span class="who">Journey to Ixtlan</span>
-        <p>Find your hands in a dream, and hold the dream steady by looking at them: the first step in waking within sleep.</p></section>
-      <section class="section"><h3>Recapitulation</h3><span class="who">The later books</span>
-        <p>Recalling one&rsquo;s whole life, person by person, with a sweeping breath, to take back energy left in old events. In the 1990s, Tensegrity&rsquo;s magical passes added movement.</p></section>
-    </div>
     </section>
 
     <section class="panel" id="castaneda-opinions" role="tabpanel" hidden>
       <div class="subtabs" role="tablist" aria-label="Opinions">
         <button type="button" role="tab" data-sub="castaneda-tyrants" aria-controls="castaneda-tyrants">Petty Tyrants</button>
         <button type="button" role="tab" data-sub="castaneda-folly" aria-controls="castaneda-folly">Controlled Folly</button>
+        <button type="button" role="tab" data-sub="castaneda-astro" aria-controls="castaneda-astro">Astrology</button>
       </div>
       <div class="subpanel" id="castaneda-tyrants" role="tabpanel">
     <h2 class="part" id="castaneda-tyrants-what">Petty tyrants</h2>
@@ -1989,6 +1970,10 @@
     </div>
     <div class="together"><h3>Beside the other traditions</h3>
       <p>It is close to the Gita&rsquo;s action without attachment to its fruits, to the Daoist sage who acts without forcing, and to Krishnamurti&rsquo;s refusal to make any act a means to an end. Its own flavour is the laughter: the warrior knows the play is a play, and plays it well.</p></div>
+      </div>
+      <div class="subpanel" id="castaneda-astro" role="tabpanel" hidden>
+    <h2 class="part" id="castaneda-symbols">Symbols</h2>
+    <p class="part-lede">He had no use for astrology or tarot. The only symbols that mattered were omens: a crow, a gust of wind, an act of the spirit to be read in the moment.</p>
       </div>
     </section>
 

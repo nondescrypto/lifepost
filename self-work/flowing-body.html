@@ -19,7 +19,7 @@
 <link rel="stylesheet" href="../infra/subpage.css?v=6">
 <link rel="stylesheet" href="body/body.css?v=3">
 <link rel="stylesheet" href="body/fw.css?v=10">
-<script src="../infra/nav.js?v=94" defer></script>
+<script src="../infra/nav.js?v=96" defer></script>
 <style>
   .hufig .nm{font-size:16px}.hufig .nm.big{font-size:19px}.hufig .sb{font-size:12.5px;opacity:.8}.hufig .nm.dk,.hufig .sb.dk{fill:var(--black,#0a0a0b);opacity:1}
   .hufig .blk{stroke:var(--accent);stroke-width:1.4}.hufig .h1{fill:#1a1813}.hufig .h2{fill:#2a2418}.hufig .h3{fill:#4a3c24}.hufig .h4{fill:#7a6232}
@@ -1132,7 +1132,7 @@
             <tr><td>Pulse</td><td><button type="button" data-d="v">Thready, feeble; moves like a snake</button></td><td><button type="button" data-d="p">Moderate; jumps like a frog</button></td><td><button type="button" data-d="k">Broad, slow; moves like a swan</button></td></tr>
           </tbody></table></div>
         <p class="pk-tally" aria-live="polite"><span>Vata <b id="pk-v">0</b></span><span>Pitta <b id="pk-p">0</b></span><span>Kapha <b id="pk-k">0</b></span><button type="button" id="pk-clear">Clear</button></p>
-        <p class="pk-use"><a id="pk-use" href="charting-pathways.html?view=ayurveda#chart" aria-disabled="true">Use in Maps of self</a></p>
+        <p class="pk-use"><a id="pk-use" href="maps-of-self.html?view=ayurveda#chart" aria-disabled="true">Use in Maps of Self</a></p>
         <p class="pk-note">Where how you are now differs from how you have always been, the dosha behind the change may be out of balance.</p>
         <script>
         /* the constitution: one choice a line, counted, and kept on this device */
@@ -1143,8 +1143,8 @@
             const n = {v: 0, p: 0, k: 0};
             rows.forEach((r, i) => r.querySelectorAll('button').forEach(b => { const on = pick[i] === b.dataset.d; b.setAttribute('aria-pressed', on); if (on) n[b.dataset.d]++; }));
             for (const d in n) document.getElementById('pk-' + d).textContent = n[d];
-            const use = document.getElementById('pk-use'), any = n.v + n.p + n.k > 0;     // carry the counts to Charting Pathways
-            use.href = 'charting-pathways.html?' + (any ? 'aq=' + [n.v, n.p, n.k].join('-') + '&' : '') + 'view=ayurveda#chart';
+            const use = document.getElementById('pk-use'), any = n.v + n.p + n.k > 0;     // carry the counts to Maps of Self
+            use.href = 'maps-of-self.html?' + (any ? 'aq=' + [n.v, n.p, n.k].join('-') + '&' : '') + 'view=ayurveda#chart';
             use.setAttribute('aria-disabled', !any);
             try { localStorage.setItem(KEY, JSON.stringify(pick)); } catch (e) {}
           }

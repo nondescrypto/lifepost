@@ -305,4 +305,4 @@ See [the I Ching](../symbolism/i-ching.md) on Symbolism.
 
 He drew up horoscopes of patients and, for the synchronicity essay, compared the charts of hundreds of married couples. The results matched what the researchers hoped for, and he read that as synchronicity rather than proof that the planets cause anything.
 
-See [Astrology](../astrology/README.md), and your own chart in [Charting Pathways](../charting-pathways.md).
+See [Astrology](../astrology/README.md), and your own chart in [Maps of Self](../maps-of-self.md).

@@ -5,7 +5,7 @@ description: >-
 
 # Astrology
 
-[← Charting Pathways](../charting-pathways.md)
+[← Maps of Self](../maps-of-self.md)
 
 {% content-ref url="tropical.md" %}
 [Tropical](tropical.md)
