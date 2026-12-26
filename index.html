@@ -490,7 +490,9 @@
 
   .chapter{position:absolute;inset:0;z-index:2;opacity:0;visibility:hidden;pointer-events:none;
     transition:opacity .7s ease,visibility .7s,transform .7s ease;transform:translateY(14px)}
-  .chapter.on{opacity:1;visibility:visible;pointer-events:auto;transform:none}
+  .chapter.on{opacity:1;visibility:visible;pointer-events:none;transform:none}
+  /* only a chapter's links take clicks, not its whole screen-sized layer */
+  .chapter.on .ch-link{pointer-events:auto}
   /* once the journey has settled the script moves the words with the scene */
   .settled .chapter{transition:none}
   .instant #plants *,.instant #g-line,.instant .g-earth{transition:none !important}
@@ -521,17 +523,27 @@
   /* centre the Net Work row on the globe rather than on the screen */
   .ch-world{top:calc(var(--globe-y,50vh) - 50vh);bottom:auto;height:100%}
   .ch-world .ch-link{color:#8193d0}
-  @media(max-width:760px){
-    .hero-inner{padding-top:calc(var(--u) * 298)}
+  @media(max-width:1024px){
+    /* the sun ends at 300 and the gold ring at 740 art units: centre the
+       title's .98-line-height box on 520, the midpoint between them */
+    .hero-inner{padding-top:calc(var(--u) * 520 - clamp(3rem,9vw,7rem) * .49)}
     .hero p.lede{display:none}
     .ch-self,.ch-world{display:flex;flex-direction:column;justify-content:space-between;align-items:center;
       text-align:center;padding:11vh 24px 9vh}
     .ch-self .ch-title,.ch-world .ch-title{text-align:center;font-size:clamp(2.6rem,13vw,4rem)}
-    /* phones: the words start a clear gap below the globe */
+    /* compact screens: the words start a clear gap below the globe */
     .ch-world{top:0;justify-content:flex-start;gap:14px;padding-top:calc(var(--globe-bottom,60vh) + 36px)}
     .ch-world .ch-title{order:-1}
     .ch-world .ch-body,.ch-self .ch-body{text-align:center;justify-self:auto}
     .ch-body p,.ch-world .ch-body p{margin:0 auto 14px}
+  }
+  /* tablets use the compact scene too, but have room for a tighter Net panel */
+  @media (min-width:761px) and (max-width:1024px){
+    .ch-world{padding-top:calc(var(--globe-bottom,60vh) + 24px);padding-bottom:5vh}
+  }
+  @media (min-width:761px) and (max-width:1024px) and (max-height:800px){
+    .ch-world{gap:10px;padding-top:calc(var(--globe-bottom,60vh) + 16px);padding-bottom:3vh}
+    .ch-world .ch-title{font-size:clamp(2.2rem,7vh,3.4rem)}
   }
 
   /* The ground: seeds that landed on the line grow, in stages set by the
@@ -1187,31 +1199,36 @@
 
   <!-- doorways on the rings: self (gold), home (green), world (indigo) -->
   <nav class="orbs" aria-label="Doorways">
-    <a class="orb orb-gold" href="self-work/maps-of-self.html" style="--x:0.00;--y:740.00"><span>Maps of Self</span></a>
+    <a class="orb orb-gold" href="self-work/maps-of-self.html" style="--x:-324.39;--y:665.11"><span>Maps of Self</span></a>
+    <a class="orb orb-gold" href="self-work/world-views.html" style="--x:324.39;--y:665.11"><span>World Views</span></a>
     <a class="orb orb-sage" href="ground-work/home-design.html" style="--x:-516.22;--y:737.24"><span>Home Design</span></a>
     <a class="orb orb-sage" href="ground-work/blueprints.html" style="--x:516.22;--y:737.24"><span>Blueprints</span></a>
     <a class="orb orb-indigo" href="net-work/visualizing-connections.html" style="--x:-473.44;--y:970.70"><span>Collab Layers</span></a>
     <a class="orb orb-indigo" href="net-work/sharing-tech.html" style="--x:473.44;--y:970.70"><span>Sharing Tech</span></a>
   </nav>
   <script>
-  /* place the doorways from the drawing's real size on screen, so each sits exactly on its ring
-     (the CSS guess uses the window width, which counts the scrollbar) */
+  /* place the doorways and hero copy from the drawing's real size on screen, so each sits exactly
+     on its ring (the CSS guess uses the window width, which counts the scrollbar) */
   (function () {
     var hero = document.currentScript.parentNode, orbs = hero.querySelector('.orbs'), art = hero.querySelector('.hero-art');
-    /* each doorway's place as set in the page: a radius and an angle on its ring. On phones the outer ones
-       slide along their rings toward the middle, so their names stay on the screen */
-    var narrow = matchMedia('(max-width:760px)');
+    /* each doorway's place as set in the page: a radius and an angle on its ring. On compact screens
+       the outer ones slide along their rings toward the middle, so their names stay on the screen */
+    var narrow = matchMedia('(max-width:1024px)');
     var spots = [].slice.call(orbs.querySelectorAll('.orb')).map(function (o) {
       var x = parseFloat(o.style.getPropertyValue('--x')), y = parseFloat(o.style.getPropertyValue('--y'));
       return {o: o, r: Math.hypot(x, y), a0: Math.atan2(x, y)};
     });
     function settle(p) {
       p.a = p.a0 * (narrow.matches ? .72 : 1); p.x = p.r * Math.sin(p.a); p.y = p.r * Math.cos(p.a);
+      /* publish the settled place even during the entrance: the doorway gusts
+         are built from these targets, never from a mid-orbit position */
+      p.o.setAttribute('data-x', p.x.toFixed(2)); p.o.setAttribute('data-y', p.y.toFixed(2));
       if (!p.moving) { p.o.style.setProperty('--x', p.x.toFixed(2)); p.o.style.setProperty('--y', p.y.toFixed(2)); }
     }
     function place() {
       spots.forEach(settle);
       var a = art.getBoundingClientRect(), h = hero.getBoundingClientRect(), u = Math.min(a.width / 1200, a.height / 1280);
+      hero.style.setProperty('--u', u + 'px');
       orbs.style.setProperty('--u', u + 'px');
       orbs.style.setProperty('--cx', (a.left - h.left + a.width / 2) + 'px');
       orbs.style.setProperty('--cy', (a.top - h.top) + 'px');
@@ -1345,9 +1362,15 @@
 </footer>
 
 <script>
-  /* Doorway gusts: size the fork from the orb's rendered radius. The static
-     paths above are a safe fallback; here the split is three times closer,
-     and the unchanged spiral shapes sit just inside the blue ring. */
+  /* Doorway gusts are built after the doorway placement above, from the
+     settled art-space targets it publishes as data-x/data-y. Size the fork
+     from the orb's rendered radius, then rotate the whole gust, wisps too,
+     about the rings' common centre onto the orb's current angle. It therefore
+     always leaves home on the orb's radial line and breaks over that orb.
+     On compact screens the other gusts move onto an even grid through the two
+     doorway gusts, so none overlap and no old position is left empty.
+     The static paths above are a safe fallback; here the split is three times
+     closer, and the unchanged spiral shapes sit just inside the blue ring. */
   (function(){
     var art=document.querySelector('.hero-art'), orbs=document.querySelectorAll('.orb-indigo');
     var gusts=document.querySelectorAll('.gust[data-orb]');
@@ -1356,6 +1379,12 @@
     var xy=function(p){return f(p[0])+','+f(p[1])};
     var numbers=function(s){return (s.match(/-?\d+(?:\.\d+)?/g)||[]).map(Number)};
     var point=function(s){var n=numbers(s);return [n[n.length-2],n[n.length-1]]};
+    var compact=matchMedia('(max-width:1024px)');
+    var spaced=[];
+    Array.prototype.forEach.call(document.querySelectorAll('.ray-home .gust:not([data-orb])'),function(g){
+      var start=numbers(g.querySelector('.g-main').getAttribute('d')).slice(0,2);
+      spaced.push({g:g,angle:Math.atan2(start[0]-600,start[1])});
+    });
     var placeSpiral=function(d,from,to,angle,flip){
       var c=Math.cos(angle), s=Math.sin(angle);
       return d.replace(/(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)/g,function(m,x,y){
@@ -1372,7 +1401,8 @@
       var center=index?[1073.44,970.70]:[126.56,970.70];
       var dx=center[0]-600, dy=center[1], length=Math.hypot(dx,dy);
       var model={g:g,orb:orbs[index],impact:impact,center:center,u:[dx/length,dy/length],
-        t:[-dy/length,dx/length],base:impact.getAttribute('d'),split:point(impact.getAttribute('d')),branches:[]};
+        t:[-dy/length,dx/length],base:impact.getAttribute('d'),split:point(impact.getAttribute('d')),branches:[],
+        angle:Math.atan2(dx,dy)};
       model.oldRadius=Math.hypot(model.split[0]-center[0],model.split[1]-center[1]);
       Array.prototype.forEach.call(branches,function(p,i){
         var commands=p.getAttribute('d').match(/[MCA][^MCA]*/g);
@@ -1386,10 +1416,47 @@
       model.spiralAngle=Math.atan2(first[1]-source.join[1],first[0]-source.join[0]);
       models.push(model);
     });
+    function aim(m){
+      var x=parseFloat(m.orb.getAttribute('data-x')), y=parseFloat(m.orb.getAttribute('data-y'));
+      if(!isFinite(x)||!isFinite(y)){                 // fallback if placement has not published a target
+        x=parseFloat(m.orb.style.getPropertyValue('--x')); y=parseFloat(m.orb.style.getPropertyValue('--y'));
+      }
+      if(!isFinite(x)||!isFinite(y)) return;
+      /* SVG rotate(t) maps an angle a about the downward vertical to a-t. */
+      var degrees=(m.angle-Math.atan2(x,y))*180/Math.PI;
+      if(Math.abs(degrees)<.005) m.g.removeAttribute('transform');
+      else m.g.setAttribute('transform','rotate('+degrees.toFixed(3)+' 600 0)');
+    }
+    function spaceGusts(){
+      if(!compact.matches){                             // the desktop drawing is already evenly spaced
+        spaced.forEach(function(m){m.g.removeAttribute('transform')});
+        return;
+      }
+      var right=models.filter(function(m){return m.g.getAttribute('data-orb')==='1'})[0];
+      var x=right&&parseFloat(right.orb.getAttribute('data-x')), y=right&&parseFloat(right.orb.getAttribute('data-y'));
+      if(!isFinite(x)||!isFinite(y)) return;
+      var a=Math.atan2(x,y), raw=2*a/(7.55*Math.PI/180);
+      /* Keep one even grid through the moved orbs. Five gaps between them are
+         almost exactly the original 7.5 degrees; nine gaps on each outer side
+         fill the rings to the same places, with no doubled or missing gust. */
+      var inner=Math.max(1,Math.round(raw));
+      if(inner%2===0) inner+=raw>inner?1:-1;
+      var outer=(models.length+spaced.length-1-inner)/2;
+      if(outer<1||outer%1) return;
+      var step=2*a/inner, n=0;
+      for(var slot=0;slot<models.length+spaced.length;slot++){
+        if(slot===outer||slot===outer+inner) continue;  // the two doorway gusts occupy these slots
+        var target=a+outer*step-slot*step, m=spaced[n++];
+        var degrees=(m.angle-target)*180/Math.PI;
+        if(Math.abs(degrees)<.005) m.g.removeAttribute('transform');
+        else m.g.setAttribute('transform','rotate('+degrees.toFixed(3)+' 600 0)');
+      }
+    }
     function place(){
       var b=art.getBoundingClientRect(), unit=Math.min(b.width/1200,b.height/1280);
       if(!unit) return;
       models.forEach(function(m){
+        aim(m);
         var radius=m.orb.offsetWidth/(2*unit);
         var splitRadius=radius+(m.oldRadius-radius)/3;   // one third of the former visible gap
         var arcRadius=Math.max(radius+1,splitRadius-2.78);
@@ -1418,12 +1485,14 @@
           branch.p.setAttribute('d',d);
         });
       });
+      spaceGusts();
     }
     var frame=0;
     addEventListener('resize',function(){
       if(frame) return;
       frame=requestAnimationFrame(function(){frame=0;place()});
     });
+    addEventListener('load',place);
     place();
   })();
   /* Fire: each ray rests as a straight line from the sun to the self ring.
@@ -1568,7 +1637,7 @@
     var G={}, motes=[], seeds=[], roots=[], dirt=[], ocean, grat, lands;
 
     function layout(){
-      var W=innerWidth, H=stage.clientHeight||innerHeight, mobile=W<760, cx=W/2;
+      var W=innerWidth, H=stage.clientHeight||innerHeight, mobile=W<=1024, cx=W/2;
       scene.setAttribute('viewBox','0 0 '+W+' '+H);
       var cs=Math.min(H*.17,W*.24,150)/44;                       // crystal: art units -> px
       var lineY=H*(mobile?.5:.55);
@@ -1590,7 +1659,7 @@
       stage.style.setProperty('--ground-top',(lineY+16+6*k)+'px');
       stage.style.setProperty('--mid',Math.max(cs*44*1.8,R*2.5)+'px');
       // where the finished globe sits on screen (it drops 22px as it breaks free),
-      // so the Net Work words can line up with its centre, or start below it on phones
+      // so the Net Work words can line up with its centre, or start below it on compact screens
       stage.style.setProperty('--globe-y',(gy+22)+'px');
       stage.style.setProperty('--globe-bottom',(gy+22+R)+'px');
       build();
@@ -2237,7 +2306,9 @@
           var off=c[1]-V, o=clamp(1-(Math.abs(off)-.15*H)/(.2*H),0,1);
           c[0].classList.add('on');
           c[0].style.transform='translateY('+f1(off)+'px)'; c[0].style.opacity=o.toFixed(2);
-          c[0].style.visibility=o>0?'visible':'hidden'; c[0].style.pointerEvents=o>.5?'auto':'none';
+          c[0].style.visibility=o>0?'visible':'hidden';
+          var link=c[0].querySelector('.ch-link');
+          if(link) link.style.pointerEvents=o>.5?'auto':'none';   // the transparent stage never takes clicks
         });
       } else {
         ch.self.classList.toggle('on',pre>.75&&qLive<.17);
