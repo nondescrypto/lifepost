@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Connect | Lifepost</title>
-<meta name="description" content="Reach out about any of these topics.">
+<meta name="description" content="Sharing perspective and enthusiasm on living well and helping our neighbors along the way.">
 <link rel="canonical" href="https://lifepost.xyz/consult.html">
 <link rel="icon" href="/favicon.ico" sizes="48x48 96x96">
 <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
@@ -13,35 +13,207 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Lifepost">
 <meta property="og:title" content="Connect | Lifepost">
-<meta property="og:description" content="Reach out about any of these topics.">
+<meta property="og:description" content="Sharing perspective and enthusiasm on living well and helping our neighbors along the way.">
 <meta property="og:url" content="https://lifepost.xyz/consult.html">
 <meta name="twitter:card" content="summary">
 <link rel="stylesheet" href="infra/subpage.css?v=6">
 <script src="infra/nav.js?v=96" defer></script>
 <style>
-  .connect{text-align:center;padding-bottom:64px}
-  .areas{list-style:none;margin:8px 0 40px;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:12px 40px}
-  .areas a{font-family:var(--serif);font-size:clamp(1.3rem,3.4vw,1.7rem);text-decoration:none;color:inherit;border-bottom:1px solid transparent;transition:border-color .2s,color .2s}
-  .areas a:hover{color:var(--accent);border-bottom-color:var(--accent)}
-  .reach{margin:8px 0 0}
-  .reach a{display:inline-flex;align-items:center;gap:.6em;padding:.7em 1.3em;border:1px solid currentColor;border-radius:999px;text-decoration:none;opacity:.85;transition:opacity .2s}
-  .reach a:hover{opacity:1}
-  .reach svg{width:1.4em;height:1.4em}
+  .connect{padding-bottom:72px}
+  .intro{text-align:center;margin:-12px 0 56px}
+  .intro .mail{padding:.82em 1.55em;font-size:1.05rem}
+  .mail{display:inline-flex;align-items:center;justify-content:center;gap:.6em;padding:.65em 1.2em;
+    border:1px solid var(--accent);border-radius:999px;text-decoration:none;color:var(--accent);
+    transition:background .2s,color .2s}
+  .mail:hover,.mail:focus-visible{background:var(--accent);color:var(--black);outline:none}
+  .mail svg{width:1.25em;height:1.25em;flex:none}
+
+  .offer{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:12px 48px;
+    padding:44px 0 48px;border-top:1px solid var(--accent);scroll-margin-top:80px}
+  .kicker{margin:0 0 10px;color:var(--accent);font-size:1.08rem;letter-spacing:.15em;text-transform:uppercase}
+  .offer h2{margin:0;font-family:var(--serif);font-weight:500;font-size:clamp(1.8rem,4vw,2.35rem);line-height:1.15}
+  .offer-body p{max-width:58ch;margin:0 0 16px}
+  .offer-body .offer-lede{font-family:var(--serif);font-size:1.2rem;line-height:1.5;opacity:.95}
+  .disclaimer{display:inline-block;margin:4px 0 0;padding:10px 14px;border:1px solid var(--accent);color:var(--accent);
+    font-family:var(--serif);font-size:.95rem;font-style:italic;line-height:1.45}
+  .offer-links{display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px;margin-top:24px}
+  .offer-links>a:not(.mail){font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;
+    border-bottom:1px solid var(--hair);padding-bottom:3px;transition:color .2s,border-color .2s}
+  .offer-links>a:not(.mail):hover{color:var(--accent);border-color:var(--accent)}
+  .offer-links .mail{padding:.5em 1em;font-size:.82rem}
+
+  .details{padding:48px 0 54px;border-top:1px solid var(--hair)}
+  .details h2,.stories>h2,.donate h2{margin:0 0 24px;color:var(--accent);font-family:var(--serif);font-weight:500;font-size:2rem}
+  .notes{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  .notes p{margin:0;border-top:1px solid var(--hair);padding-top:14px;font-size:.9rem;line-height:1.55;opacity:.85}
+  .notes strong{display:block;margin-bottom:6px;color:var(--accent);font-size:.72rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase}
+
+  .stories{padding:4px 0 56px}
+  .story-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .story{--story-accent:var(--gold);border:1px solid var(--hair);background:var(--panel);overflow:hidden}
+  .story-art{aspect-ratio:16/9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;
+    color:var(--story-accent);border-bottom:1px solid var(--hair);background:linear-gradient(145deg,rgba(255,255,255,.025),transparent)}
+  .story-art svg{width:92px;height:92px;opacity:.5}
+  .story-art span{font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;opacity:.65}
+  .story-body{padding:22px 22px 24px}
+  .story-place{margin:0 0 6px;color:var(--story-accent);font-size:.7rem;letter-spacing:.18em;text-transform:uppercase}
+  .story h3{margin:0 0 10px;font-family:var(--serif);font-size:1.6rem;font-weight:500}
+  .story-body p:last-child{margin:0;font-size:.9rem;opacity:.65}
+
+  .donate{padding:48px 0 8px;border-top:1px solid var(--hair)}
+  .donate>p{max-width:52ch;margin:-8px 0 24px;font-size:.92rem;opacity:.75}
+  .wallets{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .wallets li{border:1px solid var(--hair);background:var(--panel);padding:18px 20px}
+  .wallets b{display:block;margin-bottom:6px;color:var(--accent);font-size:.72rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase}
+  .wallets code{display:block;color:var(--paper);font-size:.84rem;line-height:1.5;word-break:break-all;user-select:all}
+
+  @media(max-width:720px){
+    .connect{padding-bottom:52px}
+    .intro{margin-bottom:40px}
+    .offer{grid-template-columns:1fr;gap:20px;padding:34px 0 38px}
+    .notes,.story-grid,.wallets{grid-template-columns:1fr}
+    .stories{padding-bottom:40px}
+    .details,.donate{padding:38px 0}
+  }
+  @media(max-width:440px){
+    .offer-links{gap:14px 18px}
+  }
 </style>
 </head>
 <body>
 <nav class="wrap crumbs" aria-label="Breadcrumb"><a href="index.html" class="crumb-home" aria-label="Home"><svg class="sun-mark" viewBox="0 0 20 20" width="1em" height="1em" aria-hidden="true" style="width:2.2em;height:2.2em;vertical-align:-.75em;overflow:visible"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="10" cy="10" r="2.6" fill="currentColor"/></svg></a> <span>/</span> <span style="margin:0;opacity:.9">Connect</span></nav>
 <header class="wrap page-head">
   <h1>Connect</h1>
-  <p class="lede">Reach out about any of these topics.</p>
+  <p class="lede">Sharing perspective and enthusiasm on living well and helping our neighbors along the way.</p>
 </header>
 <main class="wrap connect">
-  <ul class="areas">
-    <li><a href="self-work/index.html">Self Work</a></li>
-    <li><a href="ground-work/index.html">Ground Work</a></li>
-    <li><a href="net-work/index.html">Net Work</a></li>
-  </ul>
-  <p class="reach"><a href="mailto:michael@lifepost.xyz"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="4.5" width="16" height="11" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M2.6,5.3 L10,11 L17.4,5.3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Get in touch</a></p>
+  <div class="intro">
+    <a class="mail" href="mailto:michael@lifepost.xyz?subject=Working%20together"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="4.5" width="16" height="11" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M2.6,5.3 L10,11 L17.4,5.3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Write to me</a>
+  </div>
+
+  <section class="offer" id="self-work" style="--accent:var(--gold)" aria-labelledby="self-work-title">
+    <div>
+      <p class="kicker">Self Work</p>
+      <h2 id="self-work-title">A dialogue about living with presence</h2>
+    </div>
+    <div class="offer-body">
+      <p class="offer-lede">For anyone asking difficult questions on their pursuit of knowledge and happiness.</p>
+      <p>A thinking partner for honest conversations about patterns, values, discipline, and what alignment might mean. Can be one-off or ongoing, but this is not therapy or medical care.</p>
+      <p class="disclaimer">Free service, donations accepted</p>
+      <div class="offer-links">
+        <a href="self-work/maps-of-self.html">Maps of Self</a>
+        <a href="self-work/world-views.html">World Views</a>
+        <a class="mail" href="mailto:michael@lifepost.xyz?subject=Self%20Work">Talk about Self Work</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="offer" id="ground-work" style="--accent:var(--sage)" aria-labelledby="ground-work-title">
+    <div>
+      <p class="kicker">Ground Work</p>
+      <h2 id="ground-work-title">Designs to live together with nature</h2>
+    </div>
+    <div class="offer-body">
+      <p class="offer-lede">Home, landscape, architecture, and village-scale design: take steps to live in harmony with nature and take ownership of your consumption.</p>
+      <p>How you live, what you grow, where energy, water and food come from, and how buildings meet the site. From one person&rsquo;s home or plot to a shared place or village.</p>
+      <p class="disclaimer">Free consultation, contract when appropriate for design, construction and implementation services</p>
+      <div class="offer-links">
+        <a href="ground-work/home-design.html">Home Design</a>
+        <a href="ground-work/blueprints.html">Blueprints</a>
+        <a class="mail" href="mailto:michael@lifepost.xyz?subject=Ground%20Work">Talk about Ground Work</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="offer" id="net-work" style="--accent:var(--indigo)" aria-labelledby="net-work-title">
+    <div>
+      <p class="kicker">Net Work</p>
+      <h2 id="net-work-title">Discriminating between what is needed and what is wanted</h2>
+    </div>
+    <div class="offer-body">
+      <p class="offer-lede">Is technology being used compulsively, for entertainment, or as a tool? Are we empowering each other or becoming slaves to the machine?</p>
+      <p>Isolation or complete disengagement isn&rsquo;t a solution when we are all in this world together. We can discuss when technologies might make sense, and where they fall flat. The work is on deliberate usage, covering AI, blockchain, privacy and networking tools to help organize yourself and/or your community.</p>
+      <p class="disclaimer">Free consultation, contract when appropriate for integration or research services</p>
+      <div class="offer-links">
+        <a href="net-work/visualizing-connections.html">Collab Layers</a>
+        <a href="net-work/sharing-tech.html">Sharing Tech</a>
+        <a class="mail" href="mailto:michael@lifepost.xyz?subject=Net%20Work">Talk about Net Work</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="stories" aria-labelledby="stories-title">
+    <h2 id="stories-title">Testimonials</h2>
+    <div class="story-grid">
+      <article class="story" style="--story-accent:var(--sage)">
+        <!-- Replace this placeholder with the Interwoven photograph, story and testimonial. -->
+        <div class="story-art">
+          <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="9" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="50" cy="50" r="24" fill="none" stroke="currentColor" stroke-width="1"/><circle cx="50" cy="50" r="40" fill="none" stroke="currentColor" stroke-width=".8"/></svg>
+          <span>Photograph to come</span>
+        </div>
+        <div class="story-body">
+          <p class="story-place">New Bedford, Massachusetts, USA</p>
+          <h3>Interwoven</h3>
+          <p>Project story and testimonial to come.</p>
+        </div>
+      </article>
+      <article class="story" style="--story-accent:var(--gold)">
+        <!-- Replace this placeholder with the Earth & Easel photograph, story and testimonial. -->
+        <div class="story-art">
+          <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="9" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="50" cy="50" r="24" fill="none" stroke="currentColor" stroke-width="1"/><circle cx="50" cy="50" r="40" fill="none" stroke="currentColor" stroke-width=".8"/></svg>
+          <span>Photograph to come</span>
+        </div>
+        <div class="story-body">
+          <p class="story-place">Auroville, Tamil Nadu</p>
+          <h3>Earth &amp; Easel</h3>
+          <p>Project story and testimonial to come.</p>
+        </div>
+      </article>
+      <article class="story" style="--story-accent:var(--indigo)">
+        <!-- Replace this placeholder with the Guajira photograph, story and testimonial. -->
+        <div class="story-art">
+          <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="9" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="50" cy="50" r="24" fill="none" stroke="currentColor" stroke-width="1"/><circle cx="50" cy="50" r="40" fill="none" stroke="currentColor" stroke-width=".8"/></svg>
+          <span>Photograph to come</span>
+        </div>
+        <div class="story-body">
+          <p class="story-place">La Guajira, Colombia</p>
+          <h3>Guajira</h3>
+          <p>Project story and testimonial to come.</p>
+        </div>
+      </article>
+      <article class="story" style="--story-accent:var(--clay)">
+        <!-- Replace this placeholder with the Castellammare del Golfo photograph, story and testimonial. -->
+        <div class="story-art">
+          <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="9" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="50" cy="50" r="24" fill="none" stroke="currentColor" stroke-width="1"/><circle cx="50" cy="50" r="40" fill="none" stroke="currentColor" stroke-width=".8"/></svg>
+          <span>Photograph to come</span>
+        </div>
+        <div class="story-body">
+          <p class="story-place">Sicily, Italy</p>
+          <h3>Castellammare del Golfo</h3>
+          <p>Project story and testimonial to come.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="details" aria-labelledby="details-title">
+    <h2 id="details-title">Working together</h2>
+    <div class="notes">
+      <p><strong>Money</strong>No price list. Services are free, with donations accepted. Where a project calls for design, construction, implementation, integration or research, we can agree a contract when appropriate.</p>
+      <p><strong>Availability</strong>Remote by default. In person or travelling when there is enough relationship and purpose for it.</p>
+    </div>
+  </section>
+
+  <section class="donate" aria-labelledby="donate-title">
+    <h2 id="donate-title">Donate</h2>
+    <p>If you would like to support this work, donations are welcome.</p>
+    <ul class="wallets">
+      <li><b>Bitcoin &middot; BTC</b><code>Address to be added</code></li>
+      <li><b>Ethereum &middot; ETH</b><code>Address to be added</code></li>
+      <li><b>Monero &middot; XMR</b><code>Address to be added</code></li>
+      <li><b>Zcash &middot; ZEC</b><code>Address to be added</code></li>
+    </ul>
+  </section>
 </main>
 <footer class="wrap"><a href="index.html" aria-label="Back to home">&larr; <svg class="sun-mark" viewBox="0 0 20 20" width="1em" height="1em" aria-hidden="true" style="width:2.2em;height:2.2em;vertical-align:-.75em;overflow:visible"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="10" cy="10" r="2.6" fill="currentColor"/></svg></a></footer>
 </body>
